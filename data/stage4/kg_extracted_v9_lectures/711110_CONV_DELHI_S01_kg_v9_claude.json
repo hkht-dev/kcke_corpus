@@ -1,0 +1,3322 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_711110_CONV_DELHI_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "711110_CONV_DELHI_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "711110_CONV_DELHI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_711110_CONV_DELHI_S01",
+    "lecture_id": "711110_CONV_DELHI",
+    "title": "Interview",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "711110_CONV_DELHI_S01",
+    "segment_index": 1,
+    "total_segments": 11,
+    "previous_segment_id": null,
+    "next_segment_id": "711110_CONV_DELHI_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 711110_CONV_DELHI_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 711110_CONV_DELHI_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "university_or_public_address",
+    "lecture_occasion_name": "press_interview",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 85,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "press_interview",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English interview with Sanskrit verses quoted (BG 7.8, 7.4) and one untranslated Hindi aside by Lalaji.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (interviewee); unnamed Reporter(s) and Lalaji (interlocutors)",
+    "section_type": "qa_segment",
+    "date": "1971-11-10",
+    "place": "Delhi",
+    "language": "en",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "711110_CONV_DELHI / segment S01",
+    "canonical_source_reference": "Interview, Delhi, November 10, 1971 — segment 1",
+    "raw_text_ref": "711110_CONV_DELHI_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "contextual_only",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "711110_CONV_DELHI",
+    "lecture_title": "Interview",
+    "date_iso": "1971-11-10",
+    "location": "Delhi",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "711110_CONV_DELHI_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda teaches that Kṛṣṇa can be perceived through common experience (taste of water, sunlight) per BG 7.8, and that the eight material elements are Kṛṣṇa's energy per BG 7.4, giving the neophyte prescription and the electric-fan analogy. Interleaved reporter doubts and one Hindi aside by Lalaji.",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_7_8",
+      "BG_7_4"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [
+      "BG_7_8",
+      "BG_7_4"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "711110_CONV_DELHI_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṛṣṇa says 'I am the taste of the water'... Raso 'ham apsu... Bg 7.8 ... bhūmir āpo 'nalo vāyuḥ... Bg 7.4 ... electric fan analogy ... neophyte prescription.",
+        "source_text_reference": "S01 Prabhupāda turns (interleaved)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "711110_CONV_DELHI_S01_T_RPT",
+        "speaker": "Reporter",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Reporter doubts: must live in Kṛṣṇa; 'what a pāpī I am'; not easy to live day to day; how to explain to a Muslim; easy to say, difficult to do.",
+        "source_text_reference": "S01 Reporter turns (interleaved)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "711110_CONV_DELHI_S01_T_LAL",
+        "speaker": "Lalaji",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "hi",
+        "turn_script": "Latin",
+        "text_or_pointer": "[Hindi] [laughter] [break] — untranslated aside after Prabhupāda says 'Lalaji, boliye'.",
+        "source_text_reference": "S01 Lalaji turn",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "711110_CONV_DELHI_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_711110_CONV_DELHI_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Interview segment 1 (Delhi, 1971-11-10)",
+      "work_id": "711110_CONV_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_8",
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "parent_node_id": "711110_CONV_DELHI",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Interview, Delhi, 1971-11-10, segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly supplied by input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn(s)",
+      "work_id": "711110_CONV_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_8",
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_711110_CONV_DELHI_S01_SEG",
+      "source_text_reference": "S01 Prabhupāda turns",
+      "canonical_source_reference": "Interview, Delhi, 1971-11-10, segment 1, Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda clearly marked as speaker in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_711110_CONV_DELHI_S01_T_RPT",
+      "node_type": "AudienceContext",
+      "label": "Reporter interjections (unnamed)",
+      "work_id": "711110_CONV_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_711110_CONV_DELHI_S01_SEG",
+      "source_text_reference": "S01 Reporter turns",
+      "canonical_source_reference": "Interview, Delhi, 1971-11-10, segment 1, Reporter",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Reporter speaker labelled but unnamed; non-authoritative context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_711110_CONV_DELHI_S01_T_LAL",
+      "node_type": "AudienceContext",
+      "label": "Lalaji aside (Hindi, untranslated)",
+      "work_id": "711110_CONV_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_711110_CONV_DELHI_S01_SEG",
+      "source_text_reference": "S01 Lalaji turn",
+      "canonical_source_reference": "Interview, Delhi, 1971-11-10, segment 1, Lalaji",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "Content is untranslated Hindi; only speaker and function discernible.",
+      "review_priority": "P3_LOW",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_711110_CONV_DELHI_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa says that 'I am the taste of the water.' ... Kṛṣṇa says, 'I am the light of the sunshine.' ... Raso 'ham apsu kaunteya prabhāsmi śaśi sūryayoḥ Bg. 7.8.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_8"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Kṛṣṇa is the taste of water and the light of the sun and moon (BG 7.8); these are things everyone already perceives.",
+      "source_text_reference": "S01 Prabhupāda opening",
+      "summary": "Kṛṣṇa is perceivable through common experience — taste of water, sunlight — per BG 7.8.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_001",
+        "LECTURE_711110_CONV_DELHI_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_REL_004",
+        "LECTURE_711110_CONV_DELHI_S01_REL_010",
+        "LECTURE_711110_CONV_DELHI_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and grounded in quoted BG 7.8; conversational tier limits certainty of doctrinal framing.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_711110_CONV_DELHI_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So if Kṛṣṇa says, 'The sunlight is Myself,' what is the difficulty, even if you are pāpī? ... if the statement is clear ... what is the difficulty to understand it?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "There is no difficulty in understanding Kṛṣṇa; even a sinful person perceives sunlight, so even a pāpī can recognize Kṛṣṇa when His statement is accepted as it is.",
+      "source_text_reference": "S01 Prabhupāda on pāpī / sunlight",
+      "summary": "Perceiving Kṛṣṇa is not difficult; even a sinful person can do so through available perception.",
+      "answers_questions": [
+        "LECTURE_711110_CONV_DELHI_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_002",
+        "LECTURE_711110_CONV_DELHI_S01_CL_003"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated conversationally; framing of 'no difficulty' is contextual to the exchange.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_711110_CONV_DELHI_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes. It is already, but you have forgot.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The living being already lives in/with Kṛṣṇa but has forgotten Him.",
+      "source_text_reference": "S01 'It is already, but you have forgot'",
+      "summary": "One already exists in Kṛṣṇa but has forgotten this.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_REL_023"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Brief direct statement; interpretation of 'already' needs context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_711110_CONV_DELHI_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "bhūmir āpo 'nalo vāyuḥ khaṁ buddhiḥ manaḥ eva ca bhinnā me prakṛtiḥ aṣṭadhā Bg. 7.4: 'These eight kinds of material elements, they are My energy.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The eight material elements (earth, water, fire, air, ether, mind, intelligence, [false ego]) are Kṛṣṇa's energy (BG 7.4).",
+      "source_text_reference": "S01 BG 7.4 quotation",
+      "summary": "The eight material elements are Kṛṣṇa's (material/separated) energy per BG 7.4.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_REL_005",
+        "LECTURE_711110_CONV_DELHI_S01_REL_012",
+        "LECTURE_711110_CONV_DELHI_S01_REL_013",
+        "LECTURE_711110_CONV_DELHI_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly grounded in quoted BG 7.4; transcript omits ahaṅkāra in the recited list.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_711110_CONV_DELHI_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like the electric fan is running on; everyone knows there is electric energy. Similarly, if you see the ground, bhūmi, as expansion of Kṛṣṇa's energy, what is the difficulty?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "As everyone recognizes the unseen electric energy running a fan, one should see the ground (and other elements) as the expansion of Kṛṣṇa's energy — that is Kṛṣṇa consciousness.",
+      "source_text_reference": "S01 electric-fan analogy",
+      "summary": "Electric-fan analogy: seeing material elements as Kṛṣṇa's energy is Kṛṣṇa consciousness.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_REL_022"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy is explicit in the source.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_711110_CONV_DELHI_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Actually one who does not understand what is Kṛṣṇa, for the neophyte, the prescription is there, that 'You understand Kṛṣṇa like this.' Because you are dealing with bhūmi, water, fire, air, sky, mind, intelligence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "For the neophyte who cannot understand Kṛṣṇa, the prescription is to recognize Him through the material elements one daily deals with — earth, water, fire, air, sky, mind, intelligence.",
+      "source_text_reference": "S01 neophyte prescription",
+      "summary": "Neophyte prescription: understand Kṛṣṇa through the material elements one deals with.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_007"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prescription explicitly stated; the segment ends mid-thought and continues in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_711110_CONV_DELHI_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "pāpī",
+      "legacy_transliteration": "papi",
+      "base_form": "pāpin",
+      "english_gloss": "sinful person",
+      "grammar_note": null,
+      "source_text_reference": "S01 'even if you are pāpī'",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken colloquially; gloss standard.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_711110_CONV_DELHI_S01_ST_002",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhūmi",
+      "legacy_transliteration": "bhumi",
+      "base_form": "bhūmi",
+      "english_gloss": "earth, ground (one of the eight material elements)",
+      "grammar_note": null,
+      "source_text_reference": "S01 'you are sitting on the ground, bhūmi'",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Earth"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used and glossed in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_711110_CONV_DELHI_S01_ST_003",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prakṛti",
+      "legacy_transliteration": "prakrti",
+      "base_form": "prakṛti",
+      "english_gloss": "nature, energy (here: material energy of Kṛṣṇa)",
+      "grammar_note": "From 'bhinnā me prakṛtiḥ aṣṭadhā' — My separated eightfold energy.",
+      "source_text_reference": "S01 BG 7.4 quotation",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MaterialEnergy"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term within quoted BG 7.4; carries quoted-scripture authority.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, origin of all energies, source of the material elements and of all perception (taste, light).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_001",
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001",
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject of the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "state",
+      "aliases": [
+        "Krishna consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The state of perceiving Kṛṣṇa everywhere, e.g. seeing the material elements as the expansion of Kṛṣṇa's energy.",
+      "canonical_definition": "Seeing the material elements as Kṛṣṇa's energy (contextual definition given here).",
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_005"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined contextually within the exchange.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TasteOfWater",
+      "label": "Taste of water",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "rasa"
+      ],
+      "description": "The taste of water, identified by Kṛṣṇa in BG 7.8 as His own manifestation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly from BG 7.8 as quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SunMoonLight",
+      "label": "Light of the sun and moon",
+      "type": "domain_concept",
+      "aliases": [
+        "sunshine",
+        "moonlight"
+      ],
+      "sanskrit_labels": [
+        "prabhā"
+      ],
+      "description": "The light of the sun and moon, identified by Kṛṣṇa in BG 7.8 as His own manifestation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly from BG 7.8 as quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialEnergy",
+      "label": "Material energy (prakṛti)",
+      "type": "ontological_entity",
+      "aliases": [
+        "prakṛti",
+        "material nature"
+      ],
+      "sanskrit_labels": [
+        "prakṛti"
+      ],
+      "description": "Kṛṣṇa's separated/material energy, of which the eight gross-and-subtle elements are the components (BG 7.4).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_711110_CONV_DELHI_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialNature",
+        "Concept_Prakriti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in BG 7.4.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EightMaterialElements",
+      "label": "Eight material elements",
+      "type": "ontological_entity",
+      "aliases": [
+        "aṣṭadhā prakṛti",
+        "eightfold energy"
+      ],
+      "sanskrit_labels": [
+        "prakṛtiḥ aṣṭadhā"
+      ],
+      "description": "Earth, water, fire, air, ether, mind, intelligence and false ego — the eightfold separated energy of Kṛṣṇa (BG 7.4).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "From BG 7.4; transcript recited list omits ahaṅkāra.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Earth",
+      "label": "Earth (bhūmi)",
+      "type": "ontological_entity",
+      "aliases": [
+        "bhūmi",
+        "ground"
+      ],
+      "sanskrit_labels": [
+        "bhūmi"
+      ],
+      "description": "Earth element; one of the eight material elements.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_711110_CONV_DELHI_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of BG 7.4 list.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Water",
+      "label": "Water (āpaḥ)",
+      "type": "ontological_entity",
+      "aliases": [
+        "āpaḥ"
+      ],
+      "sanskrit_labels": [
+        "āpaḥ"
+      ],
+      "description": "Water element; one of the eight material elements.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of BG 7.4 list.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Fire",
+      "label": "Fire (anala)",
+      "type": "ontological_entity",
+      "aliases": [
+        "anala"
+      ],
+      "sanskrit_labels": [
+        "anala"
+      ],
+      "description": "Fire element; one of the eight material elements.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of BG 7.4 list.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Air",
+      "label": "Air (vāyu)",
+      "type": "ontological_entity",
+      "aliases": [
+        "vāyu"
+      ],
+      "sanskrit_labels": [
+        "vāyu"
+      ],
+      "description": "Air element; one of the eight material elements.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of BG 7.4 list.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ether",
+      "label": "Ether / sky (kha)",
+      "type": "ontological_entity",
+      "aliases": [
+        "khaṁ",
+        "sky",
+        "space"
+      ],
+      "sanskrit_labels": [
+        "khaṁ"
+      ],
+      "description": "Ether/sky element; one of the eight material elements.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of BG 7.4 list.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mind",
+      "label": "Mind (manas)",
+      "type": "ontological_entity",
+      "aliases": [
+        "manaḥ"
+      ],
+      "sanskrit_labels": [
+        "manaḥ"
+      ],
+      "description": "Mind; one of the eight material elements (subtle).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of BG 7.4 list.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Intelligence",
+      "label": "Intelligence (buddhi)",
+      "type": "ontological_entity",
+      "aliases": [
+        "buddhiḥ"
+      ],
+      "sanskrit_labels": [
+        "buddhiḥ"
+      ],
+      "description": "Intelligence; one of the eight material elements (subtle).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of BG 7.4 list.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ForgetfulnessOfKrishna",
+      "label": "Forgetfulness of Kṛṣṇa",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The conditioned state of having forgotten one's existing relationship with Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Inferred concept from the brief statement 'you have forgot'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_711110_CONV_DELHI_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa says that 'I am the taste of the water.' ... 'I am the light of the sunshine.' Raso 'ham apsu kaunteya prabhāsmi śaśi sūryayoḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_8"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "claim_text": "Kṛṣṇa is the taste of water and the light of the sun and moon, as He states in Bhagavad-gītā 7.8.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 opening; Bg. 7.8 quoted",
+      "basis_chunk_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly grounded in quoted BG 7.8; conversational tier.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711110_CONV_DELHI_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "everyone has knowledge what is the taste of water ... who has not seen the sunshine? ... what is the difficulty? There is no difficulty.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_8"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "claim_text": "Because everyone already perceives the taste of water and the sunshine, recognizing Kṛṣṇa through them presents no difficulty.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 'what is the difficulty? There is no difficulty.'",
+      "basis_chunk_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_001",
+        "LECTURE_711110_CONV_DELHI_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit conversational assertion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711110_CONV_DELHI_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Even if you are pāpī, if you see... Don't you see the sunlight? ... what is the difficulty, even if you are pāpī?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "claim_text": "Even a sinful person (pāpī) can recognize Kṛṣṇa, because perception such as seeing sunlight is available to everyone regardless of sinfulness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 'even if you are pāpī'",
+      "basis_chunk_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated in the exchange with the reporter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711110_CONV_DELHI_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yes. It is already, but you have forgot.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "claim_text": "One already lives in/with Kṛṣṇa, but has forgotten this relationship.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 'It is already, but you have forgot'",
+      "basis_chunk_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Terse statement responding to the reporter; some interpretation needed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711110_CONV_DELHI_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "bhūmir āpo 'nalo vāyuḥ khaṁ buddhiḥ manaḥ eva ca bhinnā me prakṛtiḥ aṣṭadhā Bg. 7.4: 'These eight kinds of material elements, they are My energy.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "claim_text": "The eight material elements (earth, water, fire, air, ether, mind, intelligence, [false ego]) are Kṛṣṇa's energy, per Bhagavad-gītā 7.4.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01; Bg. 7.4 quoted",
+      "basis_chunk_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly grounded in quoted BG 7.4.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711110_CONV_DELHI_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you see the ground, bhūmi, as expansion of Kṛṣṇa's energy, what is the difficulty? ... This is Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "claim_text": "To see the material elements as the expansion of Kṛṣṇa's energy is Kṛṣṇa consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 'This is Kṛṣṇa consciousness'",
+      "basis_chunk_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_004",
+        "LECTURE_711110_CONV_DELHI_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly framed as Kṛṣṇa consciousness in the source.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711110_CONV_DELHI_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "for the neophyte, the prescription is there, that 'You understand Kṛṣṇa like this.' Because you are dealing with bhūmi, water, fire, air, sky, mind, intelligence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "claim_text": "For the neophyte who cannot understand Kṛṣṇa, the prescribed method is to recognize Him through the material elements he deals with daily.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 closing (neophyte prescription)",
+      "basis_chunk_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_IC_006"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prescription stated explicitly; thought continues into S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_T_RPT",
+      "target_node_type": "AudienceContext",
+      "source_text_reference": "S01 reporter turns",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Reporter turns are within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 'Raso 'ham apsu kaunteya prabhāsmi śaśi sūryayoḥ Bg. 7.8'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_004",
+      "applies_to_verse_ids": [
+        "BG_7_8"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 Bg. 7.8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted BG 7.8 directly supports the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; the surrounding conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 Bg. 7.4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted BG 7.4 directly supports the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; the conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_006",
+      "applies_to_verse_ids": [
+        "BG_7_8"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 opening",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 'It is already, but you have forgot'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_008",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 Bg. 7.4 explanation",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_009",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 'This is Kṛṣṇa consciousness'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_010",
+      "applies_to_verse_ids": [
+        "BG_7_8"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_TasteOfWater",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'I am the taste of the water' (Bg. 7.8)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct from BG 7.8 as recited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_011",
+      "applies_to_verse_ids": [
+        "BG_7_8"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_SunMoonLight",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'I am the light of the sunshine' (Bg. 7.8)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct from BG 7.8 as recited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_012",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_EightMaterialElements",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'they are My energy' (Bg. 7.4)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The elements are Kṛṣṇa's energy, hence subordinate to Him.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_013",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_EightMaterialElements",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_MaterialEnergy",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'bhinnā me prakṛtiḥ aṣṭadhā'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The eightfold division is Kṛṣṇa's material energy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_014",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_MaterialEnergy",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'they are My energy'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Material energy belongs to and is subordinate to Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_015",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Earth",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_EightMaterialElements",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'bhūmir'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated element.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_016",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Water",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_EightMaterialElements",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'āpo'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated element.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_017",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Fire",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_EightMaterialElements",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'analo'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated element.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_018",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Air",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_EightMaterialElements",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'vāyuḥ'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated element.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_019",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Ether",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_EightMaterialElements",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'khaṁ' / 'sky'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated element.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_020",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Mind",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_EightMaterialElements",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'manaḥ' / 'mind'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated element.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_021",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Intelligence",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_EightMaterialElements",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'buddhiḥ' / 'intelligence'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated element.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_022",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 electric-fan analogy",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly used to illustrate the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_ForgetfulnessOfKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 'It is already, but you have forgot'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Contrast is inferred from the brief 'you have forgot' remark.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_024",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 'This is Kṛṣṇa consciousness'",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Contextual definition of Kṛṣṇa consciousness within the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711110_CONV_DELHI_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711110_CONV_DELHI_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_711110_CONV_DELHI_S01_T_LAL",
+      "target_node_type": "AudienceContext",
+      "source_text_reference": "S01 Lalaji aside",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Lalaji turn is within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_711110_CONV_DELHI_S01_EV_001",
+      "applies_to_verse_ids": [
+        "BG_7_8"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 'Raso 'ham apsu kaunteya prabhāsmi śaśi sūryayoḥ Bg. 7.8'",
+      "canonical_source_reference": "Bhagavad-gītā 7.8",
+      "raw_text_pointer": "711110_CONV_DELHI_S01",
+      "short_evidence_phrase": "I am the taste of water, the light of sun and moon",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited (partial) and attributed to BG 7.8.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_711110_CONV_DELHI_S01_EV_002",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 'bhūmir āpo 'nalo vāyuḥ khaṁ buddhiḥ manaḥ eva ca bhinnā me prakṛtiḥ aṣṭadhā Bg. 7.4'",
+      "canonical_source_reference": "Bhagavad-gītā 7.4",
+      "raw_text_pointer": "711110_CONV_DELHI_S01",
+      "short_evidence_phrase": "eight material elements are My energy",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited and attributed to BG 7.4; recited list omits ahaṅkāra.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_711110_CONV_DELHI_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 'It is already, but you have forgot'",
+      "canonical_source_reference": "Interview, Delhi, 1971-11-10, S01",
+      "raw_text_pointer": "711110_CONV_DELHI_S01",
+      "short_evidence_phrase": "already, but you have forgot",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of Prabhupāda's turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_711110_CONV_DELHI_S01_EV_004",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 'if you see the ground, bhūmi, as expansion of Kṛṣṇa's energy ... This is Kṛṣṇa consciousness'",
+      "canonical_source_reference": "Interview, Delhi, 1971-11-10, S01",
+      "raw_text_pointer": "711110_CONV_DELHI_S01",
+      "short_evidence_phrase": "see the ground as expansion of Kṛṣṇa's energy",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of Prabhupāda's turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_711110_CONV_DELHI_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 'Just like the electric fan is running on; everyone knows there is electric energy'",
+      "canonical_source_reference": "Interview, Delhi, 1971-11-10, S01",
+      "raw_text_pointer": "711110_CONV_DELHI_S01",
+      "short_evidence_phrase": "electric fan runs on unseen electric energy",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy directly quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_711110_CONV_DELHI_S01_EV_006",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 'for the neophyte, the prescription is there ... you are dealing with bhūmi, water, fire, air, sky, mind, intelligence'",
+      "canonical_source_reference": "Interview, Delhi, 1971-11-10, S01",
+      "raw_text_pointer": "711110_CONV_DELHI_S01",
+      "short_evidence_phrase": "neophyte prescription to understand Kṛṣṇa through the elements",
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of the prescription.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_711110_CONV_DELHI_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_7_8"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā 7.8",
+      "citation_text_or_pointer": "Raso 'ham apsu kaunteya prabhāsmi śaśi sūryayoḥ",
+      "quoted_text_as_appears": "Raso 'ham apsu kaunteya prabhāsmi śaśi sūryayoḥ",
+      "quoted_text_iast": "raso 'ham apsu kaunteya prabhāsmi śaśi-sūryayoḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I am the taste of water (and) the light of the moon and the sun.",
+      "citation_marker_text": "Bg. 7.8",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_001",
+        "LECTURE_711110_CONV_DELHI_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_TasteOfWater",
+        "Concept_SunMoonLight"
+      ],
+      "normalized_reference_candidate": "BG_7_8",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); translation/purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "raso 'ham apsu",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_8",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_8_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_8_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_8"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 Prabhupāda opening",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear reference to BG 7.8; partial Sanskrit recited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_711110_CONV_DELHI_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā 7.4",
+      "citation_text_or_pointer": "bhūmir āpo 'nalo vāyuḥ khaṁ buddhiḥ manaḥ eva ca bhinnā me prakṛtiḥ aṣṭadhā",
+      "quoted_text_as_appears": "bhūmir āpo 'nalo vāyuḥ khaṁ buddhiḥ manaḥ eva ca bhinnā me prakṛtiḥ aṣṭadhā",
+      "quoted_text_iast": "bhūmir āpo 'nalo vāyuḥ khaṁ mano buddhir eva ca | ahaṅkāra itīyaṁ me bhinnā prakṛtir aṣṭadhā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Earth, water, fire, air, ether, mind, intelligence and false ego — these eight comprise My separated material energies.",
+      "citation_marker_text": "Bg. 7.4",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_005",
+        "LECTURE_711110_CONV_DELHI_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_EightMaterialElements",
+        "Concept_MaterialEnergy",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_7_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); translation/purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "bhūmir āpo 'nalo vāyuḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_4",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_4_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_4_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_4"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 'bhūmir āpo 'nalo vāyuḥ...'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear reference to BG 7.4; transcript recited list omits ahaṅkāra.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_711110_CONV_DELHI_S01_AN_001",
+      "applies_to_verse_ids": [
+        "BG_7_4"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Electric fan and unseen electric energy",
+      "source_domain": "Everyday electrical appliance (fan driven by invisible electric energy)",
+      "target_domain": "Material elements seen as the expansion of Kṛṣṇa's energy",
+      "analogy_summary": "Just as everyone accepts that an electric fan runs on an unseen electric energy, one should recognize the visible ground (and other elements) as the expansion of Kṛṣṇa's energy — which is Kṛṣṇa consciousness.",
+      "illustrates_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_006",
+        "LECTURE_711110_CONV_DELHI_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialEnergy",
+        "Concept_Krishna",
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S01 electric-fan analogy",
+      "limitations": "Electric energy is itself a limited material force within creation; Kṛṣṇa is the absolute transcendent origin. The analogy conveys only the principle of an invisible energizing source behind visible phenomena, not an equivalence of electricity with Kṛṣṇa's energy.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicit; limitation inferred to prevent over-reading.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_711110_CONV_DELHI_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Understanding/perceiving Kṛṣṇa is difficult or not easy",
+      "view_summary": "The reporter repeatedly maintains that Kṛṣṇa consciousness is not easy — 'I cannot understand', 'it is easy to say, difficult to do', 'not easy to actually live it'.",
+      "who_or_what_holds_view": "The reporter (audience interlocutor) — non-authoritative",
+      "refuted_by_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_002",
+        "LECTURE_711110_CONV_DELHI_S01_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_002"
+      ],
+      "source_text_reference": "S01 reporter objections vs Prabhupāda 'There is no difficulty'",
+      "refutation_reason": "Prabhupāda argues that since everyone already perceives the taste of water and sunlight — which Kṛṣṇa identifies as Himself — recognizing Kṛṣṇa presents no difficulty, even for a sinful person; the reporter's remaining difficulty is distinguished as the practical matter of living it daily.",
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "View is the reporter's; refutation is explicit but conversational.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_711110_CONV_DELHI_S01_INS_001",
+      "applies_to_verse_ids": [
+        "BG_7_8"
+      ],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Accept Kṛṣṇa's statements as they are and recognize Him through directly perceivable things such as the taste of water, the sunlight, and a flower.",
+      "basis_claim_ids": [
+        "LECTURE_711110_CONV_DELHI_S01_CL_001",
+        "LECTURE_711110_CONV_DELHI_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_TasteOfWater",
+        "Concept_SunMoonLight",
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S01 'for the neophyte, the prescription is there ... you are dealing with bhūmi, water, fire, air, sky, mind, intelligence'",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "sadhana"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prescription explicitly stated; thought continues into S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_711110_CONV_DELHI_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_711110_CONV_DELHI_S01_T_RPT",
+      "question_text_or_pointer": "Reporter: Kṛṣṇa consciousness is not easy — 'what a pāpī I am'; hard to actually live it day to day.",
+      "question_type": "doubt",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 'It is not easy to be able to live ... You know what a pāpī I am'",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Reporter doubt clearly expressed; partly addressed in-segment by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_711110_CONV_DELHI_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711110_CONV_DELHI_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_711110_CONV_DELHI_S01_T_RPT",
+      "question_text_or_pointer": "Reporter: how do you explain this to a Muslim?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 'So how do you explain to a Muslim, he's...'",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Question raised but deflected ('you say one after another') and not answered within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_711110_CONV_DELHI_S01_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_711110_CONV_DELHI_S01_CL_005",
+      "to_segment_id": "711110_CONV_DELHI_S02",
+      "to_reference_hint": "S02 opening: 'Well, Kṛṣṇa says, They are display of My energy ... apareyam ... itas tu viddhi me prakṛtiṁ parā' (BG 7.5) continues the discussion of Kṛṣṇa's energies.",
+      "evidence_span_or_pointer": "S01 ends 'You are dealing with all these things.' and S02 continues the energies/prakṛti theme.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment ends mid-thought; S02 directly continues the material/superior energy discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_711110_CONV_DELHI_S01_XSL_002",
+      "link_type": "question_answered_by",
+      "from_node_id": "LECTURE_711110_CONV_DELHI_S01_Q_002",
+      "to_segment_id": "711110_CONV_DELHI_S02",
+      "to_reference_hint": "The 'how to explain to a Muslim' question is deflected in S01 and the broader 'take it as it is / accept Kṛṣṇa's identification' theme continues in S02.",
+      "evidence_span_or_pointer": "S01 'So how do you explain to a Muslim, he's...' then 'You say one after another.'",
+      "confidence_score_percent": 55,
+      "senior_review_required": false,
+      "confidence_band": "very_low",
+      "confidence_reason": "No explicit answer located; link is tentative and needs reviewer confirmation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No novelty beyond the registered schema; all content maps to existing domains (Theology, Ontology, Epistemology, Consciousness Studies), node types, relationship verbs, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_711110_CONV_DELHI_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Structural, chunk, claim, evidence, citation, analogy, instruction, Q and link IDs are segment-prefixed. Concept IDs use stable canonical registry form (Concept_*) per P0.5 and are shared across the corpus."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "see the ground / material elements as the expansion of Kṛṣṇa's energy",
+        "risk": "Must not be read as pantheistic identity; the elements are Kṛṣṇa's separated (bhinnā) material energy, not Kṛṣṇa Himself.",
+        "handling": "Flagged; senior review on energy/tattva claims."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "The material elements are Kṛṣṇa's separated material energy (prakṛti); perceiving them as His energy is Kṛṣṇa consciousness, while Kṛṣṇa remains the distinct transcendent source.",
+    "notes": "Energy/source (śakti–śaktimān) distinction must be preserved; not Māyāvāda oneness."
+  },
+  "repair_log": [
+    {
+      "issue_type": "other",
+      "original_value": "speaker_turn authority_code P0B (as supplied in input turn T001)",
+      "corrected_value": "P0C on all emitted nodes",
+      "reason": "Manifest-level authority_profile for this Delhi interview (CONV / interview unit) is P0C (SRILA_PRABHUPADA_CONVERSATIONAL weight: conversational, cannot define siddhānta). Per the authority-inheritance rule, authority is inherited from the manifest; the per-turn P0B in the input was overridden to P0C for all claims, concepts, relationships, evidence and Prabhupāda turns. Quoted BG verses retain their own quoted-source authority P0A.",
+      "review_required": true
+    },
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-22T18:57:29"
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Authority normalized from input turn-level P0B to manifest-level P0C; see repair_log."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 12,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Input turn-level authority (P0B) differs from manifest authority (P0C); resolved to P0C and logged in repair_log — authority_metadata_status WARNING pending reviewer confirmation.",
+      "Input manifest bundled all speakers under a single Prabhupāda turn T001; reporter and Lalaji turns were separated for faithful attribution.",
+      "Segment ends mid-thought and continues into S02 (cross_segment_link emitted).",
+      "process_chains, stories_or_events, and answer_nodes are empty — see source_gap_report."
+    ]
+  },
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_711110_CONV_DELHI_S01_SVF_001",
+      "topic": "Kṛṣṇa-tattva / śakti-tattva (energy-source distinction)",
+      "detail": "Claims that Kṛṣṇa is the taste of water/sunlight (BG 7.8) and that the material elements are His energy (BG 7.4) touch Bhagavat-tattva and the śakti–śaktimān distinction; they must not be read as Māyāvāda identity.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "The target segment contains no ordered/causal/transformational sequence; the bhakti progression occurs later in the lecture (S05–S06), outside this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrative, incident, līlā reference or anecdote appears in this segment; the Lalaji aside is untranslated Hindi with no recoverable content.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "answer_nodes",
+      "layer_or_field": "answer_nodes",
+      "description": "has_audience_qa is false for this segment; Prabhupāda's responses are modeled as teaching claims rather than formal Answer nodes. Reporter doubts are captured as question_nodes/refuted_view.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "timestamps",
+      "description": "No timestamps supplied (timestamp_status PENDING_ALIGNMENT); transcript segment id used as alignment key. No confidence penalty applied.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "speaker_turns",
+      "description": "Reporter is unnamed in the transcript; one aside is untranslated Hindi (Lalaji).",
+      "impact": "low",
+      "action_required": "human_translation_or_naming_if_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input turn T001 carried authority_code P0B, but the manifest authority_profile for this Delhi interview unit is P0C (conversational). All emitted nodes use P0C per the authority-inheritance rule; quoted BG verses retain P0A quoted-source authority. See repair_log.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Kṛṣṇa-tattva / śakti-tattva content (BG 7.8, BG 7.4) — senior review advised to preserve the energy–source distinction and avoid Māyāvāda reading.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUDIENCE_SPEAKER_UNATTRIBUTED",
+      "detail": "The 'Reporter' turns are labelled but the individual reporter is unnamed; modeled as non-authoritative audience context.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Transcript contains [indistinct] reporter lines and an untranslated '[Hindi]' aside by Lalaji; content not extracted from these.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Segment ends mid-thought ('You are dealing with all these things.') and continues into S02; cross_segment_link_candidate emitted.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SPEAKER_TURN_MERGED",
+      "detail": "Input manifest supplied the whole segment as a single Prabhupāda turn (T001) including interleaved reporter lines; speakers were re-separated into Prabhupāda, Reporter (context) and Lalaji turns.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "process_chains, stories_or_events and answer_nodes are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Epistemology",
+    "Consciousness Studies",
+    "Bhakti Science",
+    "Preaching and Mission Layer",
+    "Scriptural Citation Layer"
+  ],
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority resolution P0B→P0C for this interview unit.",
+      "Verify BG 7.4 recited list (ahaṅkāra omitted in transcript) against canonical verse."
+    ],
+    "minor_improvements": [
+      "Obtain reporter name(s) and translation of the Lalaji Hindi aside if available.",
+      "Align timestamps once available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

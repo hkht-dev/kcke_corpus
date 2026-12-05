@@ -1,0 +1,4609 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "710223_CONV_GORAKPHUR_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "710223_CONV_GORAKPHUR_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "710223_CONV_GORAKPHUR.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_710223_CONV_GORAKPHUR_S01",
+    "lecture_id": "710223_CONV_GORAKPHUR",
+    "title": "Paṇḍal Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "710223_CONV_GORAKPHUR_S01",
+    "segment_index": 1,
+    "total_segments": 3,
+    "previous_segment_id": null,
+    "next_segment_id": "710223_CONV_GORAKPHUR_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 710223_CONV_GORAKPHUR_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 710223_CONV_GORAKPHUR_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "general_address",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 82,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Paṇḍal program, Gorakphur",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English address with Sanskrit verse fragments quoted in IAST within an English talk",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "public_address",
+    "date": "1971-02-23",
+    "place": "Gorakphur",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "LECTURE_710223_CONV_GORAKPHUR_S01",
+    "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, February 23rd 1971, segment S01",
+    "raw_text_ref": "710223_CONV_GORAKPHUR_S01 target segment text",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "710223_CONV_GORAKPHUR",
+    "lecture_title": "Paṇḍal Lecture",
+    "date_iso": "1971-02-23",
+    "location": "Gorakphur",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "710223_CONV_GORAKPHUR_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "This Kṛṣṇa consciousness movement is a self-purification movement... Anyone can join us.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "710223_CONV_GORAKPHUR_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This Kṛṣṇa consciousness movement is a self-purification movement... Anyone can join us.",
+        "source_text_reference": "710223_CONV_GORAKPHUR_S01 turn 1 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "710223_CONV_GORAKPHUR_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "710223_CONV_GORAKPHUR_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "This Kṛṣṇa consciousness movement is a self-purification movement. The method is vibration of transcendental sound... Abhinnatvāṁ nāma-nāminoḥ.",
+        "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710223_CONV_GORAKPHUR_S01_P007",
+        "paragraph_number": 7,
+        "paragraph_text_or_pointer": "So this Kṛṣṇa consciousness movement is being spread all over the world on the scientific basis of Vedic culture... Anyone can join us.",
+        "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 7",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "710223_CONV_GORAKPHUR_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Paṇḍal Lecture Gorakphur segment S01",
+      "work_id": "710223_CONV_GORAKPHUR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_node_id": "710223_CONV_GORAKPHUR",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity given explicitly in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710223_CONV_GORAKPHUR_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn S01 T001",
+      "work_id": "710223_CONV_GORAKPHUR",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_node_id": "710223_CONV_GORAKPHUR_S01_SEG",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 turn 1",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01 turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda monologue turn, clearly attributed.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This Kṛṣṇa consciousness movement is a self-purification movement. The method is vibration of transcendental sound.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "This Kṛṣṇa consciousness movement is a self-purification movement. The method is vibration of transcendental sound.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "summary": "Defines the KC movement as a self-purification movement whose method is transcendental sound vibration.",
+      "answers_questions": [
+        "What is the Kṛṣṇa consciousness movement and its method?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_001",
+        "710223_CONV_GORAKPHUR_S01_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710223_CONV_GORAKPHUR_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition with exact source reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This Hare Kṛṣṇa, this sound, is not material sound. It is descended from the spiritual world. Kṛṣṇa and Kṛṣṇa's name—not different. Abhinnatvāṁ nāma-nāminoḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "This Hare Kṛṣṇa, this sound, is not material sound. It is descended from the spiritual world. Kṛṣṇa and Kṛṣṇa's name—not different.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "summary": "The Hare Kṛṣṇa sound is transcendental, descended from the spiritual world; Kṛṣṇa and His name are non-different.",
+      "answers_questions": [
+        "Is the holy name different from Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_002",
+        "710223_CONV_GORAKPHUR_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_004",
+        "710223_CONV_GORAKPHUR_S01_REL_005",
+        "710223_CONV_GORAKPHUR_S01_REL_006",
+        "710223_CONV_GORAKPHUR_S01_REL_023"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and supported by a scriptural citation marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "As in this material world there is difference between the name and the substance—if you are thirsty... but in the spiritual world it is, being absolute, the name and the person whose name we are chanting, they are the same.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "As in this material world there is difference between the name and the substance—if you are thirsty, then if you simply chant 'water, water, water,' your thirst will not be quenched; but in the spiritual world, being absolute, the name and the person are the same.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 2",
+      "summary": "Contrasts material name/substance difference (water example) with the absolute identity of name and named in the spiritual world.",
+      "answers_questions": [
+        "Why is the spiritual name identical with the person named?"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Bhakti Science",
+        "Ontology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly stated analogy with explicit contrast.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Hare is addressing the spiritual energy of the Lord, and Kṛṣṇa is the Supreme Lord. So by being in touch with the Supreme Lord and His energy directly, we become purified.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Hare is addressing the spiritual energy of the Lord, and Kṛṣṇa is the Supreme Lord. By being in touch with the Supreme Lord and His energy directly, we become purified.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3",
+      "summary": "Explains that 'Hare' addresses the Lord's spiritual energy and 'Kṛṣṇa' the Supreme Lord; direct contact with both purifies the chanter.",
+      "answers_questions": [
+        "What do 'Hare' and 'Kṛṣṇa' address in the mantra?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_007",
+        "710223_CONV_GORAKPHUR_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated explanation of the mantra parts.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Exactly like if you take one iron rod, put into the fire, it becomes warmer, warmer, and at last it becomes red hot. When it is red hot, it is no longer iron; it is fire. Similarly, if you constantly become in touch with the Supreme Lord by chanting His holy name... then you become spiritually purified.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P004",
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Iron rod in fire becomes warmer, then red hot; when red hot it is no longer iron but fire. Similarly, constant contact with the Supreme Lord through His name spiritually purifies the chanter.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3-4",
+      "summary": "Iron-rod-in-fire analogy illustrating how constant chanting spiritually purifies/spiritualizes the living being.",
+      "answers_questions": [
+        "How does chanting the holy name purify a person?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_009"
+      ],
+      "process_chain_ids": [
+        "710223_CONV_GORAKPHUR_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated analogy; the 'no longer iron, it is fire' figure risks implying complete oneness with God and needs doctrinal qualification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And as soon as you are spiritually purified, then all misunderstandings of this material world immediately vanquished. That is called Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P004",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "As soon as you are spiritually purified, all misunderstandings of this material world are immediately vanquished. That is called Kṛṣṇa consciousness.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 4",
+      "summary": "Spiritual purification instantly removes material misunderstandings; that state is Kṛṣṇa consciousness.",
+      "answers_questions": [
+        "What is the result of spiritual purification?"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_012"
+      ],
+      "process_chain_ids": [
+        "710223_CONV_GORAKPHUR_S01_PC_002"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated causal consequence and definition.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Every living entity is conscious. The original consciousness is polluted by contamination of this material world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P005",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Every living entity is conscious. The original consciousness is polluted by contamination of this material world.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "summary": "Every living entity is conscious; its original consciousness is polluted by material contamination.",
+      "answers_questions": [
+        "What happens to the living entity's original consciousness in the material world?"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_014"
+      ],
+      "process_chain_ids": [
+        "710223_CONV_GORAKPHUR_S01_PC_002"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; touches jīva-tattva (consciousness of the living entity), hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like water, when it falls from the cloud directly, it is clear... but as soon as it touches the ground, it becomes muddy. Again, if you decant the muddy portion of the water, it becomes again clear. Similarly, our consciousness, being polluted by the three modes of material nature, we are thinking one another as enemy or friend.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P005",
+      "chunk_sequence_number": 8,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Rainwater is clear from the cloud but becomes muddy on touching the ground; decanting restores clarity. Similarly consciousness polluted by the three modes makes us see others as enemy or friend.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "summary": "Rainwater clear/muddy/decanted analogy for consciousness originally pure, polluted by the three modes, and re-purifiable.",
+      "answers_questions": [
+        "How is pure consciousness contaminated and restored?"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ontology",
+        "Psychology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_010",
+        "710223_CONV_GORAKPHUR_S01_REL_013"
+      ],
+      "process_chain_ids": [
+        "710223_CONV_GORAKPHUR_S01_PC_002"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly stated analogy with explicit application to consciousness.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But as soon as you come on the platform of Kṛṣṇa consciousness, you feel that 'We are one. The center is Kṛṣṇa.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P005",
+      "chunk_sequence_number": 9,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "On the platform of Kṛṣṇa consciousness, one feels 'We are one. The center is Kṛṣṇa.'",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "summary": "On the platform of Kṛṣṇa consciousness one feels unity with Kṛṣṇa as the center.",
+      "answers_questions": [
+        "What unity is realized in Kṛṣṇa consciousness?"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_010"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; 'We are one' is sensitive and must be read as unity centered on Kṛṣṇa, not impersonal oneness.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And Kṛṣṇa says in the Bhagavad-gītā, ahaṁ bīja-pradaḥ pitā. There are 8,400,000 species of life in different forms. The father, the seed-giving father, is Kṛṣṇa, or the Lord, the Supreme Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P006",
+      "chunk_sequence_number": 10,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Kṛṣṇa says in the Bhagavad-gītā, ahaṁ bīja-pradaḥ pitā. There are 8,400,000 species of life; the seed-giving father is Kṛṣṇa, the Supreme Lord.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "summary": "Cites Bg 14.4 to establish Kṛṣṇa as the seed-giving father of all 8,400,000 species.",
+      "answers_questions": [
+        "Who is the father of all species of life?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Anthropology of Life Forms",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_015",
+        "710223_CONV_GORAKPHUR_S01_REL_016",
+        "710223_CONV_GORAKPHUR_S01_REL_024"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit scriptural citation with reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_011",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "By misunderstanding, we are thinking that 'I am Indian; you are American,' or 'You are brāhmaṇa; I am śūdra,' or 'You are Hindu; I am Muslim.' These differences are only designation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P006",
+      "chunk_sequence_number": 11,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "By misunderstanding we think 'I am Indian, you American,' 'you brāhmaṇa, I śūdra,' 'you Hindu, I Muslim.' These differences are only designation.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "summary": "National, varṇa, and religious labels are mere designations arising from misunderstanding, not the real self.",
+      "answers_questions": [
+        "Are bodily/social labels the real identity?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Sociology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_012"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated refutation of designational identity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_012",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So as soon as we are freed from the designation—sarvopādhi-vinirmuktaṁ tat-paratvena nirmalam—when we become nirmalam, clear—clear consciousness and Kṛṣṇa consciousness is the same thing—then all our misunderstanding is vanquished immediately. Then we can understand what is God, what I am, what you are, what is our relationship.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P006",
+      "chunk_sequence_number": 12,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Freed from designation (sarvopādhi-vinirmuktaṁ tat-paratvena nirmalam), one becomes nirmala/clear; clear consciousness is the same as Kṛṣṇa consciousness, and one understands God, self, and mutual relationship.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "summary": "Cites Cc Madhya 19.170 to show that freedom from designation yields nirmala (clear) consciousness identical with Kṛṣṇa consciousness and right understanding of God, self, and relationship.",
+      "answers_questions": [
+        "What is the result of being freed from designations?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Consciousness Studies",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_013",
+        "710223_CONV_GORAKPHUR_S01_CL_014"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_018",
+        "710223_CONV_GORAKPHUR_S01_REL_019",
+        "710223_CONV_GORAKPHUR_S01_REL_020",
+        "710223_CONV_GORAKPHUR_S01_REL_025"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710223_CONV_GORAKPHUR_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit citation; equating 'clear consciousness' with Kṛṣṇa consciousness benefits from doctrinal review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710223_CONV_GORAKPHUR_S01_IC_013",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So this Kṛṣṇa consciousness movement is being spread all over the world on the scientific basis of Vedic culture... We invite everyone. There is no discrimination that 'You are such, you are such.' Anyone can join us.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "parent_ref": "710223_CONV_GORAKPHUR_S01_T001",
+      "parent_paragraph_id": "710223_CONV_GORAKPHUR_S01_P007",
+      "chunk_sequence_number": 13,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "The KC movement spreads worldwide on the scientific basis of Vedic culture; it has fifty branches, is now establishing branches in India, and invites everyone without discrimination.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 7",
+      "summary": "The movement spreads worldwide on the scientific basis of Vedic culture and invites everyone without discrimination.",
+      "answers_questions": [
+        "Who may join the Kṛṣṇa consciousness movement?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_015"
+      ],
+      "relationship_ids": [
+        "710223_CONV_GORAKPHUR_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710223_CONV_GORAKPHUR_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated preaching/invitation statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "710223_CONV_GORAKPHUR_S01_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "abhinnatvāṁ nāma-nāminoḥ",
+      "legacy_transliteration": null,
+      "base_form": "abhinnatva",
+      "english_gloss": "non-difference between the name and the named (the person)",
+      "grammar_note": "Phrase quoted from Cc Madhya 17.133 (Padma Purāṇa).",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "abhinnatva",
+        "nāma",
+        "nāmin"
+      ],
+      "related_concepts": [
+        "Concept_NonDifferenceOfNameAndNamed",
+        "Concept_HolyNameOfKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse phrase quoted in IAST within the transcript.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710223_CONV_GORAKPHUR_S01_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "bīja-pradaḥ pitā",
+      "legacy_transliteration": null,
+      "base_form": "bīja-prada",
+      "english_gloss": "the seed-giving father",
+      "grammar_note": "From Bg 14.4 (ahaṁ bīja-pradaḥ pitā).",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "bīja",
+        "prada",
+        "pitā"
+      ],
+      "related_concepts": [
+        "Concept_Krishna",
+        "Concept_SpeciesOfLife"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse phrase quoted in IAST within the transcript.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710223_CONV_GORAKPHUR_S01_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "nirmala",
+      "legacy_transliteration": null,
+      "base_form": "nirmala",
+      "english_gloss": "clear, pure, free from contamination",
+      "grammar_note": "From sarvopādhi-vinirmuktaṁ tat-paratvena nirmalam (Cc Madhya 19.170).",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_NirmalaConsciousness",
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted and glossed ('nirmalam, clear') in the transcript.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710223_CONV_GORAKPHUR_S01_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sarvopādhi-vinirmukta",
+      "legacy_transliteration": null,
+      "base_form": "upādhi",
+      "english_gloss": "free from all designations",
+      "grammar_note": "From Cc Madhya 19.170; upādhi = designation.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "sarva",
+        "upādhi",
+        "vinirmukta"
+      ],
+      "related_concepts": [
+        "Concept_MaterialDesignation"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Compound quoted in IAST within the transcript.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710223_CONV_GORAKPHUR_S01_SKT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brāhmaṇa",
+      "legacy_transliteration": null,
+      "base_form": "brāhmaṇa",
+      "english_gloss": "member of the priestly/intellectual varṇa (used here as a social designation)",
+      "grammar_note": "Spoken as an example of a bodily designation.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MaterialDesignation"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken verbatim in the transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710223_CONV_GORAKPHUR_S01_SKT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śūdra",
+      "legacy_transliteration": null,
+      "base_form": "śūdra",
+      "english_gloss": "member of the labourer varṇa (used here as a social designation)",
+      "grammar_note": "Spoken as an example of a bodily designation.",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MaterialDesignation"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken verbatim in the transcript.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa consciousness movement",
+      "type": "practice",
+      "aliases": [
+        "KC movement",
+        "Hare Kṛṣṇa movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "A self-purification movement whose method is the vibration of transcendental sound (chanting Hare Kṛṣṇa), spreading worldwide on the scientific basis of Vedic culture.",
+      "canonical_definition": "A self-purification movement based on chanting the transcendental holy name of Kṛṣṇa.",
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 1"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_001",
+        "710223_CONV_GORAKPHUR_S01_IC_013"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710223_CONV_GORAKPHUR_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement",
+        "Concept_HareKrishnaMovement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central, explicitly defined concept.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness (state)",
+      "type": "state",
+      "aliases": [
+        "clear consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The purified state of consciousness in which all material misunderstandings are vanquished; identical with nirmala (clear) consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 4"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_006",
+        "710223_CONV_GORAKPHUR_S01_IC_009",
+        "710223_CONV_GORAKPHUR_S01_IC_012"
+      ],
+      "related_sanskrit_terms": [
+        "710223_CONV_GORAKPHUR_S01_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "710223_CONV_GORAKPHUR_S01_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly described as the purified state and equated with clear consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TranscendentalSoundVibration",
+      "label": "Transcendental sound vibration",
+      "type": "practice",
+      "aliases": [
+        "chanting the holy name",
+        "Hare Kṛṣṇa sound"
+      ],
+      "sanskrit_labels": [],
+      "description": "The non-material sound, descended from the spiritual world, that is the method of the Kṛṣṇa consciousness movement.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 1"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_001",
+        "710223_CONV_GORAKPHUR_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710223_CONV_GORAKPHUR_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HolyNameChanting",
+        "Concept_TranscendentalSound"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly described as the method of the movement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HolyNameOfKrishna",
+      "label": "Holy name of Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "nāma",
+        "the name of God"
+      ],
+      "sanskrit_labels": [
+        "nāma"
+      ],
+      "description": "The transcendental name of the Lord, non-different from Kṛṣṇa Himself; 'Hare' addresses His spiritual energy and 'Kṛṣṇa' the Supreme Lord.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 1",
+        "710223_CONV_GORAKPHUR_S01 para 3"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_002",
+        "710223_CONV_GORAKPHUR_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "710223_CONV_GORAKPHUR_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_003",
+        "710223_CONV_GORAKPHUR_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HolyName",
+        "Concept_KrishnaNama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Nāma-tattva concept, directly expounded; sensitive, hence senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NonDifferenceOfNameAndNamed",
+      "label": "Non-difference of the name and the named",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "abhinnatvāṁ nāma-nāminoḥ"
+      ],
+      "sanskrit_labels": [
+        "abhinnatvāṁ nāma-nāminoḥ"
+      ],
+      "description": "The principle that, the Absolute being non-dual, the holy name and the person named are identical, unlike in the material world where name and substance differ.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 1-2"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_002",
+        "710223_CONV_GORAKPHUR_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "710223_CONV_GORAKPHUR_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_003",
+        "710223_CONV_GORAKPHUR_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NameNamedNonDifference"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Doctrinal name-tattva principle backed by citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualEnergyOfLord",
+      "label": "Spiritual energy of the Lord (Hare)",
+      "type": "theological_entity",
+      "aliases": [
+        "Harā",
+        "spiritual energy"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Lord's spiritual energy addressed by 'Hare' in the mantra; subordinate to and inseparable from the Supreme Lord.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 3"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualEnergy",
+        "Concept_Hara"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Śakti-tattva concept; sensitive, needs review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa, the Supreme Lord",
+      "type": "theological_entity",
+      "aliases": [
+        "the Supreme Lord",
+        "Bhagavān",
+        "Supreme Personality of Godhead"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, the seed-giving father of all species; addressed as 'Kṛṣṇa' in the mantra and non-different from His name.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 3",
+        "710223_CONV_GORAKPHUR_S01 para 6"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_002",
+        "710223_CONV_GORAKPHUR_S01_IC_004",
+        "710223_CONV_GORAKPHUR_S01_IC_010"
+      ],
+      "related_sanskrit_terms": [
+        "710223_CONV_GORAKPHUR_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_011"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Central theological entity; Kṛṣṇa-tattva is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualPurification",
+      "label": "Spiritual purification",
+      "type": "process",
+      "aliases": [
+        "self-purification"
+      ],
+      "sanskrit_labels": [],
+      "description": "The process by which, through constant contact with the Lord and His energy via the holy name, the living being becomes purified and freed from material designations.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 3-4"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_005",
+        "710223_CONV_GORAKPHUR_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "710223_CONV_GORAKPHUR_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "710223_CONV_GORAKPHUR_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Purification"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Process explicitly described in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Consciousness",
+      "label": "Consciousness of the living entity",
+      "type": "ontological_entity",
+      "aliases": [
+        "original consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The consciousness proper to every living entity, originally pure but polluted by material contamination and the three modes of nature.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 5"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_007",
+        "710223_CONV_GORAKPHUR_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "710223_CONV_GORAKPHUR_S01_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Consciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Touches jīva-tattva; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ThreeModesOfMaterialNature",
+      "label": "Three modes of material nature",
+      "type": "ontological_entity",
+      "aliases": [
+        "three guṇas",
+        "triguṇa"
+      ],
+      "sanskrit_labels": [
+        "guṇa"
+      ],
+      "description": "The three modes of material nature by which consciousness is polluted, producing dualistic enemy/friend perception.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 5"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ThreeModes",
+        "Concept_TriGuna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named as the polluting agent of consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialContamination",
+      "label": "Material contamination",
+      "type": "domain_concept",
+      "aliases": [
+        "contamination of the material world"
+      ],
+      "sanskrit_labels": [],
+      "description": "The contamination of the material world that pollutes the living entity's original pure consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 5"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialContamination"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as the pollutant of original consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialDesignation",
+      "label": "Material designation (upādhi)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "upādhi",
+        "bodily designation"
+      ],
+      "sanskrit_labels": [
+        "upādhi"
+      ],
+      "description": "Temporary bodily/social labels (national, varṇa, religious) mistaken for the real self; to be given up to attain nirmala consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 6"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_011",
+        "710223_CONV_GORAKPHUR_S01_IC_012"
+      ],
+      "related_sanskrit_terms": [
+        "710223_CONV_GORAKPHUR_S01_SKT_004",
+        "710223_CONV_GORAKPHUR_S01_SKT_005",
+        "710223_CONV_GORAKPHUR_S01_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_012"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710223_CONV_GORAKPHUR_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Sociology",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Upadhi",
+        "Concept_Designation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly discussed and glossed in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpeciesOfLife",
+      "label": "8,400,000 species of life",
+      "type": "domain_concept",
+      "aliases": [
+        "species of life",
+        "8,400,000 forms"
+      ],
+      "sanskrit_labels": [],
+      "description": "The 8,400,000 species of life in different forms, all of which have Kṛṣṇa as their seed-giving father.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 6"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_011"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpeciesOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated figure.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicCulture",
+      "label": "Vedic culture",
+      "type": "domain_concept",
+      "aliases": [
+        "Indian culture"
+      ],
+      "sanskrit_labels": [],
+      "description": "The scientific basis of Vedic culture on which the Kṛṣṇa consciousness movement is spread worldwide.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 7"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_013"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_015"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VedicCulture"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as the scientific basis of the movement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NirmalaConsciousness",
+      "label": "Nirmala (clear) consciousness",
+      "type": "state",
+      "aliases": [
+        "clear consciousness",
+        "nirmala"
+      ],
+      "sanskrit_labels": [
+        "nirmala"
+      ],
+      "description": "The clear, contamination-free consciousness attained upon freedom from designations; stated to be identical with Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710223_CONV_GORAKPHUR_S01 para 6"
+      ],
+      "source_occurrence_refs": [
+        "710223_CONV_GORAKPHUR_S01_IC_012"
+      ],
+      "related_sanskrit_terms": [
+        "710223_CONV_GORAKPHUR_S01_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_013"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NirmalaConsciousness",
+        "Concept_ClearConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly described and equated with Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This Kṛṣṇa consciousness movement is a self-purification movement. The method is vibration of transcendental sound.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement is a self-purification movement whose method is the vibration of transcendental sound.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This Hare Kṛṣṇa, this sound, is not material sound. It is descended from the spiritual world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "The Hare Kṛṣṇa sound is not material; it descends from the spiritual world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa and Kṛṣṇa's name—not different. Abhinnatvāṁ nāma-nāminoḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "Kṛṣṇa and His name are non-different, because for the Absolute the name and the person named are identical.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1-2",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and backed by citation; nāma-tattva is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "As in this material world there is difference between the name and the substance—if you are thirsty... chant 'water'... your thirst will not be quenched.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "In the material world the name differs from the substance (chanting 'water' does not quench thirst), unlike the spiritual world where name and person are identical.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 2",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_003"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Hare is addressing the spiritual energy of the Lord, and Kṛṣṇa is the Supreme Lord. So by being in touch with the Supreme Lord and His energy directly, we become purified.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "'Hare' addresses the spiritual energy of the Lord and 'Kṛṣṇa' is the Supreme Lord; chanting places one in direct touch with both and purifies.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; śakti-tattva is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Similarly, if you constantly become in touch with the Supreme Lord by chanting His holy name, which is not different from the Supreme Lord, then you become spiritually purified.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "Constant contact with the Supreme Lord through chanting His name (non-different from Him) makes one spiritually purified, as iron becomes fire.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3-4",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_005"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; the iron/fire figure needs doctrinal qualification against complete oneness.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And as soon as you are spiritually purified, then all misunderstandings of this material world immediately vanquished. That is called Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "Spiritual purification immediately vanquishes all material misunderstandings; this purified state is called Kṛṣṇa consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 4",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated causal consequence.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Every living entity is conscious. The original consciousness is polluted by contamination of this material world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "Every living entity is conscious, and its original consciousness is polluted by the contamination of the material world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_007",
+        "710223_CONV_GORAKPHUR_S01_IC_008"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Similarly, our consciousness, being polluted by the three modes of material nature, we are thinking one another as enemy or friend.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "Consciousness polluted by the three modes of material nature makes beings see one another as enemy or friend.",
+      "claim_type": "psychological",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_008"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But as soon as you come on the platform of Kṛṣṇa consciousness, you feel that 'We are one. The center is Kṛṣṇa.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "On the platform of Kṛṣṇa consciousness one feels unity with Kṛṣṇa as the center.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_009"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_010"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; 'We are one' must be read as unity centered on Kṛṣṇa, not impersonal monism.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_011",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "ahaṁ bīja-pradaḥ pitā... The father, the seed-giving father, is Kṛṣṇa, or the Lord, the Supreme Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "Kṛṣṇa, the Supreme Lord, is the seed-giving father of all 8,400,000 species of life (Bg 14.4).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_010"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_011"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and backed by scriptural citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_012",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "'I am Indian; you are American,' or 'You are brāhmaṇa; I am śūdra,' or 'You are Hindu; I am Muslim.' These differences are only designation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "National, varṇa, and religious distinctions (Indian/American, brāhmaṇa/śūdra, Hindu/Muslim) are only designations, not the real self.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_011"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_012"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated refutation of designational identity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_013",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So as soon as we are freed from the designation—sarvopādhi-vinirmuktaṁ tat-paratvena nirmalam—when we become nirmalam, clear—clear consciousness and Kṛṣṇa consciousness is the same thing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "When freed from all designations one becomes nirmala (clear); clear consciousness is identical with Kṛṣṇa consciousness (Cc Madhya 19.170).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_012"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_013"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and backed by citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_014",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then we can understand what is God, what I am, what you are, what is our relationship, and when we act accordingly, there is no controversy, no misunderstanding.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "Freed from designation one can understand God, oneself, others, and the mutual relationship; acting accordingly removes controversy and misunderstanding.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_012"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_014"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated consequence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710223_CONV_GORAKPHUR_S01_CL_015",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So this Kṛṣṇa consciousness movement is being spread all over the world on the scientific basis of Vedic culture... We invite everyone. There is no discrimination... Anyone can join us.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement spreads worldwide on the scientific basis of Vedic culture and invites everyone to join without discrimination.",
+      "claim_type": "application",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 7",
+      "basis_chunk_ids": [
+        "710223_CONV_GORAKPHUR_S01_IC_013"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_015"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated invitation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_CL_001",
+      "source_node_type": "claim_node",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_KrishnaConsciousnessMovement",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definition.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "concept_node",
+      "relationship_type": "BASED_ON",
+      "target_node_id": "Concept_VedicCulture",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 7",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_015"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated that the movement rests on the scientific basis of Vedic culture.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_TranscendentalSoundVibration",
+      "source_node_type": "concept_node",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SpiritualPurification",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3-4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting stated to produce purification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_HolyNameOfKrishna",
+      "source_node_type": "concept_node",
+      "relationship_type": "NON_DIFFERENT_FROM",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit nāma-tattva statement with citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_CIT_001",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_CL_003",
+      "target_node_type": "claim_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Citation explicitly cited to support the name-non-difference claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_CL_003",
+      "source_node_type": "claim_node",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_NonDifferenceOfNameAndNamed",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1-2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim articulates the principle concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_HolyNameOfKrishna",
+      "source_node_type": "concept_node",
+      "relationship_type": "ADDRESSES",
+      "target_node_id": "Concept_SpiritualEnergyOfLord",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "'Hare addresses the spiritual energy of the Lord.'",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "'Hare' portion of the mantra addresses the Lord's energy.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_SpiritualEnergyOfLord",
+      "source_node_type": "concept_node",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The Lord's energy is implied subordinate to the Supreme Lord; partly inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Energy (Hare) belongs to and is subordinate to Kṛṣṇa.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_ANALOGY_001",
+      "source_node_type": "analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_CL_006",
+      "target_node_type": "claim_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3-4",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Iron/fire analogy explicitly illustrates spiritual purification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_ANALOGY_002",
+      "source_node_type": "analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_CL_008",
+      "target_node_type": "claim_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Rainwater analogy explicitly illustrates pollution/repurification of consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_ANALOGY_003",
+      "source_node_type": "analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_CL_004",
+      "target_node_type": "claim_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Water-thirst example illustrates material name/substance difference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_SpiritualPurification",
+      "source_node_type": "concept_node",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Purification stated to yield Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_ThreeModesOfMaterialNature",
+      "source_node_type": "concept_node",
+      "relationship_type": "CONTAMINATES",
+      "target_node_id": "Concept_Consciousness",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_009"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Three modes stated to pollute consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_Consciousness",
+      "source_node_type": "concept_node",
+      "relationship_type": "POLLUTED_BY",
+      "target_node_id": "Concept_MaterialContamination",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Original consciousness stated to be polluted by material contamination.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_CIT_002",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_CL_011",
+      "target_node_type": "claim_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_011"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Bg 14.4 cited to support Kṛṣṇa as seed-giving father.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "concept_node",
+      "relationship_type": "FATHER_OF",
+      "target_node_id": "Concept_SpeciesOfLife",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_011"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa stated to be the seed-giving father of all species.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_CL_012",
+      "source_node_type": "claim_node",
+      "relationship_type": "REFUTES",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_REFUTEDVIEW_001",
+      "target_node_type": "refuted_view",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_012"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim refutes designational self-identity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_SpiritualPurification",
+      "source_node_type": "concept_node",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_MaterialDesignation",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_013"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Becoming nirmala means freedom from all designations.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_CIT_003",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_CL_013",
+      "target_node_type": "claim_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_013"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Cc Madhya 19.170 cited to support the nirmala claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "Concept_NirmalaConsciousness",
+      "source_node_type": "concept_node",
+      "relationship_type": "IDENTICAL_WITH",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_013"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "'Clear consciousness and Kṛṣṇa consciousness is the same thing.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_CL_001",
+      "target_node_type": "claim_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment given in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_CIT_001",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn quotes Cc Madhya 17.133 phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_CIT_002",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_011"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn quotes Bg 14.4 phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710223_CONV_GORAKPHUR_S01_CIT_003",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_013"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn quotes Cc Madhya 19.170 phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710223_CONV_GORAKPHUR_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "source_node_id": "710223_CONV_GORAKPHUR_S01_INS_001",
+      "source_node_type": "instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_TranscendentalSoundVibration",
+      "target_node_type": "concept_node",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3-4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710223_CONV_GORAKPHUR_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to chant prescribes the practice of transcendental sound vibration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "This Kṛṣṇa consciousness movement is a self-purification movement. The method is vibration of transcendental sound.",
+      "short_evidence_phrase": "self-purification movement; method is vibration of transcendental sound",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "This Hare Kṛṣṇa, this sound, is not material sound. It is descended from the spiritual world.",
+      "short_evidence_phrase": "sound is not material; descended from the spiritual world",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "canonical_source_reference": "Cc Madhya 17.133 quoted in Paṇḍal Lecture S01",
+      "raw_text_pointer": "Kṛṣṇa and Kṛṣṇa's name—not different. Abhinnatvāṁ nāma-nāminoḥ.",
+      "short_evidence_phrase": "abhinnatvāṁ nāma-nāminoḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Scriptural phrase quoted to support the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 2",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "if you are thirsty... if you simply chant 'water, water, water,' your thirst will not be quenched; you have to get the substance water.",
+      "short_evidence_phrase": "chanting 'water' does not quench thirst",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Analogical example given verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "Hare is addressing the spiritual energy of the Lord, and Kṛṣṇa is the Supreme Lord.",
+      "short_evidence_phrase": "Hare addresses the Lord's energy; Kṛṣṇa is the Supreme Lord",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement; śakti-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3-4",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "if you constantly become in touch with the Supreme Lord by chanting His holy name... then you become spiritually purified.",
+      "short_evidence_phrase": "constant chanting makes one spiritually purified",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Iron/fire analogy supports the purification claim; needs doctrinal qualification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 4",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "as soon as you are spiritually purified, then all misunderstandings of this material world immediately vanquished. That is called Kṛṣṇa consciousness.",
+      "short_evidence_phrase": "purification vanquishes misunderstandings = Kṛṣṇa consciousness",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "Every living entity is conscious. The original consciousness is polluted by contamination of this material world. Just like water... becomes muddy... decant... again clear.",
+      "short_evidence_phrase": "original consciousness polluted by material contamination (water/mud analogy)",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement with analogy; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "our consciousness, being polluted by the three modes of material nature, we are thinking one another as enemy or friend.",
+      "short_evidence_phrase": "three modes pollute consciousness → enemy/friend duality",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "as soon as you come on the platform of Kṛṣṇa consciousness, you feel that 'We are one. The center is Kṛṣṇa.'",
+      "short_evidence_phrase": "We are one; the center is Kṛṣṇa",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim; 'oneness' statement sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "canonical_source_reference": "Bg 14.4 quoted in Paṇḍal Lecture S01",
+      "raw_text_pointer": "ahaṁ bīja-pradaḥ pitā. There are 8,400,000 species of life... The father, the seed-giving father, is Kṛṣṇa.",
+      "short_evidence_phrase": "ahaṁ bīja-pradaḥ pitā; Kṛṣṇa is the seed-giving father",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Scriptural phrase quoted with reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "'I am Indian; you are American,'... 'You are brāhmaṇa; I am śūdra,'... 'You are Hindu; I am Muslim.' These differences are only designation.",
+      "short_evidence_phrase": "these differences are only designation",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "canonical_source_reference": "Cc Madhya 19.170 quoted in Paṇḍal Lecture S01",
+      "raw_text_pointer": "sarvopādhi-vinirmuktaṁ tat-paratvena nirmalam—when we become nirmalam, clear—clear consciousness and Kṛṣṇa consciousness is the same thing.",
+      "short_evidence_phrase": "sarvopādhi-vinirmuktaṁ tat-paratvena nirmalam",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Scriptural phrase quoted to support the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "Then we can understand what is God, what I am, what you are, what is our relationship... there is no controversy, no misunderstanding.",
+      "short_evidence_phrase": "understand God, self, relationship; no controversy",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710223_CONV_GORAKPHUR_S01_EV_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 7",
+      "canonical_source_reference": "Paṇḍal Lecture, Gorakphur, 1971-02-23, S01",
+      "raw_text_pointer": "this Kṛṣṇa consciousness movement is being spread all over the world on the scientific basis of Vedic culture... We invite everyone... Anyone can join us.",
+      "short_evidence_phrase": "spread worldwide on scientific basis of Vedic culture; everyone invited",
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "710223_CONV_GORAKPHUR_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "Cc Madhya 17.133",
+      "citation_text_or_pointer": "Abhinnatvāṁ nāma-nāminoḥ",
+      "quoted_text_as_appears": "Abhinnatvāṁ nāma-nāminoḥ",
+      "quoted_text_iast": "abhinnatvāṁ nāma-nāminoḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "there is non-difference between the name and the named",
+      "citation_marker_text": "[Cc. Madhya 17.133]",
+      "appears_in_paragraph_id": "710223_CONV_GORAKPHUR_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710223_CONV_GORAKPHUR_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_NonDifferenceOfNameAndNamed",
+        "Concept_HolyNameOfKrishna"
+      ],
+      "normalized_reference_candidate": "CC_Madhya_17_133",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (orig. Padma Purāṇa); Prabhupāda translation/purport",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "abhinnatvāṁ nāma-nāminoḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta Madhya-līlā 17.133",
+      "canonical_passage_candidate_id": "CC_Madhya_17_133",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly cited with reference; only a fragment of the verse is quoted.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710223_CONV_GORAKPHUR_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg 14.4",
+      "citation_text_or_pointer": "ahaṁ bīja-pradaḥ pitā",
+      "quoted_text_as_appears": "ahaṁ bīja-pradaḥ pitā",
+      "quoted_text_iast": "ahaṁ bīja-pradaḥ pitā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I am the seed-giving father",
+      "citation_marker_text": "[Bg. 14.4]",
+      "appears_in_paragraph_id": "710223_CONV_GORAKPHUR_S01_P006",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710223_CONV_GORAKPHUR_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_SpeciesOfLife"
+      ],
+      "normalized_reference_candidate": "BG_14_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (Bhagavad-gītā As It Is translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ahaṁ bīja-pradaḥ pitā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is 14.4",
+      "canonical_passage_candidate_id": "BG_14_4",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly cited with reference marker; only a fragment quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710223_CONV_GORAKPHUR_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "Cc Madhya 19.170",
+      "citation_text_or_pointer": "sarvopādhi-vinirmuktaṁ tat-paratvena nirmalam",
+      "quoted_text_as_appears": "sarvopādhi-vinirmuktaṁ tat-paratvena nirmalam",
+      "quoted_text_iast": "sarvopādhi-vinirmuktaṁ tat-paratvena nirmalam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "free from all designations and purified by being situated in relation to the Supreme",
+      "citation_marker_text": "[Cc. Madhya 19.170]",
+      "appears_in_paragraph_id": "710223_CONV_GORAKPHUR_S01_P006",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710223_CONV_GORAKPHUR_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_013"
+      ],
+      "related_concept_ids": [
+        "Concept_NirmalaConsciousness",
+        "Concept_MaterialDesignation"
+      ],
+      "normalized_reference_candidate": "CC_Madhya_19_170",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (orig. Nārada-pañcarātra); Prabhupāda translation/purport",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sarvopādhi-vinirmuktaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta Madhya-līlā 19.170",
+      "canonical_passage_candidate_id": "CC_Madhya_19_170",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 82,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly cited with reference marker; only a fragment quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "710223_CONV_GORAKPHUR_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Iron rod becoming fire",
+      "source_domain": "metallurgy / fire",
+      "target_domain": "spiritual purification by chanting",
+      "analogy_summary": "An iron rod placed in fire becomes progressively warmer and finally red hot, at which point it acts as fire; similarly, constant contact with the Supreme Lord through His holy name spiritually purifies/spiritualizes the chanter.",
+      "illustrates_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualPurification",
+        "Concept_TranscendentalSoundVibration"
+      ],
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3-4",
+      "limitations": "The figure 'no longer iron, it is fire' expresses qualitative transformation of behaviour, not that the living entity literally becomes God; the jīva remains eternally distinct from Kṛṣṇa and does not merge into Him. Must not be read as support for complete oneness/Māyāvāda.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy stated verbatim; carries oneness-risk requiring limitation.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "710223_CONV_GORAKPHUR_S01_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Rainwater clear, muddy, and decanted",
+      "source_domain": "water / rainfall",
+      "target_domain": "consciousness pollution and purification",
+      "analogy_summary": "Rainwater falling from the cloud is clear but becomes muddy on touching the ground, and decanting restores its clarity; similarly the living entity's originally pure consciousness is muddied by the three modes of material nature and can be repurified.",
+      "illustrates_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Consciousness",
+        "Concept_MaterialContamination",
+        "Concept_ThreeModesOfMaterialNature"
+      ],
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+      "limitations": "Illustrates reversibility of contamination; does not imply consciousness is a material substance like water.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy stated verbatim with explicit application.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "710223_CONV_GORAKPHUR_S01_ANALOGY_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Chanting 'water' does not quench thirst",
+      "source_domain": "thirst / drinking water",
+      "target_domain": "material name vs. substance",
+      "analogy_summary": "In the material world merely chanting 'water' does not quench thirst because the name and the substance differ; this contrasts with the spiritual world where the name and the person named are identical.",
+      "illustrates_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_NonDifferenceOfNameAndNamed",
+        "Concept_HolyNameOfKrishna"
+      ],
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 2",
+      "limitations": "The contrast is the point: the material difference of name and substance does NOT apply to the transcendental name; the analogy marks the disanalogy with the holy name.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy/contrast stated verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "710223_CONV_GORAKPHUR_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Designational identity is one's real self",
+      "view_summary": "The view that one's real identity is a bodily/social designation such as nationality (Indian/American), varṇa (brāhmaṇa/śūdra), or religion (Hindu/Muslim).",
+      "who_or_what_holds_view": "Conditioned souls in material (designational) consciousness",
+      "refuted_by_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_012"
+      ],
+      "corrected_view_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_013",
+        "710223_CONV_GORAKPHUR_S01_CL_014"
+      ],
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "refutation_reason": "Such distinctions are 'only designation' arising from misunderstanding; the real self is realized upon becoming nirmala (free of designations), where clear consciousness equals Kṛṣṇa consciousness.",
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly identified and corrected in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "710223_CONV_GORAKPHUR_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Iron rod becoming fire in the fire",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3-4",
+      "central_claim_id": "710223_CONV_GORAKPHUR_S01_CL_006",
+      "related_concept_ids": [
+        "Concept_SpiritualPurification"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "710223_CONV_GORAKPHUR_S01_PC_001_STEP_001",
+          "step_label": "iron rod placed in fire",
+          "step_description": "An iron rod is put into the fire.",
+          "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3",
+          "related_concept_ids": [],
+          "leads_to_step_id": "710223_CONV_GORAKPHUR_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "710223_CONV_GORAKPHUR_S01_PC_001_STEP_002",
+          "step_label": "becomes warmer",
+          "step_description": "The rod becomes warmer and warmer.",
+          "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3",
+          "related_concept_ids": [],
+          "leads_to_step_id": "710223_CONV_GORAKPHUR_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "710223_CONV_GORAKPHUR_S01_PC_001_STEP_003",
+          "step_label": "becomes red hot",
+          "step_description": "At last the rod becomes red hot.",
+          "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3-4",
+          "related_concept_ids": [],
+          "leads_to_step_id": "710223_CONV_GORAKPHUR_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "710223_CONV_GORAKPHUR_S01_PC_001_STEP_004",
+          "step_label": "acts as fire",
+          "step_description": "When red hot it is no longer iron; it acts as fire.",
+          "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 4",
+          "related_concept_ids": [],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence stated verbatim; serves the purification analogy with oneness-risk.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "710223_CONV_GORAKPHUR_S01_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Purification of consciousness through chanting",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 4-6",
+      "central_claim_id": "710223_CONV_GORAKPHUR_S01_CL_007",
+      "related_concept_ids": [
+        "Concept_Consciousness",
+        "Concept_SpiritualPurification",
+        "Concept_KrishnaConsciousness"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "710223_CONV_GORAKPHUR_S01_PC_002_STEP_001",
+          "step_label": "original consciousness polluted",
+          "step_description": "The living entity's originally pure consciousness is polluted by material contamination and the three modes.",
+          "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 5",
+          "related_concept_ids": [
+            "Concept_Consciousness",
+            "Concept_ThreeModesOfMaterialNature"
+          ],
+          "leads_to_step_id": "710223_CONV_GORAKPHUR_S01_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "710223_CONV_GORAKPHUR_S01_PC_002_STEP_002",
+          "step_label": "contact with the Lord through the holy name",
+          "step_description": "By constantly chanting the holy name one is placed in direct touch with the Supreme Lord and His energy.",
+          "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 3-4",
+          "related_concept_ids": [
+            "Concept_TranscendentalSoundVibration"
+          ],
+          "leads_to_step_id": "710223_CONV_GORAKPHUR_S01_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "710223_CONV_GORAKPHUR_S01_PC_002_STEP_003",
+          "step_label": "spiritual purification / becoming nirmala",
+          "step_description": "One becomes spiritually purified, freed from designations (nirmala).",
+          "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 4, 6",
+          "related_concept_ids": [
+            "Concept_SpiritualPurification",
+            "Concept_NirmalaConsciousness"
+          ],
+          "leads_to_step_id": "710223_CONV_GORAKPHUR_S01_PC_002_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "710223_CONV_GORAKPHUR_S01_PC_002_STEP_004",
+          "step_label": "misunderstandings vanquished = Kṛṣṇa consciousness",
+          "step_description": "All material misunderstandings are immediately vanquished; this is Kṛṣṇa consciousness, with right understanding of God, self, and relationship.",
+          "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 4, 6",
+          "related_concept_ids": [
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence assembled from several explicit statements across the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "710223_CONV_GORAKPHUR_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant the transcendental holy name Hare Kṛṣṇa to be placed in direct touch with the Supreme Lord and His energy and thereby become spiritually purified.",
+      "basis_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_006",
+        "710223_CONV_GORAKPHUR_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_TranscendentalSoundVibration",
+        "Concept_SpiritualPurification"
+      ],
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 1, 3-4",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "sādhana"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical conclusion of the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710223_CONV_GORAKPHUR_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Become free from material designations (national, varṇa, religious labels) so as to attain nirmala (clear) consciousness, which is Kṛṣṇa consciousness, and rightly understand God, self, and relationship.",
+      "basis_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_013",
+        "710223_CONV_GORAKPHUR_S01_CL_014"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialDesignation",
+        "Concept_NirmalaConsciousness"
+      ],
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 6",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical conclusion drawn from the designation teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710223_CONV_GORAKPHUR_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710223_CONV_GORAKPHUR_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "application",
+      "instruction": "Everyone is invited to join the Kṛṣṇa consciousness movement without any discrimination of nationality, caste, or religion.",
+      "basis_claim_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_015"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "source_text_reference": "710223_CONV_GORAKPHUR_S01 para 7",
+      "application_domains": [
+        "preaching_content",
+        "outreach"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit preaching invitation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Bhakti Science",
+    "Theology / Bhagavat-tattva",
+    "Consciousness Studies",
+    "Ontology",
+    "Jīva-tattva",
+    "Epistemology",
+    "Psychology",
+    "Philology and Sanskrit Semantics",
+    "Anthropology of Life Forms",
+    "Preaching and Mission Layer",
+    "Sociology",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "710223_CONV_GORAKPHUR_S01_SVF_001",
+      "topic": "nāma-tattva (identity of the holy name and Kṛṣṇa)",
+      "related_node_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_003",
+        "Concept_NonDifferenceOfNameAndNamed",
+        "Concept_HolyNameOfKrishna"
+      ],
+      "reason": "Sensitive name-tattva doctrine; requires senior review for accurate presentation.",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "710223_CONV_GORAKPHUR_S01_SVF_002",
+      "topic": "oneness / jīva-tattva (iron-fire analogy and 'We are one')",
+      "related_node_ids": [
+        "710223_CONV_GORAKPHUR_S01_ANALOGY_001",
+        "710223_CONV_GORAKPHUR_S01_CL_006",
+        "710223_CONV_GORAKPHUR_S01_CL_010"
+      ],
+      "reason": "The 'no longer iron, it is fire' figure and 'We are one' statement must be guarded against Māyāvāda (impersonal oneness / loss of individuality) reading.",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "710223_CONV_GORAKPHUR_S01_SVF_003",
+      "topic": "śakti-tattva (Hare = spiritual energy of the Lord)",
+      "related_node_ids": [
+        "710223_CONV_GORAKPHUR_S01_CL_005",
+        "Concept_SpiritualEnergyOfLord"
+      ],
+      "reason": "Energy-energetic relationship is doctrinally sensitive.",
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "The target segment contains analogies and doctrinal teaching but no narrative story, incident, episode, or līlā; the movement's worldwide spread is descriptive, not a narrated event.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "has_audience_qa is false; this segment is a continuous Prabhupāda monologue with no audience question/answer turns.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Segment ids and paragraph pointers preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets within the lecture file were not provided in the manifest; paragraph ids used as pointers.",
+      "impact": "low",
+      "action_required": "backfill_char_offsets"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment expounds nāma-tattva, śakti-tattva, jīva-tattva (consciousness), and uses an iron-fire oneness figure plus 'We are one'; all flagged senior_review_required to guard against Māyāvāda misreading.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Authority discrepancy: the lecture metadata/manifest sets authority_code P0C (conversational, can_define_siddhanta false) for this CONV unit, while the per-segment speaker_turn block gave P0B. Per the inheritance rule, P0C was applied to all emitted nodes. Human review should confirm the correct tier for this pandal/public-address unit.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "'When it is red hot, it is no longer iron; it is fire' and 'We are one' could be misread as impersonal oneness; recorded with limitations and refutation guard.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs NON_DIFFERENT_FROM, ADDRESSES, CONTAMINATES, POLLUTED_BY, REMOVES, FATHER_OF, BASED_ON, IDENTICAL_WITH used; direction validated but these are proposed for registry normalization.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The invitation 'Anyone can join us' continues directly into segment S02 ('And the joining method is very simple'); recorded as a cross_segment_link_candidate rather than extracting S02.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship verbs require registry normalization.",
+      "Authority tier discrepancy (manifest P0C vs speaker-turn P0B) resolved to P0C pending human confirmation.",
+      "Sensitive tattva topics flagged for senior review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "710223_CONV_GORAKPHUR_S01_XSEG_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "710223_CONV_GORAKPHUR_S01_CL_015",
+      "to_segment_id": "710223_CONV_GORAKPHUR_S02",
+      "to_reference_hint": "S02 opening: 'And the joining method is very simple...'",
+      "evidence_span_or_pointer": "710223_CONV_GORAKPHUR_S01 para 7 'Anyone can join us.' continues into S02 'And the joining method is very simple.'",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct textual continuation of the invitation into the next segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "710223_CONV_GORAKPHUR_S01_XSEG_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_KrishnaConsciousnessMovement",
+      "to_segment_id": "710223_CONV_GORAKPHUR_S03",
+      "to_reference_hint": "S03 discusses branches/centers and temple establishment (fifty branches theme continued).",
+      "evidence_span_or_pointer": "710223_CONV_GORAKPHUR_S01 para 7 'We have got fifty branches all over the world' is elaborated in S02/S03 (centers in India, rents, temples).",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same organisational theme is developed in later segments.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domain, node, relationship, or chunk/claim type found; all content maps to existing registry categories (nāma-tattva, śakti-tattva, consciousness purification, designation, preaching).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "710223_CONV_GORAKPHUR_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-local objects use the 710223_CONV_GORAKPHUR_S01_ prefix; concept nodes use canonical global Concept_ IDs as prescribed by the global concept registry rule (P0.5)."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "710223_CONV_GORAKPHUR_S01_REL_008 (SpiritualEnergyOfLord SUBORDINATE_TO Krishna is partly inferred)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "When it is red hot, it is no longer iron; it is fire",
+      "We are one. The center is Kṛṣṇa",
+      "clear consciousness and Kṛṣṇa consciousness is the same thing"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the iron-fire figure as qualitative spiritualization (the jīva acts in Kṛṣṇa's interest) without merging into or becoming God; present 'We are one' as unity of purpose centered on Kṛṣṇa, not impersonal monism.",
+    "notes": "Statements are authentic and faithfully recorded; flags govern downstream doctrinal use, not fidelity."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm correct authority tier (P0C vs P0B) for this CONV pandal-address unit.",
+      "Normalize non-standard relationship verbs against the registry."
+    ],
+    "minor_improvements": [
+      "Backfill timestamps and char offsets when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

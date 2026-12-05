@@ -1,0 +1,3306 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "710703_CONV_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "710703_CONV_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "710703_IN_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_710703_CONV_LOS_ANGELES_S01",
+    "lecture_id": "710703_IN_LOS_ANGELES",
+    "title": "Initiation Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "710703_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 3,
+    "previous_segment_id": null,
+    "next_segment_id": "710703_CONV_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 710703_CONV_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 710703_CONV_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "event_or_ceremony_lecture",
+    "lecture_occasion_name": "initiation",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "Bs_5_1",
+      "Vedanta_sutra_1_1_1"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 85,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "initiation",
+      "occasion_name": "initiation",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with Sanskrit verses (Brahma-saṁhitā, Vedānta-sūtra) quoted within.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1971-07-03",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "710703_IN_LOS_ANGELES / segment S01",
+    "canonical_source_reference": "Initiation Lecture, Los Angeles, July 3, 1971 — segment 1",
+    "raw_text_ref": "710703_CONV_LOS_ANGELES_S01 transcript",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "710703_IN_LOS_ANGELES",
+    "lecture_title": "Initiation Lecture",
+    "date_iso": "1971-07-03",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "710703_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Govindam ādi-puruṣaṁ tam ahaṁ bhajāmi. Ādi means beginning ... But still she gives one chance: the human form of life. In this form of life you can get out from these clutches, from this repetition of birth and life..., birth and death. So now if you like you can get out.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "ceremony_blessing",
+    "target_segment_basis_refs": [
+      "Bs_5_1",
+      "Vedanta_sutra_1_1_1"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "710703_CONV_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Govindam ādi-puruṣaṁ tam ahaṁ bhajāmi. Ādi means beginning ... the whole monologue of segment S01 ending 'So now if you like you can get out.'",
+        "source_text_reference": "710703_CONV_LOS_ANGELES_S01, Prabhupāda turn",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "710703_CONV_LOS_ANGELES_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "710703_CONV_LOS_ANGELES_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Govindam ādi-puruṣaṁ ... He is not imperson.",
+        "source_text_reference": "S01 paragraph 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710703_CONV_LOS_ANGELES_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Govindam ādi-puruṣaṁ. How the beginning can be impersonal? ... where the beginning was imperson?",
+        "source_text_reference": "S01 paragraph 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710703_CONV_LOS_ANGELES_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Is there any history? ... people are gliding so low.",
+        "source_text_reference": "S01 paragraph 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710703_CONV_LOS_ANGELES_S01_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "Just like Nārada Muni ... You have lost all your sense; you are naked.",
+        "source_text_reference": "S01 paragraph 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710703_CONV_LOS_ANGELES_S01_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "All right, he'll stand as a tree ... That is human civilization.",
+        "source_text_reference": "S01 paragraph 5",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710703_CONV_LOS_ANGELES_S01_P006",
+        "paragraph_number": 6,
+        "paragraph_text_or_pointer": "So because they are degrading to the animal life ... So now if you like you can get out.",
+        "source_text_reference": "S01 paragraph 6",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "710703_CONV_LOS_ANGELES_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Initiation Lecture — segment 1",
+      "work_id": "710703_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "710703_IN_LOS_ANGELES",
+      "source_text_reference": "710703_CONV_LOS_ANGELES_S01",
+      "canonical_source_reference": "Initiation Lecture, Los Angeles, July 3, 1971 — segment 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries are explicit in the input markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710703_CONV_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (S01)",
+      "work_id": "710703_IN_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "710703_CONV_LOS_ANGELES_S01_SEG",
+      "source_text_reference": "710703_CONV_LOS_ANGELES_S01 Prabhupāda turn",
+      "canonical_source_reference": "Initiation Lecture, Los Angeles, July 3, 1971 — segment 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment is a single Prabhupāda monologue; the input's garbled speaker label is a mis-split artifact, corrected to Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "710703_CONV_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Ādi means beginning. Everything has got a beginning. In the Vedānta-sūtra, the Absolute Truth is described as the beginning of everything—substance—and then different categories. So that origin, original source of everything, Absolute Truth, He is puruṣaṁ. Puruṣaṁ means person. He is not imperson.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "710703_CONV_LOS_ANGELES_S01_P001",
+      "parent_paragraph_id": "710703_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Ādi means beginning; the Absolute Truth is the original source of everything and is a person (puruṣa), not impersonal.",
+      "source_text_reference": "S01 paragraph 1",
+      "summary": "The Absolute Truth (Govinda) is the original source of everything and is personal, not impersonal.",
+      "answers_questions": [
+        "What is the Absolute Truth and is it personal or impersonal?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_001",
+        "710703_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "710703_CONV_LOS_ANGELES_S01_REL_002",
+        "710703_CONV_LOS_ANGELES_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in the segment with a quoted verse basis.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710703_CONV_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "How the beginning can be impersonal? ... you are a person, your father is a person, his father is also person ... is there any instance that the beginning was impersonal?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "710703_CONV_LOS_ANGELES_S01_P002",
+      "parent_paragraph_id": "710703_CONV_LOS_ANGELES_S01_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Argument from family lineage: since every member of a lineage is a person, the original source/father cannot be impersonal.",
+      "source_text_reference": "S01 paragraphs 2–3",
+      "summary": "Reasoned argument that the origin of everything must be a person, since no family lineage begins with an impersonal ancestor.",
+      "answers_questions": [
+        "Why must the origin of everything be a person?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "710703_CONV_LOS_ANGELES_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Argument is explicit; it is an analogical reasoning move presented rhetorically.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710703_CONV_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Athāto brahma jijñāsā: now this human form of life is meant for inquiring about the Absolute Truth. Not driving down to animal life, as it is now, it has become a fashion to become animal ... people are gliding so low.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "710703_CONV_LOS_ANGELES_S01_P003",
+      "parent_paragraph_id": "710703_CONV_LOS_ANGELES_S01_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "The human form of life is meant for inquiring about the Absolute Truth (athāto brahma jijñāsā), not for degrading to animal life.",
+      "source_text_reference": "S01 paragraph 3",
+      "summary": "Human life is meant for inquiry into the Absolute Truth; modern society is instead degrading toward animal life.",
+      "answers_questions": [
+        "What is the purpose of the human form of life?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Consciousness Studies",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_004",
+        "710703_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "710703_CONV_LOS_ANGELES_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710703_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with scriptural citation (Vedānta-sūtra 1.1.1).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710703_CONV_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like Nārada Muni ... the boys of Kuvera ... they remained naked ... he became angry ... he'll stand as a tree, naked for so many years, cursed. That is yamala-arjuna ... they had the opportunity to see Kṛṣṇa eye to eye. The saintly curse is also benediction.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "710703_CONV_LOS_ANGELES_S01_P004",
+      "parent_paragraph_id": "710703_CONV_LOS_ANGELES_S01_P004",
+      "chunk_sequence_number": 4,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "The yamala-arjuna narrative: Nārada Muni curses the drunken, naked sons of Kuvera to become twin trees, which becomes a benediction because they later see Kṛṣṇa.",
+      "source_text_reference": "S01 paragraphs 4–5",
+      "summary": "Nārada Muni's curse of Kuvera's sons (yamala-arjuna) illustrates that a saintly curse is also a benediction.",
+      "answers_questions": [
+        "Why is a saint's curse considered a benediction?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "710703_CONV_LOS_ANGELES_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "710703_CONV_LOS_ANGELES_S01_STORY_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Story narrated explicitly; teaching point stated clearly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710703_CONV_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "to become naked means the trees are naked, the animals are naked—does it mean the human being should be naked? ... Naked…, to remain naked is animal life. A human being must be well dressed. That is human civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "710703_CONV_LOS_ANGELES_S01_P005",
+      "parent_paragraph_id": "710703_CONV_LOS_ANGELES_S01_P005",
+      "chunk_sequence_number": 5,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "To remain naked is animal life; a human being must be well dressed — that is human civilization.",
+      "source_text_reference": "S01 paragraph 5",
+      "summary": "Remaining naked is the condition of animals; dressing properly distinguishes human civilization.",
+      "answers_questions": [
+        "What distinguishes human civilization from animal life regarding dress?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "710703_CONV_LOS_ANGELES_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710703_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as a cultural/practical point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710703_CONV_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So because they are degrading to the animal life, they cannot understand what is the Absolute Truth ... Therefore their brain cannot accommodate all these things, understanding the Absolute Truth.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "710703_CONV_LOS_ANGELES_S01_P006",
+      "parent_paragraph_id": "710703_CONV_LOS_ANGELES_S01_P006",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "Because people degrade to animal life, their brain cannot accommodate understanding of the Absolute Truth.",
+      "source_text_reference": "S01 paragraph 6",
+      "summary": "Degradation to animal life renders a person incapable of understanding the Absolute Truth.",
+      "answers_questions": [
+        "Why can degraded people not understand the Absolute Truth?"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "710703_CONV_LOS_ANGELES_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Causal claim directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710703_CONV_LOS_ANGELES_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Nature, by the evolutionary process, nature gives one chance ... material energy is catching you very tightly; she does not allow you to go away. But still she gives one chance: the human form of life. In this form of life you can get out from these clutches, from this repetition of birth and life..., birth and death. So now if you like you can get out.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "710703_CONV_LOS_ANGELES_S01_P006",
+      "parent_paragraph_id": "710703_CONV_LOS_ANGELES_S01_P006",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Material nature binds the living entity tightly but gives one chance — the human form of life — to get out of the repetition of birth and death.",
+      "source_text_reference": "S01 paragraph 6",
+      "summary": "Material nature gives the living entity one chance through the human form of life to escape repeated birth and death.",
+      "answers_questions": [
+        "What opportunity does the human form of life give?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology",
+        "Eschatology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "710703_CONV_LOS_ANGELES_S01_REL_009",
+        "710703_CONV_LOS_ANGELES_S01_REL_010"
+      ],
+      "process_chain_ids": [
+        "710703_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "710703_CONV_LOS_ANGELES_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated teaching on human form of life as a chance for liberation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "710703_CONV_LOS_ANGELES_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ādi",
+      "legacy_transliteration": null,
+      "base_form": "ādi",
+      "english_gloss": "beginning; original",
+      "grammar_note": "Prabhupāda glosses ādi as 'beginning' and 'original'.",
+      "source_text_reference": "S01 paragraph 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AdiPurusha",
+        "Concept_AbsoluteTruth"
+      ],
+      "related_sanskrit_terms": [
+        "710703_CONV_LOS_ANGELES_S01_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term and gloss explicitly stated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710703_CONV_LOS_ANGELES_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "puruṣa",
+      "legacy_transliteration": null,
+      "base_form": "puruṣa",
+      "english_gloss": "person",
+      "grammar_note": "Prabhupāda glosses puruṣa as 'person'.",
+      "source_text_reference": "S01 paragraph 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AdiPurusha",
+        "Concept_PersonalGod"
+      ],
+      "related_sanskrit_terms": [
+        "710703_CONV_LOS_ANGELES_S01_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term and gloss explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710703_CONV_LOS_ANGELES_S01_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "ādi-puruṣa",
+      "legacy_transliteration": null,
+      "base_form": "ādi-puruṣa",
+      "english_gloss": "the original person",
+      "grammar_note": "Compound of ādi (original/beginning) + puruṣa (person); Prabhupāda applies it to Govinda/Kṛṣṇa.",
+      "source_text_reference": "S01 paragraphs 1–2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "710703_CONV_LOS_ANGELES_S01_ST_001",
+        "710703_CONV_LOS_ANGELES_S01_ST_002"
+      ],
+      "related_concepts": [
+        "Concept_AdiPurusha",
+        "Concept_SupremeLordKrishna"
+      ],
+      "related_sanskrit_terms": [
+        "710703_CONV_LOS_ANGELES_S01_ST_001",
+        "710703_CONV_LOS_ANGELES_S01_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Compound used repeatedly and glossed in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710703_CONV_LOS_ANGELES_S01_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yamala-arjuna",
+      "legacy_transliteration": null,
+      "base_form": "yamala-arjuna",
+      "english_gloss": "twin arjuna trees",
+      "grammar_note": "Prabhupāda glosses yamala as 'twin' and arjuna as a type of tree.",
+      "source_text_reference": "S01 paragraph 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_YamalaArjuna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term and gloss explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710703_CONV_LOS_ANGELES_S01_ST_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahma jijñāsā",
+      "legacy_transliteration": null,
+      "base_form": "brahma-jijñāsā",
+      "english_gloss": "inquiry into the Absolute Truth / Brahman",
+      "grammar_note": "From Vedānta-sūtra 1.1.1 'athāto brahma jijñāsā'.",
+      "source_text_reference": "S01 paragraph 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BrahmaJijnasa",
+        "Concept_AbsoluteTruth"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted aphorism translated in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_AbsoluteTruth",
+      "label": "Absolute Truth",
+      "type": "theological_entity",
+      "aliases": [
+        "Brahman",
+        "Absolute"
+      ],
+      "sanskrit_labels": [],
+      "description": "The original source of everything, described in Vedānta-sūtra as the beginning of all substance and categories.",
+      "canonical_definition": "The original source and beginning of everything, ultimately personal (Govinda).",
+      "definition_source_refs": [
+        "S01 paragraph 1"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_001",
+        "710703_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "710703_CONV_LOS_ANGELES_S01_ST_005"
+      ],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AbsoluteTruth",
+        "Concept_Brahman"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept defined in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AdiPurusha",
+      "label": "Original Person (ādi-puruṣa)",
+      "type": "theological_entity",
+      "aliases": [
+        "Original Person",
+        "Govinda"
+      ],
+      "sanskrit_labels": [
+        "ādi-puruṣa"
+      ],
+      "description": "The original, beginningless person who is the source of all; identified with Govinda/Kṛṣṇa.",
+      "canonical_definition": "The beginningless original person (ādi-puruṣa) who has no father and is the source of everything.",
+      "definition_source_refs": [
+        "S01 paragraphs 1–2"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_001",
+        "710703_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "710703_CONV_LOS_ANGELES_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AdiPurusha",
+        "Concept_Govinda"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept central to the segment and quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLordKrishna",
+      "label": "Govinda / Kṛṣṇa (Supreme Lord)",
+      "type": "theological_entity",
+      "aliases": [
+        "Govinda",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "govinda"
+      ],
+      "description": "The Supreme Personality of Godhead, the original person worshipped as Govinda.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 1"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "710703_CONV_LOS_ANGELES_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_Govinda"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva is sensitive; concept named in quoted verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PersonalGod",
+      "label": "Personalism (God as person)",
+      "type": "theological_entity",
+      "aliases": [
+        "God is person"
+      ],
+      "sanskrit_labels": [],
+      "description": "The doctrine that the Supreme / origin of everything is a person, not impersonal.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 1"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_001",
+        "710703_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "710703_CONV_LOS_ANGELES_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_002",
+        "710703_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Personalism"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Personalism vs impersonalism is doctrinally sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanFormOfLife",
+      "label": "Human form of life",
+      "type": "ontological_entity",
+      "aliases": [
+        "human life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The human body/form, given by nature as one chance to inquire about the Absolute Truth and escape repeated birth and death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraphs 3, 6"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_003",
+        "710703_CONV_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_004",
+        "710703_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "710703_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "710703_CONV_LOS_ANGELES_S01_INS_001",
+        "710703_CONV_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanFormOfLife"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central recurring concept in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BrahmaJijnasa",
+      "label": "Inquiry into the Absolute Truth (brahma-jijñāsā)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "brahma jijñāsā",
+        "inquiry into Brahman"
+      ],
+      "sanskrit_labels": [
+        "brahma-jijñāsā"
+      ],
+      "description": "The inquiry into the Absolute Truth which is the purpose of the human form of life (Vedānta-sūtra 1.1.1).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 3"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "710703_CONV_LOS_ANGELES_S01_ST_005"
+      ],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710703_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BrahmaJijnasa"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit concept with scriptural basis.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialNature",
+      "label": "Material nature / material energy",
+      "type": "ontological_entity",
+      "aliases": [
+        "material energy",
+        "prakṛti",
+        "nature"
+      ],
+      "sanskrit_labels": [],
+      "description": "The material energy that tightly binds the living entity and governs the evolutionary process, yet grants the human form as one chance for liberation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 6"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "710703_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialNature",
+        "Concept_Prakriti"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept described in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RepeatedBirthAndDeath",
+      "label": "Repetition of birth and death",
+      "type": "process",
+      "aliases": [
+        "samsara",
+        "repeated birth and death"
+      ],
+      "sanskrit_labels": [],
+      "description": "The cycle of repeated birth and death from which the human form of life offers an opportunity to escape.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 6"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "710703_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "710703_CONV_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Samsara",
+        "Concept_RepeatedBirthAndDeath"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept named in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnimalLife",
+      "label": "Animal life",
+      "type": "domain_concept",
+      "aliases": [
+        "degradation to animal life"
+      ],
+      "sanskrit_labels": [],
+      "description": "A degraded condition symbolized by nakedness and inability to inquire about the Absolute Truth, contrasted with human civilization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraphs 3, 5, 6"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_005",
+        "710703_CONV_LOS_ANGELES_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_006",
+        "710703_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710703_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Anthropology of Life Forms",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AnimalLife"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept contrasted with human civilization in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanCivilization",
+      "label": "Human civilization",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The civilized human condition, marked by being well dressed and by inquiry into the Absolute Truth, contrasted with animal/naked life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 5"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710703_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanCivilization"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept explicitly defined against animal life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Impersonalism",
+      "label": "Impersonalism (God is impersonal)",
+      "type": "refuted_view",
+      "aliases": [
+        "imperson",
+        "Māyāvāda impersonalism"
+      ],
+      "sanskrit_labels": [],
+      "description": "The view that the origin / Absolute Truth is impersonal; refuted by Prabhupāda in this segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraphs 1–2"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_001",
+        "710703_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Impersonalism",
+        "Concept_Mayavada"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Māyāvāda/impersonalism is highly sensitive; modeled as refuted view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NaradaMuni",
+      "label": "Nārada Muni",
+      "type": "person",
+      "aliases": [
+        "Nārada"
+      ],
+      "sanskrit_labels": [],
+      "description": "A great saintly sage who, though never angry, cursed the drunken sons of Kuvera; the curse became their benediction.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraphs 4–5"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NaradaMuni"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named person in narrated story.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kuvera",
+      "label": "Kuvera",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The treasurer of the demigods, whose sons (Nalakūvara and Maṇigrīva) were cursed by Nārada Muni to become twin trees.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 4"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kuvera"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in story as father of the cursed boys.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_YamalaArjuna",
+      "label": "Yamala-arjuna (twin arjuna trees)",
+      "type": "domain_concept",
+      "aliases": [
+        "twin arjuna trees"
+      ],
+      "sanskrit_labels": [
+        "yamala-arjuna"
+      ],
+      "description": "The twin arjuna trees into which Kuvera's cursed sons were transformed, who later received Kṛṣṇa's darśana.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 5"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "710703_CONV_LOS_ANGELES_S01_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_YamalaArjuna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named element of the story.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SaintlyCurseAsBenediction",
+      "label": "A saintly curse is also a benediction",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The principle that a curse from a great devotee ultimately acts as a blessing.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 5"
+      ],
+      "source_occurrence_refs": [
+        "710703_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SaintlyCurseAsBenediction"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Principle stated explicitly in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "710703_CONV_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In the Vedānta-sūtra, the Absolute Truth is described as the beginning of everything—substance—and then different categories.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The Absolute Truth is the beginning and original source of everything (substance and all categories).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 1",
+      "basis_chunk_ids": [
+        "710703_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with reference to Vedānta-sūtra.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710703_CONV_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is puruṣaṁ. Puruṣaṁ means person. He is not imperson.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The Absolute Truth / original source (Govinda, ādi-puruṣa) is a person, not impersonal.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 1",
+      "basis_chunk_ids": [
+        "710703_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_001",
+        "710703_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Core doctrinal claim on personalism; sensitive, supported by quoted verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710703_CONV_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "you are a person, your father is a person, his father is also person ... So where you get imperson? ... the original father, or God, is person.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Since every member of a family lineage is a person, the original source / beginning cannot be impersonal.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraphs 2–3",
+      "basis_chunk_ids": [
+        "710703_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit argument; rhetorical analogical reasoning.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710703_CONV_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Athāto brahma jijñāsā: now this human form of life is meant for inquiring about the Absolute Truth.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The human form of life is meant for inquiring about the Absolute Truth.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 3",
+      "basis_chunk_ids": [
+        "710703_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with scriptural citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710703_CONV_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Not driving down to animal life, as it is now, it has become a fashion to become animal ... people are gliding so low.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Modern people, instead of inquiring about the Absolute Truth, are degrading toward animal life.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 paragraph 3",
+      "basis_chunk_ids": [
+        "710703_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710703_CONV_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "to remain naked is animal life. A human being must be well dressed. That is human civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "To remain naked is animal life; a human being must be well dressed, which is human civilization.",
+      "claim_type": "sociological",
+      "source_text_reference": "S01 paragraph 5",
+      "basis_chunk_ids": [
+        "710703_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated cultural point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710703_CONV_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The saintly curse is also benediction ... because Nārada Muni cursed them, they had the opportunity to see Kṛṣṇa eye to eye.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "A curse from a saintly person is also a benediction, as the cursed yamala-arjunas received the opportunity to see Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 5",
+      "basis_chunk_ids": [
+        "710703_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Principle stated and illustrated by narrated story.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710703_CONV_LOS_ANGELES_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "because they are degrading to the animal life, they cannot understand what is the Absolute Truth ... Therefore their brain cannot accommodate all these things.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Because people are degrading to animal life, their brain cannot accommodate understanding of the Absolute Truth.",
+      "claim_type": "psychological",
+      "source_text_reference": "S01 paragraph 6",
+      "basis_chunk_ids": [
+        "710703_CONV_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Causal claim directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710703_CONV_LOS_ANGELES_S01_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "material energy is catching you very tightly; she does not allow you to go away. But still she gives one chance: the human form of life. In this form of life you can get out ... from this repetition of birth and death.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Material nature binds the living entity tightly but gives one chance, the human form of life, in which one can get out of the repetition of birth and death.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 6",
+      "basis_chunk_ids": [
+        "710703_CONV_LOS_ANGELES_S01_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated soteriological teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "710703_CONV_LOS_ANGELES_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "710703_CONV_LOS_ANGELES_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "710703_CONV_LOS_ANGELES_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "710703_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710703_CONV_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 paragraph 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "710703_CONV_LOS_ANGELES_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710703_CONV_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 paragraph 1 (Govindam ādi-puruṣaṁ)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahma-saṁhitā verse quoted in support of personalism.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "710703_CONV_LOS_ANGELES_S01_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_Impersonalism",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 paragraphs 2–3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The lineage argument refutes impersonalism; Māyāvāda-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "710703_CONV_LOS_ANGELES_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710703_CONV_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 paragraph 3 (Athāto brahma jijñāsā)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Vedānta-sūtra 1.1.1 quoted in support of the purpose of human life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "710703_CONV_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "710703_CONV_LOS_ANGELES_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 paragraphs 4–5",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The yamala-arjuna story illustrates that a curse is also a benediction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_HumanCivilization",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_AnimalLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraph 5",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Human civilization (well dressed) contrasted with animal/naked life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_AnimalLife",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_BrahmaJijnasa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraph 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Degradation to animal life prevents understanding/inquiry into the Absolute Truth.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MaterialNature",
+      "source_node_type": "Concept",
+      "relationship_type": "BINDS",
+      "target_node_id": "Concept_RepeatedBirthAndDeath",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraph 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Material nature holds the living entity in repeated birth and death.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Relationship verb BINDS is outside the core registered vocabulary; flagged.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_RepeatedBirthAndDeath",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraph 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Human form offers escape from repeated birth and death; direction is 'opportunity to get out of'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Source states human form is the chance to get OUT of repeated birth/death; relationship captures the escape opportunity, not causation of samsara.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_SupremeLordKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_AdiPurusha",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraphs 1–2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Govinda/Kṛṣṇa identified as the ādi-puruṣa (original person) in the quoted verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "710703_CONV_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_NaradaMuni",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraphs 4–5",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Nārada Muni is the principal character of the narrated story.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "710703_CONV_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Kuvera",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraph 4",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Kuvera named as father of the cursed boys.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "710703_CONV_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "Concept_SaintlyCurseAsBenediction",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraph 5",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The story exemplifies the principle that a saintly curse is a benediction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710703_CONV_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_YamalaArjuna",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "710703_CONV_LOS_ANGELES_S01_STORY_001",
+      "target_node_type": "StoryEvent",
+      "source_text_reference": "S01 paragraph 5",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "710703_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The twin arjuna trees are the central element of the story.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "710703_CONV_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 paragraphs 1–3",
+      "canonical_source_reference": "Initiation Lecture, Los Angeles, July 3, 1971 — segment 1",
+      "raw_text_pointer": "He is puruṣaṁ. Puruṣaṁ means person. He is not imperson. ... the original father, or God, is person.",
+      "short_evidence_phrase": "He is not imperson; God is person",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statements by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710703_CONV_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 paragraph 1",
+      "canonical_source_reference": "Brahma-saṁhitā 5.1",
+      "raw_text_pointer": "Govindam ādi-puruṣaṁ tam ahaṁ bhajāmi",
+      "short_evidence_phrase": "Govindam ādi-puruṣaṁ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verse from Brahma-saṁhitā; reference inferred from opening words.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710703_CONV_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 paragraph 3",
+      "canonical_source_reference": "Vedānta-sūtra 1.1.1",
+      "raw_text_pointer": "Athāto brahma jijñāsā",
+      "short_evidence_phrase": "Athāto brahma jijñāsā",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Well-known Vedānta-sūtra aphorism quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710703_CONV_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 paragraph 6",
+      "canonical_source_reference": "Initiation Lecture, Los Angeles, July 3, 1971 — segment 1",
+      "raw_text_pointer": "But still she gives one chance: the human form of life. In this form of life you can get out ... from this repetition of birth and death.",
+      "short_evidence_phrase": "one chance: the human form of life",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct teaching statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710703_CONV_LOS_ANGELES_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 paragraphs 5–6",
+      "canonical_source_reference": "Initiation Lecture, Los Angeles, July 3, 1971 — segment 1",
+      "raw_text_pointer": "to remain naked is animal life. A human being must be well dressed. That is human civilization. ... because they are degrading to the animal life, they cannot understand what is the Absolute Truth.",
+      "short_evidence_phrase": "to remain naked is animal life",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statements.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710703_CONV_LOS_ANGELES_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 paragraphs 4–5",
+      "canonical_source_reference": "Initiation Lecture, Los Angeles, July 3, 1971 — segment 1",
+      "raw_text_pointer": "Just like Nārada Muni ... the boys of Kuvera ... cursed. That is yamala-arjuna ... because Nārada Muni cursed them, they had the opportunity to see Kṛṣṇa eye to eye. The saintly curse is also benediction.",
+      "short_evidence_phrase": "saintly curse is also benediction",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Story narrated by Prabhupāda; underlying episode is from Śrīmad-Bhāgavatam.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "710703_CONV_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Brahma-saṁhitā",
+      "source_reference": "Brahma-saṁhitā 5.1",
+      "citation_text_or_pointer": "Govindam ādi-puruṣaṁ tam ahaṁ bhajāmi",
+      "quoted_text_as_appears": "Govindam ādi-puruṣaṁ tam ahaṁ bhajāmi",
+      "quoted_text_iast": "govindam ādi-puruṣaṁ tam ahaṁ bhajāmi",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I worship Govinda, the primeval Lord (original person).",
+      "citation_marker_text": "Govindam ādi-puruṣaṁ",
+      "appears_in_paragraph_id": "710703_CONV_LOS_ANGELES_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710703_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_AdiPurusha",
+        "Concept_SupremeLordKrishna",
+        "Concept_PersonalGod"
+      ],
+      "normalized_reference_candidate": "Bs_5_1",
+      "quoted_source_work_type": "samhita",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "Govindam ādi-puruṣaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Brahma-saṁhitā",
+      "canonical_passage_candidate_id": "Bs_5_1",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 paragraph 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Opening of Brahma-saṁhitā 5.1 quoted partially within the talk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710703_CONV_LOS_ANGELES_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Vedānta-sūtra",
+      "source_reference": "Vedānta-sūtra 1.1.1",
+      "citation_text_or_pointer": "Athāto brahma jijñāsā",
+      "quoted_text_as_appears": "Athāto brahma jijñāsā",
+      "quoted_text_iast": "athāto brahma-jijñāsā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Now, therefore, let there be inquiry into Brahman (the Absolute Truth).",
+      "citation_marker_text": "as the Vedānta-sūtra says",
+      "appears_in_paragraph_id": "710703_CONV_LOS_ANGELES_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710703_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_004",
+        "710703_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_BrahmaJijnasa",
+        "Concept_AbsoluteTruth",
+        "Concept_HumanFormOfLife"
+      ],
+      "normalized_reference_candidate": "Vedanta_sutra_1_1_1",
+      "quoted_source_work_type": "vedanta_sutra",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": "Vyāsadeva",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "Athāto brahma jijñāsā",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Vedānta-sūtra",
+      "canonical_passage_candidate_id": "Vedanta_sutra_1_1_1",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 paragraph 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Standard Vedānta-sūtra 1.1.1 aphorism quoted in full.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "710703_CONV_LOS_ANGELES_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Family lineage of persons → original father is a person",
+      "source_domain": "ordinary/royal family lineage (each ancestor a person)",
+      "target_domain": "the original source of everything (God)",
+      "analogy_summary": "Just as in any family or royal lineage every ancestor is a person with no impersonal beginning, so the original source of everything must be a person, not impersonal.",
+      "illustrates_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_003",
+        "710703_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_PersonalGod",
+        "Concept_AdiPurusha"
+      ],
+      "source_text_reference": "S01 paragraphs 2–3",
+      "limitations": "An empirical lineage comparison; it reasons from observed human lineage to the Absolute and relies on the premise that origins resemble their products.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly developed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "710703_CONV_LOS_ANGELES_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The Absolute Truth / origin is impersonal",
+      "view_summary": "The view that the beginning and original source of everything (God) is impersonal rather than a person.",
+      "who_or_what_holds_view": "Impersonalists (implied Māyāvāda position)",
+      "refuted_by_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_002",
+        "710703_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "source_text_reference": "S01 paragraphs 1–3",
+      "refutation_reason": "No lineage begins with an impersonal ancestor; the original person (ādi-puruṣa, Govinda) is therefore a person, confirmed by Brahma-saṁhitā.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Impersonalism explicitly rejected in the segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "710703_CONV_LOS_ANGELES_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Nature's evolutionary process giving the human chance for liberation",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 paragraph 6",
+      "central_claim_id": "710703_CONV_LOS_ANGELES_S01_CL_009",
+      "related_concept_ids": [
+        "Concept_MaterialNature",
+        "Concept_HumanFormOfLife",
+        "Concept_RepeatedBirthAndDeath"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology",
+        "Cosmology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "710703_CONV_LOS_ANGELES_S01_PC_001_STEP_001",
+          "step_label": "evolutionary process under material nature",
+          "step_description": "Nature, by the evolutionary process, binds the living entity tightly and carries it through forms of life.",
+          "source_text_reference": "S01 paragraph 6",
+          "related_concept_ids": [
+            "Concept_MaterialNature"
+          ],
+          "leads_to_step_id": "710703_CONV_LOS_ANGELES_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "710703_CONV_LOS_ANGELES_S01_PC_001_STEP_002",
+          "step_label": "one chance: human form of life",
+          "step_description": "Nature gives one chance — the human form of life.",
+          "source_text_reference": "S01 paragraph 6",
+          "related_concept_ids": [
+            "Concept_HumanFormOfLife"
+          ],
+          "leads_to_step_id": "710703_CONV_LOS_ANGELES_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "710703_CONV_LOS_ANGELES_S01_PC_001_STEP_003",
+          "step_label": "opportunity to get out of birth and death",
+          "step_description": "In the human form of life one can get out of the clutches of material nature and the repetition of birth and death — if one chooses.",
+          "source_text_reference": "S01 paragraph 6",
+          "related_concept_ids": [
+            "Concept_RepeatedBirthAndDeath"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence stated, though compactly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "710703_CONV_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Use the human form of life to inquire about the Absolute Truth (brahma-jijñāsā), rather than degrading toward animal life.",
+      "basis_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_004",
+        "710703_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_BrahmaJijnasa",
+        "Concept_HumanFormOfLife"
+      ],
+      "source_text_reference": "S01 paragraph 3",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear implied instruction from the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710703_CONV_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "A human being should be well dressed, not naked, since nakedness belongs to animal life; this is a mark of human civilization.",
+      "basis_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanCivilization",
+        "Concept_AnimalLife"
+      ],
+      "source_text_reference": "S01 paragraph 5",
+      "application_domains": [
+        "preaching_content",
+        "cultural_education"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated cultural instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710703_CONV_LOS_ANGELES_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Recognizing that material nature gives only one chance through the human form of life, use this life to get out of the repetition of birth and death.",
+      "basis_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanFormOfLife",
+        "Concept_RepeatedBirthAndDeath"
+      ],
+      "source_text_reference": "S01 paragraph 6",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct exhortation: 'if you like you can get out.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "710703_CONV_LOS_ANGELES_S01_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710703_CONV_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "scriptural_story",
+      "title_or_short_label": "Nārada Muni curses the sons of Kuvera (yamala-arjuna)",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Nārada Muni, a great saint who is never angry, while passing through the heavenly planets saw the drunken sons of Kuvera swimming naked with girls. The girls covered themselves, but the intoxicated boys remained naked. Nārada became angry and cursed them to stand as twin arjuna trees (yamala-arjuna) for many years. Because of this saintly curse, which is also a benediction, the two brothers eventually had the opportunity to see Kṛṣṇa face to face.",
+      "characters_or_persons": [
+        "Nārada Muni",
+        "sons of Kuvera",
+        "Kṛṣṇa"
+      ],
+      "places": [
+        "heavenly planets"
+      ],
+      "time_context": null,
+      "source_text_reference": "S01 paragraphs 4–5",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_NaradaMuni",
+        "Concept_Kuvera",
+        "Concept_YamalaArjuna",
+        "Concept_SaintlyCurseAsBenediction"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "710703_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Story narrated by Prabhupāda with its teaching point stated; underlying episode is from Śrīmad-Bhāgavatam.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Narrated compactly; details (names of the boys, exact Bhāgavatam reference) are not given in this segment.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Epistemology",
+    "Soteriology",
+    "Eschatology",
+    "Comparative Philosophy",
+    "Sociology",
+    "History / Sacred History",
+    "Modern Commentary Layer",
+    "Consciousness Studies",
+    "Philology and Sanskrit Semantics"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "710703_CONV_LOS_ANGELES_S01_SF_001",
+      "topic": "Personalism vs impersonalism (Māyāvāda)",
+      "related_node_ids": [
+        "710703_CONV_LOS_ANGELES_S01_CL_002",
+        "710703_CONV_LOS_ANGELES_S01_CL_003",
+        "Concept_Impersonalism",
+        "710703_CONV_LOS_ANGELES_S01_REFUTEDVIEW_001"
+      ],
+      "reason": "Impersonalism/Māyāvāda is a sensitive doctrinal topic; the refutation must be reviewed to ensure accurate presentation.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "710703_CONV_LOS_ANGELES_S01_SF_002",
+      "topic": "Kṛṣṇa-tattva (Govinda as ādi-puruṣa)",
+      "related_node_ids": [
+        "Concept_SupremeLordKrishna",
+        "Concept_AdiPurusha"
+      ],
+      "reason": "Kṛṣṇa-tattva is sensitive and requires senior review wherever asserted.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "Only one loosely-ordered progression (nature's evolutionary chance for liberation) is present; it was extracted. No other explicit multi-step sequences appear.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "The input metadata marks an 'audience' speaker_turn (T001) whose label ('But still she gives one chance') is clearly a mis-split of Prabhupāda's own monologue, not a genuine audience question. No real audience Q&A occurs in this target segment, so no question/answer nodes were emitted.",
+      "impact": "none",
+      "action_required": "verify segmentation of T001 during human review"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start / timestamp_end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Segment ids and paragraph references preserve alignment.",
+      "impact": "low",
+      "action_required": "align timestamps later"
+    },
+    {
+      "gap_type": "citation_reference",
+      "layer_or_field": "scriptural_source_nodes.source_reference",
+      "description": "Brahma-saṁhitā verse number (5.1) inferred from opening words; exact verse should be verified.",
+      "impact": "low",
+      "action_required": "verify citation reference"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment addresses personalism vs impersonalism (Māyāvāda) and Kṛṣṇa-tattva; related claims, concepts and the refuted view carry senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship REL_009 uses verb 'BINDS', which is outside the core registered relationship vocabulary; retained with a note for review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The input's speaker_turn T001 label ('But still she gives one chance') is a mis-split of Prabhupāda's continuous monologue; treated as part of the single Prabhupāda teaching turn, not an audience turn.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "Family-lineage argument used to conclude God is a person is a rhetorical/analogical reasoning move; ensure it is presented as supporting reasoning, not as the sole proof, during review.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Speaker turn T001 relabeled from mis-split audience marker to Prabhupāda teaching turn."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 5,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "One non-standard relationship verb (BINDS) flagged; personalism/impersonalism and Kṛṣṇa-tattva require senior review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "710703_CONV_LOS_ANGELES_S01_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "710703_CONV_LOS_ANGELES_S01_CL_009",
+      "to_segment_id": "710703_CONV_LOS_ANGELES_S02",
+      "to_reference_hint": "Segment S02 continues on material nature giving one chance (the caged-bird analogy) and birth/death.",
+      "evidence_span_or_pointer": "S01: 'But still she gives one chance: the human form of life. In this form of life you can get out ... So now if you like you can get out.' → S02 opens on the same theme.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Thematic continuation into the next segment is evident from read-only context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "710703_CONV_LOS_ANGELES_S01_XSL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "710703_CONV_LOS_ANGELES_S01_CL_002",
+      "to_segment_id": "710703_CONV_LOS_ANGELES_S03",
+      "to_reference_hint": "Segment S03 resumes the ādi-puruṣa / God-is-person argument and refutes Māyāvādī impersonalism.",
+      "evidence_span_or_pointer": "S01 establishes 'He is not imperson'; S03 develops the same ādi-puruṣa argument and names impersonalists as mūḍhā.",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The personalism theme is explicitly resumed later per read-only context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material fell outside the registered domains, node types, relationship types, or chunk/claim types; registered schema represented the segment adequately.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "710703_CONV_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*) intentionally use the global registry prefix rather than the segment prefix, per the concept-registry rule."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "710703_CONV_LOS_ANGELES_S01_REL_009",
+      "710703_CONV_LOS_ANGELES_S01_REL_010"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "God/origin is person via family-lineage reasoning",
+      "impersonalism refuted (Māyāvāda-adjacent)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the lineage argument as supporting reasoning alongside the Brahma-saṁhitā authority, and ensure the refutation of impersonalism is stated in line with Gauḍīya Vaiṣṇava siddhānta.",
+    "notes": "Personalism vs impersonalism and Kṛṣṇa-tattva flagged for senior review."
+  },
+  "repair_log": [
+    {
+      "issue_type": "wrong_speaker_attribution",
+      "original_value": "speaker_turn T001 labeled speaker 'But still she gives one chance' / speaker_role 'audience'",
+      "corrected_value": "single Prabhupāda teaching turn (P0B), audience label treated as a segmentation artifact",
+      "reason": "The label text is a fragment of Prabhupāda's own continuous monologue, not a distinct audience utterance; the whole target segment is Prabhupāda speaking.",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify Brahma-saṁhitā 5.1 citation reference.",
+      "Senior review of personalism/impersonalism and Kṛṣṇa-tattva content.",
+      "Confirm segmentation of input speaker_turn T001."
+    ],
+    "minor_improvements": [
+      "Normalize relationship verb 'BINDS' to registered vocabulary.",
+      "Populate input_file_trace fields when source file metadata is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

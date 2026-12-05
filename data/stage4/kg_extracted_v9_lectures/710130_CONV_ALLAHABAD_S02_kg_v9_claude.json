@@ -1,0 +1,4880 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_710130_CONV_ALLAHABAD_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 92,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "710130_CONV_ALLAHABAD_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "710130_CONV_ALLAHABAD.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_710130_CONV_ALLAHABAD_S02",
+    "lecture_id": "710130_CONV_ALLAHABAD",
+    "title": "Lecture at the Home of Mr. Mitra",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "710130_CONV_ALLAHABAD_S02",
+    "segment_index": 2,
+    "total_segments": 7,
+    "previous_segment_id": "710130_CONV_ALLAHABAD_S01",
+    "next_segment_id": "710130_CONV_ALLAHABAD_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 710130_CONV_ALLAHABAD_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 710130_CONV_ALLAHABAD_S02>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "general_address",
+    "lecture_occasion_name": "address_to_judges_and_members_of_the_bar",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 78,
+    "occasion_context_confidence_score_percent": 75,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Address at the home of Mr. Mitra before judges and members of the Bar",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English address with quoted Sanskrit verses in IAST (BG, Cc, acarya works)",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1971-01-30",
+    "place": "Allahabad",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "710130_CONV_ALLAHABAD / segment S02",
+    "canonical_source_reference": "Lecture at the Home of Mr. Mitra, Allahabad, 30 January 1971, segment 2",
+    "raw_text_ref": "710130_CONV_ALLAHABAD_S02 target segment text",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE_pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "710130_CONV_ALLAHABAD",
+    "lecture_title": "Lecture at the Home of Mr. Mitra",
+    "date_iso": "1971-01-30",
+    "location": "Allahabad",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "710130_CONV_ALLAHABAD_S02",
+    "segment_index": 2,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "People are searching after God ... As it is stated in the Bhagavad-gītā,",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_13_8",
+      "BG_9_4",
+      "CC_MADHYA_17_133"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 75,
+    "speaker_turns": [
+      {
+        "turn_id": "710130_CONV_ALLAHABAD_S02_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "People are searching after God ... Actually, yoga means bhakti-yoga. As it is stated in the Bhagavad-gītā,",
+        "source_text_reference": "710130_CONV_ALLAHABAD_S02 turn 1",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "710130_CONV_ALLAHABAD_S02",
+    "paragraphs": [
+      {
+        "paragraph_id": "710130_CONV_ALLAHABAD_S02_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "People are searching after God ... That is very regrettable.",
+        "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710130_CONV_ALLAHABAD_S02_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "At least in India one should not be speaking to know what is God ... to follow the footsteps of the ācāryas.",
+        "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710130_CONV_ALLAHABAD_S02_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "So all the ācāryas in India—Madhvācārya ... the father's name—the mother's name.",
+        "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710130_CONV_ALLAHABAD_S02_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "So Kṛṣṇa is accepted not in this modern age but in the past also ... and His abode, Vṛndāvana.",
+        "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710130_CONV_ALLAHABAD_S02_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "Kṛṣṇa, Kṛṣṇa's name, Kṛṣṇa's form ... So how Kṛṣṇa vibration can be different from Kṛṣṇa?",
+        "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710130_CONV_ALLAHABAD_S02_P006",
+        "paragraph_number": 6,
+        "paragraph_text_or_pointer": "That is stated in the śāstras also: abhinnatvān nāma-nāminoḥ ... It is impossible.",
+        "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710130_CONV_ALLAHABAD_S02_P007",
+        "paragraph_number": 7,
+        "paragraph_text_or_pointer": "There are different methods—karma, jñāna, yoga and bhakti ... As it is stated in the Bhagavad-gītā,",
+        "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "710130_CONV_ALLAHABAD_S02_SEG",
+      "node_type": "LectureSegment",
+      "label": "Allahabad address segment 2",
+      "work_id": "710130_CONV_ALLAHABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "parent_node_id": "710130_CONV_ALLAHABAD",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02",
+      "canonical_source_reference": "Allahabad address, 30 Jan 1971, segment 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary explicit in input with markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn",
+      "work_id": "710130_CONV_ALLAHABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "parent_node_id": "710130_CONV_ALLAHABAD_S02_SEG",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 turn 1",
+      "canonical_source_reference": "Allahabad address segment 2, Prabhupāda turn",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda monologue turn; speaker inferred (no explicit marker) but context confirms.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "710130_CONV_ALLAHABAD_S02_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "People are searching after God ... still people are dying to see God. That is very regrettable.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "parent_ref": "710130_CONV_ALLAHABAD_S02_P001",
+      "parent_paragraph_id": "710130_CONV_ALLAHABAD_S02_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "People are searching for God but do not see that Kṛṣṇa is God; Kṛṣṇa appeared 5000 years ago in India and established Himself as the Supreme Personality of Godhead by His activities, yet people still cannot see God.",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 1",
+      "summary": "Kṛṣṇa is God and appeared in India; people's failure to recognize Him is regrettable.",
+      "answers_questions": [
+        "Where is God?",
+        "Who is God?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_001",
+        "710130_CONV_ALLAHABAD_S02_CL_002"
+      ],
+      "relationship_ids": [
+        "710130_CONV_ALLAHABAD_S02_REL_001",
+        "710130_CONV_ALLAHABAD_S02_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "710130_CONV_ALLAHABAD_S02_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; Kṛṣṇa-tattva sensitivity lowers band and requires review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710130_CONV_ALLAHABAD_S02_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "At least in India one should not be speaking to know what is God ... one of the item is ācārya-upāsanam: to follow the footsteps of the ācāryas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_8"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "parent_ref": "710130_CONV_ALLAHABAD_S02_P002",
+      "parent_paragraph_id": "710130_CONV_ALLAHABAD_S02_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Forgetfulness causes Indians to ask what God is; Kṛṣṇa is God, accepted by all ācāryas who direct Indian civilization, religion, culture and Vedic knowledge; BG 13th chapter lists ācārya-upāsanam (following the ācāryas) as an item of God/self realization.",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "summary": "Kṛṣṇa is God per all ācāryas; following the ācāryas (ācārya-upāsanam) is part of realization.",
+      "answers_questions": [
+        "Who confirms that Kṛṣṇa is God?",
+        "How is God-realization achieved?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva",
+        "Sociology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_003",
+        "710130_CONV_ALLAHABAD_S02_CL_004",
+        "710130_CONV_ALLAHABAD_S02_CL_005",
+        "710130_CONV_ALLAHABAD_S02_CL_006"
+      ],
+      "relationship_ids": [
+        "710130_CONV_ALLAHABAD_S02_REL_003",
+        "710130_CONV_ALLAHABAD_S02_REL_004",
+        "710130_CONV_ALLAHABAD_S02_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710130_CONV_ALLAHABAD_S02_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; guru/epistemology sensitivity and a scriptural reference needing verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710130_CONV_ALLAHABAD_S02_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So all the ācāryas in India—Madhvācārya, Rāmānujācārya ... so Śrīpāda Śaṅkarācārya has not only mentioned the father's name—the mother's name.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "parent_ref": "710130_CONV_ALLAHABAD_S02_P003",
+      "parent_paragraph_id": "710130_CONV_ALLAHABAD_S02_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Even Śaṅkarācārya, despite philosophical difference, accepted Kṛṣṇa as Supreme Lord (sa bhagavān svayaṁ kṛṣṇaḥ) in his BG commentary, identifying Him as the son of Devakī and Vasudeva so people are not misdirected—just as a person is identified by father's (and here also mother's) name in a law court.",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "summary": "Śaṅkarācārya accepted Kṛṣṇa as SPG and identified Him by parents' names.",
+      "answers_questions": [
+        "Did the impersonalist ācārya accept Kṛṣṇa as God?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_007"
+      ],
+      "relationship_ids": [
+        "710130_CONV_ALLAHABAD_S02_REL_006",
+        "710130_CONV_ALLAHABAD_S02_REL_007",
+        "710130_CONV_ALLAHABAD_S02_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparative-philosophy claim about Śaṅkarācārya's commentary; attribution of quoted line needs source verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710130_CONV_ALLAHABAD_S02_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Kṛṣṇa is accepted not in this modern age but in the past also ... and His abode, Vṛndāvana.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "parent_ref": "710130_CONV_ALLAHABAD_S02_P004",
+      "parent_paragraph_id": "710130_CONV_ALLAHABAD_S02_P004",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa was accepted as Supreme by past authorities (Vyāsadeva, Nārada, Asita) and by Lord Caitanya, whose method is kṛṣṇa-bhakti and whose philosophy is that the only worshipable Lord is Kṛṣṇa, son of Nanda Mahārāja of Vrajabhūmi, with His abode Vṛndāvana.",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "summary": "Past authorities and Lord Caitanya accept Kṛṣṇa as the sole worshipable Lord.",
+      "answers_questions": [
+        "Who has accepted Kṛṣṇa as Supreme?",
+        "What is Lord Caitanya's philosophy?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_008",
+        "710130_CONV_ALLAHABAD_S02_CL_009"
+      ],
+      "relationship_ids": [
+        "710130_CONV_ALLAHABAD_S02_REL_009",
+        "710130_CONV_ALLAHABAD_S02_REL_010",
+        "710130_CONV_ALLAHABAD_S02_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; Kṛṣṇa-tattva and quoted ācārya verse require review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710130_CONV_ALLAHABAD_S02_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa, Kṛṣṇa's name, Kṛṣṇa's form, Kṛṣṇa's abode ... So how Kṛṣṇa vibration can be different from Kṛṣṇa?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_4"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "parent_ref": "710130_CONV_ALLAHABAD_S02_P005",
+      "parent_paragraph_id": "710130_CONV_ALLAHABAD_S02_P005",
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Kṛṣṇa and His name, form, abode, pastimes and entourage are all Absolute Truth; because Kṛṣṇa is Absolute there is no difference between Kṛṣṇa and His name. BG 9.4 (mayā tatam idaṁ sarvaṁ) shows His all-pervasiveness, so the Kṛṣṇa sound-vibration cannot differ from Kṛṣṇa.",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5",
+      "summary": "Kṛṣṇa is Absolute; His name is non-different from Him.",
+      "answers_questions": [
+        "Is Kṛṣṇa's name different from Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_010",
+        "710130_CONV_ALLAHABAD_S02_CL_011"
+      ],
+      "relationship_ids": [
+        "710130_CONV_ALLAHABAD_S02_REL_012",
+        "710130_CONV_ALLAHABAD_S02_REL_013",
+        "710130_CONV_ALLAHABAD_S02_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Core Kṛṣṇa-tattva / nāma-tattva doctrine; high sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710130_CONV_ALLAHABAD_S02_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is stated in the śāstras also: abhinnatvān nāma-nāminoḥ ... because they cannot perform any other method. It is impossible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "CC_MADHYA_17_133"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "parent_ref": "710130_CONV_ALLAHABAD_S02_P006",
+      "parent_paragraph_id": "710130_CONV_ALLAHABAD_S02_P006",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Śāstra (abhinnatvān nāma-nāminoḥ, Cc Madhya 17.133) confirms the name and the named (Kṛṣṇa) are identical; chanting the holy name is enjoined in all Vedic scripture and all ages but is especially useful in Kali-yuga because other methods are impossible to perform.",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "summary": "Name and named are identical; chanting is the practical method, especially in Kali-yuga.",
+      "answers_questions": [
+        "Why is chanting recommended in this age?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_012",
+        "710130_CONV_ALLAHABAD_S02_CL_013"
+      ],
+      "relationship_ids": [
+        "710130_CONV_ALLAHABAD_S02_REL_015",
+        "710130_CONV_ALLAHABAD_S02_REL_016",
+        "710130_CONV_ALLAHABAD_S02_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710130_CONV_ALLAHABAD_S02_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated with scriptural citation; nāma-tattva sensitivity warrants review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710130_CONV_ALLAHABAD_S02_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There are different methods—karma, jñāna, yoga and bhakti—but everything is leading to bhakti ... Actually, yoga means bhakti-yoga.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "parent_ref": "710130_CONV_ALLAHABAD_S02_P007",
+      "parent_paragraph_id": "710130_CONV_ALLAHABAD_S02_P007",
+      "chunk_sequence_number": 7,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Though there are different methods—karma, jñāna, yoga and bhakti—all lead to bhakti: karma leading to bhakti is karma-yoga, jñāna leading to bhakti is jñāna-yoga, and yoga actually means bhakti-yoga.",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+      "summary": "All spiritual methods culminate in bhakti; yoga means bhakti-yoga.",
+      "answers_questions": [
+        "How do karma, jñāna and yoga relate to bhakti?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_014"
+      ],
+      "relationship_ids": [
+        "710130_CONV_ALLAHABAD_S02_REL_018",
+        "710130_CONV_ALLAHABAD_S02_REL_019",
+        "710130_CONV_ALLAHABAD_S02_REL_020"
+      ],
+      "process_chain_ids": [
+        "710130_CONV_ALLAHABAD_S02_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; thought is cut off and continues into S03, and the convergence doctrine is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "710130_CONV_ALLAHABAD_S02_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ācārya-upāsanam",
+      "legacy_transliteration": null,
+      "base_form": "ācārya-upāsana",
+      "english_gloss": "worship of / following the footsteps of the spiritual preceptors",
+      "grammar_note": "compound: ācārya (preceptor) + upāsanam (worship/service)",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "ācārya",
+        "upāsanam"
+      ],
+      "related_concepts": [
+        "Concept_AcaryaUpasana",
+        "Concept_Acarya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken and glossed by Prabhupāda; from BG 13.8.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710130_CONV_ALLAHABAD_S02_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhakti",
+      "legacy_transliteration": null,
+      "base_form": "bhakti",
+      "english_gloss": "devotional service to the Supreme Lord",
+      "grammar_note": null,
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Bhakti",
+        "Concept_BhaktiYoga"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Core term used repeatedly and defined in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710130_CONV_ALLAHABAD_S02_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "abhinnatvān nāma-nāminoḥ",
+      "legacy_transliteration": null,
+      "base_form": "abhinnatva nāma-nāmin",
+      "english_gloss": "non-difference between the name and the one who is named (the holy name and Kṛṣṇa are identical)",
+      "grammar_note": "phrase from Cc Madhya 17.133",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "abhinnatva",
+        "nāma",
+        "nāmin"
+      ],
+      "related_concepts": [
+        "Concept_IdentityOfNameAndNamed",
+        "Concept_HolyNameOfKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase quoted from Cc; glossed by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "God",
+        "Kṛṣṇa the son of Nanda",
+        "Vrajeśa-tanaya"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "Kṛṣṇa, identified by Śrīla Prabhupāda as God, the Supreme Personality of Godhead, who appeared in India.",
+      "canonical_definition": "The Supreme Personality of Godhead, who is Absolute Truth together with His name, form, abode, pastimes and entourage.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 1",
+        "710130_CONV_ALLAHABAD_S02 para 5"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_001",
+        "710130_CONV_ALLAHABAD_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_001",
+        "710130_CONV_ALLAHABAD_S02_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLordKrishna",
+        "Concept_KrsnaSupremePersonalityOfGodhead"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject of the segment, explicitly defined.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremePersonalityOfGodhead",
+      "label": "Supreme Personality of Godhead",
+      "type": "theological_entity",
+      "aliases": [
+        "Supreme Lord",
+        "God",
+        "Bhagavān"
+      ],
+      "sanskrit_labels": [
+        "bhagavān"
+      ],
+      "description": "The supreme, personal feature of the Absolute, identified in this segment with Kṛṣṇa.",
+      "canonical_definition": "The complete, personal Supreme God.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 1"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhagavan",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and equated with Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Forgetfulness",
+      "label": "Forgetfulness of God",
+      "type": "state",
+      "aliases": [
+        "forgetfulness of relationship with God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conditioned state in which the living entity forgets Kṛṣṇa and his relationship with Him.",
+      "canonical_definition": "Loss of remembrance of one's eternal relationship with God.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 2"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Forgetfulness",
+        "Concept_ForgetfulnessOfKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly cited as cause of not recognizing God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Acarya",
+      "label": "Ācārya",
+      "type": "theological_entity",
+      "aliases": [
+        "spiritual preceptor",
+        "authority"
+      ],
+      "sanskrit_labels": [
+        "ācārya"
+      ],
+      "description": "Authoritative spiritual preceptors who direct Indian civilization, religion, culture and Vedic knowledge.",
+      "canonical_definition": "A spiritual teacher who teaches by example and transmits authorized knowledge.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 2"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "710130_CONV_ALLAHABAD_S02_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_004",
+        "710130_CONV_ALLAHABAD_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710130_CONV_ALLAHABAD_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Acarya",
+        "Concept_SpiritualMaster"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru-tattva concept, central to the segment's epistemology.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AcaryaUpasana",
+      "label": "Ācārya-upāsana",
+      "type": "practice",
+      "aliases": [
+        "following the footsteps of the ācāryas"
+      ],
+      "sanskrit_labels": [
+        "ācārya-upāsanam"
+      ],
+      "description": "The practice of worshiping and following the footsteps of the ācāryas, listed in BG 13th chapter as an item of realization.",
+      "canonical_definition": "Worship of and submission to bona fide spiritual preceptors as a limb of knowledge/realization.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 2"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "710130_CONV_ALLAHABAD_S02_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710130_CONV_ALLAHABAD_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AcaryaUpasana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named practice from BG 13.8, glossed in context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AbsoluteTruth",
+      "label": "Absolute Truth",
+      "type": "ontological_entity",
+      "aliases": [
+        "the Absolute"
+      ],
+      "sanskrit_labels": [],
+      "description": "The non-dual Absolute; Kṛṣṇa together with His name, form, abode, pastimes and entourage are all Absolute Truth.",
+      "canonical_definition": "That in which there is no difference between the entity and its features.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 5"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AbsoluteTruth"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Core ontological claim about Kṛṣṇa's absoluteness.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HolyNameOfKrishna",
+      "label": "Holy Name of Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa's name",
+        "Kṛṣṇa vibration",
+        "nāma"
+      ],
+      "sanskrit_labels": [
+        "nāma"
+      ],
+      "description": "The transcendental sound-vibration of Kṛṣṇa's name, non-different from Kṛṣṇa Himself.",
+      "canonical_definition": "The holy name of the Lord, identical with the Lord.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 5",
+        "710130_CONV_ALLAHABAD_S02 para 6"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_005",
+        "710130_CONV_ALLAHABAD_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "710130_CONV_ALLAHABAD_S02_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710130_CONV_ALLAHABAD_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HolyName",
+        "Concept_HolyNameOfKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Nāma-tattva concept central to the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IdentityOfNameAndNamed",
+      "label": "Identity of the Name and the Named",
+      "type": "theological_entity",
+      "aliases": [
+        "abhinnatva nāma-nāmin",
+        "non-difference of name and Lord"
+      ],
+      "sanskrit_labels": [
+        "abhinnatvān nāma-nāminoḥ"
+      ],
+      "description": "The principle that Kṛṣṇa's holy name and Kṛṣṇa Himself are non-different.",
+      "canonical_definition": "The name and the named are one because the Lord is Absolute.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 6"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "710130_CONV_ALLAHABAD_S02_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IdentityOfNameAndNamed"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Doctrinal principle supported by Cc citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KaliYuga",
+      "label": "Kali-yuga",
+      "type": "domain_concept",
+      "aliases": [
+        "age of Kali",
+        "this age"
+      ],
+      "sanskrit_labels": [
+        "kali"
+      ],
+      "description": "The present degraded age in which chanting the holy name is the recommended method because other methods are impossible.",
+      "canonical_definition": "The fourth and most fallen of the cosmic ages.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 6"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_013"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710130_CONV_ALLAHABAD_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaliYuga"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly referenced as the age for chanting.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Bhakti",
+      "label": "Bhakti",
+      "type": "practice",
+      "aliases": [
+        "devotional service"
+      ],
+      "sanskrit_labels": [
+        "bhakti"
+      ],
+      "description": "Devotional service, the convergent goal of all spiritual methods.",
+      "canonical_definition": "Loving devotional service to the Supreme Lord.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 7"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "710130_CONV_ALLAHABAD_S02_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_014"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "710130_CONV_ALLAHABAD_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhakti",
+        "Concept_DevotionalService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central term, defined as the goal of all methods.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KarmaYoga",
+      "label": "Karma-yoga",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [
+        "karma-yoga"
+      ],
+      "description": "Work (karma) when it leads to bhakti.",
+      "canonical_definition": "Fruitive activity directed toward devotional service.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 7"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_014"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "710130_CONV_ALLAHABAD_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KarmaYoga"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined (karma leading to bhakti).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_JnanaYoga",
+      "label": "Jñāna-yoga",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [
+        "jñāna-yoga"
+      ],
+      "description": "Knowledge (jñāna) when it leads to bhakti.",
+      "canonical_definition": "Cultivation of knowledge directed toward devotional service.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 7"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_014"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "710130_CONV_ALLAHABAD_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JnanaYoga"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined (jñāna leading to bhakti).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhaktiYoga",
+      "label": "Bhakti-yoga",
+      "type": "practice",
+      "aliases": [
+        "yoga"
+      ],
+      "sanskrit_labels": [
+        "bhakti-yoga"
+      ],
+      "description": "The yoga of devotion; the true meaning of yoga.",
+      "canonical_definition": "Linking with the Supreme through devotional service.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 7"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "710130_CONV_ALLAHABAD_S02_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_014"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "710130_CONV_ALLAHABAD_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhaktiYoga"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly equated with the real meaning of yoga.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaBhakti",
+      "label": "Kṛṣṇa-bhakti",
+      "type": "practice",
+      "aliases": [
+        "devotion to Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa-bhakti"
+      ],
+      "description": "Devotion to Kṛṣṇa; the method taught by Lord Caitanya.",
+      "canonical_definition": "Devotional service specifically to Kṛṣṇa.",
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 4"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaBhakti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as Lord Caitanya's method.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sankaracarya",
+      "label": "Śrīpāda Śaṅkarācārya",
+      "type": "person",
+      "aliases": [
+        "Śaṅkarācārya",
+        "Śaṅkara"
+      ],
+      "sanskrit_labels": [
+        "śaṅkarācārya"
+      ],
+      "description": "The ācārya of the impersonalist school, cited here as having accepted Kṛṣṇa as the Supreme Lord in his Gītā commentary.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 3"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sankaracarya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named ācārya; claim about his commentary needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LordCaitanya",
+      "label": "Lord Caitanya",
+      "type": "person",
+      "aliases": [
+        "Caitanya Mahāprabhu",
+        "Śrī Caitanya"
+      ],
+      "sanskrit_labels": [
+        "caitanya"
+      ],
+      "description": "Lord Caitanya, whose method is kṛṣṇa-bhakti and whose philosophy is that Kṛṣṇa is the only worshipable Lord.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 4"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LordCaitanya",
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named with His method and philosophy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vrndavana",
+      "label": "Vṛndāvana",
+      "type": "place",
+      "aliases": [
+        "Vrajabhūmi",
+        "Kṛṣṇa's abode"
+      ],
+      "sanskrit_labels": [
+        "vṛndāvana"
+      ],
+      "description": "Kṛṣṇa's abode, worshipable along with Kṛṣṇa per Lord Caitanya's philosophy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 4"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vrndavana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as Kṛṣṇa's worshipable abode.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vyasadeva",
+      "label": "Vyāsadeva",
+      "type": "person",
+      "aliases": [
+        "Vyāsa"
+      ],
+      "sanskrit_labels": [
+        "vyāsadeva"
+      ],
+      "description": "Past authority who accepted Kṛṣṇa as the Supreme.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 4"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vyasadeva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Named among past authorities accepting Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Narada",
+      "label": "Nārada",
+      "type": "person",
+      "aliases": [
+        "Nārada Muni"
+      ],
+      "sanskrit_labels": [
+        "nārada"
+      ],
+      "description": "Past authority who accepted Kṛṣṇa as the Supreme.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 4"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Narada"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Named among past authorities accepting Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Asita",
+      "label": "Asita",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "asita"
+      ],
+      "description": "Past authority who accepted Kṛṣṇa as the Supreme.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 4"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Asita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named among past authorities accepting Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NandaMaharaja",
+      "label": "Nanda Mahārāja",
+      "type": "person",
+      "aliases": [
+        "Vrajeśa",
+        "king of Vrajabhūmi"
+      ],
+      "sanskrit_labels": [
+        "nanda"
+      ],
+      "description": "Father of Kṛṣṇa in Vraja; Kṛṣṇa is identified as vrajeśa-tanaya, the son of Nanda Mahārāja.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 4"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NandaMaharaja"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in relation to Kṛṣṇa's identity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Devaki",
+      "label": "Devakī",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "devakī"
+      ],
+      "description": "Mother of Kṛṣṇa, cited by Śaṅkarācārya to identify Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 3"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Devaki"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as Kṛṣṇa's mother in Śaṅkarācārya's identification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vasudeva",
+      "label": "Vasudeva",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "vasudeva"
+      ],
+      "description": "Father of Kṛṣṇa, cited by Śaṅkarācārya to identify Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "710130_CONV_ALLAHABAD_S02 para 3"
+      ],
+      "source_occurrence_refs": [
+        "710130_CONV_ALLAHABAD_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vasudeva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as Kṛṣṇa's father in Śaṅkarācārya's identification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they do not see that here is God: Kṛṣṇa. ... established Himself as the Supreme Personality of Godhead by His various activities",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "Kṛṣṇa is God, the Supreme Personality of Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 1",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa appeared Himself five thousand years ago in India, and He exhibited His godly qualities",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "Kṛṣṇa appeared in India about five thousand years ago and exhibited His godly qualities, establishing Himself as the Supreme Personality of Godhead by His activities.",
+      "claim_type": "historical",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 1",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated historical-theological claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is due to forgetfulness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "People's inability to recognize that Kṛṣṇa is God is due to forgetfulness of their relationship with God.",
+      "claim_type": "psychological",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa is God. That is accepted by all the ācāryas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "That Kṛṣṇa is God is accepted by all the ācāryas.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Our Indian civilization, our religious life, our culture, our Vedic knowledge, they are all directed by the ācāryas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "Indian civilization, religious life, culture and Vedic knowledge are all directed by the ācāryas.",
+      "claim_type": "sociological",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "in the Bhagavad-gītā, in the chapter, the Thirteenth Chapter ... one of the item is ācārya-upāsanam: to follow the footsteps of the ācāryas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_8"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "In the Thirteenth Chapter of Bhagavad-gītā, among the items of God/self realization is ācārya-upāsanam, following the footsteps of the ācāryas.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Refers to BG 13.8 (ācārya-upāsanam); reference verification advised.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "still Śrīpāda Śaṅkarācārya has accepted Kṛṣṇa as the Supreme Lord ... he specifically mentioned 'the son of Devakī and Vasudeva.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "Even Śaṅkarācārya, despite his philosophical difference from the Vaiṣṇavas, accepted Kṛṣṇa as the Supreme Lord in his commentary on Bhagavad-gītā, identifying Him as the son of Devakī and Vasudeva so that people would not be misdirected.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Attribution to Śaṅkarācārya's commentary requires source verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa is accepted not in this modern age but in the past also, like Vyāsadeva, Nārada, Asita, all of them have accepted.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "Kṛṣṇa has been accepted as the Supreme not only in the modern age but also in the past, by authorities such as Vyāsadeva, Nārada and Asita.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated list of authorities.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "His method is kṛṣṇa-bhakti. His philosophy is ārādhyo bhagavān vrajeśa-tanaya ... and His abode, Vṛndāvana.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "Lord Caitanya's method is kṛṣṇa-bhakti and His philosophy is that the only worshipable Lord is Kṛṣṇa, the son of Nanda Mahārāja of Vrajabhūmi, together with His abode Vṛndāvana.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by quoted ācārya verse; attribution needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa, Kṛṣṇa's name, Kṛṣṇa's form, Kṛṣṇa's abode, Kṛṣṇa's pastimes, Kṛṣṇa's entourage—they are all Absolute Truth. There is no difference between Kṛṣṇa and Kṛṣṇa's name, because Kṛṣṇa is Absolute.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "Kṛṣṇa and His name, form, abode, pastimes and entourage are all Absolute Truth; because Kṛṣṇa is Absolute there is no difference between Kṛṣṇa and His name.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Core Kṛṣṇa-tattva / nāma-tattva; high sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_011",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "mayā tatam idaṁ sarvaṁ ... There cannot be anything except Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_4"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "Kṛṣṇa is all-pervasive (BG 9.4, mayā tatam idaṁ sarvaṁ); nothing exists except Kṛṣṇa, so His sound-vibration cannot be different from Him.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by BG 9.4 citation; sensitive ontological claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_012",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "abhinnatvān nāma-nāminoḥ ... Kṛṣṇa and His name, they are identity. There is no difference.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "CC_MADHYA_17_133"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "As stated in śāstra (abhinnatvān nāma-nāminoḥ, Cc Madhya 17.133), Kṛṣṇa and His name are identical; there is no difference between them.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by Cc citation; nāma-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_013",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The importance of chanting holy name of the Lord is there in all Vedic scripture, but it is specially mentioned that it is useful in this age of Kali, because they cannot perform any other method.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "The importance of chanting the holy name is found in all Vedic scripture and applies to all ages, but it is specially useful in the age of Kali because other methods are impossible to perform.",
+      "claim_type": "practical",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated practical doctrine.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710130_CONV_ALLAHABAD_S02_CL_014",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There are different methods—karma, jñāna, yoga and bhakti—but everything is leading to bhakti. ... Actually, yoga means bhakti-yoga.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "claim_text": "The different methods—karma, jñāna, yoga and bhakti—all lead to bhakti: karma leading to bhakti is karma-yoga, jñāna leading to bhakti is jñāna-yoga, and yoga actually means bhakti-yoga.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+      "basis_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_009"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; thought continues into S03.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly states this claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SupremePersonalityOfGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa identified as the Supreme Personality of Godhead.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_Acarya",
+      "source_node_type": "Concept",
+      "relationship_type": "DIRECTS",
+      "target_node_id": "Concept_AcaryaUpasana",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Ācārya-upāsanam is worship of/following the ācāryas; relationship inferred from context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "ācārya-upāsana is the practice of serving/following the ācārya.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_005",
+      "applies_to_verse_ids": [
+        "BG_13_8"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 13th-chapter reference supports the ācārya-upāsanam claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this about Śaṅkarācārya.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_Sankaracarya",
+      "source_node_type": "Concept",
+      "relationship_type": "ACCEPTS",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Śaṅkarācārya accepted Kṛṣṇa as Supreme Lord per Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Law-court identification analogy explains naming Kṛṣṇa's parents.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states Lord Caitanya's method and philosophy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_LordCaitanya",
+      "source_node_type": "Concept",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_KrishnaBhakti",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-bhakti stated as Lord Caitanya's method.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_SON_OF",
+      "target_node_id": "Concept_NandaMaharaja",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa identified as vrajeśa-tanaya, son of Nanda Mahārāja.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the absoluteness/non-difference doctrine.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_HolyNameOfKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "NON_DIFFERENT_FROM",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Name explicitly declared non-different from Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; proposed as NON_DIFFERENT_FROM.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_014",
+      "applies_to_verse_ids": [
+        "BG_9_4"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_011",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 9.4 cited to support Kṛṣṇa's all-pervasiveness.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_015",
+      "applies_to_verse_ids": [
+        "CC_MADHYA_17_133"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Cc Madhya 17.133 cited to support name-named identity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_013",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the chanting recommendation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_HolyNameOfKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "RECOMMENDED_IN",
+      "target_node_id": "Concept_KaliYuga",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting the holy name especially recommended in Kali-yuga.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb RECOMMENDED_IN proposed for staging.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_KarmaYoga",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Bhakti",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_009"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Karma leading to bhakti is karma-yoga.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_JnanaYoga",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Bhakti",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_009"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Jñāna leading to bhakti is jñāna-yoga.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_BhaktiYoga",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Bhakti",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_009"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Yoga, meaning bhakti-yoga, culminates in bhakti.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes BG 9.4 (mayā tatam idaṁ sarvaṁ).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes Cc Madhya 17.133.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Quotes line attributed to Śaṅkarācārya's Gītā commentary; verification needed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Quotes ārādhyo bhagavān vrajeśa-tanaya verse [Caitanya-manjusa].",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted ācārya verse supports Lord Caitanya's philosophy claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of the single speaker turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_CL_012",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "710130_CONV_ALLAHABAD_S02_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5-6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The non-difference doctrine refutes the view that the name differs from Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_Vrndavana",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_ABODE_OF",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Vṛndāvana named as Kṛṣṇa's abode (tad-dhāma vṛndāvanam).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_Vyasadeva",
+      "source_node_type": "Concept",
+      "relationship_type": "ACCEPTS",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Vyāsadeva named among authorities accepting Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_Narada",
+      "source_node_type": "Concept",
+      "relationship_type": "ACCEPTS",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Nārada named among authorities accepting Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_Asita",
+      "source_node_type": "Concept",
+      "relationship_type": "ACCEPTS",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Asita named among authorities accepting Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_LordCaitanya",
+      "source_node_type": "Concept",
+      "relationship_type": "ACCEPTS",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Lord Caitanya worships Kṛṣṇa as the only worshipable Lord.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_033",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_SON_OF",
+      "target_node_id": "Concept_Devaki",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Śaṅkarācārya identifies Kṛṣṇa as son of Devakī.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_034",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_SON_OF",
+      "target_node_id": "Concept_Vasudeva",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_007"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Śaṅkarācārya identifies Kṛṣṇa as son of Vasudeva.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710130_CONV_ALLAHABAD_S02_REL_035",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "source_node_id": "710130_CONV_ALLAHABAD_S02_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_Forgetfulness",
+      "target_node_type": "Concept",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710130_CONV_ALLAHABAD_S02_EV_006"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Forgetfulness identified as the cause of failing to recognize God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Claim about the cause; forgetfulness is the explanatory concept.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "710130_CONV_ALLAHABAD_S02_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 1",
+      "canonical_source_reference": "Allahabad address, 30 Jan 1971, segment 2, para 1",
+      "raw_text_pointer": "here is God: Kṛṣṇa ... established Himself as the Supreme Personality of Godhead by His various activities",
+      "short_evidence_phrase": "here is God: Kṛṣṇa",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710130_CONV_ALLAHABAD_S02_EV_002",
+      "applies_to_verse_ids": [
+        "BG_9_4"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5",
+      "canonical_source_reference": "Allahabad address, 30 Jan 1971, segment 2, para 5",
+      "raw_text_pointer": "There is no difference between Kṛṣṇa and Kṛṣṇa's name, because Kṛṣṇa is Absolute ... mayā tatam idaṁ sarvaṁ",
+      "short_evidence_phrase": "no difference between Kṛṣṇa and Kṛṣṇa's name",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript statement with BG 9.4 citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710130_CONV_ALLAHABAD_S02_EV_003",
+      "applies_to_verse_ids": [
+        "CC_MADHYA_17_133"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "canonical_source_reference": "Allahabad address, 30 Jan 1971, segment 2, para 6",
+      "raw_text_pointer": "abhinnatvān nāma-nāminoḥ ... Kṛṣṇa and His name, they are identity. There is no difference.",
+      "short_evidence_phrase": "abhinnatvān nāma-nāminoḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Transcript with explicit Cc citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710130_CONV_ALLAHABAD_S02_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "canonical_source_reference": "Allahabad address, 30 Jan 1971, segment 2, para 4",
+      "raw_text_pointer": "Kṛṣṇa is accepted not in this modern age but in the past also, like Vyāsadeva, Nārada, Asita",
+      "short_evidence_phrase": "Vyāsadeva, Nārada, Asita ... have accepted",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript list of authorities.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710130_CONV_ALLAHABAD_S02_EV_005",
+      "applies_to_verse_ids": [
+        "BG_13_8"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "canonical_source_reference": "Allahabad address, 30 Jan 1971, segment 2, para 2",
+      "raw_text_pointer": "in the Thirteenth Chapter ... one of the item is ācārya-upāsanam: to follow the footsteps of the ācāryas",
+      "short_evidence_phrase": "ācārya-upāsanam",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "References BG 13th chapter (BG 13.8); exact verse number inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710130_CONV_ALLAHABAD_S02_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "canonical_source_reference": "Allahabad address, 30 Jan 1971, segment 2, para 2",
+      "raw_text_pointer": "This is due to forgetfulness. Kṛṣṇa is God. That is accepted by all the ācāryas.",
+      "short_evidence_phrase": "accepted by all the ācāryas",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710130_CONV_ALLAHABAD_S02_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "canonical_source_reference": "Allahabad address, 30 Jan 1971, segment 2, para 3",
+      "raw_text_pointer": "Śrīpāda Śaṅkarācārya has accepted Kṛṣṇa as the Supreme Lord: sa bhagavān svayaṁ kṛṣṇaḥ ... the son of Devakī and Vasudeva",
+      "short_evidence_phrase": "sa bhagavān svayaṁ kṛṣṇaḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Quote attributed to Śaṅkarācārya's Gītā commentary; needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710130_CONV_ALLAHABAD_S02_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "canonical_source_reference": "Allahabad address, 30 Jan 1971, segment 2, para 4",
+      "raw_text_pointer": "ārādhyo bhagavān vrajeśa-tanaya tad-dhāma vṛndāvanam",
+      "short_evidence_phrase": "ārādhyo bhagavān vrajeśa-tanaya",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted ācārya verse [Caitanya-manjusa]; source needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710130_CONV_ALLAHABAD_S02_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+      "canonical_source_reference": "Allahabad address, 30 Jan 1971, segment 2, para 7",
+      "raw_text_pointer": "everything is leading to bhakti ... Actually, yoga means bhakti-yoga.",
+      "short_evidence_phrase": "everything is leading to bhakti",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct transcript statement; continues into S03.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "710130_CONV_ALLAHABAD_S02_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_9_4"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 9.4",
+      "citation_text_or_pointer": "mayā tatam idaṁ sarvaṁ",
+      "quoted_text_as_appears": "mayā tatam idaṁ sarvaṁ",
+      "quoted_text_iast": "mayā tatam idaṁ sarvaṁ (jagad avyakta-mūrtinā)",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "By Me, in My unmanifested form, this entire universe is pervaded.",
+      "citation_marker_text": "Bg. 9.4",
+      "appears_in_paragraph_id": "710130_CONV_ALLAHABAD_S02_P005",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710130_CONV_ALLAHABAD_S02_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_AbsoluteTruth"
+      ],
+      "normalized_reference_candidate": "BG_9_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mayā tatam idaṁ sarvaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_4",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_4_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_4_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_9_4"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 9.4 clearly quoted and cited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710130_CONV_ALLAHABAD_S02_CIT_002",
+      "applies_to_verse_ids": [
+        "CC_MADHYA_17_133"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "Cc. Madhya 17.133",
+      "citation_text_or_pointer": "abhinnatvān nāma-nāminoḥ",
+      "quoted_text_as_appears": "abhinnatvān nāma-nāminoḥ",
+      "quoted_text_iast": "abhinnatvān nāma-nāminoḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "There is no difference between the holy name and the Lord Himself (the name and the named are non-different).",
+      "citation_marker_text": "Cc. Madhya 17.133",
+      "appears_in_paragraph_id": "710130_CONV_ALLAHABAD_S02_P006",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710130_CONV_ALLAHABAD_S02_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_IdentityOfNameAndNamed",
+        "Concept_HolyNameOfKrishna"
+      ],
+      "normalized_reference_candidate": "CC_MADHYA_17_133",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (text); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "abhinnatvān nāma-nāminoḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_MADHYA_17_133",
+      "linked_prabhupada_translation_node_candidate_id": "CC_MADHYA_17_133_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "CC_MADHYA_17_133_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "CC_MADHYA_17_133"
+      ],
+      "normalization_confidence_score_percent": 86,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Cc Madhya 17.133 clearly quoted with marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710130_CONV_ALLAHABAD_S02_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śaṅkarācārya's commentary on Bhagavad-gītā (Gītā-bhāṣya)",
+      "source_reference": "Śaṅkarācārya, Bhagavad-gītā commentary (as cited)",
+      "citation_text_or_pointer": "sa bhagavān svayaṁ kṛṣṇaḥ",
+      "quoted_text_as_appears": "sa bhagavān svayaṁ kṛṣṇaḥ",
+      "quoted_text_iast": "sa bhagavān svayaṁ kṛṣṇaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "That Supreme Personality of Godhead is Kṛṣṇa Himself.",
+      "citation_marker_text": "his comments on Bhagavad-gītā",
+      "appears_in_paragraph_id": "710130_CONV_ALLAHABAD_S02_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710130_CONV_ALLAHABAD_S02_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Sankaracarya",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "acarya_work",
+      "quoted_source_category": "acarya_work",
+      "quoted_source_author_name": "Śrīpāda Śaṅkarācārya",
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sa bhagavān svayaṁ kṛṣṇaḥ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Śaṅkarācārya Gītā-bhāṣya (introductory verse)",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Line attributed to Śaṅkarācārya's Gītā commentary; exact source and wording need verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710130_CONV_ALLAHABAD_S02_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Caitanya-mañjuṣā (as cited)",
+      "source_reference": "Caitanya-manjusa (as cited in transcript)",
+      "citation_text_or_pointer": "ārādhyo bhagavān vrajeśa-tanaya tad-dhāma vṛndāvanam",
+      "quoted_text_as_appears": "ārādhyo bhagavān vrajeśa-tanaya tad-dhāma vṛndāvanam",
+      "quoted_text_iast": "ārādhyo bhagavān vrajeśa-tanayas tad-dhāma vṛndāvanam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The worshipable object is the Supreme Lord, the son of the King of Vraja (Kṛṣṇa), and His abode is Vṛndāvana.",
+      "citation_marker_text": "[Caitanya-manjusa]",
+      "appears_in_paragraph_id": "710130_CONV_ALLAHABAD_S02_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710130_CONV_ALLAHABAD_S02_T001"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_LordCaitanya",
+        "Concept_Krishna",
+        "Concept_Vrndavana"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "acarya_work",
+      "quoted_source_category": "acarya_work",
+      "quoted_source_author_name": "Gauḍīya Vaiṣṇava ācārya (as cited)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ārādhyo bhagavān vrajeśa-tanaya",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Caitanya-mañjuṣā / Gauḍīya ācārya verse",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 58,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Gauḍīya ācārya verse cited as [Caitanya-manjusa]; exact source needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710130_CONV_ALLAHABAD_S02_CIT_005",
+      "applies_to_verse_ids": [
+        "BG_13_8"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG Chapter 13 (ācārya-upāsanam, BG 13.8)",
+      "citation_text_or_pointer": "ācārya-upāsanam (BG 13th chapter)",
+      "quoted_text_as_appears": "ācārya-upāsanam",
+      "quoted_text_iast": "ācārya-upāsanam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "approaching / worship of a bona fide spiritual master",
+      "citation_marker_text": "in the Thirteenth Chapter",
+      "appears_in_paragraph_id": "710130_CONV_ALLAHABAD_S02_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "710130_CONV_ALLAHABAD_S02_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_AcaryaUpasana",
+        "Concept_Acarya"
+      ],
+      "normalized_reference_candidate": "BG_13_8",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ācārya-upāsanam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_8",
+      "linked_prabhupada_translation_node_candidate_id": "BG_13_8_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_13_8_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_13_8",
+        "BG_13_7-8"
+      ],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Chapter referenced; exact verse (BG 13.8) inferred for the term ācārya-upāsanam.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "710130_CONV_ALLAHABAD_S02_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Identification by father's name in a law court",
+      "source_domain": "legal identification of a person by parentage",
+      "target_domain": "scriptural identification of Kṛṣṇa as the Supreme Lord",
+      "analogy_summary": "Just as a person is identified in a law court by the father's name, Śaṅkarācārya identified Kṛṣṇa by naming His father (and also His mother) so that people would not be misdirected about who Kṛṣṇa is.",
+      "illustrates_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_Sankaracarya",
+        "Concept_Devaki",
+        "Concept_Vasudeva"
+      ],
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 3",
+      "limitations": "The comparison is to legal identification by parentage only; it does not imply Kṛṣṇa's transcendental nature is subject to mundane legal categories.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit analogy ('Just like our identification in the law court').",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "710130_CONV_ALLAHABAD_S02_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Kṛṣṇa's name is different from Kṛṣṇa",
+      "view_summary": "The (implicitly refuted) view that Kṛṣṇa's name, as a mere sound-vibration, is different from Kṛṣṇa Himself.",
+      "who_or_what_holds_view": "Materialistic / mundane conception of sound and name",
+      "refuted_by_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_012",
+        "710130_CONV_ALLAHABAD_S02_CL_010"
+      ],
+      "corrected_view_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_012"
+      ],
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5-6",
+      "refutation_reason": "Because Kṛṣṇa is Absolute, there is no difference between Him and His name (abhinnatvān nāma-nāminoḥ).",
+      "domain_tags": [
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Refuted view is implied by the rhetorical question and non-difference doctrine rather than named explicitly.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "710130_CONV_ALLAHABAD_S02_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Convergence of spiritual methods upon bhakti",
+      "process_type": "argument_sequence",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+      "central_claim_id": "710130_CONV_ALLAHABAD_S02_CL_014",
+      "related_concept_ids": [
+        "Concept_KarmaYoga",
+        "Concept_JnanaYoga",
+        "Concept_BhaktiYoga",
+        "Concept_Bhakti"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "710130_CONV_ALLAHABAD_S02_PC_001_STEP_001",
+          "step_label": "different methods exist",
+          "step_description": "There are different methods: karma, jñāna, yoga and bhakti.",
+          "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+          "related_concept_ids": [
+            "Concept_KarmaYoga",
+            "Concept_JnanaYoga",
+            "Concept_BhaktiYoga",
+            "Concept_Bhakti"
+          ],
+          "leads_to_step_id": "710130_CONV_ALLAHABAD_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "710130_CONV_ALLAHABAD_S02_PC_001_STEP_002",
+          "step_label": "karma/jñāna directed to bhakti",
+          "step_description": "When karma leads to bhakti it is karma-yoga; when jñāna leads to bhakti it is jñāna-yoga.",
+          "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+          "related_concept_ids": [
+            "Concept_KarmaYoga",
+            "Concept_JnanaYoga"
+          ],
+          "leads_to_step_id": "710130_CONV_ALLAHABAD_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "710130_CONV_ALLAHABAD_S02_PC_001_STEP_003",
+          "step_label": "all culminate in bhakti",
+          "step_description": "Everything leads to bhakti; yoga actually means bhakti-yoga.",
+          "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 7",
+          "related_concept_ids": [
+            "Concept_BhaktiYoga",
+            "Concept_Bhakti"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Convergence stated by Prabhupāda; thought continues into S03.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "710130_CONV_ALLAHABAD_S02_INS_001",
+      "applies_to_verse_ids": [
+        "BG_13_8"
+      ],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Follow the footsteps of the ācāryas (ācārya-upāsanam) as a means of God-realization and self-realization.",
+      "basis_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_006",
+        "710130_CONV_ALLAHABAD_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Acarya",
+        "Concept_AcaryaUpasana"
+      ],
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 2",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction drawn from BG 13th-chapter item; verse number inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710130_CONV_ALLAHABAD_S02_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant the holy name of the Lord, which is especially recommended and effective in this age of Kali because other methods cannot be performed.",
+      "basis_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_013",
+        "710130_CONV_ALLAHABAD_S02_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_HolyNameOfKrishna",
+        "Concept_KaliYuga"
+      ],
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+      "application_domains": [
+        "sadhana",
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical recommendation for the age of Kali.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "710130_CONV_ALLAHABAD_S02_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710130_CONV_ALLAHABAD_S02"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Kṛṣṇa's appearance in India five thousand years ago",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Kṛṣṇa appeared personally in India about five thousand years ago, exhibited His godly qualities, and established Himself as the Supreme Personality of Godhead through His various activities; yet people still fail to recognize Him.",
+      "characters_or_persons": [
+        "Kṛṣṇa"
+      ],
+      "places": [
+        "India"
+      ],
+      "time_context": "about five thousand years ago",
+      "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 1",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_002",
+        "710130_CONV_ALLAHABAD_S02_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "710130_CONV_ALLAHABAD_S02_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Reference to Kṛṣṇa's appearance used to establish He is God.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Stated within a conversational (P0C) address; supports but does not independently define siddhānta.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Jīva-tattva",
+    "Epistemology",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Ontology",
+    "Comparative Philosophy",
+    "Consciousness Studies",
+    "Psychology",
+    "Sociology",
+    "Cosmology",
+    "History / Sacred History",
+    "Scriptural Citation Layer",
+    "Philology and Sanskrit Semantics",
+    "Soteriology",
+    "Hermeneutics and Interpretation"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "710130_CONV_ALLAHABAD_S02_SVF_001",
+      "topic": "Kṛṣṇa-tattva / nāma-tattva",
+      "description": "Segment asserts Kṛṣṇa is the Supreme Personality of Godhead and that His name is non-different from Him; sensitive topics requiring senior review.",
+      "related_node_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_001",
+        "710130_CONV_ALLAHABAD_S02_CL_010",
+        "710130_CONV_ALLAHABAD_S02_CL_012"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "710130_CONV_ALLAHABAD_S02_SVF_002",
+      "topic": "Guru-tattva (ācārya-upāsana)",
+      "description": "Segment teaches following the ācāryas as a means of realization; guru-tattva sensitivity.",
+      "related_node_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_006",
+        "710130_CONV_ALLAHABAD_S02_INS_001"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "710130_CONV_ALLAHABAD_S02_SVF_003",
+      "topic": "Māyāvāda / Comparative philosophy",
+      "description": "Claim that Śaṅkarācārya accepted Kṛṣṇa as Supreme; attribution to his commentary needs source verification.",
+      "related_node_ids": [
+        "710130_CONV_ALLAHABAD_S02_CL_007",
+        "710130_CONV_ALLAHABAD_S02_CIT_003"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps provided; timestamp_status is PENDING_ALIGNMENT. Segment ids and paragraph references preserve alignment.",
+      "impact": "none",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets within the source file were not supplied in the input.",
+      "impact": "low",
+      "action_required": "populate_offsets_in_postprocessing"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "Target segment contains no audience Q&A (has_audience_qa=false); it is monologue teaching.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "authority_code",
+      "layer_or_field": "source_record.authority_code vs speaker_turn.authority_code",
+      "description": "Lecture metadata/authority_profile gives P0C while the target-segment speaker_turn gives P0B. Inherited P0C from the unit manifest per the 'Authority is INHERITED' rule; discrepancy flagged for human decision.",
+      "impact": "medium",
+      "action_required": "human_authority_review"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Unit manifest/authority_profile is P0C (conversational), but the input speaker_turn for this segment carries P0B (lecture). All emitted nodes inherit P0C per the inheritance rule; a human may wish to confirm whether this formal public address should be classified P0B. No silent upgrade performed.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches Kṛṣṇa-tattva, nāma-tattva and guru-tattva; senior_review_required set on affected nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs NON_DIFFERENT_FROM and RECOMMENDED_IN are not in the registered vocabulary; used for staging and proposed under emergent_discoveries.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "BG 13.8 verse number for 'ācārya-upāsanam' and the exact sources of the Śaṅkarācārya line and the Caitanya-manjusa verse are inferred/needs-verification; marked NEEDS_SOURCE_VERIFICATION.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Segment ends mid-sentence ('As it is stated in the Bhagavad-gītā,') and continues into S03 (BG 6.47); recorded as a cross_segment_link_candidate.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 14,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 11,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority code inherited as P0C from unit manifest though segment speaker_turn said P0B; flagged for human review.",
+      "Two non-standard relationship verbs used and proposed for the registry.",
+      "Several quoted-source references require verification (BG 13.8, Śaṅkarācārya line, Caitanya-manjusa verse)."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "710130_CONV_ALLAHABAD_S02_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "710130_CONV_ALLAHABAD_S02_CL_014",
+      "to_segment_id": "710130_CONV_ALLAHABAD_S03",
+      "to_reference_hint": "yoginām api sarveṣāṁ ... (BG 6.47) completes 'As it is stated in the Bhagavad-gītā,'",
+      "evidence_span_or_pointer": "710130_CONV_ALLAHABAD_S02 para 7 ends 'As it is stated in the Bhagavad-gītā,' and S03 opens with the BG 6.47 verse.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Sentence is syntactically completed by the opening of S03.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "710130_CONV_ALLAHABAD_S02_XSL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "710130_CONV_ALLAHABAD_S02_CL_001",
+      "to_segment_id": "710130_CONV_ALLAHABAD_S01",
+      "to_reference_hint": "S01 introduces bhagavat-dharma and 'When I speak Kṛṣṇa, Kṛṣṇa means God'",
+      "evidence_span_or_pointer": "S02 'here is God: Kṛṣṇa' continues the S01 identification of Kṛṣṇa with God (Kṛṣṇas tu bhagavān svayam).",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit thematic continuity with the prior segment's thesis.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Two non-standard relationship verbs (NON_DIFFERENT_FROM, RECOMMENDED_IN) were needed; no new domains, node types, or chunk/claim types required.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "NON_DIFFERENT_FROM",
+        "description": "Asserts tattva-level non-difference (identity) between the Lord's feature (e.g. His name) and the Lord Himself, as in nāma-tattva.",
+        "direction_rule": "Feature_of_Absolute -> the_Absolute",
+        "closest_existing_relationship_type": "IS_DEFINED_BY / MANIFESTS_AS",
+        "reason_for_addition": "Existing concept-to-concept verbs do not capture ontological non-difference/identity (abhinnatva) that is central to Vaiṣṇava siddhānta.",
+        "example_edges_in_this_target_segment": [
+          "Concept_HolyNameOfKrishna NON_DIFFERENT_FROM Concept_Krishna"
+        ],
+        "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 5-6",
+        "evidence_span_or_pointer": "There is no difference between Kṛṣṇa and Kṛṣṇa's name ... abhinnatvān nāma-nāminoḥ",
+        "confidence_score_percent": 80,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      },
+      {
+        "proposed_relationship_type": "RECOMMENDED_IN",
+        "description": "Links a practice to the age/time-context in which śāstra specially recommends it.",
+        "direction_rule": "Practice -> Age/TimeContext",
+        "closest_existing_relationship_type": "PRESCRIBES / LEADS_TO",
+        "reason_for_addition": "Existing verbs do not express that a practice is specially enjoined for a particular yuga.",
+        "example_edges_in_this_target_segment": [
+          "Concept_HolyNameOfKrishna RECOMMENDED_IN Concept_KaliYuga"
+        ],
+        "source_text_reference": "710130_CONV_ALLAHABAD_S02 para 6",
+        "evidence_span_or_pointer": "it is specially mentioned that it is useful in this age of Kali",
+        "confidence_score_percent": 78,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_710130_CONV_ALLAHABAD_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-prefixed IDs used for all structure, chunk, claim, relationship, evidence, citation, analogy, story, process-chain and instruction nodes. Concept IDs use canonical registry form (Concept_*) as required by the global concept registry."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "710130_CONV_ALLAHABAD_S02_REL_013",
+      "710130_CONV_ALLAHABAD_S02_REL_017"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "There is no difference between Kṛṣṇa and Kṛṣṇa's name",
+        "why_risky": "Correct siddhānta (nāma-tattva) but high-sensitivity; must be stated with the qualification that Kṛṣṇa is Absolute, as the source does.",
+        "handling": "Preserved with source qualification; senior_review_required set."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain as spoken: because Kṛṣṇa is Absolute, His holy name is non-different from Him (abhinnatvān nāma-nāminoḥ).",
+    "notes": "No unsafe or refuted view is presented as accepted doctrine; the implicitly refuted view is marked as RefutedView."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve authority-code discrepancy (manifest P0C vs speaker_turn P0B).",
+      "Verify quoted-source references (BG 13.8, Śaṅkarācārya Gītā-bhāṣya line, Caitanya-manjusa verse)."
+    ],
+    "minor_improvements": [
+      "Populate char offsets and timestamps during postprocessing.",
+      "Review proposed non-standard relationship verbs for registry adoption."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

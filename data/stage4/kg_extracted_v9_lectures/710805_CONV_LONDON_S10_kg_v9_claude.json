@@ -1,0 +1,4393 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_710805_CONV_LONDON_S10",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "710805_CONV_LONDON_S10",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "710805_CONV_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_710805_CONV_LONDON_S10",
+    "lecture_id": "710805_CONV_LONDON",
+    "title": "Lecture Engagement",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "710805_CONV_LONDON_S10",
+    "segment_index": 10,
+    "total_segments": 10,
+    "previous_segment_id": "710805_CONV_LONDON_S09",
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 710805_CONV_LONDON_S10>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 710805_CONV_LONDON_S10>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "general_address",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 78,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English Q&A with quoted Sanskrit verse (BG 18.54) and Sanskrit maxim (ahiṁsā paramo dharmaḥ).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "qa_segment",
+    "date": "1971-08-05",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "710805_CONV_LONDON_S10",
+    "canonical_source_reference": "Lecture Engagement, London, August 5, 1971 — segment S10 (audience Q&A)",
+    "raw_text_ref": "710805_CONV_LONDON_S10",
+    "verification_status": "needs_review",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "710805_CONV_LONDON",
+    "lecture_title": "Lecture Engagement",
+    "date_iso": "1971-08-05",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "710805_CONV_LONDON_S10",
+    "segment_index": 10,
+    "boundary_type": "qa_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Audience Q&A: animals slaughtering animals vs human duty; Kṛṣṇa consciousness as perfection of life; the gold ring; Kṛṣṇa consciousness vs Christ/Śiva consciousness; the golden rule, samaḥ sarveṣu bhūteṣu (BG 18.54), ahiṁsā, and closing remark.",
+    "verse_refs": [
+      "BG_18_54"
+    ],
+    "segment_discussed_refs": [
+      "BG_18_54"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [
+      "BG_18_54"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "710805_CONV_LONDON_S10_T001",
+        "speaker": "Guest (5)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Why do animals slaughter animals?",
+        "source_text_reference": "S10 turn T001",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S10_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because they are animal. But you are a human being. You cannot do that.",
+        "source_text_reference": "S10 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S10_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You want to be like animal? ... If you want to imitate animals, then you are animal.",
+        "source_text_reference": "S10 turn T006",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S10_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, Kṛṣṇa consciousness means perfection of life.",
+        "source_text_reference": "S10 turn T008",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S10_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because you have given me, just to please me... just to please my disciple I put it. And when there is opportunity, I give it to somebody.",
+        "source_text_reference": "S10 turn T014/T016",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S10_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṛṣṇa consciousness is perfect consciousness, and other consciousness is adulterated consciousness. Just like clear water and adulterated water...",
+        "source_text_reference": "S10 turn T020",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S10_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, that's nice... samaḥ sarveṣu bhūteṣu (Bg. 18.54)... if you have got a right to live, then you should give the same right to other living entities... Christian first commandment 'Thou shall not kill'... ahiṁsā, nonviolence...",
+        "source_text_reference": "S10 turn T025",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "710805_CONV_LONDON_S10",
+    "paragraphs": [
+      {
+        "paragraph_id": "710805_CONV_LONDON_S10_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Animal-slaughter exchange (T001–T006).",
+        "source_text_reference": "S10 T001-T006",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710805_CONV_LONDON_S10_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Gold-ring exchange (T007–T018).",
+        "source_text_reference": "S10 T007-T018",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710805_CONV_LONDON_S10_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "KC vs Christ/Śiva consciousness and the golden rule / samaḥ sarveṣu bhūteṣu (T019–T026).",
+        "source_text_reference": "S10 T019-T026",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_710805_CONV_LONDON_S10",
+      "node_type": "LectureSegment",
+      "label": "London lecture Q&A segment S10",
+      "work_id": "710805_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_node_id": "710805_CONV_LONDON",
+      "source_text_reference": "S10",
+      "canonical_source_reference": "Lecture Engagement, London, August 5, 1971 — S10",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity given explicitly in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710805_CONV_LONDON_S10_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer on imitating animals",
+      "work_id": "710805_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_node_id": "LECTURE_710805_CONV_LONDON_S10",
+      "source_text_reference": "S10 T006",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05 — S10 T006",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710805_CONV_LONDON_S10_T020",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer on adulterated consciousness",
+      "work_id": "710805_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 20,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_node_id": "LECTURE_710805_CONV_LONDON_S10",
+      "source_text_reference": "S10 T020",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05 — S10 T020",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; comparative-philosophy content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710805_CONV_LONDON_S10_T025",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer on samaḥ sarveṣu bhūteṣu and ahiṁsā",
+      "work_id": "710805_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 25,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_node_id": "LECTURE_710805_CONV_LONDON_S10",
+      "source_text_reference": "S10 T025",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05 — S10 T025",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; quotes BG 18.54.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710805_CONV_LONDON_S10_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "BG 18.54 (brahma-bhūtaḥ prasannātmā...)",
+      "work_id": "BG",
+      "chapter_id": "BG_18",
+      "verse_id": "BG_18_54",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_node_id": "710805_CONV_LONDON_S10_T025",
+      "source_text_reference": "S10 T025",
+      "canonical_source_reference": "Bhagavad-gītā 18.54",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited with marker 'Bg. 18.54'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "710805_CONV_LONDON_S10_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Because they are animal. But you are a human being. You cannot do that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_ref": "710805_CONV_LONDON_S10_T004",
+      "parent_paragraph_id": "710805_CONV_LONDON_S10_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Because they are animal. But you are a human being. You cannot do that.",
+      "source_text_reference": "S10 T004",
+      "summary": "Animals kill because they are animals; a human being is meant to be above such behavior and must not slaughter.",
+      "answers_questions": [
+        "710805_CONV_LONDON_S10_Q_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "710805_CONV_LONDON_S10_CL_001"
+      ],
+      "relationship_ids": [
+        "710805_CONV_LONDON_S10_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710805_CONV_LONDON_S10_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct short answer; meaning clear in dialogue context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710805_CONV_LONDON_S10_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If you imitate animal, the slaughtering another animal... then you become animal. ... If you want to imitate animals, then you are animal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_ref": "710805_CONV_LONDON_S10_T006",
+      "parent_paragraph_id": "710805_CONV_LONDON_S10_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "You want to be like animal? ... If you imitate animal, the slaughtering another animal, therefore I shall slaughter another man or animal, then you become animal. Why you distinguish yourself from animal? ... If you want to imitate animals, then you are animal.",
+      "source_text_reference": "S10 T006",
+      "summary": "To justify killing by citing animal behavior is to imitate animals; such imitation reduces the human to the animal platform.",
+      "answers_questions": [
+        "710805_CONV_LONDON_S10_Q_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "710805_CONV_LONDON_S10_CL_002"
+      ],
+      "relationship_ids": [
+        "710805_CONV_LONDON_S10_REL_002",
+        "710805_CONV_LONDON_S10_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710805_CONV_LONDON_S10_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching answering the objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710805_CONV_LONDON_S10_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes, Kṛṣṇa consciousness means perfection of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_ref": "710805_CONV_LONDON_S10_T008",
+      "parent_paragraph_id": "710805_CONV_LONDON_S10_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Yes, Kṛṣṇa consciousness means perfection of life.",
+      "source_text_reference": "S10 T008",
+      "summary": "Kṛṣṇa consciousness is defined as the perfection of life.",
+      "answers_questions": [
+        "710805_CONV_LONDON_S10_Q_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "710805_CONV_LONDON_S10_CL_003"
+      ],
+      "relationship_ids": [
+        "710805_CONV_LONDON_S10_REL_004",
+        "710805_CONV_LONDON_S10_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definitional statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710805_CONV_LONDON_S10_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Because you have given me, just to please me... just to please my disciple I put it. And when there is opportunity, I give it to somebody.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_ref": "710805_CONV_LONDON_S10_T016",
+      "parent_paragraph_id": "710805_CONV_LONDON_S10_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Because you have given me, just to please me. ... If some my disciples gives me some ring—I have not purchased it—so just to please my disciple I put it. And when there is opportunity, I give it to somebody. That's all.",
+      "source_text_reference": "S10 T014/T016",
+      "summary": "Prabhupāda wears the gold ring given by a disciple only to please the disciple, not from acquisitiveness, and gives it away when occasion arises.",
+      "answers_questions": [
+        "710805_CONV_LONDON_S10_Q_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "710805_CONV_LONDON_S10_CL_010"
+      ],
+      "relationship_ids": [
+        "710805_CONV_LONDON_S10_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "710805_CONV_LONDON_S10_STORY_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Personal, contextual explanation; not a general doctrinal claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710805_CONV_LONDON_S10_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa consciousness is perfect consciousness, and other consciousness is adulterated consciousness. Just like clear water and adulterated water...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_ref": "710805_CONV_LONDON_S10_T020",
+      "parent_paragraph_id": "710805_CONV_LONDON_S10_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa consciousness is perfect consciousness, and other consciousness is adulterated consciousness. Just like clear water and adulterated water, there are different grades of adulterated water. In some water there is less mud and some there is more mud. But actual water means clear crystal water. That is Kṛṣṇa consciousness.",
+      "source_text_reference": "S10 T020",
+      "summary": "Kṛṣṇa consciousness is perfect/pure consciousness; other forms (e.g. Christ, Śiva consciousness) are adulterated to varying degrees, like water with varying amounts of mud.",
+      "answers_questions": [
+        "710805_CONV_LONDON_S10_Q_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "710805_CONV_LONDON_S10_CL_004"
+      ],
+      "relationship_ids": [
+        "710805_CONV_LONDON_S10_REL_006",
+        "710805_CONV_LONDON_S10_REL_007",
+        "710805_CONV_LONDON_S10_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement but comparative-religion content is doctrinally sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710805_CONV_LONDON_S10_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "samaḥ sarveṣu bhūteṣu (Bg. 18.54): equal to all living entities... one of the qualification for being advanced in Kṛṣṇa consciousness... possible when one is free from material consciousness... otherwise lip sympathy... third stage.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_ref": "710805_CONV_LONDON_S10_T025",
+      "parent_paragraph_id": "710805_CONV_LONDON_S10_P003",
+      "chunk_sequence_number": 6,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "That is called samaḥ sarveṣu bhūteṣu, equal to all living entities. That is one of the qualification for being advanced in Kṛṣṇa consciousness, to see everyone on the equal level. But that is possible when one is free from this material consciousness... otherwise it is simply lip sympathy. ... That samaḥ sarveṣu bhūteṣu is the third stage in advancing in spiritual consciousness.",
+      "source_text_reference": "S10 T025",
+      "summary": "Equal vision of all living beings (samaḥ sarveṣu bhūteṣu, BG 18.54) is a qualification of advancement in KC; it is real only when free of material consciousness, and is the third stage of spiritual advancement.",
+      "answers_questions": [
+        "710805_CONV_LONDON_S10_Q_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "710805_CONV_LONDON_S10_CL_005",
+        "710805_CONV_LONDON_S10_CL_006",
+        "710805_CONV_LONDON_S10_CL_007"
+      ],
+      "relationship_ids": [
+        "710805_CONV_LONDON_S10_REL_009",
+        "710805_CONV_LONDON_S10_REL_010",
+        "710805_CONV_LONDON_S10_REL_011",
+        "710805_CONV_LONDON_S10_REL_012"
+      ],
+      "process_chain_ids": [
+        "710805_CONV_LONDON_S10_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching supported by quoted BG 18.54.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710805_CONV_LONDON_S10_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "if you have got a right to live, then you should give the same right to other living entities... 'Thou shall not kill'... ahiṁsā, nonviolence... different grade of thought... come to KC platform, everything in perfection.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "parent_ref": "710805_CONV_LONDON_S10_T025",
+      "parent_paragraph_id": "710805_CONV_LONDON_S10_P003",
+      "chunk_sequence_number": 7,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "If you have got a right to live, then you should give the same right to other living entities. If you do not want to be killed, then why should you kill others? And in Christian religion that is the first commandment: 'Thou shall not kill.' ... Ahimsa paramadharma. Lord Buddha's. He says ahiṁsā, nonviolence, is the first class. So there are different grade of thought. But if you come to this platform, Kṛṣṇa consciousness, everything you will find in your life in perfection.",
+      "source_text_reference": "S10 T025",
+      "summary": "The reciprocal right to live underlies the golden rule; nonviolence is affirmed as a first principle across Christianity and Buddhism, representing different grades of thought, all perfected on the KC platform.",
+      "answers_questions": [
+        "710805_CONV_LONDON_S10_Q_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "710805_CONV_LONDON_S10_CL_008",
+        "710805_CONV_LONDON_S10_CL_009"
+      ],
+      "relationship_ids": [
+        "710805_CONV_LONDON_S10_REL_013",
+        "710805_CONV_LONDON_S10_REL_014",
+        "710805_CONV_LONDON_S10_REL_015",
+        "710805_CONV_LONDON_S10_REL_017",
+        "710805_CONV_LONDON_S10_REL_018"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710805_CONV_LONDON_S10_INS_003",
+        "710805_CONV_LONDON_S10_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching; cross-religious references need source verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "710805_CONV_LONDON_S10_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "samaḥ sarveṣu bhūteṣu",
+      "legacy_transliteration": null,
+      "base_form": "sama",
+      "english_gloss": "equal to all living entities; equal vision toward all beings",
+      "grammar_note": "phrase from BG 18.54",
+      "source_text_reference": "S10 T025",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_EqualVision"
+      ],
+      "related_sanskrit_terms": [
+        "710805_CONV_LONDON_S10_SKT_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly spoken and glossed.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710805_CONV_LONDON_S10_SKT_002",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahma-bhūtaḥ",
+      "legacy_transliteration": null,
+      "base_form": "brahma-bhūta",
+      "english_gloss": "one situated on the spiritual (Brahman) platform",
+      "grammar_note": "from BG 18.54",
+      "source_text_reference": "S10 T025",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BrahmaBhuta"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verse term.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710805_CONV_LONDON_S10_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ahiṁsā",
+      "legacy_transliteration": "ahimsa",
+      "base_form": "ahiṁsā",
+      "english_gloss": "nonviolence",
+      "grammar_note": null,
+      "source_text_reference": "S10 T025",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Ahimsa"
+      ],
+      "related_sanskrit_terms": [
+        "710805_CONV_LONDON_S10_SKT_004"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly spoken and glossed as nonviolence.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710805_CONV_LONDON_S10_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "ahiṁsā paramo dharmaḥ",
+      "legacy_transliteration": "ahimsa paramadharma",
+      "base_form": "ahiṁsā paramo dharmaḥ",
+      "english_gloss": "nonviolence is the highest dharma (maxim)",
+      "grammar_note": "aphoristic maxim quoted by Prabhupāda",
+      "source_text_reference": "S10 T025",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "710805_CONV_LONDON_S10_SKT_003"
+      ],
+      "related_concepts": [
+        "Concept_Ahimsa"
+      ],
+      "related_sanskrit_terms": [
+        "710805_CONV_LONDON_S10_SKT_003"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Maxim spoken; exact scriptural source attribution needs verification.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "theological_entity",
+      "aliases": [
+        "God consciousness",
+        "Krishna consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "Pure, perfect consciousness centered on Kṛṣṇa; described here as the perfection and perfect platform of life.",
+      "canonical_definition": "Perfect consciousness in relationship with Kṛṣṇa (God).",
+      "definition_source_refs": [
+        "S10 T008",
+        "S10 T020"
+      ],
+      "source_occurrence_refs": [
+        "S10 T008",
+        "S10 T020",
+        "S10 T025"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_003",
+        "710805_CONV_LONDON_S10_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_002",
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710805_CONV_LONDON_S10_INS_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PerfectionOfLife",
+      "label": "Perfection of life",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The perfected goal of human existence, identified with Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T008"
+      ],
+      "source_occurrence_refs": [
+        "S10 T008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PerfectionOfLife"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanBeing",
+      "label": "Human being",
+      "type": "ontological_entity",
+      "aliases": [
+        "human",
+        "man"
+      ],
+      "sanskrit_labels": [],
+      "description": "A human being, distinguished from animals by the capacity and duty to rise above mere bodily/animal behavior.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T004",
+        "S10 T006"
+      ],
+      "source_occurrence_refs": [
+        "S10 T004",
+        "S10 T006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710805_CONV_LONDON_S10_INS_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanBeing"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Animal",
+      "label": "Animal",
+      "type": "ontological_entity",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A lower life form whose behavior (including killing other animals) arises from animal nature.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T004",
+        "S10 T006"
+      ],
+      "source_occurrence_refs": [
+        "S10 T004",
+        "S10 T006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Animal"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnimalSlaughter",
+      "label": "Slaughter of animals / killing",
+      "type": "process",
+      "aliases": [
+        "animal killing",
+        "slaughtering"
+      ],
+      "sanskrit_labels": [],
+      "description": "The act of killing other living beings; natural to animals but prohibited for humans who are meant to rise above it.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T006"
+      ],
+      "source_occurrence_refs": [
+        "S10 T006",
+        "S10 T025"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710805_CONV_LONDON_S10_INS_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AnimalSlaughter"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AdulteratedConsciousness",
+      "label": "Adulterated consciousness",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Impure consciousness mixed to varying degrees with material contamination, contrasted with pure Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T020"
+      ],
+      "source_occurrence_refs": [
+        "S10 T020"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AdulteratedConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly discussed; comparative-religion sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChristConsciousness",
+      "label": "Christ consciousness",
+      "type": "modern_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Consciousness centered on Christ, raised by the questioner; characterized by Prabhupāda as a grade of adulterated consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T019",
+        "S10 T020"
+      ],
+      "source_occurrence_refs": [
+        "S10 T019",
+        "S10 T020"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ChristConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Mentioned by questioner and addressed; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SivaConsciousness",
+      "label": "Śiva consciousness",
+      "type": "modern_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Consciousness centered on Śiva, raised by the questioner; characterized by Prabhupāda as a grade of adulterated consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T019",
+        "S10 T020"
+      ],
+      "source_occurrence_refs": [
+        "S10 T019",
+        "S10 T020"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SivaConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Mentioned by questioner and addressed; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EqualVision",
+      "label": "Equal vision of all living entities (samaḥ sarveṣu bhūteṣu)",
+      "type": "state",
+      "aliases": [
+        "universal brotherhood",
+        "equality of vision"
+      ],
+      "sanskrit_labels": [
+        "samaḥ sarveṣu bhūteṣu"
+      ],
+      "description": "Seeing all living beings on an equal level; a qualification and third stage of advancement in spiritual/Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T025"
+      ],
+      "source_occurrence_refs": [
+        "S10 T025"
+      ],
+      "related_sanskrit_terms": [
+        "710805_CONV_LONDON_S10_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_005",
+        "710805_CONV_LONDON_S10_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "710805_CONV_LONDON_S10_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_EqualVision",
+        "Concept_SamahSarveshuBhuteshu"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly taught and glossed with BG 18.54.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialConsciousness",
+      "label": "Material consciousness",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Consciousness bound to matter, in which genuine equal vision is impossible and remains mere lip sympathy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T025"
+      ],
+      "source_occurrence_refs": [
+        "S10 T025"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "710805_CONV_LONDON_S10_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualConsciousness",
+      "label": "Spiritual consciousness",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Consciousness advancing through stages, culminating (at its third stage) in equal vision of all beings.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T025"
+      ],
+      "source_occurrence_refs": [
+        "S10 T025"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "710805_CONV_LONDON_S10_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Stage-based advancement directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BrahmaBhuta",
+      "label": "Brahma-bhūta platform",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [
+        "brahma-bhūtaḥ"
+      ],
+      "description": "The self-realized, joyful Brahman platform (BG 18.54) from which one neither laments nor hankers and sees all beings equally.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T025"
+      ],
+      "source_occurrence_refs": [
+        "S10 T025"
+      ],
+      "related_sanskrit_terms": [
+        "710805_CONV_LONDON_S10_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "710805_CONV_LONDON_S10_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BrahmaBhuta"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verse concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ahimsa",
+      "label": "Nonviolence (ahiṁsā)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "nonviolence"
+      ],
+      "sanskrit_labels": [
+        "ahiṁsā"
+      ],
+      "description": "Nonviolence; affirmed as a first principle across Christianity and Buddhism, and encompassed/perfected in Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T025"
+      ],
+      "source_occurrence_refs": [
+        "S10 T025"
+      ],
+      "related_sanskrit_terms": [
+        "710805_CONV_LONDON_S10_SKT_003",
+        "710805_CONV_LONDON_S10_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710805_CONV_LONDON_S10_INS_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ahimsa",
+        "Concept_Nonviolence"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RightToLive",
+      "label": "Right to live of all living entities",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The principle that every living entity has a right to live, grounding the reciprocal ethic of not killing others.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T025"
+      ],
+      "source_occurrence_refs": [
+        "S10 T025"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710805_CONV_LONDON_S10_INS_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RightToLive"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated reciprocal principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LipSympathy",
+      "label": "Lip sympathy",
+      "type": "modern_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Merely verbal, unrealized profession of equality that results from material consciousness without spiritual realization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T025"
+      ],
+      "source_occurrence_refs": [
+        "S10 T025"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LipSympathy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LordBuddha",
+      "label": "Lord Buddha",
+      "type": "person",
+      "aliases": [
+        "Buddha"
+      ],
+      "sanskrit_labels": [],
+      "description": "Lord Buddha, cited as teaching ahiṁsā (nonviolence) as a first-class principle.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T025"
+      ],
+      "source_occurrence_refs": [
+        "S10 T025"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LordBuddha"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Detachment",
+      "label": "Detachment / non-acquisitiveness",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Freedom from personal attachment to property; illustrated by Prabhupāda wearing a disciple's gift only to please the disciple and giving it away.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S10 T016"
+      ],
+      "source_occurrence_refs": [
+        "S10 T016"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Detachment",
+        "Concept_Vairagya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Inferred theme from a personal explanation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "710805_CONV_LONDON_S10_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because they are animal. But you are a human being. You cannot do that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "claim_text": "Animals slaughter because they are animals; a human being, being above the animal platform, must not slaughter in that way.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 T004",
+      "basis_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer in dialogue.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710805_CONV_LONDON_S10_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you imitate animal, the slaughtering another animal... then you become animal. ... If you want to imitate animals, then you are animal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "claim_text": "Justifying killing by appeal to animal behavior is imitation of animals, and such imitation reduces the human to the animal platform.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 T006",
+      "basis_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct teaching answering the objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710805_CONV_LONDON_S10_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yes, Kṛṣṇa consciousness means perfection of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "claim_text": "Kṛṣṇa consciousness means the perfection of life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 T008",
+      "basis_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definitional statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710805_CONV_LONDON_S10_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa consciousness is perfect consciousness, and other consciousness is adulterated consciousness... different grades of adulterated water... actual water means clear crystal water. That is Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "claim_text": "Kṛṣṇa consciousness is perfect (pure) consciousness, while other forms of consciousness such as Christ or Śiva consciousness are adulterated to varying degrees.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 T020",
+      "basis_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; comparative-religion content is sensitive and requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710805_CONV_LONDON_S10_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "samaḥ sarveṣu bhūteṣu... one of the qualification for being advanced in Kṛṣṇa consciousness, to see everyone on the equal level.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "claim_text": "Equal vision of all living beings (samaḥ sarveṣu bhūteṣu) is a qualification of one advanced in Kṛṣṇa consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 T025",
+      "basis_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by quoted BG 18.54.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710805_CONV_LONDON_S10_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "that is possible when one is free from this material consciousness... otherwise it is simply lip sympathy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "claim_text": "Genuine equal vision is possible only when one is free from material consciousness; within material consciousness it is mere lip sympathy.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 T025",
+      "basis_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710805_CONV_LONDON_S10_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That samaḥ sarveṣu bhūteṣu is the third stage in advancing in spiritual consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "claim_text": "Equal vision (samaḥ sarveṣu bhūteṣu) is the third stage in advancing in spiritual consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 T025",
+      "basis_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; staging within brahma-bhūta verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710805_CONV_LONDON_S10_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you have got a right to live, then you should give the same right to other living entities. If you do not want to be killed, then why should you kill others?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "claim_text": "If one claims a right to live, one must grant the same right to all other living entities; one should not kill others if one does not wish to be killed.",
+      "claim_type": "practical",
+      "source_text_reference": "S10 T025",
+      "basis_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated reciprocal ethic.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710805_CONV_LONDON_S10_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "in Christian religion that is the first commandment: 'Thou shall not kill.' ... Lord Buddha's. He says ahiṁsā, nonviolence, is the first class. So there are different grade of thought. But if you come to this platform, Kṛṣṇa consciousness, everything you will find in your life in perfection.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "claim_text": "Nonviolence is a first principle across religions (Christianity's 'Thou shall not kill', Buddhism's ahiṁsā), which are different grades of thought all brought to perfection on the Kṛṣṇa consciousness platform.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S10 T025",
+      "basis_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; cross-religious references should be verified.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710805_CONV_LONDON_S10_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If some my disciples gives me some ring—I have not purchased it—so just to please my disciple I put it. And when there is opportunity, I give it to somebody.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "claim_text": "Prabhupāda wears a ring given by a disciple only to please the disciple (he did not purchase it) and gives it away when the occasion arises — illustrating non-acquisitiveness.",
+      "claim_type": "application",
+      "source_text_reference": "S10 T016",
+      "basis_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct personal explanation; contextual, not doctrinal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710805_CONV_LONDON_S10_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710805_CONV_LONDON_S10_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_HumanBeing",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Animal",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T004/T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda contrasts human from animal explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710805_CONV_LONDON_S10_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_PerfectionOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "KC identified as perfection of life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_T020",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710805_CONV_LONDON_S10_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 T020",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn directly states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_ChristConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_AdulteratedConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T020",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Classed as a grade of adulterated consciousness; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Comparative-religion statement; senior review required.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_SivaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_AdulteratedConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T020",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Classed as a grade of adulterated consciousness; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Comparative-religion statement; senior review required.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_009",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710805_CONV_LONDON_S10_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 18.54 quoted to support the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_010",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710805_CONV_LONDON_S10_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states staged advancement claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_MaterialConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_EqualVision",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Psychology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Equal vision stated impossible within material consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_012",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_BrahmaBhuta",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_EqualVision",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Equal vision follows the brahma-bhūta platform per quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710805_CONV_LONDON_S10_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states reciprocal right-to-live ethic.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_Ahimsa",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_AnimalSlaughter",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Nonviolence contrasted with killing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_LordBuddha",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_Ahimsa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda attributes teaching of ahiṁsā to Lord Buddha.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "LINKED_TO_CONCEPT",
+      "target_node_id": "Concept_Detachment",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T016",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Ring anecdote illustrates detachment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_Ahimsa",
+      "source_node_type": "Concept",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "Concept_RightToLive",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Nonviolence upholds every being's right to live.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_MaterialConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_LipSympathy",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Equality professed in material consciousness is said to be mere lip sympathy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "Concept_Animal",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_AnimalSlaughter",
+      "target_node_type": "Concept",
+      "source_text_reference": "S10 T004/T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Killing described as natural to animal nature.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "710805_CONV_LONDON_S10_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S10 T020",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Water-purity analogy illustrates pure vs adulterated consciousness.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "710805_CONV_LONDON_S10_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S10 T004/T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the justification for human killing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "710805_CONV_LONDON_S10_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S10 T019/T020",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Refutes equating KC with Christ/Śiva consciousness; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "710805_CONV_LONDON_S10_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S10 T001-T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Question answered within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_Q_004",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "710805_CONV_LONDON_S10_ANS_004",
+      "target_node_type": "Answer",
+      "source_text_reference": "S10 T019-T020",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Question answered within the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_Q_005",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "710805_CONV_LONDON_S10_ANS_005",
+      "target_node_type": "Answer",
+      "source_text_reference": "S10 T021-T025",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Question answered within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S10",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "710805_CONV_LONDON_S10_T025",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710805_CONV_LONDON_S10_REL_027",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "source_node_id": "710805_CONV_LONDON_S10_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710805_CONV_LONDON_S10_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S10 T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710805_CONV_LONDON_S10_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 18.54 recited in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "710805_CONV_LONDON_S10_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 T004/T006",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05 — S10 T004/T006",
+      "raw_text_pointer": "Because they are animal. But you are a human being. You cannot do that. / If you want to imitate animals, then you are animal.",
+      "short_evidence_phrase": "Human must not imitate animal slaughter.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quoted speech.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710805_CONV_LONDON_S10_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 T008",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05 — S10 T008",
+      "raw_text_pointer": "Yes, Kṛṣṇa consciousness means perfection of life.",
+      "short_evidence_phrase": "KC means perfection of life.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quoted speech.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710805_CONV_LONDON_S10_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 T020",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05 — S10 T020",
+      "raw_text_pointer": "Kṛṣṇa consciousness is perfect consciousness, and other consciousness is adulterated consciousness. Just like clear water and adulterated water...",
+      "short_evidence_phrase": "KC pure; other consciousness adulterated (water analogy).",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quoted speech; comparative-religion sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710805_CONV_LONDON_S10_EV_004",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 T025",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05 — S10 T025 (quoting BG 18.54)",
+      "raw_text_pointer": "samaḥ sarveṣu bhūteṣu... third stage... if you have got a right to live... 'Thou shall not kill'... ahiṁsā...",
+      "short_evidence_phrase": "Equal vision, right to live, nonviolence.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quoted speech supported by BG 18.54.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710805_CONV_LONDON_S10_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 T016",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05 — S10 T016",
+      "raw_text_pointer": "If some my disciples gives me some ring—I have not purchased it—so just to please my disciple I put it. And when there is opportunity, I give it to somebody.",
+      "short_evidence_phrase": "Ring worn to please disciple; given away.",
+      "evidence_type": "CONVERSATION_STATEMENT"
+    },
+    {
+      "evidence_id": "710805_CONV_LONDON_S10_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S10 T016",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05 — S10 T016",
+      "raw_text_pointer": "If some my disciples gives me some ring—I have not purchased it—so just to please my disciple I put it. And when there is opportunity, I give it to somebody.",
+      "short_evidence_phrase": "Ring worn to please disciple; given away.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quoted speech; personal/contextual.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "710805_CONV_LONDON_S10_SSN_001",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 18.54",
+      "citation_text_or_pointer": "brahma-bhūtaḥ prasannātmā / na śocati na kāṅkṣati / samaḥ sarveṣu bhūteṣu",
+      "quoted_text_as_appears": "brahma-bhūtaḥ prasannātmā\nna śocati na kāṅkṣati\nsamaḥ sarveṣu bhūteṣu",
+      "quoted_text_iast": "brahma-bhūtaḥ prasannātmā na śocati na kāṅkṣati samaḥ sarveṣu bhūteṣu",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 18.54",
+      "appears_in_paragraph_id": "710805_CONV_LONDON_S10_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710805_CONV_LONDON_S10_T025"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_005",
+        "710805_CONV_LONDON_S10_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_EqualVision",
+        "Concept_BrahmaBhuta"
+      ],
+      "normalized_reference_candidate": "BG_18_54",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/commentary)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "brahma-bhūtaḥ prasannātmā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_54",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_54_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_54_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse recited with explicit marker; first three lines only (partial).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710805_CONV_LONDON_S10_SSN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Sanskrit maxim (ahiṁsā paramo dharmaḥ)",
+      "source_reference": "unverified; traditionally Mahābhārata",
+      "citation_text_or_pointer": "Ahimsa paramadharma.",
+      "quoted_text_as_appears": "Ahimsa paramadharma.",
+      "quoted_text_iast": "ahiṁsā paramo dharmaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Nonviolence is the highest dharma",
+      "citation_marker_text": "Ahimsa paramadharma",
+      "appears_in_paragraph_id": "710805_CONV_LONDON_S10_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "710805_CONV_LONDON_S10_T025"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Ahimsa"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "uncertain",
+      "quoted_source_category": "other",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "unknown",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ahiṁsā paramo dharmaḥ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Maxim cited; Prabhupāda loosely attributes it to Lord Buddha, so source attribution needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710805_CONV_LONDON_S10_SSN_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Christian commandment (Decalogue)",
+      "source_reference": "Thou shall not kill (Exodus 20:13 / Deuteronomy 5:17 — cross-religious reference)",
+      "citation_text_or_pointer": "Thou shall not kill.",
+      "quoted_text_as_appears": "Thou shall not kill.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "first commandment",
+      "appears_in_paragraph_id": "710805_CONV_LONDON_S10_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "710805_CONV_LONDON_S10_T025"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Ahimsa"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "other",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "other",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "Thou shall not kill",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S10 T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S5",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 62,
+      "confidence_band": "low",
+      "confidence_reason": "Cross-religious (Biblical) reference; no clean Vedic-authority code fits, flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S5",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "710805_CONV_LONDON_S10_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Clear water vs adulterated water",
+      "source_domain": "Water purity (clear crystal water vs water with varying amounts of mud)",
+      "target_domain": "Consciousness (pure Kṛṣṇa consciousness vs adulterated consciousness)",
+      "analogy_summary": "Just as there is clear crystal water and water adulterated with varying grades of mud, Kṛṣṇa consciousness is pure/perfect consciousness while other forms of consciousness are adulterated to varying degrees.",
+      "illustrates_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_AdulteratedConsciousness"
+      ],
+      "source_text_reference": "S10 T020",
+      "limitations": "The comparison concerns purity/contamination of consciousness only; it is not a statement that all other spiritual paths are worthless water, and the grading is illustrative, not a precise metric. Comparative-religion application requires senior review.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly given in the answer.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "710805_CONV_LONDON_S10_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Humans may kill because animals kill / because God created animals",
+      "view_summary": "Since animals slaughter other animals and God created the animals, a human being is likewise justified in slaughtering.",
+      "who_or_what_holds_view": "Guest (5) (audience questioner)",
+      "refuted_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_001",
+        "710805_CONV_LONDON_S10_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_001",
+        "710805_CONV_LONDON_S10_CL_002"
+      ],
+      "source_text_reference": "S10 T005 (view); S10 T004/T006 (refutation)",
+      "refutation_reason": "To justify killing by citing animal behavior is to imitate animals and thereby reduce oneself to the animal platform; a human being is meant to rise above it.",
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear objection explicitly refuted by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "710805_CONV_LONDON_S10_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Kṛṣṇa consciousness is the same as Christ consciousness or Śiva consciousness",
+      "view_summary": "That Kṛṣṇa consciousness is identical/equivalent to Christ consciousness or Śiva consciousness.",
+      "who_or_what_holds_view": "Guest (7) (audience questioner)",
+      "refuted_by_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_004"
+      ],
+      "source_text_reference": "S10 T019 (view); S10 T020 (refutation)",
+      "refutation_reason": "Kṛṣṇa consciousness is perfect/pure consciousness while the others are adulterated to varying degrees; they are not identical.",
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Questioner's equation addressed and distinguished; doctrinally sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "710805_CONV_LONDON_S10_PC_001",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Stages in advancing spiritual consciousness toward equal vision",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S10 T025",
+      "central_claim_id": "710805_CONV_LONDON_S10_CL_007",
+      "related_concept_ids": [
+        "Concept_MaterialConsciousness",
+        "Concept_SpiritualConsciousness",
+        "Concept_BrahmaBhuta",
+        "Concept_EqualVision"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "710805_CONV_LONDON_S10_PC_001_STEP_001",
+          "step_label": "freedom from material consciousness",
+          "step_description": "One must first become free from material consciousness; otherwise equal vision is mere lip sympathy.",
+          "source_text_reference": "S10 T025",
+          "related_concept_ids": [
+            "Concept_MaterialConsciousness"
+          ],
+          "leads_to_step_id": "710805_CONV_LONDON_S10_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "710805_CONV_LONDON_S10_PC_001_STEP_002",
+          "step_label": "beginning of spiritual consciousness (brahma-bhūta)",
+          "step_description": "In the beginning of spiritual consciousness (the brahma-bhūta platform, neither lamenting nor hankering) one can genuinely think in terms of equality.",
+          "source_text_reference": "S10 T025",
+          "related_concept_ids": [
+            "Concept_SpiritualConsciousness",
+            "Concept_BrahmaBhuta"
+          ],
+          "leads_to_step_id": "710805_CONV_LONDON_S10_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "710805_CONV_LONDON_S10_PC_001_STEP_003",
+          "step_label": "third stage: samaḥ sarveṣu bhūteṣu (equal vision)",
+          "step_description": "Equal vision of all living entities (samaḥ sarveṣu bhūteṣu) is reached as the third stage of advancement in spiritual consciousness.",
+          "source_text_reference": "S10 T025",
+          "related_concept_ids": [
+            "Concept_EqualVision"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Staged progression stated, though only the 'third stage' and 'beginning' are explicitly named in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "710805_CONV_LONDON_S10_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "As a human being, do not slaughter animals the way animals do; a human is meant to be above such killing.",
+      "basis_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanBeing",
+        "Concept_AnimalSlaughter"
+      ],
+      "source_text_reference": "S10 T004",
+      "application_domains": [
+        "preaching_content",
+        "ethics_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear prohibition stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710805_CONV_LONDON_S10_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not imitate animals; to imitate animal behavior is to become animal.",
+      "basis_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanBeing",
+        "Concept_Animal"
+      ],
+      "source_text_reference": "S10 T006",
+      "application_domains": [
+        "preaching_content",
+        "ethics_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear instruction implied in refutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710805_CONV_LONDON_S10_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Grant every other living entity the same right to live that you claim for yourself; do not kill others if you do not wish to be killed.",
+      "basis_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_RightToLive",
+        "Concept_Ahimsa"
+      ],
+      "source_text_reference": "S10 T025",
+      "application_domains": [
+        "preaching_content",
+        "ethics_training",
+        "social_message"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated reciprocal ethic.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710805_CONV_LONDON_S10_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Come to the platform of Kṛṣṇa consciousness, where all principles (including nonviolence) are found in perfection.",
+      "basis_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_Ahimsa"
+      ],
+      "source_text_reference": "S10 T025",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated preaching application.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "710805_CONV_LONDON_S10_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "The gold ring given by a disciple",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Asked why he wears an expensive gold ring, Prabhupāda explains that a disciple gave it to him (he did not purchase it), he wears it only to please the disciple, and he gives it away when there is opportunity.",
+      "characters_or_persons": [
+        "Prabhupāda",
+        "an unnamed disciple"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S10 T014/T016",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_Detachment"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "710805_CONV_LONDON_S10_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Personal anecdote directly narrated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Personal/contextual explanation; illustrative of detachment, not a doctrinal rule about ornaments.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ethics and Character",
+    "Dharma and Duty",
+    "Comparative Philosophy",
+    "Consciousness Studies",
+    "Bhakti Science",
+    "Anthropology of Life Forms",
+    "Soteriology",
+    "Psychology",
+    "Sociology",
+    "Scriptural Citation Layer",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "710805_CONV_LONDON_S10_SVF_001",
+      "topic": "Comparative religion — KC vs Christ/Śiva consciousness characterized as adulterated",
+      "related_node_ids": [
+        "710805_CONV_LONDON_S10_CL_004",
+        "710805_CONV_LONDON_S10_RV_002",
+        "710805_CONV_LONDON_S10_ANALOGY_001",
+        "Concept_ChristConsciousness",
+        "Concept_SivaConsciousness"
+      ],
+      "sensitivity": "high",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "note": "Comparative statements about other religions' consciousness require senior review before public/doctrinal use."
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps provided; timestamp_status is PENDING_ALIGNMENT. Segment ids and turn ids preserve alignment.",
+      "impact": "none",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "No character offsets supplied in the manifest for this segment or its turns.",
+      "impact": "low",
+      "action_required": "populate_offsets_in_postprocessing"
+    },
+    {
+      "gap_type": "authority_metadata_discrepancy",
+      "layer_or_field": "lecture metadata authority_code vs speaker_turn authority_code",
+      "description": "Lecture metadata block gives authority_code P0C for the unit, while the per-turn manifest gives P0B for Prabhupāda's turns. P0B (per-turn, closest grain, and lecture-prompt default) was used for extracted nodes.",
+      "impact": "medium",
+      "action_required": "human_authority_review"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority discrepancy: lecture metadata states P0C for the unit but the per-turn manifest and lecture-prompt default give P0B for Prabhupāda's turns. Extracted Prabhupāda nodes use P0B with can_define_siddhanta:false; a human should reconcile the unit-level tier.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Comparative-religion statements (KC vs Christ/Śiva consciousness) present; senior review flagged on affected nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Several turns contain [indistinct] markers (Guest 6, Guest 9). Guest (9)'s closing remark is largely indistinct and yields no extractable claim.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SMALL_TALK_NO_CLAIM",
+      "detail": "Turns T010/T012 ('What is that?' / 'Eh?'), T018 ('Why you are so envious?'), and interjection/explaining turns (Dhanañjaya, Devotee) yield no doctrinal claims.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs PREVENTS and SUPPORTS (concept-to-concept) used; within accepted controlled extensions but flagged for registry confirmation.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "NEEDS_SOURCE_VERIFICATION",
+      "detail": "The maxim 'ahiṁsā paramo dharmaḥ' (attributed loosely to Lord Buddha) and the Christian commandment 'Thou shall not kill' are cross-source references whose authority classification needs verification; no clean Vedic-authority code fits the Biblical reference.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "T025 says 'That I have already explained' (brahma-bhūtaḥ / samaḥ sarveṣu bhūteṣu discussed earlier), and the right-to-live/non-killing theme continues from S09 ('true communism'). Modeled as cross-segment link candidates.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 7,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 8,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Unit-level authority discrepancy (P0C vs P0B) needs human reconciliation",
+      "Comparative-religion content requires senior review"
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "WARNING",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority tier discrepancy flagged",
+      "Sensitive comparative-religion content present"
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "710805_CONV_LONDON_S10_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710805_CONV_LONDON_S10_T001",
+      "question_text_or_pointer": "Why do animals slaughter animals? (and 'But God created animals...')",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "710805_CONV_LONDON_S10_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 T001/T003/T005",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "710805_CONV_LONDON_S10_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710805_CONV_LONDON_S10_T007",
+      "question_text_or_pointer": "Does Kṛṣṇa consciousness mean to lead the whole spiritual life?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "710805_CONV_LONDON_S10_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 T007",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "710805_CONV_LONDON_S10_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710805_CONV_LONDON_S10_T009",
+      "question_text_or_pointer": "If money/property are to be given up, why do you have expensive gold rings?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "710805_CONV_LONDON_S10_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 T009 (relayed by Dhanañjaya T011/T013)",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience question partly indistinct, relayed by devotee.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "710805_CONV_LONDON_S10_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710805_CONV_LONDON_S10_T019",
+      "question_text_or_pointer": "Is Kṛṣṇa consciousness the same as Christ consciousness or Śiva consciousness?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "710805_CONV_LONDON_S10_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 T019",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question on comparative religion.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "710805_CONV_LONDON_S10_Q_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710805_CONV_LONDON_S10_T021",
+      "question_text_or_pointer": "Is the whole of every religion 'Do not do unto others what you don't want done to yourself'?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "710805_CONV_LONDON_S10_ANS_005"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S10 T021 (restated by Devotee T024)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "710805_CONV_LONDON_S10_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S10_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "710805_CONV_LONDON_S10_Q_001"
+      ],
+      "basis_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_001",
+        "710805_CONV_LONDON_S10_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 T004/T006",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer to the objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "710805_CONV_LONDON_S10_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S10_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "710805_CONV_LONDON_S10_Q_002"
+      ],
+      "basis_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 T008",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "710805_CONV_LONDON_S10_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S10_T016",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "710805_CONV_LONDON_S10_Q_003"
+      ],
+      "basis_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_010"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 T014/T016",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct personal answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "710805_CONV_LONDON_S10_ANS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S10_T020",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "710805_CONV_LONDON_S10_Q_004"
+      ],
+      "basis_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S10 T020",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer; comparative-religion sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "710805_CONV_LONDON_S10_ANS_005",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S10"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S10_T025",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "710805_CONV_LONDON_S10_Q_005"
+      ],
+      "basis_claim_ids": [
+        "710805_CONV_LONDON_S10_CL_005",
+        "710805_CONV_LONDON_S10_CL_006",
+        "710805_CONV_LONDON_S10_CL_007",
+        "710805_CONV_LONDON_S10_CL_008",
+        "710805_CONV_LONDON_S10_CL_009"
+      ],
+      "answer_scope": "general_teaching",
+      "source_text_reference": "S10 T025",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct, verse-supported answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "710805_CONV_LONDON_S10_XSL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "710805_CONV_LONDON_S10_CL_007",
+      "to_segment_id": "710805_CONV_LONDON_S06",
+      "to_reference_hint": "brahma-bhūtaḥ prasannātmā / samaḥ sarveṣu bhūteṣu (BG 18.54) earlier expounded in S06",
+      "evidence_span_or_pointer": "S10 T025: 'That I have already explained.'",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly refers to a prior explanation of the same verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "710805_CONV_LONDON_S10_XSL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "710805_CONV_LONDON_S10_CL_008",
+      "to_segment_id": "710805_CONV_LONDON_S09",
+      "to_reference_hint": "'true communism' — every living entity has a right to live; do not encroach on others' right (S09)",
+      "evidence_span_or_pointer": "S10 T025: 'if you have got a right to live, then you should give the same right to other living entities.'",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same right-to-live/non-killing theme developed in S09.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material beyond the registered domains, node types, relationship types, or chunk/claim types; the segment's comparative-religion, ethics, and consciousness-stage content are all representable within the existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_710805_CONV_LONDON_S10",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node IDs use the segment prefix 710805_CONV_LONDON_S10_ / LECTURE_710805_CONV_LONDON_S10. Canonical concept IDs (Concept_*) are shared registry keys per P0.5 and are intentionally not segment-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "other consciousness is adulterated consciousness (Christ/Śiva consciousness)",
+        "risk": "Comparative-religion claim; could be mis-stated or offend if generalized without qualification.",
+        "node_ids": [
+          "710805_CONV_LONDON_S10_CL_004",
+          "710805_CONV_LONDON_S10_ANALOGY_001"
+        ]
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present Prabhupāda's point as: Kṛṣṇa consciousness is complete/pure God consciousness, and other conceptions of God-consciousness are mixed with material contamination in varying degrees, as he explains with the clear-vs-muddy-water comparison.",
+    "notes": "Preserve exact wording; qualification belongs to presentation, not to the extracted quote."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: evidence_records_continued -> evidence_records (+1); scriptural_source_nodes taken from continuation; analogies taken from continuation; refuted_views taken from continuation; process_chains taken from continuation; instructions taken from continuation; stories_or_events taken from continuation; domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation; postprocessing taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-30T01:29:00"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile unit-level authority (P0C metadata vs P0B per-turn/lecture default).",
+      "Senior review of comparative-religion statements and the water-purity analogy.",
+      "Verify scriptural attribution of 'ahiṁsā paramo dharmaḥ' and classify the Biblical 'Thou shall not kill' reference."
+    ],
+    "minor_improvements": [
+      "Populate char offsets and timestamps in postprocessing.",
+      "Attribute relayed questions (Dhanañjaya, Devotee) to the original guest speakers where possible."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

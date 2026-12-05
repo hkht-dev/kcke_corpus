@@ -1,0 +1,3077 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "710724_CONV_NEW_YORK_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "710724_CONV_NEW_YORK_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "710724_CONV_NEW_YORK.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "710724_CONV_NEW_YORK",
+    "lecture_id": "710724_CONV_NEW_YORK",
+    "title": "Initiations",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "710724_CONV_NEW_YORK_S01",
+    "segment_index": 1,
+    "total_segments": 2,
+    "previous_segment_id": null,
+    "next_segment_id": "710724_CONV_NEW_YORK_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 710724_CONV_NEW_YORK_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 710724_CONV_NEW_YORK_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "event_or_ceremony_lecture",
+    "lecture_occasion_name": "initiation",
+    "lecture_basis_type": "no_specific_textual_basis",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "initiation",
+      "occasion_name": "Initiation / name-giving ceremony",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "instruction",
+      "audience_type": "initiates"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English with quoted Sanskrit/Bengali names and a Sanskrit/Gaudiya phrase (ceto-darpaṇa-mārjanam) quoted from Caitanya-caritāmṛta.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "qa_segment",
+    "date": "1971-07-24",
+    "place": "New York",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "LECTURE_710724_CONV_NEW_YORK_S01",
+    "canonical_source_reference": "Initiation Lecture, New York, July 24, 1971 — Segment S01",
+    "raw_text_ref": "710724_CONV_NEW_YORK_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "710724_CONV_NEW_YORK",
+    "lecture_title": "Initiations",
+    "date_iso": "1971-07-24",
+    "location": "New York",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "710724_CONV_NEW_YORK_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Initiation name-giving: Mamatā, Ādi-pati, Prācī, Puru dāsa, Indriyāṇi, Pratīci, Bimalā; four regulative principles; sixteen rounds; go-dāsa vs gosvāmī teaching; cinema example; Puru reference; ceto-darpaṇa-mārjanam.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "general_teaching",
+    "target_segment_occasion_role": "ceremony_blessing",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "710724_CONV_NEW_YORK_S01_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Mamatā devī, 'one who is very affectionate to everyone.' ... You know the rules and regulation? ... How many rounds you will chant? ... Ādi-pati means king ... What is the business of king?",
+        "source_text_reference": "S01 Prabhupāda turns (name-giving: Mamatā, Ādi-pati)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710724_CONV_NEW_YORK_S01_T002",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Where you will rule? You will rule over your senses ... Prācī means one of the direction ... Puru dāsa. There was a very powerful king, his name was Puru. He was a devotee. The same thing: to become ruler of the senses. We are all ruled by the senses ... So one is go-dāsa ... And one is gosvāmī, master of the senses ... When we are servant of the senses, then we are in the material world. And when we are master of the senses, then we are in the spiritual world ... Indriyāṇi, the queen of Lord Indra.",
+        "source_text_reference": "S01 Prabhupāda teaching turn (go-dāsa/gosvāmī); note: input split this across T002/T003",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710724_CONV_NEW_YORK_S01_T004",
+        "speaker": "Indriyāṇi",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[indistinct]",
+        "source_text_reference": "S01 audience turn (initiate Indriyāṇi, indistinct)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710724_CONV_NEW_YORK_S01_T005",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Pratīci, one of the direction ... Bimalā means spotless, where there is no dirty things ... If you follow the rules and regulation, then there will be no dirt ... Ceto-darpaṇa-mārjanam. Our this process is simply to make the mind dirtyless ... this chanting of Hare Kṛṣṇa means ceto-darpaṇa-mārjanam, cleansing the heart. And as soon as one is cleansed of the heart, that pure consciousness comes, then he is liberated.",
+        "source_text_reference": "S01 Prabhupāda teaching turn (Bimalā; ceto-darpaṇa-mārjanam)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "710724_CONV_NEW_YORK_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "710724_CONV_NEW_YORK_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "So one is go-dāsa. Go-dāsa means servant of the senses. And one is gosvāmī, master of the senses. That is the difference between gosvāmī and go-dāsa. Go means senses. When we are servant of the senses, then we are in the material world. And when we are master of the senses, then we are in the spiritual world.",
+        "source_text_reference": "S01 Prabhupāda go-dāsa/gosvāmī paragraph",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710724_CONV_NEW_YORK_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Ceto-darpaṇa-mārjanam. Our this process is simply to make the mind dirtyless. Our mind is full of dirty things, so this chanting of Hare Kṛṣṇa means ceto-darpaṇa-mārjanam, cleansing the heart. And as soon as one is cleansed of the heart, that pure consciousness comes, then he is liberated.",
+        "source_text_reference": "S01 Prabhupāda ceto-darpaṇa-mārjanam paragraph",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "710724_CONV_NEW_YORK_S01",
+      "node_type": "LectureSegment",
+      "label": "Initiation lecture segment S01 (New York, 1971-07-24)",
+      "work_id": "710724_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "710724_CONV_NEW_YORK",
+      "source_text_reference": "Target segment S01",
+      "canonical_source_reference": "Initiation Lecture, New York, July 24, 1971 — Segment S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundary are explicit in the input manifest and markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710724_CONV_NEW_YORK_S01_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — go-dāsa/gosvāmī, senses",
+      "work_id": "710724_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "710724_CONV_NEW_YORK_S01",
+      "source_text_reference": "S01 Prabhupāda teaching turn",
+      "canonical_source_reference": "Initiation Lecture, New York, 1971-07-24, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear Prabhupāda speech; input transcript split this turn across two records (merged).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710724_CONV_NEW_YORK_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — Bimalā, ceto-darpaṇa-mārjanam",
+      "work_id": "710724_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "710724_CONV_NEW_YORK_S01",
+      "source_text_reference": "S01 Prabhupāda teaching turn (ceto-darpaṇa-mārjanam)",
+      "canonical_source_reference": "Initiation Lecture, New York, 1971-07-24, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speech containing the quoted phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710724_CONV_NEW_YORK_S01_AUD_RECITATIONS",
+      "node_type": "AudienceContext",
+      "label": "Initiates reciting the four regulative principles and sixteen rounds vow",
+      "work_id": "710724_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "710724_CONV_NEW_YORK_S01",
+      "source_text_reference": "S01 audience answers (Mamatā, Ādi-pati, Prācī recite the four rules)",
+      "canonical_source_reference": "Initiation Lecture, New York, 1971-07-24, S01",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience recitations are explicit but non-authoritative context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "710724_CONV_NEW_YORK_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You will rule over your senses. ... We are all ruled by the senses. Senses dictate, and we follow, this is the general condition. And we have to become ruler of the senses.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "710724_CONV_NEW_YORK_S01_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "You will rule over your senses. ... We are all ruled by the senses. Senses dictate, and we follow, this is the general condition. And we have to become ruler of the senses.",
+      "source_text_reference": "S01 Prabhupāda teaching turn (king / ruler of senses)",
+      "summary": "Generally people are ruled by (servants of) the senses; one should become the ruler/master of the senses.",
+      "answers_questions": [
+        "What does it mean to be a king / to rule?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_001",
+        "710724_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "710724_CONV_NEW_YORK_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710724_CONV_NEW_YORK_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated teaching; conversational unit so authority is contextual.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710724_CONV_NEW_YORK_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So one is go-dāsa. Go-dāsa means servant of the senses. And one is gosvāmī, master of the senses. That is the difference between gosvāmī and go-dāsa. Go means senses. When we are servant of the senses, then we are in the material world. And when we are master of the senses, then we are in the spiritual world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "710724_CONV_NEW_YORK_S01_T002",
+      "parent_paragraph_id": "710724_CONV_NEW_YORK_S01_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "So one is go-dāsa. Go-dāsa means servant of the senses. And one is gosvāmī, master of the senses. That is the difference between gosvāmī and go-dāsa. Go means senses. When we are servant of the senses, then we are in the material world. And when we are master of the senses, then we are in the spiritual world.",
+      "source_text_reference": "S01 P001",
+      "summary": "Go means senses; go-dāsa is servant of the senses (material world), gosvāmī is master of the senses (spiritual world).",
+      "answers_questions": [
+        "What is the difference between gosvāmī and go-dāsa?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Bhakti Science",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_002",
+        "710724_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "710724_CONV_NEW_YORK_S01_REL_005",
+        "710724_CONV_NEW_YORK_S01_REL_006",
+        "710724_CONV_NEW_YORK_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definitional distinction clearly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710724_CONV_NEW_YORK_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Bimalā means spotless, where there is no dirty things. ... If you follow the rules and regulation, then there will be no dirt.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "710724_CONV_NEW_YORK_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Bimalā means spotless, where there is no dirty things. ... If you follow the rules and regulation, then there will be no dirt.",
+      "source_text_reference": "S01 Prabhupāda turn (Bimalā)",
+      "summary": "Following the rules and regulations keeps one spotless (free of dirt).",
+      "answers_questions": [
+        "What is the effect of following the regulative principles?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "710724_CONV_NEW_YORK_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710724_CONV_NEW_YORK_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated practical teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710724_CONV_NEW_YORK_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Ceto-darpaṇa-mārjanam. Our this process is simply to make the mind dirtyless. Our mind is full of dirty things, so this chanting of Hare Kṛṣṇa means ceto-darpaṇa-mārjanam, cleansing the heart. And as soon as one is cleansed of the heart, that pure consciousness comes, then he is liberated.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "710724_CONV_NEW_YORK_S01_T005",
+      "parent_paragraph_id": "710724_CONV_NEW_YORK_S01_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "Ceto-darpaṇa-mārjanam. Our this process is simply to make the mind dirtyless. Our mind is full of dirty things, so this chanting of Hare Kṛṣṇa means ceto-darpaṇa-mārjanam, cleansing the heart. And as soon as one is cleansed of the heart, that pure consciousness comes, then he is liberated.",
+      "source_text_reference": "S01 P002",
+      "summary": "Chanting Hare Kṛṣṇa cleanses the heart of dirty things; when the heart is cleansed, pure consciousness arises and one is liberated.",
+      "answers_questions": [
+        "What does the chanting of Hare Kṛṣṇa accomplish?"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_006",
+        "710724_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "710724_CONV_NEW_YORK_S01_REL_002",
+        "710724_CONV_NEW_YORK_S01_REL_003",
+        "710724_CONV_NEW_YORK_S01_REL_012",
+        "710724_CONV_NEW_YORK_S01_REL_013",
+        "710724_CONV_NEW_YORK_S01_REL_014"
+      ],
+      "process_chain_ids": [
+        "710724_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "710724_CONV_NEW_YORK_S01_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; touches liberation (sensitive soteriology), so senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "710724_CONV_NEW_YORK_S01_ST_go",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "go",
+      "legacy_transliteration": null,
+      "base_form": "go",
+      "english_gloss": "senses",
+      "grammar_note": "Prabhupāda glosses 'go' as senses within go-dāsa / gosvāmī.",
+      "source_text_reference": "S01 P001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Senses"
+      ],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_godasa",
+        "710724_CONV_NEW_YORK_S01_ST_gosvami"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit gloss given by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710724_CONV_NEW_YORK_S01_ST_godasa",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "go-dāsa",
+      "legacy_transliteration": null,
+      "base_form": "go-dāsa",
+      "english_gloss": "servant of the senses",
+      "grammar_note": "go (senses) + dāsa (servant).",
+      "source_text_reference": "S01 P001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "go",
+        "dāsa"
+      ],
+      "related_concepts": [
+        "Concept_Godasa",
+        "Concept_Senses"
+      ],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_go",
+        "710724_CONV_NEW_YORK_S01_ST_gosvami"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition given.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710724_CONV_NEW_YORK_S01_ST_gosvami",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "gosvāmī",
+      "legacy_transliteration": null,
+      "base_form": "gosvāmī",
+      "english_gloss": "master of the senses",
+      "grammar_note": "go (senses) + svāmī (master).",
+      "source_text_reference": "S01 P001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "go",
+        "svāmī"
+      ],
+      "related_concepts": [
+        "Concept_Gosvami",
+        "Concept_Senses"
+      ],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_go",
+        "710724_CONV_NEW_YORK_S01_ST_godasa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition given.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710724_CONV_NEW_YORK_S01_ST_ceto_darpana_marjanam",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "ceto-darpaṇa-mārjanam",
+      "legacy_transliteration": null,
+      "base_form": "ceto-darpaṇa-mārjana",
+      "english_gloss": "cleansing the mirror of the heart/mind",
+      "grammar_note": "cetaḥ (heart/mind) + darpaṇa (mirror) + mārjanam (cleansing); quoted from Cc. Antya 20.12.",
+      "source_text_reference": "S01 P002",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "cetaḥ",
+        "darpaṇa",
+        "mārjana"
+      ],
+      "related_concepts": [
+        "Concept_CleansingOfTheHeart",
+        "Concept_ChantingHareKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted phrase glossed by Prabhupāda as 'cleansing the heart'.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710724_CONV_NEW_YORK_S01_ST_mamata",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Mamatā devī",
+      "legacy_transliteration": null,
+      "base_form": "mamatā",
+      "english_gloss": "one who is very affectionate to everyone",
+      "grammar_note": "Initiation name gloss given by Prabhupāda.",
+      "source_text_reference": "S01 Prabhupāda turn (Mamatā)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit name gloss.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710724_CONV_NEW_YORK_S01_ST_adipati",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Ādi-pati",
+      "legacy_transliteration": null,
+      "base_form": "ādi-pati",
+      "english_gloss": "king",
+      "grammar_note": "Initiation name gloss; Prabhupāda extends it to ruling over the senses.",
+      "source_text_reference": "S01 Prabhupāda turn (Ādi-pati)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Gosvami"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit name gloss.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710724_CONV_NEW_YORK_S01_ST_praci",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Prācī",
+      "legacy_transliteration": null,
+      "base_form": "prācī",
+      "english_gloss": "one of the directions (east)",
+      "grammar_note": "Initiation name gloss given by Prabhupāda.",
+      "source_text_reference": "S01 Prabhupāda turn (Prācī)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_pratici"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit name gloss.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710724_CONV_NEW_YORK_S01_ST_pratici",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Pratīci",
+      "legacy_transliteration": null,
+      "base_form": "pratīci",
+      "english_gloss": "one of the directions (west)",
+      "grammar_note": "Initiation name gloss given by Prabhupāda.",
+      "source_text_reference": "S01 Prabhupāda turn (Pratīci)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_praci"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit name gloss.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710724_CONV_NEW_YORK_S01_ST_indriyani",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Indriyāṇi",
+      "legacy_transliteration": null,
+      "base_form": "indrāṇī",
+      "english_gloss": "the queen of Lord Indra",
+      "grammar_note": "Initiation name gloss given by Prabhupāda.",
+      "source_text_reference": "S01 Prabhupāda turn (Indriyāṇi)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit name gloss.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710724_CONV_NEW_YORK_S01_ST_bimala",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Bimalā / Vimalā",
+      "legacy_transliteration": "Bimali",
+      "base_form": "vimalā",
+      "english_gloss": "spotless, where there is no dirty things",
+      "grammar_note": "Prabhupāda corrects 'Bimali' to 'Bimalā' and glosses as spotless.",
+      "source_text_reference": "S01 Prabhupāda turn (Bimalā)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FourRegulativePrinciples"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit name gloss with correction noted.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Senses",
+      "label": "Senses (indriya / go)",
+      "type": "ontological_entity",
+      "aliases": [
+        "indriya",
+        "go"
+      ],
+      "sanskrit_labels": [
+        "go",
+        "indriya"
+      ],
+      "description": "The material senses that dictate action to the conditioned living entity.",
+      "canonical_definition": "Go means senses (Prabhupāda's gloss).",
+      "definition_source_refs": [
+        "S01 P001"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_IC_001",
+        "710724_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_go"
+      ],
+      "defined_by_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710724_CONV_NEW_YORK_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Senses",
+        "Concept_MaterialSenses",
+        "Concept_Indriya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly glossed concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Godasa",
+      "label": "Go-dāsa (servant of the senses)",
+      "type": "state",
+      "aliases": [
+        "servant of the senses"
+      ],
+      "sanskrit_labels": [
+        "go-dāsa"
+      ],
+      "description": "One who is a servant of the senses; such a condition situates the living entity in the material world.",
+      "canonical_definition": "Go-dāsa means servant of the senses.",
+      "definition_source_refs": [
+        "S01 P001"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_godasa"
+      ],
+      "defined_by_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Godasa",
+        "Concept_ServantOfSenses"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gosvami",
+      "label": "Gosvāmī (master of the senses)",
+      "type": "state",
+      "aliases": [
+        "master of the senses"
+      ],
+      "sanskrit_labels": [
+        "gosvāmī"
+      ],
+      "description": "One who is master of the senses; such a condition situates the living entity in the spiritual world.",
+      "canonical_definition": "Gosvāmī means master of the senses.",
+      "definition_source_refs": [
+        "S01 P001"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_gosvami"
+      ],
+      "defined_by_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710724_CONV_NEW_YORK_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gosvami",
+        "Concept_MasterOfSenses"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialExistence",
+      "label": "Material world",
+      "type": "ontological_entity",
+      "aliases": [
+        "material existence"
+      ],
+      "sanskrit_labels": [],
+      "description": "The material world, the situation of one who is servant of the senses.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P001"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialWorld",
+        "Concept_MaterialExistence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the situation of go-dāsa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual world",
+      "type": "theological_entity",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The spiritual world, the situation of one who is master of the senses.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P001"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualWorld"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the situation of gosvāmī.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourRegulativePrinciples",
+      "label": "Four regulative principles",
+      "type": "practice",
+      "aliases": [
+        "the four rules",
+        "rules and regulation"
+      ],
+      "sanskrit_labels": [],
+      "description": "No meat-eating, no intoxication, no illicit sex, no gambling.",
+      "canonical_definition": "The four regulative principles: no meat-eating, no intoxication, no illicit sex, no gambling.",
+      "definition_source_refs": [
+        "S01 audience recitations; S01 Prabhupāda (Bimalā)"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_bimala"
+      ],
+      "defined_by_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710724_CONV_NEW_YORK_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FourRegulativePrinciples"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Recited explicitly and confirmed by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingHareKrishna",
+      "label": "Chanting of Hare Kṛṣṇa",
+      "type": "practice",
+      "aliases": [
+        "Hare Kṛṣṇa chanting",
+        "japa"
+      ],
+      "sanskrit_labels": [],
+      "description": "The process of chanting the Hare Kṛṣṇa mantra, identified with ceto-darpaṇa-mārjanam.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_ceto_darpana_marjanam"
+      ],
+      "defined_by_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "710724_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "710724_CONV_NEW_YORK_S01_INS_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ChantingHareKrishna",
+        "Concept_HareKrishnaMahamantra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly described process.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CleansingOfTheHeart",
+      "label": "Cleansing of the heart (ceto-darpaṇa-mārjanam)",
+      "type": "process",
+      "aliases": [
+        "making the mind dirtyless"
+      ],
+      "sanskrit_labels": [
+        "ceto-darpaṇa-mārjanam"
+      ],
+      "description": "The cleansing of the dirt from the heart/mind accomplished by chanting Hare Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "710724_CONV_NEW_YORK_S01_ST_ceto_darpana_marjanam"
+      ],
+      "defined_by_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "710724_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CleansingOfTheHeart",
+        "Concept_CetoDarpanaMarjanam"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PureConsciousness",
+      "label": "Pure consciousness",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The pure consciousness that arises when the heart is cleansed.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "710724_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PureConsciousness",
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly referenced as the result of cleansing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Liberation",
+      "label": "Liberation",
+      "type": "state",
+      "aliases": [
+        "mukti",
+        "liberated"
+      ],
+      "sanskrit_labels": [],
+      "description": "The liberated state attained when pure consciousness arises through cleansing of the heart.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "710724_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Liberation",
+        "Concept_Mukti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation is a sensitive soteriological topic; senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Puru",
+      "label": "Puru (powerful king and devotee)",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Puru"
+      ],
+      "description": "A very powerful king named Puru who was a devotee, referenced by Prabhupāda when explaining the initiation name Puru dāsa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 Prabhupāda turn (Puru dāsa)"
+      ],
+      "source_occurrence_refs": [
+        "710724_CONV_NEW_YORK_S01_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Puru",
+        "Person_Puru"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named briefly; identity as devotee-king stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "710724_CONV_NEW_YORK_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You will rule over your senses. ... And we have to become ruler of the senses. Then it is successful.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "One should become the ruler/master of the senses; that is the real meaning of being a king and is the standard of success.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 Prabhupāda teaching turn",
+      "basis_chunk_ids": [
+        "710724_CONV_NEW_YORK_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710724_CONV_NEW_YORK_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So one is go-dāsa. Go-dāsa means servant of the senses. And one is gosvāmī, master of the senses. ... Go means senses.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Go means senses; go-dāsa means servant of the senses and gosvāmī means master of the senses.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 P001",
+      "basis_chunk_ids": [
+        "710724_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definitional statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710724_CONV_NEW_YORK_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When we are servant of the senses, then we are in the material world. And when we are master of the senses, then we are in the spiritual world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Being servant of the senses situates one in the material world; being master of the senses situates one in the spiritual world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 P001",
+      "basis_chunk_ids": [
+        "710724_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710724_CONV_NEW_YORK_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We are all ruled by the senses. Senses dictate, and we follow, this is the general condition. ... Generally people are ruled by the senses.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "In the general (conditioned) state, people are ruled by the senses: the senses dictate and one follows.",
+      "claim_type": "psychological",
+      "source_text_reference": "S01 Prabhupāda teaching turn",
+      "basis_chunk_ids": [
+        "710724_CONV_NEW_YORK_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710724_CONV_NEW_YORK_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you follow the rules and regulation, then there will be no dirt.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Following the rules and regulations keeps one spotless, free of dirt.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 Prabhupāda turn (Bimalā)",
+      "basis_chunk_ids": [
+        "710724_CONV_NEW_YORK_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710724_CONV_NEW_YORK_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this chanting of Hare Kṛṣṇa means ceto-darpaṇa-mārjanam, cleansing the heart ... Our this process is simply to make the mind dirtyless.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "The chanting of Hare Kṛṣṇa is ceto-darpaṇa-mārjanam — cleansing the heart/mind of its dirty things.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 P002",
+      "basis_chunk_ids": [
+        "710724_CONV_NEW_YORK_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with scriptural citation support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710724_CONV_NEW_YORK_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "as soon as one is cleansed of the heart, that pure consciousness comes, then he is liberated.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "When the heart is cleansed, pure consciousness arises, and then one is liberated.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 P002",
+      "basis_chunk_ids": [
+        "710724_CONV_NEW_YORK_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but concerns liberation (sensitive soteriology).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "710724_CONV_NEW_YORK_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "710724_CONV_NEW_YORK_S01_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 structure",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "710724_CONV_NEW_YORK_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710724_CONV_NEW_YORK_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 P002",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Phrase ceto-darpaṇa-mārjanam explicitly quoted with citation marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "710724_CONV_NEW_YORK_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710724_CONV_NEW_YORK_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P002",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Citation directly backs the chanting-as-cleansing claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "710724_CONV_NEW_YORK_S01_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710724_CONV_NEW_YORK_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the definition in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Godasa",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Gosvami",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly contrasts the two.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Godasa",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Senses",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Go-dāsa (servant) is subordinate to the senses it serves.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_MaterialExistence",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SpiritualWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Material and spiritual world contrasted via servant/master of senses.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "710724_CONV_NEW_YORK_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "710724_CONV_NEW_YORK_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 Prabhupāda teaching turn (cinema example)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Cinema example illustrates being ruled by the senses.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "710724_CONV_NEW_YORK_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Puru",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 Prabhupāda turn (Puru dāsa)",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Puru is the character of the brief reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_ChantingHareKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_CleansingOfTheHeart",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P002",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting is said to cleanse the heart.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_CleansingOfTheHeart",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_PureConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P002",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "When heart is cleansed pure consciousness comes.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_PureConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Liberation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P002",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Pure consciousness said to result in liberation; sensitive soteriology.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "710724_CONV_NEW_YORK_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_FourRegulativePrinciples",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 Prabhupāda turn (Bimalā) and audience recitations",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Following the regulative principles is explicitly instructed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_FourRegulativePrinciples",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_CleansingOfTheHeart",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 Prabhupāda turn (Bimalā: following rules → no dirt)",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "710724_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda links following rules to freedom from dirt; connection to ceto-darpaṇa cleansing is contextually inferred within the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred within-segment link between 'no dirt' (following rules) and 'cleansing the heart'.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710724_CONV_NEW_YORK_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "710724_CONV_NEW_YORK_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "710724_CONV_NEW_YORK_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 Ādi-pati exchange ('What part does he rule?' → 'You will rule over your senses.')",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's reply directly answers the initiate's clarification question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "710724_CONV_NEW_YORK_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 Prabhupāda teaching turn",
+      "canonical_source_reference": "Initiation Lecture, New York, 1971-07-24, S01",
+      "raw_text_pointer": "We are all ruled by the senses. Senses dictate, and we follow ... And we have to become ruler of the senses.",
+      "short_evidence_phrase": "We have to become ruler of the senses.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710724_CONV_NEW_YORK_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 P001",
+      "canonical_source_reference": "Initiation Lecture, New York, 1971-07-24, S01",
+      "raw_text_pointer": "Go-dāsa means servant of the senses. And one is gosvāmī, master of the senses ... When we are servant of the senses, then we are in the material world. And when we are master of the senses, then we are in the spiritual world.",
+      "short_evidence_phrase": "go-dāsa vs gosvāmī; material vs spiritual world",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710724_CONV_NEW_YORK_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 Prabhupāda turn (Bimalā)",
+      "canonical_source_reference": "Initiation Lecture, New York, 1971-07-24, S01",
+      "raw_text_pointer": "Bimalā means spotless, where there is no dirty things ... If you follow the rules and regulation, then there will be no dirt.",
+      "short_evidence_phrase": "Follow the rules and regulation, then there will be no dirt.",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710724_CONV_NEW_YORK_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 P002",
+      "canonical_source_reference": "Initiation Lecture, New York, 1971-07-24, S01 (quoting Cc. Antya 20.12)",
+      "raw_text_pointer": "Ceto-darpaṇa-mārjanam ... this chanting of Hare Kṛṣṇa means ceto-darpaṇa-mārjanam, cleansing the heart. And as soon as one is cleansed of the heart, that pure consciousness comes, then he is liberated.",
+      "short_evidence_phrase": "chanting = ceto-darpaṇa-mārjanam → cleansed heart → pure consciousness → liberated",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation with scriptural citation; concerns liberation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710724_CONV_NEW_YORK_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 Prabhupāda turn (Puru dāsa)",
+      "canonical_source_reference": "Initiation Lecture, New York, 1971-07-24, S01",
+      "raw_text_pointer": "There was a very powerful king, his name was Puru. He was a devotee.",
+      "short_evidence_phrase": "Puru — a powerful king, a devotee.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Brief historical/scriptural reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "710724_CONV_NEW_YORK_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Caitanya-caritāmṛta",
+      "source_reference": "Cc. Antya 20.12",
+      "citation_text_or_pointer": "ceto-darpaṇa-mārjanam",
+      "quoted_text_as_appears": "Ceto-darpaṇa-mārjanam",
+      "quoted_text_iast": "ceto-darpaṇa-mārjanam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "cleansing the mirror of the heart/mind (Prabhupāda glosses it as 'cleansing the heart')",
+      "citation_marker_text": "[Cc. Antya 20.12]",
+      "appears_in_paragraph_id": "710724_CONV_NEW_YORK_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710724_CONV_NEW_YORK_S01_T005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_006",
+        "710724_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHareKrishna",
+        "Concept_CleansingOfTheHeart"
+      ],
+      "normalized_reference_candidate": "CC_ANTYA_20_12",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (verse originally Śrī Caitanya Mahāprabhu's Śikṣāṣṭaka); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ceto-darpaṇa-mārjanam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Caitanya-caritāmṛta (Antya-līlā)",
+      "canonical_passage_candidate_id": "CC_ANTYA_20_12",
+      "linked_prabhupada_translation_node_candidate_id": "CC_ANTYA_20_12_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "CC_ANTYA_20_12_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "CC_ANTYA_20_12"
+      ],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 P002",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase and marker are explicit; only the first pāda of the verse is quoted in this segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "710724_CONV_NEW_YORK_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Cinema ticket / sense dictation",
+      "source_domain": "Everyday sense gratification (eyes demanding to go to the cinema)",
+      "target_domain": "Being servant vs. master of the senses",
+      "analogy_summary": "The eyes say 'take me to the cinema' and one immediately stands three hours for a ticket — illustrating being ruled by the senses; when strong enough, one refuses and thereby becomes the ruler.",
+      "illustrates_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_004",
+        "710724_CONV_NEW_YORK_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Senses",
+        "Concept_Godasa",
+        "Concept_Gosvami"
+      ],
+      "source_text_reference": "S01 Prabhupāda teaching turn (cinema example)",
+      "limitations": "An illustrative everyday example; the general principle of sense mastery extends beyond the single case of cinema-going.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear illustrative comparison stated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "710724_CONV_NEW_YORK_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Chanting Hare Kṛṣṇa to liberation (ceto-darpaṇa-mārjanam)",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 P002",
+      "central_claim_id": "710724_CONV_NEW_YORK_S01_CL_007",
+      "related_concept_ids": [
+        "Concept_ChantingHareKrishna",
+        "Concept_CleansingOfTheHeart",
+        "Concept_PureConsciousness",
+        "Concept_Liberation"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "710724_CONV_NEW_YORK_S01_PC_001_STEP_001",
+          "step_label": "chanting Hare Kṛṣṇa",
+          "step_description": "One chants the Hare Kṛṣṇa mantra, which is ceto-darpaṇa-mārjanam.",
+          "source_text_reference": "S01 P002",
+          "related_concept_ids": [
+            "Concept_ChantingHareKrishna"
+          ],
+          "leads_to_step_id": "710724_CONV_NEW_YORK_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "710724_CONV_NEW_YORK_S01_PC_001_STEP_002",
+          "step_label": "cleansing of the heart",
+          "step_description": "The dirty things in the mind/heart are cleansed.",
+          "source_text_reference": "S01 P002",
+          "related_concept_ids": [
+            "Concept_CleansingOfTheHeart"
+          ],
+          "leads_to_step_id": "710724_CONV_NEW_YORK_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "710724_CONV_NEW_YORK_S01_PC_001_STEP_003",
+          "step_label": "pure consciousness",
+          "step_description": "When the heart is cleansed, pure consciousness comes.",
+          "source_text_reference": "S01 P002",
+          "related_concept_ids": [
+            "Concept_PureConsciousness"
+          ],
+          "leads_to_step_id": "710724_CONV_NEW_YORK_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "710724_CONV_NEW_YORK_S01_PC_001_STEP_004",
+          "step_label": "liberation",
+          "step_description": "With pure consciousness, one is liberated.",
+          "source_text_reference": "S01 P002",
+          "related_concept_ids": [
+            "Concept_Liberation"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence is explicit; terminal step (liberation) is sensitive soteriology.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "710724_CONV_NEW_YORK_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Follow the four regulative principles: no meat-eating, no intoxication, no illicit sex, no gambling.",
+      "basis_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_FourRegulativePrinciples"
+      ],
+      "source_text_reference": "S01 audience recitations and Prabhupāda (Bimalā)",
+      "application_domains": [
+        "devotee_training",
+        "initiation",
+        "sadhana"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Regulative principles are the explicit vow of initiation in this segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710724_CONV_NEW_YORK_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant sixteen good rounds every morning.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_ChantingHareKrishna"
+      ],
+      "source_text_reference": "S01 Prabhupāda–Mamatā exchange ('Sixteen good rounds every morning')",
+      "application_domains": [
+        "devotee_training",
+        "initiation",
+        "sadhana"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sixteen-round vow confirmed within the initiation exchange.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710724_CONV_NEW_YORK_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Become master of the senses (gosvāmī) rather than servant of the senses (go-dāsa).",
+      "basis_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_001",
+        "710724_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Gosvami",
+        "Concept_Senses"
+      ],
+      "source_text_reference": "S01 Prabhupāda teaching turn",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied practical conclusion of the go-dāsa/gosvāmī teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710724_CONV_NEW_YORK_S01_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant Hare Kṛṣṇa to cleanse the mind/heart of its dirty things.",
+      "basis_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHareKrishna",
+        "Concept_CleansingOfTheHeart"
+      ],
+      "source_text_reference": "S01 P002",
+      "application_domains": [
+        "devotee_training",
+        "sadhana",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied from 'our process is simply to make the mind dirtyless'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "710724_CONV_NEW_YORK_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "King Puru, a powerful king and devotee",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda refers to a very powerful king named Puru who was a devotee, when explaining the initiation name 'Puru dāsa'.",
+      "characters_or_persons": [
+        "Puru"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S01 Prabhupāda turn (Puru dāsa)",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Puru"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Brief reference; name and status stated, but no narrative detail.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A passing reference used for a name-gloss; not elaborated into a full narrative.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Psychology",
+    "Consciousness Studies",
+    "Bhakti Science",
+    "Sadhana and Practice",
+    "Soteriology",
+    "Philology and Sanskrit Semantics",
+    "Ethics and Character",
+    "History / Sacred History",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "710724_CONV_NEW_YORK_S01_SF_001",
+      "topic": "liberation",
+      "related_node_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_007",
+        "Concept_Liberation",
+        "710724_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "reason": "Statements on liberation (cleansing of heart → pure consciousness → liberated) are soteriologically sensitive and require senior review; a P0C conversational unit cannot define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No refuted view is present in this segment; the teaching is affirmative (sense mastery, chanting, regulative principles).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied in the input; timestamp_status is PENDING_ALIGNMENT. Segment ids and turn references preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes (full verse)",
+      "description": "Only the first pāda (ceto-darpaṇa-mārjanam) of Cc. Antya 20.12 is quoted in this segment; the continuation (bhava-mahā-dāvāgni-nirvāpaṇam) appears in context-only Segment S02, not here.",
+      "impact": "low",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input manifest speaker_turns labeled Prabhupāda turns as P0B, but the lecture metadata authority_profile for this CONV unit is P0C (SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta=false). Per the 'Authority is INHERITED' rule for conversation units, all emitted nodes use P0C; the input P0B labels were not propagated.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns mislabeled a continuous Prabhupāda teaching passage ('to become ruler of the senses ... go-dāsa ... gosvāmī ...') as turn T003 with speaker 'The same thing' / role 'audience'. The target-segment text shows this is Prabhupāda's own speech; it was merged into the Prabhupāda teaching turn.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SPEAKER_TURN_MERGED",
+      "detail": "Input T002 and T003 (both actually Prabhupāda) were treated as one continuous Prabhupāda teaching turn for chunking.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Initiate Indriyāṇi's turn is marked [indistinct]; no claim extractable from it.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Liberation (soteriology) discussed in the ceto-darpaṇa-mārjanam teaching; senior review flagged on related claims/concepts/process chain.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "REL_016 (FourRegulativePrinciples LEADS_TO CleansingOfTheHeart) is a within-segment inference linking 'no dirt from following rules' to 'cleansing the heart'; marked lower confidence.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "The ceto-darpaṇa-mārjanam / Hṛṣīkeśa (master of senses) themes continue into context-only Segment S02; emitted as cross_segment_link_candidates.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "refuted_views is empty: the segment contains no refuted view (see source_gap_report).",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Prabhupāda turn authority normalized from input P0B to manifest P0C; mislabeled audience turn reassigned to Prabhupāda."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority downgrade reconciliation (P0B input → P0C manifest)",
+      "Transcript turn mislabel corrected"
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority metadata status WARNING due to input P0B vs manifest P0C reconciliation; human confirmation recommended."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "710724_CONV_NEW_YORK_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710724_CONV_NEW_YORK_S01_T002",
+      "question_text_or_pointer": "Ādi-pati: 'What part does he rule?' / Trivikrama: 'Where.'",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "710724_CONV_NEW_YORK_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 Ādi-pati exchange",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clarification question from the initiate about where/what to rule.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "710724_CONV_NEW_YORK_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710724_CONV_NEW_YORK_S01"
+      ],
+      "answered_by_turn_id": "710724_CONV_NEW_YORK_S01_T002",
+      "speaker": "Śrīla Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "710724_CONV_NEW_YORK_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "710724_CONV_NEW_YORK_S01_CL_001"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 Prabhupāda: 'You will rule over your senses.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly answers the initiate's question about what a king rules.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "710724_CONV_NEW_YORK_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "710724_CONV_NEW_YORK_S01_CIT_001",
+      "to_segment_id": "710724_CONV_NEW_YORK_S02",
+      "to_reference_hint": "Cc. Antya 20.12 continuation: 'bhava-mahā-dāvāgni-nirvāpaṇam. All problems solved immediately.'",
+      "evidence_span_or_pointer": "S01 P002 'ceto-darpaṇa-mārjanam' → S02 opening 'Bhava-mahā-dāvāgni-nirvāpaṇam.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The quoted verse continues at the start of S02 (read-only context).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "710724_CONV_NEW_YORK_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_Gosvami",
+      "to_segment_id": "710724_CONV_NEW_YORK_S02",
+      "to_reference_hint": "S02 'Hṛṣīkeśa ... master of the senses ... actually hṛṣīkeśa means Kṛṣṇa' develops the master-of-senses theme.",
+      "evidence_span_or_pointer": "S01 gosvāmī = master of the senses → S02 Hṛṣīkeśa = master of the senses",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'master of the senses' theme recurs and deepens in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema emerged; the segment is a standard initiation name-giving + regulative-principles + sense-control teaching with one scriptural citation, all representable by existing node/edge/chunk types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "710724_CONV_NEW_YORK_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-local nodes use the 710724_CONV_NEW_YORK_S01_ prefix. Canonical concept IDs (Concept_*) are global-registry merge candidates by design and are not segment-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "710724_CONV_NEW_YORK_S01_REL_016 (inferred within-segment causal link)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "'then he is liberated' (liberation claim within a P0C conversational unit)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain Prabhupāda's wording; mark as conversational (P0C) supporting statement, not an independent siddhāntic definition of liberation.",
+    "notes": "No Māyāvāda/oneness-collapse risk; gosvāmī/go-dāsa and liberation statements are standard but soteriology is sensitive."
+  },
+  "repair_log": [
+    {
+      "issue_type": "wrong_id_prefix",
+      "original_value": "speaker_turn authority_code = P0B (input)",
+      "corrected_value": "authority_code = P0C (manifest authority_profile for CONV unit)",
+      "reason": "Authority is inherited from the unit authority_profile; conversation units are P0C and cannot define siddhānta. P0B must not be emitted on this unit.",
+      "review_required": true
+    },
+    {
+      "issue_type": "missing_required_field",
+      "original_value": "Input turn T003 speaker='The same thing', speaker_role='audience'",
+      "corrected_value": "Reassigned the passage to Śrīla Prabhupāda (primary_lecturer), merged into the Prabhupāda teaching turn.",
+      "reason": "Transcript turn boundary error: the text is clearly a continuation of Prabhupāda's teaching, not an audience utterance.",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority reconciliation (input P0B vs manifest P0C) with a human reviewer.",
+      "Verify the Puru reference (lunar-dynasty king Puru/Yayāti's son) against śāstra before any doctrinal use."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Confirm within-segment inferred link REL_016."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

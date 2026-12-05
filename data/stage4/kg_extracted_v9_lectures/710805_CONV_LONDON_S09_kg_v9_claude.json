@@ -1,0 +1,3615 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_710805_CONV_LONDON_S09",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "710805_CONV_LONDON_S09",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "710805_CONV_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_710805_CONV_LONDON_S09",
+    "lecture_id": "710805_CONV_LONDON",
+    "title": "Lecture Engagement",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "710805_CONV_LONDON_S09",
+    "segment_index": 9,
+    "total_segments": 10,
+    "previous_segment_id": "710805_CONV_LONDON_S08",
+    "next_segment_id": "710805_CONV_LONDON_S10",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 710805_CONV_LONDON_S09>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 710805_CONV_LONDON_S09>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "SB_1_2_6",
+      "SB_1_2_8"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 70,
+    "occasion_context_confidence_score_percent": 60,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "conclusion",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verse (Śrīmad-Bhāgavatam 1.2.6) and a partial Sanskrit citation (SB 1.2.8).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary lecturer); audience guests (non-authoritative)",
+    "section_type": "qa_segment",
+    "date": "1971-08-05",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "710805_CONV_LONDON / segment S09",
+    "canonical_source_reference": "Lecture Engagement, London, 1971-08-05, segment S09 (Q&A)",
+    "raw_text_ref": "LECTURE_710805_CONV_LONDON_S09 target markers",
+    "verification_status": "needs_review",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "710805_CONV_LONDON",
+    "lecture_title": "Lecture Engagement",
+    "date_iso": "1971-08-05",
+    "location": "London",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "710805_CONV_LONDON_S09",
+    "segment_index": 9,
+    "boundary_type": "qa_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Q&A following the lecture, opening with thanks and a break, then audience questions on inter-religious relationship, legal/social systems, people claiming to be God, true communism, and the imperfection of creation.",
+    "verse_refs": [
+      "SB_1_2_6",
+      "SB_1_2_8"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_2_6",
+      "SB_1_2_8"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_1_2_6",
+      "SB_1_2_8"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T001_GUEST1",
+        "speaker": "Guest (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "…Kṛṣṇa consciousness will help the world alongside other religions. Did you want other religions to take up Kṛṣṇa consciousness, or do you want to [indistinct] other religions, so that all religions could work towards the supreme truth together?",
+        "source_text_reference": "S09 Guest (1) question",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "There is no other religion other than Kṛṣṇa consciousness... [quotes SB 1.2.6] ...That is the first-class type of religion which teaches the followers how to love God... śrama eva hi kevalam SB 1.2.8... how the followers are becoming lovers of God. That's all.",
+        "source_text_reference": "S09 Prabhupāda answer to Guest (1)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T002_GUEST2",
+        "speaker": "Guest (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Do you feel that any legal[?] system is closer that type of quest than others?",
+        "source_text_reference": "S09 Guest (2) question",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Kṛṣṇa consciousness was taught in the Battlefield of Kurukṣetra. So nothing is out of Kṛṣṇa consciousness—politics, sociology, philosophy, religion, culture, anything. Everything is included in Kṛṣṇa consciousness. But when it is executed in Kṛṣṇa consciousness, it is perfect. Without Kṛṣṇa consciousness, it is defective.",
+        "source_text_reference": "S09 Prabhupāda answer to Guest (2)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T004_GUEST2",
+        "speaker": "Guest (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Do you feel that any system now that is closer?",
+        "source_text_reference": "S09 Guest (2) follow-up question",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That I have already told. Any system you can bring forward, but we want to see whether by that system one has become Kṛṣṇa conscious, or God conscious. Then it is perfect. Otherwise it is useless waste of time.",
+        "source_text_reference": "S09 Prabhupāda answer to Guest (2) follow-up",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T006_GUEST3",
+        "speaker": "Guest (3)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Your Divine Grace, why is it that some people have the concept that they are God?",
+        "source_text_reference": "S09 Guest (3) question",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because they are fools.",
+        "source_text_reference": "S09 Prabhupāda answer to Guest (3)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T008_GUEST4",
+        "speaker": "Guest (4)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What is the meaning of \"true communism\"?",
+        "source_text_reference": "S09 Guest (4) question (repeated by Dhanañjaya)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"True communism\" means that everything belongs to God, and every living entity, being son of God, has right to live... If you simply take care of the human being and send the animals in the slaughterhouse, that is not communism... you have no right to encroach upon others' right. That is God consciousness. That is real communism. If you encroach, then you will be punishable.",
+        "source_text_reference": "S09 Prabhupāda answer to Guest (4)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T012_GUEST5",
+        "speaker": "Guest (5)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If God is perfect, His creation should be perfect. Why is there so much imperfection?",
+        "source_text_reference": "S09 Guest (5) question",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "710805_CONV_LONDON_S09_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because you have made it imperfect. God has not made imperfect. You are made perfect. Just like, this is example: You are God’s creature; another animal is God’s creature. Why you are slaughtering another animal?",
+        "source_text_reference": "S09 Prabhupāda answer to Guest (5); includes the 'Just like, this is example...' continuation that the input manifest mislabeled as a separate audience turn T014",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "710805_CONV_LONDON_S09",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_710805_CONV_LONDON_S09",
+      "node_type": "LectureSegment",
+      "label": "London 1971-08-05 lecture — Q&A segment S09",
+      "work_id": "710805_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_6",
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "parent_node_id": "710805_CONV_LONDON",
+      "source_text_reference": "S09 full segment",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05, S09",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicit in target markers and manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_710805_CONV_LONDON_S09_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — answer on religion as love of God",
+      "work_id": "710805_CONV_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_6",
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "parent_node_id": "LECTURE_710805_CONV_LONDON_S09",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1)",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05, S09, Prabhupāda turn",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_710805_CONV_LONDON_S09_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Quoted: Śrīmad-Bhāgavatam 1.2.6",
+      "work_id": "SB",
+      "chapter_id": "SB_1_2",
+      "verse_id": "SB_1_2_6",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "parent_node_id": "LECTURE_710805_CONV_LONDON_S09_T001",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1)",
+      "canonical_source_reference": "SB 1.2.6",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit SB 1.2.6 marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_710805_CONV_LONDON_S09_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There is no other religion other than Kṛṣṇa consciousness... Kṛṣṇa conscious means God conscious. If any religion has no concept of God, that is not religion.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "parent_ref": "LECTURE_710805_CONV_LONDON_S09_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "There is no other religion other than Kṛṣṇa consciousness. What you call other religion, that is more or less Kṛṣṇa consciousness. But there cannot be any religion which is not Kṛṣṇa conscious. Kṛṣṇa conscious means God conscious. If any religion has no concept of God, that is not religion.",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1)",
+      "summary": "Kṛṣṇa consciousness means God consciousness; any genuine religion must have a concept of God.",
+      "answers_questions": [
+        "Should other religions take up Kṛṣṇa consciousness / work toward supreme truth together?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_REL_001",
+        "LECTURE_710805_CONV_LONDON_S09_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in Prabhupāda's turn with clear source reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710805_CONV_LONDON_S09_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "the test is how by executing or following that religion one has become lover of God... sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje... śrama eva hi kevalam",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6",
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "parent_ref": "LECTURE_710805_CONV_LONDON_S09_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "But the test is how by executing or following that religion one has become lover of God. That is the test. ... That is the first-class type of religion which teaches the followers how to love God. If that is not there, then—it may be any religion—but that is according to Śrīmad-Bhāgavatam, śrama eva hi kevalam, simply wasting time and labor. You test what religion is good by this criterion: how the followers are becoming lovers of God.",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1), quoting SB 1.2.6 and SB 1.2.8",
+      "summary": "The test of first-class religion is whether it produces love of God; otherwise it is only wasted labor (SB 1.2.6, 1.2.8).",
+      "answers_questions": [
+        "How can one judge whether a religion is good?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_002",
+        "LECTURE_710805_CONV_LONDON_S09_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_REL_003",
+        "LECTURE_710805_CONV_LONDON_S09_REL_004",
+        "LECTURE_710805_CONV_LONDON_S09_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and anchored on two explicit SB citations.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710805_CONV_LONDON_S09_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa consciousness was taught in the Battlefield of Kurukṣetra. So nothing is out of Kṛṣṇa consciousness—politics, sociology, philosophy, religion, culture, anything.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "parent_ref": "LECTURE_710805_CONV_LONDON_S09_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Yes. Kṛṣṇa consciousness was taught in the Battlefield of Kurukṣetra. So nothing is out of Kṛṣṇa consciousness—politics, sociology, philosophy, religion, culture, anything. Everything is included in Kṛṣṇa consciousness. But when it is executed in Kṛṣṇa consciousness, it is perfect. Without Kṛṣṇa consciousness, it is defective.",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (2)",
+      "summary": "All fields of activity are included within Kṛṣṇa consciousness; executed in it they are perfect, without it defective.",
+      "answers_questions": [
+        "Is any legal/social system closer to this quest than others?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_REL_006",
+        "LECTURE_710805_CONV_LONDON_S09_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; 'everything included' is a broad claim needing contextual reading.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710805_CONV_LONDON_S09_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Any system you can bring forward, but we want to see whether by that system one has become Kṛṣṇa conscious, or God conscious. Then it is perfect. Otherwise it is useless waste of time.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "parent_ref": "LECTURE_710805_CONV_LONDON_S09_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "That I have already told. Any system you can bring forward, but we want to see whether by that system one has become Kṛṣṇa conscious, or God conscious. Then it is perfect. Otherwise it is useless waste of time.",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (2) follow-up",
+      "summary": "The criterion for any system's perfection is whether it makes one God conscious; otherwise it is wasted time.",
+      "answers_questions": [
+        "Is any current system closer to the quest?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated restatement of the test-of-religion criterion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710805_CONV_LONDON_S09_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Because they are fools.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "parent_ref": "LECTURE_710805_CONV_LONDON_S09_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Because they are fools.",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (3)",
+      "summary": "Those who claim to be God are in illusion (fools); refutes the notion that the living entity is God.",
+      "answers_questions": [
+        "Why do some people have the concept that they are God?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Terse refutation; touches jīva/Kṛṣṇa-tattva and Māyāvāda sensitivity requiring senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710805_CONV_LONDON_S09_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "\"True communism\" means that everything belongs to God, and every living entity, being son of God, has right to live... you have no right to encroach upon others' right... If you encroach, then you will be punishable.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "parent_ref": "LECTURE_710805_CONV_LONDON_S09_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "\"True communism\" means that everything belongs to God, and every living entity, being son of God, has right to live. That is not limited with the human society; that is meant for all living entities. If you simply take care of the human being and send the animals in the slaughterhouse, that is not communism. You should feel that every living entity is part and parcel of God and everyone is living at the cost of God. So you have no right to encroach upon others' right. That is God consciousness. That is real communism. If you encroach, then you will be punishable.",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (4)",
+      "summary": "True communism = everything belongs to God and every living entity, as His part and parcel, has the right to live, including animals; encroachment is punishable.",
+      "answers_questions": [
+        "What is the meaning of 'true communism'?"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "Ethics and Character",
+        "Dharma and Duty",
+        "Jīva-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_007",
+        "LECTURE_710805_CONV_LONDON_S09_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_REL_010",
+        "LECTURE_710805_CONV_LONDON_S09_REL_011",
+        "LECTURE_710805_CONV_LONDON_S09_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly and fully stated definition in Prabhupāda's turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710805_CONV_LONDON_S09_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Because you have made it imperfect. God has not made imperfect. You are made perfect... You are God’s creature; another animal is God’s creature. Why you are slaughtering another animal?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "parent_ref": "LECTURE_710805_CONV_LONDON_S09_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Because you have made it imperfect. God has not made imperfect. You are made perfect. Just like, this is example: You are God’s creature; another animal is God’s creature. Why you are slaughtering another animal?",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (5)",
+      "summary": "The imperfection in the world is caused by the living entities' own misuse, not by God; e.g. man slaughtering fellow creatures of God.",
+      "answers_questions": [
+        "If God is perfect, why is there so much imperfection in His creation?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character",
+        "Consciousness Studies",
+        "Economics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; the answer trails into a rhetorical question, and the final sentence was mislabeled in the input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_710805_CONV_LONDON_S09_ST_dharma",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dharma",
+      "legacy_transliteration": "dharma",
+      "base_form": "dharma",
+      "english_gloss": "religion / occupational duty",
+      "grammar_note": "appears in quoted SB 1.2.6 as 'paro dharmo' (first-class religion)",
+      "source_text_reference": "S09, SB 1.2.6 quote and surrounding English",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Religion"
+      ],
+      "related_sanskrit_terms": [
+        "bhakti",
+        "adhokṣaja"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken/quoted in segment; gloss follows Prabhupāda's usage.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_710805_CONV_LONDON_S09_ST_bhakti_adhoksaja",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "bhaktir adhokṣaje",
+      "legacy_transliteration": "bhaktir adhoksaje",
+      "base_form": "bhakti + adhokṣaja",
+      "english_gloss": "devotional service unto the Transcendent Lord (beyond sense perception)",
+      "grammar_note": "from SB 1.2.6: 'yato bhaktir adhokṣaje'",
+      "source_text_reference": "S09, quoted SB 1.2.6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "bhakti",
+        "adhokṣaja"
+      ],
+      "related_concepts": [
+        "Concept_LoveOfGod",
+        "Concept_Bhakti"
+      ],
+      "related_sanskrit_terms": [
+        "dharma"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Compound drawn from quoted verse; gloss standard in Prabhupāda's SB.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "theological_entity",
+      "aliases": [
+        "God consciousness",
+        "Kṛṣṇa conscious"
+      ],
+      "sanskrit_labels": [],
+      "description": "Consciousness centered on Kṛṣṇa (God); equated by Prabhupāda with God consciousness and held to be the essence of all genuine religion.",
+      "canonical_definition": "Kṛṣṇa conscious means God conscious.",
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (1)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_001",
+        "LECTURE_710805_CONV_LONDON_S09_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness",
+        "Concept_GodConsciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept directly defined in segment; canonical ID is a merge candidate pending registry.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodConsciousness",
+      "label": "God consciousness",
+      "type": "theological_entity",
+      "aliases": [
+        "love of God",
+        "God conscious"
+      ],
+      "sanskrit_labels": [],
+      "description": "Awareness of and love for God; Prabhupāda equates it with Kṛṣṇa consciousness and makes it the measure of true religion and true communism.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (1)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_001",
+        "LECTURE_710805_CONV_LONDON_S09_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as equivalent to Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Religion",
+      "label": "Religion (dharma)",
+      "type": "domain_concept",
+      "aliases": [
+        "dharma"
+      ],
+      "sanskrit_labels": [
+        "dharma"
+      ],
+      "description": "Religion; according to Prabhupāda, genuine religion must have a concept of God and is tested by whether it produces love of God.",
+      "canonical_definition": "If any religion has no concept of God, that is not religion.",
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (1)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_001",
+        "LECTURE_710805_CONV_LONDON_S09_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "dharma"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_001",
+        "LECTURE_710805_CONV_LONDON_S09_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_INS_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined and tested within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LoveOfGod",
+      "label": "Love of God",
+      "type": "state",
+      "aliases": [
+        "lover of God",
+        "bhakti unto adhokṣaja"
+      ],
+      "sanskrit_labels": [
+        "bhakti"
+      ],
+      "description": "The condition of loving God; Prabhupāda makes it the test and goal of first-class religion (SB 1.2.6).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (1)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "bhaktir adhokṣaje"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhakti"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central to the religion-test, scripture-backed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TestOfReligion",
+      "label": "Test of genuine religion",
+      "type": "domain_concept",
+      "aliases": [
+        "criterion of first-class religion"
+      ],
+      "sanskrit_labels": [],
+      "description": "The criterion by which any religion or system is judged: whether its followers become lovers of God / God conscious.",
+      "canonical_definition": "You test what religion is good by this criterion: how the followers are becoming lovers of God.",
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (1)",
+        "S09 Prabhupāda answer to Guest (2) follow-up"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_002",
+        "LECTURE_710805_CONV_LONDON_S09_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_002",
+        "LECTURE_710805_CONV_LONDON_S09_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_002",
+        "LECTURE_710805_CONV_LONDON_S09_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_INS_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated twice within the segment and tied to scripture.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (God)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead; in this segment the proprietor of everything and the father of all living entities.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (4)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_003",
+        "LECTURE_710805_CONV_LONDON_S09_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva central concept; flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BattlefieldOfKurukshetra",
+      "label": "Battlefield of Kurukṣetra",
+      "type": "place",
+      "aliases": [
+        "Kurukṣetra"
+      ],
+      "sanskrit_labels": [
+        "Kurukṣetra"
+      ],
+      "description": "The battlefield where the Bhagavad-gītā (Kṛṣṇa consciousness) was spoken; cited to show Kṛṣṇa consciousness covers all fields including politics.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (2)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named place reference in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TrueCommunism",
+      "label": "True communism",
+      "type": "modern_concept",
+      "aliases": [
+        "real communism"
+      ],
+      "sanskrit_labels": [],
+      "description": "Prabhupāda's redefinition: the recognition that everything belongs to God and every living entity (including animals) as His part and parcel has the right to live.",
+      "canonical_definition": "'True communism' means that everything belongs to God, and every living entity, being son of God, has right to live... That is real communism.",
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (4)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_INS_002"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LivingEntityPartAndParcelOfGod",
+      "label": "Living entity as part and parcel of God",
+      "type": "ontological_entity",
+      "aliases": [
+        "son of God",
+        "part and parcel of God"
+      ],
+      "sanskrit_labels": [],
+      "description": "Every living entity is a part and parcel / son of God, living at the cost of God, and therefore possessing the right to live.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (4)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva content; stated clearly but flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodAsSupremeProprietor",
+      "label": "God as supreme proprietor",
+      "type": "theological_entity",
+      "aliases": [
+        "everything belongs to God"
+      ],
+      "sanskrit_labels": [],
+      "description": "Everything belongs to God and all beings live at His cost; basis of 'true communism' and the prohibition against encroaching on others' rights.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (4)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_INS_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated clearly as the basis of true communism.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RightToLifeOfAllLivingEntities",
+      "label": "Right to live of all living entities",
+      "type": "domain_concept",
+      "aliases": [
+        "right to live"
+      ],
+      "sanskrit_labels": [],
+      "description": "Because each living entity is a son of God, each has the right to live, not only human beings; encroaching on that right is punishable.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (4)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_INS_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Economics",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnimalSlaughter",
+      "label": "Animal slaughter",
+      "type": "modern_concept",
+      "aliases": [
+        "slaughterhouse",
+        "cow killing"
+      ],
+      "sanskrit_labels": [],
+      "description": "The killing of animals; cited as a violation of the right to live and incompatible with true communism and God consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (4)",
+        "S09 Prabhupāda answer to Guest (5)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_006",
+        "LECTURE_710805_CONV_LONDON_S09_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced in two answers as a violation of living entities' rights.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseGodhoodClaim",
+      "label": "Claim that the living entity is God",
+      "type": "refuted_view",
+      "aliases": [
+        "I am God",
+        "people thinking they are God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The notion that an ordinary living entity is itself God; Prabhupāda refutes it, attributing such a claim to foolishness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (3)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Refuted view touching Māyāvāda / Kṛṣṇa-tattva; senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ImperfectionCausedByLivingEntity",
+      "label": "Imperfection caused by the living entity",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The imperfection seen in the world is created by the misuse/misconduct of living entities, not by God, who created things perfect.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 Prabhupāda answer to Guest (5)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer to the theodicy question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_710805_CONV_LONDON_S09_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa conscious means God conscious. If any religion has no concept of God, that is not religion.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "claim_text": "Kṛṣṇa consciousness is the same as God consciousness, and any genuine religion must have a concept of God; there is no religion that is not, in essence, Kṛṣṇa conscious.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1)",
+      "basis_chunk_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated in Prabhupāda's turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710805_CONV_LONDON_S09_CL_002",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is the first-class type of religion which teaches the followers how to love God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "claim_text": "First-class religion is that which trains its followers to develop love of God (bhakti to the transcendent Lord), as stated in SB 1.2.6.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1), quoting SB 1.2.6",
+      "basis_chunk_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and anchored on quoted SB 1.2.6.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710805_CONV_LONDON_S09_CL_003",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If that is not there... śrama eva hi kevalam, simply wasting time and labor.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "claim_text": "If a religion does not produce love of God, its execution is merely wasted time and labor (SB 1.2.8, śrama eva hi kevalam).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1), citing SB 1.2.8",
+      "basis_chunk_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated with a partial Sanskrit citation of SB 1.2.8.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710805_CONV_LONDON_S09_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "nothing is out of Kṛṣṇa consciousness... when it is executed in Kṛṣṇa consciousness, it is perfect. Without Kṛṣṇa consciousness, it is defective.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "claim_text": "Every field of human activity (politics, sociology, philosophy, religion, culture) is included within Kṛṣṇa consciousness; executed in it they are perfect, without it defective.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (2)",
+      "basis_chunk_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; broad scope warrants normal review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710805_CONV_LONDON_S09_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we want to see whether by that system one has become Kṛṣṇa conscious, or God conscious. Then it is perfect. Otherwise it is useless waste of time.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "claim_text": "Any system is perfect only if it brings one to God consciousness; otherwise it is a useless waste of time.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (2) follow-up",
+      "basis_chunk_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly restates the criterion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710805_CONV_LONDON_S09_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because they are fools.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "claim_text": "People who claim to be God do so out of foolishness (illusion); the living entity is not God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (3)",
+      "basis_chunk_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_006"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Terse refutation touching Māyāvāda/jīva-tattva; sensitive, senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710805_CONV_LONDON_S09_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "'True communism' means that everything belongs to God... That is God consciousness. That is real communism.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "claim_text": "True communism means recognizing that everything belongs to God and everyone lives at the cost of God; this is identical with God consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (4)",
+      "basis_chunk_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Theology / Bhagavat-tattva",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710805_CONV_LONDON_S09_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "every living entity, being son of God, has right to live... So you have no right to encroach upon others' right... If you encroach, then you will be punishable.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "claim_text": "Every living entity, as part and parcel / son of God, has the right to live (not only humans); encroaching upon that right by slaughtering animals is punishable.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (4)",
+      "basis_chunk_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_005"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ethics and Character",
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; jīva-tattva content flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710805_CONV_LONDON_S09_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because you have made it imperfect. God has not made imperfect. You are made perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "claim_text": "The imperfection in the world is produced by the living entities' misuse of their perfect creation, not by God; e.g. humans slaughtering fellow creatures of God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (5)",
+      "basis_chunk_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_007"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer; final clause trails into a rhetorical question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S09_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_710805_CONV_LONDON_S09_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_GodConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09: 'Kṛṣṇa conscious means God conscious.'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct equation stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_003",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S09_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_710805_CONV_LONDON_S09_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1): 'sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S09_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_710805_CONV_LONDON_S09_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09, SB 1.2.6 supporting the test-of-religion claim",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly cited to support the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_005",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S09_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_710805_CONV_LONDON_S09_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09, SB 1.2.8 'śrama eva hi kevalam'",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial citation explicitly cited to support the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S09_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_710805_CONV_LONDON_S09_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (2)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S09_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "GIVES_HISTORICAL_CONTEXT",
+      "target_node_id": "LECTURE_710805_CONV_LONDON_S09_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09: 'Kṛṣṇa consciousness was taught in the Battlefield of Kurukṣetra.'",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Kurukṣetra reference used to support the breadth claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S09_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_710805_CONV_LONDON_S09_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (2) follow-up",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S09_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_710805_CONV_LONDON_S09_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (3): 'Because they are fools.'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_006"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim refutes the 'I am God' view; sensitive, senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S09_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_710805_CONV_LONDON_S09_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (4)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states the definition.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "Concept_TrueCommunism",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_GodAsSupremeProprietor",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09: 'everything belongs to God... That is real communism.'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct definitional link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "Concept_LivingEntityPartAndParcelOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_RightToLifeOfAllLivingEntities",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09: 'every living entity, being son of God, has right to live.'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_005"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda derives the right to live from the part-and-parcel status.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "LECTURE_710805_CONV_LONDON_S09_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_710805_CONV_LONDON_S09_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (5)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_007"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn explicitly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "Concept_AnimalSlaughter",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_TrueCommunism",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09: 'If you simply take care of the human being and send the animals in the slaughterhouse, that is not communism.'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Economics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit contrast drawn in the answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "Concept_TestOfReligion",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_LoveOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09: 'You test what religion is good by this criterion: how the followers are becoming lovers of God.'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_002"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Criterion explicitly defined by love of God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "Concept_Religion",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_GodConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09: 'If any religion has no concept of God, that is not religion.'",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Religion defined by having concept of / consciousness of God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710805_CONV_LONDON_S09_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "source_node_id": "Concept_ImperfectionCausedByLivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_AnimalSlaughter",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09: man's misuse of free will exemplified by slaughtering fellow creatures of God",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_EV_007"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 65,
+      "confidence_band": "low",
+      "confidence_reason": "Relationship inferred: slaughter is given as an instance of man-made imperfection rather than an explicit causal statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to the specific answer; not asserted as a universal causal law.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_710805_CONV_LONDON_S09_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1)",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05, S09",
+      "raw_text_pointer": "There is no other religion other than Kṛṣṇa consciousness... Kṛṣṇa conscious means God conscious.",
+      "short_evidence_phrase": "Kṛṣṇa conscious means God conscious",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710805_CONV_LONDON_S09_EV_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1), SB 1.2.6",
+      "canonical_source_reference": "SB 1.2.6",
+      "raw_text_pointer": "sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje",
+      "short_evidence_phrase": "sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710805_CONV_LONDON_S09_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S09 Prabhupāda answers to Guest (2)",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05, S09",
+      "raw_text_pointer": "when it is executed in Kṛṣṇa consciousness, it is perfect. Without Kṛṣṇa consciousness, it is defective.",
+      "short_evidence_phrase": "executed in KC it is perfect, without it defective",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710805_CONV_LONDON_S09_EV_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1), SB 1.2.8",
+      "canonical_source_reference": "SB 1.2.8",
+      "raw_text_pointer": "śrama eva hi kevalam",
+      "short_evidence_phrase": "śrama eva hi kevalam — simply wasting time and labor",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with explicit reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710805_CONV_LONDON_S09_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (4)",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05, S09",
+      "raw_text_pointer": "'True communism' means that everything belongs to God, and every living entity, being son of God, has right to live... If you encroach, then you will be punishable.",
+      "short_evidence_phrase": "everything belongs to God; every living entity has right to live",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim definitional statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710805_CONV_LONDON_S09_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (3)",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05, S09",
+      "raw_text_pointer": "Because they are fools.",
+      "short_evidence_phrase": "Because they are fools",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim but terse; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710805_CONV_LONDON_S09_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (5)",
+      "canonical_source_reference": "Lecture Engagement, London, 1971-08-05, S09",
+      "raw_text_pointer": "Because you have made it imperfect. God has not made imperfect. You are made perfect.",
+      "short_evidence_phrase": "You have made it imperfect; God has not",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_710805_CONV_LONDON_S09_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.6",
+      "citation_text_or_pointer": "sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje",
+      "quoted_text_as_appears": "sa vai puṁsāṁ paro dharmo\nyato bhaktir adhokṣaje",
+      "quoted_text_iast": "sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "That is the first-class type of religion which teaches the followers how to love God (paraphrased by Prabhupāda in-segment).",
+      "citation_marker_text": "[SB 1.2.6]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_TestOfReligion",
+        "Concept_LoveOfGod",
+        "Concept_Religion"
+      ],
+      "normalized_reference_candidate": "SB_1_2_6",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Sūta Gosvāmī (text); A.C. Bhaktivedanta Swami Prabhupāda (translation & purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sa vai puṁsāṁ paro dharmo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_1_2_6",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_6_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_6_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit SB 1.2.6 marker; only first two lines of the verse appear, hence partial_quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_710805_CONV_LONDON_S09_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.8",
+      "citation_text_or_pointer": "śrama eva hi kevalam",
+      "quoted_text_as_appears": "śrama eva hi kevalam",
+      "quoted_text_iast": "śrama eva hi kevalam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "simply wasting time and labor (Prabhupāda's gloss in-segment)",
+      "citation_marker_text": "SB 1.2.8",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_TestOfReligion",
+        "Concept_Religion"
+      ],
+      "normalized_reference_candidate": "SB_1_2_8",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Sūta Gosvāmī (text); A.C. Bhaktivedanta Swami Prabhupāda (translation & purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "śrama eva hi kevalam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_1_2_8",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_8_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_8_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Only the phrase 'śrama eva hi kevalam' is quoted with an explicit SB 1.2.8 reference; partial.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_710805_CONV_LONDON_S09_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "The living entity is God / 'I am God'",
+      "view_summary": "The view, held by some people, that they themselves are God.",
+      "who_or_what_holds_view": "Some people (as raised in Guest (3)'s question); associated with impersonalist / Māyāvāda thinking",
+      "refuted_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_008"
+      ],
+      "source_text_reference": "S09 Guest (3) question and Prabhupāda answer: 'Because they are fools.'",
+      "refutation_reason": "Prabhupāda rejects the claim as foolishness; the living entity is a part and parcel / son of God, not God Himself.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Refutation is explicit but terse; Māyāvāda-sensitive, requires senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_710805_CONV_LONDON_S09_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Communism limited to human society",
+      "view_summary": "The view that communism / equitable sharing applies only to human beings while animals may be sent to the slaughterhouse.",
+      "who_or_what_holds_view": "Conventional (material) communism",
+      "refuted_by_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_007"
+      ],
+      "source_text_reference": "S09 Prabhupāda answer to Guest (4): 'If you simply take care of the human being and send the animals in the slaughterhouse, that is not communism.'",
+      "refutation_reason": "True communism must extend the right to live to all living entities as sons of God, not only humans.",
+      "domain_tags": [
+        "Economics",
+        "Ethics and Character",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit correction of a limited notion of communism.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_710805_CONV_LONDON_S09_INS_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6",
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Judge any religion or system by one criterion: whether its followers are actually developing love of God / becoming God conscious.",
+      "basis_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_002",
+        "LECTURE_710805_CONV_LONDON_S09_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_TestOfReligion",
+        "Concept_LoveOfGod"
+      ],
+      "source_text_reference": "S09 Prabhupāda answers to Guest (1) and Guest (2)",
+      "application_domains": [
+        "preaching_content",
+        "comparative_religion_study",
+        "devotee_training"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated criterion backed by SB 1.2.6/1.2.8.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_710805_CONV_LONDON_S09_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not encroach upon the rights of other living entities (including animals); recognize that everything belongs to God and all beings have the right to live.",
+      "basis_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_007",
+        "LECTURE_710805_CONV_LONDON_S09_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_TrueCommunism",
+        "Concept_RightToLifeOfAllLivingEntities",
+        "Concept_Encroachment"
+      ],
+      "source_text_reference": "S09 Prabhupāda answer to Guest (4)",
+      "application_domains": [
+        "ethics",
+        "economics",
+        "preaching_content",
+        "cow_protection"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical conclusion drawn from the definition of true communism.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_710805_CONV_LONDON_S09_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Kṛṣṇa consciousness taught on the Battlefield of Kurukṣetra",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda references that Kṛṣṇa consciousness (the Bhagavad-gītā) was spoken on the Battlefield of Kurukṣetra, to show that nothing — including politics — is outside Kṛṣṇa consciousness.",
+      "characters_or_persons": [
+        "Kṛṣṇa"
+      ],
+      "places": [
+        "Battlefield of Kurukṣetra"
+      ],
+      "time_context": "~5,000 years ago (Battle of Kurukṣetra)",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (2)",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_BattlefieldOfKurukshetra",
+        "Concept_Krishna"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Brief scriptural-historical reference used to support a claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "A brief reference, not a full narration of the episode; doctrinal use tied to the P0B claim it supports.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Bhakti Science",
+    "Jīva-tattva",
+    "Economics",
+    "Sociology",
+    "Ethics and Character",
+    "Leadership and Political Science",
+    "Ontology",
+    "Modern Commentary Layer",
+    "Scriptural Citation Layer",
+    "Hermeneutics and Interpretation"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_710805_CONV_LONDON_S09_SF_001",
+      "topic": "jiva-tattva / Kṛṣṇa-tattva (living entity is not God)",
+      "related_node_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_006",
+        "LECTURE_710805_CONV_LONDON_S09_RV_001",
+        "Concept_FalseGodhoodClaim"
+      ],
+      "senior_review_required": true,
+      "note": "Refutation of 'I am God' touches Māyāvāda and jīva/Kṛṣṇa-tattva; requires senior review."
+    },
+    {
+      "flag_id": "LECTURE_710805_CONV_LONDON_S09_SF_002",
+      "topic": "jiva-tattva (living entity as part and parcel/son of God)",
+      "related_node_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_008",
+        "Concept_LivingEntityPartAndParcelOfGod"
+      ],
+      "senior_review_required": true,
+      "note": "Jīva-tattva content flagged for senior review."
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (domain-to-domain comparison) occurs in this target segment; the water/mud analogy appears in S10, outside the markers.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/stage sequence is present in the target segment; the content is definitional and argumentative Q&A.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are null (PENDING_ALIGNMENT); segment-prefixed IDs preserved for later alignment.",
+      "impact": "low",
+      "action_required": "timestamp alignment pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input manifest split Prabhupāda's answer to Guest (5) ('Just like, this is example: You are God's creature...') into a separate audience turn T014. The target transcript shows this as Prabhupāda's continuing speech; extracted as part of his answer (chunk IC_007 / claim CL_009).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Lecture metadata carries unit authority_code P0C while the segment manifest's Prabhupāda speaker_turns carry P0B. Per the lecture prompt default (Prabhupāda lecture = P0B) and the explicit per-turn values, P0B was used for Prabhupāda-authored content. The P0C/P0B discrepancy should be reconciled by a human.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva and Kṛṣṇa-tattva / Māyāvāda (living entity is not God; part and parcel of God). Senior review set on the relevant nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Guest (1) and Guest (2) questions contain [indistinct] / [?] markers; Guest question text is preserved as transcribed.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Prabhupāda's 'That I have already told' (T005) refers back to his earlier answer (within S09 and/or S08). Cross-segment link candidate emitted.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 5,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "WARNING",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Unit-level P0C vs per-turn P0B authority discrepancy; manifest mislabel of T014 as audience turn."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_710805_CONV_LONDON_S09_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710805_CONV_LONDON_S09_T001_GUEST1",
+      "question_text_or_pointer": "Did you want other religions to take up Kṛṣṇa consciousness, or work with them toward the supreme truth together?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S09 Guest (1) question",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear question though partly [indistinct].",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_710805_CONV_LONDON_S09_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710805_CONV_LONDON_S09_T002_GUEST2",
+      "question_text_or_pointer": "Do you feel that any legal/social system is closer to that quest than others?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_ANS_002",
+        "LECTURE_710805_CONV_LONDON_S09_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S09 Guest (2) question (and follow-up)",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Question partly uncertain ('legal[?]').",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_710805_CONV_LONDON_S09_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710805_CONV_LONDON_S09_T006_GUEST3",
+      "question_text_or_pointer": "Why do some people have the concept that they are God?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S09 Guest (3) question",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_710805_CONV_LONDON_S09_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710805_CONV_LONDON_S09_T008_GUEST4",
+      "question_text_or_pointer": "What is the meaning of 'true communism'?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_ANS_005"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S09 Guest (4) question (relayed by Dhanañjaya)",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear question, repeated by Dhanañjaya for Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_710805_CONV_LONDON_S09_Q_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "710805_CONV_LONDON_S09_T012_GUEST5",
+      "question_text_or_pointer": "If God is perfect, His creation should be perfect. Why is there so much imperfection?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_ANS_006"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S09 Guest (5) question",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear theodicy question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_710805_CONV_LONDON_S09_ANS_001",
+      "applies_to_verse_ids": [
+        "SB_1_2_6",
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S09_T001",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_001",
+        "LECTURE_710805_CONV_LONDON_S09_CL_002",
+        "LECTURE_710805_CONV_LONDON_S09_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (1)",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer with scriptural support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_710805_CONV_LONDON_S09_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S09_T003",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (2)",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_710805_CONV_LONDON_S09_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S09_T005",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (2) follow-up",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct restatement answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_710805_CONV_LONDON_S09_ANS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S09_T007",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (3)",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Terse but direct answer; sensitive Māyāvāda topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_710805_CONV_LONDON_S09_ANS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S09_T011",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_Q_004"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_007",
+        "LECTURE_710805_CONV_LONDON_S09_CL_008"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (4)",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct full definitional answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_710805_CONV_LONDON_S09_ANS_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710805_CONV_LONDON_S09"
+      ],
+      "answered_by_turn_id": "710805_CONV_LONDON_S09_T013",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_Q_005"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_710805_CONV_LONDON_S09_CL_009"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S09 Prabhupāda answer to Guest (5)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer trailing into a rhetorical question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_710805_CONV_LONDON_S09_XS_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "710805_CONV_LONDON_S09_T005",
+      "to_segment_id": "710805_CONV_LONDON_S09",
+      "to_reference_hint": "'That I have already told' — refers back to Prabhupāda's prior answer (T003 in this segment and/or the lecture body in S08).",
+      "evidence_span_or_pointer": "S09 T005: 'That I have already told.'",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Back-reference is explicit but its exact target (in-segment vs S08) is uncertain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_710805_CONV_LONDON_S09_XS_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_710805_CONV_LONDON_S09_IC_002",
+      "to_segment_id": "710805_CONV_LONDON_S08",
+      "to_reference_hint": "The religion/test-of-religion and 'authoritative knowledge spread throughout the world' theme continues from the lecture body ending at S08.",
+      "evidence_span_or_pointer": "S09 Guest (1) opens the Q&A following the lecture thanks/break; builds on the lecture's theme of spreading Kṛṣṇa consciousness.",
+      "confidence_score_percent": 65,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Thematic continuity inferred from the Q&A's position after the lecture.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_710805_CONV_LONDON_S09_XS_003",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_710805_CONV_LONDON_S09_IC_003",
+      "to_segment_id": "710805_CONV_LONDON_S01",
+      "to_reference_hint": "'Kṛṣṇa consciousness was taught in the Battlefield of Kurukṣetra' connects to the Mahābhārata / Kurukṣetra material in S01 and the Bhagavad-gītā references in S02–S03.",
+      "evidence_span_or_pointer": "S09 T003: 'Kṛṣṇa consciousness was taught in the Battlefield of Kurukṣetra.'",
+      "confidence_score_percent": 68,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Clear topical link to earlier Kurukṣetra/Mahābhārata context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable emerged: the segment's Q&A content maps onto existing domains (Theology, Jīva-tattva, Economics, Comparative Philosophy), node types, and relationship/chunk vocabularies.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_710805_CONV_LONDON_S09",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node/edge IDs use the LECTURE_710805_CONV_LONDON_S09_ prefix; concept IDs use canonical Concept_* names (global registry merge candidates); quoted-scripture normalized candidates use SB_1_2_6 / SB_1_2_8."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_710805_CONV_LONDON_S09_REL_017 (inferred CAUSES edge, scoped to the specific answer)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Living entity claiming to be God ('I am God') — refuted as foolishness (Māyāvāda-sensitive)",
+      "Living entity is part and parcel / son of God (jīva-tattva — must not collapse jīva into God)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Preserve Prabhupāda's refutation of the 'I am God' claim and the part-and-parcel status without equating the jīva with God; present as refuted view / jīva-tattva pending senior review.",
+    "notes": "No statement equates jīva with Kṛṣṇa; the segment refutes that view. Flagged for senior review per sensitivity rules."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human reconciliation of unit-level P0C vs per-turn P0B authority.",
+      "Human review of manifest mislabeling of the T014 line (treated here as Prabhupāda's continuation)."
+    ],
+    "minor_improvements": [
+      "Timestamp alignment pending.",
+      "Input-file traceability only partial (no input file metadata supplied)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

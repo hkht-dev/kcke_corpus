@@ -1,0 +1,2840 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "711212_RC1_DELHI_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "711212_RC1_DELHI_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "711212_RC1_DELHI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_711212_RC1_DELHI_S01",
+    "lecture_id": "711212_RC1_DELHI",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "711212_RC1_DELHI_S01",
+    "segment_index": 1,
+    "total_segments": 9,
+    "previous_segment_id": null,
+    "next_segment_id": "711212_RC1_DELHI_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 711212_RC1_DELHI_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 711212_RC1_DELHI_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit scriptural phrases (SB 1.2.6, SB 1.1.2)",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience devotees",
+    "section_type": "lecture_segment",
+    "date": "1971-12-12",
+    "place": "Delhi",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "LECTURE_711212_RC1_DELHI_S01",
+    "canonical_source_reference": "Room Conversation, Delhi, December 12, 1971, Segment 1",
+    "raw_text_ref": "711212_RC1_DELHI_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "711212_RC1_DELHI",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1971-12-12",
+    "location": "Delhi",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "711212_RC1_DELHI_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda's teaching on the nature of real religion (service to the Supreme Lord / surrender) versus cheating and perverted religion, transitioning into a discussion of Christianity and the teachings of Christ.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "711212_RC1_DELHI_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hear and narrate... Real religion is to render service to the Supreme Lord... dharmaḥ projjhita-kaitavo 'tra... real religion is this Kṛṣṇa consciousness—surrender to Kṛṣṇa and you will become happy... What possible protest they can offer when I say this is the religion?",
+        "source_text_reference": "S01 turn 1 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "711212_RC1_DELHI_S01_T002",
+        "speaker": "Śyāmasundara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Sometimes the Christians, they say that 'According to our scriptures, that Christ is the only way. And unless one is worshiping God through Christ, that is heathenism.'",
+        "source_text_reference": "S01 turn 2 (Śyāmasundara)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "711212_RC1_DELHI_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So what Christ teaches? Let us see what Christ teaches, then we can understand whether only through Christ we can... What is his teaching?",
+        "source_text_reference": "S01 turn 3 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "711212_RC1_DELHI_S01_T004",
+        "speaker": "Lady devotee (1)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "His first teaching is that 'Love the Lord thy God with all thy heart, with all thy might, with all thy [indistinct].'",
+        "source_text_reference": "S01 turn 4 (Lady devotee 1)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "711212_RC1_DELHI_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's nice.",
+        "source_text_reference": "S01 turn 5 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "711212_RC1_DELHI_S01_T006",
+        "speaker": "Nara-Nārāyaṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He is also saying that 'I have no will but to do the will of my father, who has sent me,' and that 'Everything I am saying is not my words but are the words of Him [indistinct].'",
+        "source_text_reference": "S01 turn 6 (Nara-Nārāyaṇa)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "711212_RC1_DELHI_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "711212_RC1_DELHI_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Prabhupāda's monologue on real religion as service/surrender to the Supreme Lord, and cheating religion.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_711212_RC1_DELHI_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Delhi 1971-12-12 Segment 1",
+      "work_id": "711212_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_node_id": "711212_RC1_DELHI",
+      "source_text_reference": "Segment 1",
+      "canonical_source_reference": "Room Conversation, Delhi, December 12, 1971, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn",
+      "work_id": "711212_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_711212_RC1_DELHI_S01",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Room Conversation, Delhi, 1971-12-12, S01 turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda clearly labeled as speaker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_711212_RC1_DELHI_S01_T002",
+      "node_type": "AudienceContext",
+      "label": "Śyāmasundara: Christians say Christ is the only way",
+      "work_id": "711212_RC1_DELHI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_711212_RC1_DELHI_S01",
+      "source_text_reference": "S01 turn 2",
+      "canonical_source_reference": "Room Conversation, Delhi, 1971-12-12, S01 turn 2",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience speaker explicitly labeled; not authoritative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_711212_RC1_DELHI_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "SB 1.2.6 (yato bhaktir adhokṣaje)",
+      "work_id": "SB",
+      "chapter_id": "SB_1_2",
+      "verse_id": "SB_1_2_6",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "source_text_reference": "S01 turn 1 (quoted)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.2.6",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Phrase and reference explicitly quoted in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_711212_RC1_DELHI_S01_CIT_002",
+      "node_type": "ScripturalCitation",
+      "label": "SB 1.1.2 (dharmaḥ projjhita-kaitavo 'tra)",
+      "work_id": "SB",
+      "chapter_id": "SB_1_1",
+      "verse_id": "SB_1_1_2",
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_node_id": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "source_text_reference": "S01 turn 1 (quoted)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.2",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Phrase and reference explicitly quoted in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_711212_RC1_DELHI_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Faith can be changed, faith can be given up, but real religion, that cannot be given up. It may be perverted. Real religion is to render service to the Supreme Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "parent_paragraph_id": "711212_RC1_DELHI_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Faith can be changed or given up, but real religion cannot be given up (it may only be perverted); real religion is to render service to the Supreme Lord.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Distinguishes changeable faith from unchangeable real religion, defined as service to the Supreme Lord.",
+      "answers_questions": [
+        "What is real religion as opposed to faith?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_001",
+        "LECTURE_711212_RC1_DELHI_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_REL_001",
+        "LECTURE_711212_RC1_DELHI_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; conversational authority tier limits doctrinal weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_711212_RC1_DELHI_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We are serving. If not to the Lord, we are serving māyā. But my that characteristic to serve is continued.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "parent_paragraph_id": "711212_RC1_DELHI_S01_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "The living entity is always serving; if not serving the Lord, it serves māyā — the serving characteristic always continues.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "The soul's constitutional propensity to serve is constant; the only variable is whether it serves the Lord or māyā.",
+      "answers_questions": [
+        "Can the living entity ever stop serving?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated jīva-tattva point; sensitive topic flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_711212_RC1_DELHI_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yato bhaktir adhokṣaje SB 1.2.6. Bhakti means serving. Bhaja sevayā. Sevayā means serving. So religion means to serve the Supreme Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "parent_paragraph_id": "711212_RC1_DELHI_S01_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Citing SB 1.2.6 (yato bhaktir adhokṣaje), bhakti means serving (bhaja = sevā); therefore religion means to serve the Supreme Lord.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Scriptural and etymological grounding that religion equals devotional service to the transcendental Lord.",
+      "answers_questions": [
+        "On what authority is religion defined as service?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Philology and Sanskrit Semantics",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_004",
+        "LECTURE_711212_RC1_DELHI_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_REL_004",
+        "LECTURE_711212_RC1_DELHI_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse citation and gloss stated explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_711212_RC1_DELHI_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The more we advance, the more you become perfect, our real religious life becomes manifested. That is Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "parent_paragraph_id": "711212_RC1_DELHI_S01_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Advancement in serving Kṛṣṇa progressively manifests real religious life, which is Kṛṣṇa consciousness.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Real religious life is progressively manifested through advancement in service to Kṛṣṇa; its full form is Kṛṣṇa consciousness.",
+      "answers_questions": [
+        "How is real religious life manifested?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_REL_006"
+      ],
+      "process_chain_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated progression; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_711212_RC1_DELHI_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Bhāgavata say, dharmaḥ projjhita-kaitavo 'tra SB 1.1.2, 'All cheating type of religion is thrown away.' The cheating type of religion means which does not teach people how to serve the Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "parent_paragraph_id": "711212_RC1_DELHI_S01_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Citing SB 1.1.2 (dharmaḥ projjhita-kaitavo 'tra), all cheating religion is rejected; cheating religion is that which does not teach people how to serve the Lord.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Śrīmad-Bhāgavatam rejects all cheating religion; cheating religion fails to teach service to the Lord and exploits religious feeling.",
+      "answers_questions": [
+        "What is cheating religion?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_REL_007",
+        "LECTURE_711212_RC1_DELHI_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse citation and definition explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_711212_RC1_DELHI_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But real religion is this Kṛṣṇa consciousness—surrender to Kṛṣṇa and you will become happy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "parent_ref": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "parent_paragraph_id": "711212_RC1_DELHI_S01_P001",
+      "chunk_sequence_number": 6,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Real religion is Kṛṣṇa consciousness; surrender to Kṛṣṇa results in happiness.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Practical conclusion: real religion is Kṛṣṇa consciousness and surrender to Kṛṣṇa makes one happy.",
+      "answers_questions": [
+        "What should one do to be happy in a religious sense?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical conclusion stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_711212_RC1_DELHI_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhakti",
+      "legacy_transliteration": null,
+      "base_form": "bhakti",
+      "english_gloss": "devotional service; serving",
+      "grammar_note": "Prabhupāda derives it from the root bhaj (bhaja sevāyām) meaning 'to serve'.",
+      "source_text_reference": "S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DevotionalService"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_711212_RC1_DELHI_S01_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term and gloss explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_711212_RC1_DELHI_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sevā",
+      "legacy_transliteration": null,
+      "base_form": "sevā",
+      "english_gloss": "service; serving",
+      "grammar_note": "Cited as 'bhaja sevayā' — the meaning of the verbal root bhaj is service.",
+      "source_text_reference": "S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DevotionalService",
+        "Concept_ServiceToSupremeLord"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_711212_RC1_DELHI_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Gloss explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_711212_RC1_DELHI_S01_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "māyā",
+      "legacy_transliteration": null,
+      "base_form": "māyā",
+      "english_gloss": "illusion / illusory material energy (the alternative object of service when one does not serve the Lord)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Maya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used explicitly; gloss contextual.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_711212_RC1_DELHI_S01_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "adhokṣaja",
+      "legacy_transliteration": null,
+      "base_form": "adhokṣaja",
+      "english_gloss": "the Transcendence; the Supreme Lord beyond sense perception",
+      "grammar_note": "From the phrase yato bhaktir adhokṣaje (SB 1.2.6).",
+      "source_text_reference": "S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SupremeLord"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears within quoted verse phrase; gloss contextual.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_RealReligion",
+      "label": "Real Religion (sanātana-dharma)",
+      "type": "theological_entity",
+      "aliases": [
+        "real religion",
+        "actual religion",
+        "eternal religion"
+      ],
+      "sanskrit_labels": [
+        "dharma",
+        "sanātana-dharma"
+      ],
+      "description": "The unchangeable eternal function of the living entity — rendering service to the Supreme Lord — as distinct from mutable sectarian faith.",
+      "canonical_definition": "Real religion is to render service to the Supreme Lord; it cannot be given up, though it may be perverted.",
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_002",
+        "LECTURE_711212_RC1_DELHI_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SanatanaDharma",
+        "Concept_Dharma",
+        "Concept_EternalReligion"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly defined in segment; canonical ID to be resolved by registry.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalService",
+      "label": "Devotional Service (bhakti)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "bhakti",
+        "service"
+      ],
+      "sanskrit_labels": [
+        "bhakti",
+        "sevā"
+      ],
+      "description": "Serving; from the root bhaj meaning to serve. The essence of religion as service rendered to the Supreme Lord.",
+      "canonical_definition": "Bhakti means serving (bhaja sevāyām).",
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_711212_RC1_DELHI_S01_ST_001",
+        "LECTURE_711212_RC1_DELHI_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhakti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined etymologically in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ServiceToSupremeLord",
+      "label": "Service to the Supreme Lord",
+      "type": "practice",
+      "aliases": [
+        "rendering service to the Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "sevā"
+      ],
+      "description": "The act of serving the Supreme Lord, identified as the constant and real function of religion.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_001",
+        "LECTURE_711212_RC1_DELHI_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_711212_RC1_DELHI_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_002",
+        "LECTURE_711212_RC1_DELHI_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLord",
+      "label": "Supreme Lord (Kṛṣṇa / adhokṣaja)",
+      "type": "theological_entity",
+      "aliases": [
+        "the Lord",
+        "Supreme Lord",
+        "God"
+      ],
+      "sanskrit_labels": [
+        "adhokṣaja",
+        "Bhagavān"
+      ],
+      "description": "The Supreme Personality of Godhead, the object of real religion and devotional service.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_001",
+        "LECTURE_711212_RC1_DELHI_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_711212_RC1_DELHI_S01_ST_004"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced throughout; Kṛṣṇa-tattva sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead; the goal of service and the object of surrender in Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_004",
+        "LECTURE_711212_RC1_DELHI_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Maya",
+      "label": "Māyā (illusory material energy)",
+      "type": "ontological_entity",
+      "aliases": [
+        "maya",
+        "illusion"
+      ],
+      "sanskrit_labels": [
+        "māyā"
+      ],
+      "description": "The illusory material energy; the alternative object of the soul's service when it does not serve the Lord.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_711212_RC1_DELHI_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Used in context of service-direction claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Faith",
+      "label": "Faith (sectarian / changeable)",
+      "type": "domain_concept",
+      "aliases": [
+        "faith",
+        "sectarian faith"
+      ],
+      "sanskrit_labels": [],
+      "description": "A particular changeable belief or creed that can be adopted or given up — contrasted with unchangeable real religion.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Contrast stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Surrender",
+      "label": "Surrender to the Supreme Lord",
+      "type": "practice",
+      "aliases": [
+        "surrender",
+        "śaraṇāgati"
+      ],
+      "sanskrit_labels": [
+        "śaraṇāgati"
+      ],
+      "description": "Full surrender to Kṛṣṇa, identified as the essence of actual religion leading to happiness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Saranagati"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as essence of actual religion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa Consciousness",
+      "type": "state",
+      "aliases": [
+        "Krishna consciousness",
+        "KC"
+      ],
+      "sanskrit_labels": [],
+      "description": "The fully manifested state of real religious life, attained through progressive advancement in service to Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_004",
+        "LECTURE_711212_RC1_DELHI_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_006",
+        "LECTURE_711212_RC1_DELHI_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Equated with real religion in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CheatingReligion",
+      "label": "Cheating Religion (kaitava-dharma)",
+      "type": "refuted_view",
+      "aliases": [
+        "cheating type of religion",
+        "perverted religion"
+      ],
+      "sanskrit_labels": [
+        "kaitava-dharma"
+      ],
+      "description": "A type of religion rejected by the Bhāgavatam — one that does not teach people how to serve the Lord and instead exploits religious sentiment.",
+      "canonical_definition": "Cheating religion is that which does not teach people how to serve the Lord.",
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaitavaDharma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined and rejected via SB 1.1.2.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_711212_RC1_DELHI_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Faith can be changed, faith can be given up, but real religion, that cannot be given up. It may be perverted.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "claim_text": "Faith can be changed or given up, but real religion cannot be given up; it can only be perverted.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711212_RC1_DELHI_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Real religion is to render service to the Supreme Lord. That cannot be changed.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "claim_text": "Real religion is to render service to the Supreme Lord, and this function cannot be changed.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Core definition stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711212_RC1_DELHI_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We are serving. If not to the Lord, we are serving māyā. But my that characteristic to serve is continued.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "claim_text": "The living entity always serves; if not serving the Lord it serves māyā, but its constitutional characteristic of serving always continues.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated jīva-tattva point; sensitive, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711212_RC1_DELHI_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bhakti means serving. Bhaja sevayā. Sevayā means serving.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "claim_text": "Bhakti means serving — derived from the verbal root bhaj (bhaja sevāyām), where sevā means serving.",
+      "claim_type": "lexical",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Etymological gloss stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711212_RC1_DELHI_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So religion means to serve the Supreme Lord. That is religion. Anything which has no such idea, that is not religion.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "claim_text": "Religion means to serve the Supreme Lord; anything lacking this idea is not religion.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated directly, grounded in SB 1.2.6.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711212_RC1_DELHI_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The more we advance, the more you become perfect, our real religious life becomes manifested. That is Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "claim_text": "The more one advances in serving Kṛṣṇa, the more perfect one becomes and the more real religious life is manifested — which is Kṛṣṇa consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Progression stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711212_RC1_DELHI_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "dharmaḥ projjhita-kaitavo 'tra ... The cheating type of religion means which does not teach people how to serve the Lord. That is cheating.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "claim_text": "Śrīmad-Bhāgavatam (1.1.2) rejects all cheating religion; cheating religion is that which does not teach people how to serve the Lord but exploits religious feeling.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Scriptural Citation Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse-grounded definition stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_711212_RC1_DELHI_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But real religion is this Kṛṣṇa consciousness—surrender to Kṛṣṇa and you will become happy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "claim_text": "Real religion is Kṛṣṇa consciousness: surrender to Kṛṣṇa, and one will become happy.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Conclusion stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_711212_RC1_DELHI_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Speaker-to-claim link is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "Concept_RealReligion",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_ServiceToSupremeLord",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Real religion explicitly defined as service to the Supreme Lord.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Faith",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_RealReligion",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Changeable faith contrasted with unchangeable real religion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_711212_RC1_DELHI_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 1 (yato bhaktir adhokṣaje, SB 1.2.6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse phrase and reference explicitly quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711212_RC1_DELHI_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_711212_RC1_DELHI_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.6 cited to ground religion-as-service; quoted source authority is P0A.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority (P0A) applies to the verse itself; the surrounding conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "Concept_RealReligion",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Real religious life said to be manifested as Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711212_RC1_DELHI_S01_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_711212_RC1_DELHI_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim grounded in SB 1.1.2 rejects cheating religion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "LECTURE_711212_RC1_DELHI_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_711212_RC1_DELHI_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 1 (dharmaḥ projjhita-kaitavo 'tra, SB 1.1.2)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse phrase and reference explicitly quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Surrender",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Surrender to Kṛṣṇa presented as the essence of real religion / Kṛṣṇa consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "Concept_JivaServingPropensity_INLINE",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Maya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Expresses that serving the Lord (not māyā) is the proper object of the soul's service; direction/scope needs review. Serving propensity concept inlined via Concept_DevotionalService.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Soul serves either the Lord or māyā; the target māyā is the alternative object of service, distinct from the Lord.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "Concept_DevotionalService",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_ServiceToSupremeLord",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhakti glossed as serving, directed to the Supreme Lord.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "Concept_Surrender",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Surrender is specifically surrender to Kṛṣṇa; links surrender concept to Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Keeps Concept_Krishna connected; surrender directed to Kṛṣṇa.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "Concept_ServiceToSupremeLord",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_SupremeLord",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Service is rendered to the Supreme Lord as its object; connects SupremeLord concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Keeps Concept_SupremeLord connected; service directed to the Lord.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_711212_RC1_DELHI_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "source_node_id": "Concept_CheatingReligion",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_RealReligion",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Cheating religion contrasted with real religion (service to the Lord).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_711212_RC1_DELHI_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Room Conversation, Delhi, 1971-12-12, S01 turn 1",
+      "raw_text_pointer": "Faith can be changed, faith can be given up, but real religion, that cannot be given up. It may be perverted.",
+      "short_evidence_phrase": "real religion ... cannot be given up ... may be perverted",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim source phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_711212_RC1_DELHI_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Room Conversation, Delhi, 1971-12-12, S01 turn 1",
+      "raw_text_pointer": "Real religion is to render service to the Supreme Lord. ... real religion is this Kṛṣṇa consciousness—surrender to Kṛṣṇa and you will become happy.",
+      "short_evidence_phrase": "real religion is to render service to the Supreme Lord",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim source phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_711212_RC1_DELHI_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.2.6",
+      "raw_text_pointer": "Yato bhaktir adhokṣaje SB 1.2.6. Bhakti means serving. Bhaja sevayā.",
+      "short_evidence_phrase": "yato bhaktir adhokṣaje",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse citation quoted in segment; quoted-source authority P0A.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_711212_RC1_DELHI_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.2",
+      "raw_text_pointer": "dharmaḥ projjhita-kaitavo 'tra SB 1.1.2, 'All cheating type of religion is thrown away.'",
+      "short_evidence_phrase": "dharmaḥ projjhita-kaitavo 'tra",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse citation quoted in segment; quoted-source authority P0A.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_711212_RC1_DELHI_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.6",
+      "citation_text_or_pointer": "yato bhaktir adhokṣaje",
+      "quoted_text_as_appears": "Yato bhaktir adhokṣaje",
+      "quoted_text_iast": "yato bhaktir adhokṣaje",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 1.2.6",
+      "appears_in_paragraph_id": "711212_RC1_DELHI_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_005",
+        "LECTURE_711212_RC1_DELHI_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_SupremeLord"
+      ],
+      "normalized_reference_candidate": "SB_1_2_6",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śrīla Prabhupāda (translation and purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yato bhaktir adhokṣaje",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_2_6",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_6_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_6_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Opening phrase and reference explicitly quoted; full verse not recited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_711212_RC1_DELHI_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.1.2",
+      "citation_text_or_pointer": "dharmaḥ projjhita-kaitavo 'tra",
+      "quoted_text_as_appears": "dharmaḥ projjhita-kaitavo 'tra",
+      "quoted_text_iast": "dharmaḥ projjhita-kaitavo 'tra",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "All cheating type of religion is thrown away. (as paraphrased by Prabhupāda in the segment)",
+      "citation_marker_text": "SB 1.1.2",
+      "appears_in_paragraph_id": "711212_RC1_DELHI_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_T001"
+      ],
+      "citation_function": "refutes_view",
+      "supports_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_CheatingReligion",
+        "Concept_RealReligion"
+      ],
+      "normalized_reference_candidate": "SB_1_1_2",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śrīla Prabhupāda (translation and purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dharmaḥ projjhita-kaitavo 'tra",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_1_2",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_1_2_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_1_2_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Opening phrase and reference explicitly quoted; Prabhupāda gives an English gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_711212_RC1_DELHI_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Cheating religion (religion that does not teach service to the Lord)",
+      "view_summary": "A type of religion that does not teach people how to serve the Lord but exploits religious feeling — cheaters claim 'I am God' or 'I am everything,' demand money, and offer cheap atonement for sins.",
+      "who_or_what_holds_view": "Cheating / exploitative religionists (unnamed)",
+      "refuted_by_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_002",
+        "LECTURE_711212_RC1_DELHI_S01_CL_008"
+      ],
+      "source_text_reference": "S01 turn 1",
+      "refutation_reason": "Śrīmad-Bhāgavatam 1.1.2 (dharmaḥ projjhita-kaitavo 'tra) rejects all cheating religion; real religion must teach service to the Supreme Lord.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly identified and rejected in the segment via SB 1.1.2.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_711212_RC1_DELHI_S01_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Religion as mere formulas and stereotyped ideas / changeable faith",
+      "view_summary": "The notion that religion is simply a set of formulas, stereotyped ideas, or a particular faith that can be adopted or given up — rather than the eternal function of service to the Supreme Lord.",
+      "who_or_what_holds_view": "Those who present religion without the idea of service (unnamed)",
+      "refuted_by_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_001",
+        "LECTURE_711212_RC1_DELHI_S01_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_002"
+      ],
+      "source_text_reference": "S01 turn 1",
+      "refutation_reason": "Actual religion is surrender/service to the Supreme Lord; formulas and faith are changeable, but real religion cannot be given up.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Position identified and corrected in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_711212_RC1_DELHI_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Advancement in service manifesting real religious life",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 turn 1",
+      "central_claim_id": "LECTURE_711212_RC1_DELHI_S01_CL_006",
+      "related_concept_ids": [
+        "Concept_ServiceToSupremeLord",
+        "Concept_KrishnaConsciousness",
+        "Concept_Krishna"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_711212_RC1_DELHI_S01_PC_001_STEP_001",
+          "step_label": "serving Kṛṣṇa",
+          "step_description": "One engages in service toward the ultimate goal, serving Kṛṣṇa.",
+          "source_text_reference": "S01 turn 1",
+          "related_concept_ids": [
+            "Concept_ServiceToSupremeLord"
+          ],
+          "leads_to_step_id": "LECTURE_711212_RC1_DELHI_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_711212_RC1_DELHI_S01_PC_001_STEP_002",
+          "step_label": "advancement / becoming perfect",
+          "step_description": "The more one advances, the more perfect one becomes.",
+          "source_text_reference": "S01 turn 1",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_711212_RC1_DELHI_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_711212_RC1_DELHI_S01_PC_001_STEP_003",
+          "step_label": "real religious life manifested (Kṛṣṇa consciousness)",
+          "step_description": "Real religious life becomes manifested — that is Kṛṣṇa consciousness.",
+          "source_text_reference": "S01 turn 1",
+          "related_concept_ids": [
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "A graded progression is stated, though compactly; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_711212_RC1_DELHI_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "711212_RC1_DELHI_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Surrender to Kṛṣṇa and render service to the Supreme Lord; this is real religion and the way to become happy.",
+      "basis_claim_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_002",
+        "LECTURE_711212_RC1_DELHI_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Surrender",
+        "Concept_Krishna",
+        "Concept_KrishnaConsciousness",
+        "Concept_ServiceToSupremeLord"
+      ],
+      "source_text_reference": "S01 turn 1",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical conclusion stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Bhakti Science",
+    "Jiva-tattva",
+    "Comparative Philosophy",
+    "Scriptural Citation Layer",
+    "Consciousness Studies",
+    "Theology / Bhagavat-tattva",
+    "Philology and Sanskrit Semantics",
+    "Hermeneutics and Interpretation",
+    "Soteriology",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_711212_RC1_DELHI_S01_SF_001",
+      "topic": "jiva-tattva (soul's eternal serving propensity; serving Lord vs māyā)",
+      "related_node_ids": [
+        "LECTURE_711212_RC1_DELHI_S01_CL_003",
+        "LECTURE_711212_RC1_DELHI_S01_IC_002",
+        "Concept_Maya"
+      ],
+      "senior_review_required": true,
+      "reason": "Statements about the constitutional position of the jīva are siddhānta-sensitive and carry conversational (P0C) authority only.",
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_711212_RC1_DELHI_S01_SF_002",
+      "topic": "Krishna-tattva (Kṛṣṇa as Supreme Lord, object of surrender)",
+      "related_node_ids": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "LECTURE_711212_RC1_DELHI_S01_CL_008"
+      ],
+      "senior_review_required": true,
+      "reason": "Kṛṣṇa-tattva references require senior review; authority is conversational (P0C), not siddhānta-defining.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No comparison/analogy is used to explain a concept in this segment; teaching is direct and verse-grounded.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrated incident, episode, personal anecdote, or līlā reference appears within the target segment (narrative illustrations appear in later segments, outside scope).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "Input flagged has_audience_qa=false. Audience turns (Śyāmasundara's objection, devotees quoting Christ) are modeled as audience-context source_structure_nodes, not formal Q&A nodes. Prabhupāda's query 'What is his teaching?' opens a topic continued in S02, captured as a cross-segment link candidate.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "timestamps / input_file_trace",
+      "description": "Timestamps are not available (PENDING_ALIGNMENT) and no input file name/offsets supplied; stable segment-prefixed IDs preserved for later alignment.",
+      "impact": "low",
+      "action_required": "later timestamp alignment pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva (soul's serving propensity, serving Lord vs māyā) and Kṛṣṇa-tattva; senior review advised on related claims/concepts.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Manifest authority_profile for this RC unit is P0C; the input speaker_turn template carried P0B. Per the conversation authority-inheritance rule, all Prabhupāda nodes emitted as P0C (can_define_siddhanta=false). Quoted scriptural_source_nodes retain quoting_context_authority P0B per schema enum constraint.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies and stories_or_events are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Audience turns (Lady devotee, Nara-Nārāyaṇa) contain [indistinct] markers; those turns are non-authoritative context only.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Prabhupāda's query 'What is his teaching?' and the discussion of Christ's teachings continue into S02; captured as cross-segment link candidate.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "WARNING",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "REL_010 references inline concept Concept_JivaServingPropensity_INLINE which is represented via Concept_DevotionalService; flagged for human review of node mapping."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_711212_RC1_DELHI_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_711212_RC1_DELHI_S01_T003",
+      "to_segment_id": "711212_RC1_DELHI_S02",
+      "to_reference_hint": "Prabhupāda's question 'So what Christ teaches? ... What is his teaching?' is answered and discussed (complete surrender; followers do not follow) in S02.",
+      "evidence_span_or_pointer": "S01 turn 3: 'So what Christ teaches? Let us see what Christ teaches...' → S02 opening: 'Complete surrender.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuation across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_711212_RC1_DELHI_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_711212_RC1_DELHI_S01_T002",
+      "to_segment_id": "711212_RC1_DELHI_S02",
+      "to_reference_hint": "Śyāmasundara's framing of the Christian claim ('Christ is the only way') leads into the extended discussion of Christianity, fear of hell, and following Christ's teaching in S02 onward.",
+      "evidence_span_or_pointer": "S01 turn 2 (Christians say Christ is the only way) → S02 discussion of Christians not following Christ.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience-raised topic continued in next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema/domains emerged; all content (real religion as service, cheating religion, jīva's serving propensity, Kṛṣṇa consciousness) maps to existing domains, node types, relationship verbs, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_711212_RC1_DELHI_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use canonical shared registry prefixes (Concept_*) per P0.5; all segment-scoped structural/claim/evidence/citation/relationship IDs carry the LECTURE_711212_RC1_DELHI_S01 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_711212_RC1_DELHI_S01_REL_010"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No risky-registry phrase matched. jīva-tattva and Kṛṣṇa-tattva content flagged for senior review per doctrinal sensitivity rule; authority is conversational (P0C) and cannot define siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human review of REL_010 inline-concept mapping (soul's serving propensity vs māyā).",
+      "Senior review of jīva-tattva and Kṛṣṇa-tattva flagged nodes."
+    ],
+    "minor_improvements": [
+      "Timestamp alignment pending; attach char offsets when available.",
+      "Reconcile manifest P0C vs input-template P0B authority on speaker turns."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

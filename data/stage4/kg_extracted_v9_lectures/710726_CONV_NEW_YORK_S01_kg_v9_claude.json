@@ -1,0 +1,3283 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_710726_CONV_NEW_YORK_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "710726_CONV_NEW_YORK_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "710726_CONV_NEW_YORK.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "710726_CONV_NEW_YORK",
+    "lecture_id": "710726_CONV_NEW_YORK",
+    "title": "Śrī Brahma-saṁhitā Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "710726_CONV_NEW_YORK_S01",
+    "segment_index": 1,
+    "total_segments": 2,
+    "previous_segment_id": null,
+    "next_segment_id": "710726_CONV_NEW_YORK_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 710726_CONV_NEW_YORK_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 710726_CONV_NEW_YORK_S01>>>",
+    "lecture_topic_refs": [
+      "Brahma_samhita_5_1",
+      "SB_1_1_1"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "scripture_chapter_based",
+    "lecture_basis_refs": [
+      "Brahma_samhita"
+    ],
+    "lecture_basis_detection_source": "title",
+    "lecture_category_confidence_score_percent": 85,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 0,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verses in IAST (SB 1.1.1, Brahma-saṁhitā).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1971-07-26",
+    "place": "New York",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "710726_CONV_NEW_YORK",
+    "canonical_source_reference": "Śrī Brahma-saṁhitā Lecture, New York, July 26, 1971, Segment 1",
+    "raw_text_ref": "710726_CONV_NEW_YORK_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "710726_CONV_NEW_YORK",
+    "lecture_title": "Śrī Brahma-saṁhitā Lecture",
+    "date_iso": "1971-07-26",
+    "location": "New York",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "710726_CONV_NEW_YORK_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Govinda means who gives pleasure to the cows ... Therefore in the Bhāgavata it is stated hṛdā, from within, from the heart.",
+    "verse_refs": [
+      "SB_1_1_1"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_1_1",
+      "Brahma_samhita_5_1"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "Brahma_samhita_5_1",
+      "SB_1_1_1"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "710726_CONV_NEW_YORK_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full Prabhupāda teaching turn for segment S01 (Govinda/ādi-puruṣa, origin must be a person, Brahmā as ādi-kavi receiving knowledge from within).",
+        "source_text_reference": "710726_CONV_NEW_YORK_S01 turn T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "710726_CONV_NEW_YORK_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_710726_CONV_NEW_YORK_S01",
+      "node_type": "LectureSegment",
+      "label": "Segment 1 — Govinda, ādi-puruṣa, origin must be a person",
+      "work_id": "710726_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "710726_CONV_NEW_YORK",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "canonical_source_reference": "Śrī Brahma-saṁhitā Lecture, New York, July 26, 1971, Segment 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T001",
+      "work_id": "710726_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_710726_CONV_NEW_YORK_S01",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01 turn T001",
+      "canonical_source_reference": "Śrī Brahma-saṁhitā Lecture, New York, July 26, 1971, Segment 1, Prabhupāda turn",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Single authoritative Prabhupāda turn; speaker explicitly labeled in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_710726_CONV_NEW_YORK_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Govinda means who gives pleasure to the cows, who gives pleasure to the senses. He's Govinda. Go means..., another meaning is \"earth.\" So He gives pleasure. Kṛṣṇa is all pleasure potency.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Govinda means He who gives pleasure to the cows and to the senses; 'go' also means 'earth'. Kṛṣṇa is all pleasure potency.",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "summary": "Definition of the name Govinda and statement that Kṛṣṇa is all-pleasure potency.",
+      "answers_questions": [
+        "What does the name Govinda mean?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_001",
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_001",
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct lecture statement; Kṛṣṇa-tattva sensitive so senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710726_CONV_NEW_YORK_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And ādi-puruṣa. Ādi-puruṣam, original person. ... Janmādy asya yataḥ [SB 1.1.1]. Ādi, original; puruṣa, person.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Kṛṣṇa is ādi-puruṣa, the original person; 'ādi' means original and 'puruṣa' means person. The Absolute Truth (janmādy asya yataḥ, SB 1.1.1) is that from which everything emanates.",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "summary": "Kṛṣṇa as original person (ādi-puruṣa); SB 1.1.1 defining the Absolute as the source of all emanation.",
+      "answers_questions": [
+        "Who is the original person?",
+        "What is the Absolute Truth?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_002",
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_003",
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct lecture statement with SB 1.1.1 citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710726_CONV_NEW_YORK_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The origin... Unless the origin of everything is a person, how so many persons are coming? Every one of us ... they're all person ... So if every living entity is a person, how the origin of everything can be imperson? The origin must be person. Therefore ādi-puruṣam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Every living entity — man, animal, demigod, tree, plant — is an individual person; therefore the origin of all must itself be a person, not impersonal.",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "summary": "Core argument that because all living entities are individual persons, the origin of everything must be a person.",
+      "answers_questions": [
+        "Can the origin of everything be impersonal?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_005",
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit sustained argument in the transcript.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710726_CONV_NEW_YORK_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore Brahmā... This Brahma-saṁhitā is made by Brahmā. He's the original creature within this universe. He's recommending that \"My origin is also a person.\" Ādi-puruṣaṁ tam ahaṁ bhajāmi: \"I worship that original person.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "Brahma_samhita_5_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Brahmā, the original creature in this universe, composed Brahma-saṁhitā and worships the original person (ādi-puruṣaṁ tam ahaṁ bhajāmi), acknowledging that his own origin is also a person.",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "summary": "Brahmā as author of Brahma-saṁhitā worshiping the ādi-puruṣa as his own origin.",
+      "answers_questions": [
+        "Who recommends worship of the original person?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_006",
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct citation and explanation of Brahma-saṁhitā verse within the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710726_CONV_NEW_YORK_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Where is the experience that from imperson a person comes? There is no such instance within our experience. From person, a person comes. My father is a person, so I am a person. His father is a person... Go on searching, you will find the origin in person.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "From experience, a person comes only from a person (father→son); there is no instance of a person coming from the impersonal. Searching back, the ultimate origin is found to be a person.",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "summary": "Experiential father-son argument that a person originates only from a person.",
+      "answers_questions": [
+        "How do we know the origin is a person?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_008",
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit analogical argument stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710726_CONV_NEW_YORK_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The whole world is impersonal. They do not know anything ... but they have got an impersonal philosophy. How the impersonal philosophy can stand? Every individual entity is a person; therefore origin must be a person, ādi-puruṣam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Impersonal philosophy cannot stand: since every individual entity is a person, the origin must also be a person (ādi-puruṣam).",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "summary": "Refutation of impersonal philosophy.",
+      "answers_questions": [
+        "Does impersonalism hold up?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "REFUTED_VIEW",
+      "claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct refutation of Māyāvāda/impersonalism; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710726_CONV_NEW_YORK_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "He's also known as ādi kavi. Ādi-kavaye. In the Śrīmad-Bhāgavatam you have read: tene hṛdā ādi-kavaye. Ādi-kavi means the original learned person. Brahmā is the learned person. Darwin's theory is that origin is void. That is nonsense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Brahmā is the ādi-kavi, the original learned person within this universe; Darwin's theory that the origin is void is nonsense, for even within the universe the origin is a learned person.",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "summary": "Brahmā as ādi-kavi; refutation of Darwin's void-origin theory.",
+      "answers_questions": [
+        "Is the origin a void or a learned person?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_010",
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_011",
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement identifying Brahmā as ādi-kavi and refuting Darwin.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_710726_CONV_NEW_YORK_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The purport of that verse is that Brahmā, the first creature, he's also receiving knowledge from the ādi person, original person. Tene. Brahma means jñāna, knowledge. ... Therefore in the Bhāgavata it is stated hṛdā, from within, from the heart.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Brahmā, though the first creature, receives knowledge (brahma = jñāna) from the original person from within the heart (hṛdā), as stated in Śrīmad-Bhāgavatam.",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "summary": "Brahmā receives knowledge from the original person situated within the heart.",
+      "answers_questions": [
+        "How could Brahmā, the first creature, be initiated/learn?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_012",
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_013",
+        "LECTURE_710726_CONV_NEW_YORK_S01_REL_014"
+      ],
+      "process_chain_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda paraphrases the SB 1.1.1 purport (he notes he forgets the verse); hṛdā teaching explicit.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_710726_CONV_NEW_YORK_S01_ST_govinda",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "govinda",
+      "legacy_transliteration": null,
+      "base_form": "govinda",
+      "english_gloss": "He who gives pleasure to the cows and the senses; 'go' also = earth",
+      "grammar_note": "go (cows/senses/earth) + vinda (giver of pleasure)",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Govinda",
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly glossed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_710726_CONV_NEW_YORK_S01_ST_adipurusa",
+      "applies_to_verse_ids": [
+        "Brahma_samhita_5_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ādi-puruṣa",
+      "legacy_transliteration": null,
+      "base_form": "ādi-puruṣa",
+      "english_gloss": "the original person",
+      "grammar_note": "ādi = original; puruṣa = person",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AdiPurusha",
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly broken down (ādi + puruṣa) in the segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_710726_CONV_NEW_YORK_S01_ST_adikavi",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ādi-kavi",
+      "legacy_transliteration": null,
+      "base_form": "ādi-kavi",
+      "english_gloss": "the original learned person / first poet",
+      "grammar_note": "ādi = original; kavi = learned person/poet",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AdiKavi",
+        "Concept_Brahma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly glossed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_710726_CONV_NEW_YORK_S01_ST_hrda",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "hṛdā",
+      "legacy_transliteration": null,
+      "base_form": "hṛd",
+      "english_gloss": "from within, from the heart",
+      "grammar_note": "instrumental of hṛd (heart)",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KnowledgeFromWithin"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly glossed 'from within, from the heart'.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_710726_CONV_NEW_YORK_S01_ST_brahma_jnana",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahma",
+      "legacy_transliteration": null,
+      "base_form": "brahma",
+      "english_gloss": "knowledge (jñāna); here 'tene brahma' = imparted knowledge",
+      "grammar_note": "In 'tene brahma', brahma glossed by Prabhupāda as jñāna (knowledge)",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KnowledgeFromWithin"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly glosses brahma as jñāna in this context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Govinda",
+      "label": "Govinda",
+      "type": "theological_entity",
+      "aliases": [
+        "Govinda"
+      ],
+      "sanskrit_labels": [
+        "govinda"
+      ],
+      "description": "A name of Kṛṣṇa meaning He who gives pleasure to the cows and the senses.",
+      "canonical_definition": "Govinda: He who gives pleasure to the cows and the senses ('go' also meaning earth).",
+      "definition_source_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_occurrence_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_ST_govinda"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Govinda",
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined in segment; per-segment registry so merge candidate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna",
+        "Govinda"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, all-pleasure potency, identified as the original person (ādi-puruṣa).",
+      "canonical_definition": "Kṛṣṇa, the Supreme Personality of Godhead, all pleasure potency and the original person.",
+      "definition_source_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_occurrence_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_ST_adipurusa"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_Govinda",
+        "Concept_AdiPurusha"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa-tattva concept explicitly stated; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AdiPurusha",
+      "label": "Ādi-puruṣa (Original Person)",
+      "type": "theological_entity",
+      "aliases": [
+        "Original Person",
+        "ādi-puruṣam"
+      ],
+      "sanskrit_labels": [
+        "ādi-puruṣa"
+      ],
+      "description": "The original person — the personal origin of everything, who is the Absolute Truth.",
+      "canonical_definition": "Ādi-puruṣa: the original person from whom everything emanates.",
+      "definition_source_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_occurrence_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_ST_adipurusa"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_002",
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AdiPurusha",
+        "Concept_Krishna",
+        "Concept_SupremePerson"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept of the segment; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AbsoluteTruth",
+      "label": "Absolute Truth",
+      "type": "ontological_entity",
+      "aliases": [
+        "summum bonum",
+        "janmādy asya yataḥ"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Absolute Truth, that from which everything emanates (SB 1.1.1), which must be a person.",
+      "canonical_definition": "The Absolute Truth is that from whom/which everything emanates.",
+      "definition_source_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_occurrence_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AbsoluteTruth"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined via SB 1.1.1 in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Impersonalism",
+      "label": "Impersonalism (impersonal philosophy)",
+      "type": "refuted_view",
+      "aliases": [
+        "impersonal philosophy",
+        "imperson"
+      ],
+      "sanskrit_labels": [],
+      "description": "The view that the origin/Absolute is impersonal — refuted in the segment.",
+      "canonical_definition": "The philosophy that the origin of everything is impersonal.",
+      "definition_source_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_occurrence_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Impersonalism",
+        "Concept_Mayavada"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and refuted; Māyāvāda-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LivingEntityPerson",
+      "label": "Living entity as individual person",
+      "type": "ontological_entity",
+      "aliases": [
+        "jīva",
+        "individual person"
+      ],
+      "sanskrit_labels": [],
+      "description": "Every living entity — man, animal, demigod, tree, plant — is an individual person.",
+      "canonical_definition": "Every living entity is an individual person.",
+      "definition_source_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_occurrence_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_LivingEntity"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahma",
+      "label": "Brahmā",
+      "type": "person",
+      "aliases": [
+        "Lord Brahmā"
+      ],
+      "sanskrit_labels": [
+        "brahmā"
+      ],
+      "description": "The first created being within this universe, author of Brahma-saṁhitā, the ādi-kavi.",
+      "canonical_definition": "Brahmā: the original creature within this universe, the first learned person (ādi-kavi).",
+      "definition_source_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_occurrence_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_ST_adikavi"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_005",
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person described directly in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AdiKavi",
+      "label": "Ādi-kavi (original learned person)",
+      "type": "domain_concept",
+      "aliases": [
+        "original learned person",
+        "first poet"
+      ],
+      "sanskrit_labels": [
+        "ādi-kavi"
+      ],
+      "description": "The original learned person within the universe, identified with Brahmā.",
+      "canonical_definition": "Ādi-kavi: the original learned person/first poet, i.e. Brahmā.",
+      "definition_source_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_occurrence_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_ST_adikavi"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AdiKavi"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term defined and applied to Brahmā in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KnowledgeFromWithin",
+      "label": "Knowledge received from within the heart (hṛdā)",
+      "type": "domain_concept",
+      "aliases": [
+        "hṛdā",
+        "instruction from the heart"
+      ],
+      "sanskrit_labels": [
+        "hṛdā"
+      ],
+      "description": "The original person situated within the heart imparts knowledge from within.",
+      "canonical_definition": "Reception of knowledge directly from the Lord situated within the heart (hṛdā).",
+      "definition_source_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_occurrence_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_ST_hrda",
+        "LECTURE_710726_CONV_NEW_YORK_S01_ST_brahma_jnana"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KnowledgeFromWithin",
+        "Concept_Caittya_Guru"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching of hṛdā (from the heart); epistemically sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Darwin",
+      "label": "Charles Darwin",
+      "type": "person",
+      "aliases": [
+        "Darwin"
+      ],
+      "sanskrit_labels": [],
+      "description": "Modern thinker whose theory (origin is void) is cited and refuted.",
+      "canonical_definition": "Darwin — associated here with the theory that the origin is void.",
+      "definition_source_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_occurrence_refs": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Darwin"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named modern person; characterization of his 'theory' is Prabhupāda's paraphrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Govinda means who gives pleasure to the cows, who gives pleasure to the senses. Go means..., another meaning is \"earth.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Govinda means He who gives pleasure to the cows and the senses; 'go' also means 'earth'.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "basis_chunk_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated gloss of the name Govinda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa is all pleasure potency. And ādi-puruṣa. Ādi-puruṣam, original person.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "Brahma_samhita_5_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Kṛṣṇa is all pleasure potency and the original person (ādi-puruṣa).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "basis_chunk_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_001",
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa-tattva claim stated directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The origin, original, or origin of everything, janmādy asya yataḥ, Absolute Truth, is that from whom or from which everything is emanating.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "The Absolute Truth (janmādy asya yataḥ, SB 1.1.1) is that from which everything emanates.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "basis_chunk_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct citation and gloss of SB 1.1.1.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Every living entity is a person; therefore origin must be a person, ādi-puruṣam. So if every living entity is a person, how the origin of everything can be imperson?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Because every living entity is an individual person, the origin of everything must also be a person, not impersonal.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "basis_chunk_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_003",
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central argument stated explicitly and repeatedly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This Brahma-saṁhitā is made by Brahmā. He's the original creature within this universe. He's recommending that \"My origin is also a person.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "Brahma_samhita_5_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Brahmā, the original creature within this universe, composed Brahma-saṁhitā and worships the original person, acknowledging his own origin is also a person.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "basis_chunk_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated, with Brahma-saṁhitā citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Where is the experience that from imperson a person comes? There is no such instance within our experience. From person, a person comes.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "In all experience a person comes only from a person; there is no instance of a person coming from the impersonal.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "basis_chunk_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_005"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit experiential argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He's also known as ādi kavi ... Ādi-kavi means the original learned person. Brahmā is the learned person. ... even within this universe, is a learned person.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Brahmā is the ādi-kavi, the original learned person within this universe; the origin even within the universe is a learned person, not a void.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "basis_chunk_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated identification of Brahmā as ādi-kavi.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Brahmā, the first creature, he's also receiving knowledge from the ādi person ... Therefore in the Bhāgavata it is stated hṛdā, from within, from the heart.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Brahmā, though the first creature, receives knowledge (brahma=jñāna) from the original person situated within the heart (hṛdā).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "basis_chunk_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_008"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Consciousness Studies",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda paraphrases SB 1.1.1 purport (notes he forgets the verse); hṛdā teaching explicit.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-to-claim relation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Govinda",
+      "target_node_type": "Concept",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines the name Govinda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.1.1 explicitly quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.1.1 cited to support the claim; quoted-source authority P0A.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority (P0A) used for the citation->claim support edge.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_LivingEntityPerson",
+      "target_node_type": "Concept",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim articulates the concept of living entity as individual person.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_006",
+      "applies_to_verse_ids": [
+        "Brahma_samhita_5_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahma-saṁhitā verse quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_007",
+      "applies_to_verse_ids": [
+        "Brahma_samhita_5_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahma-saṁhitā verse cited supporting Kṛṣṇa as ādi-puruṣa; quoted-source authority S1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority S1 (Brahma-saṁhitā); confirm whether P0A applies for Prabhupāda-commented edition.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Father-son analogy illustrates that origin must be a person.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim refutes impersonal philosophy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes Darwin's void-origin theory.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_AdiPurusha",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Impersonalism",
+      "target_node_type": "Concept",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment contrasts personal origin (ādi-puruṣa) with impersonalism.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_012",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_AdiPurusha",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_Brahma",
+      "target_node_type": "Concept",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Original person imparts knowledge to Brahmā from within the heart.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_013",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_KnowledgeFromWithin",
+      "target_node_type": "Concept",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim articulates the concept of knowledge received from within (hṛdā).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_AdiKavi",
+      "target_node_type": "Concept",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines ādi-kavi as the original learned person (Brahmā).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Darwin",
+      "source_node_type": "Concept",
+      "relationship_type": "PROPOUNDS",
+      "target_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Non-standard verb PROPOUNDS; links named person to the refuted view he is said to hold.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; see validation_warnings NON_STANDARD_RELATIONSHIP_VERB.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment relation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterizes Kṛṣṇa as all-pleasure potency and ādi-puruṣa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_018",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_AbsoluteTruth",
+      "target_node_type": "Concept",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines the Absolute Truth as source of all emanation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_710726_CONV_NEW_YORK_S01_REL_019",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Brahma",
+      "target_node_type": "Concept",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim describes Brahmā as the first creature and author of Brahma-saṁhitā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_710726_CONV_NEW_YORK_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "canonical_source_reference": "Śrī Brahma-saṁhitā Lecture, NY, 1971-07-26, Segment 1",
+      "raw_text_pointer": "Govinda means who gives pleasure to the cows, who gives pleasure to the senses.",
+      "short_evidence_phrase": "Govinda means who gives pleasure to the cows and senses",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote from the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710726_CONV_NEW_YORK_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.1",
+      "raw_text_pointer": "Janmādy asya yataḥ [SB 1.1.1] ... is that from whom or from which everything is emanating.",
+      "short_evidence_phrase": "janmādy asya yataḥ — source of all emanation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.1.1 explicitly cited; quoted-source authority P0A.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710726_CONV_NEW_YORK_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "canonical_source_reference": "Śrī Brahma-saṁhitā Lecture, NY, 1971-07-26, Segment 1",
+      "raw_text_pointer": "Kṛṣṇa is all pleasure potency. And ādi-puruṣa. Ādi-puruṣam, original person.",
+      "short_evidence_phrase": "Kṛṣṇa is all pleasure potency, original person",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote from the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710726_CONV_NEW_YORK_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "canonical_source_reference": "Śrī Brahma-saṁhitā Lecture, NY, 1971-07-26, Segment 1",
+      "raw_text_pointer": "So if every living entity is a person, how the origin of everything can be imperson? The origin must be person. Therefore ādi-puruṣam.",
+      "short_evidence_phrase": "every living entity is a person; origin must be a person",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote from the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710726_CONV_NEW_YORK_S01_EV_005",
+      "applies_to_verse_ids": [
+        "Brahma_samhita_5_1",
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "canonical_source_reference": "Brahma-saṁhitā 5.1; Brahmā as ādi-kavi (SB 1.1.1)",
+      "raw_text_pointer": "This Brahma-saṁhitā is made by Brahmā ... Ādi-puruṣaṁ tam ahaṁ bhajāmi ... Ādi-kavi means the original learned person.",
+      "short_evidence_phrase": "Brahmā, ādi-kavi, worships ādi-puruṣa",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Cites Brahma-saṁhitā and SB within the lecture context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710726_CONV_NEW_YORK_S01_EV_006",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "canonical_source_reference": "Śrī Brahma-saṁhitā Lecture, NY, 1971-07-26, Segment 1",
+      "raw_text_pointer": "Brahmā, the first creature, he's also receiving knowledge from the ādi person ... Therefore in the Bhāgavata it is stated hṛdā, from within, from the heart.",
+      "short_evidence_phrase": "Brahmā receives knowledge hṛdā, from the heart",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; paraphrase of SB 1.1.1 purport.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_710726_CONV_NEW_YORK_S01_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "canonical_source_reference": "Śrī Brahma-saṁhitā Lecture, NY, 1971-07-26, Segment 1",
+      "raw_text_pointer": "From person, a person comes. My father is a person, so I am a person. His father is a person...",
+      "short_evidence_phrase": "from a person a person comes (father-son)",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct analogical statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.1.1",
+      "citation_text_or_pointer": "Janmādy asya yataḥ ... tene brahma hṛdā ya ādi-kavaye ... muhyanti yat sūrayaḥ",
+      "quoted_text_as_appears": "Janmādy asya yataḥ [SB 1.1.1]; tene brahma hṛdā ādi-kavaye muhyanti yat sūrayaḥ",
+      "quoted_text_iast": "janmādy asya yataḥ ... tene brahma hṛdā ya ādi-kavaye ... muhyanti yat sūrayaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[SB 1.1.1]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_003",
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_AbsoluteTruth",
+        "Concept_KnowledgeFromWithin",
+        "Concept_AdiKavi"
+      ],
+      "normalized_reference_candidate": "SB_1_1_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa-dvaipāyana Vyāsa (translated/commented by Śrīla Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "janmādy asya yataḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_1_1_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_1_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_1_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.1.1 partially recited (janmādy asya yataḥ; tene brahma hṛdā ādi-kavaye muhyanti yat sūrayaḥ).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "Brahma_samhita_5_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Brahma-saṁhitā",
+      "source_reference": "Bs 5.1 (and refrain govindam ādi-puruṣaṁ tam ahaṁ bhajāmi, cf. Bs 5.29ff.)",
+      "citation_text_or_pointer": "Ādi-puruṣaṁ tam ahaṁ bhajāmi; govindam ādi-puruṣam tam ahaṁ bhajāmi",
+      "quoted_text_as_appears": "Ādi-puruṣaṁ tam ahaṁ bhajāmi: \"I worship that original person.\" Govindam ādi-puruṣam tam ahaṁ bhajāmi.",
+      "quoted_text_iast": "govindam ādi-puruṣaṁ tam ahaṁ bhajāmi",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I worship that original person (Govinda).",
+      "citation_marker_text": "Brahma-saṁhitā (Bs. 5.1)",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_002",
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_AdiPurusha",
+        "Concept_Govinda",
+        "Concept_Brahma"
+      ],
+      "normalized_reference_candidate": "Brahma_samhita_5_1",
+      "quoted_source_work_type": "samhita",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": "Brahmā (as recorded in Brahma-saṁhitā)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "govindam ādi-puruṣaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Brahma-samhita",
+      "canonical_passage_candidate_id": "Brahma_samhita_5_1",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 78,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahma-saṁhitā refrain quoted; precise verse number (5.1 vs 5.29) requires verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_710726_CONV_NEW_YORK_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Father-son: a person comes from a person",
+      "source_domain": "ordinary human generation (father → son)",
+      "target_domain": "the ultimate origin of everything",
+      "analogy_summary": "Just as a person is always born from a person (son from father, going back), the ultimate origin of all must also be a person, never the impersonal.",
+      "illustrates_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_004",
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_AdiPurusha",
+        "Concept_LivingEntityPerson"
+      ],
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "limitations": "Material generation involves two parents and bodily reproduction; the original person is not generated and is sac-cid-ānanda — the comparison establishes personhood of the origin, not a material mode of production.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit analogy stated in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_710726_CONV_NEW_YORK_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Impersonalism — the origin/Absolute is impersonal",
+      "view_summary": "The impersonal philosophy holds that the origin of everything, the Absolute Truth, is impersonal.",
+      "who_or_what_holds_view": "Impersonalists / the 'whole world' with impersonal philosophy",
+      "refuted_by_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_004",
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_002",
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "refutation_reason": "Since every living entity is an individual person and no person is ever experienced to come from the impersonal, the origin of all must be a person.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and refuted; Māyāvāda-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_710726_CONV_NEW_YORK_S01_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Darwin's theory — the origin is void",
+      "view_summary": "The theory (attributed to Darwin) that the origin of everything is void/nothing.",
+      "who_or_what_holds_view": "Darwin (as characterized in the lecture)",
+      "refuted_by_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "refutation_reason": "Even within this universe the origin is a learned person (ādi-kavi, Brahmā), not a void; therefore 'origin is void' is nonsense.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly refuted; attribution to Darwin is Prabhupāda's characterization.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_710726_CONV_NEW_YORK_S01_PC_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "How Brahmā, the first creature, receives knowledge",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "central_claim_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_008",
+      "related_concept_ids": [
+        "Concept_AdiPurusha",
+        "Concept_Brahma",
+        "Concept_KnowledgeFromWithin",
+        "Concept_AdiKavi"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_710726_CONV_NEW_YORK_S01_PC_001_STEP_001",
+          "step_label": "original person within the heart",
+          "step_description": "The ādi-puruṣa (original person) is present within the heart (hṛdā), even when no external person exists.",
+          "source_text_reference": "710726_CONV_NEW_YORK_S01",
+          "related_concept_ids": [
+            "Concept_AdiPurusha",
+            "Concept_KnowledgeFromWithin"
+          ],
+          "leads_to_step_id": "LECTURE_710726_CONV_NEW_YORK_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_710726_CONV_NEW_YORK_S01_PC_001_STEP_002",
+          "step_label": "knowledge imparted from within",
+          "step_description": "The original person imparts knowledge (brahma = jñāna) to Brahmā from within the heart (tene brahma hṛdā).",
+          "source_text_reference": "710726_CONV_NEW_YORK_S01",
+          "related_concept_ids": [
+            "Concept_KnowledgeFromWithin"
+          ],
+          "leads_to_step_id": "LECTURE_710726_CONV_NEW_YORK_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_710726_CONV_NEW_YORK_S01_PC_001_STEP_003",
+          "step_label": "Brahmā becomes the learned person (ādi-kavi)",
+          "step_description": "Having received knowledge from within, Brahmā is the original learned person (ādi-kavi).",
+          "source_text_reference": "710726_CONV_NEW_YORK_S01",
+          "related_concept_ids": [
+            "Concept_Brahma",
+            "Concept_AdiKavi"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence inferred from Prabhupāda's explanation of SB 1.1.1; central claim explicit.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_710726_CONV_NEW_YORK_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Try to understand this philosophy: that since every living entity is a person, the origin of everything must also be a person (ādi-puruṣa), not impersonal.",
+      "basis_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_AdiPurusha",
+        "Concept_LivingEntityPerson"
+      ],
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit exhortation 'Try to understand this philosophy.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_710726_CONV_NEW_YORK_S01_INS_002",
+      "applies_to_verse_ids": [
+        "Brahma_samhita_5_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Accept the recommendation of authority (Brahmā, the ādi-kavi): worship the original person, the ādi-puruṣa.",
+      "basis_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Brahma",
+        "Concept_AdiPurusha"
+      ],
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "application_domains": [
+        "epistemology",
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied/stated via 'it is recommended by the authority, Brahmā' and 'I worship that original person'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_710726_CONV_NEW_YORK_S01_ST_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "710726_CONV_NEW_YORK_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "instructional_relationship",
+      "title_or_short_label": "The original person instructs Brahmā from within the heart",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Brahmā, the first creature in the universe, had no external teacher, yet he was initiated/instructed because the original person (ādi-puruṣa) is situated within the heart and imparted knowledge to him from within (hṛdā), as described in Śrīmad-Bhāgavatam.",
+      "characters_or_persons": [
+        "Brahmā",
+        "Ādi-puruṣa (the original person)"
+      ],
+      "places": [],
+      "time_context": "at the beginning of creation / within this universe",
+      "source_text_reference": "710726_CONV_NEW_YORK_S01",
+      "teaching_purpose": "establishes_instructional_relationship",
+      "related_claim_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Brahma",
+        "Concept_AdiPurusha",
+        "Concept_KnowledgeFromWithin"
+      ],
+      "related_verse_ids": [
+        "SB_1_1_1"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_IC_008"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Prabhupāda narrates how Brahmā received knowledge; based on SB 1.1.1 purport.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Doctrinal use tied to CL_008 and SB 1.1.1 citation; not an independent siddhānta source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Epistemology",
+    "Comparative Philosophy",
+    "Jīva-tattva",
+    "Cosmology",
+    "Philology and Sanskrit Semantics",
+    "Modern Commentary Layer",
+    "Consciousness Studies",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_710726_CONV_NEW_YORK_S01_SF_001",
+      "topic": "Kṛṣṇa-tattva (Kṛṣṇa as ādi-puruṣa, original person)",
+      "nodes": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_CL_002",
+        "Concept_Krishna",
+        "Concept_AdiPurusha"
+      ],
+      "senior_review_required": true,
+      "note": "Statements on Kṛṣṇa's personhood and the Absolute require senior Kṛṣṇa-tattva review."
+    },
+    {
+      "flag_id": "LECTURE_710726_CONV_NEW_YORK_S01_SF_002",
+      "topic": "Māyāvāda / impersonalism refutation",
+      "nodes": [
+        "LECTURE_710726_CONV_NEW_YORK_S01_RV_001",
+        "Concept_Impersonalism"
+      ],
+      "senior_review_required": true,
+      "note": "Refutation of impersonalism is doctrinally sensitive; ensure refuted view is not presented as accepted."
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes",
+      "description": "Target segment has no audience Q&A (has_audience_qa=false); only Prabhupāda's teaching turn present.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "answer_nodes",
+      "layer_or_field": "answer_nodes",
+      "description": "No questions in this segment, so no answer nodes.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are null (PENDING_ALIGNMENT); char offsets not supplied in input.",
+      "impact": "low",
+      "action_required": "align_timestamps_later; confidence not penalized per transcript-first rule"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "Brahma_samhita_5_1 exact verse number",
+      "description": "The refrain 'govindam ādi-puruṣaṁ tam ahaṁ bhajāmi' recurs across Brahma-saṁhitā ch.5; exact verse (5.1 vs 5.29+) not disambiguated in transcript.",
+      "impact": "medium",
+      "action_required": "verify_citation_against_registry"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment contains Kṛṣṇa-tattva, jīva-tattva and Māyāvāda/impersonalism refutation; senior review set on relevant nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "REL_015 uses 'PROPOUNDS' (Darwin → void-origin view) to link a named person to a refuted view; not in the core controlled vocabulary.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Authority discrepancy: lecture metadata gives source authority_code=P0C, but target-segment speaker_turn manifest gives P0B for Prabhupāda's teaching. Followed the per-turn P0B as the most specific signal for Prabhupāda teaching nodes. Human should resolve whether this CONV unit is P0C (conversational) or P0B (lecture).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Quoted SB 1.1.1 treated as quoted-source P0A and Brahma-saṁhitā as S1; verify Brahma-saṁhitā tier (Prabhupāda-translated edition may warrant P0A) during citation normalization.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Segment ends mid-thought ('...from within, from the heart') and continues into S02 (God in everyone's heart). Continuation captured as cross-segment link candidate.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 20,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 13,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority discrepancy between lecture metadata (P0C) and target-segment turn (P0B) — followed P0B; needs human resolution.",
+      "One non-standard relationship verb (PROPOUNDS) used.",
+      "Brahma-saṁhitā verse number needs source verification."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_710726_CONV_NEW_YORK_S01_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_710726_CONV_NEW_YORK_S01_CL_008",
+      "to_segment_id": "710726_CONV_NEW_YORK_S02",
+      "to_reference_hint": "S02 opens 'God is situated in everyone's heart... Īśvaraḥ sarva-bhūtānāṁ hṛd-deśe (Bg 18.61)', continuing the hṛdā teaching.",
+      "evidence_span_or_pointer": "710726_CONV_NEW_YORK_S01: '...it is stated hṛdā, from within, from the heart.' → 710726_CONV_NEW_YORK_S02 opening.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Segment ends mid-topic; S02 directly continues the teaching on the Lord within the heart.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_710726_CONV_NEW_YORK_S01_XSL_002",
+      "link_type": "refers_forward_to",
+      "from_node_id": "Concept_Brahma",
+      "to_segment_id": "710726_CONV_NEW_YORK_S02",
+      "to_reference_hint": "S02 develops the Brahma-sampradāya disciplic succession (Brahmā → Nārada → Vyāsa → Madhvācārya → Caitanya) descending from the ādi-puruṣa.",
+      "evidence_span_or_pointer": "710726_CONV_NEW_YORK_S01 on Brahmā receiving knowledge → S02 paramparā list.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahmā's role as first knowledge-recipient is extended into the paramparā teaching in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing requiring new ontology emerged; all content maps to existing domains, node types, relationship types, and chunk/claim types. One minor relationship-verb gap (PROPOUNDS) is handled via validation_warnings rather than a schema proposal.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_710726_CONV_NEW_YORK_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*) and Brahma_samhita_5_1 / SB_1_1_1 reference IDs are intentionally registry-style (not segment-prefixed) per the global concept registry and citation-reference conventions; all segment-local object IDs use the LECTURE_710726_CONV_NEW_YORK_S01_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_710726_CONV_NEW_YORK_S01_REL_015 (non-standard verb PROPOUNDS)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Therefore in some of the scripture He's denied personality ... not person",
+        "context": "Prabhupāda clarifies that negative descriptions mean 'not a person like us', not truly impersonal.",
+        "risk_note": "Out of context this could be misread as supporting impersonalism; the segment itself corrects it. Appears more fully in S02 (context-only)."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Preserve Prabhupāda's own qualification: the Absolute is described 'not a person' only in the sense of not being an ordinary/material person; He is the sac-cid-ānanda original person.",
+    "notes": "Impersonalism/Māyāvāda refutation and Kṛṣṇa-tattva personhood are the sensitive areas; refuted views are explicitly marked as RefutedView."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: cross_segment_link_candidates_continued -> cross_segment_link_candidates (+1); emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-26T23:18:59"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the P0C (metadata) vs P0B (speaker turn) authority discrepancy for this CONV unit.",
+      "Verify the exact Brahma-saṁhitā verse number for the 'govindam ādi-puruṣam' refrain and confirm S1 vs P0A tier."
+    ],
+    "minor_improvements": [
+      "Replace the non-standard verb PROPOUNDS (REL_015) with an approved controlled-vocabulary verb once the registry defines a 'holds view' relation.",
+      "Attach timestamps/char offsets when alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

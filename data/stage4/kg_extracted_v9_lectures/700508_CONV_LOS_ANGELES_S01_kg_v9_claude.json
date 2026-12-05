@@ -1,0 +1,3280 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_700508_CONV_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "700508_CONV_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "700508_CONV_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_700508_CONV_LOS_ANGELES_S01",
+    "lecture_id": "700508_CONV_LOS_ANGELES",
+    "title": "Śrī Īśopaniṣad, Mantra 6",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "700508_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 2,
+    "previous_segment_id": null,
+    "next_segment_id": "700508_CONV_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 700508_CONV_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 700508_CONV_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [
+      "ISO_MANTRA_6"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "ISO_MANTRA_6"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 85,
+    "lecture_basis_confidence_score_percent": 90,
+    "occasion_context_confidence_score_percent": 0,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English teaching with quoted Sanskrit verses (Śrī Īśopaniṣad invocation and mantras, SB 11.2.47) interspersed.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1970-05-08",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "700508_CONV_LOS_ANGELES",
+    "canonical_source_reference": "Śrī Īśopaniṣad lecture, Mantra 6, Los Angeles, May 8, 1970 — segment 1",
+    "raw_text_ref": "700508_CONV_LOS_ANGELES_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "700508_CONV_LOS_ANGELES",
+    "lecture_title": "Śrī Īśopaniṣad, Mantra 6",
+    "date_iso": "1970-05-08",
+    "location": "Los Angeles",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "700508_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda recites Śrī Īśopaniṣad invocation and mantras 1–6, gives the translation of mantra 6 (the mahā-bhāgavata vision), and teaches the three stages of devotional service (neophyte Deity worship with SB 11.2.47, the madhyama four-class discrimination, and the mahā-bhāgavata universal vision illustrated by the prisoner-government analogy).",
+    "verse_refs": [
+      "ISO_MANTRA_6",
+      "SB_11_2_47"
+    ],
+    "segment_discussed_refs": [
+      "ISO_MANTRA_6",
+      "SB_11_2_47"
+    ],
+    "target_segment_basis_type": "verse_expounding",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "ISO_MANTRA_6"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "700508_CONV_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full target-segment Prabhupāda turn: recitation of Īśo invocation and mantras 1–6, translation of mantra 6, and teaching on the three stages of devotional service with SB 11.2.47 and the prisoner analogy.",
+        "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "700508_CONV_LOS_ANGELES_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01",
+      "node_type": "LectureSegment",
+      "label": "Śrī Īśopaniṣad Mantra 6 lecture — segment 1",
+      "work_id": "700508_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6",
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "700508_CONV_LOS_ANGELES",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture Mantra 6, Los Angeles, 1970-05-08, segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given by input markers and manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn",
+      "work_id": "700508_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6",
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture Mantra 6, segment 1, turn 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda turn explicitly labeled in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "\"A person who sees everything in relation to the Supreme Lord ... never hates anything, nor any being.\" This is the stage of mahā-bhāgavata.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Translation of Īśo mantra 6 and identification of this seeing-everything-in-relation-to-the-Lord vision as the stage of mahā-bhāgavata.",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "summary": "The vision of seeing everything in relation to the Supreme Lord and all beings as His parts, never hating, is the mahā-bhāgavata stage.",
+      "answers_questions": [
+        "What is the mahā-bhāgavata vision described in Īśo mantra 6?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_001",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; mahā-bhāgavata is a bhakti-tattva sensitive topic warranting senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In devotional service there are three stages. In the beginning it is called neophyte stage, beginners. The beginners are concentrated in the Deity worship ... to purify.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Devotional service has three stages; the first is the neophyte stage, concentrated on Deity worship for purification.",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "summary": "Devotional service has three stages; the neophyte beginner stage emphasizes Deity worship to purify.",
+      "answers_questions": [
+        "How many stages are there in devotional service, and what is the first?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_002",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_002"
+      ],
+      "process_chain_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated teaching on three stages.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Prākṛtaḥ means from material platform ... the neophyte devotee cannot understand who is highly elevated or devotee ... That neophyte devotee is almost material.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "SB 11.2.47 is quoted: the neophyte (prākṛta) devotee worships the Deity with faith but cannot discriminate among devotees and others, and is almost material.",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "summary": "The prākṛta-bhakta worships the Deity faithfully but lacks discrimination toward devotees and others, remaining almost material.",
+      "answers_questions": [
+        "What characterizes the neophyte (prākṛta) devotee?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_005",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_007"
+      ],
+      "process_chain_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and supported by quoted SB 11.2.47.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Then next stage ... love God and make friendship with devotees, and be merciful to the innocent and reject the atheist. Four classes of men.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "The second (madhyama) stage prescribes four attitudes toward four classes of men: love for God, friendship with devotees, mercy (preaching) to the innocent, and avoidance of the atheist.",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "summary": "In the second stage one loves Kṛṣṇa, befriends devotees, preaches Hare Kṛṣṇa to the innocent, and avoids atheists.",
+      "answers_questions": [
+        "What are the four classes of men and the devotee's attitude in the second stage?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_013",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_014",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_015",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_016"
+      ],
+      "process_chain_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_001",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_002",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_003",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Four-class teaching directly and clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "He has no discrimination ... he sees everyone the part and parcel of the Supreme Lord. And everyone is engaged ... Just like the prisoner ... serving the government—by force ... they're obeying.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "The mahā-bhāgavata makes no discrimination, sees everyone as part and parcel of the Supreme Lord, and sees even suffering/abominable persons as engaged (obeying) in the Lord's service, as a prisoner serves the government by force.",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "summary": "The mahā-bhāgavata sees everyone as the Lord's part and engaged in His service; even forced service (like a prisoner obeying the government) counts as obedience.",
+      "answers_questions": [
+        "Why does the mahā-bhāgavata see even non-devotees as engaged in the Lord's service?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jīva-tattva",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_006",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_008",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_018"
+      ],
+      "process_chain_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated, but jīva-tattva (part and parcel) and mahā-bhāgavata vision are sensitive topics requiring senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_ST_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mahā-bhāgavata",
+      "legacy_transliteration": "maha-bhagavata",
+      "base_form": "mahā-bhāgavata",
+      "english_gloss": "topmost devotee; devotee on the highest stage of devotional service who sees everything in relation to the Lord",
+      "grammar_note": null,
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MahaBhagavata"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed in the segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_ST_002",
+      "applies_to_verse_ids": [
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prākṛta",
+      "legacy_transliteration": "prakrta",
+      "base_form": "prākṛta",
+      "english_gloss": "material; one on the material platform coming to the spiritual platform; the neophyte (prākṛta-bhakta) devotee",
+      "grammar_note": null,
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_NeophyteDevotee"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed ('prākṛtaḥ means from material platform') in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_MahaBhagavata",
+      "label": "Mahā-bhāgavata (topmost devotee)",
+      "type": "state",
+      "aliases": [
+        "topmost devotee",
+        "highest stage devotee"
+      ],
+      "sanskrit_labels": [
+        "mahā-bhāgavata"
+      ],
+      "description": "The devotee on the highest stage of devotional service who sees everything in relation to the Supreme Lord and every being as His part and parcel, making no discrimination and never hating anyone.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "700508_CONV_LOS_ANGELES_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_001",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_001",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MahaBhagavata",
+        "Concept_UttamaAdhikari",
+        "Concept_TopmostDevotee"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described; sensitive bhakti-tattva concept flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalServiceStages",
+      "label": "Three stages of devotional service",
+      "type": "process",
+      "aliases": [
+        "three stages of bhakti",
+        "neophyte-intermediate-advanced stages"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotional service progresses through three stages: the neophyte (prākṛta/kaniṣṭha) stage of Deity worship, the intermediate (madhyama) stage of discrimination among four classes of men, and the mahā-bhāgavata stage of universal vision.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "700508_CONV_LOS_ANGELES_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalServiceStages",
+        "Concept_ThreeStagesOfBhakti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly taught in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NeophyteDevotee",
+      "label": "Neophyte (prākṛta) devotee",
+      "type": "state",
+      "aliases": [
+        "prākṛta-bhakta",
+        "kaniṣṭha devotee",
+        "beginner devotee"
+      ],
+      "sanskrit_labels": [
+        "prākṛta"
+      ],
+      "description": "The beginner devotee, coming from the material platform, who worships the Deity with faith but cannot discriminate between elevated devotees and others and is almost material.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "700508_CONV_LOS_ANGELES_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_002",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_003",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NeophyteDevotee",
+        "Concept_KanisthaAdhikari",
+        "Concept_PrakrtaBhakta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Defined and supported by SB 11.2.47 in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DeityWorship",
+      "label": "Deity worship (arcana)",
+      "type": "practice",
+      "aliases": [
+        "arcana",
+        "arcā worship"
+      ],
+      "sanskrit_labels": [
+        "arcāyām"
+      ],
+      "description": "Worship of the Deity (arcā-vigraha) with faith and devotion under regulative principle, emphasized in the neophyte stage as the important means to purify.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "700508_CONV_LOS_ANGELES_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_002",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DeityWorship",
+        "Concept_Arcana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly described as the neophyte's concentration for purification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MadhyamaDevotee",
+      "label": "Intermediate (madhyama) devotee",
+      "type": "state",
+      "aliases": [
+        "second-stage devotee",
+        "madhyama-adhikārī"
+      ],
+      "sanskrit_labels": [],
+      "description": "The second-stage devotee who distinguishes four classes of men: offering love to God, friendship to devotees, mercy (preaching) to the innocent, and avoidance of atheists.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "700508_CONV_LOS_ANGELES_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_001",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_002",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_003",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MadhyamaDevotee",
+        "Concept_MadhyamaAdhikari"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Second stage described via the four-class teaching; 'madhyama' label inferred from standard terminology.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLord",
+      "label": "Supreme Lord (Kṛṣṇa)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Kṛṣṇa",
+        "the Supreme"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Supreme Lord, in relation to whom everything exists and of whom all living entities are parts and parcels; the object of the devotee's love.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "700508_CONV_LOS_ANGELES_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_001",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Krishna",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central theological entity; Kṛṣṇa-tattva sensitivity flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PartAndParcel",
+      "label": "Living entity as part and parcel of the Supreme Lord",
+      "type": "theological_entity",
+      "aliases": [
+        "jīva as part and parcel",
+        "part and parcel of God"
+      ],
+      "sanskrit_labels": [],
+      "description": "Every living being is a part and parcel of the Supreme Lord; the mahā-bhāgavata sees all entities in this way.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "700508_CONV_LOS_ANGELES_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PartAndParcel",
+        "Concept_JivaPartAndParcel"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; jīva-tattva is a very sensitive topic requiring senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Devotee",
+      "label": "Devotee of Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "devotee",
+        "bhakta"
+      ],
+      "sanskrit_labels": [],
+      "description": "A devotee of Kṛṣṇa, with whom the second-stage devotee is to make friendship.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "700508_CONV_LOS_ANGELES_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Devotee",
+        "Concept_Bhakta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as one of the four classes of men.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_InnocentPerson",
+      "label": "Innocent person",
+      "type": "person",
+      "aliases": [
+        "the innocent"
+      ],
+      "sanskrit_labels": [],
+      "description": "The innocent class of men, to whom the devotee is to be merciful by preaching the Hare Kṛṣṇa mantra to attract them to Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "700508_CONV_LOS_ANGELES_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_InnocentPerson"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as one of the four classes of men.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Atheist",
+      "label": "Atheist",
+      "type": "person",
+      "aliases": [
+        "atheists",
+        "nondevotee"
+      ],
+      "sanskrit_labels": [],
+      "description": "The atheist class of men, whom the not-very-elevated devotee is advised to avoid/reject in preaching.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "700508_CONV_LOS_ANGELES_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Atheist"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as one of the four classes of men.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "A person who sees everything in relation to the Supreme Lord and sees all entities as His parts and parcels, and who sees the Supreme Lord within everything, never hates anything, nor any being. This is the stage of mahā-bhāgavata.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "One who sees everything in relation to the Supreme Lord and every being as His part and parcel never hates any being — this is the mahā-bhāgavata stage.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (translation of Īśo mantra 6)",
+      "basis_chunk_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated via the verse translation; mahā-bhāgavata vision flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In devotional service there are three stages.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "There are three stages in devotional service.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In the beginning it is called neophyte stage ... The beginners are concentrated in the Deity worship. That is very important thing, to purify.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "In the neophyte stage the devotee concentrates on Deity worship, which is the important means of purification.",
+      "claim_type": "practical",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_002",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and reinforced by SB 11.2.47.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the neophyte devotee cannot understand who is highly elevated or devotee ... He cannot discriminate ... That neophyte devotee is almost material.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The neophyte (prākṛta) devotee worships the Deity with faith but cannot discriminate among devotees and others, and is almost material.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (SB 11.2.47)",
+      "basis_chunk_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and supported by quoted SB 11.2.47.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then next stage is to make friendship, to love God and to make friendship with devotees, and to be merciful to the innocent and to reject the atheist. Four classes of men.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "In the second stage the devotee distinguishes four classes of men: offering love to God, friendship to devotees, mercy (preaching) to the innocent, and avoidance of atheists.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Four-class teaching directly and clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He has no discrimination ... he sees everyone the part and parcel of the Supreme Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The mahā-bhāgavata makes no discrimination among devotee, nondevotee, theist or atheist, seeing everyone as part and parcel of the Supreme Lord.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jīva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; jīva-tattva and mahā-bhāgavata vision are sensitive, requiring senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "even those who are in abominable stage of life, the mahā-bhāgavata sees, 'Oh, he's also obeying.' ... Just like the prisoner ... serving the government—by force ... they're obeying.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Even suffering or abominable persons are engaged in (obeying) the Lord's arrangement, just as a prisoner serves the government by force.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated with analogy; jīva-tattva sensitivity flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment directly given.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly states the three-stage teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly states the mahā-bhāgavata vision.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_007",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (Īśo mantra 6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_008",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (SB 11.2.47)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_007",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (Īśo mantra 6)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Īśo mantra 6 is explicitly the basis for the mahā-bhāgavata claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority (P0A, Śrī Īśopaniṣad) differs from quoting-context authority (P0B/P0C, the lecture).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_008",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (SB 11.2.47)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "SB 11.2.47 explicitly cited to characterize the neophyte devotee.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority (P0A, SB) differs from quoting-context authority (lecture).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (prisoner analogy)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prisoner analogy directly used to illustrate forced engagement in service.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_NeophyteDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DevotionalServiceStages",
+      "target_node_type": "Concept",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Neophyte stage is explicitly the first of the three stages.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MahaBhagavata",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DevotionalServiceStages",
+      "target_node_type": "Concept",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Mahā-bhāgavata is explicitly the highest of the three stages.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_NeophyteDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "PRACTICES",
+      "target_node_id": "Concept_DeityWorship",
+      "target_node_type": "Concept",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Neophyte explicitly concentrated in Deity worship.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_PartAndParcel",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_SupremeLord",
+      "target_node_type": "Concept",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Living entities stated to be parts and parcels of the Supreme Lord; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MadhyamaDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "OFFERS_LOVE_TO",
+      "target_node_id": "Concept_SupremeLord",
+      "target_node_type": "Concept",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Four-class teaching: offer all love for Kṛṣṇa. Non-standard verb flagged.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; see validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MadhyamaDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "BEFRIENDS",
+      "target_node_id": "Concept_Devotee",
+      "target_node_type": "Concept",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Four-class teaching: make friendship with devotees. Non-standard verb flagged.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; see validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MadhyamaDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "SHOWS_MERCY_TO",
+      "target_node_id": "Concept_InnocentPerson",
+      "target_node_type": "Concept",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Four-class teaching: be merciful to the innocent (preach). Non-standard verb flagged.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; see validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_016",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MadhyamaDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "AVOIDS",
+      "target_node_id": "Concept_Atheist",
+      "target_node_type": "Concept",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Four-class teaching: reject/avoid the atheist (for one not very elevated). Non-standard verb flagged.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; context-bound instruction for the madhyama stage.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MadhyamaDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DevotionalServiceStages",
+      "target_node_type": "Concept",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Second ('next') stage explicitly part of the three-stage progression.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_REL_018",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MahaBhagavata",
+      "source_node_type": "Concept",
+      "relationship_type": "PERCEIVES",
+      "target_node_id": "Concept_PartAndParcel",
+      "target_node_type": "Concept",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Mahā-bhāgavata explicitly sees everyone as part and parcel of the Lord. Non-standard verb flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; jīva-tattva sensitivity.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture Mantra 6, segment 1",
+      "raw_text_pointer": "In devotional service there are three stages.",
+      "short_evidence_phrase": "three stages of devotional service",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim teaching statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (SB 11.2.47)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 11.2.47",
+      "raw_text_pointer": "arcāyām eva haraye [pūjāṁ] yas tu śraddhayehate / na tad-bhakteṣu cānyeṣu sa bhaktaḥ prākṛtaḥ smṛtaḥ",
+      "short_evidence_phrase": "prākṛta-bhakta worships Deity but cannot discriminate",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim and explained.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (Īśo mantra 6)",
+      "canonical_source_reference": "Śrī Īśopaniṣad, Mantra 6",
+      "raw_text_pointer": "yas tu sarvāṇi bhūtāny ātmany evānupaśyati / sarva-bhūteṣu cātmānaṁ tato na vijugupsate",
+      "short_evidence_phrase": "sees all beings in the Lord, never hates",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Subject verse recited verbatim with translation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (prisoner analogy)",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture Mantra 6, segment 1",
+      "raw_text_pointer": "Just like the prisoner. The prisoner, he's also serving the government—by force ... they're obeying.",
+      "short_evidence_phrase": "prisoner serves government by force",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_EV_005",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture Mantra 6, segment 1",
+      "raw_text_pointer": "to love God and to make friendship with devotees, and to be merciful to the innocent and to reject the atheist. Four classes of men.",
+      "short_evidence_phrase": "four classes of men",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Four-class teaching stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "ISO_INVOCATION"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Śrī Īśopaniṣad, Invocation",
+      "citation_text_or_pointer": "oṁ pūrṇam adaḥ pūrṇam idaṁ ...",
+      "quoted_text_as_appears": "oṁ pūrṇam adaḥ pūrṇam idaṁ\npūrṇāt pūrṇam udacyate\npūrṇasya pūrṇam ādāya\npūrṇam evāvaśiṣyate",
+      "quoted_text_iast": "oṁ pūrṇam adaḥ pūrṇam idaṁ pūrṇāt pūrṇam udacyate pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Īśo Invocation]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "ISO_INVOCATION",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "oṁ pūrṇam adaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_INVOCATION",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Recited verbatim at the opening of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_1"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Śrī Īśopaniṣad, Mantra 1",
+      "citation_text_or_pointer": "īśāvāsyam idam sarvaṁ ...",
+      "quoted_text_as_appears": "īśāvāsyam idam sarvaṁ\nyat kiñca jagatyāṁ jagat\ntena tyaktena bhuñjīthā\nmā gṛdhaḥ kasya svid dhanam",
+      "quoted_text_iast": "īśāvāsyam idam sarvaṁ yat kiñca jagatyāṁ jagat tena tyaktena bhuñjīthā mā gṛdhaḥ kasya svid dhanam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Īśo mantra 1]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "ISO_MANTRA_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "īśāvāsyam idam sarvaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_MANTRA_1",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Recited verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_2"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Śrī Īśopaniṣad, Mantra 2",
+      "citation_text_or_pointer": "kurvann eveha karmāṇi ...",
+      "quoted_text_as_appears": "kurvann eveha karmāṇi\njijīviṣec chataṁ samāḥ\nevaṁ tvayi nānyatheto 'sti\nna karma lipyate nare",
+      "quoted_text_iast": "kurvann eveha karmāṇi jijīviṣec chataṁ samāḥ evaṁ tvayi nānyatheto 'sti na karma lipyate nare",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Īśo mantra 2]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "ISO_MANTRA_2",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kurvann eveha karmāṇi",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_MANTRA_2",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Recited verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_004",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_3"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Śrī Īśopaniṣad, Mantra 3",
+      "citation_text_or_pointer": "asuryā nāma te lokā ...",
+      "quoted_text_as_appears": "asuryā nāma te lokā\nandhena tamasāvṛtāḥ\ntāṁs te pretyābhigacchanti\nye ke cātma-hano janāḥ",
+      "quoted_text_iast": "asuryā nāma te lokā andhena tamasāvṛtāḥ tāṁs te pretyābhigacchanti ye ke cātma-hano janāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Īśo mantra 3]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "ISO_MANTRA_3",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "asuryā nāma te lokā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_MANTRA_3",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Recited verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_005",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_4"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Śrī Īśopaniṣad, Mantra 4",
+      "citation_text_or_pointer": "anejad ekaṁ manaso javīyo ...",
+      "quoted_text_as_appears": "anejad ekaṁ manaso javīyo\nnainad devā āpnuvan pūrvam arṣat\ntad dhāvato 'nyān atyeti tiṣṭhat\ntasminn apo mātariśvā dadhāti",
+      "quoted_text_iast": "anejad ekaṁ manaso javīyo nainad devā āpnuvan pūrvam arṣat tad dhāvato 'nyān atyeti tiṣṭhat tasminn apo mātariśvā dadhāti",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Īśo mantra 4]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "ISO_MANTRA_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "anejad ekaṁ manaso javīyo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_MANTRA_4",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Recited verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_006",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_5"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Śrī Īśopaniṣad, Mantra 5",
+      "citation_text_or_pointer": "tad ejati tan naijati ...",
+      "quoted_text_as_appears": "tad ejati tan naijati\ntad dūre tad v antike\ntad antar asya sarvasya\ntad u sarvasyāsya bāhyataḥ",
+      "quoted_text_iast": "tad ejati tan naijati tad dūre tad v antike tad antar asya sarvasya tad u sarvasyāsya bāhyataḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Īśo mantra 5]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "ISO_MANTRA_5",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tad ejati tan naijati",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_MANTRA_5",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Recited verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_007",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Śrī Īśopaniṣad, Mantra 6",
+      "citation_text_or_pointer": "yas tu sarvāṇi bhūtāny ātmany evānupaśyati ...",
+      "quoted_text_as_appears": "yas tu sarvāṇi bhūtāny\nātmany evānupaśyati\nsarva-bhūteṣu cātmānaṁ\ntato na vijugupsate",
+      "quoted_text_iast": "yas tu sarvāṇi bhūtāny ātmany evānupaśyati sarva-bhūteṣu cātmānaṁ tato na vijugupsate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "A person who sees everything in relation to the Supreme Lord and sees all entities as His parts and parcels, and who sees the Supreme Lord within everything, never hates anything, nor any being.",
+      "citation_marker_text": "[Īśo mantra 6]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_001",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_MahaBhagavata",
+        "Concept_PartAndParcel"
+      ],
+      "normalized_reference_candidate": "ISO_MANTRA_6",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yas tu sarvāṇi bhūtāny",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_MANTRA_6",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (recited twice)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Subject verse of the lecture, recited verbatim with its translation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CIT_008",
+      "applies_to_verse_ids": [
+        "SB_11_2_47"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "Śrīmad-Bhāgavatam 11.2.47",
+      "citation_text_or_pointer": "arcāyām eva haraye [pūjāṁ] yas tu śraddhayehate ...",
+      "quoted_text_as_appears": "arcāyām eva haraye\n[pūjāṁ] yas tu śraddhayehate\nna tad-bhakteṣu cānyeṣu\nsa bhaktaḥ prākṛtaḥ smṛtaḥ",
+      "quoted_text_iast": "arcāyām eva haraye pūjāṁ yas tu śraddhayehate na tad-bhakteṣu cānyeṣu sa bhaktaḥ prākṛtaḥ smṛtaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[SB 11.2.47]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_003",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_NeophyteDevotee",
+        "Concept_DeityWorship"
+      ],
+      "normalized_reference_candidate": "SB_11_2_47",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "arcāyām eva haraye",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_11_2_47",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim and explained (prākṛta-bhakta).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Prisoner serving the government by force",
+      "source_domain": "Prisoner obeying the government under compulsion",
+      "target_domain": "Materialist / suffering living entity engaged in the Lord's service",
+      "analogy_summary": "Just as a prisoner, even against his will, serves and obeys the government by force, so even suffering and abominable persons are, under the Lord's arrangement, engaged in (obeying) His service; the mahā-bhāgavata perceives this engagement in everyone.",
+      "illustrates_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_MahaBhagavata",
+        "Concept_PartAndParcel"
+      ],
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "limitations": "The prisoner serves by force/punishment, not by love; the analogy addresses forced engagement/obedience, not the voluntary loving devotional service that distinguishes the devotee from the materialist.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Three progressive stages of devotional service",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "central_claim_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_002",
+      "related_concept_ids": [
+        "Concept_DevotionalServiceStages",
+        "Concept_NeophyteDevotee",
+        "Concept_MadhyamaDevotee",
+        "Concept_MahaBhagavata"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001_STEP_001",
+          "step_label": "neophyte stage",
+          "step_description": "The beginner (neophyte/prākṛta) devotee concentrates on Deity worship with faith to purify, but cannot yet discriminate among devotees and others.",
+          "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (SB 11.2.47)",
+          "related_concept_ids": [
+            "Concept_NeophyteDevotee",
+            "Concept_DeityWorship"
+          ],
+          "leads_to_step_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001_STEP_002",
+          "step_label": "intermediate (madhyama) stage",
+          "step_description": "The devotee discriminates among four classes of men: love for God, friendship with devotees, mercy (preaching) to the innocent, and avoidance of atheists.",
+          "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+          "related_concept_ids": [
+            "Concept_MadhyamaDevotee",
+            "Concept_Devotee",
+            "Concept_InnocentPerson",
+            "Concept_Atheist"
+          ],
+          "leads_to_step_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_PC_001_STEP_003",
+          "step_label": "mahā-bhāgavata stage",
+          "step_description": "On the higher stage the devotee makes no discrimination, seeing everyone as part and parcel of the Supreme Lord and engaged in His service (as described in Īśo mantra 6).",
+          "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1 (Īśo mantra 6)",
+          "related_concept_ids": [
+            "Concept_MahaBhagavata",
+            "Concept_PartAndParcel"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "The three-stage progression is directly taught; mahā-bhāgavata stage touches sensitive bhakti-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Offer all your love to God (Kṛṣṇa).",
+      "basis_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeLord",
+        "Concept_MadhyamaDevotee"
+      ],
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "application_domains": [
+        "devotee_training",
+        "bhakti_practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated as part of the four-class teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Make friendship with the devotees of Kṛṣṇa.",
+      "basis_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Devotee",
+        "Concept_MadhyamaDevotee"
+      ],
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "application_domains": [
+        "devotee_training",
+        "community"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_003",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "preaching_application",
+      "instruction": "Be merciful to the innocent by preaching the Hare Kṛṣṇa mantra and trying to attract them to Kṛṣṇa.",
+      "basis_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_InnocentPerson",
+        "Concept_MadhyamaDevotee"
+      ],
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "application_domains": [
+        "preaching_content",
+        "outreach"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_004",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ]
+    },
+    {
+      "instruction_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_INS_004",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_6"
+      ],
+      "applies_to_segment_ids": [
+        "700508_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "For one who is not very much elevated, avoid approaching atheists for preaching, as it is hopeless at that stage.",
+      "basis_claim_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Atheist",
+        "Concept_MadhyamaDevotee"
+      ],
+      "source_text_reference": "700508_CONV_LOS_ANGELES_S01 turn 1",
+      "application_domains": [
+        "preaching_strategy",
+        "devotee_training"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but explicitly stage-bound ('for a person who is not very much elevated'); context-sensitive instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Jīva-tattva",
+    "Consciousness Studies",
+    "Theology / Bhagavat-tattva",
+    "Preaching and Mission Layer",
+    "Scriptural Citation Layer",
+    "Ontology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_SVF_001",
+      "topic": "mahā-bhāgavata vision / jīva as part and parcel",
+      "related_node_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_001",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_006",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_007",
+        "Concept_MahaBhagavata",
+        "Concept_PartAndParcel"
+      ],
+      "reason": "Jīva-tattva and advanced-devotee (mahā-bhāgavata) vision are sensitive topics requiring senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_SVF_002",
+      "topic": "everyone forced into the Lord's service (prisoner analogy)",
+      "related_node_ids": [
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_007",
+        "LECTURE_700508_CONV_LOS_ANGELES_S01_ANALOGY_001"
+      ],
+      "reason": "Statement that even atheists/materialists are engaged in the Lord's service must be kept with its analogy limitation so forced engagement is not conflated with voluntary devotional service.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No view is explicitly refuted in this target segment; the Māyāvāda contrast (loss of individuality) appears only in segment 2, outside the target markers.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrated incident, episode, or anecdote appears in the target segment; the prisoner reference is a comparison (analogy), not a narrative event.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "Target segment contains a single monologue teaching turn with no audience Q&A (has_audience_qa=false).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not aligned (PENDING_ALIGNMENT); only an in-transcript marker [07:03] present. Segment-prefixed IDs used so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_required": "timestamp_alignment_pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority discrepancy: lecture metadata authority_profile gives authority_code P0C (family SRILA_PRABHUPADA_PRIMARY) while the target-segment speaker_turn manifest gives P0B for Prabhupāda. Per 'authority is inherited, never chosen', all extracted teaching nodes copy the unit-level P0C; the quoting-context authority on scriptural_source_nodes is retained as P0B per the quoted-source schema's enum. Human to reconcile.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs OFFERS_LOVE_TO, BEFRIENDS, SHOWS_MERCY_TO, AVOIDS, PERCEIVES (REL_013–REL_016, REL_018) are outside the illustrated controlled vocabulary; used to pair the madhyama devotee with each of the four enumerated classes of men and the mahā-bhāgavata with part-and-parcel perception. Flagged for vocabulary review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva (part and parcel), Kṛṣṇa-tattva (Supreme Lord), and advanced-devotee (mahā-bhāgavata) topics; relevant chunks, claims, concepts, and relationships carry senior_review_required true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Transcript contains trailing-off/ellipsis markers ('After this we have been...', 'And everyone is engaged... because...') and a bracketed verse correction '[pūjāṁ]'; quoted text preserved as it appears.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The prisoner-obedience argument begun at the end of this segment continues into segment 2 ('Similarly, those who are materialist, they are also obeying...'); emitted as a cross_segment_link_candidate rather than importing context claims.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Unit-level authority P0C (metadata) conflicts with turn-level P0B (segment manifest); reconcile before canonical import.",
+      "Five non-standard relationship verbs require vocabulary review.",
+      "Input-file trace fields unavailable (no source file name/offsets supplied)."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_007",
+      "to_segment_id": "700508_CONV_LOS_ANGELES_S02",
+      "to_reference_hint": "Similarly, those who are materialist, they are also obeying ... Caitanya Mahāprabhu's philosophy, jīvera svarūpa haya nitya kṛṣṇa dāsa [Cc. Madhya 20.108-109].",
+      "evidence_span_or_pointer": "Prabhupāda ends S01 with 'the prisoners, they are obeying the government ... they're obeying' and continues the same argument into S02 with 'Similarly, those who are materialist, they are also obeying.'",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Segment 2 opens by explicitly continuing the prisoner/obedience argument of this segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable material found; all content maps to existing domains, node types, relationship intents, and chunk/claim types (non-standard verbs handled via validation_warnings, not new types).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_700508_CONV_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical global registry style (Concept_*) by design and are not segment-prefixed; all segment-scoped nodes/edges use the LECTURE_700508_CONV_LOS_ANGELES_S01_ prefix. Verse reference IDs (ISO_MANTRA_*, SB_11_2_47) are normalized citation references, not segment nodes."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_013..REL_016 and REL_018 use descriptive non-standard verbs; direction reads naturally (madhyama devotee -> class of men; mahā-bhāgavata -> perception) but verbs need vocabulary normalization."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "everyone is engaged / even atheists are obeying (serving) the Lord by force",
+        "node_ids": [
+          "LECTURE_700508_CONV_LOS_ANGELES_S01_CL_007"
+        ],
+        "why_risky": "Could be misread as equating forced material bondage with voluntary devotional service if detached from the prisoner-analogy limitation.",
+        "handling": "Kept with analogy limitation; senior_review_required true."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Even non-devotees are compelled to serve the Lord's arrangement (as a prisoner is compelled to obey the government), which is distinct from the devotee's voluntary loving service.",
+    "notes": "No doctrinal error detected; the teaching is source-faithful and the forced-vs-voluntary distinction is explicit in the segment and continued in segment 2."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: instructions_continued -> instructions (+1); stories_or_events taken from continuation; domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation; postprocessing taken from continuation; quality_report taken from continuation; question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-20T22:31:17"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile unit-level P0C vs turn-level P0B authority before canonical import.",
+      "Normalize the five non-standard relationship verbs into controlled vocabulary."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace once the source file name/offsets are available.",
+      "Align timestamps (currently PENDING_ALIGNMENT)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

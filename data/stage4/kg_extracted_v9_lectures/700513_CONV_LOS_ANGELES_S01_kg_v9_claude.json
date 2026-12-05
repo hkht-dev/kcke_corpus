@@ -1,0 +1,3320 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "700513_CONV_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "700513_CONV_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "700513_CONV_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_700513_CONV_LOS_ANGELES_S01",
+    "lecture_id": "700513_CONV_LOS_ANGELES",
+    "title": "Śrī Īśopaniṣad, Mantra 9",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "700513_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 3,
+    "previous_segment_id": null,
+    "next_segment_id": "700513_CONV_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 700513_CONV_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 700513_CONV_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [
+      "ISO_MANTRA_9"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "ISO_MANTRA_9"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 95,
+    "occasion_context_confidence_score_percent": 60,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with Sanskrit verse (Īśo mantra 9) and transliterated Sanskrit terms quoted within.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1970-05-13",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "700513_CONV_LOS_ANGELES",
+    "canonical_source_reference": "Śrī Īśopaniṣad lecture, Mantra 9, Los Angeles, May 13 1970, segment S01",
+    "raw_text_ref": "700513_CONV_LOS_ANGELES_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "700513_CONV_LOS_ANGELES",
+    "lecture_title": "Śrī Īśopaniṣad, Mantra 9",
+    "date_iso": "1970-05-13",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "700513_CONV_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda recites Īśo mantra 9 and its translation, then distinguishes material education (jaḍa-vidyā) from spiritual education (brahma-vidyā); explains that the body moves only because the spirit soul moves (coat/motorcar/waves analogies); defines avidyā as worshiping external movements; critiques modern technological education for studying the movement but not the mover; recalls inquiring about such technology at the Massachusetts Technological College; and warns that purely material education leads to the darkest region of existence (andhaṁ tamaḥ).",
+    "verse_refs": [
+      "ISO_MANTRA_9"
+    ],
+    "segment_discussed_refs": [
+      "ISO_MANTRA_9"
+    ],
+    "target_segment_basis_type": "verse_expounding",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "ISO_MANTRA_9"
+    ],
+    "basis_ref_confidence_score_percent": 95,
+    "speaker_turns": [
+      {
+        "turn_id": "700513_CONV_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "700513_CONV_LOS_ANGELES_S01 turn T001 (full Prabhupāda monologue of segment S01)",
+        "source_text_reference": "700513_CONV_LOS_ANGELES_S01 turn T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "700513_CONV_LOS_ANGELES_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "700513_CONV_LOS_ANGELES_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Verse recitation of Īśo mantra 9 and its English translation.",
+        "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "700513_CONV_LOS_ANGELES_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Two kinds of education (brahma-vidyā / jaḍa-vidyā); jaḍa means matter 'which cannot move'; coat-pant analogy.",
+        "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "700513_CONV_LOS_ANGELES_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Motorcar/driver and waves/air analogies; tracing back to Kṛṣṇa as cause of all causes; that is philosophy.",
+        "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "700513_CONV_LOS_ANGELES_S01_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "avidyā defined as worship of external movements; modern technology studies movement, not the mover; that is avidyā.",
+        "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "700513_CONV_LOS_ANGELES_S01_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "Anecdote of the Massachusetts Technological College inquiry about technology to study the mover.",
+        "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 5",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "700513_CONV_LOS_ANGELES_S01_P006",
+        "paragraph_number": 6,
+        "paragraph_text_or_pointer": "Material education leads to andhaṁ tamaḥ; no arrangement for spiritual education; universities producing hippies.",
+        "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 6",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01",
+      "node_type": "LectureSegment",
+      "label": "Śrī Īśopaniṣad Mantra 9 lecture — segment S01",
+      "work_id": "700513_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": "ISO_MANTRA_9",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "700513_CONV_LOS_ANGELES",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture, Mantra 9, segment S01",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly supplied by input manifest and markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T001",
+      "work_id": "700513_CONV_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": "ISO_MANTRA_9",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 turn T001",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture, Mantra 9, segment S01, Prabhupāda turn",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda turn comprising the whole segment; speaker explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Īśo mantra 9 recited",
+      "work_id": "ISO",
+      "chapter_id": null,
+      "verse_id": "ISO_MANTRA_9",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_T001",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 1",
+      "canonical_source_reference": "Śrī Īśopaniṣad, Mantra 9",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited with reference marker [Īśo mantra 9].",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "andhaṁ tamaḥ praviśanti ye 'vidyām upāsate / tato bhūya iva te tamo ya u vidyāyāṁ ratāḥ",
+      "english_rendering_for_retrieval": "Those engaged in the culture of nescient activities enter the darkest region of ignorance; worse still are those engaged in the so-called culture of knowledge.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "700513_CONV_LOS_ANGELES_S01_P001",
+      "parent_paragraph_id": "700513_CONV_LOS_ANGELES_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "andhaṁ tamaḥ praviśanti ye 'vidyām upāsate / tato bhūya iva te tamo ya u vidyāyāṁ ratāḥ [Īśo mantra 9]",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 1",
+      "summary": "Recitation of Īśo mantra 9 and its English translation as the basis of the talk.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse and translation explicitly present in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So there are two kinds of education: material education and spiritual education, brahma-vidyā and jaḍa-vidyā. Jaḍa-vidyā means material education. Jaḍa means 'which cannot move,' matter.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "700513_CONV_LOS_ANGELES_S01_P002",
+      "parent_paragraph_id": "700513_CONV_LOS_ANGELES_S01_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "So there are two kinds of education: material education and spiritual education, brahma-vidyā and jaḍa-vidyā. Jaḍa-vidyā means material education. Jaḍa. Jaḍa means 'which cannot move,' matter.",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "summary": "Two kinds of education — spiritual (brahma-vidyā) and material (jaḍa-vidyā); jaḍa means inert matter that cannot move.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Education",
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_001",
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Definition stated explicitly and directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Our body is combination of spirit and matter. So long the spirit is there, this body is moving... Similarly, this body is moving because the spirit soul is moving.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "700513_CONV_LOS_ANGELES_S01_P002",
+      "parent_paragraph_id": "700513_CONV_LOS_ANGELES_S01_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Spirit can move... Our body is combination of spirit and matter. So long the spirit is there, this body is moving. Just like coat-pant is moving so long a man wears it... Similarly, this body is moving because the spirit soul is moving.",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "summary": "The body is a combination of spirit and matter and moves only because the spirit soul within it moves.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated ontological teaching; jīva-tattva sensitive, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In this way, you go back, back, back, what is the ultimate cause, then you'll find Kṛṣṇa is the cause of all causes. That is called philosophy, to search out the ultimate cause.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "700513_CONV_LOS_ANGELES_S01_P003",
+      "parent_paragraph_id": "700513_CONV_LOS_ANGELES_S01_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "In this way, you go back, back, back, what is the ultimate cause, then you'll find Kṛṣṇa is the cause of all causes. That is called philosophy, to search out the ultimate cause.",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+      "summary": "Tracing phenomena back to their ultimate cause leads to Kṛṣṇa, the cause of all causes; this searching is what philosophy means.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva sensitive, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Avidyā means those who are captivated by the external movements, they are worshiping avidyā, nescience, which will not help him.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "700513_CONV_LOS_ANGELES_S01_P004",
+      "parent_paragraph_id": "700513_CONV_LOS_ANGELES_S01_P004",
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Avidyā means those who are captivated by the external movements, they are..., they are worshiping avidyā, nescience, which will not help him.",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 4",
+      "summary": "Avidyā (nescience) is being captivated by and worshiping the external movements, which cannot help the living entity.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Epistemology",
+        "Philology and Sanskrit Semantics",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Definition of avidyā given directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There is no educational institution how the mover, the spirit soul, is moving... The actual mover is not being studied, but the external movement is being studied.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "700513_CONV_LOS_ANGELES_S01_P004",
+      "parent_paragraph_id": "700513_CONV_LOS_ANGELES_S01_P004",
+      "chunk_sequence_number": 6,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "The modern civilization is engaged... big, big institution for technology... But there is no educational institution how the mover, the spirit soul, is moving. That is called avidyā, nescience. The actual mover is not being studied, but the external movement is being studied.",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 4",
+      "summary": "Modern technological education studies only the external movement, not the actual mover (the spirit soul); this constitutes avidyā.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Education",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated critique of material education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_007",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "As I told you the other day, when I lectured in the Massachusetts Technological College, so I inquired that 'Where is that technology to study the mover?' But they have no such arrangement. They could not answer satisfactorily.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "700513_CONV_LOS_ANGELES_S01_P005",
+      "parent_paragraph_id": "700513_CONV_LOS_ANGELES_S01_P005",
+      "chunk_sequence_number": 7,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "As I told you the other day, when I lectured in the Massachusetts Technological College, so I inquired that 'Where is that technology to study the mover?' But they have no such arrangement. They could not answer satisfactorily. So that is avidyā.",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 5",
+      "summary": "Prabhupāda recalls lecturing at the Massachusetts Technological College and asking for a technology to study the mover; they had no such arrangement and could not answer.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_STORY_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Personal anecdote clearly narrated; supports the preceding critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_008",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Those who are engaged only in material advancement of education, the result will be that they will go to the darkest region of existence, andhaṁ tamaḥ. It is very dangerous position that at the present moment there is no arrangement in any state about spiritual education. It is pushing the human society to the darkest region of existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "700513_CONV_LOS_ANGELES_S01_P006",
+      "parent_paragraph_id": "700513_CONV_LOS_ANGELES_S01_P006",
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Those who are engaged only in material advancement of education, the result will be that they will go to the darkest region of existence, andhaṁ tamaḥ. It is very dangerous position that at the present moment there is no arrangement in any state, all over the world, about spiritual education. It is pushing the human society to the darkest region of existence.",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 6",
+      "summary": "Exclusive material education leads to the darkest region of existence (andhaṁ tamaḥ); the current worldwide absence of spiritual education is pushing society there.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Eschatology",
+        "Education",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_007",
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_008"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, grounded in the recited verse; final 'hippies' remark continues into S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_jadavidya",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "jaḍa-vidyā",
+      "legacy_transliteration": null,
+      "base_form": "jaḍa-vidyā",
+      "english_gloss": "material education; knowledge of inert matter",
+      "grammar_note": "jaḍa = matter, 'that which cannot move'; vidyā = education/knowledge",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "jaḍa",
+        "vidyā"
+      ],
+      "related_concepts": [
+        "Concept_MaterialEducation",
+        "Concept_Matter"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_brahmavidya",
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_jada"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly spoken and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_brahmavidya",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahma-vidyā",
+      "legacy_transliteration": null,
+      "base_form": "brahma-vidyā",
+      "english_gloss": "spiritual education; knowledge of spirit",
+      "grammar_note": null,
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SpiritualEducation",
+        "Concept_SpiritSoul"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_jadavidya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly spoken by Prabhupāda as the counterpart to jaḍa-vidyā.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_jada",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "jaḍa",
+      "legacy_transliteration": null,
+      "base_form": "jaḍa",
+      "english_gloss": "matter; that which cannot move; inert",
+      "grammar_note": null,
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Matter"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_jadavidya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed by Prabhupāda as 'which cannot move, matter'.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_avidya",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "avidyā",
+      "legacy_transliteration": null,
+      "base_form": "avidyā",
+      "english_gloss": "nescience; ignorance; being captivated by external movements",
+      "grammar_note": "a- (negation) + vidyā (knowledge)",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraphs 3-5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Avidya"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_andhamtamah"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term from the verse, repeatedly defined by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_andhamtamah",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "andhaṁ tamaḥ",
+      "legacy_transliteration": null,
+      "base_form": "andhaṁ tamaḥ",
+      "english_gloss": "the darkest region of ignorance/existence; blinding darkness",
+      "grammar_note": "andham = blind/darkness; tamaḥ = darkness",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraphs 1, 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "andham",
+        "tamaḥ"
+      ],
+      "related_concepts": [
+        "Concept_DarkestRegionOfIgnorance"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_avidya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse term explained by Prabhupāda as the darkest region of existence.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_MaterialEducation",
+      "label": "Material education (jaḍa-vidyā)",
+      "type": "domain_concept",
+      "aliases": [
+        "jaḍa-vidyā",
+        "material education",
+        "mundane knowledge"
+      ],
+      "sanskrit_labels": [
+        "jaḍa-vidyā"
+      ],
+      "description": "Education concerned only with inert matter and its external movements, as distinct from spiritual education.",
+      "canonical_definition": "Knowledge of inert matter; education that studies external movement rather than the moving spirit soul.",
+      "definition_source_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraphs 2, 4, 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_jadavidya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Education",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JadaVidya",
+        "Concept_MaterialKnowledge"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualEducation",
+      "label": "Spiritual education (brahma-vidyā)",
+      "type": "domain_concept",
+      "aliases": [
+        "brahma-vidyā",
+        "spiritual education"
+      ],
+      "sanskrit_labels": [
+        "brahma-vidyā"
+      ],
+      "description": "Education concerned with spirit, the moving self, as distinct from jaḍa-vidyā.",
+      "canonical_definition": "Knowledge of spirit; the education that studies the actual mover, the spirit soul.",
+      "definition_source_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraphs 2, 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_brahmavidya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Education",
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BrahmaVidya",
+        "Concept_SpiritualKnowledge"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named as the counterpart to material education.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Matter",
+      "label": "Matter (jaḍa)",
+      "type": "ontological_entity",
+      "aliases": [
+        "jaḍa",
+        "inert matter",
+        "material nature"
+      ],
+      "sanskrit_labels": [
+        "jaḍa"
+      ],
+      "description": "Inert substance that cannot move of itself; the covering of the spirit soul.",
+      "canonical_definition": "That which cannot move; inert material energy.",
+      "definition_source_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraphs 2, 3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_jada"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prakriti",
+        "Concept_InertMatter"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed as 'which cannot move, matter'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritSoul",
+      "label": "Spirit soul (the living entity / mover)",
+      "type": "theological_entity",
+      "aliases": [
+        "spirit soul",
+        "living entity",
+        "the mover",
+        "ātmā",
+        "jīva"
+      ],
+      "sanskrit_labels": [],
+      "description": "The spiritual self that actually moves the body; the real subject that material education fails to study.",
+      "canonical_definition": "The spirit soul whose presence causes the material body to move.",
+      "definition_source_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraphs 2, 3, 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central to the segment; jīva-tattva sensitive, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "material body",
+        "covering",
+        "dress"
+      ],
+      "sanskrit_labels": [],
+      "description": "The combination of spirit and matter that appears to move but is moved by the spirit soul within.",
+      "canonical_definition": "The material covering of the spirit soul, inert in itself, moving only because the soul is present.",
+      "definition_source_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Deha",
+        "Concept_PhysicalBody"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Described as combination of spirit and matter, moved by soul.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (the cause of all causes)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "cause of all causes",
+        "ultimate cause",
+        "God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Supreme Lord, discovered as the ultimate cause when one traces all movement back to its source.",
+      "canonical_definition": "Kṛṣṇa, the original cause of all causes, the ultimate mover behind all movement.",
+      "definition_source_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 3"
+      ],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_CauseOfAllCauses"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa explicitly named as cause of all causes; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_UltimateCause",
+      "label": "Ultimate cause / cause of all causes",
+      "type": "domain_concept",
+      "aliases": [
+        "ultimate cause",
+        "cause of all causes",
+        "original cause"
+      ],
+      "sanskrit_labels": [],
+      "description": "The final cause reached by tracing any phenomenon back through its chain of causes.",
+      "canonical_definition": "The original source of all movement, identified as Kṛṣṇa.",
+      "definition_source_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 3"
+      ],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CauseOfAllCauses"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit in the segment as the goal of philosophical searching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Philosophy",
+      "label": "Philosophy (searching the ultimate cause)",
+      "type": "domain_concept",
+      "aliases": [
+        "philosophy"
+      ],
+      "sanskrit_labels": [],
+      "description": "The activity of searching out the ultimate cause behind all phenomena.",
+      "canonical_definition": "Philosophy means to search out the ultimate cause.",
+      "definition_source_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 3"
+      ],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Definition of philosophy stated directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Avidya",
+      "label": "Avidyā (nescience)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "avidyā",
+        "nescience",
+        "ignorance"
+      ],
+      "sanskrit_labels": [
+        "avidyā"
+      ],
+      "description": "Nescience: being captivated by and worshiping external movements while ignoring the actual mover.",
+      "canonical_definition": "Nescient culture focused on external material movement, which cannot help the living entity.",
+      "definition_source_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 4"
+      ],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraphs 1, 3, 4, 5"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_avidya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Avidya",
+        "Concept_Nescience"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse term defined repeatedly in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DarkestRegionOfIgnorance",
+      "label": "Darkest region of existence (andhaṁ tamaḥ)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "andhaṁ tamaḥ",
+        "darkest region of ignorance",
+        "darkest region of existence"
+      ],
+      "sanskrit_labels": [
+        "andhaṁ tamaḥ"
+      ],
+      "description": "The destination of those who culture only nescience; the darkest region of existence.",
+      "canonical_definition": "The darkest region of ignorance/existence reached by cultivating avidyā.",
+      "definition_source_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraphs 1, 6"
+      ],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraphs 1, 2(context), 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_ST_andhamtamah"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AndhamTamah"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse term explained as destination of material education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Place_MassachusettsTechnologicalCollege",
+      "label": "Massachusetts Technological College",
+      "type": "place",
+      "aliases": [
+        "Massachusetts Technological College",
+        "MIT"
+      ],
+      "sanskrit_labels": [],
+      "description": "An American technological institution where Prabhupāda lectured and inquired about a technology to study the mover.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "700513_CONV_LOS_ANGELES_S01 paragraph 5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Place_MIT"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named within the anecdote; 'Massachusetts Technological College' as transcribed.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "there are two kinds of education: material education and spiritual education, brahma-vidyā and jaḍa-vidyā",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "There are two kinds of education: spiritual education (brahma-vidyā) and material education (jaḍa-vidyā).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "basis_chunk_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Education",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Jaḍa means 'which cannot move,' matter.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Jaḍa (matter) is that which cannot move of itself.",
+      "claim_type": "lexical",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "basis_chunk_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit gloss by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this body is moving because the spirit soul is moving",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The material body is a combination of spirit and matter and moves only because the spirit soul within it is present and moving.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "basis_chunk_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "you go back, back, back, what is the ultimate cause, then you'll find Kṛṣṇa is the cause of all causes. That is called philosophy",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Tracing any phenomenon back to its ultimate cause leads to Kṛṣṇa, the cause of all causes; such searching is what philosophy means.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+      "basis_chunk_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Avidyā means those who are captivated by the external movements... worshiping avidyā, nescience, which will not help him",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Avidyā (nescience) means being captivated by and worshiping external material movements, which cannot help the living entity.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 4",
+      "basis_chunk_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated definition grounded in the verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The actual mover is not being studied, but the external movement is being studied. That is called avidyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Modern technological education studies only external movement and not the actual mover (the spirit soul); this constitutes avidyā.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 4",
+      "basis_chunk_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Education",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Those who are engaged only in material advancement of education... will go to the darkest region of existence, andhaṁ tamaḥ",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Those engaged only in material advancement of education go to the darkest region of existence (andhaṁ tamaḥ).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 6",
+      "basis_chunk_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_008"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Education"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, grounded in the recited verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "there is no arrangement in any state, all over the world, about spiritual education. It is pushing the human society to the darkest region of existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "claim_text": "At present there is no arrangement anywhere in the world for spiritual education, and this is pushing human society toward the darkest region of existence.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 6",
+      "basis_chunk_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_008"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Education",
+        "Sociology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique of present educational systems.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraphs 1, 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Eschatology"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The claim about the darkest region restates the recited verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly states this teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_SpiritSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Soul's presence causes the body to move; scoped to this teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "The spirit soul's presence makes the inert body move.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MaterialEducation",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SpiritualEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Education",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly contrasted as two kinds of education.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MaterialEducation",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Matter",
+      "target_node_type": "Concept",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Education"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Material education (jaḍa-vidyā) defined through jaḍa (matter).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_UltimateCause",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The ultimate cause is identified as Kṛṣṇa; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "The ultimate cause one searches for is identified as Kṛṣṇa, cause of all causes.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_Philosophy",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_UltimateCause",
+      "target_node_type": "Concept",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Philosophy defined as searching out the ultimate cause.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MaterialEducation",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_DarkestRegionOfIgnorance",
+      "target_node_type": "Concept",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Education"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Exclusive material education stated to lead to the darkest region.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_MaterialEducation",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Avidya",
+      "target_node_type": "Concept",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Material education that studies only external movement is identified as avidyā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Motorcar/driver analogy illustrates the soul moving the body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Coat/pant analogy illustrates the living entity moving its covering.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_AN_003",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Waves/air analogy illustrates tracing movement back to the ultimate cause.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_014",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the view that matter moves of itself.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_015",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 5",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Education",
+        "Modern Commentary Layer",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Anecdote offered as evidence that institutions study movement, not the mover.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_016",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Place_MassachusettsTechnologicalCollege",
+      "target_node_type": "Concept",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 5",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named as the location of the recalled inquiry.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_017",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Media and Communication"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment relationship.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REL_018",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_SpiritualEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraphs 2, 4, 6",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Education",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The talk urges study of the mover (spiritual education) over mere material education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture, Mantra 9, segment S01",
+      "raw_text_pointer": "So there are two kinds of education: material education and spiritual education, brahma-vidyā and jaḍa-vidyā.",
+      "short_evidence_phrase": "two kinds of education: brahma-vidyā and jaḍa-vidyā",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture, Mantra 9, segment S01",
+      "raw_text_pointer": "Jaḍa means 'which cannot move,' matter.",
+      "short_evidence_phrase": "jaḍa means matter which cannot move",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture, Mantra 9, segment S01",
+      "raw_text_pointer": "this body is moving because the spirit soul is moving",
+      "short_evidence_phrase": "body moves because the spirit soul moves",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture, Mantra 9, segment S01",
+      "raw_text_pointer": "you'll find Kṛṣṇa is the cause of all causes. That is called philosophy, to search out the ultimate cause.",
+      "short_evidence_phrase": "Kṛṣṇa is the cause of all causes; philosophy searches the ultimate cause",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_005",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraphs 4-5",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture, Mantra 9, segment S01",
+      "raw_text_pointer": "The actual mover is not being studied, but the external movement is being studied... Where is that technology to study the mover?",
+      "short_evidence_phrase": "the mover is not studied, only external movement",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation supporting the critique and anecdote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_006",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 6",
+      "canonical_source_reference": "Śrī Īśopaniṣad lecture, Mantra 9, segment S01",
+      "raw_text_pointer": "Those who are engaged only in material advancement of education, the result will be that they will go to the darkest region of existence, andhaṁ tamaḥ.",
+      "short_evidence_phrase": "material-only education leads to andhaṁ tamaḥ",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation grounded in the recited verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_EV_007",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 1",
+      "canonical_source_reference": "Śrī Īśopaniṣad, Mantra 9",
+      "raw_text_pointer": "andhaṁ tamaḥ praviśanti ye 'vidyām upāsate / tato bhūya iva te tamo ya u vidyāyāṁ ratāḥ",
+      "short_evidence_phrase": "Īśo mantra 9 recited verse",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly recited with explicit reference marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Īśopaniṣad, Mantra 9",
+      "citation_text_or_pointer": "andhaṁ tamaḥ praviśanti ye 'vidyām upāsate / tato bhūya iva te tamo ya u vidyāyāṁ ratāḥ [Īśo mantra 9]",
+      "quoted_text_as_appears": "andhaṁ tamaḥ praviśantiye\nye 'vidyām upāsate\ntato bhūya iva te tamo\nya u vidyāyāṁ ratāḥ",
+      "quoted_text_iast": "andhaṁ tamaḥ praviśanti ye 'vidyām upāsate tato bhūya iva te tamo ya u vidyāyāṁ ratāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Those who are engaged in the culture of nescient activities shall enter into the darkest region of ignorance. Worse still are those engaged in the so-called culture of knowledge.",
+      "citation_marker_text": "[Īśo mantra 9]",
+      "appears_in_paragraph_id": "700513_CONV_LOS_ANGELES_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_005",
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Avidya",
+        "Concept_DarkestRegionOfIgnorance"
+      ],
+      "normalized_reference_candidate": "ISO_MANTRA_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "andhaṁ tamaḥ praviśanti",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_MANTRA_9",
+      "linked_prabhupada_translation_node_candidate_id": "ISO_MANTRA_9_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "ISO_MANTRA_9_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "ISO_MANTRA_9"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited with reference; translation is Prabhupāda's published rendering.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_AN_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Coat-pant moving because the man wears it",
+      "source_domain": "a man wearing and moving clothing",
+      "target_domain": "the spirit soul moving the material body",
+      "analogy_summary": "The coat and pant appear to move, but actually the living entity wearing them moves; similarly the body appears to move but the spirit soul within moves it.",
+      "illustrates_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritSoul",
+        "Concept_MaterialBody"
+      ],
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 2",
+      "limitations": "Clothing is wholly external and non-living; the body is intimately conjoined with the soul and karmically acquired, so the comparison concerns only apparent vs actual movement, not the full relationship of soul and body.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy clearly stated to illustrate the soul moving the body.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_AN_002",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Motorcar moving because the driver moves it",
+      "source_domain": "a motorcar that cannot move without a driver",
+      "target_domain": "the body that cannot move without the spirit soul",
+      "analogy_summary": "A motorcar moves only because the driver drives it; despite all mechanical arrangement it cannot move by itself. Likewise the body cannot move without the spirit soul; foolish people wrongly think the car (matter) moves on its own.",
+      "illustrates_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritSoul",
+        "Concept_MaterialBody",
+        "Concept_Matter"
+      ],
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+      "limitations": "A driver is external to the vehicle and replaceable; the analogy conveys dependence of movement on a conscious mover, not the precise metaphysics of embodiment.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly developed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_AN_003",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Sea waves moved by air, air moved by a further cause",
+      "source_domain": "ocean waves that appear to move but are moved by the air, which is itself moved",
+      "target_domain": "tracing all apparent movement back to the ultimate cause, Kṛṣṇa",
+      "analogy_summary": "Waves seem to move of themselves, but the air moves them, and the air too is moved by something further; tracing causes back and back leads to the ultimate cause, Kṛṣṇa.",
+      "illustrates_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_UltimateCause",
+        "Concept_Krishna",
+        "Concept_Philosophy"
+      ],
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+      "limitations": "The physical causal regress illustrates the need to seek an ultimate cause; it is illustrative of method, not a full proof of Kṛṣṇa's nature.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy clearly used to illustrate searching the ultimate cause.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Matter / material nature moves and manifests by itself",
+      "view_summary": "The view that inert material nature is itself working, moving, and manifesting wonderful things (e.g. that the motorcar moves on its own, or waves move by themselves), without a conscious mover.",
+      "who_or_what_holds_view": "Foolish people / materialists engaged in the wrong way of education",
+      "refuted_by_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003",
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003",
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004"
+      ],
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraphs 2-3",
+      "refutation_reason": "Matter is inert (jaḍa) and cannot move of itself; movement is caused by the spirit soul, and ultimately by Kṛṣṇa, the cause of all causes.",
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly labels this 'the wrong way of education' and refutes it.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Tracing movement back to the ultimate cause",
+      "process_type": "argument_sequence",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+      "central_claim_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004",
+      "related_concept_ids": [
+        "Concept_UltimateCause",
+        "Concept_Krishna",
+        "Concept_Philosophy"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001_STEP_001",
+          "step_label": "observe waves moving",
+          "step_description": "One observes the waves of the sea apparently moving.",
+          "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001_STEP_002",
+          "step_label": "air moves the waves",
+          "step_description": "The waves do not move by themselves; the air moves them.",
+          "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001_STEP_003",
+          "step_label": "trace causes back and back",
+          "step_description": "The air too is moved by a further cause; one goes back, back, back searching the ultimate cause.",
+          "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+          "related_concept_ids": [
+            "Concept_UltimateCause",
+            "Concept_Philosophy"
+          ],
+          "leads_to_step_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_PC_001_STEP_004",
+          "step_label": "arrive at Kṛṣṇa, cause of all causes",
+          "step_description": "Tracing to the end, one finds Kṛṣṇa is the cause of all causes.",
+          "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 3",
+          "related_concept_ids": [
+            "Concept_Krishna"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence directly described; terminates in Kṛṣṇa-tattva, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "lecture_segment_specific",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not be satisfied with studying only external material movement; study the actual mover, the spirit soul, i.e. cultivate spiritual education (brahma-vidyā) and trace all causes back to their ultimate cause.",
+      "basis_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003",
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualEducation",
+        "Concept_SpiritSoul",
+        "Concept_UltimateCause"
+      ],
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraphs 2, 4, 6",
+      "application_domains": [
+        "devotee_training",
+        "education",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied practical conclusion of the segment's teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "lecture_segment_specific",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Avoid worshiping avidyā — do not become captivated by external material movements and pursue material education alone, since this leads to the darkest region of existence.",
+      "basis_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_005",
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Avidya",
+        "Concept_MaterialEducation",
+        "Concept_DarkestRegionOfIgnorance"
+      ],
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraphs 4, 6",
+      "application_domains": [
+        "education",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical warning implied by the verse-based teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_STORY_001",
+      "applies_to_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "applies_to_segment_ids": [
+        "700513_CONV_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Inquiry at the Massachusetts Technological College about a technology to study the mover",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls that when he lectured at the Massachusetts Technological College he inquired where the technology was to study the mover (the spirit soul); the institution had no such arrangement and could not answer satisfactorily — illustrating that modern education is avidyā.",
+      "characters_or_persons": [
+        "Prabhupāda"
+      ],
+      "places": [
+        "Massachusetts Technological College"
+      ],
+      "time_context": "'the other day' — a prior occasion referenced from the May 13 1970 talk",
+      "source_text_reference": "700513_CONV_LOS_ANGELES_S01 paragraph 5",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritSoul",
+        "Concept_Avidya",
+        "Concept_Place_MassachusettsTechnologicalCollege"
+      ],
+      "related_verse_ids": [
+        "ISO_MANTRA_9"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Clearly narrated personal anecdote supporting the critique of material education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Anecdotal; supports but does not independently establish doctrine. 'Massachusetts Technological College' preserved as transcribed.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Education",
+    "Ontology",
+    "Jīva-tattva",
+    "Epistemology",
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Eschatology",
+    "Philology and Sanskrit Semantics",
+    "Preaching and Mission Layer",
+    "Consciousness Studies"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag": "SENSITIVE_TOPIC_JIVA_TATTVA",
+      "detail": "Teaching that the body moves because the spirit soul moves engages jīva-tattva; senior review advised.",
+      "related_node_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_003",
+        "Concept_SpiritSoul"
+      ],
+      "senior_review_required": true
+    },
+    {
+      "flag": "SENSITIVE_TOPIC_KRISHNA_TATTVA",
+      "detail": "Identification of Kṛṣṇa as the cause of all causes engages Kṛṣṇa-tattva; senior review advised.",
+      "related_node_ids": [
+        "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_004",
+        "Concept_Krishna"
+      ],
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "This segment contains no audience Q&A; it is a continuous Prabhupāda monologue (has_audience_qa=false).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamp",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Confidence not penalized per transcript-first rule.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name/offsets supplied in the manifest; traceability is partial and relies on segment/paragraph ids.",
+      "impact": "low",
+      "action_required": "populate_on_reprocessing_if_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment engages jīva-tattva (soul moving the body) and Kṛṣṇa-tattva (Kṛṣṇa as cause of all causes); relevant nodes carry senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Lecture metadata block carries authority_code P0C while the segment speaker_turn and lecture default indicate P0B. Prabhupāda teaching nodes emitted as P0B per the lecture authority rule and the explicit speaker_turn value; a human should reconcile the P0C/P0B discrepancy in the manifest.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The closing rhetorical question ('what class of men you are producing? The students are coming to become hippies. Why?') is answered in segment S02; a cross_segment_link_candidate was emitted.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "CROSS_VERSE_LINK_NOTED",
+      "detail": "'As I told you the other day, when I lectured in the Massachusetts Technological College' refers to a prior occasion outside this lecture; recorded in the anecdote's time_context, not extracted as an external claim.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 5,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Manifest P0C vs lecture-default P0B authority discrepancy flagged for human reconciliation."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_700513_CONV_LOS_ANGELES_S01_CL_008",
+      "to_segment_id": "700513_CONV_LOS_ANGELES_S02",
+      "to_reference_hint": "S02 opens 'So leaders should think over it, that What we are producing...' — continues the hippies/education critique raised at the end of S01.",
+      "evidence_span_or_pointer": "700513_CONV_LOS_ANGELES_S01 paragraph 6: 'what class of men you are producing? The students are coming to become hippies. Why?'",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The closing rhetorical question is directly taken up at the start of S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this target segment falls outside the registered domains, node types, relationship types, or chunk/claim types; everything maps to existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_700513_CONV_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Structure/claim/evidence/citation/relationship/story/instruction/process IDs use the segment prefix. Concept IDs use canonical global registry style (Concept_*) as required for cross-source merge, not the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Teachings on soul moving the body and Kṛṣṇa as cause of all causes are standard siddhānta but are jīva-/Kṛṣṇa-tattva sensitive and flagged for senior review; no theologically unsafe wording detected."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile the manifest authority_code (P0C) with the lecture-default/speaker-turn P0B before canonical import."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace offsets and timestamps when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

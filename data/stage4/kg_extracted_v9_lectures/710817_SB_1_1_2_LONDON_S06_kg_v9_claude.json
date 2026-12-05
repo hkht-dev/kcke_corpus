@@ -1,0 +1,3382 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_710817_SB_1_1_2_LONDON_S06",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 100,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "710817_SB_1_1_2_LONDON_S06",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8_KCKE_extraction_agent",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.284",
+    "source_manifest": "710817_SB_1_1_2_LONDON.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_710817_SB_1_1_2_LONDON_S06",
+    "lecture_id": "710817_SB_1_1_2_LONDON",
+    "title": "Śrīmad-Bhāgavatam 1.1.2 — London, August 17, 1971 (Segment 6)",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "710817_SB_1_1_2_LONDON_S06",
+    "segment_index": 6,
+    "total_segments": 7,
+    "previous_segment_id": "710817_SB_1_1_2_LONDON_S05",
+    "next_segment_id": "710817_SB_1_1_2_LONDON_S07",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 710817_SB_1_1_2_LONDON_S06>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 710817_SB_1_1_2_LONDON_S06>>>",
+    "lecture_topic_refs": [
+      "SB_1_1_2"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "SB_1_1_2"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 95,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit (Padma Purāṇa, SB) and Bengali (Vṛndāvana dāsa Ṭhākura couplet) verses in IAST/Latin transliteration.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1971-08-17",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "710817_SB_1_1_2_LONDON / S06",
+    "canonical_source_reference": "Śrīmad-Bhāgavatam 1.1.2 Lecture, London, 1971-08-17, Segment 6",
+    "raw_text_ref": "710817_SB_1_1_2_LONDON_S06 transcript",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE_pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "710817_SB_1_1_2_LONDON",
+    "lecture_title": "Śrīmad-Bhāgavatam 1.1.2",
+    "date_iso": "1971-08-17",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "710817_SB_1_1_2_LONDON_S06",
+    "segment_index": 6,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Similarly... Therefore the śāstra injunction is arcye śilā-dhīr guruṣu nara-matiḥ [Padma Purāṇa, Brahma Khaṇḍa 25.15-18]. ... dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ notpādayed yadi ratiṁ śrama eva hi kevalam",
+    "verse_refs": [
+      "SB_1_1_2"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_1_2",
+      "SB_1_2_8"
+    ],
+    "target_segment_basis_type": "verse_expounding",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_1_1_2"
+    ],
+    "basis_ref_confidence_score_percent": 92,
+    "speaker_turns": [
+      {
+        "turn_id": "710817_SB_1_1_2_LONDON_S06_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Similarly... Therefore the śāstra injunction is arcye śilā-dhīr guruṣu nara-matiḥ ... That is the verdict of Śrīmad-Bhāgavatam. dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ notpādayed yadi ratiṁ śrama eva hi kevalam",
+        "source_text_reference": "S06 turn T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "710817_SB_1_1_2_LONDON_S06",
+    "paragraphs": [
+      {
+        "paragraph_id": "710817_SB_1_1_2_LONDON_S06_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Similarly... Therefore the śāstra injunction is arcye śilā-dhīr guruṣu nara-matiḥ [Padma Purāṇa, Brahma Khaṇḍa 25.15-18]. To think of the Deity as made of stone, to think of the spiritual master as ordinary man ... No. Vaiṣṇave jāti-buddhiḥ.",
+        "source_text_reference": "S06 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710817_SB_1_1_2_LONDON_S06_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "When one has taken the Vaiṣṇava initiation and properly discharging duties, he should be not be considered belonging to such caste. ... Kṛṣṇa is always present.",
+        "source_text_reference": "S06 para 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710817_SB_1_1_2_LONDON_S06_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Therefore it is said here... Any religion which does not teach about God, which does not know what is God, that is cheating religion. ... And the Vṛndāvana dāsa Ṭhākura has said, pṛthivīte yāhā kichu dharma-nāme cale bhagavat prahe tāhāṅ paripūrṇa chale",
+        "source_text_reference": "S06 para 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710817_SB_1_1_2_LONDON_S06_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "Because they have no idea what is God. ... That is cheating. You are cheating yourself.",
+        "source_text_reference": "S06 para 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710817_SB_1_1_2_LONDON_S06_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "Another point is that it doesn't matter... I want to see whether you have got the result of religion. The result of religion is you will love God. ... that is perfect.",
+        "source_text_reference": "S06 para 5",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "710817_SB_1_1_2_LONDON_S06_P006",
+        "paragraph_number": 6,
+        "paragraph_text_or_pointer": "But if instead of developing your love for God, you have developed love for so many nonsense things, then you have simply wasted your time. That is the verdict of Śrīmad-Bhāgavatam. dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ notpādayed yadi ratiṁ śrama eva hi kevalam",
+        "source_text_reference": "S06 para 6",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "710817_SB_1_1_2_LONDON_S06",
+      "node_type": "LectureSegment",
+      "label": "SB 1.1.2 London Lecture — Segment 6",
+      "work_id": "710817_SB_1_1_2_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_node_id": "710817_SB_1_1_2_LONDON",
+      "source_text_reference": "S06 whole segment",
+      "canonical_source_reference": "SB 1.1.2 Lecture, London, 1971-08-17, Segment 6",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — Segment 6",
+      "work_id": "710817_SB_1_1_2_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_node_id": "710817_SB_1_1_2_LONDON_S06",
+      "source_text_reference": "S06 turn T001",
+      "canonical_source_reference": "SB 1.1.2 Lecture, London, 1971-08-17, Segment 6, Turn 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Single Prabhupāda monologue turn; speaker inferred from lecture structure (turn_status INFERRED_NO_EXPLICIT_MARKER) but consistent with context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "710817_SB_1_1_2_LONDON_S06_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Padma Purāṇa — arcye śilā-dhīr guruṣu nara-matiḥ",
+      "work_id": "PADMA_PURANA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "source_text_reference": "S06 para 1",
+      "canonical_source_reference": "Padma Purāṇa, Brahma Khaṇḍa 25.15-18",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "utterance_authority_role": "other",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted with citation marker in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "710817_SB_1_1_2_LONDON_S06_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore the śāstra injunction is arcye śilā-dhīr guruṣu nara-matiḥ. To think of the Deity as made of stone, to think of the spiritual master as ordinary man, ... to accept a Vaiṣṇava as belonging to some caste and creed...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_ref": "710817_SB_1_1_2_LONDON_S06_T001",
+      "parent_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Therefore the śāstra injunction is arcye śilā-dhīr guruṣu nara-matiḥ [Padma Purāṇa, Brahma Khaṇḍa 25.15-18]. To think of the Deity as made of stone, to think of the spiritual master as ordinary man, arcye śilā-dhīr guruṣu nara-matir vaiṣṇave jāti-buddhiḥ, to accept a Vaiṣṇava as belonging to some caste and creed...",
+      "source_text_reference": "S06 para 1",
+      "summary": "Prabhupāda cites the Padma Purāṇa injunction naming the offenses of regarding the Deity as stone, the guru as an ordinary man, and a Vaiṣṇava by caste/creed.",
+      "answers_questions": [
+        "What are the śāstric offenses regarding Deity, guru, and Vaiṣṇava?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology",
+        "Hermeneutics and Interpretation",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_001"
+      ],
+      "relationship_ids": [
+        "710817_SB_1_1_2_LONDON_S06_REL_001",
+        "710817_SB_1_1_2_LONDON_S06_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710817_SB_1_1_2_LONDON_S06_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted śāstra with explicit reference; guru-tattva sensitivity lowers to medium pending review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710817_SB_1_1_2_LONDON_S06_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "When one has taken the Vaiṣṇava initiation and properly discharging duties, he should not be considered belonging to such caste. A spiritual master should not be counted amongst ordinary human beings.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_ref": "710817_SB_1_1_2_LONDON_S06_T001",
+      "parent_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DOCTRINAL_TEACHING",
+      "chunk_text_or_pointer": "When one has taken the Vaiṣṇava initiation and properly discharging duties, he should be not be considered belonging to such caste. A spiritual master should not be counted amongst ordinary human beings.",
+      "source_text_reference": "S06 para 2",
+      "summary": "A properly initiated and duty-discharging Vaiṣṇava is not to be judged by material caste, and the spiritual master is not an ordinary human being.",
+      "answers_questions": [
+        "How should an initiated Vaiṣṇava and the spiritual master be regarded?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_002",
+        "710817_SB_1_1_2_LONDON_S06_CL_003"
+      ],
+      "relationship_ids": [
+        "710817_SB_1_1_2_LONDON_S06_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710817_SB_1_1_2_LONDON_S06_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching; guru-tattva sensitivity keeps review high.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710817_SB_1_1_2_LONDON_S06_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Similarly, this Deity, although we know that we have made it from stone, He's not stone. He is stone to the stone-hearted. If one is stone-hearted, then Kṛṣṇa will stand as stone forever. But if one is soften-hearted by chanting Hare Kṛṣṇa mantra, then he'll talk with Kṛṣṇa. Kṛṣṇa is always present.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_ref": "710817_SB_1_1_2_LONDON_S06_T001",
+      "parent_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DOCTRINAL_TEACHING",
+      "chunk_text_or_pointer": "Similarly, this Deity, although we know that we have made it from stone, He's not stone. He is stone to the stone-hearted. If one is stone-hearted, then Kṛṣṇa will stand as stone forever. But if one is soften-hearted by chanting Hare Kṛṣṇa mantra, then he'll talk with Kṛṣṇa. That is the difference. Kṛṣṇa is always present.",
+      "source_text_reference": "S06 para 2",
+      "summary": "The Deity is not merely stone; He appears as stone only to the stone-hearted, but reveals Himself and reciprocates with one softened by chanting Hare Kṛṣṇa. Kṛṣṇa is always present in the Deity.",
+      "answers_questions": [
+        "Is the Deity merely stone? On what does perceiving Kṛṣṇa's presence depend?"
+      ],
+      "domain_tags": [
+        "Theology / Bhakti Science",
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_004",
+        "710817_SB_1_1_2_LONDON_S06_CL_005"
+      ],
+      "relationship_ids": [
+        "710817_SB_1_1_2_LONDON_S06_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching on arcā-vigraha; Deity/Kṛṣṇa-tattva sensitivity keeps review high.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710817_SB_1_1_2_LONDON_S06_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Any religion which does not teach about God, which does not know what is God, that is cheating religion. Dharmaḥ projjhita-kaitavo 'tra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_ref": "710817_SB_1_1_2_LONDON_S06_T001",
+      "parent_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P003",
+      "chunk_sequence_number": 4,
+      "chunk_type": "DOCTRINAL_TEACHING",
+      "chunk_text_or_pointer": "Therefore it is said here... Any religion which does not teach about God, which does not know what is God, that is cheating religion. That's all. Dharmaḥ projjhita-kaitavo 'tra SB 1.1.2. Cheating religion.",
+      "source_text_reference": "S06 para 3",
+      "summary": "Any religion that does not teach about God or know what God is, is cheating religion — the meaning of dharmaḥ projjhita-kaitavaḥ in SB 1.1.2.",
+      "answers_questions": [
+        "What is cheating religion according to SB 1.1.2?"
+      ],
+      "domain_tags": [
+        "Theology / Bhakti Science",
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_006"
+      ],
+      "relationship_ids": [
+        "710817_SB_1_1_2_LONDON_S06_REL_005",
+        "710817_SB_1_1_2_LONDON_S06_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct exposition of the class verse SB 1.1.2.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710817_SB_1_1_2_LONDON_S06_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And the Vṛndāvana dāsa Ṭhākura has said, pṛthivīte yāhā kichu dharma-nāme cale / bhagavat prahe tāhāṅ paripūrṇa chale — In the name of religion, the Bhāgavata says, they're all cheating.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_ref": "710817_SB_1_1_2_LONDON_S06_T001",
+      "parent_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "And the Vṛndāvana dāsa Ṭhākura has said, pṛthivīte yāhā kichu dharma-nāme cale bhagavat prahe tāhāṅ paripūrṇa chale. \"In the all over the world, what is going on...\" It is a strong criticism. In the name of religion, the Bhāgavata says, \"They're all cheating.\"",
+      "source_text_reference": "S06 para 3",
+      "summary": "Prabhupāda quotes Vṛndāvana dāsa Ṭhākura's Bengali couplet that whatever passes as religion in the world, the Bhāgavata calls it all cheating.",
+      "answers_questions": [
+        "What does Vṛndāvana dāsa Ṭhākura say about worldly religion?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Scriptural Citation Layer",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_007"
+      ],
+      "relationship_ids": [
+        "710817_SB_1_1_2_LONDON_S06_REL_007",
+        "710817_SB_1_1_2_LONDON_S06_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Bengali couplet quoted; transcription 'bhagavat prahe' appears imperfect, so exact quoted-text needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710817_SB_1_1_2_LONDON_S06_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Religion means when one accepts some religion, he must know: what is God; what I am; what is my relationship with God; what are the laws of God; how I am to act. Simply stamping myself with some rubber stamp is cheating.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_ref": "710817_SB_1_1_2_LONDON_S06_T001",
+      "parent_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P004",
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Religion means when one accepts some religion, he must know, \"What is God; what I am; what is my relationship with God; what are the laws of God; how I am to act.\" So many things you have to learn. That is religion. Simply stamping myself with some rubber stamp, that \"I belong to this religion,\" \"I belong to that religion,\" that will not help. That is cheating. You are cheating yourself.",
+      "source_text_reference": "S06 para 4",
+      "summary": "Real religion requires knowing God, oneself, one's relationship with God, God's laws, and how to act; merely labeling oneself with a religious designation is self-cheating.",
+      "answers_questions": [
+        "What must one actually know for it to be real religion?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_008",
+        "710817_SB_1_1_2_LONDON_S06_CL_009"
+      ],
+      "relationship_ids": [
+        "710817_SB_1_1_2_LONDON_S06_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710817_SB_1_1_2_LONDON_S06_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear definitional teaching directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710817_SB_1_1_2_LONDON_S06_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "It doesn't matter which religion you profess — the bhāgavata wants to see whether you have got the result of religion. The result of religion is you will love God. If you have become actually lover of God, then your religion is perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_ref": "710817_SB_1_1_2_LONDON_S06_T001",
+      "parent_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P005",
+      "chunk_sequence_number": 7,
+      "chunk_type": "SIDDHANTA_CONCLUSION",
+      "chunk_text_or_pointer": "Another point is that it doesn't matter... I don't say that your religion is cheating or my religion is bona fide. ... Any religion you may profess—it doesn't matter—I want to see whether you have got the result of religion. The result of religion is you will love God. That is result of religion. If you have become actually lover of God, then your religion—it doesn't matter whatever religion you profess—that is perfect.",
+      "source_text_reference": "S06 para 5",
+      "summary": "The test of any religion is its result: developing love of God. If one becomes an actual lover of God, whatever religion one professes is perfect.",
+      "answers_questions": [
+        "What is the real test / result of religion regardless of denomination?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Comparative Philosophy",
+        "Theology / Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_010"
+      ],
+      "relationship_ids": [
+        "710817_SB_1_1_2_LONDON_S06_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "710817_SB_1_1_2_LONDON_S06_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central siddhanta conclusion directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "710817_SB_1_1_2_LONDON_S06_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But if instead of developing your love for God, you have developed love for so many nonsense things, then you have simply wasted your time. That is the verdict of Śrīmad-Bhāgavatam: dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ notpādayed yadi ratiṁ śrama eva hi kevalam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "parent_ref": "710817_SB_1_1_2_LONDON_S06_T001",
+      "parent_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P006",
+      "chunk_sequence_number": 8,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "But if instead of developing your love for God, you have developed love for so many nonsense things, then you have simply wasted your time. That is the verdict of Śrīmad-Bhāgavatam. dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ notpādayed yadi ratiṁ śrama eva hi kevalam",
+      "source_text_reference": "S06 para 6",
+      "summary": "If executing one's religious duty does not produce attraction to the messages of God (Viṣvaksena), it is only useless labor — quoted as the verdict of SB 1.2.8.",
+      "answers_questions": [
+        "What is the Bhāgavatam's verdict on religious duty that fails to produce love of God?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_011"
+      ],
+      "relationship_ids": [
+        "710817_SB_1_1_2_LONDON_S06_REL_011",
+        "710817_SB_1_1_2_LONDON_S06_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim as Bhāgavatam verdict; reference SB 1.2.8 confirmed by metadata of next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "710817_SB_1_1_2_LONDON_S06_ST_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "kaitava",
+      "legacy_transliteration": null,
+      "base_form": "kaitava",
+      "english_gloss": "cheating, pretension",
+      "grammar_note": "Used in dharmaḥ projjhita-kaitavaḥ (SB 1.1.2) to mean cheating religion.",
+      "source_text_reference": "S06 para 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_CheatingReligion"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term explained by Prabhupāda within segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710817_SB_1_1_2_LONDON_S06_ST_002",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "vaiṣṇave jāti-buddhiḥ",
+      "legacy_transliteration": null,
+      "base_form": "jāti-buddhi",
+      "english_gloss": "the (offensive) mentality of considering a Vaiṣṇava in terms of caste/birth",
+      "grammar_note": "From the Padma Purāṇa injunction quoted in the segment.",
+      "source_text_reference": "S06 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Vaishnava"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears within quoted Padma Purāṇa verse and is explained by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710817_SB_1_1_2_LONDON_S06_ST_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "arcā-avatāra",
+      "legacy_transliteration": null,
+      "base_form": "arcā-avatāra",
+      "english_gloss": "the Deity incarnation of the Lord (worshipable form)",
+      "grammar_note": "Referenced conceptually via the Deity/stone-statue teaching; term surfaced in prior segment context but is the technical concept underlying this segment's Deity teaching.",
+      "source_text_reference": "S06 para 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DeityWorship"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Concept clearly taught in segment; the exact term 'arcā-avatāra' is stated in prior segment, so tagged lower and reference-only here.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "710817_SB_1_1_2_LONDON_S06_ST_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "viṣvaksena",
+      "legacy_transliteration": null,
+      "base_form": "viṣvaksena",
+      "english_gloss": "Viṣvaksena, a name of the Supreme Lord; here 'viṣvaksena-kathā' = topics/messages about the Lord",
+      "grammar_note": "Appears in the quoted SB 1.2.8 verse.",
+      "source_text_reference": "S06 para 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SupremeLordKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Name occurs in verbatim quoted verse SB 1.2.8.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_CheatingReligion",
+      "label": "Cheating Religion (kaitava-dharma)",
+      "type": "domain_concept",
+      "aliases": [
+        "kaitava dharma",
+        "pretentious religion"
+      ],
+      "sanskrit_labels": [
+        "kaitava"
+      ],
+      "description": "Religion that does not teach or know God, having no service or dedication to God — condemned by SB 1.1.2 as cheating.",
+      "canonical_definition": "Any religious system which does not teach about God, does not know what God is, and contains no service or dedication to God.",
+      "definition_source_refs": [
+        "710817_SB_1_1_2_LONDON_S06_CL_006"
+      ],
+      "source_occurrence_refs": [
+        "710817_SB_1_1_2_LONDON_S06_IC_004",
+        "710817_SB_1_1_2_LONDON_S06_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "710817_SB_1_1_2_LONDON_S06_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_003",
+        "710817_SB_1_1_2_LONDON_S06_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaitavaDharma",
+        "Concept_PseudoReligion"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept explicitly defined in segment; canonical ID to be resolved by registry pass.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LoveOfGod",
+      "label": "Love of God (prema / result of religion)",
+      "type": "state",
+      "aliases": [
+        "love of Godhead",
+        "lover of God"
+      ],
+      "sanskrit_labels": [
+        "prema"
+      ],
+      "description": "The actual developed love for God, identified as the true result and test of any genuine religion.",
+      "canonical_definition": "The result of properly executed religion: becoming an actual lover of God.",
+      "definition_source_refs": [
+        "710817_SB_1_1_2_LONDON_S06_CL_010"
+      ],
+      "source_occurrence_refs": [
+        "710817_SB_1_1_2_LONDON_S06_IC_007",
+        "710817_SB_1_1_2_LONDON_S06_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710817_SB_1_1_2_LONDON_S06_INS_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prema",
+        "Concept_LoveOfGodhead"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly presented as the goal/result of religion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DeityWorship",
+      "label": "Deity / Arcā-vigraha",
+      "type": "theological_entity",
+      "aliases": [
+        "arcā-vigraha",
+        "worshipable Deity",
+        "arcā-avatāra"
+      ],
+      "sanskrit_labels": [
+        "arcā-avatāra"
+      ],
+      "description": "The worshipable form of Kṛṣṇa; though made of stone, He is non-different from Kṛṣṇa and reciprocates according to the worshiper's heart.",
+      "canonical_definition": "The Deity form of the Lord, which is not material stone but Kṛṣṇa Himself present in a perceivable way for the conditioned worshiper.",
+      "definition_source_refs": [
+        "710817_SB_1_1_2_LONDON_S06_CL_004"
+      ],
+      "source_occurrence_refs": [
+        "710817_SB_1_1_2_LONDON_S06_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "710817_SB_1_1_2_LONDON_S06_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhakti Science",
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ArcaVigraha",
+        "Concept_ArcaAvatara"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Deity-tattva is highly sensitive; teaching explicit but requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vaishnava",
+      "label": "Vaiṣṇava",
+      "type": "person",
+      "aliases": [
+        "initiated devotee"
+      ],
+      "sanskrit_labels": [
+        "vaiṣṇava"
+      ],
+      "description": "A devotee of Viṣṇu/Kṛṣṇa; once properly initiated and discharging duties, not to be judged by material caste or birth.",
+      "canonical_definition": "An initiated devotee of the Lord who transcends material caste and creed designations.",
+      "definition_source_refs": [
+        "710817_SB_1_1_2_LONDON_S06_CL_002"
+      ],
+      "source_occurrence_refs": [
+        "710817_SB_1_1_2_LONDON_S06_IC_001",
+        "710817_SB_1_1_2_LONDON_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "710817_SB_1_1_2_LONDON_S06_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710817_SB_1_1_2_LONDON_S06_INS_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vaisnava",
+        "Concept_Devotee"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualMaster",
+      "label": "Spiritual Master (guru)",
+      "type": "person",
+      "aliases": [
+        "guru"
+      ],
+      "sanskrit_labels": [
+        "guru"
+      ],
+      "description": "The spiritual master, who is not to be counted among ordinary human beings.",
+      "canonical_definition": "The bona fide spiritual master, transcendental to ordinary human status.",
+      "definition_source_refs": [
+        "710817_SB_1_1_2_LONDON_S06_CL_003"
+      ],
+      "source_occurrence_refs": [
+        "710817_SB_1_1_2_LONDON_S06_IC_001",
+        "710817_SB_1_1_2_LONDON_S06_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710817_SB_1_1_2_LONDON_S06_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Guru",
+        "Concept_SpiritualMaster"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru-tattva sensitive; teaching explicit but requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMantra",
+      "label": "Hare Kṛṣṇa Mantra (chanting)",
+      "type": "practice",
+      "aliases": [
+        "chanting Hare Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "hare kṛṣṇa mahā-mantra"
+      ],
+      "description": "The chanting of the Hare Kṛṣṇa mantra, by which the heart is softened so one can commune with Kṛṣṇa in the Deity.",
+      "canonical_definition": "The prescribed chanting that softens the heart and enables direct reciprocation with the Lord.",
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "710817_SB_1_1_2_LONDON_S06_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMahaMantra",
+        "Concept_Kirtana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Practice mentioned as means of softening heart.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLordKrishna",
+      "label": "Kṛṣṇa (Supreme Lord)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Bhagavān",
+        "Viṣvaksena"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, always present in the Deity and the object of love that is the goal of religion.",
+      "canonical_definition": "The Supreme Lord Kṛṣṇa, God Himself.",
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "710817_SB_1_1_2_LONDON_S06_IC_003",
+        "710817_SB_1_1_2_LONDON_S06_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "710817_SB_1_1_2_LONDON_S06_ST_004"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva sensitive; referenced throughout segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Dharma",
+      "label": "Dharma / Religion",
+      "type": "domain_concept",
+      "aliases": [
+        "religion",
+        "religious principle"
+      ],
+      "sanskrit_labels": [
+        "dharma"
+      ],
+      "description": "Real religion, requiring knowledge of God, self, one's relationship with God, God's laws, and how to act.",
+      "canonical_definition": "Genuine religion, defined by knowing God, the self, their relationship, God's laws, and prescribed action — its result being love of God.",
+      "definition_source_refs": [
+        "710817_SB_1_1_2_LONDON_S06_CL_008"
+      ],
+      "source_occurrence_refs": [
+        "710817_SB_1_1_2_LONDON_S06_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "710817_SB_1_1_2_LONDON_S06_INS_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Epistemology",
+        "Theology / Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Dharma",
+        "Concept_Religion"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly defined in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VrindavanaDasaThakura",
+      "label": "Vṛndāvana dāsa Ṭhākura",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "vṛndāvana dāsa ṭhākura"
+      ],
+      "description": "Gauḍīya Vaiṣṇava ācārya and author (of Caitanya-bhāgavata) whose Bengali couplet criticizing worldly pseudo-religion Prabhupāda quotes.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "710817_SB_1_1_2_LONDON_S06_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VrindavanaDasaThakura"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named ācārya quoted in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_India",
+      "label": "India",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Referenced as the place where many so-called brāhmaṇas judge Vaiṣṇavas by birth.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "710817_SB_1_1_2_LONDON_S06_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_India"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named in segment as illustrative context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The śāstra names it an offense to think the Deity is made of stone, the spiritual master an ordinary man, and a Vaiṣṇava a member of some caste/creed.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "Śāstra (Padma Purāṇa) declares it offensive to regard the Deity as stone, the spiritual master as an ordinary man, and a Vaiṣṇava according to caste or birth.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 1",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted śāstra; guru/Deity-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When one has taken the Vaiṣṇava initiation and properly discharging duties, he should not be considered belonging to such caste.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "A properly initiated Vaiṣṇava discharging his duties is not to be regarded as belonging to a material caste.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 2",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "A spiritual master should not be counted amongst ordinary human beings.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "The spiritual master must not be counted among ordinary human beings.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 2",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit guru-tattva teaching; sensitive, senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This Deity, although we know that we have made it from stone, He's not stone... Kṛṣṇa is always present.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "The Deity, though made of stone, is not stone but Kṛṣṇa Himself, who is always present.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 2",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit Deity-tattva teaching; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is stone to the stone-hearted... But if one is soften-hearted by chanting Hare Kṛṣṇa mantra, then he'll talk with Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "The Deity appears as mere stone to the stone-hearted, but reciprocates and speaks with one whose heart is softened by chanting the Hare Kṛṣṇa mantra.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 2",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching; Deity-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Any religion which does not teach about God, which does not know what is God, that is cheating religion.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "Any religion that does not teach about God or know what God is, is cheating religion (the meaning of dharmaḥ projjhita-kaitavaḥ in SB 1.1.2).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 3",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct exposition of class verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_007",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In the name of religion, the Bhāgavata says, they're all cheating (Vṛndāvana dāsa Ṭhākura's couplet).",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "Vṛndāvana dāsa Ṭhākura states that whatever passes under the name of religion throughout the world is, per the Bhāgavata, all cheating.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 3",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Preaching and Mission Layer",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted ācārya couplet; transcription of Bengali imperfect.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Religion means one must know what is God, what I am, what is my relationship with God, what are the laws of God, how I am to act.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "Real religion requires knowing God, the self, one's relationship with God, God's laws, and how one is to act.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 4",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Dharma and Duty",
+        "Theology / Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly defined.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Simply stamping myself with some rubber stamp, 'I belong to this religion,' that will not help. That is cheating. You are cheating yourself.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "Merely labeling oneself as belonging to a religion, without real knowledge, does not help and is self-cheating.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 4",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The result of religion is you will love God. If you have become actually lover of God, then your religion—whatever you profess—that is perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "The true result of religion is love of God; whatever religion one professes, if it produces an actual lover of God, it is perfect.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 5",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central siddhanta conclusion directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "710817_SB_1_1_2_LONDON_S06_CL_011",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "sa",
+      "original_claim_text_or_pointer": "dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ notpādayed yadi ratiṁ śrama eva hi kevalam",
+      "english_rendering_for_retrieval": "Duties (dharma) executed by men, if they do not produce attraction for the messages of the Lord (Viṣvaksena), are only useless labor.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "claim_text": "SB 1.2.8: religious duties that fail to awaken attraction for the topics of the Lord are merely useless labor — the Bhāgavatam's verdict cited by Prabhupāda.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 para 6",
+      "basis_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_008"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim; reference SB 1.2.8.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit quotation with citation marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_002",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Padma Purāṇa verse supports the claim about the three offenses.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly states the guru claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_004",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly states the Deity claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_005",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.1.2 explicitly quoted (dharmaḥ projjhita-kaitavaḥ).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_006",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhakti Science",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.1.2 (a Prabhupāda-commented scripture) supports the cheating-religion claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source SB 1.1.2 is Prabhupāda-commented; quoting context is the lecture (P0B).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_007",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_003",
+      "target_node_type": "AcharyaWork",
+      "source_text_reference": "S06 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Vṛndāvana dāsa Ṭhākura couplet explicitly quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_008",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_003",
+      "source_node_type": "AcharyaWork",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Ācārya couplet reinforces the cheating-religion claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_009",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Dharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda defines real religion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_010",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "Concept_Dharma",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_LoveOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Religion's result is love of God, per segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_011",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.2.8 quoted verbatim as Bhāgavatam verdict.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_012",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.2.8 supports the claim that love of God is the result/test of religion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source SB 1.2.8 is Prabhupāda-commented (P0A); quoting context is the lecture (P0B).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_013",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S06 whole segment",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "710817_SB_1_1_2_LONDON_S06_REL_014",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "source_node_id": "710817_SB_1_1_2_LONDON_S06_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "710817_SB_1_1_2_LONDON_S06_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "710817_SB_1_1_2_LONDON_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states heart-softening/reciprocation teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "710817_SB_1_1_2_LONDON_S06_EV_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S06 para 1-2",
+      "canonical_source_reference": "SB 1.1.2 Lecture, London, 1971-08-17, Segment 6",
+      "raw_text_pointer": "arcye śilā-dhīr guruṣu nara-matir vaiṣṇave jāti-buddhiḥ... A spiritual master should not be counted amongst ordinary human beings.",
+      "short_evidence_phrase": "arcye śilā-dhīr guruṣu nara-matiḥ",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's own words explaining the Padma Purāṇa injunction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710817_SB_1_1_2_LONDON_S06_EV_002",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S06 para 2",
+      "canonical_source_reference": "SB 1.1.2 Lecture, London, 1971-08-17, Segment 6",
+      "raw_text_pointer": "this Deity, although we know that we have made it from stone, He's not stone. He is stone to the stone-hearted... if one is soften-hearted by chanting Hare Kṛṣṇa mantra, then he'll talk with Kṛṣṇa.",
+      "short_evidence_phrase": "He is stone to the stone-hearted",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct teaching on Deity reciprocation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710817_SB_1_1_2_LONDON_S06_EV_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S06 para 3-4",
+      "canonical_source_reference": "SB 1.1.2 Lecture, London, 1971-08-17, Segment 6",
+      "raw_text_pointer": "Any religion which does not teach about God, which does not know what is God, that is cheating religion. Dharmaḥ projjhita-kaitavo 'tra.",
+      "short_evidence_phrase": "that is cheating religion",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct exposition of the class verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710817_SB_1_1_2_LONDON_S06_EV_004",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 para 3",
+      "canonical_source_reference": "Vṛndāvana dāsa Ṭhākura couplet (quoted in lecture)",
+      "raw_text_pointer": "pṛthivīte yāhā kichu dharma-nāme cale / bhagavat prahe tāhāṅ paripūrṇa chale",
+      "short_evidence_phrase": "pṛthivīte yāhā kichu dharma-nāme cale",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Ācārya couplet quoted; Bengali transcription imperfect.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710817_SB_1_1_2_LONDON_S06_EV_005",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S06 para 5",
+      "canonical_source_reference": "SB 1.1.2 Lecture, London, 1971-08-17, Segment 6",
+      "raw_text_pointer": "The result of religion is you will love God. If you have become actually lover of God, then your religion—it doesn't matter whatever religion you profess—that is perfect.",
+      "short_evidence_phrase": "The result of religion is you will love God",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Central siddhanta conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "710817_SB_1_1_2_LONDON_S06_EV_006",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 para 6",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.2.8 (quoted in lecture)",
+      "raw_text_pointer": "dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ notpādayed yadi ratiṁ śrama eva hi kevalam",
+      "short_evidence_phrase": "śrama eva hi kevalam",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim quotation of SB 1.2.8, a Prabhupāda-commented scripture.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Padma Purāṇa",
+      "source_reference": "Padma Purāṇa, Brahma Khaṇḍa 25.15-18",
+      "citation_text_or_pointer": "S06 para 1",
+      "quoted_text_as_appears": "arcye śilā-dhīr guruṣu nara-matir vaiṣṇave jāti-buddhiḥ",
+      "quoted_text_iast": "arcye śilā-dhīr guruṣu nara-matir vaiṣṇave jāti-buddhiḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "To think of the Deity as stone, of the guru as an ordinary man, and of a Vaiṣṇava as belonging to a caste (are offenses).",
+      "citation_marker_text": "[Padma Purāṇa, Brahma Khaṇḍa 25.15-18]",
+      "appears_in_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710817_SB_1_1_2_LONDON_S06_T001",
+        "710817_SB_1_1_2_LONDON_S06_IC_001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_DeityWorship",
+        "Concept_SpiritualMaster",
+        "Concept_Vaishnava"
+      ],
+      "normalized_reference_candidate": "PADMA_PURANA_BRAHMA_KHANDA_25_15_18",
+      "quoted_source_work_type": "purana",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "arcye śilā-dhīr",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Padma Purāṇa",
+      "canonical_passage_candidate_id": "PADMA_PURANA_BRAHMA_KHANDA_25_15_18",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly quoted with reference; classic Padma Purāṇa injunction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_002",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.1.2",
+      "citation_text_or_pointer": "S06 para 3",
+      "quoted_text_as_appears": "Dharmaḥ projjhita-kaitavo 'tra",
+      "quoted_text_iast": "dharmaḥ projjhita-kaitavo 'tra",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Completely rejecting all religious activities which are materially motivated (this Bhāgavata Purāṇa propounds...)",
+      "citation_marker_text": "SB 1.1.2",
+      "appears_in_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710817_SB_1_1_2_LONDON_S06_T001",
+        "710817_SB_1_1_2_LONDON_S06_IC_004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_CheatingReligion"
+      ],
+      "normalized_reference_candidate": "SB_1_1_2",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (translation/purport by Śrīla Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dharmaḥ projjhita-kaitavo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_1_2",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_1_2_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_1_2_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The class verse itself, quoted again in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Vṛndāvana dāsa Ṭhākura (couplet)",
+      "source_reference": "Vṛndāvana dāsa Ṭhākura — Bengali couplet (likely Caitanya-bhāgavata)",
+      "citation_text_or_pointer": "S06 para 3",
+      "quoted_text_as_appears": "pṛthivīte yāhā kichu dharma-nāme cale\nbhagavat prahe tāhāṅ paripūrṇa chale",
+      "quoted_text_iast": "pṛthivīte yāhā kichu dharma-nāme cale bhāgavata prahe tāhāṅ paripūrṇa chala",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Whatever passes as religion throughout the world, the Bhāgavata declares it to be complete cheating.",
+      "citation_marker_text": "the Vṛndāvana dāsa Ṭhākura has said",
+      "appears_in_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710817_SB_1_1_2_LONDON_S06_T001",
+        "710817_SB_1_1_2_LONDON_S06_IC_005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_007",
+        "710817_SB_1_1_2_LONDON_S06_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_CheatingReligion",
+        "Concept_VrindavanaDasaThakura"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "acarya_work",
+      "quoted_source_category": "acarya_work",
+      "quoted_source_author_name": "Vṛndāvana dāsa Ṭhākura",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Bengali payar couplet",
+      "quoted_source_opening_words": "pṛthivīte yāhā kichu",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Caitanya-bhāgavata (attribution to be verified)",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 para 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Ācārya couplet attributed to Vṛndāvana dāsa Ṭhākura by Prabhupāda; exact Bengali transcription imperfect ('bhagavat prahe'/'chale') and precise source passage needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S2",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_004",
+      "applies_to_verse_ids": [
+        "SB_1_2_8"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.2.8",
+      "citation_text_or_pointer": "S06 para 6",
+      "quoted_text_as_appears": "dharmaḥ svanuṣṭhitaḥ puṁsāṁ\nviṣvaksena-kathāsu yaḥ\nnotpādayed yadi ratiṁ\nśrama eva hi kevalam",
+      "quoted_text_iast": "dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ notpādayed yadi ratiṁ śrama eva hi kevalam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The occupational activities a man performs according to his own position are only so much useless labor if they do not provoke attraction for the message of the Personality of Godhead.",
+      "citation_marker_text": "That is the verdict of Śrīmad-Bhāgavatam.",
+      "appears_in_paragraph_id": "710817_SB_1_1_2_LONDON_S06_P006",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "710817_SB_1_1_2_LONDON_S06_T001",
+        "710817_SB_1_1_2_LONDON_S06_IC_008"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_010",
+        "710817_SB_1_1_2_LONDON_S06_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_LoveOfGod",
+        "Concept_Dharma"
+      ],
+      "normalized_reference_candidate": "SB_1_2_8",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (translation/purport by Śrīla Prabhupāda)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "dharmaḥ svanuṣṭhitaḥ puṁsāṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_2_8",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_2_8_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_2_8_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim; reference confirmed as SB 1.2.8 (topic of next segment).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "710817_SB_1_1_2_LONDON_S06_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Rubber stamp of religious label",
+      "source_domain": "Bureaucratic labeling / rubber stamp",
+      "target_domain": "Nominal religious affiliation without knowledge of God",
+      "analogy_summary": "Merely stamping oneself with a religious label, like an official rubber stamp, without knowing God, is compared to self-cheating — the stamp gives an appearance but no substance.",
+      "illustrates_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_CheatingReligion",
+        "Concept_Dharma"
+      ],
+      "source_text_reference": "S06 para 4",
+      "limitations": "The comparison illustrates the emptiness of nominal labeling; it does not describe any positive process, and should not be over-extended to say all institutional identification is worthless.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear rhetorical comparison drawn by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "710817_SB_1_1_2_LONDON_S06_ANALOGY_002",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Stone to the stone-hearted",
+      "source_domain": "Hardness/softness of a stone vs. a heart",
+      "target_domain": "Perception of Kṛṣṇa in the Deity according to one's inner state",
+      "analogy_summary": "The Deity remains 'stone' to the stone-hearted but becomes personally responsive to the soft-hearted devotee — the worshiper's own heart-condition determines whether the same Deity is experienced as inert stone or as Kṛṣṇa Himself.",
+      "illustrates_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_DeityWorship",
+        "Concept_HareKrishnaMantra"
+      ],
+      "source_text_reference": "S06 para 2",
+      "limitations": "It is not a mere subjective projection: the segment affirms Kṛṣṇa is actually always present in the Deity, so the analogy must not be read as saying the Deity's divinity is only in the worshiper's mind.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Rhetorical wordplay used to teach reciprocation; Deity-tattva sensitivity.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "710817_SB_1_1_2_LONDON_S06_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The Deity is merely stone",
+      "view_summary": "The view that the worshipable Deity is nothing more than an ordinary stone object.",
+      "who_or_what_holds_view": "The stone-hearted / those who regard the arcā-vigraha materially",
+      "refuted_by_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_004",
+        "710817_SB_1_1_2_LONDON_S06_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_004"
+      ],
+      "source_text_reference": "S06 para 1-2",
+      "refutation_reason": "The śāstra names it an offense (arcye śilā-dhīḥ); Kṛṣṇa is always present in the Deity and reciprocates with the soft-hearted devotee.",
+      "domain_tags": [
+        "Theology / Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly refuted in segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "710817_SB_1_1_2_LONDON_S06_REFUTEDVIEW_002",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "A Vaiṣṇava/spiritual master should be judged by caste, birth or ordinary human status",
+      "view_summary": "The view (e.g. of some so-called brāhmaṇas in India) that an initiated Vaiṣṇava belongs to a low caste by birth, or that the spiritual master is an ordinary man.",
+      "who_or_what_holds_view": "So-called brāhmaṇas who judge Vaiṣṇavas by birth; those with nara-mati toward the guru",
+      "refuted_by_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_002",
+        "710817_SB_1_1_2_LONDON_S06_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_002",
+        "710817_SB_1_1_2_LONDON_S06_CL_003"
+      ],
+      "source_text_reference": "S06 para 1-2",
+      "refutation_reason": "Padma Purāṇa lists guruṣu nara-matiḥ and vaiṣṇave jāti-buddhiḥ as offenses; an initiated Vaiṣṇava transcends caste and the guru is not an ordinary human being.",
+      "domain_tags": [
+        "Sociology",
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly refuted in segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "process_chains_empty_reason": "The target segment presents doctrinal definitions, refutations, and conclusions but no ordered/causal step-by-step process, transformation, or progression sequence.",
+  "instructions": [
+    {
+      "instruction_id": "710817_SB_1_1_2_LONDON_S06_INS_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not regard the Deity as mere stone, the spiritual master as an ordinary man, or a Vaiṣṇava according to caste/birth; these are śāstric offenses.",
+      "basis_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_001",
+        "710817_SB_1_1_2_LONDON_S06_CL_002",
+        "710817_SB_1_1_2_LONDON_S06_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_DeityWorship",
+        "Concept_SpiritualMaster",
+        "Concept_Vaishnava"
+      ],
+      "source_text_reference": "S06 para 1-2",
+      "application_domains": [
+        "devotee_training",
+        "guru_tattva",
+        "deity_worship",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Based on quoted śāstra and Prabhupāda's exposition; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710817_SB_1_1_2_LONDON_S06_INS_002",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "To truly practice religion, learn what God is, what you are, your relationship with God, God's laws, and how to act — do not settle for a mere religious label.",
+      "basis_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_008",
+        "710817_SB_1_1_2_LONDON_S06_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Dharma"
+      ],
+      "source_text_reference": "S06 para 4",
+      "application_domains": [
+        "study_material",
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated instruction on what real religion requires.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "710817_SB_1_1_2_LONDON_S06_INS_003",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "application",
+      "instruction": "Judge the success of your religious practice by whether it develops your love of God; if it develops love for nonsense things instead, the time is wasted.",
+      "basis_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_010",
+        "710817_SB_1_1_2_LONDON_S06_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_LoveOfGod",
+        "Concept_Dharma"
+      ],
+      "source_text_reference": "S06 para 5-6",
+      "application_domains": [
+        "spiritual_counseling",
+        "preaching_content",
+        "self_evaluation",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated evaluative application, backed by SB 1.2.8.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "710817_SB_1_1_2_LONDON_S06_STORY_001",
+      "applies_to_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "710817_SB_1_1_2_LONDON_S06"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "practical_case",
+      "story_or_event_type_note": "cultural/social observation used as example",
+      "title_or_short_label": "So-called brāhmaṇas in India rejecting European Vaiṣṇavas",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda notes that in India many so-called brāhmaṇas think Europeans come from low-grade families and cannot be accepted as brāhmaṇas — an attitude he identifies as the offense of vaiṣṇave jāti-buddhiḥ.",
+      "characters_or_persons": [
+        "so-called brāhmaṇas",
+        "European devotees"
+      ],
+      "places": [
+        "India"
+      ],
+      "time_context": "contemporary (1971)",
+      "source_text_reference": "S06 para 1",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Vaishnava",
+        "Concept_India"
+      ],
+      "related_verse_ids": [
+        "SB_1_1_2"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "710817_SB_1_1_2_LONDON_S06_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Illustrative social observation used by Prabhupāda to exemplify the caste-offense principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "A social example illustrating an offense; not itself a doctrinal definition.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhakti Science",
+    "Bhakti Science",
+    "Soteriology",
+    "Comparative Philosophy",
+    "Epistemology",
+    "Hermeneutics and Interpretation",
+    "Sādhana and Practice",
+    "Sociology",
+    "Ethics and Character",
+    "Dharma and Duty",
+    "Consciousness Studies",
+    "Scriptural Citation Layer",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "710817_SB_1_1_2_LONDON_S06_SF_001",
+      "topic": "Deity-tattva / arcā-vigraha (Deity is not stone; Kṛṣṇa always present)",
+      "related_node_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_004",
+        "710817_SB_1_1_2_LONDON_S06_CL_005",
+        "Concept_DeityWorship"
+      ],
+      "senior_review_required": true,
+      "note": "Sensitive Kṛṣṇa/Deity-tattva; ensure the reciprocation teaching is not reduced to subjective projection.",
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "710817_SB_1_1_2_LONDON_S06_SF_002",
+      "topic": "Guru-tattva (spiritual master not an ordinary human being)",
+      "related_node_ids": [
+        "710817_SB_1_1_2_LONDON_S06_CL_003",
+        "Concept_SpiritualMaster"
+      ],
+      "senior_review_required": true,
+      "note": "Sensitive guru-tattva statement; requires senior review before canonical use.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_id": "710817_SB_1_1_2_LONDON_S06_GAP_001",
+      "gap_type": "timestamp_missing",
+      "description": "No timestamps aligned (timestamp_status PENDING_ALIGNMENT); char offsets also null in input. Segment identity preserved via segment_id and paragraph ids.",
+      "severity": "low"
+    },
+    {
+      "gap_id": "710817_SB_1_1_2_LONDON_S06_GAP_002",
+      "gap_type": "quoted_text_transcription_uncertain",
+      "description": "The Bengali couplet ('bhagavat prahe tāhāṅ paripūrṇa chale') appears imperfectly transcribed and its exact ācārya-work source passage is unverified.",
+      "severity": "medium"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "SENSITIVE_TOPIC_PRESENT",
+      "issue": "Segment contains Deity-tattva and guru-tattva teachings requiring senior review.",
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "warning_type": "QUOTED_TEXT_TRANSCRIPTION_UNCERTAIN",
+      "issue": "Vṛndāvana dāsa Ṭhākura Bengali couplet transcription and precise source need verification.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 14,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 12,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "PASS",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Deity-tattva and guru-tattva sensitive content requires senior review; Bengali couplet transcription needs verification."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "710817_SB_1_1_2_LONDON_S06_XLINK_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "710817_SB_1_1_2_LONDON_S06_SCN_004",
+      "to_segment_id": "710817_SB_1_1_2_LONDON_S07",
+      "to_reference_hint": "SB 1.2.8 (dharmaḥ svanuṣṭhitaḥ puṁsāṁ) — recitation completed and expounded in S07",
+      "evidence_span_or_pointer": "S06 para 6 quotes SB 1.2.8; next segment (S07) opens with [SB 1.2.8] and elaborates it.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The verse quoted at the end of S06 is the subject continued at the start of S07 per lecture context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "710817_SB_1_1_2_LONDON_S06_XLINK_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "710817_SB_1_1_2_LONDON_S06_IC_003",
+      "to_segment_id": "710817_SB_1_1_2_LONDON_S05",
+      "to_reference_hint": "arcā-avatāra / Deity-as-stone teaching begun in S05 ('Therefore it is called arcā-avatāra')",
+      "evidence_span_or_pointer": "S06 opens 'Similarly...' continuing the Deity/stone-statue teaching that S05 established.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'Similarly' and Deity teaching in S06 directly continue S05's arcā-avatāra discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No novelty beyond the registered schema/domains; segment is standard doctrinal exposition, refutation, śāstra citation, and application, all representable by existing types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_710817_SB_1_1_2_LONDON_S06",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*) intentionally use global-registry naming per P0.5 and are marked merge_candidate; all segment-specific object IDs use the segment prefix 710817_SB_1_1_2_LONDON_S06_."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Guru is not an ordinary man / Deity is not stone",
+        "risk_type": "guru_tattva_and_deity_tattva_sensitivity",
+        "handling": "Retained as directly source-stated; flagged senior_review_required."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the guru and Deity statements exactly as Prabhupāda states them, with proper śāstric context (Padma Purāṇa), avoiding over-generalization.",
+    "notes": "All sensitive statements are directly source-grounded; none are AI inference."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the exact Bengali text and precise source of the Vṛndāvana dāsa Ṭhākura couplet.",
+      "Senior review of Deity-tattva and guru-tattva claims before canonical promotion."
+    ],
+    "minor_improvements": [
+      "Attach char offsets when timestamp/offset alignment becomes available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
