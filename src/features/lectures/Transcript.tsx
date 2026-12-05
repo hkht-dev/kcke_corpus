@@ -1,6 +1,6 @@
-import { Fragment, createContext, memo, useContext, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, createContext, memo, useContext, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Check, Link2, MessageCircle } from "lucide-react";
+import { Check, Link2, MessageCircle, MessageCircleQuestion } from "lucide-react";
 import { VerseRef } from "@/components/RichText";
 import { CITE_RE, citeToId, verseLabel } from "@/lib/refs";
 import { cn } from "@/lib/cn";
@@ -98,7 +98,7 @@ function BlockView({ b }: { b: Block }) {
     case "tr":
       return (
         <blockquote className="my-4 border-l-2 border-accent/50 pl-4 text-[0.94em] leading-[1.65] text-muted">
-          <div data-nofind className="mb-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">Translation</div>
+          <div data-nofind className="label mb-0.5">Translation</div>
           {b.text.split(/\n{2,}/).map((p, i) => <p key={i} className="!mb-2 last:!mb-0"><TalkInline text={p.replace(/\n/g, " ")} /></p>)}
         </blockquote>
       );
@@ -115,15 +115,18 @@ function BlockView({ b }: { b: Block }) {
   }
 }
 
+/** The name of a speaker as the page shows it (the transcripts write "Prabhupāda"). */
+export const voiceName = (v: Pick<Voice, "name" | "isP">) => (v.isP ? P_NAME : v.name);
+const P_NAME = "Śrīla Prabhupāda";
+
+/** A speaker's name as a chip. People are not collections, so the chip is grey; only Śrīla Prabhupāda's is the accent. */
 export function NameChip({ voice, href, className }: { voice: Voice; href?: string; className?: string }) {
   const chip = (
-    <span className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full px-2 py-0.5 font-sans text-[11px] font-semibold text-ink", className)}
-      style={{ background: `color-mix(in oklab, ${voice.hue} 16%, transparent)` }}>
-      <span className="size-1.5 shrink-0 rounded-full" style={{ background: voice.hue }} />
-      <span className="truncate">{voice.name}</span>
+    <span className={cn("inline-flex max-w-full items-center rounded-full px-2 py-0.5 font-sans text-xs font-medium", voice.isP ? "bg-accent-soft text-accent" : "bg-raised text-muted", className)}>
+      <span className="truncate">{voiceName(voice)}</span>
     </span>
   );
-  return href ? <Link to={href} title={`${voice.name} — letters and talks`} className="inline-flex max-w-full rounded-full hover:underline focus-visible:outline-2 focus-visible:outline-accent">{chip}</Link> : chip;
+  return href ? <Link to={href} title={`${voice.name} — letters and talks`} className="inline-flex max-w-full rounded-full underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-accent [&>span]:hover:text-ink">{chip}</Link> : chip;
 }
 
 const TurnView = memo(function TurnView({ turn, voice, showName, href, dim }: { turn: Turn; voice: Voice; showName: boolean; href?: string; dim: boolean }) {
@@ -131,16 +134,16 @@ const TurnView = memo(function TurnView({ turn, voice, showName, href, dim }: { 
   if (turn.isP) {
     return (
       <div className={cn("transition-opacity duration-300", dim && "opacity-30")}>
-        {showName && <div className="mb-1 mt-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Prabhupāda</div>}
+        {showName && <div className="mb-1 mt-5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-[11px]">{P_NAME}</div>}
         <div className="prose-reading text-ink [&>p:last-child]:mb-3">{blocks}</div>
       </div>
     );
   }
   return (
-    <div className={cn("ml-4 transition-opacity duration-300 sm:ml-10", showName ? "mt-4" : "mt-1.5", "mb-3", dim && "opacity-30")} style={{ "--sp": voice.hue } as CSSProperties}>
+    <div className={cn("ml-4 transition-opacity duration-300 sm:ml-10", showName ? "mt-4" : "mt-1.5", "mb-3", dim && "opacity-30")}>
       {showName && <div className="mb-1 pl-1"><NameChip voice={voice} href={href} /></div>}
-      <div className="w-fit max-w-full rounded-2xl rounded-tl-md border px-4 py-2.5 font-serif leading-[1.6] text-ink/90 [&_p]:mb-2 [&_p:last-child]:mb-0"
-        style={{ fontSize: "calc(1rem * var(--reading-scale, 1))", borderColor: "color-mix(in oklab, var(--sp) 30%, var(--line))", background: "color-mix(in oklab, var(--sp) 7%, var(--surface))" }}>
+      <div className="w-fit max-w-full rounded-2xl rounded-tl-md border border-line bg-raised/50 px-4 py-2.5 font-serif leading-[1.6] text-ink/90 [&_p]:mb-2 [&_p:last-child]:mb-0"
+        style={{ fontSize: "calc(1rem * var(--reading-scale, 1))" }}>
         {blocks}
       </div>
     </div>
@@ -167,7 +170,7 @@ export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices,
   const out: React.ReactNode[] = [];
   const flushHidden = (key: string) => {
     if (!hidden) return;
-    out.push(<div key={key} data-nofind className="my-2 ml-4 flex items-center gap-2 font-sans text-[11px] text-faint sm:ml-10"><MessageCircle className="size-3" />{hidden} {hidden === 1 ? "reply" : "replies"} from others hidden</div>);
+    out.push(<div key={key} data-nofind className="my-2 ml-4 flex items-center gap-2 font-sans text-xs text-faint sm:ml-10"><MessageCircle className="size-3" />{hidden} {hidden === 1 ? "reply" : "replies"} from others hidden</div>);
     hidden = 0;
   };
   for (const t of turns) {
@@ -185,14 +188,14 @@ export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices,
       className={cn("-mx-3 scroll-mt-32 rounded-3xl px-3 pb-2 transition-[background-color,box-shadow] duration-700 sm:-mx-5 sm:px-5", flash ? "bg-accent-soft/70 shadow-[0_0_0_1px_var(--accent)]" : "bg-transparent")}>
       <header data-nofind className="group flex flex-wrap items-center gap-x-3 gap-y-1 pb-3 pt-7 font-sans">
         <button type="button" onClick={copy} aria-label={`Copy link to segment ${n}`} title="Copy link to this segment"
-          className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-semibold tabular-nums tracking-wider text-muted hover:border-accent hover:text-accent">
+          className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-semibold tabular-nums tracking-wider text-muted hover:border-accent hover:text-accent">
           {copied ? <Check className="size-3" /> : <Link2 className="size-3" />}{copied ? "Copied" : anchor}
         </button>
         <span className="h-px min-w-6 flex-1 bg-line" />
         {refs.slice(0, 6).map((r) => <VerseRef key={r} id={r} className={VERSE_CHIP}>{verseLabel(r)}</VerseRef>)}
-        {refs.length > 6 && <span className="text-[11px] text-faint">+{refs.length - 6}</span>}
-        {seg.has_audience_qa && <span className="chip !border-convo/40 !text-ink"><span className="size-1.5 rounded-full bg-convo" />Q&amp;A</span>}
-        <span className="text-[11px] tabular-nums text-faint">{nf(seg.word_count)} words · {readTime(seg.word_count)}</span>
+        {refs.length > 6 && <span className="text-xs text-faint">+{refs.length - 6}</span>}
+        {seg.has_audience_qa && <span className="chip"><MessageCircleQuestion className="size-3" aria-hidden />Q&amp;A</span>}
+        <span className="text-xs tabular-nums text-faint">{nf(seg.word_count)} words · {readTime(seg.word_count)}</span>
       </header>
       {out}
     </section>

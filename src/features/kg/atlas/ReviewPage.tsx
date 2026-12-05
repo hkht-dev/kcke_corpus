@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Braces } from "lucide-react";
 import { BOOK_TITLES, fmtDate, to } from "@/lib/refs";
 import { useBooks } from "@/lib/data";
-import { Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { kgTo, kgUrl, useKgManifest, useKgReview } from "@/lib/kg";
 import { HBars, KIND, KIND_ORDER, KgPreparing, Section, human, isCode, labelOf, useSize } from "./shared";

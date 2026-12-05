@@ -7,7 +7,7 @@ import { ArrowUpRight, Braces, Orbit } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { BOOK_TITLES, fold, to, verseLabel } from "@/lib/refs";
 import { useBooks } from "@/lib/data";
-import { Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { Inline, VerseRef } from "@/components/RichText";
 import { KgNotice } from "@/features/kg/KgNotice";

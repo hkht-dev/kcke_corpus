@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Braces } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { fold, verseLabel } from "@/lib/refs";
-import { Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { VerseRef } from "@/components/RichText";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { kgTo, kgUrl, useCatalogIndex, useDomain, useKgManifest, type CatalogName, type KgKind } from "@/lib/kg";
