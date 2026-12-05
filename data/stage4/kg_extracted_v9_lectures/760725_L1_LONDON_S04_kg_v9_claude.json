@@ -1,0 +1,2351 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760725_L1_LONDON_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760725_L1_LONDON_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760725_L1_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760725_L1_LONDON_S04",
+    "lecture_id": "760725_L1_LONDON",
+    "title": "Conversation and Lecture at the House of Kṣīrodakaśāyī dāsa",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760725_L1_LONDON_S04",
+    "segment_index": 4,
+    "total_segments": 7,
+    "previous_segment_id": "760725_L1_LONDON_S03",
+    "next_segment_id": "760725_L1_LONDON_S05",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760725_L1_LONDON_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760725_L1_LONDON_S04>>>",
+    "lecture_topic_refs": [
+      "BG_13_3"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_based",
+    "lecture_basis_refs": [
+      "BG_13_3"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "mixed",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Mixed English and Hindi conversation; teaching portion in English; Sanskrit verse (BG 13.3) quoted within.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1976-07-25",
+    "place": "London",
+    "language": "mixed",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "760725_L1_LONDON_S04",
+    "canonical_source_reference": "Conversation and Lecture at the House of Kṣīrodakaśāyī dāsa, London, July 25 1976, Segment 4",
+    "raw_text_ref": "LECTURE_760725_L1_LONDON_S04",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760725_L1_LONDON",
+    "lecture_title": "Conversation and Lecture at the House of Kṣīrodakaśāyī dāsa",
+    "date_iso": "1976-07-25",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760725_L1_LONDON_S04",
+    "segment_index": 4,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Conversational portion about publishing a Hindi translation in Bhāgavata-darśana, prasādam and going to the Manor, followed by Prabhupāda reciting BG 13.3 (kṣetra-jñaṁ cāpi māṁ viddhi) and explaining kṣetrajña and the distinction between ātmā and Paramātmā.",
+    "verse_refs": [
+      "BG_13_3"
+    ],
+    "segment_discussed_refs": [
+      "BG_13_3"
+    ],
+    "target_segment_basis_type": "verse_quoted",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [
+      "BG_13_3"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "760725_L1_LONDON_S04_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "With a letter that \"Prabhupāda says like this, that you print in the Hindi edition of Bhāgavata-darśana so that everyone will see, and they will judge how it is done nicely.\"",
+        "source_text_reference": "760725_L1_LONDON_S04 turn T006",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760725_L1_LONDON_S04_T021",
+        "speaker": "Kṣīrodakaśāyī",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīla Prabhupāda, devotees are asking can you take prasāda and go to Manor? There's some press coming, but without you they're... Is it all right?",
+        "source_text_reference": "760725_L1_LONDON_S04 turn T021",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760725_L1_LONDON_S04_T038",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "kṣetra-jñaṁ cāpi māṁ viddhi... Kṛṣṇa has spoken about the kṣetrajña... the soul is the proprietor or worker within the body... the individual soul is situated in that particular body, but I am situated in every body, all-pervading... Sometimes they commit mistake that ātmā and Paramātmā, they are the same, but that is not the fact... That is the distinction between God and us.",
+        "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760725_L1_LONDON_S04",
+    "paragraphs": [
+      {
+        "paragraph_id": "760725_L1_LONDON_S04_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Conversational exchange about publishing the Hindi translation in Bhāgavata-darśana and Back to Godhead, and about prasādam / going to the Manor.",
+        "source_text_reference": "760725_L1_LONDON_S04 turns T001-T037",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "760725_L1_LONDON_S04_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Prabhupāda recites BG 13.3 and explains kṣetrajña, the body as field of activities, the soul as proprietor, and the distinction between ātmā and Paramātmā.",
+        "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760725_L1_LONDON_S04",
+      "node_type": "LectureSegment",
+      "label": "Lecture segment S04 (London, 1976-07-25)",
+      "work_id": "760725_L1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "parent_node_id": "760725_L1_LONDON",
+      "source_text_reference": "760725_L1_LONDON_S04",
+      "canonical_source_reference": "Conversation and Lecture at the House of Kṣīrodakaśāyī dāsa, London, July 25 1976, Segment 4",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760725_L1_LONDON_S04_T038",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (BG 13.3 / kṣetrajña)",
+      "work_id": "760725_L1_LONDON",
+      "chapter_id": null,
+      "verse_id": "BG_13_3",
+      "sequence_number": 38,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "parent_node_id": "LECTURE_760725_L1_LONDON_S04",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "canonical_source_reference": "London lecture, July 25 1976, S04 turn T038",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn containing the main doctrinal teaching of the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760725_L1_LONDON_S04_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (publishing instruction)",
+      "work_id": "760725_L1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "parent_node_id": "LECTURE_760725_L1_LONDON_S04",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T006",
+      "canonical_source_reference": "London lecture, July 25 1976, S04 turn T006",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn giving a contextual publishing instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760725_L1_LONDON_S04_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "whatever you have written, let it be published... print in the Hindi edition of Bhāgavata-darśana so that everyone will see, and they will judge how it is done nicely.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "parent_ref": "760725_L1_LONDON_S04_P001",
+      "parent_paragraph_id": "760725_L1_LONDON_S04_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Prabhupāda instructs Kṣīrodakaśāyī to publish his Hindi translation chapter by chapter in the Hindi edition of Bhāgavata-darśana so that everyone can see and judge how it is done.",
+      "source_text_reference": "760725_L1_LONDON_S04 turns T002-T020",
+      "summary": "Contextual publishing instruction about the Hindi translation.",
+      "answers_questions": [
+        "How should the Hindi translation be handled?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Media and Communication"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760725_L1_LONDON_S04_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical instruction but contextual/personal, not doctrinal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760725_L1_LONDON_S04_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṣetrajña means the knower of the body... So this body is kṣetra, the field of activities, and the soul is the proprietor or worker within the body. That is called kṣetrajña.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "parent_ref": "760725_L1_LONDON_S04_P002",
+      "parent_paragraph_id": "760725_L1_LONDON_S04_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Definition of kṣetrajña as the knower of the body; the body is the kṣetra (field of activities) and the soul is the proprietor/worker within the body.",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "summary": "Kṣetra = body/field; kṣetrajña = soul, the knower and proprietor of the body.",
+      "answers_questions": [
+        "What is kṣetrajña?",
+        "What is the relation of soul and body?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_001",
+        "LECTURE_760725_L1_LONDON_S04_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_760725_L1_LONDON_S04_REL_001",
+        "LECTURE_760725_L1_LONDON_S04_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated definition from Prabhupāda; sensitive jīva-tattva content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760725_L1_LONDON_S04_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "\"I know that this is my finger.\" I never say, \"I finger.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "parent_ref": "760725_L1_LONDON_S04_P002",
+      "parent_paragraph_id": "760725_L1_LONDON_S04_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Finger analogy: one says 'this is my finger', never 'I am finger', showing the self is the knower/proprietor distinct from the body.",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "summary": "Finger analogy illustrating the knower (kṣetrajña) distinct from the body (kṣetra).",
+      "answers_questions": [
+        "How do we know the self is distinct from the body?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_760725_L1_LONDON_S04_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear analogy directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760725_L1_LONDON_S04_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa says that \"I am also kṣetrajña.\" ... \"But the distinction is that the individual soul is situated in that particular body, but I am situated in every body, all-pervading.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "parent_ref": "760725_L1_LONDON_S04_P002",
+      "parent_paragraph_id": "760725_L1_LONDON_S04_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa is also kṣetrajña; the distinction is that the individual soul is situated in one particular body while Kṛṣṇa (Paramātmā) is situated in every body, all-pervading.",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "summary": "Individual soul is localized in one body; Kṛṣṇa as Paramātmā is in every body, all-pervading.",
+      "answers_questions": [
+        "What is the difference between the individual kṣetrajña and Kṛṣṇa as kṣetrajña?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_003",
+        "LECTURE_760725_L1_LONDON_S04_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760725_L1_LONDON_S04_REL_003",
+        "LECTURE_760725_L1_LONDON_S04_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda and grounded in the quoted verse; Kṛṣṇa-tattva / jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760725_L1_LONDON_S04_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Sometimes they commit mistake that ātmā and Paramātmā, they are the same, but that is not the fact. Here Kṛṣṇa explains very distinctly that \"I am also ātmā, but I am Paramātmā.\" That is the distinction between God and us.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "parent_ref": "760725_L1_LONDON_S04_P002",
+      "parent_paragraph_id": "760725_L1_LONDON_S04_P002",
+      "chunk_sequence_number": 5,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Refutation of the view that ātmā and Paramātmā are the same; Kṛṣṇa is also ātmā but He is Paramātmā — this is the distinction between God and the living entity.",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "summary": "Corrects the error of identifying ātmā with Paramātmā; establishes the eternal distinction between God and the jīva.",
+      "answers_questions": [
+        "Are ātmā and Paramātmā the same?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva",
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_760725_L1_LONDON_S04_REL_005",
+        "LECTURE_760725_L1_LONDON_S04_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit refutation directly stated; very sensitive jīva/Kṛṣṇa-tattva and Māyāvāda-adjacent content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760725_L1_LONDON_S04_ST_001",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣetra",
+      "legacy_transliteration": null,
+      "base_form": "kṣetra",
+      "english_gloss": "field of activities; the body",
+      "grammar_note": null,
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Kshetra"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760725_L1_LONDON_S04_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term glossed explicitly in the teaching.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760725_L1_LONDON_S04_ST_002",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣetrajña",
+      "legacy_transliteration": null,
+      "base_form": "kṣetrajña",
+      "english_gloss": "the knower of the field/body; the soul (and also Kṛṣṇa as Paramātmā)",
+      "grammar_note": null,
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Kshetrajna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760725_L1_LONDON_S04_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Central term defined explicitly in the teaching.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760725_L1_LONDON_S04_ST_003",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ātmā",
+      "legacy_transliteration": null,
+      "base_form": "ātmā",
+      "english_gloss": "the individual soul",
+      "grammar_note": null,
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_IndividualSoul"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760725_L1_LONDON_S04_ST_004"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used explicitly and contrasted with Paramātmā.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760725_L1_LONDON_S04_ST_004",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Paramātmā",
+      "legacy_transliteration": null,
+      "base_form": "paramātmā",
+      "english_gloss": "the Supersoul; Kṛṣṇa all-pervading in every body",
+      "grammar_note": null,
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Supersoul"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760725_L1_LONDON_S04_ST_003"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used explicitly and contrasted with ātmā.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Kshetra",
+      "label": "Kṣetra (field of activities / body)",
+      "type": "ontological_entity",
+      "aliases": [
+        "field of activities",
+        "the body",
+        "kshetra"
+      ],
+      "sanskrit_labels": [
+        "kṣetra"
+      ],
+      "description": "The material body, described as the field of activities in which the soul acts.",
+      "canonical_definition": "The body is the kṣetra, the field of activities.",
+      "definition_source_refs": [
+        "760725_L1_LONDON_S04 turn T038"
+      ],
+      "source_occurrence_refs": [
+        "760725_L1_LONDON_S04 turn T038"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760725_L1_LONDON_S04_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kshetra",
+        "Concept_Body",
+        "Concept_FieldOfActivities"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly defined; canonical ID to be resolved by registry pass.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kshetrajna",
+      "label": "Kṣetrajña (knower of the body)",
+      "type": "ontological_entity",
+      "aliases": [
+        "knower of the body",
+        "kshetrajna",
+        "proprietor of the body"
+      ],
+      "sanskrit_labels": [
+        "kṣetrajña"
+      ],
+      "description": "The knower of the field/body; the soul is the proprietor and worker within the body, and Kṛṣṇa is also kṣetrajña in every body.",
+      "canonical_definition": "Kṣetrajña means the knower of the body; the soul is the proprietor or worker within the body.",
+      "definition_source_refs": [
+        "760725_L1_LONDON_S04 turn T038"
+      ],
+      "source_occurrence_refs": [
+        "760725_L1_LONDON_S04 turn T038"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760725_L1_LONDON_S04_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kshetrajna",
+        "Concept_KnowerOfTheField"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central term defined explicitly; sensitive jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual soul (ātmā / jīva)",
+      "type": "theological_entity",
+      "aliases": [
+        "ātmā",
+        "jīva",
+        "individual soul",
+        "the soul"
+      ],
+      "sanskrit_labels": [
+        "ātmā",
+        "jīva"
+      ],
+      "description": "The individual living entity, the knower situated within one particular body, distinct from the Supersoul.",
+      "canonical_definition": "The individual soul is the kṣetrajña situated in that particular body.",
+      "definition_source_refs": [
+        "760725_L1_LONDON_S04 turn T038"
+      ],
+      "source_occurrence_refs": [
+        "760725_L1_LONDON_S04 turn T038"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760725_L1_LONDON_S04_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly distinguished from Paramātmā; sensitive jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Supersoul",
+      "label": "Supersoul (Paramātmā)",
+      "type": "theological_entity",
+      "aliases": [
+        "Paramātmā",
+        "Supersoul",
+        "all-pervading soul"
+      ],
+      "sanskrit_labels": [
+        "Paramātmā"
+      ],
+      "description": "The Supersoul, Kṛṣṇa situated in every body and all-pervading, distinct from the localized individual soul.",
+      "canonical_definition": "Paramātmā is the kṣetrajña situated in every body, all-pervading; Kṛṣṇa is Paramātmā.",
+      "definition_source_refs": [
+        "760725_L1_LONDON_S04 turn T038"
+      ],
+      "source_occurrence_refs": [
+        "760725_L1_LONDON_S04 turn T038"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760725_L1_LONDON_S04_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_004",
+        "LECTURE_760725_L1_LONDON_S04_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Supersoul",
+        "Concept_Paramatma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined and distinguished from the individual soul; sensitive tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLord_Krishna",
+      "label": "Kṛṣṇa, the Supreme Personality of Godhead",
+      "type": "person",
+      "aliases": [
+        "Kṛṣṇa",
+        "God",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "Kṛṣṇa, who in BG 13.3 declares Himself also to be kṣetrajña, identified as Paramātmā all-pervading in every body — the distinction between God and the living entity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760725_L1_LONDON_S04 turn T038"
+      ],
+      "source_occurrence_refs": [
+        "760725_L1_LONDON_S04 turn T038"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760725_L1_LONDON_S04_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord_Krishna",
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa named explicitly as the supreme kṣetrajña / Paramātmā; sensitive Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760725_L1_LONDON_S04_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṣetrajña means the knower of the body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "claim_text": "Kṣetrajña means the knower of the body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "basis_chunk_ids": [
+        "LECTURE_760725_L1_LONDON_S04_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definitional statement from Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760725_L1_LONDON_S04_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So this body is kṣetra, the field of activities, and the soul is the proprietor or worker within the body. That is called kṣetrajña.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "claim_text": "The body is the field of activities (kṣetra) and the soul is the proprietor or worker within the body (kṣetrajña).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "basis_chunk_ids": [
+        "LECTURE_760725_L1_LONDON_S04_IC_002",
+        "LECTURE_760725_L1_LONDON_S04_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct ontological statement, reinforced by the finger analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760725_L1_LONDON_S04_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa says that \"I am also kṣetrajña. I am also one of the knower of the body.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "claim_text": "Kṛṣṇa is also kṣetrajña, the knower of the body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "basis_chunk_ids": [
+        "LECTURE_760725_L1_LONDON_S04_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly grounded in the quoted verse (kṣetra-jñaṁ cāpi māṁ viddhi); sensitive Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760725_L1_LONDON_S04_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the individual soul is situated in that particular body, but I am situated in every body, all-pervading.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "claim_text": "The individual soul is situated in one particular body, whereas Kṛṣṇa (Paramātmā) is situated in every body and is all-pervading.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "basis_chunk_ids": [
+        "LECTURE_760725_L1_LONDON_S04_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement distinguishing localized soul from all-pervading Paramātmā; grounded in verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760725_L1_LONDON_S04_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Sometimes they commit mistake that ātmā and Paramātmā, they are the same, but that is not the fact... \"I am also ātmā, but I am Paramātmā.\" That is the distinction between God and us.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "claim_text": "ātmā and Paramātmā are not the same; Kṛṣṇa is also ātmā but He is Paramātmā, which is the eternal distinction between God and the individual living entity.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "basis_chunk_ids": [
+        "LECTURE_760725_L1_LONDON_S04_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit refutation of the identity of ātmā and Paramātmā; core personalist siddhānta, highly sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_015",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_T038",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_001",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04_T038",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly states this definition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_002",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04_T038",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly states this ontological claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_003",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04_T038",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly states that Kṛṣṇa is also kṣetrajña.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_004",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04_T038",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly states the localized-vs-all-pervading distinction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_005",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04_T038",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly states the refutation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_006",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Claim explicitly refutes the identity of ātmā and Paramātmā.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_009",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04_T038",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse BG 13.3 explicitly recited in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_007",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "The verse 'kṣetra-jñaṁ cāpi māṁ viddhi' directly supports that Kṛṣṇa is also kṣetrajña.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority is P0A (Prabhupāda-commented BG); quoting-context is P0B.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_008",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "'sarva-kṣetreṣu' supports Kṛṣṇa being kṣetrajña in every body, distinct from localized soul.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_010",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "LECTURE_760725_L1_LONDON_S04_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Finger analogy explicitly illustrates the knower/proprietor distinct from the body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_011",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Supersoul",
+      "target_node_type": "Concept",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly distinguishes ātmā from Paramātmā.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_012",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "Concept_Kshetra",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Kshetrajna",
+      "target_node_type": "Concept",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Body (field) and soul (knower of the field) are explicitly distinguished.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_013",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "Concept_Kshetrajna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_760725_L1_LONDON_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The concept of kṣetrajña is defined by the stated definition claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760725_L1_LONDON_S04_REL_014",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "source_node_id": "Concept_SupremeLord_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Supersoul",
+      "target_node_type": "Concept",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760725_L1_LONDON_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states Kṛṣṇa is Paramātmā, all-pervading in every body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760725_L1_LONDON_S04_EV_001",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "canonical_source_reference": "London lecture, July 25 1976, S04 turn T038",
+      "raw_text_pointer": "Kṣetrajña means the knower of the body... the soul is the proprietor or worker within the body.",
+      "short_evidence_phrase": "the soul is the proprietor or worker within the body",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from Prabhupāda's teaching turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760725_L1_LONDON_S04_EV_002",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038 (BG 13.3)",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 13.3",
+      "raw_text_pointer": "kṣetra-jñaṁ cāpi māṁ viddhi sarva-kṣetreṣu bhārata / kṣetra-kṣetrajñayor jñānaṁ yat taj jñānaṁ mataṁ mama",
+      "short_evidence_phrase": "kṣetra-jñaṁ cāpi māṁ viddhi sarva-kṣetreṣu bhārata",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "BG 13.3 verse recited verbatim and used as the basis for the teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760725_L1_LONDON_S04_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 13.3",
+      "citation_text_or_pointer": "kṣetra-jñaṁ cāpi māṁ viddhi sarva-kṣetreṣu bhārata / kṣetra-kṣetrajñayor jñānaṁ yat taj jñānaṁ mataṁ mama",
+      "quoted_text_as_appears": "kṣetra-jñaṁ cāpi māṁ viddhi\nsarva-kṣetreṣu bhārata\nkṣetra-kṣetrajñayor jñānaṁ\nyat taj jñānaṁ mataṁ mama",
+      "quoted_text_iast": "kṣetra-jñaṁ cāpi māṁ viddhi sarva-kṣetreṣu bhārata kṣetra-kṣetrajñayor jñānaṁ yat taj jñānaṁ mataṁ mama",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 13.3",
+      "appears_in_paragraph_id": "760725_L1_LONDON_S04_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760725_L1_LONDON_S04_T038"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_003",
+        "LECTURE_760725_L1_LONDON_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Kshetrajna",
+        "Concept_Supersoul",
+        "Concept_SupremeLord_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_13_3",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); translation and purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kṣetra-jñaṁ cāpi māṁ viddhi",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_3",
+      "linked_prabhupada_translation_node_candidate_id": "BG_13_3_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_13_3_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_13_3"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with explicit citation marker Bg. 13.3.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_760725_L1_LONDON_S04_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Finger analogy ('my finger', not 'I finger')",
+      "source_domain": "ordinary bodily self-reference (the finger)",
+      "target_domain": "the soul as knower/proprietor distinct from the body",
+      "analogy_summary": "One says 'this is my finger', never 'I am finger', showing that the self (kṣetrajña) is the proprietor and knower of the body, distinct from the bodily part itself.",
+      "illustrates_claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Kshetrajna",
+        "Concept_Kshetra",
+        "Concept_IndividualSoul"
+      ],
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "limitations": "An ordinary body-part possession illustrates proprietorship but does not convey the full ontological nature of the soul or the Supersoul's all-pervasiveness.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly stated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760725_L1_LONDON_S04_RV_001",
+      "applies_to_verse_ids": [
+        "BG_13_3"
+      ],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "ātmā and Paramātmā are the same",
+      "view_summary": "The view that the individual soul (ātmā) and the Supersoul (Paramātmā) are identical / non-different.",
+      "who_or_what_holds_view": "Unspecified 'they' who commit this mistake (impersonalist / monist tendency).",
+      "refuted_by_claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_004",
+        "LECTURE_760725_L1_LONDON_S04_CL_005"
+      ],
+      "source_text_reference": "760725_L1_LONDON_S04 turn T038",
+      "refutation_reason": "BG 13.3 distinctly shows Kṛṣṇa as kṣetrajña in every body (Paramātmā), while the individual soul is situated in one particular body; this is the eternal distinction between God and the living entity.",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jīva-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly marked as a mistake and corrected by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760725_L1_LONDON_S04_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "application",
+      "instruction": "Publish the completed Hindi translation chapter by chapter in the Hindi edition of Bhāgavata-darśana (and Back to Godhead), sent to India with a covering letter, so that everyone can see and judge the work.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [],
+      "source_text_reference": "760725_L1_LONDON_S04 turns T002-T020",
+      "application_domains": [
+        "publishing",
+        "preaching",
+        "media"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear contextual/personal publishing instruction; not a universal doctrinal directive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Ontology",
+    "Jīva-tattva",
+    "Theology / Bhagavat-tattva",
+    "Philology and Sanskrit Semantics",
+    "Comparative Philosophy",
+    "Preaching and Mission Layer",
+    "Media and Communication"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_760725_L1_LONDON_S04_SVF_001",
+      "topic": "jiva-tattva / Krishna-tattva distinction (ātmā vs Paramātmā)",
+      "related_node_ids": [
+        "LECTURE_760725_L1_LONDON_S04_CL_004",
+        "LECTURE_760725_L1_LONDON_S04_CL_005",
+        "LECTURE_760725_L1_LONDON_S04_RV_001",
+        "Concept_IndividualSoul",
+        "Concept_Supersoul"
+      ],
+      "reason": "Core personalist siddhānta distinguishing the individual soul from the Supersoul and refuting their identity; requires senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal sequence or stage-by-stage process is present in this target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrated story, incident, līlā, or anecdote appears in the target segment; the finger comparison is modeled as an analogy, not a story.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not available in the input manifest; timestamp_status PENDING_ALIGNMENT with turn-level references preserved.",
+      "impact": "low",
+      "action_required": "later timestamp alignment"
+    },
+    {
+      "gap_type": "hindi_content",
+      "layer_or_field": "speaker_turns (Hindi portions)",
+      "description": "Several turns are marked only '[Hindi]' / '[Hindi explaining]' with no transcribed content, so no claims could be extracted from them.",
+      "impact": "medium",
+      "action_required": "obtain Hindi transcription for complete extraction"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment teaches jīva-tattva / Kṛṣṇa-tattva (ātmā vs Paramātmā distinction) and refutes their identity; senior review advised on CL_004, CL_005, RV_001 and related concepts.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "process_chains and stories_or_events are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "OTHER",
+      "detail": "Multiple turns transcribed only as '[Hindi]' without content; those turns yielded no extractable claims (language barrier / untranscribed).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Prabhupāda's teaching continues into S05 (Brahman / Para-brahman, īśvara / Parameśvara); a cross-segment continuity candidate is recorded.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 8,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "WARNING",
+    "multilingual_handling_status": "WARNING",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Untranscribed Hindi turns limit full extraction; sensitive jīva/Kṛṣṇa-tattva content requires senior review before canonical import."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760725_L1_LONDON_S04_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760725_L1_LONDON_S04_T007",
+      "question_text_or_pointer": "Should I make this? (Harikeśa, re the covering letter for publishing)",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760725_L1_LONDON_S04_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "760725_L1_LONDON_S04 turn T007",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit logistical question answered immediately.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760725_L1_LONDON_S04_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760725_L1_LONDON_S04_T021",
+      "question_text_or_pointer": "Can you take prasāda and go to Manor? ... Is it all right? (relayed by Kṣīrodakaśāyī for the devotees)",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760725_L1_LONDON_S04_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "760725_L1_LONDON_S04 turn T021",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit logistical question answered immediately.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760725_L1_LONDON_S04_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "answered_by_turn_id": "760725_L1_LONDON_S04_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760725_L1_LONDON_S04_Q_001"
+      ],
+      "basis_claim_ids": [],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T008",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's 'Yes' directly answers the logistical question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760725_L1_LONDON_S04_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L1_LONDON_S04"
+      ],
+      "answered_by_turn_id": "760725_L1_LONDON_S04_T022",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760725_L1_LONDON_S04_Q_002"
+      ],
+      "basis_claim_ids": [],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "760725_L1_LONDON_S04 turn T022",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's 'Oh, yes. All right.' directly answers the prasāda/Manor question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760725_L1_LONDON_S04_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760725_L1_LONDON_S04_CL_005",
+      "to_segment_id": "760725_L1_LONDON_S05",
+      "to_reference_hint": "S05 continues the ātmā/Paramātmā, Brahman/Para-brahman, īśvara/Parameśvara distinction (ahaṁ brahmāsmi, īśvaraḥ paramaḥ kṛṣṇaḥ).",
+      "evidence_span_or_pointer": "S04 T038 'That is the distinction between God and us.' → S05 'We should understand this distinction between ātmā, Paramātmā; Brahman, Para-brahman; īśvara, Parameśvara.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The ontological distinction theme explicitly continues in the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760725_L1_LONDON_S04_XSL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_760725_L1_LONDON_S04_IC_002",
+      "to_segment_id": "760725_L1_LONDON_S04",
+      "to_reference_hint": "Prabhupāda says 'This is already explained... He tried to explain in Hindi' — referring to an earlier (untranscribed Hindi) explanation of kṣetra/kṣetrajña within this and prior turns.",
+      "evidence_span_or_pointer": "S04 T038 'as He has already explained... This is already explained.'",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Back-reference to a prior explanation, partly in untranscribed Hindi.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this target segment is unrepresentable by the registered schema/domains; the ontological kṣetra/kṣetrajña and ātmā/Paramātmā content maps cleanly onto existing types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760725_L1_LONDON_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use canonical global concept prefixes (Concept_*) per the global concept registry rule; all segment-local object IDs use the LECTURE_760725_L1_LONDON_S04_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "potential misreading: 'ātmā and Paramātmā are the same' (quoted only as a refuted view, correctly refuted)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Keep the refuted view explicitly labeled as RefutedView and ensure CL_005 (the correction) is always presented alongside it.",
+    "notes": "The jīva/Paramātmā distinction is core siddhānta and correctly stated; the only risk is isolation of the refuted-view phrase from its refutation."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Obtain transcription of the untranscribed Hindi turns for complete claim coverage.",
+      "Senior review of jīva/Kṛṣṇa-tattva claims and the refuted view before canonical import."
+    ],
+    "minor_improvements": [
+      "Add timestamp alignment when available.",
+      "Resolve canonical concept IDs against the global registry."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,4728 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760614_MW_DETROIT_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760614_MW_DETROIT_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760614_MW_DETROIT.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760614_MW_DETROIT_S01",
+    "lecture_id": "760614_MW_DETROIT",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760614_MW_DETROIT_S01",
+    "segment_index": 1,
+    "total_segments": 4,
+    "previous_segment_id": null,
+    "next_segment_id": "760614_MW_DETROIT_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760614_MW_DETROIT_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760614_MW_DETROIT_S01>>>",
+    "lecture_topic_refs": [
+      "BG_18_54",
+      "SB_6_1_13"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_18_54",
+      "SB_6_1_13"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English morning-walk conversation with Sanskrit terms and short Sanskrit verse quotations (BG 18.54 opening; SB 6.1.13 fragment).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "A. C. Bhaktivedanta Swami Prabhupāda (conversational)",
+    "section_type": "qa_segment",
+    "date": "1976-06-14",
+    "place": "Detroit",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "760614_MW_DETROIT_S01",
+    "canonical_source_reference": "Morning Walk, Detroit, June 14, 1976, Segment 1",
+    "raw_text_ref": "760614_MW_DETROIT_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760614_MW_DETROIT",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1976-06-14",
+    "location": "Detroit",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "760614_MW_DETROIT_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Full S01 morning-walk dialogue as delimited between the extract markers (Prabhupāda with Puṣṭa Kṛṣṇa, Hari-śauri, Makhanlāl, Satsvarūpa, devotees).",
+    "verse_refs": [
+      "SB_6_1_13"
+    ],
+    "segment_discussed_refs": [
+      "BG_18_54",
+      "SB_6_1_13",
+      "SB_1",
+      "SB_12"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_18_54",
+      "SB_6_1_13"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...point out material development of civilization is artificial. It is not meant for that.",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T006",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The troubles that India is going through today, they were foreseeing over five thousand years ago, that the Muslims would invade, the Turks?",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. The Englishman would invade. That is also...",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "In the Twelfth Canto. I think Candragupta's name is also... The last emperor of India. [break] ...fighting between the demons and the demigods, the demons brought mountain and it was in fire, the jungle, and it was split by dynamite, and the all the stones fell down on the enemies... This information is there, that dynamite was there, and it was used for breaking mountains. Fighting was taking place. Not in this planet; upper planet.",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T012",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Is it actually possible for the demons to win?",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Sometimes. When there is fighting, both the parties will have chance to win.",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T016",
+        "speaker": "Makhanlāl",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "In the Bhagavad-gītā, Eighteenth Chapter, fifty-fourth verse, brahma-bhūtaḥ prasannātmā (Bg. 18.54), it says that the person in brahma-bhūtaḥ realization at once realizes the Supreme Brahman. If the devotee is situated on the platform of the brahma-bhūtaḥ, but he may not necessarily see everything as Brahman, does that mean that his realization is by intelligence and by his activity, or what does that mean?",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Realization of spiritual identification.",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T021",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. That is next. First of all, that \"I am not this body.\" That is Brahman realization.",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T023",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You realize or not realize, if you remain on the platform, that is safer. ...in Kṛṣṇa's service, that is brahma-bhūtaḥ stage.",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. If you realize that you are servant of Kṛṣṇa, where is lamentation?",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T026",
+        "speaker": "Makhanlāl",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Due to māyā's influence, a devotee may sometimes materially lament.",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 26",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760614_MW_DETROIT_S01_T027",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That you have to struggle. Tapasā brahmacāryeṇa [SB 6.1.13]. That is called tapasya. But if you stick to devotional service, māyā will not be able to touch you.",
+        "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760614_MW_DETROIT_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Detroit 1976-06-14 Segment 1",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_54",
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "760614_MW_DETROIT",
+      "source_text_reference": "760614_MW_DETROIT_S01",
+      "canonical_source_reference": "Morning Walk, Detroit, June 14, 1976, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and markers explicit in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 1 (material development artificial)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 1",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T001",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T006",
+      "node_type": "Question",
+      "label": "Puṣṭa Kṛṣṇa question (SB predicted invasions)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 6",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T006",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative audience turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T007",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer (Englishman would invade)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1",
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 7",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T007",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker marker; references SB cantos.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (demon-demigod fight narration)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 9",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T009",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker marker; narration interrupted by [break].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T012",
+      "node_type": "Question",
+      "label": "Puṣṭa Kṛṣṇa question (can demons win?)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 12",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T012",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative audience turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T013",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer (both parties can win)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 13",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T013",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T016",
+      "node_type": "Question",
+      "label": "Makhanlāl question (BG 18.54 brahma-bhūtaḥ)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 16",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T016",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; quotes BG 18.54.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T017",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer (spiritual identification)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 17,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 17",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T017",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker marker; brief answer requiring context; liberation/realization sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T021",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer (I am not this body = Brahman realization)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 21,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 21",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T021",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; jīva-tattva / Brahman realization sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T023",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer (remain on platform = brahma-bhūtaḥ stage)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 23,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 23",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T023",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker marker; [break]-interrupted; liberation/brahma-bhūtaḥ sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T025",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer (servant of Kṛṣṇa, no lamentation)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 25,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 25",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T025",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T026",
+      "node_type": "Question",
+      "label": "Makhanlāl objection (devotee may materially lament)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 26,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 26",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T026",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative audience turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760614_MW_DETROIT_S01_T027",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer (tapasya; stick to devotional service)",
+      "work_id": "760614_MW_DETROIT",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 27,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T027",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; quotes SB 6.1.13 fragment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760614_MW_DETROIT_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...point out material development of civilization is artificial. It is not meant for that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_ref": "LECTURE_760614_MW_DETROIT_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "...point out material development of civilization is artificial. It is not meant for that.",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 1",
+      "summary": "Material development of civilization is artificial and not the real purpose of life.",
+      "answers_questions": [
+        "What is the value of material development of civilization?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_REL_001",
+        "LECTURE_760614_MW_DETROIT_S01_REL_028",
+        "LECTURE_760614_MW_DETROIT_S01_REL_029"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement but opening fragment ('...point out') truncated at segment start.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760614_MW_DETROIT_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes. The Englishman would invade... In the Twelfth Canto. I think Candragupta's name is also... The last emperor of India.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1",
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_ref": "LECTURE_760614_MW_DETROIT_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Yes. The Englishman would invade. That is also... In the Twelfth Canto. I think Candragupta's name is also... The last emperor of India.",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 7, 9",
+      "summary": "Śrīmad-Bhāgavatam foretold foreign invasions of India (including the English); the Twelfth Canto mentions Candragupta as the last emperor.",
+      "answers_questions": [
+        "Did the Bhāgavatam predict India's invasions?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Scriptural Citation Layer",
+        "Genealogy and Dynasties"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda prefaces with uncertainty ('I think'); canto references not pinpointed; assembled across two turns with [break].",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760614_MW_DETROIT_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...fighting between the demons and the demigods, the demons brought mountain and it was in fire... split by dynamite... Not in this planet; upper planet.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_ref": "LECTURE_760614_MW_DETROIT_S01_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "...fighting between the demons and the demigods, the demons brought mountain and it was in fire, the jungle, and it was split by dynamite, and the all the stones fell down on the enemies... This information is there, that dynamite was there, and it was used for breaking mountains. Fighting was taking place. Not in this planet; upper planet.",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 9",
+      "summary": "Prabhupāda narrates a scriptural account of a demon-demigod battle on an upper planet in which a burning mountain was split by dynamite and stones fell on enemies, noting such technology is already described in the scriptures.",
+      "answers_questions": [
+        "Was advanced weaponry known in Vedic accounts?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_REL_024"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Narration partly fragmented by [break]; specific scriptural episode not pinpointed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760614_MW_DETROIT_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Sometimes. When there is fighting, both the parties will have chance to win.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_ref": "LECTURE_760614_MW_DETROIT_S01_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Sometimes. When there is fighting, both the parties will have chance to win.",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 13",
+      "summary": "Demons can sometimes win, because in any fight both sides have a chance of victory.",
+      "answers_questions": [
+        "Can demons ever win against demigods?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_REL_007",
+        "LECTURE_760614_MW_DETROIT_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Clear direct answer to an in-segment question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760614_MW_DETROIT_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Realization of spiritual identification. ... Identity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_ref": "LECTURE_760614_MW_DETROIT_S01_T017",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Realization of spiritual identification. ... Identity.",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 17, 19",
+      "summary": "Brahma-bhūtaḥ realization means realization of one's spiritual identity.",
+      "answers_questions": [
+        "What does brahma-bhūtaḥ realization mean?"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Jiva-tattva",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_REL_008",
+        "LECTURE_760614_MW_DETROIT_S01_REL_030"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Very terse answers requiring context; liberation/realization is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760614_MW_DETROIT_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes. That is next. First of all, that \"I am not this body.\" That is Brahman realization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_ref": "LECTURE_760614_MW_DETROIT_S01_T021",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Yes. That is next. First of all, that \"I am not this body.\" That is Brahman realization.",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 21",
+      "summary": "Brahman realization begins with understanding 'I am not this body'; realizing one's constitutional position as servant of Kṛṣṇa comes next.",
+      "answers_questions": [
+        "What is the first stage of Brahman realization for a devotee?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_002",
+        "LECTURE_760614_MW_DETROIT_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_REL_002",
+        "LECTURE_760614_MW_DETROIT_S01_REL_003",
+        "LECTURE_760614_MW_DETROIT_S01_REL_016",
+        "LECTURE_760614_MW_DETROIT_S01_REL_017"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching; jīva-tattva and Brahman-realization are sensitive topics.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760614_MW_DETROIT_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You realize or not realize, if you remain on the platform, that is safer. ...in Kṛṣṇa's service, that is brahma-bhūtaḥ stage.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_ref": "LECTURE_760614_MW_DETROIT_S01_T023",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "You realize or not realize, if you remain on the platform, that is safer[?]. ...in Kṛṣṇa's service, that is brahma-bhūtaḥ stage.",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 23",
+      "summary": "Engagement in Kṛṣṇa's service is the brahma-bhūtaḥ stage; remaining on that platform is safe whether or not one feels fully realized.",
+      "answers_questions": [
+        "Must one fully realize Brahman to be safe?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_REL_004",
+        "LECTURE_760614_MW_DETROIT_S01_REL_018"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "[break]-interrupted; '[?]' transcription uncertainty; brahma-bhūtaḥ/liberation sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760614_MW_DETROIT_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes. If you realize that you are servant of Kṛṣṇa, where is lamentation?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_ref": "LECTURE_760614_MW_DETROIT_S01_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Yes. If you realize that you are servant of Kṛṣṇa, where is lamentation?",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 25",
+      "summary": "One who realizes he is the servant of Kṛṣṇa is free from lamentation.",
+      "answers_questions": [
+        "Why does such a person not lament?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_REL_005",
+        "LECTURE_760614_MW_DETROIT_S01_REL_020"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Clear rhetorical teaching tied to BG 18.54 (aśocati).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760614_MW_DETROIT_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That you have to struggle. Tapasā brahmacāryeṇa [SB 6.1.13]. That is called tapasya. But if you stick to devotional service, māyā will not be able to touch you.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "parent_ref": "LECTURE_760614_MW_DETROIT_S01_T027",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "That you have to struggle. Tapasā brahmacāryeṇa [SB 6.1.13]. That is called tapasya. But if you stick to devotional service, māyā will not be able to touch you.",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "summary": "Overcoming māyā's influence (and material lamentation) requires tapasya/struggle; by sticking firmly to devotional service, māyā cannot touch the devotee.",
+      "answers_questions": [
+        "How does a devotee overcome māyā's influence?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_REL_006",
+        "LECTURE_760614_MW_DETROIT_S01_REL_010",
+        "LECTURE_760614_MW_DETROIT_S01_REL_011",
+        "LECTURE_760614_MW_DETROIT_S01_REL_021",
+        "LECTURE_760614_MW_DETROIT_S01_REL_023"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical teaching with a scriptural citation fragment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760614_MW_DETROIT_S01_ST_brahma_bhuta",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahma-bhūtaḥ",
+      "legacy_transliteration": null,
+      "base_form": "brahma-bhūta",
+      "english_gloss": "situated on the Brahman platform; spiritually self-realized",
+      "grammar_note": null,
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 16, 23",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "brahma",
+        "bhūta"
+      ],
+      "related_concepts": [
+        "Concept_BrahmaBhuta",
+        "Concept_BrahmanRealization"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used explicitly and discussed.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760614_MW_DETROIT_S01_ST_tapasya",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "tapasya",
+      "legacy_transliteration": null,
+      "base_form": "tapasyā",
+      "english_gloss": "austerity; voluntary spiritual struggle/penance",
+      "grammar_note": null,
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Tapasya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760614_MW_DETROIT_S01_ST_maya",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "māyā",
+      "legacy_transliteration": null,
+      "base_form": "māyā",
+      "english_gloss": "illusory material energy",
+      "grammar_note": null,
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Maya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_MaterialDevelopmentOfCivilization",
+      "label": "Material development of civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "material advancement",
+        "material civilization"
+      ],
+      "sanskrit_labels": [],
+      "description": "The project of advancing human life through material/technological development, which Prabhupāda characterizes as artificial and not the real purpose of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialAdvancement",
+        "Concept_MaterialCivilization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear concept; per-segment registry merge pending.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BrahmaBhuta",
+      "label": "Brahma-bhūtaḥ stage",
+      "type": "state",
+      "aliases": [
+        "brahma-bhūta platform"
+      ],
+      "sanskrit_labels": [
+        "brahma-bhūtaḥ"
+      ],
+      "description": "The self-realized (Brahman) platform; Prabhupāda identifies being engaged in Kṛṣṇa's service as the brahma-bhūtaḥ stage.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_005",
+        "LECTURE_760614_MW_DETROIT_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760614_MW_DETROIT_S01_ST_brahma_bhuta"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_004",
+        "LECTURE_760614_MW_DETROIT_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BrahmaBhutaStage"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation/realization sensitive; definition terse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BrahmanRealization",
+      "label": "Brahman realization",
+      "type": "state",
+      "aliases": [
+        "Brahman realization for the devotee"
+      ],
+      "sanskrit_labels": [],
+      "description": "Realization of one's spiritual identity, beginning with 'I am not this body'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turn 21"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760614_MW_DETROIT_S01_ST_brahma_bhuta"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SelfRealization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NotThisBody",
+      "label": "'I am not this body'",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "aham brahmāsmi preliminary",
+        "negation of bodily identity"
+      ],
+      "sanskrit_labels": [],
+      "description": "The preliminary understanding that the self is not the material body, identified by Prabhupāda as the first step of Brahman realization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turn 21"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SoulBodyDistinction"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ConstitutionalPositionAsServant",
+      "label": "Constitutional position as servant of Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "servant of Kṛṣṇa",
+        "svarūpa as servant"
+      ],
+      "sanskrit_labels": [],
+      "description": "The living entity's eternal identity as servant of Kṛṣṇa, realization of which Prabhupāda places as the next stage after negating bodily identity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turns 20, 21, 25"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_006",
+        "LECTURE_760614_MW_DETROIT_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_003",
+        "LECTURE_760614_MW_DETROIT_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JivaSvarupa",
+        "Concept_EternalServant"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva / Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevotionalService",
+      "label": "Devotional service (to Kṛṣṇa)",
+      "type": "practice",
+      "aliases": [
+        "Kṛṣṇa's service",
+        "bhakti"
+      ],
+      "sanskrit_labels": [],
+      "description": "Engagement in the service of Kṛṣṇa; staying fixed in it protects the devotee from māyā and constitutes the brahma-bhūtaḥ platform.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turns 23, 27"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_007",
+        "LECTURE_760614_MW_DETROIT_S01_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_004",
+        "LECTURE_760614_MW_DETROIT_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_INS_001",
+        "LECTURE_760614_MW_DETROIT_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhakti",
+        "Concept_KrishnaService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Central practice concept, clearly used.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Maya",
+      "label": "Māyā (illusory material energy)",
+      "type": "ontological_entity",
+      "aliases": [
+        "illusion",
+        "material energy"
+      ],
+      "sanskrit_labels": [
+        "māyā"
+      ],
+      "description": "The illusory material energy whose harassment/influence afflicts the conditioned being but cannot touch one fixed in devotional service.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turn 27"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_009"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760614_MW_DETROIT_S01_ST_maya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya_MaterialEnergy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear usage.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Tapasya",
+      "label": "Tapasya (austerity)",
+      "type": "practice",
+      "aliases": [
+        "austerity",
+        "penance",
+        "struggle"
+      ],
+      "sanskrit_labels": [
+        "tapasya"
+      ],
+      "description": "Voluntary spiritual struggle/austerity (tapasā brahmacāryeṇa) required to overcome material lamentation and māyā's influence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turn 27"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_009"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760614_MW_DETROIT_S01_ST_tapasya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Austerity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear usage with citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Lamentation",
+      "label": "Lamentation",
+      "type": "state",
+      "aliases": [
+        "material lamentation",
+        "śoka"
+      ],
+      "sanskrit_labels": [],
+      "description": "Material grief/lamentation, absent in one who realizes his position as servant of Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turn 25"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Soka"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear usage tied to BG 18.54 (na śocati).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Lord Kṛṣṇa",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, whom the living entity is constitutionally meant to serve.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turns 20, 25"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krsna",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Central theological entity; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Demon_Asura",
+      "label": "Demons (asuras)",
+      "type": "ontological_entity",
+      "aliases": [
+        "asuras",
+        "demons"
+      ],
+      "sanskrit_labels": [
+        "asura"
+      ],
+      "description": "Demoniac beings who fight the demigods; in the narrated episode they used a burning mountain split by dynamite against their enemies.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Asura"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in narration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Demigod_Deva",
+      "label": "Demigods (devas)",
+      "type": "ontological_entity",
+      "aliases": [
+        "devas",
+        "demigods"
+      ],
+      "sanskrit_labels": [
+        "deva"
+      ],
+      "description": "Celestial beings who fight the demons in the narrated scriptural battle.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Deva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in narration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChurningOfOcean",
+      "label": "Churning of the ocean (samudra-manthana)",
+      "type": "process",
+      "aliases": [
+        "samudra-manthana",
+        "churning of the milk ocean"
+      ],
+      "sanskrit_labels": [
+        "samudra-manthana"
+      ],
+      "description": "The scriptural episode of the churning of the ocean, the context Hari-śauri suggested for the demon-demigod battle narration (confirmed by Prabhupāda).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760614_MW_DETROIT_S01 turns 10, 11"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SamudraManthana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Context association raised by a devotee and confirmed only with 'Yes'; episode link not explicitly detailed by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760614_MW_DETROIT_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "...point out material development of civilization is artificial. It is not meant for that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "claim_text": "Material development of civilization is artificial and is not the real purpose of human life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear but opening of segment is a sentence fragment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760614_MW_DETROIT_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "First of all, that \"I am not this body.\" That is Brahman realization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "claim_text": "Brahman realization begins with understanding 'I am not this body'.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 21",
+      "basis_chunk_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760614_MW_DETROIT_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Brahman realization for the devotee in the beginning is just that he realizes his constitutional position as servant of Kṛṣṇa? — Yes. That is next.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "claim_text": "For the devotee, the next stage of Brahman realization (after negating bodily identity) is realizing one's constitutional position as servant of Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 20-21",
+      "basis_chunk_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda affirms a questioner's framing ('Yes. That is next.'); jīva-tattva/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760614_MW_DETROIT_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You realize or not realize, if you remain on the platform, that is safer. ...in Kṛṣṇa's service, that is brahma-bhūtaḥ stage.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "claim_text": "Being engaged in Kṛṣṇa's service is the brahma-bhūtaḥ stage; remaining on that platform is safe whether or not one feels fully realized.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 23",
+      "basis_chunk_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "[break]-interrupted; transcription uncertainty on 'safer[?]'; brahma-bhūtaḥ/liberation sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760614_MW_DETROIT_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you realize that you are servant of Kṛṣṇa, where is lamentation?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "claim_text": "One who realizes he is the servant of Kṛṣṇa has no lamentation.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 25",
+      "basis_chunk_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Clear rhetorical teaching tied to BG 18.54 (na śocati).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760614_MW_DETROIT_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That you have to struggle. Tapasā brahmacāryeṇa [SB 6.1.13]. That is called tapasya. But if you stick to devotional service, māyā will not be able to touch you.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "claim_text": "Material lamentation under māyā's influence must be overcome by tapasya (struggle/austerity); by sticking firmly to devotional service, māyā cannot touch the devotee.",
+      "claim_type": "practical",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "basis_chunk_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical teaching with scriptural citation fragment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760614_MW_DETROIT_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Sometimes. When there is fighting, both the parties will have chance to win.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "claim_text": "Demons can sometimes win, because whenever there is fighting both parties have a chance of victory.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 13",
+      "basis_chunk_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_007"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear direct answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760614_MW_DETROIT_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Realization of spiritual identification. ... Identity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "claim_text": "Brahma-bhūtaḥ realization means realization of one's spiritual identity.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 17, 19",
+      "basis_chunk_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Jiva-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Very terse two-word answers requiring context; liberation/realization sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760614_MW_DETROIT_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yes. The Englishman would invade... In the Twelfth Canto. I think Candragupta's name is also... The last emperor of India.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1",
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "claim_text": "Śrīmad-Bhāgavatam foretold that foreign peoples (including the English) would invade India, and the Twelfth Canto mentions Candragupta as the last emperor of India.",
+      "claim_type": "historical",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 7, 9",
+      "basis_chunk_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_009"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Scriptural Citation Layer",
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda hedges ('I think'); canto/passage not precisely located; assembled across turns with [break].",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_002",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T021",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_003",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T021",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 20-21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda affirms questioner framing.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_004",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T023",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_006",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T027",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_007"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker-to-claim mapping.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_008",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T017",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 17, 19",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_008"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Terse answer; direct mapping.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_009",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 16-23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Question and answer both within segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_010",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T027",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CIT_SB_6_1_13",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes 'Tapasā brahmacāryeṇa' with explicit SB 6.1.13 marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_011",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_CIT_SB_6_1_13",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 6.1.13 (tapasā brahmacāryeṇa) cited to support the tapasya point; carries quoted-source authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source edge carries P0A (SB); the surrounding conversational claim stays P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_012",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CIT_BG_18_54",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 16",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "BG 18.54 explicitly quoted by audience member Makhanlāl.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoting turn is a non-authoritative audience turn; the quoted verse retains its own P0A authority.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_013",
+      "applies_to_verse_ids": [
+        "SB_1",
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 7, 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_009"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Hedged historical claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_Q_003",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_ANS_003",
+      "target_node_type": "Answer",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 12-13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Q and A both within segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_015",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_Q_004",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_ANS_004",
+      "target_node_type": "Answer",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 26-27",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Objection and reply both within segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "Concept_BrahmanRealization",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_NotThisBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'That is Brahman realization' explicitly equates the negation of bodily identity with Brahman realization.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "Concept_BrahmanRealization",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_ConstitutionalPositionAsServant",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 20-21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "'That is next' places servant-realization after the initial Brahman realization.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "Concept_DevotionalService",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_BrahmaBhuta",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "'in Kṛṣṇa's service, that is brahma-bhūtaḥ stage' equates service with the brahma-bhūtaḥ platform.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "Concept_ConstitutionalPositionAsServant",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 20, 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The living entity's identity is 'servant of Kṛṣṇa', i.e. subordinate to Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "Concept_ConstitutionalPositionAsServant",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_Lamentation",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "'where is lamentation?' = realization of servant-position removes lamentation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "Concept_DevotionalService",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_Maya",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "'if you stick to devotional service, māyā will not be able to touch you.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_DevotionalService",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 23",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to remain engaged in Kṛṣṇa's service.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_023",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Tapasya",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "evidence_type": "APPLIC`ATION",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to perform tapasya ('you have to struggle... That is called tapasya').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_024",
+      "applies_to_verse_ids": [
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "NARRATES_EVENT",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_STORY_001",
+      "target_node_type": "StoryEvent",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda narrates the battle episode.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Demon_Asura",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Demons named as actors in the narration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Demigod_Deva",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Demigods named as actors in the narration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "LINKED_TO_CONCEPT",
+      "target_node_id": "Concept_ChurningOfOcean",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 10-11",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Context association suggested by Hari-śauri and confirmed by Prabhupāda only with 'Yes'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_MaterialDevelopmentOfCivilization",
+      "target_node_type": "Concept",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim is about the material-development concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Calling material development 'artificial... not meant for that' refutes the view that it is the real purpose/solution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_030",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01_CIT_BG_18_54",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 16",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 18.54 is the verse whose brahma-bhūtaḥ meaning Prabhupāda explains as spiritual identity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source edge carries P0A; surrounding conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760614_MW_DETROIT_S01_REL_031",
+      "applies_to_verse_ids": [
+        "BG_18_54",
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "source_node_id": "LECTURE_760614_MW_DETROIT_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760614_MW_DETROIT_S01_T027",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment edge.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760614_MW_DETROIT_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 1",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T001",
+      "raw_text_pointer": "...point out material development of civilization is artificial. It is not meant for that.",
+      "short_evidence_phrase": "material development of civilization is artificial",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from turn 1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760614_MW_DETROIT_S01_EV_002",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 21",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T021",
+      "raw_text_pointer": "First of all, that \"I am not this body.\" That is Brahman realization.",
+      "short_evidence_phrase": "'I am not this body' is Brahman realization",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from turn 21.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760614_MW_DETROIT_S01_EV_003",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 20-21",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T020-T021",
+      "raw_text_pointer": "...he realizes his constitutional position as servant of Kṛṣṇa? — Yes. That is next.",
+      "short_evidence_phrase": "constitutional position as servant of Kṛṣṇa is next",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda affirms questioner's framing.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760614_MW_DETROIT_S01_EV_004",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 23",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T023",
+      "raw_text_pointer": "...in Kṛṣṇa's service, that is brahma-bhūtaḥ stage.",
+      "short_evidence_phrase": "Kṛṣṇa's service is the brahma-bhūtaḥ stage",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from turn 23 (with [break]).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760614_MW_DETROIT_S01_EV_005",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 25",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T025",
+      "raw_text_pointer": "If you realize that you are servant of Kṛṣṇa, where is lamentation?",
+      "short_evidence_phrase": "servant of Kṛṣṇa → no lamentation",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from turn 25.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760614_MW_DETROIT_S01_EV_006",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T027",
+      "raw_text_pointer": "Tapasā brahmacāryeṇa [SB 6.1.13]. That is called tapasya. But if you stick to devotional service, māyā will not be able to touch you.",
+      "short_evidence_phrase": "stick to devotional service, māyā cannot touch you",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from turn 27 with scriptural citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760614_MW_DETROIT_S01_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 13",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T013",
+      "raw_text_pointer": "Sometimes. When there is fighting, both the parties will have chance to win.",
+      "short_evidence_phrase": "both parties can win in a fight",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from turn 13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760614_MW_DETROIT_S01_EV_008",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 17, 19",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T017/T019",
+      "raw_text_pointer": "Realization of spiritual identification. ... Identity.",
+      "short_evidence_phrase": "brahma-bhūtaḥ = realization of spiritual identity",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Terse direct quotations across two turns.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760614_MW_DETROIT_S01_EV_009",
+      "applies_to_verse_ids": [
+        "SB_1",
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 7, 9",
+      "canonical_source_reference": "Morning Walk, Detroit, 1976-06-14, S01 T007/T009",
+      "raw_text_pointer": "The Englishman would invade... In the Twelfth Canto. I think Candragupta's name is also... The last emperor of India.",
+      "short_evidence_phrase": "SB predicted invasions; Candragupta last emperor",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Hedged; canto/passage not pinpointed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760614_MW_DETROIT_S01_CIT_BG_18_54",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "Bg. 18.54",
+      "citation_text_or_pointer": "brahma-bhūtaḥ prasannātmā (Bg. 18.54)",
+      "quoted_text_as_appears": "brahma-bhūtaḥ prasannātmā",
+      "quoted_text_iast": "brahma-bhūtaḥ prasannātmā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bhagavad-gītā, Eighteenth Chapter, fifty-fourth verse ... Bg. 18.54",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_T016"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_BrahmaBhuta",
+        "Concept_BrahmanRealization"
+      ],
+      "normalized_reference_candidate": "BG_18_54",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A. C. Bhaktivedanta Swami Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "brahma-bhūtaḥ prasannātmā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_54",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_54_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_54_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_18_54"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 16",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly quoted with chapter-verse marker; quoted by audience member, discussed by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760614_MW_DETROIT_S01_CIT_SB_6_1_13",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 6.1.13",
+      "citation_text_or_pointer": "Tapasā brahmacāryeṇa [SB 6.1.13]",
+      "quoted_text_as_appears": "Tapasā brahmacāryeṇa",
+      "quoted_text_iast": "tapasā brahmacaryeṇa",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[SB 6.1.13]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_T027"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Tapasya"
+      ],
+      "normalized_reference_candidate": "SB_6_1_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A. C. Bhaktivedanta Swami Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tapasā brahmacaryeṇa",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_6_1_13",
+      "linked_prabhupada_translation_node_candidate_id": "SB_6_1_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_6_1_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_6_1_13"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted by Prabhupāda with explicit SB 6.1.13 marker (input citation candidate confirmed).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760614_MW_DETROIT_S01_CIT_SB_12_REF",
+      "applies_to_verse_ids": [
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB Canto 12 (and Canto 1)",
+      "citation_text_or_pointer": "In the Twelfth Canto. I think Candragupta's name is also... The last emperor of India.",
+      "quoted_text_as_appears": null,
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "First Canto ... Twelfth Canto",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_T007",
+        "LECTURE_760614_MW_DETROIT_S01_T009"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_009"
+      ],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "SB_12",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A. C. Bhaktivedanta Swami Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "unknown",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [
+        "SB_12",
+        "SB_1"
+      ],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 7, 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "Only a vague canto-level reference; specific passage not identified and Prabhupāda hedges.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760614_MW_DETROIT_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Material development is the real purpose/solution for civilization",
+      "view_summary": "The (implied modern) view that material/technological development of civilization is genuine progress and the real aim of human life.",
+      "who_or_what_holds_view": "Modern materialistic civilization (implied)",
+      "refuted_by_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_001"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_001"
+      ],
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 1",
+      "refutation_reason": "Prabhupāda states material development of civilization is artificial and 'not meant for that', i.e. not the real purpose.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "The refuted view is implied; the opening sentence is a fragment ('...point out').",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_760614_MW_DETROIT_S01_PC_001",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Progression from Brahman realization to freedom from lamentation",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 21, 23, 25",
+      "central_claim_id": "LECTURE_760614_MW_DETROIT_S01_CL_004",
+      "related_concept_ids": [
+        "Concept_BrahmanRealization",
+        "Concept_NotThisBody",
+        "Concept_ConstitutionalPositionAsServant",
+        "Concept_BrahmaBhuta",
+        "Concept_Lamentation"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_760614_MW_DETROIT_S01_PC_001_STEP_001",
+          "step_label": "I am not this body",
+          "step_description": "First one realizes 'I am not this body' — this is Brahman realization.",
+          "source_text_reference": "760614_MW_DETROIT_S01 turn 21",
+          "related_concept_ids": [
+            "Concept_NotThisBody",
+            "Concept_BrahmanRealization"
+          ],
+          "leads_to_step_id": "LECTURE_760614_MW_DETROIT_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_760614_MW_DETROIT_S01_PC_001_STEP_002",
+          "step_label": "realize servant of Kṛṣṇa",
+          "step_description": "Next, one realizes one's constitutional position as servant of Kṛṣṇa.",
+          "source_text_reference": "760614_MW_DETROIT_S01 turns 20-21",
+          "related_concept_ids": [
+            "Concept_ConstitutionalPositionAsServant"
+          ],
+          "leads_to_step_id": "LECTURE_760614_MW_DETROIT_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_760614_MW_DETROIT_S01_PC_001_STEP_003",
+          "step_label": "engage in Kṛṣṇa's service (brahma-bhūtaḥ stage)",
+          "step_description": "Being engaged in Kṛṣṇa's service is the brahma-bhūtaḥ stage; remaining on that platform is safe.",
+          "source_text_reference": "760614_MW_DETROIT_S01 turn 23",
+          "related_concept_ids": [
+            "Concept_DevotionalService",
+            "Concept_BrahmaBhuta"
+          ],
+          "leads_to_step_id": "LECTURE_760614_MW_DETROIT_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_760614_MW_DETROIT_S01_PC_001_STEP_004",
+          "step_label": "no lamentation",
+          "step_description": "One who realizes he is servant of Kṛṣṇa has no lamentation.",
+          "source_text_reference": "760614_MW_DETROIT_S01 turn 25",
+          "related_concept_ids": [
+            "Concept_Lamentation"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence assembled across turns separated by [break]; coherent but staged across Q&A.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760614_MW_DETROIT_S01_INS_001",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Remain on the platform of Kṛṣṇa's service (the brahma-bhūtaḥ stage), whether or not you feel fully self-realized — that is the safe position.",
+      "basis_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_DevotionalService",
+        "Concept_BrahmaBhuta"
+      ],
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 23",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical directive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760614_MW_DETROIT_S01_INS_002",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Overcome material lamentation and māyā's influence by tapasya (voluntary struggle/austerity) and by sticking firmly to devotional service, so that māyā cannot touch you.",
+      "basis_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Tapasya",
+        "Concept_DevotionalService",
+        "Concept_Maya"
+      ],
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical directive with scriptural support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_760614_MW_DETROIT_S01_STORY_001",
+      "applies_to_verse_ids": [
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Demon-demigod battle: mountain split by dynamite on an upper planet",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts a scriptural battle between demons and demigods on an upper planet in which the demons brought a burning mountain, split it by dynamite, and the stones fell on the enemies — citing it as evidence that such technology (dynamite, mountain-breaking warfare) is already described in the scriptures. Hari-śauri associates it with the churning of the ocean, which Prabhupāda affirms.",
+      "characters_or_persons": [
+        "demons (asuras)",
+        "demigods (devas)"
+      ],
+      "places": [
+        "upper planet"
+      ],
+      "time_context": "ancient / scriptural times",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 9 (with turns 10-11)",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Demon_Asura",
+        "Concept_Demigod_Deva",
+        "Concept_ChurningOfOcean"
+      ],
+      "related_verse_ids": [
+        "SB_12"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "senior_review_required": false,
+      "confidence_reason": "Narration fragmented by [break]; exact scriptural episode not pinpointed, and churning-of-ocean link only affirmed with 'Yes'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational narration without precise citation; not to be used for doctrinal conclusions.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Jiva-tattva",
+    "Bhakti Science",
+    "Soteriology",
+    "Consciousness Studies",
+    "Ontology",
+    "Psychology",
+    "Sādhana and Practice",
+    "History / Sacred History",
+    "Cosmology",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Scriptural Citation Layer",
+    "Theology / Bhagavat-tattva",
+    "Anthropology of Life Forms",
+    "Genealogy and Dynasties"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_760614_MW_DETROIT_S01_SF_001",
+      "topic": "Brahman realization / brahma-bhūtaḥ / liberation",
+      "related_node_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_002",
+        "LECTURE_760614_MW_DETROIT_S01_CL_004",
+        "LECTURE_760614_MW_DETROIT_S01_CL_008",
+        "Concept_BrahmaBhuta",
+        "Concept_BrahmanRealization"
+      ],
+      "reason": "Touches liberation/jīva-tattva (sensitive); terse conversational phrasing needs senior review before doctrinal use.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_760614_MW_DETROIT_S01_SF_002",
+      "topic": "Constitutional position as servant of Kṛṣṇa (jīva-tattva / Kṛṣṇa-tattva)",
+      "related_node_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_003",
+        "LECTURE_760614_MW_DETROIT_S01_CL_005",
+        "Concept_ConstitutionalPositionAsServant",
+        "Concept_Krishna"
+      ],
+      "reason": "jīva-tattva and Kṛṣṇa-tattva are sensitive topics requiring senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (explanatory comparison) is given by Prabhupāda in this target segment; the mango and animal comparisons occur in other segments or from audience members, not here.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps provided; timestamp_status is PENDING_ALIGNMENT. Stable segment-prefixed IDs and turn references preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later_without_re_extraction"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets not supplied in input; turn ordinals and segment id used instead.",
+      "impact": "low",
+      "action_required": "backfill_char_offsets_if_available"
+    },
+    {
+      "gap_type": "scripture_passage_identification",
+      "layer_or_field": "scriptural_source_nodes (SB Canto 12 / Candragupta; demon-demigod battle)",
+      "description": "Prabhupāda's SB canto references and the battle episode are not pinpointed to a specific verse; hedged with 'I think'.",
+      "impact": "medium",
+      "action_required": "verify_scripture_reference"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses Brahman realization, brahma-bhūtaḥ, liberation, jīva-tattva and the living entity's position as servant of Kṛṣṇa — all sensitive; relevant nodes carry senior_review_required true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Per the inherited MW authority profile all Prabhupāda nodes are emitted as P0C (conversational, cannot define siddhānta). Several statements (brahma-bhūtaḥ, servant-position) read as settled teaching; a human may wish to cross-confirm against P0A book sources — not acted on here.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Turn 1 begins mid-sentence ('...point out') and turns 9/23 contain [break] markers; CL_001, CL_004 and the story reflect fragmentary source text.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_INSTRUCTION",
+      "detail": "INS_001 and INS_002 are drawn as practical directives from declarative conversational statements; wording is paraphrased for instruction form.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The māyā/devotional-service thread (CL_006) continues into segment S02 (Makhanlāl: 'The māyā that harasses the devotee is just mental concoction...'). Recorded as a cross_segment_link_candidate.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Concept-to-concept verbs REMOVES and PREVENTS are used for source-stated effects (servant-realization removes lamentation; devotional service prevents māyā's touch); flagged for vocabulary review.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship vocabulary includes REMOVES/PREVENTS/DISCUSSES pending registry confirmation; several canto/episode references need source verification."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760614_MW_DETROIT_S01_Q_001",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_760614_MW_DETROIT_S01_T016",
+      "question_text_or_pointer": "If the devotee is on the brahma-bhūtaḥ platform but may not see everything as Brahman, is his realization by intelligence/activity — what does it mean? (BG 18.54)",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 16",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question quoting BG 18.54.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760614_MW_DETROIT_S01_Q_002",
+      "applies_to_verse_ids": [
+        "SB_1",
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_760614_MW_DETROIT_S01_T006",
+      "question_text_or_pointer": "The troubles India faces today — were they foreseen over five thousand years ago (Muslims/Turks invading)?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 4, 6",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience question about SB predictions.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760614_MW_DETROIT_S01_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_760614_MW_DETROIT_S01_T012",
+      "question_text_or_pointer": "Is it actually possible for the demons to win?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 12",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760614_MW_DETROIT_S01_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_760614_MW_DETROIT_S01_T026",
+      "question_text_or_pointer": "Due to māyā's influence, a devotee may sometimes materially lament (implied: how to deal with this?).",
+      "question_type": "doubt",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 26",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience statement functioning as a doubt prompting Prabhupāda's reply.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760614_MW_DETROIT_S01_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_18_54"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_760614_MW_DETROIT_S01_T017",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_008",
+        "LECTURE_760614_MW_DETROIT_S01_CL_002",
+        "LECTURE_760614_MW_DETROIT_S01_CL_003",
+        "LECTURE_760614_MW_DETROIT_S01_CL_004",
+        "LECTURE_760614_MW_DETROIT_S01_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 17-25",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer spans several terse Prabhupāda turns; authority emitted as P0C per inherited MW profile.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760614_MW_DETROIT_S01_ANS_002",
+      "applies_to_verse_ids": [
+        "SB_1",
+        "SB_12"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_760614_MW_DETROIT_S01_T007",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_009"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "760614_MW_DETROIT_S01 turns 7, 9",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda confirms and elaborates but hedges on specifics.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760614_MW_DETROIT_S01_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_760614_MW_DETROIT_S01_T013",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 13",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer within segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760614_MW_DETROIT_S01_ANS_004",
+      "applies_to_verse_ids": [
+        "SB_6_1_13"
+      ],
+      "applies_to_segment_ids": [
+        "760614_MW_DETROIT_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_760614_MW_DETROIT_S01_T027",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_Q_004"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760614_MW_DETROIT_S01_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "760614_MW_DETROIT_S01 turn 27",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer within segment with scriptural support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760614_MW_DETROIT_S01_XS_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760614_MW_DETROIT_S01_CL_006",
+      "to_segment_id": "760614_MW_DETROIT_S02",
+      "to_reference_hint": "Makhanlāl: 'The māyā that harasses the devotee is just mental concoction, then?' — continues the māyā/devotional-service thread.",
+      "evidence_span_or_pointer": "760614_MW_DETROIT_S01 turn 27 → 760614_MW_DETROIT_S02 opening turn",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "S02 opens by directly continuing the māyā discussion ended here.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable domains, node types, relationship types, or chunk/claim types emerged; all content maps to existing categories.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760614_MW_DETROIT_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use the shared global-registry prefix (Concept_*) by design rather than the segment prefix, per P0.5 canonical-concept-ID discipline; all segment-local structural/claim/evidence/citation/story IDs carry the LECTURE_760614_MW_DETROIT_S01_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_020 (REMOVES) and REL_021 (PREVENTS) use effect-style verbs that should be confirmed against the controlled vocabulary."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "'in Kṛṣṇa's service, that is brahma-bhūtaḥ stage' — equating service-engagement with the brahma-bhūtaḥ/liberation platform should be read in context, not as a blanket claim of attained liberation."
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present as: engagement in devotional service situates one on the brahma-bhūtaḥ platform, understood progressively, not as instant full liberation.",
+    "notes": "Liberation/jīva-tattva content; conversational (P0C) authority cannot define siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify SB Canto 1/12 and Candragupta reference and the demon-demigod battle episode against the actual text.",
+      "Senior review of brahma-bhūtaḥ / servant-position claims before any doctrinal use."
+    ],
+    "minor_improvements": [
+      "Confirm REMOVES/PREVENTS/DISCUSSES relationship verbs against the controlled vocabulary.",
+      "Backfill char offsets and timestamps when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,2831 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760711_MW_NEW_YORK_S07",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760711_MW_NEW_YORK_S07",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760711_MW_NEW_YORK.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760711_MW_NEW_YORK_S07",
+    "lecture_id": "760711_MW_NEW_YORK",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760711_MW_NEW_YORK_S07",
+    "segment_index": 7,
+    "total_segments": 8,
+    "previous_segment_id": "760711_MW_NEW_YORK_S06",
+    "next_segment_id": "760711_MW_NEW_YORK_S08",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760711_MW_NEW_YORK_S07>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760711_MW_NEW_YORK_S07>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with occasional Sanskrit terms (para-upakāra, jīva) spoken by Śrīla Prabhupāda and audience.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); disciples/devotees (audience)",
+    "section_type": "qa_segment",
+    "date": "1976-07-11",
+    "place": "New York",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "760711_MW_NEW_YORK",
+    "canonical_source_reference": "Morning Walk, July 11, 1976, New York — Segment S07",
+    "raw_text_ref": "760711_MW_NEW_YORK_S07",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760711_MW_NEW_YORK",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1976-07-11",
+    "location": "New York",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760711_MW_NEW_YORK_S07",
+    "segment_index": 7,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue in which Śrīla Prabhupāda contrasts cheating pseudo-teachers from India with his own mission of executing his Guru Mahārāja's order and Caitanya Mahāprabhu's mission of para-upakāra; and critiques modern civilization for killing children while keeping pets, and the self-contradiction of claiming animals have no soul.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T001",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They're from India.",
+        "source_text_reference": "S07 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because you expect something from India. They are cheating, that is different thing, but you go there to get something from India. That's a fact.",
+        "source_text_reference": "S07 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T003",
+        "speaker": "Tamāla Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That means you have delivered the real goods, Śrīla Prabhupāda.",
+        "source_text_reference": "S07 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's a fact. They're expecting. I read some article from India = they're expecting some good message.",
+        "source_text_reference": "S07 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T005",
+        "speaker": "Bali-mardana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They are like glowworms, and you are like the sun.",
+        "source_text_reference": "S07 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, they know that \"These people, they are wanting something, so let us go and cheat.\" This is going on.",
+        "source_text_reference": "S07 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T007",
+        "speaker": "Bali-mardana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They're simply businessmen.",
+        "source_text_reference": "S07 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So far I am concerned, I have not come here to cheat you nor to gain. I've come to execute the order of my Guru Mahārāja.",
+        "source_text_reference": "S07 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T009",
+        "speaker": "Bali-mardana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Jaya. All glories to Śrīla Prabhupāda.",
+        "source_text_reference": "S07 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I have no business to cheat you, neither to get something from you.",
+        "source_text_reference": "S07 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T011",
+        "speaker": "Devotee",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Prabhupāda, is it possible that a living entity, a jīva soul, can have pastimes in relation to God?",
+        "source_text_reference": "S07 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What is that?",
+        "source_text_reference": "S07 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T013",
+        "speaker": "Devotee",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If it's not nonsense...",
+        "source_text_reference": "S07 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T014",
+        "speaker": "Bali-mardana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He's a crazy boy. [break]",
+        "source_text_reference": "S07 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T015",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Caitanya Mahāprabhu's mission, para-upakāra. One who is to come from India, he should come for para-upakāra, for doing welfare to others, not to cheat them. But these people, they come. In the name of para-upakāra, they cheat. Which way we have to go?",
+        "source_text_reference": "S07 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What she said?",
+        "source_text_reference": "S07 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T028",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"Dog's mother.\" Why don't you call in one word, \"I am dog's mother.\"",
+        "source_text_reference": "S07 turn 28",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T030",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "When the natural tendency is to get child, but child is killed, and a pig is taken. This is their civilization. Child is killed and pig is taken, dog is taken. This is their civilization.",
+        "source_text_reference": "S07 turn 30",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T032",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Naturally you take child, take it = \"No, that kill.\" And take artificially a pig or dog or cat. Take it.",
+        "source_text_reference": "S07 turn 32",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T034",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Ācchā? Why upset? It has no soul. Kill it.",
+        "source_text_reference": "S07 turn 34",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T036",
+        "speaker": "Tamāla Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hong Kong pet-dog restaurant story (narrated by Tamāla Kṛṣṇa).",
+        "source_text_reference": "S07 turn 36",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_MW_NEW_YORK_S07_T037",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, they do that. He thought that he has pointed out this dog.",
+        "source_text_reference": "S07 turn 37",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760711_MW_NEW_YORK_S07",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760711_MW_NEW_YORK_S07",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk NY 1976-07-11 Segment S07",
+      "work_id": "760711_MW_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "parent_node_id": "760711_MW_NEW_YORK",
+      "source_text_reference": "S07",
+      "canonical_source_reference": "Morning Walk, July 11, 1976, New York — Segment S07",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicit in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760711_MW_NEW_YORK_S07_T015",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — para-upakāra / Caitanya Mahāprabhu's mission",
+      "work_id": "760711_MW_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 15,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "parent_node_id": "LECTURE_760711_MW_NEW_YORK_S07",
+      "source_text_reference": "S07 turn 15",
+      "canonical_source_reference": "Morning Walk, July 11, 1976, New York — Segment S07, turn 15",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760711_MW_NEW_YORK_S07_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Because you expect something from India... but you go there to get something from India. That's a fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "parent_ref": "LECTURE_760711_MW_NEW_YORK_S07_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Because you expect something from India. They are cheating, that is different thing, but you go there to get something from India. That's a fact.",
+      "source_text_reference": "S07 turn 2",
+      "summary": "Westerners approach Indian teachers because they expect to receive something (spiritual value) from India.",
+      "answers_questions": [
+        "Why do Westerners go to teachers coming from India?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated in Prabhupāda's turn; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_MW_NEW_YORK_S07_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, they know that \"These people, they are wanting something, so let us go and cheat.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "parent_ref": "LECTURE_760711_MW_NEW_YORK_S07_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "No, they know that \"These people, they are wanting something, so let us go and cheat.\" This is going on.",
+      "source_text_reference": "S07 turn 6",
+      "summary": "Pseudo-teachers knowingly exploit Western seekers' expectation in order to cheat them.",
+      "answers_questions": [
+        "What motivates the cheating teachers who come from India?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; conversational critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_MW_NEW_YORK_S07_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So far I am concerned, I have not come here to cheat you nor to gain. I've come to execute the order of my Guru Mahārāja.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "parent_ref": "LECTURE_760711_MW_NEW_YORK_S07_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So far I am concerned, I have not come here to cheat you nor to gain. I've come to execute the order of my Guru Mahārāja.",
+      "source_text_reference": "S07 turn 8 and turn 10",
+      "summary": "Prabhupāda states his own motive: not to cheat or to profit, but to execute the order of his Guru Mahārāja.",
+      "answers_questions": [
+        "What is Prabhupāda's motive in coming to the West?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_003",
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct first-person statement of mission.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_MW_NEW_YORK_S07_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Caitanya Mahāprabhu's mission, para-upakāra... for doing welfare to others, not to cheat them.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "parent_ref": "LECTURE_760711_MW_NEW_YORK_S07_T015",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Caitanya Mahāprabhu's mission, para-upakāra. One who is to come from India, he should come for para-upakāra, for doing welfare to others, not to cheat them. But these people, they come. In the name of para-upakāra, they cheat.",
+      "source_text_reference": "S07 turn 15",
+      "summary": "Caitanya Mahāprabhu's mission is para-upakāra — doing welfare to others; a genuine emissary from India comes to do welfare, not to cheat.",
+      "answers_questions": [
+        "What is Caitanya Mahāprabhu's mission?",
+        "What should one coming from India come to do?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_004",
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_008",
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_009",
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definitional statement referencing Caitanya Mahāprabhu's mission and para-upakāra.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_MW_NEW_YORK_S07_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Child is killed and pig is taken, dog is taken. This is their civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "parent_ref": "LECTURE_760711_MW_NEW_YORK_S07_T030",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "When the natural tendency is to get child, but child is killed, and a pig is taken. This is their civilization. Child is killed and pig is taken, dog is taken. This is their civilization. Naturally you take child, take it = \"No, that kill.\" And take artificially a pig or dog or cat.",
+      "source_text_reference": "S07 turns 30 and 32",
+      "summary": "Modern civilization kills its own children (abortion) while artificially keeping pets such as pigs, dogs, and cats — a perversion of the natural parental tendency.",
+      "answers_questions": [
+        "What is wrong with modern civilization's treatment of children versus pets?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_005",
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct critique; conversational.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_MW_NEW_YORK_S07_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Ācchā? Why upset? It has no soul. Kill it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "parent_ref": "LECTURE_760711_MW_NEW_YORK_S07_T034",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Ācchā? Why upset? It has no soul. Kill it.",
+      "source_text_reference": "S07 turn 34 (responding to turn 33)",
+      "summary": "Prabhupāda ironically refutes the meat-eaters' claim that animals have no soul: if the dog truly had no soul, its killing should not upset them.",
+      "answers_questions": [
+        "Is the claim that animals have no soul consistent?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_006",
+        "LECTURE_760711_MW_NEW_YORK_S07_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Ironic refutation; sense requires context of turn 33 (animal-soul claim); jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760711_MW_NEW_YORK_S07_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "para-upakāra",
+      "legacy_transliteration": "para-upakara",
+      "base_form": "para-upakāra",
+      "english_gloss": "doing welfare / benefit to others",
+      "grammar_note": "para (others) + upakāra (benefit/welfare); compound",
+      "source_text_reference": "S07 turn 15",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ParaUpakara",
+        "Concept_CaitanyaMahaprabhuMission"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly spoken by Prabhupāda and glossed in context ('doing welfare to others').",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760711_MW_NEW_YORK_S07_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "jīva",
+      "legacy_transliteration": "jiva",
+      "base_form": "jīva",
+      "english_gloss": "living entity, individual soul",
+      "grammar_note": "used by the devotee questioner ('a jīva soul')",
+      "source_text_reference": "S07 turn 11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_IndividualSoul"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in an audience question (non-authoritative context); captured for lexical map.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_ParaUpakara",
+      "label": "Para-upakāra (welfare work for others)",
+      "type": "theological_entity",
+      "aliases": [
+        "welfare to others",
+        "benefiting others"
+      ],
+      "sanskrit_labels": [
+        "para-upakāra"
+      ],
+      "description": "The principle of doing welfare/benefit to others; identified by Prabhupāda as the mission of Caitanya Mahāprabhu for one coming from India.",
+      "canonical_definition": "Doing welfare to others, as the mission inaugurated by Caitanya Mahāprabhu.",
+      "definition_source_refs": [
+        "S07 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_MW_NEW_YORK_S07_T015"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760711_MW_NEW_YORK_S07_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ParaUpakara",
+        "Concept_WelfareWork",
+        "Concept_CaitanyaMission"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly named and glossed in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhuMission",
+      "label": "Mission of Caitanya Mahāprabhu",
+      "type": "theological_entity",
+      "aliases": [
+        "Caitanya Mahāprabhu's mission",
+        "India's mission"
+      ],
+      "sanskrit_labels": [],
+      "description": "The mission of Śrī Caitanya Mahāprabhu, identified with para-upakāra (welfare of others) and the duty of one coming from India.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_MW_NEW_YORK_S07_T015"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760711_MW_NEW_YORK_S07_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhuMission"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CheatingPseudoTeacher",
+      "label": "Cheating pseudo-teacher from India",
+      "type": "refuted_view",
+      "aliases": [
+        "false guru",
+        "cheating businessman-teacher"
+      ],
+      "sanskrit_labels": [],
+      "description": "A so-called teacher coming from India who, in the name of welfare (para-upakāra), actually exploits and cheats seekers for gain.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 6",
+        "S07 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_MW_NEW_YORK_S07_T006",
+        "LECTURE_760711_MW_NEW_YORK_S07_T015"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PseudoGuru",
+        "Concept_CheatingTeacher"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Described by Prabhupāda in contrast to genuine welfare work.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ExecutingGurusOrder",
+      "label": "Executing the order of one's spiritual master",
+      "type": "practice",
+      "aliases": [
+        "Guru Mahārāja's order",
+        "serving the order of the spiritual master"
+      ],
+      "sanskrit_labels": [],
+      "description": "The bona fide preacher's motive: to carry out the instruction of his spiritual master rather than to cheat or profit.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_MW_NEW_YORK_S07_T008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GuruOrder",
+        "Concept_ExecutingGurusOrder"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's own stated motive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChildKillingAbortion",
+      "label": "Killing of children (abortion) in modern civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "child is killed",
+        "abortion"
+      ],
+      "sanskrit_labels": [],
+      "description": "The practice of killing one's own children, which Prabhupāda identifies as characteristic of modern civilization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 30",
+        "S07 turn 32"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_MW_NEW_YORK_S07_T030"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Abortion",
+        "Concept_ChildKilling"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PetKeeping",
+      "label": "Artificial pet-keeping",
+      "type": "modern_concept",
+      "aliases": [
+        "taking a pig, dog or cat",
+        "treating a dog as one's child"
+      ],
+      "sanskrit_labels": [],
+      "description": "The practice of keeping animals (pigs, dogs, cats) as substitutes for children, which Prabhupāda critiques as artificial and a mark of modern civilization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 28",
+        "S07 turn 30",
+        "S07 turn 32"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_MW_NEW_YORK_S07_T030"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PetKeeping"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct critique in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual soul (jīva)",
+      "type": "theological_entity",
+      "aliases": [
+        "living entity",
+        "jīva soul",
+        "ātmā"
+      ],
+      "sanskrit_labels": [
+        "jīva"
+      ],
+      "description": "The individual living entity. In this segment it is the implicit referent of Prabhupāda's refutation of the 'animals have no soul' view, and the subject of a devotee's question about the jīva's pastimes with God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 11",
+        "S07 turn 34"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_MW_NEW_YORK_S07_T011",
+        "LECTURE_760711_MW_NEW_YORK_S07_T034"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760711_MW_NEW_YORK_S07_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva sensitive; implied in refutation and raised in audience question.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhu",
+      "label": "Śrī Caitanya Mahāprabhu",
+      "type": "person",
+      "aliases": [
+        "Caitanya Mahāprabhu",
+        "Lord Caitanya"
+      ],
+      "sanskrit_labels": [],
+      "description": "Śrī Caitanya Mahāprabhu, whose mission (para-upakāra) Prabhupāda invokes as the standard for one coming from India.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_MW_NEW_YORK_S07_T015"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GuruMaharajaBhaktisiddhanta",
+      "label": "Guru Mahārāja (Prabhupāda's spiritual master)",
+      "type": "person",
+      "aliases": [
+        "my Guru Mahārāja",
+        "Bhaktisiddhānta Sarasvatī Ṭhākura"
+      ],
+      "sanskrit_labels": [],
+      "description": "Prabhupāda's spiritual master, whose order Prabhupāda states he came to the West to execute. (Identity as Bhaktisiddhānta Sarasvatī Ṭhākura is contextual, not named in this segment.)",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_MW_NEW_YORK_S07_T008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhaktisiddhantaSarasvati",
+        "Concept_GuruMaharaja"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Referred to as 'my Guru Mahārāja'; specific identity inferred from context, not named in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because you expect something from India... you go there to get something from India. That's a fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "claim_text": "Westerners approach teachers coming from India because they expect to receive something of spiritual value from India.",
+      "claim_type": "sociological",
+      "source_text_reference": "S07 turns 2, 4",
+      "basis_chunk_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they know that \"These people, they are wanting something, so let us go and cheat.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "claim_text": "Pseudo-teachers from India knowingly exploit Western seekers' expectation in order to cheat them for gain.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turns 6, 15",
+      "basis_chunk_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I have not come here to cheat you nor to gain. I've come to execute the order of my Guru Mahārāja.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "claim_text": "Prabhupāda states that he came to the West not to cheat or to profit, but to execute the order of his Guru Mahārāja.",
+      "claim_type": "historical",
+      "source_text_reference": "S07 turns 8, 10",
+      "basis_chunk_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "First-person declaration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Caitanya Mahāprabhu's mission, para-upakāra... for doing welfare to others, not to cheat them.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "claim_text": "Caitanya Mahāprabhu's mission is para-upakāra (doing welfare to others); one who comes from India should come to do welfare, not to cheat.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turn 15",
+      "basis_chunk_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; doctrinal content but conversational authority (P0C) cannot define siddhānta.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Child is killed and pig is taken, dog is taken. This is their civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "claim_text": "Modern civilization kills its own children while artificially keeping pets (pigs, dogs, cats) as substitutes, perverting the natural tendency toward parenthood.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S07 turns 30, 32",
+      "basis_chunk_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Ācchā? Why upset? It has no soul. Kill it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "claim_text": "The materialist/meat-eater claim that animals have no soul is self-contradictory: if the dog truly had no soul, its being killed should cause no distress — yet people become upset, revealing they implicitly accept the animal has a soul.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turn 34 (in response to turn 33)",
+      "basis_chunk_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Ironic refutation; relies on the audience-stated 'animal has no soul' context in turn 33; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct turn-to-claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_T030",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 30",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct turn-to-claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_T034",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 34",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct turn-to-claim; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760711_MW_NEW_YORK_S07_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S07 turns 33-34",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim refutes the 'animal has no soul' view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: authoritative claim -> refuted view.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhuMission",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_ParaUpakara",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda identifies the mission with para-upakāra.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_ParaUpakara",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes welfare work.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "Concept_CheatingPseudoTeacher",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_ParaUpakara",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda contrasts genuine para-upakāra with those who cheat in its name.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "Concept_ChildKillingAbortion",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_PetKeeping",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turns 30, 32",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda juxtaposes killing one's child with keeping pets as the mark of modern civilization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhuMission",
+      "source_node_type": "Concept",
+      "relationship_type": "ORIGINATES_FROM",
+      "target_node_id": "Concept_CaitanyaMahaprabhu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 15",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The mission is explicitly attributed to Caitanya Mahāprabhu.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_GuruMaharajaBhaktisiddhanta",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refers to his Guru Mahārāja's order.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 34",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "The refutation affirms that even an animal possesses the soul (jīva).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_PetKeeping",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turns 36-37",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Humorous anecdote narrated by a disciple and confirmed by Prabhupāda; loosely illustrates cultural attitudes to pets/animals.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 62,
+      "confidence_band": "low",
+      "confidence_reason": "Allusion to Caitanya-caritāmṛta para-upakāra teaching; not quoted verbatim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Citation is an allusion, not an explicit verse quotation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_MW_NEW_YORK_S07_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "source_node_id": "LECTURE_760711_MW_NEW_YORK_S07",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760711_MW_NEW_YORK_S07_T015",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S07",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760711_MW_NEW_YORK_S07_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turn 2",
+      "canonical_source_reference": "Morning Walk, July 11, 1976, New York — S07 turn 2",
+      "raw_text_pointer": "760711_MW_NEW_YORK_S07_T002",
+      "short_evidence_phrase": "you go there to get something from India",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from Prabhupāda's turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_MW_NEW_YORK_S07_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turn 6",
+      "canonical_source_reference": "Morning Walk, July 11, 1976, New York — S07 turn 6",
+      "raw_text_pointer": "760711_MW_NEW_YORK_S07_T006",
+      "short_evidence_phrase": "they are wanting something, so let us go and cheat",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_MW_NEW_YORK_S07_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turns 8, 10",
+      "canonical_source_reference": "Morning Walk, July 11, 1976, New York — S07 turns 8, 10",
+      "raw_text_pointer": "760711_MW_NEW_YORK_S07_T008",
+      "short_evidence_phrase": "I've come to execute the order of my Guru Mahārāja",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim first-person statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_MW_NEW_YORK_S07_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turn 15",
+      "canonical_source_reference": "Morning Walk, July 11, 1976, New York — S07 turn 15",
+      "raw_text_pointer": "760711_MW_NEW_YORK_S07_T015",
+      "short_evidence_phrase": "Caitanya Mahāprabhu's mission, para-upakāra... for doing welfare to others",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim definitional statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_MW_NEW_YORK_S07_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turns 30, 32",
+      "canonical_source_reference": "Morning Walk, July 11, 1976, New York — S07 turns 30, 32",
+      "raw_text_pointer": "760711_MW_NEW_YORK_S07_T030",
+      "short_evidence_phrase": "Child is killed and pig is taken, dog is taken. This is their civilization.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_MW_NEW_YORK_S07_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turns 33, 34",
+      "canonical_source_reference": "Morning Walk, July 11, 1976, New York — S07 turns 33-34",
+      "raw_text_pointer": "760711_MW_NEW_YORK_S07_T034",
+      "short_evidence_phrase": "Why upset? It has no soul. Kill it.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim ironic refutation; requires turn-33 context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Caitanya-caritāmṛta (para-upakāra teaching)",
+      "source_reference": "Cc. Ādi 9.41 (candidate — not explicitly cited)",
+      "citation_text_or_pointer": "S07 turn 15",
+      "quoted_text_as_appears": "Caitanya Mahāprabhu's mission, para-upakāra... for doing welfare to others",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "LECTURE_760711_MW_NEW_YORK_S07_T015",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "allusion",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_T015"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_ParaUpakara",
+        "Concept_CaitanyaMahaprabhuMission"
+      ],
+      "normalized_reference_candidate": "CC_ADI_9_41",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (text); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_ADI_9_41",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [
+        "CC_ADI_9_41"
+      ],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 turn 15",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "The phrase 'para-upakāra' and 'Caitanya Mahāprabhu's mission' alludes to CC Ādi 9.41 but is not quoted verbatim or cited explicitly; requires verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760711_MW_NEW_YORK_S07_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Animals have no soul (and so may be killed and eaten)",
+      "view_summary": "The view, reported as held by meat-eaters, that an animal has no soul, which is used to justify killing cows and eating meat.",
+      "who_or_what_holds_view": "Meat-eaters / materialists (reported by Tripurāri in turn 33)",
+      "refuted_by_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_006"
+      ],
+      "source_text_reference": "S07 turns 33, 34",
+      "refutation_reason": "Prabhupāda ironically shows the inconsistency: if the animal truly had no soul, people would not become upset at its being killed — their distress reveals they implicitly recognize the animal has a soul.",
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "View clearly reported in-segment and refuted by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760711_MW_NEW_YORK_S07_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "One who comes from India (as a teacher/emissary) should come for para-upakāra — to do welfare to others, following Caitanya Mahāprabhu's mission — not to cheat them for personal gain.",
+      "basis_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_ParaUpakara",
+        "Concept_CaitanyaMahaprabhuMission"
+      ],
+      "source_text_reference": "S07 turn 15",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "mission_conduct"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied prescriptive statement ('he should come for para-upakāra').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_760711_MW_NEW_YORK_S07_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "practical_case",
+      "title_or_short_label": "Hong Kong restaurant: pet dog prepared as dinner",
+      "narrator_or_speaker": "Tamāla Kṛṣṇa",
+      "speaker_status": "disciple",
+      "story_summary": "A touring family in Hong Kong left their pet dog on a leash outside a restaurant and gestured to the doorman to 'take care of' it; when they returned the dog was gone — the staff had understood the gesture as an order and had prepared (cooked) the dog for them. Prabhupāda confirms such things happen.",
+      "characters_or_persons": [
+        "touring family",
+        "restaurant doorman"
+      ],
+      "places": [
+        "Hong Kong"
+      ],
+      "time_context": null,
+      "source_text_reference": "S07 turns 36-37",
+      "teaching_purpose": "other",
+      "related_claim_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_PetKeeping"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Anecdote narrated by a disciple, confirmed by Prabhupāda; humorous/cultural, not doctrinal.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Narrated by a disciple as a humorous anecdote; not to be used as doctrinal evidence.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Preaching and Mission Layer",
+    "Bhakti Science",
+    "Epistemology",
+    "Jiva-tattva",
+    "Ontology",
+    "Sociology",
+    "Ethics and Character",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "History / Sacred History"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_760711_MW_NEW_YORK_S07_SF_001",
+      "topic": "jiva-tattva",
+      "detail": "Refutation of 'animals have no soul' and the devotee's question about the jīva's pastimes with God both touch jīva-tattva; senior review advised.",
+      "related_node_ids": [
+        "LECTURE_760711_MW_NEW_YORK_S07_CL_006",
+        "LECTURE_760711_MW_NEW_YORK_S07_RV_001",
+        "LECTURE_760711_MW_NEW_YORK_S07_Q_001"
+      ],
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered sequence, causal chain, or stage-by-stage progression appears in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "The only analogy in the segment (glowworms vs. sun, turn 5) was spoken by an audience member (Bali-mardana) as praise, not an authoritative Prabhupāda teaching analogy, so no authoritative analogy node was emitted.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "answer_nodes",
+      "layer_or_field": "answer_nodes",
+      "description": "The devotee's jīva-pastimes question (turn 11) was not substantively answered in-segment — Prabhupāda replied 'What is that?' and the question was dismissed as 'crazy'; therefore no authoritative answer node was created.",
+      "impact": "medium",
+      "action_required": "human_review"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input manifest speaker_turns tagged Prabhupāda turns as P0B, but this is a Morning Walk (MW) unit whose authority_profile (lecture metadata) is P0C / SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta=false. Per the mandatory 'Authority is INHERITED' rule for RC*/MW/IV units, all extracted nodes were emitted as P0C (conversational), not P0B. De-escalation recorded for human confirmation.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva (animal soul refutation; devotee question on jīva's pastimes with God). Relevant nodes carry senior_review_required=true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Devotee's question on whether a jīva can have pastimes in relation to God (turn 11) was deflected in this segment; a substantive answer, if any, is not present here.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_VERSE_LINK_NOTED",
+      "detail": "Theme of Caitanya Mahāprabhu's mission / India's spiritual mission continues from S06; recorded as a cross_segment_link_candidate.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "AUDIENCE_SPEAKER_UNATTRIBUTED",
+      "detail": "Turn 11/13 speaker is labelled only 'Devotee' (unnamed); modeled as non-authoritative audience with speaker name not individually resolved.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "WARNING",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority de-escalation from manifest P0B to unit P0C per MW rule."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "WARNING",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Caitanya Mahāprabhu / para-upakāra citation is an allusion (CC Ādi 9.41 candidate), not verbatim; needs source verification.",
+      "Devotee jīva-pastimes question not answered in-segment."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760711_MW_NEW_YORK_S07_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_MW_NEW_YORK_S07"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760711_MW_NEW_YORK_S07_T011",
+      "question_text_or_pointer": "Is it possible that a living entity, a jīva soul, can have pastimes in relation to God?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S07 turn 11",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question; touches jīva-tattva (sensitive); not substantively answered in-segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760711_MW_NEW_YORK_S07_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_004",
+      "to_segment_id": "760711_MW_NEW_YORK_S06",
+      "to_reference_hint": "In S06 Prabhupāda states Caitanya Mahāprabhu's order to speak Vedic culture is 'India's mission'; S07 develops this as para-upakāra.",
+      "evidence_span_or_pointer": "S07 turn 15; cf. S06 ('That is Caitanya Mahāprabhu's order... That is India's mission.')",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuity on Caitanya Mahāprabhu's mission / India's mission.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760711_MW_NEW_YORK_S07_XL_002",
+      "link_type": "refers_forward_to",
+      "from_node_id": "LECTURE_760711_MW_NEW_YORK_S07_CL_003",
+      "to_segment_id": "760711_MW_NEW_YORK_S08",
+      "to_reference_hint": "The theme of executing the spiritual master's mission continues in S08 (disciples assisting the spiritual master's mission; demigods accompanying Kṛṣṇa).",
+      "evidence_span_or_pointer": "S07 turn 8; cf. S08 discussion on spiritual master's mission and assistants.",
+      "confidence_score_percent": 68,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Related but looser thematic link to S08.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable domain, node type, relationship type, or chunk/claim type emerged; the segment's content (mission ethics, modern critique, jīva-tattva refutation, anecdote) is fully covered by existing types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760711_MW_NEW_YORK_S07",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept nodes use canonical registry IDs (Concept_*) per global concept registry convention; all source-specific nodes use the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Animals have no soul (reported view, refuted)",
+      "jīva's pastimes in relation to God (audience question, unanswered)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Keep the 'animals have no soul' statement explicitly marked as a RefutedView; do not present the unanswered jīva-pastimes question as settled doctrine.",
+    "notes": "Jīva-tattva sensitivity; conversational (P0C) authority cannot define siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority de-escalation (manifest P0B → unit P0C) for MW.",
+      "Verify the Caitanya-caritāmṛta (CC Ādi 9.41) para-upakāra allusion.",
+      "Decide handling of the unanswered jīva-pastimes question."
+    ],
+    "minor_improvements": [
+      "Resolve the unnamed 'Devotee' speaker if possible.",
+      "Populate input_file_trace offsets when source file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

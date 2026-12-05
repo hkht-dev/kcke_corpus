@@ -1,0 +1,3119 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760725_L2_LONDON_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760725_L2_LONDON_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760725_L2_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760725_L2_LONDON_S01",
+    "lecture_id": "760725_L2_LONDON",
+    "title": "Sunday Feast Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760725_L2_LONDON_S01",
+    "segment_index": 1,
+    "total_segments": 5,
+    "previous_segment_id": null,
+    "next_segment_id": "760725_L2_LONDON_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760725_L2_LONDON_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760725_L2_LONDON_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "general_address",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 78,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Sunday Feast",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "opening",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit maṅgalācaraṇa/praṇāma prayers and the mahā-mantra recited in Sanskrit.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1976-07-25",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "LECTURE_760725_L2_LONDON_S01",
+    "canonical_source_reference": "Śrīla Prabhupāda Sunday Feast Lecture, London, July 25, 1976 — Segment 1 (maṅgalācaraṇa and opening)",
+    "raw_text_ref": "760725_L2_LONDON_S01 target segment text",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": false,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": "760725_L2_LONDON_S01_T001",
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760725_L2_LONDON",
+    "lecture_title": "Sunday Feast Lecture",
+    "date_iso": "1976-07-25",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760725_L2_LONDON_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Opening maṅgalācaraṇa prayers (Rūpa praṇati, Pañca-tattva/Caitanya praṇati, Kṛṣṇa praṇati, Rādhā praṇati, Vaiṣṇava praṇati, Pañca-tattva mantra, Hare Kṛṣṇa mahā-mantra) followed by Prabhupāda's explanation of Śrī Caitanya Mahāprabhu's mission as established by Rūpa and Sanātana Gosvāmī, their history, the six Gosvāmīs, and the temples they established in Vṛndāvana.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "invocation",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 75,
+    "speaker_turns": [
+      {
+        "turn_id": "760725_L2_LONDON_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full S01 turn: maṅgalācaraṇa prayers then explanation of Caitanya's mission, Rūpa/Sanātana Gosvāmī history, six Gosvāmīs, and Vṛndāvana temples.",
+        "source_text_reference": "760725_L2_LONDON_S01 turn T001",
+        "input_file_trace": {
+          "input_file_name": null,
+          "input_file_source_type": "txt",
+          "paragraph_id": "760725_L2_LONDON_S01_T001",
+          "sentence_index_if_available": null,
+          "raw_text_offset_start_if_available": null,
+          "raw_text_offset_end_if_available": null
+        }
+      }
+    ],
+    "transcript_ref": "760725_L2_LONDON_S01_T001",
+    "paragraphs": [
+      {
+        "paragraph_id": "760725_L2_LONDON_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "maṅgalācaraṇa prayers and mahā-mantra (quoted Sanskrit; emitted as scriptural_source_nodes)",
+        "source_text_reference": "760725_L2_LONDON_S01 opening invocation",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "760725_L2_LONDON_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Explanation of śrī-caitanya-mano-'bhiṣṭam: Caitanya's mission established by Rūpa and Sanātana Gosvāmī; their history as ministers; meeting at Rāmakeli; saṅkīrtana movement; establishing Rādhā-Kṛṣṇa temples.",
+        "source_text_reference": "760725_L2_LONDON_S01 teaching portion",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "760725_L2_LONDON_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "The six Gosvāmīs as direct disciples of Caitanya; specific temples established: Madana-mohana (Sanātana), Govindajī (Rūpa), Rādhā-Dāmodara (Jīva), Śyāmasundara (Śyāmānanda).",
+        "source_text_reference": "760725_L2_LONDON_S01 temple history",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760725_L2_LONDON_S01",
+      "node_type": "LectureSegment",
+      "label": "Sunday Feast Lecture, London — Segment 1",
+      "work_id": "760725_L2_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_760725_L2_LONDON",
+      "source_text_reference": "760725_L2_LONDON_S01",
+      "canonical_source_reference": "Sunday Feast Lecture, London, 1976-07-25, Segment 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760725_L2_LONDON_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (S01)",
+      "work_id": "760725_L2_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_760725_L2_LONDON_S01",
+      "source_text_reference": "760725_L2_LONDON_S01 turn T001",
+      "canonical_source_reference": "Sunday Feast Lecture, London, Segment 1, Prabhupāda turn",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker 'Prabhupāda'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "760725_L2_LONDON_S01_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "This chunk is the opening maṅgalācaraṇa / praṇāma prayers and mahā-mantra, recited (quoted) rather than a doctrinal assertion by Prabhupāda; the quoted prayers are emitted as scriptural_source_nodes.",
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "śrī-caitanya-mano-'bhīṣṭaṁ sthāpitaṁ yena bhū-tale ... hare kṛṣṇa hare kṛṣṇa ...",
+      "english_rendering_for_retrieval": "Opening invocation prayers offering obeisances to Rūpa Gosvāmī, the Vaiṣṇavas, Caitanya and associates, Kṛṣṇa, Rādhārāṇī, and the chanting of the Hare Kṛṣṇa mahā-mantra.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "parent_ref": "760725_L2_LONDON_S01_T001",
+      "parent_paragraph_id": "760725_L2_LONDON_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "maṅgalācaraṇa prayers (see scriptural_source_nodes CIT_001..CIT_007)",
+      "source_text_reference": "760725_L2_LONDON_S01 opening invocation",
+      "summary": "Opening maṅgalācaraṇa prayers and the Hare Kṛṣṇa mahā-mantra.",
+      "answers_questions": [
+        "How does the lecture begin / what invocation is offered?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "760725_L2_LONDON_S01_REL_010",
+        "760725_L2_LONDON_S01_REL_011",
+        "760725_L2_LONDON_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted prayers preserved verbatim; recitation, not a propositional claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760725_L2_LONDON_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So śrī-caitanya-mano-'bhiṣṭam. Śrī Caitanya Mahāprabhu's ambition, or mission... His ambition was propagated, or established, by Śrīla Rūpa Gosvāmī, Sanātana Gosvāmī.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "parent_ref": "760725_L2_LONDON_S01_T001",
+      "parent_paragraph_id": "760725_L2_LONDON_S01_P002",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Śrī Caitanya Mahāprabhu's mission was established on earth by Śrīla Rūpa Gosvāmī and Sanātana Gosvāmī.",
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion",
+      "summary": "Caitanya's mission was established by Rūpa and Sanātana Gosvāmī.",
+      "answers_questions": [
+        "Whose mission does the Kṛṣṇa consciousness movement carry, and who established it on earth?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "760725_L2_LONDON_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "760725_L2_LONDON_S01_REL_001",
+        "760725_L2_LONDON_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760725_L2_LONDON_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They were ministers in charge of the then Pathan government in Bengal and very learned scholar in Urdu and Sanskrit, but after meeting Śrī Caitanya Mahāprabhu at Rāmakeli village in the district of Malda in Bengal... So then they joined to preach this saṅkīrtana movement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "parent_ref": "760725_L2_LONDON_S01_T001",
+      "parent_paragraph_id": "760725_L2_LONDON_S01_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Rūpa and Sanātana were ministers in the Pathan government in Bengal, learned in Urdu and Sanskrit; after meeting Caitanya at Rāmakeli they joined to preach the saṅkīrtana movement.",
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion",
+      "summary": "Historical background of Rūpa and Sanātana joining Caitanya's movement.",
+      "answers_questions": [
+        "Who were Rūpa and Sanātana before joining Caitanya, and how did they join?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Biography"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "760725_L2_LONDON_S01_CL_002",
+        "760725_L2_LONDON_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "760725_L2_LONDON_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "760725_L2_LONDON_S01_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Historical narrative directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760725_L2_LONDON_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So their mission was to establish the Rādhā-Govinda Mandir, as many as possible. They first started in Vṛndāvana, Madana-mohana temple.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "parent_ref": "760725_L2_LONDON_S01_T001",
+      "parent_paragraph_id": "760725_L2_LONDON_S01_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "One item of the mission was to establish as many Rādhā-Govinda (Rādhā-Kṛṣṇa) temples as possible, beginning in Vṛndāvana.",
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion",
+      "summary": "Establishing Rādhā-Kṛṣṇa temples was part of the mission.",
+      "answers_questions": [
+        "What was one practical item of Caitanya's mission carried out by the Gosvāmīs?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "760725_L2_LONDON_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "760725_L2_LONDON_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760725_L2_LONDON_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "the most important, because they were established by the Gosvāmīs---Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha---the six Gosvāmīs, direct disciple of Śrī Caitanya Mahāprabhu.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "parent_ref": "760725_L2_LONDON_S01_T001",
+      "parent_paragraph_id": "760725_L2_LONDON_S01_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The six Gosvāmīs — Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha — were direct disciples of Śrī Caitanya Mahāprabhu.",
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion",
+      "summary": "The six Gosvāmīs are direct disciples of Caitanya.",
+      "answers_questions": [
+        "Who are the six Gosvāmīs and what is their relation to Caitanya?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "760725_L2_LONDON_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "760725_L2_LONDON_S01_REL_004",
+        "760725_L2_LONDON_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760725_L2_LONDON_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The Sanātana Gosvāmī established first the Madana-mohana temple. Then Rūpa Gosvāmī established Govindajī's temple. Then Jīva Gosvāmī established Rādhā-Dāmodara temple... Śyāmānanda Gosvāmī, he established Śyāmasundara temple.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "parent_ref": "760725_L2_LONDON_S01_T001",
+      "parent_paragraph_id": "760725_L2_LONDON_S01_P003",
+      "chunk_sequence_number": 6,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Specific temples established by individual Gosvāmīs: Madana-mohana (Sanātana), Govindajī (Rūpa), Rādhā-Dāmodara (Jīva), Śyāmasundara (Śyāmānanda).",
+      "source_text_reference": "760725_L2_LONDON_S01 temple history",
+      "summary": "Which Gosvāmī established which Vṛndāvana temple.",
+      "answers_questions": [
+        "Which temples were established by which Gosvāmīs in Vṛndāvana?"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "760725_L2_LONDON_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "760725_L2_LONDON_S01_REL_006",
+        "760725_L2_LONDON_S01_REL_007",
+        "760725_L2_LONDON_S01_REL_008",
+        "760725_L2_LONDON_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "760725_L2_LONDON_S01_ST_002"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; one establisher ('...Gosvāmī established Rādhā-Madana-mohana') is marked unclear in transcript by [break].",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "760725_L2_LONDON_S01_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": "saṅkīrtana",
+      "iast": "saṅkīrtana",
+      "legacy_transliteration": "sankirtana",
+      "base_form": "saṅkīrtana",
+      "english_gloss": "congregational chanting of the holy names of the Lord (the movement Caitanya propagated)",
+      "grammar_note": null,
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SankirtanaMovement"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "760725_L2_LONDON_S01_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": "gosvāmī",
+      "iast": "gosvāmī",
+      "legacy_transliteration": "gosvami",
+      "base_form": "gosvāmī",
+      "english_gloss": "master of the senses; title of the six principal disciples of Caitanya (the Gosvāmīs of Vṛndāvana)",
+      "grammar_note": null,
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SixGosvamis"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "760725_L2_LONDON_S01_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": "manaḥ-abhīṣṭa",
+      "iast": "mano-'bhīṣṭa",
+      "legacy_transliteration": "mano-abhishta",
+      "base_form": "mano-'bhīṣṭa",
+      "english_gloss": "the cherished desire / ambition of the mind (here, Caitanya's mission)",
+      "grammar_note": "compound: manaḥ (mind) + abhīṣṭa (desired)",
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SriCaitanyaMission"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed ('ambition, or mission') in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SriCaitanyaMahaprabhu",
+      "label": "Śrī Caitanya Mahāprabhu",
+      "type": "theological_entity",
+      "aliases": [
+        "Caitanya",
+        "Kṛṣṇa Caitanya",
+        "Gaurāṅga"
+      ],
+      "sanskrit_labels": [
+        "Śrī Caitanya Mahāprabhu"
+      ],
+      "description": "Lord Śrī Caitanya Mahāprabhu, whose mission (mano-'bhiṣṭa) to propagate the saṅkīrtana movement was established on earth by the Gosvāmīs.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_002",
+        "760725_L2_LONDON_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "760725_L2_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SriCaitanyaMahaprabhu",
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central figure named repeatedly in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SriCaitanyaMission",
+      "label": "Mission of Śrī Caitanya Mahāprabhu",
+      "type": "domain_concept",
+      "aliases": [
+        "Caitanya's ambition",
+        "mano-'bhiṣṭa",
+        "Caitanya's mission"
+      ],
+      "sanskrit_labels": [
+        "śrī-caitanya-mano-'bhīṣṭa"
+      ],
+      "description": "The cherished mission of Śrī Caitanya Mahāprabhu to propagate Kṛṣṇa consciousness, established on earth (bhū-tale) through the Gosvāmīs.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "760725_L2_LONDON_S01_IC_002"
+      ],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "760725_L2_LONDON_S01_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "760725_L2_LONDON_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "760725_L2_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SriCaitanyaMission"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly explained in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RupaGosvami",
+      "label": "Śrīla Rūpa Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Rūpa Gosvāmī"
+      ],
+      "sanskrit_labels": [
+        "Śrīla Rūpa Gosvāmī"
+      ],
+      "description": "Principal disciple of Caitanya, formerly a minister in the Pathan government in Bengal; established the Govindajī temple in Vṛndāvana and helped establish Caitanya's mission.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_002",
+        "760725_L2_LONDON_S01_IC_005",
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "760725_L2_LONDON_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RupaGosvami"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named repeatedly in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SanatanaGosvami",
+      "label": "Śrīla Sanātana Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Sanātana Gosvāmī"
+      ],
+      "sanskrit_labels": [
+        "Śrīla Sanātana Gosvāmī"
+      ],
+      "description": "Elder brother of Rūpa Gosvāmī, minister in the Pathan government; established the Madana-mohana temple in Vṛndāvana.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_002",
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "760725_L2_LONDON_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SanatanaGosvami"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named repeatedly in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_JivaGosvami",
+      "label": "Śrīla Jīva Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Jīva Gosvāmī",
+        "Śrī Jīva"
+      ],
+      "sanskrit_labels": [
+        "Śrīla Jīva Gosvāmī"
+      ],
+      "description": "One of the six Gosvāmīs, direct disciple of Caitanya; established the Rādhā-Dāmodara temple in Vṛndāvana.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_005",
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "760725_L2_LONDON_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_JivaGosvami"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SyamanandaGosvami",
+      "label": "Śyāmānanda Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Śyāmānanda"
+      ],
+      "sanskrit_labels": [
+        "Śyāmānanda Gosvāmī"
+      ],
+      "description": "Gauḍīya Vaiṣṇava ācārya; stated in the segment to have established the Śyāmasundara temple.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SyamanandaGosvami"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SixGosvamis",
+      "label": "The Six Gosvāmīs of Vṛndāvana",
+      "type": "domain_concept",
+      "aliases": [
+        "Six Gosvāmīs",
+        "ṣaḍ-gosvāmī"
+      ],
+      "sanskrit_labels": [
+        "ṣaḍ-gosvāmī"
+      ],
+      "description": "The six principal disciples of Caitanya — Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha.",
+      "canonical_definition": "The six direct disciples of Śrī Caitanya Mahāprabhu who systematized Gauḍīya Vaiṣṇava theology and established temples in Vṛndāvana.",
+      "definition_source_refs": [
+        "760725_L2_LONDON_S01_IC_005"
+      ],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "760725_L2_LONDON_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "760725_L2_LONDON_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "760725_L2_LONDON_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SixGosvamis"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated explicitly in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SankirtanaMovement",
+      "label": "Saṅkīrtana Movement (Kṛṣṇa Consciousness Movement)",
+      "type": "practice",
+      "aliases": [
+        "saṅkīrtana movement",
+        "Kṛṣṇa consciousness movement"
+      ],
+      "sanskrit_labels": [
+        "saṅkīrtana"
+      ],
+      "description": "The congregational chanting movement propagated by Caitanya, which Rūpa and Sanātana joined to preach.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "760725_L2_LONDON_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SankirtanaMovement"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RadhaKrishnaTemple",
+      "label": "Rādhā-Kṛṣṇa (Rādhā-Govinda) Temple",
+      "type": "domain_concept",
+      "aliases": [
+        "Rādhā-Govinda Mandir",
+        "Rādhā-Kṛṣṇa temple"
+      ],
+      "sanskrit_labels": [
+        "Rādhā-Govinda Mandir"
+      ],
+      "description": "Temples of Rādhā and Kṛṣṇa, the establishment of which was a principal item of the Gosvāmīs' mission.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760725_L2_LONDON_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RadhaKrishnaTemple"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vrndavana",
+      "label": "Vṛndāvana",
+      "type": "place",
+      "aliases": [
+        "Vrindavan"
+      ],
+      "sanskrit_labels": [
+        "Vṛndāvana"
+      ],
+      "description": "The holy town where the Gosvāmīs established their temples; described as having about five thousand temples in a city of fifty thousand population.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_004",
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vrndavana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ramakeli",
+      "label": "Rāmakeli",
+      "type": "place",
+      "aliases": [
+        "Rāmakeli village"
+      ],
+      "sanskrit_labels": [],
+      "description": "Village in the district of Malda, North Bengal, said to have been the capital of Nawab Hussain Shah, where Rūpa and Sanātana met Caitanya Mahāprabhu.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ramakeli"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MadanaMohanaTemple",
+      "label": "Madana-mohana Temple (Vṛndāvana)",
+      "type": "place",
+      "aliases": [
+        "Madana-mohana"
+      ],
+      "sanskrit_labels": [
+        "Madana-mohana"
+      ],
+      "description": "Temple in Vṛndāvana established first by Sanātana Gosvāmī.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MadanaMohanaTemple"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GovindajiTemple",
+      "label": "Govindajī Temple (Vṛndāvana)",
+      "type": "place",
+      "aliases": [
+        "Govindajī's temple",
+        "Rādhā-Govinda"
+      ],
+      "sanskrit_labels": [
+        "Govindajī"
+      ],
+      "description": "Temple in Vṛndāvana established by Rūpa Gosvāmī.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GovindajiTemple"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RadhaDamodaraTemple",
+      "label": "Rādhā-Dāmodara Temple (Vṛndāvana)",
+      "type": "place",
+      "aliases": [
+        "Rādhā-Dāmodara"
+      ],
+      "sanskrit_labels": [
+        "Rādhā-Dāmodara"
+      ],
+      "description": "Temple in Vṛndāvana established by Jīva Gosvāmī.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RadhaDamodaraTemple"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SyamasundaraTemple",
+      "label": "Śyāmasundara Temple (Vṛndāvana)",
+      "type": "place",
+      "aliases": [
+        "Śyāmasundara"
+      ],
+      "sanskrit_labels": [
+        "Śyāmasundara"
+      ],
+      "description": "Temple in Vṛndāvana established by Śyāmānanda Gosvāmī.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SyamasundaraTemple"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Named in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "760725_L2_LONDON_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "His ambition was propagated, or established, by Śrīla Rūpa Gosvāmī, Sanātana Gosvāmī.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "claim_text": "The mission (mano-'bhiṣṭa) of Śrī Caitanya Mahāprabhu was established on earth by Śrīla Rūpa Gosvāmī and Sanātana Gosvāmī.",
+      "claim_type": "historical",
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion (IC_002)",
+      "basis_chunk_ids": [
+        "760725_L2_LONDON_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760725_L2_LONDON_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They were ministers in charge of the then Pathan government in Bengal and very learned scholar in Urdu and Sanskrit.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "claim_text": "Rūpa and Sanātana Gosvāmī were ministers in the Pathan (Nawab Hussain Shah) government in Bengal and learned scholars in Urdu and Sanskrit.",
+      "claim_type": "historical",
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion (IC_003)",
+      "basis_chunk_ids": [
+        "760725_L2_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Biography"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760725_L2_LONDON_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "after meeting Śrī Caitanya Mahāprabhu at Rāmakeli village... So then they joined to preach this saṅkīrtana movement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "claim_text": "After meeting Caitanya Mahāprabhu at Rāmakeli village (Malda district, Bengal), Rūpa and Sanātana joined to preach the saṅkīrtana (Kṛṣṇa consciousness) movement.",
+      "claim_type": "historical",
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion (IC_003)",
+      "basis_chunk_ids": [
+        "760725_L2_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760725_L2_LONDON_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So their mission was to establish the Rādhā-Govinda Mandir, as many as possible.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "claim_text": "One item of the Gosvāmīs' mission was to establish as many Rādhā-Govinda (Rādhā-Kṛṣṇa) temples as possible, beginning in Vṛndāvana with the Madana-mohana temple.",
+      "claim_type": "historical",
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion (IC_004)",
+      "basis_chunk_ids": [
+        "760725_L2_LONDON_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760725_L2_LONDON_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha---the six Gosvāmīs, direct disciple of Śrī Caitanya Mahāprabhu.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "claim_text": "The six Gosvāmīs — Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, and Dāsa Raghunātha — were direct disciples of Śrī Caitanya Mahāprabhu.",
+      "claim_type": "historical",
+      "source_text_reference": "760725_L2_LONDON_S01 teaching portion (IC_005)",
+      "basis_chunk_ids": [
+        "760725_L2_LONDON_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760725_L2_LONDON_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The Sanātana Gosvāmī established first the Madana-mohana temple. Then Rūpa Gosvāmī established Govindajī's temple. Then Jīva Gosvāmī established Rādhā-Dāmodara temple... Śyāmānanda Gosvāmī, he established Śyāmasundara temple.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "claim_text": "Specific Vṛndāvana temples were established by individual Gosvāmīs: Madana-mohana by Sanātana, Govindajī by Rūpa, Rādhā-Dāmodara by Jīva, and Śyāmasundara by Śyāmānanda.",
+      "claim_type": "historical",
+      "source_text_reference": "760725_L2_LONDON_S01 temple history (IC_006)",
+      "basis_chunk_ids": [
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; one establisher partly obscured by a transcript [break].",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_RupaGosvami",
+      "source_node_type": "concept_node",
+      "relationship_type": "ESTABLISHED",
+      "target_node_id": "Concept_SriCaitanyaMission",
+      "target_node_type": "concept_node",
+      "source_text_reference": "His ambition was ... established, by Śrīla Rūpa Gosvāmī (IC_002)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb ESTABLISHED; flagged in validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_SanatanaGosvami",
+      "source_node_type": "concept_node",
+      "relationship_type": "ESTABLISHED",
+      "target_node_id": "Concept_SriCaitanyaMission",
+      "target_node_type": "concept_node",
+      "source_text_reference": "His ambition was ... established, by ... Sanātana Gosvāmī (IC_002)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_SixGosvamis",
+      "source_node_type": "concept_node",
+      "relationship_type": "ESTABLISHED",
+      "target_node_id": "Concept_RadhaKrishnaTemple",
+      "target_node_type": "concept_node",
+      "source_text_reference": "their mission was to establish the Rādhā-Govinda Mandir (IC_004)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_SixGosvamis",
+      "source_node_type": "concept_node",
+      "relationship_type": "DISCIPLE_OF",
+      "target_node_id": "Concept_SriCaitanyaMahaprabhu",
+      "target_node_type": "concept_node",
+      "source_text_reference": "the six Gosvāmīs, direct disciple of Śrī Caitanya Mahāprabhu (IC_005)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_RupaGosvami",
+      "source_node_type": "concept_node",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SixGosvamis",
+      "target_node_type": "concept_node",
+      "source_text_reference": "the Gosvāmīs---Rūpa, Sanātana... (IC_005)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated as a member of the six Gosvāmīs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_SanatanaGosvami",
+      "source_node_type": "concept_node",
+      "relationship_type": "ESTABLISHED",
+      "target_node_id": "Concept_MadanaMohanaTemple",
+      "target_node_type": "concept_node",
+      "source_text_reference": "The Sanātana Gosvāmī established first the Madana-mohana temple (IC_006)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly paired in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_RupaGosvami",
+      "source_node_type": "concept_node",
+      "relationship_type": "ESTABLISHED",
+      "target_node_id": "Concept_GovindajiTemple",
+      "target_node_type": "concept_node",
+      "source_text_reference": "Then Rūpa Gosvāmī established Govindajī's temple (IC_006)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly paired in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_JivaGosvami",
+      "source_node_type": "concept_node",
+      "relationship_type": "ESTABLISHED",
+      "target_node_id": "Concept_RadhaDamodaraTemple",
+      "target_node_type": "concept_node",
+      "source_text_reference": "Then Jīva Gosvāmī established Rādhā-Dāmodara temple (IC_006)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly paired in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_SyamanandaGosvami",
+      "source_node_type": "concept_node",
+      "relationship_type": "ESTABLISHED",
+      "target_node_id": "Concept_SyamasundaraTemple",
+      "target_node_type": "concept_node",
+      "source_text_reference": "Śyāmānanda Gosvāmī, he established Śyāmasundara temple (IC_006)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Directly paired in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "760725_L2_LONDON_S01_T001",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "QUOTES",
+      "target_node_id": "760725_L2_LONDON_S01_CIT_001",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "śrī-caitanya-mano-'bhīṣṭaṁ sthāpitaṁ yena bhū-tale (opening invocation)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prayer recited at the opening of the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "760725_L2_LONDON_S01_CIT_001",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "760725_L2_LONDON_S01_CL_001",
+      "target_node_type": "claim_node",
+      "source_text_reference": "śrī-caitanya-mano-'bhiṣṭaṁ sthāpitaṁ yena bhū-tale → explained as Caitanya's mission established by the Gosvāmīs",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly glosses this prayer to make the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "760725_L2_LONDON_S01_T001",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "QUOTES",
+      "target_node_id": "760725_L2_LONDON_S01_CIT_007",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "hare kṛṣṇa hare kṛṣṇa ... (mahā-mantra recited at opening)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Mahā-mantra recited in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "760725_L2_LONDON_S01_ST_001",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Ramakeli",
+      "target_node_type": "concept_node",
+      "source_text_reference": "after meeting Śrī Caitanya Mahāprabhu at Rāmakeli village (IC_003)",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Place of meeting directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "760725_L2_LONDON_S01_ST_002",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_Vrndavana",
+      "target_node_type": "concept_node",
+      "source_text_reference": "They first started in Vṛndāvana... temples in Vṛndāvana (IC_004, IC_006)",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Temples located in Vṛndāvana, directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_MadanaMohanaTemple",
+      "source_node_type": "concept_node",
+      "relationship_type": "LOCATED_IN",
+      "target_node_id": "Concept_Vrndavana",
+      "target_node_type": "concept_node",
+      "source_text_reference": "They first started in Vṛndāvana, Madana-mohana temple (IC_004/IC_006)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "760725_L2_LONDON_S01_T001",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "STATES",
+      "target_node_id": "760725_L2_LONDON_S01_CL_001",
+      "target_node_type": "claim_node",
+      "source_text_reference": "His ambition was ... established by Śrīla Rūpa Gosvāmī, Sanātana Gosvāmī (IC_002)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760725_L2_LONDON_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "source_node_id": "Concept_SankirtanaMovement",
+      "source_node_type": "concept_node",
+      "relationship_type": "PROPAGATED_BY",
+      "target_node_id": "Concept_SriCaitanyaMahaprabhu",
+      "target_node_type": "concept_node",
+      "source_text_reference": "this saṅkīrtana movement, or Kṛṣṇa consciousness movement (IC_003); Caitanya's mission (IC_002)",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760725_L2_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "The saṅkīrtana movement is Caitanya's mission, directly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb PROPAGATED_BY; flagged.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "760725_L2_LONDON_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "760725_L2_LONDON_S01 (IC_002)",
+      "canonical_source_reference": "Sunday Feast Lecture, London, 1976-07-25, Segment 1",
+      "raw_text_pointer": "His ambition was propagated, or established, by Śrīla Rūpa Gosvāmī, Sanātana Gosvāmī.",
+      "short_evidence_phrase": "ambition ... established by Rūpa Gosvāmī, Sanātana Gosvāmī",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim lecture statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760725_L2_LONDON_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "760725_L2_LONDON_S01 (IC_005)",
+      "canonical_source_reference": "Sunday Feast Lecture, London, 1976-07-25, Segment 1",
+      "raw_text_pointer": "Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha---the six Gosvāmīs, direct disciple of Śrī Caitanya Mahāprabhu.",
+      "short_evidence_phrase": "the six Gosvāmīs, direct disciple of Caitanya",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim enumeration in lecture.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760725_L2_LONDON_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "760725_L2_LONDON_S01 (IC_003)",
+      "canonical_source_reference": "Sunday Feast Lecture, London, 1976-07-25, Segment 1",
+      "raw_text_pointer": "They were ministers in charge of the then Pathan government in Bengal and very learned scholar in Urdu and Sanskrit, but after meeting Śrī Caitanya Mahāprabhu at Rāmakeli village...",
+      "short_evidence_phrase": "ministers in the Pathan government; met Caitanya at Rāmakeli",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim lecture statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760725_L2_LONDON_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "760725_L2_LONDON_S01 (IC_004)",
+      "canonical_source_reference": "Sunday Feast Lecture, London, 1976-07-25, Segment 1",
+      "raw_text_pointer": "So their mission was to establish the Rādhā-Govinda Mandir, as many as possible. They first started in Vṛndāvana, Madana-mohana temple.",
+      "short_evidence_phrase": "mission to establish Rādhā-Govinda Mandir",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim lecture statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760725_L2_LONDON_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "760725_L2_LONDON_S01 (IC_006)",
+      "canonical_source_reference": "Sunday Feast Lecture, London, 1976-07-25, Segment 1",
+      "raw_text_pointer": "The Sanātana Gosvāmī established first the Madana-mohana temple. Then Rūpa Gosvāmī established Govindajī's temple. Then Jīva Gosvāmī established Rādhā-Dāmodara temple... Śyāmānanda Gosvāmī, he established Śyāmasundara temple.",
+      "short_evidence_phrase": "temple establishments by individual Gosvāmīs",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim lecture statement; one establisher partly obscured by [break].",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "760725_L2_LONDON_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Śrī Rūpa praṇati (maṅgalācaraṇa prayer to Śrīla Rūpa Gosvāmī)",
+      "source_reference": "Gauḍīya Vaiṣṇava praṇāma-mantra (traditional maṅgalācaraṇa)",
+      "citation_text_or_pointer": "śrī-caitanya-mano-'bhīṣṭaṁ sthāpitaṁ yena bhū-tale",
+      "quoted_text_as_appears": "śrī-caitanya-mano-'bhīṣṭaṁ\nsthāpitaṁ yena bhū-tale",
+      "quoted_text_iast": "śrī-caitanya-mano-'bhīṣṭaṁ sthāpitaṁ yena bhū-tale",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "When will Śrīla Rūpa Gosvāmī Prabhupāda, who has established within this material world the mission to fulfill the desire of Lord Caitanya, give me shelter under his lotus feet?",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "760725_L2_LONDON_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760725_L2_LONDON_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "760725_L2_LONDON_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_RupaGosvami",
+        "Concept_SriCaitanyaMission"
+      ],
+      "normalized_reference_candidate": "Śrī Rūpa praṇati",
+      "quoted_source_work_type": "acarya_prayer",
+      "quoted_source_category": "acarya_prayer",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "praṇāma-mantra",
+      "quoted_source_opening_words": "śrī-caitanya-mano-'bhīṣṭaṁ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760725_L2_LONDON_S01 opening invocation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted prayer explicitly recited; precise authorship/registry needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760725_L2_LONDON_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Caitanya / Pañca-tattva praṇati (sādvaitaṁ sāvadhūtaṁ)",
+      "source_reference": "Gauḍīya Vaiṣṇava praṇāma-mantra (traditional maṅgalācaraṇa)",
+      "citation_text_or_pointer": "sādvaitaṁ sāvadhūtaṁ parijana-sahitaṁ kṛṣṇa-caitanya-devaṁ...",
+      "quoted_text_as_appears": "sādvaitaṁ sāvadhūtaṁ parijana-sahitaṁ kṛṣṇa-caitanya-devaṁ\nśrī-rādhā-kṛṣṇa-pādān saha-gaṇa-lalitā-śrī-viśākhānvitāṁś ca",
+      "quoted_text_iast": "sādvaitaṁ sāvadhūtaṁ parijana-sahitaṁ kṛṣṇa-caitanya-devaṁ śrī-rādhā-kṛṣṇa-pādān saha-gaṇa-lalitā-śrī-viśākhānvitāṁś ca",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I offer my respectful obeisances unto the lotus feet of my spiritual master and unto the feet of all Vaiṣṇavas... Lord Kṛṣṇa Caitanya and Lord Nityānanda along with Advaita Ācārya, Gadādhara, Śrīvāsa... Rādhārāṇī and Kṛṣṇa with Lalitā and Viśākhā.",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "760725_L2_LONDON_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760725_L2_LONDON_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_SriCaitanyaMahaprabhu"
+      ],
+      "normalized_reference_candidate": "Caitanya praṇati",
+      "quoted_source_work_type": "acarya_prayer",
+      "quoted_source_category": "acarya_prayer",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "praṇāma-mantra",
+      "quoted_source_opening_words": "sādvaitaṁ sāvadhūtaṁ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760725_L2_LONDON_S01 opening invocation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verbatim; authorship/registry needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760725_L2_LONDON_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Kṛṣṇa praṇati (he kṛṣṇa karuṇā-sindho)",
+      "source_reference": "Gauḍīya Vaiṣṇava praṇāma-mantra (traditional maṅgalācaraṇa)",
+      "citation_text_or_pointer": "he kṛṣṇa karuṇā-sindho dīna-bandho jagat-pate...",
+      "quoted_text_as_appears": "he kṛṣṇa karuṇā-sindho\ndīna-bandho jagat-pate\ngopeśa gopikā-kānta\nrādhā-kānta namo 'stu te",
+      "quoted_text_iast": "he kṛṣṇa karuṇā-sindho dīna-bandho jagat-pate gopeśa gopikā-kānta rādhā-kānta namo 'stu te",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "O my dear Kṛṣṇa, You are the friend of the distressed and the source of creation. You are the master of the gopīs and the lover of Rādhārāṇī. I offer my respectful obeisances unto You.",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "760725_L2_LONDON_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760725_L2_LONDON_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "Kṛṣṇa praṇati",
+      "quoted_source_work_type": "acarya_prayer",
+      "quoted_source_category": "acarya_prayer",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "praṇāma-mantra",
+      "quoted_source_opening_words": "he kṛṣṇa karuṇā-sindho",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760725_L2_LONDON_S01 opening invocation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verbatim; authorship/registry needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760725_L2_LONDON_S01_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Rādhā praṇati (tapta-kāñcana-gaurāṅgi)",
+      "source_reference": "Gauḍīya Vaiṣṇava praṇāma-mantra (traditional maṅgalācaraṇa)",
+      "citation_text_or_pointer": "tapta-kāñcana-gaurāṅgi rādhe vṛndāvaneśvari...",
+      "quoted_text_as_appears": "tapta-kāñcana-gaurāṅgi\nrādhe vṛndāvaneśvari\nvṛṣabhānu-sute devi\npraṇamāmi hari-priye",
+      "quoted_text_iast": "tapta-kāñcana-gaurāṅgi rādhe vṛndāvaneśvari vṛṣabhānu-sute devi praṇamāmi hari-priye",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I offer my respects to Rādhārāṇī, whose bodily complexion is like molten gold and who is the Queen of Vṛndāvana. You are the daughter of King Vṛṣabhānu, and You are very dear to Lord Kṛṣṇa.",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "760725_L2_LONDON_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760725_L2_LONDON_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "Rādhā praṇati",
+      "quoted_source_work_type": "acarya_prayer",
+      "quoted_source_category": "acarya_prayer",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "praṇāma-mantra",
+      "quoted_source_opening_words": "tapta-kāñcana-gaurāṅgi",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760725_L2_LONDON_S01 opening invocation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verbatim; Rādhā-tattva is sensitive, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760725_L2_LONDON_S01_CIT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Vaiṣṇava praṇati (vāñchā-kalpatarubhyaś ca)",
+      "source_reference": "Gauḍīya Vaiṣṇava praṇāma-mantra (traditional maṅgalācaraṇa)",
+      "citation_text_or_pointer": "vāñchā-kalpatarubhyaś ca kṛpā-sindhubhya eva ca...",
+      "quoted_text_as_appears": "vāñchā-kalpatarubhyaś ca\nkṛpā-sindhubhya eva ca\npatitānāṁ pāvanebhyo\nvaiṣṇavebhyo namo namaḥ",
+      "quoted_text_iast": "vāñchā-kalpatarubhyaś ca kṛpā-sindhubhya eva ca patitānāṁ pāvanebhyo vaiṣṇavebhyo namo namaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I offer my respectful obeisances unto all the Vaiṣṇava devotees of the Lord. They can fulfill the desires of everyone, just like desire trees, and they are full of compassion for the fallen souls.",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "760725_L2_LONDON_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760725_L2_LONDON_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "Vaiṣṇava praṇati",
+      "quoted_source_work_type": "acarya_prayer",
+      "quoted_source_category": "acarya_prayer",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "praṇāma-mantra",
+      "quoted_source_opening_words": "vāñchā-kalpatarubhyaś ca",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760725_L2_LONDON_S01 opening invocation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verbatim; authorship/registry needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760725_L2_LONDON_S01_CIT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Pañca-tattva mahā-mantra (śrī-kṛṣṇa-caitanya prabhu-nityānanda)",
+      "source_reference": "Pañca-tattva mantra (traditional maṅgalācaraṇa)",
+      "citation_text_or_pointer": "śrī-kṛṣṇa-caitanya prabhu-nityānanda śrī-advaita gadādhara śrīvāsādi-gaura-bhakta-vṛnda",
+      "quoted_text_as_appears": "śrī-kṛṣṇa-caitanya\nprabhu-nityānanda\nśrī-advaita gadādhara\nśrīvāsādi-gaura-bhakta-vṛnda",
+      "quoted_text_iast": "śrī-kṛṣṇa-caitanya prabhu-nityānanda śrī-advaita gadādhara śrīvāsādi-gaura-bhakta-vṛnda",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I offer my obeisances to Śrī Kṛṣṇa Caitanya, Prabhu Nityānanda, Śrī Advaita, Gadādhara, Śrīvāsa and all others in the line of devotion.",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "760725_L2_LONDON_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760725_L2_LONDON_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_SriCaitanyaMahaprabhu"
+      ],
+      "normalized_reference_candidate": "Pañca-tattva mantra",
+      "quoted_source_work_type": "acarya_prayer",
+      "quoted_source_category": "acarya_prayer",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "mantra",
+      "quoted_source_opening_words": "śrī-kṛṣṇa-caitanya",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 75,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760725_L2_LONDON_S01 opening invocation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Standard Pañca-tattva mantra, quoted verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760725_L2_LONDON_S01_CIT_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Hare Kṛṣṇa mahā-mantra",
+      "source_reference": "Hare Kṛṣṇa mahā-mantra (cf. Kali-santaraṇa Upaniṣad)",
+      "citation_text_or_pointer": "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare / hare rāma hare rāma rāma rāma hare hare",
+      "quoted_text_as_appears": "hare kṛṣṇa hare kṛṣṇa\nkṛṣṇa kṛṣṇa hare hare\nhare rāma hare rāma\nrāma rāma hare hare",
+      "quoted_text_iast": "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare hare rāma hare rāma rāma rāma hare hare",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "760725_L2_LONDON_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760725_L2_LONDON_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_SankirtanaMovement"
+      ],
+      "normalized_reference_candidate": "Hare Kṛṣṇa mahā-mantra",
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "mahā-mantra",
+      "quoted_source_opening_words": "hare kṛṣṇa hare kṛṣṇa",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Kali-santaraṇa Upaniṣad",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "760725_L2_LONDON_S01 opening invocation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Mahā-mantra quoted verbatim; Upaniṣadic source attribution is a candidate pending verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [],
+  "instructions": [],
+  "stories_or_events": [
+    {
+      "story_id": "760725_L2_LONDON_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "Rūpa and Sanātana leave government service to join Caitanya at Rāmakeli",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Rūpa and Sanātana Gosvāmī were ministers in the Pathan (Nawab Hussain Shah) government in Bengal and learned scholars of Urdu and Sanskrit. After meeting Śrī Caitanya Mahāprabhu at Rāmakeli village (Malda district, North Bengal), they joined to preach the saṅkīrtana (Kṛṣṇa consciousness) movement.",
+      "characters_or_persons": [
+        "Rūpa Gosvāmī",
+        "Sanātana Gosvāmī",
+        "Śrī Caitanya Mahāprabhu",
+        "Nawab Hussain Shah"
+      ],
+      "places": [
+        "Rāmakeli",
+        "Malda district",
+        "Bengal"
+      ],
+      "time_context": "16th century, Gauḍa (Bengal) under Nawab Hussain Shah",
+      "source_text_reference": "760725_L2_LONDON_S01 (IC_003)",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "760725_L2_LONDON_S01_CL_002",
+        "760725_L2_LONDON_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_RupaGosvami",
+        "Concept_SanatanaGosvami",
+        "Concept_SriCaitanyaMahaprabhu",
+        "Concept_Ramakeli",
+        "Concept_SankirtanaMovement"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "760725_L2_LONDON_S01_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Biography"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Historical narrative directly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Historical/biographical context, not a doctrinal conclusion.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "760725_L2_LONDON_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760725_L2_LONDON_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "The six Gosvāmīs establish temples in Vṛndāvana",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "The six Gosvāmīs, direct disciples of Caitanya, established the most important temples of Vṛndāvana (a city of ~50,000 with ~5,000 temples): Sanātana established Madana-mohana, Rūpa established Govindajī, Jīva established Rādhā-Dāmodara, and Śyāmānanda established Śyāmasundara.",
+      "characters_or_persons": [
+        "Sanātana Gosvāmī",
+        "Rūpa Gosvāmī",
+        "Jīva Gosvāmī",
+        "Śyāmānanda Gosvāmī",
+        "Bhaṭṭa Raghunātha",
+        "Gopāla Bhaṭṭa",
+        "Dāsa Raghunātha"
+      ],
+      "places": [
+        "Vṛndāvana",
+        "Madana-mohana temple",
+        "Govindajī temple",
+        "Rādhā-Dāmodara temple",
+        "Śyāmasundara temple"
+      ],
+      "time_context": "16th century, Vṛndāvana",
+      "source_text_reference": "760725_L2_LONDON_S01 (IC_004, IC_006)",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "760725_L2_LONDON_S01_CL_004",
+        "760725_L2_LONDON_S01_CL_005",
+        "760725_L2_LONDON_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SixGosvamis",
+        "Concept_Vrndavana",
+        "Concept_MadanaMohanaTemple",
+        "Concept_GovindajiTemple",
+        "Concept_RadhaDamodaraTemple",
+        "Concept_SyamasundaraTemple"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "760725_L2_LONDON_S01_IC_004",
+        "760725_L2_LONDON_S01_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Historical narrative directly stated; one establisher partly obscured by [break].",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Historical context of temple establishment; not a doctrinal conclusion.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "History / Sacred History",
+    "Preaching and Mission Layer",
+    "Bhakti Science",
+    "Biography",
+    "Epistemology",
+    "Sādhana and Practice"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "760725_L2_LONDON_S01_FLAG_001",
+      "topic": "Rādhā-tattva (Rādhā praṇati prayer)",
+      "reason": "Rādhārāṇī glorification (CIT_004) touches rasa/intimate tattva; senior review advised for any downstream devotional use.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (explanatory comparison) appears in this invocation/historical segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/transformation sequence is present in this segment; it is invocation plus historical narrative.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "instructions",
+      "layer_or_field": "instructions",
+      "description": "No practical instruction, prescribed practice, or conduct conclusion is stated in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No refuted view is presented in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "has_audience_qa is false for this segment; no audience Q&A present.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "scriptural_source_nodes authorship",
+      "description": "Precise authorship/canonical registry references for the maṅgalācaraṇa praṇāma prayers are not stated in the transcript; marked NEEDS_SOURCE_VERIFICATION rather than asserted.",
+      "impact": "low",
+      "action_required": "citation-registry verification"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies, process_chains, instructions, and refuted_views are empty; this segment is invocation plus historical narrative. Reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs ESTABLISHED, DISCIPLE_OF, LOCATED_IN, PROPAGATED_BY, HAS_PLACE are used for clear historical relations; propose for registry normalization.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Rādhā praṇati prayer (CIT_004) references Rādhā-tattva; flagged senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "Quoted maṅgalācaraṇa prayers and mahā-mantra are Sanskrit in IAST/Latin script within an English-language lecture.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "A [break] in the temple-history portion obscures the establisher of the Rādhā-Madana-mohana temple; the preceding-named Gosvāmī could not be confirmed, so only confirmed pairings were extracted.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "EMPTY_WITH_REASON",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 2,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verbs used for historical relations; pending registry normalization.",
+      "Maṅgalācaraṇa prayer authorship marked NEEDS_SOURCE_VERIFICATION."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "760725_L2_LONDON_S01_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_SriCaitanyaMission",
+      "to_segment_id": "760725_L2_LONDON_S02",
+      "to_reference_hint": "Segment 2 continues: 'this mission, one of the items is to establish temples... especially Rādhā-Kṛṣṇa temples.'",
+      "evidence_span_or_pointer": "So this mission, one of the items is to establish temples (S02 opening, context).",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "S02 explicitly resumes 'this mission', continuing the topic established in S01.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material in this segment; invocation prayers, historical biography, and temple-establishment facts all map to existing node/edge/story types (quoted-prayer nodes, person/place concepts, historical_event stories).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "760725_L2_LONDON_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped ids use the 760725_L2_LONDON_S01 prefix; shared canonical concept ids (Concept_*) intentionally use global registry naming per P0.5 and are marked merge_candidate."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "Non-standard verbs (ESTABLISHED, DISCIPLE_OF, PROPAGATED_BY) pending vocabulary normalization; directions verified as source→target."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Content is historical/biographical plus standard invocation prayers. Rādhā praṇati flagged for sensitivity, not for doctrinal risk; no risky-siddhanta phrasing present."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Normalize non-standard relationship verbs to controlled vocabulary.",
+      "Verify maṅgalācaraṇa prayer authorship/registry references."
+    ],
+    "minor_improvements": [
+      "Add char offsets once timestamp/offset alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

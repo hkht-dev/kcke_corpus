@@ -1,0 +1,3423 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760711_CONV_NEW_YORK_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760711_CONV_NEW_YORK.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+    "lecture_id": "760711_CONV_NEW_YORK",
+    "title": "Evening Darśana",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760711_CONV_NEW_YORK_S01",
+    "segment_index": 1,
+    "total_segments": 15,
+    "previous_segment_id": null,
+    "next_segment_id": "760711_CONV_NEW_YORK_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760711_CONV_NEW_YORK_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760711_CONV_NEW_YORK_S01>>>",
+    "lecture_topic_refs": [
+      "BG_1_1"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": "Evening Darśana",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 75,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 85,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Evening Darśana",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Predominantly English; one closing turn marked [Hindi]. Sanskrit verse (BG 1.1 opening) quoted within.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversational)",
+    "section_type": "lecture_segment",
+    "date": "1976-07-11",
+    "place": "New York",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "760711_CONV_NEW_YORK / segment S01",
+    "canonical_source_reference": "Evening Darśana, New York, July 11, 1976 — segment S01",
+    "raw_text_ref": "760711_CONV_NEW_YORK_S01 (between extract markers)",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "user_prompt",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760711_CONV_NEW_YORK",
+    "lecture_title": "Evening Darśana",
+    "date_iso": "1976-07-11",
+    "location": "New York",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760711_CONV_NEW_YORK_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue opening the Evening Darśana: Prabhupāda on death taking all accumulation and real discovery being to stop death; then on Bhagavad-gītā — every word important, reading it as it is vs. misinterpretation, and Indians neglecting it while Westerners accept it.",
+    "verse_refs": [
+      "BG_1_1"
+    ],
+    "segment_discussed_refs": [
+      "BG_1_1"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [
+      "BG_1_1"
+    ],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"I take away as death.\" Whatever they are accumulating ... Discover something which can check death ... That is real discovery. What do you think?",
+        "source_text_reference": "S01 turn T001",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T002",
+        "speaker": "Indian man (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, it's a question to think about.",
+        "source_text_reference": "S01 turn T002",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T004",
+        "speaker": "Indian man (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But don't you think it will be a bad thing, because there are some bad people ... like Hitler and Stalin ... they may be the first people to use the technology to prolong their life?",
+        "source_text_reference": "S01 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The thing is, bad or good, everyone will be taken away by death ... So death will take away everyone ... Therefore discover something which will stop death. That is real discovery.",
+        "source_text_reference": "S01 turn T005",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T006",
+        "speaker": "Guest (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīla Prabhupāda? Which is the most important chapter of the Bhagavad-gītā?",
+        "source_text_reference": "S01 turn T006",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Every word is important.",
+        "source_text_reference": "S01 turn T007",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Every word. Beginning from dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ Bg. 1.1, every word.",
+        "source_text_reference": "S01 turn T010",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And that will give you guidance. Read Bhagavad-gītā as it is, word for word. But don't misinterpret and spoil ... If you take Bhagavad-gītā as it is, you are benefited. And if you misinterpret, then you spoil.",
+        "source_text_reference": "S01 turn T014",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Therefore we are presenting Bhagavad-gītā As It Is ... so many svāmīs, so many yogīs ... speak on Bhagavad-gītā but misinterpret. So not a single devotee was there. And now Bhagavad-gītā is presented as it is, and so many devotees are coming.",
+        "source_text_reference": "S01 turn T016",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You could understand long ago, but difficulty is we accept this misinterpretation, spoiled understanding of Bhagavad-gītā. Just like this gentleman ... he did not like Kṛṣṇa, he told me.",
+        "source_text_reference": "S01 turn T018",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760711_CONV_NEW_YORK_S01_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "[Hindi] Now all Indians, they should take Bhagavad-gītā as it is and make their life fruitful. The Europeans and Americans, they are taking. Why Indians are not taking?",
+        "source_text_reference": "S01 turn T022",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760711_CONV_NEW_YORK_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+      "node_type": "LectureSegment",
+      "label": "Evening Darśana — segment S01",
+      "work_id": "760711_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "760711_CONV_NEW_YORK",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Evening Darśana, New York, July 11, 1976 — S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary and content directly supplied between extract markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T001 (death takes all accumulation)",
+      "work_id": "760711_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+      "source_text_reference": "S01 turn T001",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker and verbatim text.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T005 (death takes everyone, good or bad)",
+      "work_id": "760711_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+      "source_text_reference": "S01 turn T005",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker and verbatim text.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T010 (every word important, BG 1.1)",
+      "work_id": "760711_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+      "source_text_reference": "S01 turn T010",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; quotes BG 1.1 opening.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T014 (read BG as it is, don't misinterpret)",
+      "work_id": "760711_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+      "source_text_reference": "S01 turn T014",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker and verbatim text.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T016",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T016 (BG As It Is produces devotees)",
+      "work_id": "760711_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+      "source_text_reference": "S01 turn T016",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker and verbatim text.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T018",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T018 (spoiled understanding; gentleman disliked Kṛṣṇa)",
+      "work_id": "760711_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 18,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+      "source_text_reference": "S01 turn T018",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker and verbatim text.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T022",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T022 (Indians should take BG as it is)",
+      "work_id": "760711_CONV_NEW_YORK",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 22,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_node_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+      "source_text_reference": "S01 turn T022",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; portion marked [Hindi].",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760711_CONV_NEW_YORK_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Whatever they are accumulating, everything will be taken away at the time of death ... They are simply collecting, accumulating, discovering---forgetting that everything will be taken away at the time of death.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_760711_CONV_NEW_YORK_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Whatever people accumulate and discover materially will all be taken away at the time of death; they forget this.",
+      "source_text_reference": "S01 turn T001",
+      "summary": "Material accumulation and discovery are all removed by death.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_002"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and plainly stated by Prabhupāda; conversational context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_CONV_NEW_YORK_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Discover something which can check death, there will be no more death. That is real discovery. ... So discover something which will stop death. And that is real discovery.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_760711_CONV_NEW_YORK_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Real discovery is to discover something that checks or stops death, since all other discoveries are removed by death.",
+      "source_text_reference": "S01 turns T001, T003",
+      "summary": "The genuine goal of inquiry is to stop death itself.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Repeated plainly across two turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_CONV_NEW_YORK_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "bad or good, everyone will be taken away by death ... Hitler is no longer existing, neither Stalin nor Gandhi ... And I'll also, you will be also. So death will take away everyone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_760711_CONV_NEW_YORK_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Death takes away everyone without exception, good or bad — Hitler, Stalin, Gandhi, and all — so the worry that only bad men would exploit life-prolonging technology is moot.",
+      "source_text_reference": "S01 turn T005",
+      "summary": "Death is universal and inescapable for everyone.",
+      "answers_questions": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to audience objection with named examples.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_CONV_NEW_YORK_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Every word is important. ... Every word. Beginning from dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ Bg. 1.1, every word. And that will give you guidance.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_760711_CONV_NEW_YORK_S01_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Every word of the Bhagavad-gītā — from its opening 'dharma-kṣetre kuru-kṣetre' (BG 1.1) onward — is important and gives guidance.",
+      "source_text_reference": "S01 turns T007, T010",
+      "summary": "Every word of Bhagavad-gītā is important and guiding.",
+      "answers_questions": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_Q_002"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_005",
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer; quotes BG 1.1 opening.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_CONV_NEW_YORK_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Read Bhagavad-gītā as it is, word for word. But don't misinterpret and spoil. ... If you take Bhagavad-gītā as it is, you are benefited. And if you misinterpret, then you spoil.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_760711_CONV_NEW_YORK_S01_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "One should read Bhagavad-gītā as it is, word for word, without misinterpretation; taking it as it is benefits, misinterpreting it spoils it.",
+      "source_text_reference": "S01 turn T014",
+      "summary": "Read the Gītā as it is; misinterpretation spoils it.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_005",
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_007",
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction and contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_CONV_NEW_YORK_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore we are presenting Bhagavad-gītā As It Is ... so many svāmīs, so many yogīs come, they speak on Bhagavad-gītā but misinterpret. So not a single devotee was there. And now Bhagavad-gītā is presented as it is, and so many devotees are coming.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_760711_CONV_NEW_YORK_S01_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_type_note": null,
+      "chunk_text_or_pointer": "Presenting Bhagavad-gītā As It Is produces devotees, whereas the many svāmīs and yogīs who misinterpreted it produced none.",
+      "source_text_reference": "S01 turn T016",
+      "summary": "Faithful presentation produces devotees; misinterpretation produced none.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with Prabhupāda's own experience.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_CONV_NEW_YORK_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "difficulty is we accept this misinterpretation, spoiled understanding of Bhagavad-gītā ... They'll read Bhagavad-gītā, and they'll not like Kṛṣṇa. This is their reading of Bhagavad-gītā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_760711_CONV_NEW_YORK_S01_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "By accepting spoiled, misinterpreted understanding, people read Bhagavad-gītā and end up not liking Kṛṣṇa.",
+      "source_text_reference": "S01 turns T018, T020",
+      "summary": "Misinterpretation leads readers to dislike Kṛṣṇa.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Theology / Bhagavat-tattva",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_011",
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; mentions a specific prior conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760711_CONV_NEW_YORK_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Now all Indians, they should take Bhagavad-gītā as it is and make their life fruitful. The Europeans and Americans, they are taking. Why Indians are not taking?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "parent_ref": "LECTURE_760711_CONV_NEW_YORK_S01_T022",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Indians should take Bhagavad-gītā as it is and make their lives fruitful; Westerners are accepting it while Indians are neglecting it.",
+      "source_text_reference": "S01 turn T022",
+      "summary": "Indians should accept the Gītā as it is, as Westerners are doing.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; portion in Hindi so wording partly summarized.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Death",
+      "label": "Death",
+      "type": "ontological_entity",
+      "aliases": [
+        "mṛtyu"
+      ],
+      "sanskrit_labels": [],
+      "description": "The inevitable end of the material body which removes all material accumulation and takes away every living being without exception.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns T001, T005"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_001",
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_001",
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_001",
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Death",
+        "Concept_Mrtyu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central, repeatedly referenced concept in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialAccumulation",
+      "label": "Material accumulation / discovery",
+      "type": "domain_concept",
+      "aliases": [
+        "material collecting",
+        "material discovery"
+      ],
+      "sanskrit_labels": [],
+      "description": "The collecting, accumulating, and discovering of material things, all of which are removed at the time of death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Economics",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialAccumulation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly described in T001.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RealDiscovery",
+      "label": "Real discovery (stopping death)",
+      "type": "domain_concept",
+      "aliases": [
+        "real discovery",
+        "genuine discovery"
+      ],
+      "sanskrit_labels": [],
+      "description": "According to Prabhupāda, the only discovery worth the name is one that checks or stops death itself, since all other discoveries are removed by death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns T001, T003, T005"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RealDiscovery",
+        "Concept_FreedomFromDeath"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FreedomFromDeath",
+      "label": "Freedom from death / deathlessness",
+      "type": "state",
+      "aliases": [
+        "no more death",
+        "stopping death"
+      ],
+      "sanskrit_labels": [],
+      "description": "The state of being free from death, presented as the true aim of real discovery.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T001"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FreedomFromDeath",
+        "Concept_Immortality"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied goal of real discovery; not elaborated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "domain_concept",
+      "aliases": [
+        "Gītā",
+        "Bhagavad-gita"
+      ],
+      "sanskrit_labels": [
+        "Bhagavad-gītā"
+      ],
+      "description": "The scripture spoken by Kṛṣṇa to Arjuna; here discussed as a book whose every word is important and which must be read as it is.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns T007-T022"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_004",
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_INS_002",
+        "LECTURE_760711_CONV_NEW_YORK_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGitaAsItIs",
+      "label": "Bhagavad-gītā As It Is (faithful presentation)",
+      "type": "domain_concept",
+      "aliases": [
+        "Gītā as it is",
+        "reading as it is"
+      ],
+      "sanskrit_labels": [],
+      "description": "The presentation and reading of Bhagavad-gītā word for word without misinterpretation; credited with producing devotees.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns T014, T016"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_005",
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_005",
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGitaAsItIs"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit theme.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MisinterpretationOfScripture",
+      "label": "Misinterpretation of scripture",
+      "type": "refuted_view",
+      "aliases": [
+        "misinterpreting Bhagavad-gītā",
+        "spoiled understanding"
+      ],
+      "sanskrit_labels": [],
+      "description": "The practice of misinterpreting Bhagavad-gītā, which spoils it and, per Prabhupāda, leads people to dislike Kṛṣṇa and yields no devotees.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns T014, T016, T018"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_005",
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MisinterpretationOfScripture"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly discussed and refuted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, speaker of Bhagavad-gītā; here referenced as the one whom misinterpreters fail to like.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns T018, T020"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named entity; Kṛṣṇa-tattva is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Devotee",
+      "label": "Devotee",
+      "type": "domain_concept",
+      "aliases": [
+        "bhakta"
+      ],
+      "sanskrit_labels": [],
+      "description": "A follower who, through faithful presentation of Bhagavad-gītā, comes to Kṛṣṇa consciousness; contrasted with the outcome of misinterpretation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T016"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Devotee"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Referenced as outcome of faithful presentation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_Hitler",
+      "label": "Hitler",
+      "type": "person",
+      "aliases": [
+        "Adolf Hitler"
+      ],
+      "sanskrit_labels": [],
+      "description": "Historical figure cited as an example of a 'bad' person who, like everyone, was taken away by death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns T004, T005"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Hitler"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_Stalin",
+      "label": "Stalin",
+      "type": "person",
+      "aliases": [
+        "Joseph Stalin"
+      ],
+      "sanskrit_labels": [],
+      "description": "Historical figure cited as an example of a person taken away by death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns T004, T005"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Stalin"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_Gandhi",
+      "label": "Gandhi",
+      "type": "person",
+      "aliases": [
+        "Mahatma Gandhi"
+      ],
+      "sanskrit_labels": [],
+      "description": "Historical figure cited as a 'supposedly very good man' who, like all others, was taken away by death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Gandhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Whatever they are accumulating, everything will be taken away at the time of death.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Everything a person accumulates or discovers materially will be taken away at the time of death.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T001",
+      "basis_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_001"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Plainly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Discover something which can check death ... That is real discovery.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Real discovery is to discover something that checks or stops death, because all other discoveries are taken away by death.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns T001, T003",
+      "basis_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Repeated across turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "bad or good, everyone will be taken away by death ... So death will take away everyone. There is no doubt about it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Death takes away everyone without exception, good or bad — including Hitler, Stalin, and Gandhi.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T005",
+      "basis_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_003"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to objection with examples.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Every word is important. ... Beginning from dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ Bg. 1.1, every word. And that will give you guidance.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Every word of Bhagavad-gītā, beginning from the opening verse (BG 1.1), is important and gives guidance.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns T007, T010",
+      "basis_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer quoting BG 1.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Read Bhagavad-gītā as it is, word for word.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Bhagavad-gītā should be read as it is, word for word, and taking it as it is benefits the reader.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn T014",
+      "basis_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "don't misinterpret and spoil ... if you misinterpret, then you spoil.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Misinterpreting Bhagavad-gītā spoils it; one must not misinterpret it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T014",
+      "basis_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_006"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; refutes misinterpretation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "now Bhagavad-gītā is presented as it is, and so many devotees are coming.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Presenting Bhagavad-gītā As It Is produces many devotees, whereas the svāmīs and yogīs who misinterpreted it produced none.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn T016",
+      "basis_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Stated from Prabhupāda's own experience.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They'll read Bhagavad-gītā, and they'll not like Kṛṣṇa. This is their reading of Bhagavad-gītā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "By accepting a spoiled, misinterpreted understanding, people read Bhagavad-gītā and still do not like Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns T018, T020",
+      "basis_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_006"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; touches Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Now all Indians, they should take Bhagavad-gītā as it is and make their life fruitful. The Europeans and Americans, they are taking. Why Indians are not taking?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "claim_text": "Indians should take Bhagavad-gītā as it is and make their lives fruitful, as Europeans and Americans are already accepting it.",
+      "claim_type": "application",
+      "source_text_reference": "S01 turn T022",
+      "basis_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_008"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; part marked [Hindi].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn T001",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_Death",
+      "source_node_type": "concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_MaterialAccumulation",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 turn T001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_001"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Death takes away all accumulation, directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_RealDiscovery",
+      "source_node_type": "concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_FreedomFromDeath",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 turns T001, T003",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_002"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Real discovery aims at stopping death.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_001",
+      "target_node_type": "claim",
+      "source_text_reference": "S01 turn T001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_001"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn T010",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "BG 1.1 opening quoted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_006",
+      "applies_to_verse_ids": [
+        "BG_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_004",
+      "target_node_type": "claim",
+      "source_text_reference": "S01 turn T010",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "BG 1.1 cited to support 'every word important'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source (BG) authority P0A; quoting context is the conversation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_005",
+      "target_node_type": "claim",
+      "source_text_reference": "S01 turn T014",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_006",
+      "source_node_type": "claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_RV_001",
+      "target_node_type": "refuted_view",
+      "source_text_reference": "S01 turn T014",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_006"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Claim directly refutes misinterpretation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_BhagavadGitaAsItIs",
+      "source_node_type": "concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Devotee",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 turn T016",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Faithful presentation produces devotees.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_ST_001",
+      "source_node_type": "story_or_event",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_003",
+      "target_node_type": "claim",
+      "source_text_reference": "S01 turn T005",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_003"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Hitler/Stalin/Gandhi example illustrates universality of death.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "Concept_MisinterpretationOfScripture",
+      "source_node_type": "concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_BhagavadGitaAsItIs",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 turns T014, T016",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_006"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit contrast between spoiling by misinterpretation and reading as it is.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_008",
+      "source_node_type": "claim",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 turns T018, T020",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Claim concerns not liking Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_INS_003",
+      "source_node_type": "instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_BhagavadGita",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 turn T022",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction to take up the Gītā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_ST_001",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Person_Gandhi",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 turn T005",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Gandhi named in the example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_ST_001",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Person_Hitler",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 turns T004, T005",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Hitler named in the example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760711_CONV_NEW_YORK_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_ST_001",
+      "source_node_type": "story_or_event",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Person_Stalin",
+      "target_node_type": "concept",
+      "source_text_reference": "S01 turns T004, T005",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_E_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Stalin named in the example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760711_CONV_NEW_YORK_S01_E_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T001",
+      "canonical_source_reference": "Evening Darśana, New York, July 11, 1976 — S01 T001",
+      "raw_text_pointer": "Whatever they are accumulating, everything will be taken away at the time of death.",
+      "short_evidence_phrase": "everything will be taken away at the time of death",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_CONV_NEW_YORK_S01_E_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns T001, T003",
+      "canonical_source_reference": "Evening Darśana, New York, July 11, 1976 — S01 T001/T003",
+      "raw_text_pointer": "Discover something which will stop death. And that is real discovery.",
+      "short_evidence_phrase": "discover something which will stop death",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_CONV_NEW_YORK_S01_E_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T005",
+      "canonical_source_reference": "Evening Darśana, New York, July 11, 1976 — S01 T005",
+      "raw_text_pointer": "Hitler is no longer existing, neither Stalin nor Gandhi ... So death will take away everyone.",
+      "short_evidence_phrase": "death will take away everyone",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_CONV_NEW_YORK_S01_E_004",
+      "applies_to_verse_ids": [
+        "BG_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns T007, T010",
+      "canonical_source_reference": "Evening Darśana, New York, July 11, 1976 — S01 T007/T010",
+      "raw_text_pointer": "Every word is important ... Beginning from dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ Bg. 1.1, every word.",
+      "short_evidence_phrase": "every word is important",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance quoting BG 1.1.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_CONV_NEW_YORK_S01_E_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns T014, T016",
+      "canonical_source_reference": "Evening Darśana, New York, July 11, 1976 — S01 T014/T016",
+      "raw_text_pointer": "Read Bhagavad-gītā as it is, word for word ... now Bhagavad-gītā is presented as it is, and so many devotees are coming.",
+      "short_evidence_phrase": "presented as it is, and so many devotees are coming",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_CONV_NEW_YORK_S01_E_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns T014, T018, T020",
+      "canonical_source_reference": "Evening Darśana, New York, July 11, 1976 — S01 T014/T018/T020",
+      "raw_text_pointer": "don't misinterpret and spoil ... They'll read Bhagavad-gītā, and they'll not like Kṛṣṇa.",
+      "short_evidence_phrase": "misinterpret and spoil ... not like Kṛṣṇa",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim; touches Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760711_CONV_NEW_YORK_S01_E_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T022",
+      "canonical_source_reference": "Evening Darśana, New York, July 11, 1976 — S01 T022",
+      "raw_text_pointer": "Now all Indians, they should take Bhagavad-gītā as it is and make their life fruitful ... Why Indians are not taking?",
+      "short_evidence_phrase": "Indians should take Bhagavad-gītā as it is",
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim (portion in Hindi).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 1.1",
+      "citation_text_or_pointer": "dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ",
+      "quoted_text_as_appears": "dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ",
+      "quoted_text_iast": "dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 1.1",
+      "appears_in_paragraph_id": "LECTURE_760711_CONV_NEW_YORK_S01_T010",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_T010"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGita"
+      ],
+      "normalized_reference_candidate": "BG_1_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śrīla Prabhupāda (translation and purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dharma-kṣetre kuru-kṣetre",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_1_1",
+      "linked_prabhupada_translation_node_candidate_id": "BG_1_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_1_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_1_1"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn T010",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "BG 1.1 opening quoted with explicit marker 'Bg. 1.1'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760711_CONV_NEW_YORK_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Bhagavad-gītā may be freely interpreted/misinterpreted",
+      "view_summary": "The view (held by many commentators, svāmīs and yogīs) that one may interpret Bhagavad-gītā according to one's own ideas — which, per Prabhupāda, spoils the text and leads readers to dislike Kṛṣṇa and produces no devotees.",
+      "who_or_what_holds_view": "Those who 'speak on Bhagavad-gītā but misinterpret' — rascals, svāmīs, yogīs",
+      "refuted_by_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_005"
+      ],
+      "source_text_reference": "S01 turns T014, T016, T018",
+      "refutation_reason": "Prabhupāda states that misinterpretation spoils Bhagavad-gītā and that it must be taken as it is to benefit.",
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "View is explicitly named and refuted.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_760711_CONV_NEW_YORK_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Material accumulation removed by death",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S01 turn T001",
+      "central_claim_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_001",
+      "related_concept_ids": [
+        "Concept_MaterialAccumulation",
+        "Concept_Death"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_760711_CONV_NEW_YORK_S01_PC_001_STEP_001",
+          "step_label": "collecting and accumulating",
+          "step_description": "People collect, accumulate, and discover material things throughout life.",
+          "source_text_reference": "S01 turn T001",
+          "related_concept_ids": [
+            "Concept_MaterialAccumulation"
+          ],
+          "leads_to_step_id": "LECTURE_760711_CONV_NEW_YORK_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_760711_CONV_NEW_YORK_S01_PC_001_STEP_002",
+          "step_label": "death arrives",
+          "step_description": "At the time of death, death comes to the living being.",
+          "source_text_reference": "S01 turn T001",
+          "related_concept_ids": [
+            "Concept_Death"
+          ],
+          "leads_to_step_id": "LECTURE_760711_CONV_NEW_YORK_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_760711_CONV_NEW_YORK_S01_PC_001_STEP_003",
+          "step_label": "everything taken away",
+          "step_description": "All that was accumulated or discovered is taken away.",
+          "source_text_reference": "S01 turn T001",
+          "related_concept_ids": [
+            "Concept_MaterialAccumulation",
+            "Concept_Death"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Simple causal sequence stated in T001.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760711_CONV_NEW_YORK_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Pursue the real discovery — find something that stops death — rather than merely accumulating material things that death will take away.",
+      "basis_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_RealDiscovery",
+        "Concept_FreedomFromDeath"
+      ],
+      "source_text_reference": "S01 turns T001, T003",
+      "application_domains": [
+        "spiritual_counseling",
+        "preaching_content",
+        "study_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Stated as 'discover something which will stop death'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760711_CONV_NEW_YORK_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Read Bhagavad-gītā as it is, word for word, and do not misinterpret it.",
+      "basis_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_005",
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGitaAsItIs",
+        "Concept_MisinterpretationOfScripture"
+      ],
+      "source_text_reference": "S01 turn T014",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760711_CONV_NEW_YORK_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "application",
+      "instruction": "Indians should take up Bhagavad-gītā as it is and make their lives fruitful, following the example of Europeans and Americans who are accepting it.",
+      "basis_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGita",
+        "Concept_BhagavadGitaAsItIs"
+      ],
+      "source_text_reference": "S01 turn T022",
+      "application_domains": [
+        "preaching_content",
+        "cultural_revival"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated (part in Hindi).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_760711_CONV_NEW_YORK_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "practical_case",
+      "title_or_short_label": "Hitler, Stalin, and Gandhi all taken by death",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "In answering the audience worry that only bad men like Hitler or Stalin would use life-prolonging technology, Prabhupāda points out that Hitler, Stalin, and even the 'supposedly very good' Gandhi have all been taken away by death — death takes everyone, good or bad.",
+      "characters_or_persons": [
+        "Hitler",
+        "Stalin",
+        "Gandhi"
+      ],
+      "places": [],
+      "time_context": "modern / twentieth century",
+      "source_text_reference": "S01 turns T004, T005",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Death",
+        "Concept_Person_Hitler",
+        "Concept_Person_Stalin",
+        "Concept_Person_Gandhi"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Named historical figures used as example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative example of universality of death; not a doctrinal source on its own.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_760711_CONV_NEW_YORK_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "A gentleman who read the Gītā yet did not like Kṛṣṇa",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda refers to a gentleman present earlier who told him 'just now' that he did not like Kṛṣṇa, using him as a live example that misinterpreted reading of Bhagavad-gītā leaves one not liking Kṛṣṇa.",
+      "characters_or_persons": [
+        "an unnamed gentleman"
+      ],
+      "places": [],
+      "time_context": "immediately prior to this exchange",
+      "source_text_reference": "S01 turns T018, T019, T020",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_MisinterpretationOfScripture",
+        "Concept_Krishna"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Brief live reference; corroborated by Bali-mardana; touches Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Anecdotal, contextual reference; not doctrinal.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Eschatology",
+    "Ontology",
+    "Soteriology",
+    "Epistemology",
+    "Hermeneutics and Interpretation",
+    "Preaching and Mission Layer",
+    "Theology / Bhagavat-tattva",
+    "Psychology",
+    "Sociology",
+    "History / Sacred History",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_760711_CONV_NEW_YORK_S01_SVF_001",
+      "topic": "Kṛṣṇa-tattva",
+      "related_node_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_008",
+        "Concept_Krishna",
+        "LECTURE_760711_CONV_NEW_YORK_S01_ST_002"
+      ],
+      "reason": "Statements about people not liking Kṛṣṇa touch Kṛṣṇa-tattva; conversational authority (P0C) cannot define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "sanskrit_terms",
+      "layer_or_field": "sanskrit_terms",
+      "description": "No word-for-word synonym line is present; the only Sanskrit is the quoted BG 1.1 opening, preserved on the scriptural_source_node. No standalone Sanskrit term records extracted.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No comparison/analogy (cross-domain explanatory comparison) occurs in this segment; the Hitler/Stalin/Gandhi material is a narrative example (story_or_event), not an analogy.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not supplied; timestamp_status PENDING_ALIGNMENT. Segment and turn ids preserved for later alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment references Kṛṣṇa-tattva (people reading the Gītā and not liking Kṛṣṇa); flagged for senior review per doctrinal rules.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns labeled Prabhupāda turns as P0B, but the manifest/lecture authority_profile is P0C (SRILA_PRABHUPADA_CONVERSATIONAL — Evening Darśana/conversation). Per the mandatory 'Authority is INHERITED' rule for conversational units, all Prabhupāda-derived nodes were normalized to P0C (can_define_siddhanta false). See repair_log.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Turn T001 contains an [indistinct] marker; surrounding wording preserved as transcribed.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "OTHER",
+      "detail": "quoting_context_authority_code for the BG 1.1 citation left null because the quoting context is a P0C conversation and the schema enum restricts this field to 'P0B | null'; quoted-source authority recorded as P0A.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Authority normalized from input turn-level P0B to manifest P0C for conversational unit."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 3,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 3,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority normalized to P0C for conversational unit; Kṛṣṇa-tattva reference flagged for senior review."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760711_CONV_NEW_YORK_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_760711_CONV_NEW_YORK_S01_T004",
+      "question_text_or_pointer": "Won't prolonging life be bad, since bad people like Hitler and Stalin would be first to use such technology?",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn T004",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience objection.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760711_CONV_NEW_YORK_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_760711_CONV_NEW_YORK_S01_T006",
+      "question_text_or_pointer": "Which is the most important chapter of the Bhagavad-gītā?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn T006",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760711_CONV_NEW_YORK_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_760711_CONV_NEW_YORK_S01_T005",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn T005",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to the objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760711_CONV_NEW_YORK_S01_ANS_002",
+      "applies_to_verse_ids": [
+        "BG_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "760711_CONV_NEW_YORK_S01"
+      ],
+      "answered_by_turn_id": "LECTURE_760711_CONV_NEW_YORK_S01_T007",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760711_CONV_NEW_YORK_S01_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns T007, T010",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer 'Every word is important'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760711_CONV_NEW_YORK_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_005",
+      "to_segment_id": "760711_CONV_NEW_YORK_S05",
+      "to_reference_hint": "Prabhupāda again stresses reading BG As It Is and that misinterpreters spoil it; theme of faithful presentation continues.",
+      "evidence_span_or_pointer": "S01 T014/T016 vs S05 'everything is very plain ... by our rascal interpretation'",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same 'read as it is / misinterpretation spoils' theme recurs in S05.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760711_CONV_NEW_YORK_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_CL_009",
+      "to_segment_id": "760711_CONV_NEW_YORK_S02",
+      "to_reference_hint": "Discussion of why Indians are not taking up Bhagavad-gītā/Kṛṣṇa continues in S02 (Indians thinking they already know, not coming to temple).",
+      "evidence_span_or_pointer": "S01 T022 'Why Indians are not taking?' → S02 opening on Indians assuming they know the Gītā",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "S02 directly picks up the 'why Indians are not taking' question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760711_CONV_NEW_YORK_S01_XL_003",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_760711_CONV_NEW_YORK_S01_ST_002",
+      "to_segment_id": null,
+      "to_reference_hint": "The gentleman who 'just now' told Prabhupāda he did not like Kṛṣṇa refers to an exchange prior to/outside the recorded target segment.",
+      "evidence_span_or_pointer": "S01 T018 'he told me just now'",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit back-reference to an unrecorded prior remark.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing in this segment exceeds the registered domains, node types, relationship types, or chunk/claim types; all material mapped cleanly to the canonical schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760711_CONV_NEW_YORK_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node/chunk/claim/relationship/evidence/citation/question/answer IDs use the LECTURE_760711_CONV_NEW_YORK_S01_ prefix. Concept IDs intentionally use stable canonical registry IDs (Concept_*) per P0.5, not the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "They'll read Bhagavad-gītā, and they'll not like Kṛṣṇa",
+        "related_node_ids": [
+          "LECTURE_760711_CONV_NEW_YORK_S01_CL_008"
+        ],
+        "risk_note": "Touches Kṛṣṇa-tattva; conversational (P0C) statement, cannot define siddhānta.",
+        "handling": "flagged_senior_review"
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No doctrinally unsafe conclusion is asserted; sensitivity is from Kṛṣṇa-tattva reference only."
+  },
+  "repair_log": [
+    {
+      "issue_type": "missing_required_field",
+      "original_value": "input speaker_turns authority_code = P0B for Prabhupāda turns",
+      "corrected_value": "P0C (manifest/lecture authority_profile for conversational Evening Darśana)",
+      "reason": "Mandatory 'Authority is INHERITED' rule: conversational Śrīla Prabhupāda units are P0C (can_define_siddhanta false), not P0B. Normalized all Prabhupāda-derived nodes to P0C.",
+      "review_required": true
+    },
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-16T17:27:09"
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm intended authority tier (P0C per manifest vs P0B per input turns) for this Evening Darśana unit.",
+      "Senior review of Kṛṣṇa-tattva references (CL_008, ST_002, Concept_Krishna)."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available (currently PENDING_ALIGNMENT).",
+      "Populate input_file_trace offsets when raw file is supplied."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

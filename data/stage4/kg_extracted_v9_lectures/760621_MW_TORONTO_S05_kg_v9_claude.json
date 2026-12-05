@@ -1,0 +1,4275 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760621_MW_TORONTO_S05",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760621_MW_TORONTO_S05",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760621_MW_TORONTO.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760621_MW_TORONTO_S05",
+    "lecture_id": "760621_MW_TORONTO",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760621_MW_TORONTO_S05",
+    "segment_index": 5,
+    "total_segments": 6,
+    "previous_segment_id": "760621_MW_TORONTO_S04",
+    "next_segment_id": "760621_MW_TORONTO_S06",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760621_MW_TORONTO_S05>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760621_MW_TORONTO_S05>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "CC_ADI_17_31"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 70,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verse (Cc. Ādi 17.31) and interspersed Sanskrit terms (māyā, gṛhastha, mūḍha).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience devotees and Indian guests (non-authoritative)",
+    "section_type": "qa_segment",
+    "date": "1976-06-21",
+    "place": "Toronto",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "760621_MW_TORONTO / segment S05",
+    "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, segment 5",
+    "raw_text_ref": "LECTURE_760621_MW_TORONTO_S05 target segment",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760621_MW_TORONTO",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1976-06-21",
+    "location": "Toronto",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760621_MW_TORONTO_S05",
+    "segment_index": 5,
+    "boundary_type": "transcript_break",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S05: recitation of Cc. Ādi 17.31 with Prabhupāda's gloss on humility/tolerance/chanting, followed by Q&A on devotee falldown, identification with matter as illusion, gṛhastha residence and temple service, family duty, and renunciation at ripe age.",
+    "verse_refs": [
+      "CC_ADI_17_31"
+    ],
+    "segment_discussed_refs": [
+      "CC_ADI_17_31",
+      "SB_3_4"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "CC_ADI_17_31"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "760621_MW_TORONTO_S05_T000",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "tṛṇād api sunīcena / taror api sahiṣṇunā / amāninā mānadena / kīrtanīyaḥ sadā hariḥ [Cc. Ādi 17.31]. So who is treating me good or bad, I don't want to bother about it. Let me become humbler than the grass, tolerant than the tree, and chant Hare Kṛṣṇa.",
+        "source_text_reference": "S05 verse recitation + gloss (continues from S04 'Mahāprabhu's teaching,')",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S05_T003",
+        "speaker": "Indian man (1)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Prabhupāda, a devotee, very often after chanting... I see a lot of devotees, they falls down back to the māyā. What is the reason?",
+        "source_text_reference": "S05 turn T003",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S05_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He is not devotee. He's pretending to be devotee. One who is devotee never falls down. There are so many false devotees. He falls down.",
+        "source_text_reference": "S05 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S05_T005_T007",
+        "speaker": "Devotee (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "In 3.4 Bhāgavatam Lord Kapiladeva speaks about the feeling of loss, the conditioned soul identifying with matter... Is that what the psychologists say is craziness?",
+        "source_text_reference": "S05 turns T005 and T007 (same speaker, same question thread)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S05_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Mūḍha. [Sanskrit] What is that verse? [Sanskrit] Everyone is working under illusion of māyā until he comes to Kṛṣṇa consciousness.",
+        "source_text_reference": "S05 turn T010",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S05_T011",
+        "speaker": "Indian man (5)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Is it better for the gṛhasthas to be self-supporting and living outside the temple? ... following the regulative principles?",
+        "source_text_reference": "S05 turn T011",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S05_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Temple is meant for rendering service to the Lord... But not for sense gratification. Those gṛhasthas who still have desire for sense gratification, they may live outside.",
+        "source_text_reference": "S05 turn T012",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S05_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "when you have accepted family life, you must be responsible to carry out... But if one is actually advanced, he can give up everything. He has no more duty.",
+        "source_text_reference": "S05 turn T014",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S05_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Not all of a sudden. Generally you have to discharge the duties of family life, and at the ripe age, when everything is settled up, then you give up the family.",
+        "source_text_reference": "S05 turn T016",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S05_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "You cannot clear up all the responsibility. Therefore up to fiftieth year... Simply take to Kṛṣṇa consciousness. Wherever you remain, it doesn't matter---either in family life or in the forest.",
+        "source_text_reference": "S05 turn T018",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760621_MW_TORONTO_S05",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760621_MW_TORONTO_S05",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Toronto 1976-06-21 — Segment 5",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_node_id": "760621_MW_TORONTO",
+      "source_text_reference": "S05 full target segment",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, segment 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary and content explicitly delimited in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T000",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — Cc. Ādi 17.31 recitation and gloss",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": "CC_ADI_17_31",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_node_id": "LECTURE_760621_MW_TORONTO_S05",
+      "source_text_reference": "S05 verse recitation + gloss",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn recites verse and glosses it; continues across S04/S05 boundary.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — answer on devotee falldown",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_node_id": "LECTURE_760621_MW_TORONTO_S05",
+      "source_text_reference": "S05 turn T004",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer; doctrinally sensitive (devotee falldown) so senior review set.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — answer on identification with matter as illusion",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_node_id": "LECTURE_760621_MW_TORONTO_S05",
+      "source_text_reference": "S05 turn T010",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answer explicit; a verse he intended to cite is marked [Sanskrit] and unrecoverable.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — answer on temple service and gṛhastha residence",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_node_id": "LECTURE_760621_MW_TORONTO_S05",
+      "source_text_reference": "S05 turn T012",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — answer on family responsibility and advancement",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_node_id": "LECTURE_760621_MW_TORONTO_S05",
+      "source_text_reference": "S05 turn T014",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T016",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — answer on giving up family at ripe age",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_node_id": "LECTURE_760621_MW_TORONTO_S05",
+      "source_text_reference": "S05 turn T016",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T018",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — answer on fiftieth year and taking to Kṛṣṇa consciousness anywhere",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 18,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_node_id": "LECTURE_760621_MW_TORONTO_S05",
+      "source_text_reference": "S05 turn T018",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer; a verse marked [Sanskrit] unrecoverable.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760621_MW_TORONTO_S05_AUD_T003",
+      "node_type": "AudienceContext",
+      "label": "Indian man (1) — question on devotee falldown",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_node_id": "LECTURE_760621_MW_TORONTO_S05",
+      "source_text_reference": "S05 turn T003",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_760621_MW_TORONTO_S05_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Cc. Ādi 17.31 (Śikṣāṣṭaka 3)",
+      "work_id": "CC",
+      "chapter_id": "CC_ADI_17",
+      "verse_id": "CC_ADI_17_31",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T000",
+      "source_text_reference": "S05 verse recitation",
+      "canonical_source_reference": "Caitanya-caritāmṛta Ādi 17.31",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "other",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with explicit citation marker 'Cc. Ādi 17.31'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760621_MW_TORONTO_S05_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "tṛṇād api sunīcena / taror api sahiṣṇunā / amāninā mānadena / kīrtanīyaḥ sadā hariḥ. So who is treating me good or bad, I don't want to bother about it. Let me become humbler than the grass, tolerant than the tree, and chant Hare Kṛṣṇa.",
+      "english_rendering_for_retrieval": "Quoting Cc. Ādi 17.31, one should be humbler than grass, more tolerant than a tree, give all honor to others, not mind others' treatment, and constantly chant Hare Kṛṣṇa.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_ref": "LECTURE_760621_MW_TORONTO_S05_ST_T000",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "tṛṇād api sunīcena ... kīrtanīyaḥ sadā hariḥ [Cc. Ādi 17.31] — 'humbler than the grass, tolerant than the tree, and chant Hare Kṛṣṇa.'",
+      "source_text_reference": "S05 verse recitation + gloss",
+      "summary": "Prabhupāda recites Cc. Ādi 17.31 and glosses it as the mood of humility, tolerance, and constant chanting, unaffected by others' treatment.",
+      "answers_questions": [
+        "How should one chant / behave toward others?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_REL_001",
+        "LECTURE_760621_MW_TORONTO_S05_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with citation and plain-language gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760621_MW_TORONTO_S05_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "He is not devotee. He's pretending to be devotee. One who is devotee never falls down. There are so many false devotees. He falls down.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_ref": "LECTURE_760621_MW_TORONTO_S05_ST_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "He is not devotee. He's pretending to be devotee. One who is devotee never falls down. There are so many false devotees. He falls down.",
+      "source_text_reference": "S05 turn T004",
+      "summary": "In reply to why devotees fall into māyā after chanting, Prabhupāda states a genuine devotee never falls; one who falls was only pretending (a false devotee).",
+      "answers_questions": [
+        "Why do devotees fall back into māyā after chanting?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_REL_003",
+        "LECTURE_760621_MW_TORONTO_S05_REL_004",
+        "LECTURE_760621_MW_TORONTO_S05_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement, but a doctrinally sensitive topic (devotee falldown) with nuance across the corpus; senior review set.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760621_MW_TORONTO_S05_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Yes. Mūḍha. ... Everyone is working under illusion of māyā until he comes to Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_ref": "LECTURE_760621_MW_TORONTO_S05_ST_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Yes. Mūḍha. ... Everyone is working under illusion of māyā until he comes to Kṛṣṇa consciousness.",
+      "source_text_reference": "S05 turn T010",
+      "summary": "Prabhupāda affirms that identification with matter is foolishness (mūḍha) and that everyone works under the illusion of māyā until coming to Kṛṣṇa consciousness.",
+      "answers_questions": [
+        "Is identification with matter the same as being lost / craziness?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_REL_006",
+        "LECTURE_760621_MW_TORONTO_S05_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement; an intended verse citation is lost as [Sanskrit].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760621_MW_TORONTO_S05_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Temple is meant for rendering service to the Lord. So if anyone is rendering service to the Lord, he can live. But not for sense gratification. Those gṛhasthas who still have desire for sense gratification, they may live outside.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_ref": "LECTURE_760621_MW_TORONTO_S05_ST_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Temple is meant for rendering service to the Lord... But not for sense gratification. Those gṛhasthas who still have desire for sense gratification, they may live outside.",
+      "source_text_reference": "S05 turn T012",
+      "summary": "Prabhupāda explains the temple is for rendering service to the Lord; one rendering service may live there, but gṛhasthas desiring sense gratification should live outside.",
+      "answers_questions": [
+        "Should gṛhasthas live inside or outside the temple?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_004",
+        "LECTURE_760621_MW_TORONTO_S05_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_REL_008",
+        "LECTURE_760621_MW_TORONTO_S05_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit practical instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760621_MW_TORONTO_S05_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "when you have accepted family life, you must be responsible to carry out... But if one is actually advanced, he can give up everything. He has no more duty.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_ref": "LECTURE_760621_MW_TORONTO_S05_ST_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "when you have accepted family life, you must be responsible to carry out... if one is actually advanced, he can give up everything. He has no more duty.",
+      "source_text_reference": "S05 turn T014",
+      "summary": "Prabhupāda says one who accepts family life must responsibly fulfill its duties and not abandon them suddenly; one who is actually advanced may give up everything and has no further duty.",
+      "answers_questions": [
+        "What is a gṛhastha's duty toward family?"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_006",
+        "LECTURE_760621_MW_TORONTO_S05_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_REL_010",
+        "LECTURE_760621_MW_TORONTO_S05_REL_011"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit practical instruction with a conditional advancement clause.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760621_MW_TORONTO_S05_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Not all of a sudden. Generally you have to discharge the duties of family life, and at the ripe age, when everything is settled up, then you give up the family. ... You cannot clear up all the responsibility. Therefore up to fiftieth year... Simply take to Kṛṣṇa consciousness. Wherever you remain, it doesn't matter---either in family life or in the forest.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "parent_ref": "LECTURE_760621_MW_TORONTO_S05_ST_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Generally you have to discharge the duties of family life, and at the ripe age... give up the family. ... up to fiftieth year... Simply take to Kṛṣṇa consciousness. Wherever you remain... family life or in the forest.",
+      "source_text_reference": "S05 turns T016 and T018 (same speaker, continuous thread)",
+      "summary": "Prabhupāda clarifies renunciation is gradual: discharge family duties, give up family at a ripe age (~fiftieth year) since all responsibilities can never be fully cleared; ultimately one should simply take to Kṛṣṇa consciousness, in any āśrama.",
+      "answers_questions": [
+        "When should family life be given up?",
+        "Must all responsibilities be cleared first?"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_008",
+        "LECTURE_760621_MW_TORONTO_S05_CL_009",
+        "LECTURE_760621_MW_TORONTO_S05_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_REL_012",
+        "LECTURE_760621_MW_TORONTO_S05_REL_013"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_003",
+        "LECTURE_760621_MW_TORONTO_S05_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Two adjacent Prabhupāda turns reassembled into one thread; a verse marked [Sanskrit] is lost.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760621_MW_TORONTO_S05_ST_maya",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "māyā",
+      "legacy_transliteration": "maya",
+      "base_form": "māyā",
+      "english_gloss": "illusion; the deluding material energy",
+      "grammar_note": null,
+      "source_text_reference": "S05 turns T003, T010",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Maya",
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760621_MW_TORONTO_S05_ST_mudha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken plainly in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760621_MW_TORONTO_S05_ST_mudha",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mūḍha",
+      "legacy_transliteration": "mudha",
+      "base_form": "mūḍha",
+      "english_gloss": "fool; one bewildered/deluded by illusion",
+      "grammar_note": null,
+      "source_text_reference": "S05 turn T010",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Mudha",
+        "Concept_IdentificationWithMatter"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760621_MW_TORONTO_S05_ST_maya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken plainly to characterize identification with matter.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760621_MW_TORONTO_S05_ST_grhastha",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gṛhastha",
+      "legacy_transliteration": "grhastha",
+      "base_form": "gṛhastha",
+      "english_gloss": "householder; one in the married āśrama",
+      "grammar_note": null,
+      "source_text_reference": "S05 turns T011, T012, T013",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_GrhasthaAshrama"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term used repeatedly in the household-residence discussion.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760621_MW_TORONTO_S05_ST_kirtaniyah",
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kīrtanīyaḥ sadā hariḥ",
+      "legacy_transliteration": "kirtaniyah sada harih",
+      "base_form": "kīrtana",
+      "english_gloss": "the holy name of Hari should always be chanted",
+      "grammar_note": "Final line of Cc. Ādi 17.31 (Śikṣāṣṭaka verse 3); preserved on the quoted verse, not word-for-word parsed (no synonym line present).",
+      "source_text_reference": "S05 verse recitation",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Kirtana"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Part of the verbatim quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_HumilityTrnadApiSunicena",
+      "label": "Humility (humbler than the grass)",
+      "type": "state",
+      "aliases": [
+        "tṛṇād api sunīcena",
+        "humility"
+      ],
+      "sanskrit_labels": [
+        "tṛṇād api sunīcena",
+        "amānina"
+      ],
+      "description": "The devotional mood of being more humble than a blade of grass, giving all honor to others and expecting none.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 verse recitation + gloss"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Humility",
+        "Concept_Trnad_api_sunicena"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described in verse gloss; per-segment registry merge pending.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Tolerance",
+      "label": "Tolerance (more tolerant than a tree)",
+      "type": "state",
+      "aliases": [
+        "taror api sahiṣṇunā",
+        "tolerance"
+      ],
+      "sanskrit_labels": [
+        "taror api sahiṣṇunā"
+      ],
+      "description": "The devotional quality of being more tolerant than a tree, enduring others' treatment without disturbance.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 verse recitation + gloss"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Tolerance",
+        "Concept_Sahisnuta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described in verse gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kirtana",
+      "label": "Chanting of the Holy Name (kīrtana)",
+      "type": "practice",
+      "aliases": [
+        "chanting Hare Kṛṣṇa",
+        "kīrtanīyaḥ sadā hariḥ"
+      ],
+      "sanskrit_labels": [
+        "kīrtana"
+      ],
+      "description": "Constant chanting of the holy name of Hari / Hare Kṛṣṇa as the central devotional practice.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 verse recitation + gloss"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760621_MW_TORONTO_S05_ST_kirtaniyah"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kirtana",
+        "Concept_HolyNameChanting"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central practice named in verse and gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GenuineDevotee",
+      "label": "Genuine devotee",
+      "type": "theological_entity",
+      "aliases": [
+        "real devotee",
+        "true devotee"
+      ],
+      "sanskrit_labels": [],
+      "description": "A real devotee of the Lord who, according to Prabhupāda's statement here, never falls down.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn T004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Devotee",
+        "Concept_PureDevotee"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Sensitive falldown topic; concept clear but needs doctrinal review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseDevotee",
+      "label": "False / pretending devotee",
+      "type": "refuted_view",
+      "aliases": [
+        "pretender devotee",
+        "false devotee"
+      ],
+      "sanskrit_labels": [],
+      "description": "One who only pretends to be a devotee; according to Prabhupāda, such a person falls down back into māyā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn T004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PretenderDevotee"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Sensitive falldown topic; concept clear but needs doctrinal review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Falldown",
+      "label": "Falldown into māyā",
+      "type": "process",
+      "aliases": [
+        "falling down",
+        "falldown"
+      ],
+      "sanskrit_labels": [],
+      "description": "The event of returning to the illusory grip of māyā; attributed here only to pretending devotees, not genuine ones.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn T004"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Falldown"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Sensitive topic; concept clear.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Maya",
+      "label": "Māyā (material illusion)",
+      "type": "ontological_entity",
+      "aliases": [
+        "illusion",
+        "material illusion"
+      ],
+      "sanskrit_labels": [
+        "māyā"
+      ],
+      "description": "The deluding material energy under whose illusion everyone works until coming to Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn T010"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_002",
+        "LECTURE_760621_MW_TORONTO_S05_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760621_MW_TORONTO_S05_ST_maya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya",
+        "Concept_Illusion"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced in the illusion claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IdentificationWithMatter",
+      "label": "Identification with matter",
+      "type": "state",
+      "aliases": [
+        "bodily identification",
+        "feeling of being lost"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conditioned soul's false identification with matter, characterized by Prabhupāda as mūḍha (foolishness) and as working under māyā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn T010"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760621_MW_TORONTO_S05_ST_mudha"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BodilyIdentification"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept characterized clearly in Prabhupāda's reply.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mudha",
+      "label": "Mūḍha (bewildered fool)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "fool",
+        "bewildered"
+      ],
+      "sanskrit_labels": [
+        "mūḍha"
+      ],
+      "description": "A bewildered fool; the condition of one identifying with matter under illusion.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn T010"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760621_MW_TORONTO_S05_ST_mudha"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mudha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used directly to characterize the conditioned state.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "state",
+      "aliases": [
+        "KC"
+      ],
+      "sanskrit_labels": [],
+      "description": "Awakened consciousness directed to Kṛṣṇa; coming to it ends the illusion of māyā and is the essential pursuit in any āśrama.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turns T010, T018"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_003",
+        "LECTURE_760621_MW_TORONTO_S05_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_003",
+        "LECTURE_760621_MW_TORONTO_S05_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_003",
+        "LECTURE_760621_MW_TORONTO_S05_E_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central, repeatedly referenced concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TempleService",
+      "label": "Temple service to the Lord",
+      "type": "practice",
+      "aliases": [
+        "rendering service to the Lord"
+      ],
+      "sanskrit_labels": [],
+      "description": "The purpose of the temple: rendering devotional service to the Lord; it qualifies one to reside there, as distinct from residence for sense gratification.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn T012"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService",
+        "Concept_TempleWorship"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Purpose of temple stated directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SenseGratification",
+      "label": "Sense gratification",
+      "type": "state",
+      "aliases": [
+        "material enjoyment"
+      ],
+      "sanskrit_labels": [],
+      "description": "Desire for personal material enjoyment, contrasted with rendering service; its presence disqualifies a gṛhastha from temple residence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn T012"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SenseGratification"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly contrasted with service.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GrhasthaAshrama",
+      "label": "Gṛhastha-āśrama (householder order)",
+      "type": "domain_concept",
+      "aliases": [
+        "householder life",
+        "family life"
+      ],
+      "sanskrit_labels": [
+        "gṛhastha"
+      ],
+      "description": "The householder order of life, with duties that must be responsibly discharged and later given up at a ripe age.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turns T012-T018"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_005",
+        "LECTURE_760621_MW_TORONTO_S05_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760621_MW_TORONTO_S05_ST_grhastha"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_006",
+        "LECTURE_760621_MW_TORONTO_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_006",
+        "LECTURE_760621_MW_TORONTO_S05_E_008"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GrhasthaAshrama",
+        "Concept_Varnasrama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central subject of the household Q&A.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FamilyDuty",
+      "label": "Family duty / responsibility",
+      "type": "domain_concept",
+      "aliases": [
+        "householder responsibility"
+      ],
+      "sanskrit_labels": [],
+      "description": "The responsibility to maintain and care for one's family once family life has been accepted.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn T014"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FamilyDuty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Renunciation",
+      "label": "Renunciation of family life (at ripe age)",
+      "type": "process",
+      "aliases": [
+        "giving up the family",
+        "vānaprastha transition"
+      ],
+      "sanskrit_labels": [],
+      "description": "The gradual giving up of family life at a ripe age (around the fiftieth year), after discharging household duties.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turns T016, T018"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_008",
+        "LECTURE_760621_MW_TORONTO_S05_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_008",
+        "LECTURE_760621_MW_TORONTO_S05_E_009"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_INS_003"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Renunciation",
+        "Concept_Vanaprastha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Described as gradual retirement at a ripe age.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kapiladeva",
+      "label": "Lord Kapiladeva",
+      "type": "person",
+      "aliases": [
+        "Kapila",
+        "Kapiladeva"
+      ],
+      "sanskrit_labels": [],
+      "description": "The incarnation Kapiladeva, speaker of the Sāṅkhya instructions in the Śrīmad-Bhāgavatam, referenced by the audience in connection with the conditioned soul's feeling of being lost.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turns T005, T007 (audience reference)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_Q_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kapiladeva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by audience; Prabhupāda engages the reference. Person node for graph linkage.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhu",
+      "label": "Śrī Caitanya Mahāprabhu",
+      "type": "person",
+      "aliases": [
+        "Mahāprabhu",
+        "Lord Caitanya"
+      ],
+      "sanskrit_labels": [],
+      "description": "Śrī Caitanya Mahāprabhu, author of the Śikṣāṣṭaka verse (Cc. Ādi 17.31) recited by Prabhupāda in this segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 verse recitation (Cc. Ādi 17.31)"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760621_MW_TORONTO_S05_CIT_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Author of the recited Śikṣāṣṭaka verse; person node for citation attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Let me become humbler than the grass, tolerant than the tree, and chant Hare Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "claim_text": "One should be humbler than a blade of grass, more tolerant than a tree, give honor to others without minding how one is treated, and constantly chant Hare Kṛṣṇa.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 verse recitation + gloss (Cc. Ādi 17.31)",
+      "basis_chunk_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct gloss of a verbatim-quoted verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is not devotee. He's pretending to be devotee. One who is devotee never falls down. There are so many false devotees. He falls down.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "claim_text": "A genuine devotee never falls down; one who falls back into māyā was only a false (pretending) devotee.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn T004",
+      "basis_chunk_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit but doctrinally sensitive (devotee falldown has nuanced treatment elsewhere in the corpus, cf. S06); P0C conversational weight cannot define siddhānta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Yes. Mūḍha. ... Everyone is working under illusion of māyā until he comes to Kṛṣṇa consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "claim_text": "Identification with matter is foolishness (mūḍha); everyone works under the illusion of māyā until coming to Kṛṣṇa consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn T010",
+      "basis_chunk_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement; intended corroborating verse lost as [Sanskrit].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Temple is meant for rendering service to the Lord. So if anyone is rendering service to the Lord, he can live. But not for sense gratification.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "claim_text": "The temple is meant for rendering service to the Lord; whoever renders service to the Lord may live there, but not for sense gratification.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 turn T012",
+      "basis_chunk_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_004"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Those gṛhasthas who still have desire for sense gratification, they may live outside.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "claim_text": "Gṛhasthas who still have desire for sense gratification may live outside the temple.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 turn T012",
+      "basis_chunk_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "when you have accepted family life, you must be responsible to carry out. Not that I become family man, and all of a sudden I give up everything.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "claim_text": "One who has accepted family life must responsibly carry out its duties and not abandon everything suddenly.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 turn T014",
+      "basis_chunk_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_006"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But if one is actually advanced, he can give up everything. He has no more duty.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "claim_text": "One who is actually spiritually advanced can give up everything and has no further material duty.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn T014",
+      "basis_chunk_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conditional claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Generally you have to discharge the duties of family life, and at the ripe age, when everything is settled up, then you give up the family.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "claim_text": "Generally one should discharge family duties and give up family life at a ripe age, when matters are settled — not suddenly.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 turn T016",
+      "basis_chunk_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_008"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You cannot clear up all the responsibility. Therefore up to fiftieth year. After that, whatever is done, that's all.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "claim_text": "One can never fully clear all family responsibilities; therefore household life is maintained up to about the fiftieth year, after which whatever is done is left as it is.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 turn T018",
+      "basis_chunk_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_009"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "our philosophy is there is no question of giving up this or taking up that. Simply take to Kṛṣṇa consciousness. Wherever you remain, it doesn't matter---either in family life or in the forest.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "claim_text": "In this philosophy there is no question of giving up one thing or taking up another; one should simply take to Kṛṣṇa consciousness, which applies equally whether one remains in family life or in the forest.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn T018",
+      "basis_chunk_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_010"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated summarizing conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_001",
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760621_MW_TORONTO_S05_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S05 verse recitation (Cc. Ādi 17.31)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim verse with explicit citation marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_002",
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760621_MW_TORONTO_S05_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 verse + gloss",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The quoted verse directly grounds the humility/tolerance/chanting claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority (P0A, CC) on this citation→claim edge; the surrounding conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760621_MW_TORONTO_S05_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "Concept_GenuineDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_FalseDevotee",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly contrasts the genuine devotee who never falls with the pretender who does.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "Concept_FalseDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Falldown",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda attributes falldown to the pretending/false devotee.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "Concept_IdentificationWithMatter",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Mudha",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn T010",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda characterizes matter-identification as mūḍha.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_Maya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn T010",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_003"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'until he comes to Kṛṣṇa consciousness' implies KC ends the illusion of māyā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760621_MW_TORONTO_S05_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_004"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the temple-purpose claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "Concept_TempleService",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SenseGratification",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_004"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Temple residence for service is explicitly contrasted with residence for sense gratification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "Concept_FamilyDuty",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_GrhasthaAshrama",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turns T014, T016",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_006"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Family duty is a component of the householder order.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "Concept_GrhasthaAshrama",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Renunciation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turns T016, T018",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_008"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Householder life is to be followed, at a ripe age, by giving up family (renunciation).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760621_MW_TORONTO_S05_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn T018",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_010"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the summarizing KC-in-any-āśrama conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_INS_004",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn T018",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_010"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to simply take to Kṛṣṇa consciousness regardless of āśrama.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760621_MW_TORONTO_S05_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S05 turns T003 → T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct question-answer adjacency within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_015",
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "ATTRIBUTED_TO",
+      "target_node_id": "Concept_CaitanyaMahaprabhu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 verse recitation (Śikṣāṣṭaka 3 / Cc. Ādi 17.31)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The recited verse is Caitanya Mahāprabhu's Śikṣāṣṭaka verse 3, recorded in Cc. Ādi 17.31.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_016",
+      "applies_to_verse_ids": [
+        "SB_3_4"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "ATTRIBUTED_TO",
+      "target_node_id": "Concept_Kapiladeva",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turns T005/T007 (audience reference to Kapiladeva in the Bhāgavatam)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Reference raised by audience; the citation '3.4 Bhāgavatam' appears imprecise (Kapiladeva's instructions are in SB Canto 3, chs. 25–33). Source verification needed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Audience-sourced reference; quoting context non-authoritative.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_017",
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T000",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S05 segment structure",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of the opening Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_018",
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_760621_MW_TORONTO_S05_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 verse + gloss",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Grass/tree comparison illustrates the humility/tolerance claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760621_MW_TORONTO_S05_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "source_node_id": "LECTURE_760621_MW_TORONTO_S05_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760621_MW_TORONTO_S05_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S05 turns T003 → T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_E_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda corrects the premise that a (genuine) devotee falls down.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760621_MW_TORONTO_S05_E_001",
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 verse recitation + gloss",
+      "canonical_source_reference": "Morning Walk, Toronto, 1976-06-21; Cc. Ādi 17.31",
+      "raw_text_pointer": "tṛṇād api sunīcena ... Let me become humbler than the grass, tolerant than the tree, and chant Hare Kṛṣṇa.",
+      "short_evidence_phrase": "humbler than the grass, tolerant than the tree, and chant Hare Kṛṣṇa",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim verse plus plain gloss.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760621_MW_TORONTO_S05_E_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn T004",
+      "canonical_source_reference": "Morning Walk, Toronto, 1976-06-21",
+      "raw_text_pointer": "One who is devotee never falls down. There are so many false devotees. He falls down.",
+      "short_evidence_phrase": "One who is devotee never falls down",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit Prabhupāda statement; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760621_MW_TORONTO_S05_E_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn T010",
+      "canonical_source_reference": "Morning Walk, Toronto, 1976-06-21",
+      "raw_text_pointer": "Yes. Mūḍha. ... Everyone is working under illusion of māyā until he comes to Kṛṣṇa consciousness.",
+      "short_evidence_phrase": "Everyone is working under illusion of māyā until he comes to Kṛṣṇa consciousness",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement; associated verse lost as [Sanskrit].",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760621_MW_TORONTO_S05_E_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn T012",
+      "canonical_source_reference": "Morning Walk, Toronto, 1976-06-21",
+      "raw_text_pointer": "Temple is meant for rendering service to the Lord... But not for sense gratification.",
+      "short_evidence_phrase": "Temple is meant for rendering service to the Lord",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760621_MW_TORONTO_S05_E_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn T012",
+      "canonical_source_reference": "Morning Walk, Toronto, 1976-06-21",
+      "raw_text_pointer": "Those gṛhasthas who still have desire for sense gratification, they may live outside.",
+      "short_evidence_phrase": "gṛhasthas ... for sense gratification ... may live outside",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence`_reason": "Explicit statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760621_MW_TORONTO_S05_E_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn T014",
+      "canonical_source_reference": "Morning Walk, Toronto, 1976-06-21",
+      "raw_text_pointer": "when you have accepted family life, you must be responsible to carry out.",
+      "short_evidence_phrase": "you must be responsible to carry out",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760621_MW_TORONTO_S05_E_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn T014",
+      "canonical_source_reference": "Morning Walk, Toronto, 1976-06-21",
+      "raw_text_pointer": "But if one is actually advanced, he can give up everything. He has no more duty.",
+      "short_evidence_phrase": "if one is actually advanced, he can give up everything",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit conditional statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760621_MW_TORONTO_S05_E_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn T016",
+      "canonical_source_reference": "Morning Walk, Toronto, 1976-06-21",
+      "raw_text_pointer": "Generally you have to discharge the duties of family life, and at the ripe age, when everything is settled up, then you give up the family.",
+      "short_evidence_phrase": "at the ripe age ... then you give up the family",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760621_MW_TORONTO_S05_E_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn T018",
+      "canonical_source_reference": "Morning Walk, Toronto, 1976-06-21",
+      "raw_text_pointer": "You cannot clear up all the responsibility. Therefore up to fiftieth year.",
+      "short_evidence_phrase": "You cannot clear up all the responsibility. Therefore up to fiftieth year.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760621_MW_TORONTO_S05_E_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn T018",
+      "canonical_source_reference": "Morning Walk, Toronto, 1976-06-21",
+      "raw_text_pointer": "Simply take to Kṛṣṇa consciousness. Wherever you remain, it doesn't matter---either in family life or in the forest.",
+      "short_evidence_phrase": "Simply take to Kṛṣṇa consciousness ... family life or in the forest",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit summarizing statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760621_MW_TORONTO_S05_CIT_001",
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Caitanya-caritāmṛta (Śikṣāṣṭaka of Śrī Caitanya Mahāprabhu)",
+      "source_reference": "Cc. Ādi 17.31",
+      "citation_text_or_pointer": "S05 verse recitation block",
+      "quoted_text_as_appears": "tṛṇād api sunīcena / taror api sahiṣṇunā / amāninā mānadena / kīrtanīyaḥ sadā hariḥ",
+      "quoted_text_iast": "tṛṇād api sunīcena taror api sahiṣṇunā amāninā mānadena kīrtanīyaḥ sadā hariḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "One should chant the holy name of the Lord in a humble state of mind, thinking oneself lower than the straw in the street, more tolerant than a tree, devoid of all sense of false prestige and ready to offer all respect to others. (Prabhupāda's gloss in situ: humbler than the grass, tolerant than the tree, and chant Hare Kṛṣṇa.)",
+      "citation_marker_text": "Cc. Ādi 17.31",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_ST_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_HumilityTrnadApiSunicena",
+        "Concept_Tolerance",
+        "Concept_Kirtana",
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "normalized_reference_candidate": "CC_ADI_17_31",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrī Caitanya Mahāprabhu",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Śikṣāṣṭaka verse 3",
+      "quoted_source_opening_words": "tṛṇād api sunīcena",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_ADI_17_31",
+      "linked_prabhupada_translation_node_candidate_id": "CC_ADI_17_31_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "CC_ADI_17_31_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "CC_ADI_17_31"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 verse recitation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim verse with explicit citation marker 'Cc. Ādi 17.31'.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760621_MW_TORONTO_S05_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_3_4"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Śrīmad-Bhāgavatam (instructions of Lord Kapiladeva)",
+      "source_reference": "SB 3.4 (as stated by audience; likely imprecise — Kapiladeva's teachings are SB 3.25–3.33)",
+      "citation_text_or_pointer": "S05 turns T005/T007 (audience reference)",
+      "quoted_text_as_appears": "In 3.4 Bhāgavatam Lord Kapiladeva speaks about the feeling of loss, the conditioned soul in the material world when he's identifying with matter.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "3.4 Bhāgavatam",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_AUD_T003",
+        "LECTURE_760621_MW_TORONTO_S05_Q_002"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_Kapiladeva",
+        "Concept_IdentificationWithMatter"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kapiladeva (as narrated in Śrīmad-Bhāgavatam)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 45,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turns T005/T007",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "Reference raised by audience, not Prabhupāda; the chapter reference '3.4' appears imprecise and needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_760621_MW_TORONTO_S05_AN_001",
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "quoted_scripture",
+      "analogy_type": "scriptural_analogy",
+      "title_or_label": "Humbler than grass, more tolerant than a tree",
+      "source_domain": "grass and tree (natural objects that are trodden/endure without complaint)",
+      "target_domain": "the devotee's humility and tolerance in chanting",
+      "analogy_summary": "As grass is lower than everything and a tree tolerates all weather and mistreatment, so the devotee should be humbler than grass and more tolerant than a tree while chanting the holy name.",
+      "illustrates_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_HumilityTrnadApiSunicena",
+        "Concept_Tolerance"
+      ],
+      "source_text_reference": "S05 verse + gloss (Cc. Ādi 17.31)",
+      "limitations": "The comparison conveys the mood of humility/tolerance; grass and tree are inert, whereas the devotee cultivates these qualities consciously in devotional service.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison is explicit in verse and gloss.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760621_MW_TORONTO_S05_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "A (genuine) devotee falls back into māyā after chanting",
+      "view_summary": "The premise, implied in the questioner's inquiry, that devotees who chant commonly develop and then fall down back into māyā.",
+      "who_or_what_holds_view": "Indian man (1) (audience questioner), implicit premise",
+      "refuted_by_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_002"
+      ],
+      "source_text_reference": "S05 turns T003 → T004",
+      "refutation_reason": "Prabhupāda corrects that a genuine devotee never falls down; one who falls was only pretending to be a devotee.",
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear correction of an implied premise; doctrinally sensitive and nuanced across the corpus (cf. S06).",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_760621_MW_TORONTO_S05_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Gradual progression from householder duty to renunciation",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "S05 turns T014, T016, T018",
+      "central_claim_id": "LECTURE_760621_MW_TORONTO_S05_CL_008",
+      "related_concept_ids": [
+        "Concept_GrhasthaAshrama",
+        "Concept_FamilyDuty",
+        "Concept_Renunciation"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Sadhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_760621_MW_TORONTO_S05_PC_001_STEP_001",
+          "step_label": "accept family life",
+          "step_description": "One accepts family life (gṛhastha-āśrama).",
+          "source_text_reference": "S05 turn T014",
+          "related_concept_ids": [
+            "Concept_GrhasthaAshrama"
+          ],
+          "leads_to_step_id": "LECTURE_760621_MW_TORONTO_S05_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_760621_MW_TORONTO_S05_PC_001_STEP_002",
+          "step_label": "discharge family duties responsibly",
+          "step_description": "One responsibly discharges the duties of family life, not abandoning them suddenly.",
+          "source_text_reference": "S05 turns T014, T016",
+          "related_concept_ids": [
+            "Concept_FamilyDuty"
+          ],
+          "leads_to_step_id": "LECTURE_760621_MW_TORONTO_S05_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_760621_MW_TORONTO_S05_PC_001_STEP_003",
+          "step_label": "ripe age (~fiftieth year)",
+          "step_description": "At a ripe age (around the fiftieth year), when matters are as settled as they can be, since full clearance of responsibility is impossible.",
+          "source_text_reference": "S05 turns T016, T018",
+          "related_concept_ids": [
+            "Concept_Renunciation"
+          ],
+          "leads_to_step_id": "LECTURE_760621_MW_TORONTO_S05_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_760621_MW_TORONTO_S05_PC_001_STEP_004",
+          "step_label": "give up family life",
+          "step_description": "One gives up family life — but throughout, the essential practice is simply to take to Kṛṣṇa consciousness, which applies in any āśrama.",
+          "source_text_reference": "S05 turn T018",
+          "related_concept_ids": [
+            "Concept_Renunciation",
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence assembled across three adjacent Prabhupāda answers on the same thread.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760621_MW_TORONTO_S05_INS_001",
+      "applies_to_verse_ids": [
+        "CC_ADI_17_31"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Become humbler than a blade of grass and more tolerant than a tree, give honor to others without minding how you are treated, and constantly chant Hare Kṛṣṇa.",
+      "basis_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_HumilityTrnadApiSunicena",
+        "Concept_Tolerance",
+        "Concept_Kirtana"
+      ],
+      "source_text_reference": "S05 verse + gloss (Cc. Ādi 17.31)",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct exhortation grounded in the quoted verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760621_MW_TORONTO_S05_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Reside in the temple only for rendering service to the Lord, not for sense gratification; gṛhasthas who still desire sense gratification should live outside.",
+      "basis_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_004",
+        "LECTURE_760621_MW_TORONTO_S05_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_TempleService",
+        "Concept_SenseGratification",
+        "Concept_GrhasthaAshrama"
+      ],
+      "source_text_reference": "S05 turn T012",
+      "application_domains": [
+        "temple_management",
+        "devotee_training"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct practical directive for gṛhastha residence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760621_MW_TORONTO_S05_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Having accepted family life, responsibly discharge its duties; do not give up family suddenly, but retire from it at a ripe age (around fifty), recognizing that responsibilities can never be fully cleared.",
+      "basis_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_006",
+        "LECTURE_760621_MW_TORONTO_S05_CL_008",
+        "LECTURE_760621_MW_TORONTO_S05_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_FamilyDuty",
+        "Concept_GrhasthaAshrama",
+        "Concept_Renunciation"
+      ],
+      "source_text_reference": "S05 turns T014, T016, T018",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "grihastha_guidance"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct practical guidance assembled across the household thread.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760621_MW_TORONTO_S05_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Simply take to Kṛṣṇa consciousness; it does not matter whether you remain in family life or in the forest — there is no question of artificially giving up one situation or taking up another.",
+      "basis_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S05 turn T018",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct summarizing instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Bhakti Science",
+    "Ethics and Character",
+    "Sadhana and Practice",
+    "Dharma and Duty",
+    "Sociology",
+    "Psychology",
+    "Consciousness Studies",
+    "Ontology",
+    "Soteriology",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_760621_MW_TORONTO_S05_SVF_001",
+      "topic": "Devotee falldown (a genuine devotee never falls down)",
+      "related_node_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_002",
+        "LECTURE_760621_MW_TORONTO_S05_RV_001",
+        "Concept_GenuineDevotee",
+        "Concept_FalseDevotee",
+        "Concept_Falldown"
+      ],
+      "reason": "Strong doctrinal statement on devotee falldown; nuanced treatment exists elsewhere (cf. S06, where Prabhupāda says a fallen devotee resumes from where he fell). P0C conversational authority cannot define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No developed narrative, incident, līlā, or personal anecdote occurs in the target segment. The 'nice garden / go to the mill' remark (T002) is a fragmentary post-[break] illustration, too incomplete to model as a story/event.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "scriptural_source_nodes / unrecoverable verse",
+      "description": "In turn T010 and T018 Prabhupāda begins to cite a verse marked only '[Sanskrit]' in the transcript; the verse text is unrecoverable and was not emitted as a scriptural_source_node.",
+      "impact": "minor; one or two supporting citations cannot be captured",
+      "action_required": "obtain clearer audio/transcript to recover the quoted verse(s)"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "timestamps",
+      "description": "No timestamps provided; timestamp_status PENDING_ALIGNMENT. Char offsets not provided in input; segment/turn ids used as stable anchors.",
+      "impact": "none for transcript-first processing",
+      "action_required": "later timestamp/char-offset alignment"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Lecture metadata and manifest assign authority_code P0C (morning-walk conversational) to this unit, while the input speaker_turns array carries P0B for Prabhupāda turns. Per the inherited-authority rule for MW units, all extracted KG nodes were emitted as P0C (can_define_siddhanta false). A human may review whether the P0B marking in the input should stand.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Devotee falldown is doctrinally sensitive; CL_002, RV_001, and the devotee/falldown concepts carry senior_review_required true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Turns T010 and T018 contain '[Sanskrit]' placeholders where Prabhupāda recites a verse; the verse text is not recoverable.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The opening Prabhupāda turn (verse recitation of Cc. Ādi 17.31) continues a thought begun in S04 ('Mahāprabhu's teaching,'); modeled as T000 within S05 with a cross_segment_link_candidate to S04.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "NEEDS_SOURCE_VERIFICATION",
+      "detail": "Audience reference 'in 3.4 Bhāgavatam Lord Kapiladeva' (CIT_002) appears imprecise; Kapiladeva's instructions are in SB Canto 3, chapters 25–33. Flagged for source verification.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "The devotee-falldown topic (T003/T004) continues in S06 (Devotee 3's question on the falldown verse and Prabhupāda's 'falls down means again when he revives...'); emitted as a cross_segment_link_candidate, not a finished edge.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 6,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Sensitive devotee-falldown content requires senior review before canonical import.",
+      "CIT_002 (SB 3.4 reference) needs source verification."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760621_MW_TORONTO_S05_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760621_MW_TORONTO_S05_T003",
+      "question_text_or_pointer": "Why do devotees often fall down back to māyā after chanting?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_XSL_002"
+      ],
+      "source_text_reference": "S05 turn T003",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760621_MW_TORONTO_S05_Q_002",
+      "applies_to_verse_ids": [
+        "SB_3_4"
+      ],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760621_MW_TORONTO_S05_T005_T007",
+      "question_text_or_pointer": "Is the conditioned soul's identification with matter (Kapiladeva's 'feeling of being lost') the same as what psychologists call craziness?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turns T005, T007 (clarified by Puṣṭa-Kṛṣṇa at T009)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience question spanning two turns, relayed by Puṣṭa-Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760621_MW_TORONTO_S05_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760621_MW_TORONTO_S05_T011",
+      "question_text_or_pointer": "Is it better for gṛhasthas to be self-supporting and live outside the temple while following the regulative principles?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn T011",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760621_MW_TORONTO_S05_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760621_MW_TORONTO_S05_T013",
+      "question_text_or_pointer": "What about the gṛhastha's duty toward his family — looking after family and children, getting a daughter married, etc.?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_ANS_005"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn T013",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760621_MW_TORONTO_S05_Q_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760621_MW_TORONTO_S05_T015",
+      "question_text_or_pointer": "Given the vow before fire at marriage to look after wife and family, how does leaving the family fit with that responsibility?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_ANS_006"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn T015",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience follow-up question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_760621_MW_TORONTO_S05_Q_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760621_MW_TORONTO_S05_T017",
+      "question_text_or_pointer": "Is it right that all responsibility should be cleared up before giving up family life?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_ANS_007"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn T017",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience follow-up question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760621_MW_TORONTO_S05_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "answered_by_turn_id": "760621_MW_TORONTO_S05_T004",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn T004",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer; sensitive falldown topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760621_MW_TORONTO_S05_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "answered_by_turn_id": "760621_MW_TORONTO_S05_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn T010",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer confirming matter-identification as mūḍha / illusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760621_MW_TORONTO_S05_ANS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "answered_by_turn_id": "760621_MW_TORONTO_S05_T012",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_004",
+        "LECTURE_760621_MW_TORONTO_S05_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn T012",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer on temple residence vs sense gratification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760621_MW_TORONTO_S05_ANS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "answered_by_turn_id": "760621_MW_TORONTO_S05_T014",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_Q_004"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_006",
+        "LECTURE_760621_MW_TORONTO_S05_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn T014",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer on family responsibility and advancement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760621_MW_TORONTO_S05_ANS_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "answered_by_turn_id": "760621_MW_TORONTO_S05_T016",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_Q_005"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_008"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn T016",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer on gradual renunciation at ripe age.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_760621_MW_TORONTO_S05_ANS_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S05"
+      ],
+      "answered_by_turn_id": "760621_MW_TORONTO_S05_T018",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_Q_006"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760621_MW_TORONTO_S05_CL_009",
+        "LECTURE_760621_MW_TORONTO_S05_CL_010"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn T018",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer: responsibilities cannot all be cleared; simply take to Kṛṣṇa consciousness in any āśrama.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760621_MW_TORONTO_S05_XSL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_760621_MW_TORONTO_S05_ST_T000",
+      "to_segment_id": "760621_MW_TORONTO_S04",
+      "to_reference_hint": "S04 ends '...Mahāprabhu's teaching,' leading into the Cc. Ādi 17.31 recitation that opens S05.",
+      "evidence_span_or_pointer": "S05 opening verse recitation continues the sentence begun at the end of S04.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear textual continuation across the segment boundary.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760621_MW_TORONTO_S05_XSL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760621_MW_TORONTO_S05_CL_002",
+      "to_segment_id": "760621_MW_TORONTO_S06",
+      "to_reference_hint": "In S06 Devotee (3) returns to the falldown question citing the Bhāgavatam verse that a fallen devotee is not to be considered a karmī, and Prabhupāda replies 'Falls down means again when he revives, he'll begin from that point where he fell down.'",
+      "evidence_span_or_pointer": "S05 T003/T004 (devotee falldown) is revisited and nuanced in S06.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same topic explicitly resumed in the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760621_MW_TORONTO_S05_XSL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760621_MW_TORONTO_S05_CL_008",
+      "to_segment_id": "760621_MW_TORONTO_S06",
+      "to_reference_hint": "In S06 Indian man (5) continues the household/vānaprastha line of questioning ('after fifty years of age, what is the duty?'), which Prabhupāda answers.",
+      "evidence_span_or_pointer": "S05 renunciation-at-ripe-age thread continues into S06's vānaprastha question.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same questioner continues the same topic in the following segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; all content maps to existing domains, node types, relationship verbs, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760621_MW_TORONTO_S05",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-prefixed IDs used for all structure/chunk/claim/evidence/citation/question/answer/link nodes. Concept IDs use stable canonical Concept_* names per the global registry convention (not segment-prefixed, by design)."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "One who is devotee never falls down",
+        "node_ids": [
+          "LECTURE_760621_MW_TORONTO_S05_CL_002"
+        ],
+        "why_risky": "Strong unqualified doctrinal statement on devotee falldown; the corpus treats this with nuance (cf. S06). As a P0C conversational statement it may support but not define siddhānta.",
+        "handling": "Flagged senior_review_required; marked NEEDS_SENIOR_REVIEW; retained verbatim as authentic utterance."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Preserve Prabhupāda's wording; for derivative use, present it alongside the S06 clarification that a fallen devotee resumes from where he left off, and note P0C contextual authority.",
+    "notes": "Statement is genuine and recorded with fidelity; authority tier, not wording, governs downstream conclusions."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human/senior review of the devotee-falldown claim (CL_002) and refuted view (RV_001) before canonical import.",
+      "Verify the SB reference raised by the audience (CIT_002, '3.4 Bhāgavatam')."
+    ],
+    "minor_improvements": [
+      "Recover the '[Sanskrit]' verses in T010/T018 from clearer audio if possible.",
+      "Add timestamp/char-offset alignment."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

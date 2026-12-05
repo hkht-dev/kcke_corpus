@@ -1,0 +1,4882 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760618_CONV_TORONTO_S03",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760618_CONV_TORONTO_S03",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760618_CONV_TORONTO.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760618_CONV_TORONTO_S03",
+    "lecture_id": "760618_CONV_TORONTO",
+    "title": "Interview with Professors O'Connell, Motilal and Shivaram",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760618_CONV_TORONTO_S03",
+    "segment_index": 3,
+    "total_segments": 15,
+    "previous_segment_id": "760618_CONV_TORONTO_S02",
+    "next_segment_id": "760618_CONV_TORONTO_S04",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760618_CONV_TORONTO_S03>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760618_CONV_TORONTO_S03>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": "university_address",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_13_9",
+      "BG_2_20",
+      "BG_4_9",
+      "BG_7_1"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 80,
+    "lecture_basis_confidence_score_percent": 78,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "conference",
+      "occasion_name": "Interview with university professors",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "professors"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verses (IAST) from Bhagavad-gītā.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience: Indian man, Jayādvaita",
+    "section_type": "qa_segment",
+    "date": "1976-06-18",
+    "place": "Toronto",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "760618_CONV_TORONTO_S03",
+    "canonical_source_reference": "Conversation, Toronto, June 18, 1976, Segment 3",
+    "raw_text_ref": "LECTURE_760618_CONV_TORONTO_S03 target markers",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "user",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760618_CONV_TORONTO",
+    "lecture_title": "Interview with Professors O'Connell, Motilal and Shivaram",
+    "date_iso": "1976-06-18",
+    "location": "Toronto",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760618_CONV_TORONTO_S03",
+    "segment_index": 3,
+    "boundary_type": "speaker_turn_set",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue in which Śrīla Prabhupāda identifies the real problem of life as birth, death, old age and disease (BG 13.9), establishes the eternality of the soul (BG 2.20), gives the cure of Kṛṣṇa consciousness (BG 4.9, BG 7.1), and urges reading Bhagavad-gītā as it is without interpretation.",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_13_9",
+      "BG_2_20",
+      "BG_4_9",
+      "BG_7_1"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [
+      "BG_13_9",
+      "BG_2_20",
+      "BG_4_9",
+      "BG_7_1"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "760618_CONV_TORONTO_S03_T001",
+        "speaker": "Indian man",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The question is, one must be able to see if there's a problem. People don't see it as a problem.",
+        "source_text_reference": "S03 turn 1 (Indian man)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760618_CONV_TORONTO_S03_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Therefore Kṛṣṇa says, \"Here is your problem = janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam [Bg. 13.9].\" [aside:] Find out this verse.",
+        "source_text_reference": "S03 turn 2 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760618_CONV_TORONTO_S03_T003",
+        "speaker": "Jayādvaita",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Janma-mṛtyu-jarā-vyādhi?",
+        "source_text_reference": "S03 turn 3 (Jayādvaita)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760618_CONV_TORONTO_S03_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, find out. This is knowledge. Advancement of knowledge means one must be able to see what are the actual problems. ... But actual problem is this = na hanyate hanyamāne śarīre Bg. 2.20. The soul is not destroyed, na jāyate na mriyate vā kadācit, at any time. ... Why there is birth problem? ... there is disease problem, there is old age problem. Therefore Kṛṣṇa says... What is the janma-mṛtyu-jarā-vyādhi?",
+        "source_text_reference": "S03 turn 4 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760618_CONV_TORONTO_S03_T005",
+        "speaker": "Jayādvaita",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It's in the list of items of knowledge, \"The perception of the evil of birth, death, old age and disease.\"",
+        "source_text_reference": "S03 turn 5 (Jayādvaita, reading BG 13.9 translation)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760618_CONV_TORONTO_S03_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. And the cure, medicine, is also given = tyaktvā dehaṁ punar janma naiti Bg. 4.9. If you become Kṛṣṇa conscious ... a person who is in thorough knowledge of Kṛṣṇa, after giving up this body, does not accept any more material body. Tyaktvā dehaṁ punar janma. [aside:] Find out this verse.",
+        "source_text_reference": "S03 turn 6 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760618_CONV_TORONTO_S03_T007",
+        "speaker": "Jayādvaita",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode, O Arjuna.\"",
+        "source_text_reference": "S03 turn 7 (Jayādvaita, reading BG 4.9 translation)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760618_CONV_TORONTO_S03_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. This is the solution. Therefore our only business should be to understand Kṛṣṇa. That is perfection of life ... Our propaganda is how to understand Kṛṣṇa. And this yoga, Kṛṣṇa consciousness yoga, simply thinking of Kṛṣṇa, and try to understand Kṛṣṇa. That is explained:",
+        "source_text_reference": "S03 turn 8 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760618_CONV_TORONTO_S03_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[Verse BG 7.1 recited] ... \"Without any doubt.\" And if you understand Kṛṣṇa, then tyaktvā dehaṁ punar janma naiti mām eti Bg. 4.9. We are therefore requesting everyone, study Bhagavad-gītā as it is. Don't interpret. ... So as a peon, we carry only = \"You please read it as it is.\" ... Everything is clear. The beginning is,",
+        "source_text_reference": "S03 turn 9 (Prabhupāda; input label 'That is explained' is a transcription mis-split, corrected to Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760618_CONV_TORONTO_S03",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "node_type": "LectureSegment",
+      "label": "Toronto Conversation 1976-06-18, Segment 3",
+      "work_id": "760618_CONV_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_9",
+        "BG_2_20",
+        "BG_4_9",
+        "BG_7_1"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_node_id": "760618_CONV_TORONTO",
+      "source_text_reference": "S03 full segment",
+      "canonical_source_reference": "Conversation, Toronto, June 18, 1976, Segment 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries and content explicit in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760618_CONV_TORONTO_S03_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Indian man — objection on recognizing the problem",
+      "work_id": "760618_CONV_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "source_text_reference": "S03 turn 1",
+      "canonical_source_reference": "Conversation, Toronto, June 18, 1976, Segment 3",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760618_CONV_TORONTO_S03_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — Kṛṣṇa identifies the real problem (BG 13.9)",
+      "work_id": "760618_CONV_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "source_text_reference": "S03 turn 2",
+      "canonical_source_reference": "Conversation, Toronto, June 18, 1976, Segment 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760618_CONV_TORONTO_S03_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — eternality of the soul (BG 2.20), real knowledge",
+      "work_id": "760618_CONV_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "source_text_reference": "S03 turn 4",
+      "canonical_source_reference": "Conversation, Toronto, June 18, 1976, Segment 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760618_CONV_TORONTO_S03_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — cure in BG 4.9",
+      "work_id": "760618_CONV_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "source_text_reference": "S03 turn 6",
+      "canonical_source_reference": "Conversation, Toronto, June 18, 1976, Segment 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760618_CONV_TORONTO_S03_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — understanding Kṛṣṇa is the solution",
+      "work_id": "760618_CONV_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "source_text_reference": "S03 turn 8",
+      "canonical_source_reference": "Conversation, Toronto, June 18, 1976, Segment 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760618_CONV_TORONTO_S03_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — BG 7.1 and read the Gītā as it is (input label mis-split)",
+      "work_id": "760618_CONV_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_1",
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "source_text_reference": "S03 turn 9",
+      "canonical_source_reference": "Conversation, Toronto, June 18, 1976, Segment 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Input turn label 'That is explained' is a transcription artifact; content unambiguously Prabhupāda's continuation (self-referential 'We are therefore requesting everyone').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760618_CONV_TORONTO_S03_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore Kṛṣṇa says, \"Here is your problem = janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam [Bg. 13.9].\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_ref": "760618_CONV_TORONTO_S03_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Therefore Kṛṣṇa says, \"Here is your problem = janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam [Bg. 13.9].\"",
+      "source_text_reference": "S03 turn 2",
+      "summary": "Kṛṣṇa identifies the real problem of life as birth, death, old age and disease (BG 13.9).",
+      "answers_questions": [
+        "What is the actual problem of life people fail to perceive?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_REL_002",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_003"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with explicit verse reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 2",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760618_CONV_TORONTO_S03_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This is knowledge. Advancement of knowledge means one must be able to see what are the actual problems. ... scientists, the philosophers ... first of all, fix up what is the problem. Temporary problem, to make a solution, that is going on.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_ref": "760618_CONV_TORONTO_S03_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "This is knowledge. Advancement of knowledge means one must be able to see what are the actual problems. ... scientists, the philosophers ... Temporary problem, to make a solution, that is going on.",
+      "source_text_reference": "S03 turn 4",
+      "summary": "Real advancement of knowledge means identifying the actual problems of life, not merely solving temporary problems as scientists and philosophers do.",
+      "answers_questions": [
+        "What does advancement of knowledge actually mean?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement; definitional claim about knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 4",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760618_CONV_TORONTO_S03_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "But actual problem is this = na hanyate hanyamāne śarīre Bg. 2.20. The soul is not destroyed, na jāyate na mriyate vā kadācit, at any time. One should be very prudent to see that \"If I have no birth and no death, then what is this nonsense, birth and death?\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_ref": "760618_CONV_TORONTO_S03_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "But actual problem is this = na hanyate hanyamāne śarīre Bg. 2.20. The soul is not destroyed, na jāyate na mriyate vā kadācit, at any time. One should be very prudent...",
+      "source_text_reference": "S03 turn 4",
+      "summary": "The soul is never destroyed when the body is destroyed and is never born nor dies at any time (BG 2.20); the intelligent person inquires why an eternal being is subjected to birth and death.",
+      "answers_questions": [
+        "Is the soul destroyed with the body?",
+        "What is the real problem for an eternal self?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_003",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_REL_006",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_007",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_008",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with explicit BG 2.20 citation; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 4",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760618_CONV_TORONTO_S03_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "And the cure, medicine, is also given = tyaktvā dehaṁ punar janma naiti Bg. 4.9. ... a person who is in thorough knowledge of Kṛṣṇa, after giving up this body, does not accept any more material body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_ref": "760618_CONV_TORONTO_S03_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "And the cure, medicine, is also given = tyaktvā dehaṁ punar janma naiti Bg. 4.9. ... a person who is in thorough knowledge of Kṛṣṇa, after giving up this body, does not accept any more material body.",
+      "source_text_reference": "S03 turn 6",
+      "summary": "The cure for repeated birth and death is becoming Kṛṣṇa conscious; one in thorough knowledge of Kṛṣṇa accepts no further material body after death (BG 4.9).",
+      "answers_questions": [
+        "What is the cure/solution to the problem of birth and death?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Eschatology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_REL_010",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_011",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_012"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_002"
+      ],
+      "instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with explicit BG 4.9 citation; liberation-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 6",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760618_CONV_TORONTO_S03_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This is the solution. Therefore our only business should be to understand Kṛṣṇa. That is perfection of life ... Kṛṣṇa consciousness yoga, simply thinking of Kṛṣṇa, and try to understand Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_ref": "760618_CONV_TORONTO_S03_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Therefore our only business should be to understand Kṛṣṇa. That is perfection of life ... Kṛṣṇa consciousness yoga, simply thinking of Kṛṣṇa, and try to understand Kṛṣṇa.",
+      "source_text_reference": "S03 turn 8",
+      "summary": "Understanding Kṛṣṇa is the perfection of life and the solution; Kṛṣṇa consciousness yoga is simply thinking of and trying to understand Kṛṣṇa.",
+      "answers_questions": [
+        "What should be a person's only business?",
+        "What is Kṛṣṇa consciousness yoga?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_REL_013"
+      ],
+      "process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_002"
+      ],
+      "instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 8",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760618_CONV_TORONTO_S03_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "mayy āsakta-manāḥ pārtha yogaṁ yuñjan mad-āśrayaḥ asaṁśayaṁ samagraṁ māṁ yathā jñāsyasi tac chṛṇu Bg. 7.1 ... if you understand Kṛṣṇa, then tyaktvā dehaṁ punar janma naiti mām eti Bg. 4.9.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_1",
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_ref": "760618_CONV_TORONTO_S03_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "[BG 7.1 recited] ... if you understand Kṛṣṇa, then tyaktvā dehaṁ punar janma naiti mām eti Bg. 4.9.",
+      "source_text_reference": "S03 turn 9",
+      "summary": "By practicing bhakti-yoga with the mind attached to Kṛṣṇa and taking refuge in Him, one can know Kṛṣṇa completely without doubt (BG 7.1); understanding Kṛṣṇa ends rebirth (BG 4.9).",
+      "answers_questions": [
+        "How does one come to know Kṛṣṇa without doubt?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_REL_014",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_015",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Full verse recited with explicit reference; turn label mis-split flagged separately.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 9",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760618_CONV_TORONTO_S03_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We are therefore requesting everyone, study Bhagavad-gītā as it is. Don't interpret. Don't screw out your concocted meaning. ... Every politician, every scholar ... is trying to screw out some meaning. That is the disease. ... So as a peon, we carry only = \"You please read it as it is.\" ... Everything is clear.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "parent_ref": "760618_CONV_TORONTO_S03_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "study Bhagavad-gītā as it is. Don't interpret ... That is the disease. ... So as a peon, we carry only = \"You please read it as it is.\" ... Everything is clear.",
+      "source_text_reference": "S03 turn 9",
+      "summary": "One should read Bhagavad-gītā as it is, without interpretation; concocting one's own meaning (as politicians and scholars do) is the disease; the movement simply carries the message like a peon.",
+      "answers_questions": [
+        "How should Bhagavad-gītā be read?",
+        "What is wrong with interpreting the Gītā?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_008",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_REL_017",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_018",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_019",
+        "LECTURE_760618_CONV_TORONTO_S03_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; hermeneutics-sensitive (interpretation vs as-it-is).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 9",
+      "addressed_to": "Indian man / professors",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760618_CONV_TORONTO_S03_ST_001",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "janma-mṛtyu-jarā-vyādhi",
+      "legacy_transliteration": null,
+      "base_form": "janma-mṛtyu-jarā-vyādhi",
+      "english_gloss": "birth, death, old age and disease",
+      "grammar_note": "Dvandva compound naming the four miseries of material existence.",
+      "source_text_reference": "S03 turn 2 / turn 4 (BG 13.9)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "janma",
+        "mṛtyu",
+        "jarā",
+        "vyādhi"
+      ],
+      "related_concepts": [
+        "Concept_BirthDeathOldAgeDisease"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_002",
+        "LECTURE_760618_CONV_TORONTO_S03_ST_003",
+        "LECTURE_760618_CONV_TORONTO_S03_ST_004",
+        "LECTURE_760618_CONV_TORONTO_S03_ST_005"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Compound explicitly quoted and glossed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760618_CONV_TORONTO_S03_ST_002",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "janma",
+      "legacy_transliteration": null,
+      "base_form": "janma",
+      "english_gloss": "birth",
+      "grammar_note": null,
+      "source_text_reference": "S03 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Birth"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Component term explicitly glossed.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760618_CONV_TORONTO_S03_ST_003",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mṛtyu",
+      "legacy_transliteration": null,
+      "base_form": "mṛtyu",
+      "english_gloss": "death",
+      "grammar_note": null,
+      "source_text_reference": "S03 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Death"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Component term explicitly glossed.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760618_CONV_TORONTO_S03_ST_004",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "jarā",
+      "legacy_transliteration": null,
+      "base_form": "jarā",
+      "english_gloss": "old age",
+      "grammar_note": null,
+      "source_text_reference": "S03 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_OldAge"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Component term explicitly glossed.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760618_CONV_TORONTO_S03_ST_005",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vyādhi",
+      "legacy_transliteration": null,
+      "base_form": "vyādhi",
+      "english_gloss": "disease",
+      "grammar_note": null,
+      "source_text_reference": "S03 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Disease"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_001"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Component term explicitly glossed.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760618_CONV_TORONTO_S03_ST_006",
+      "applies_to_verse_ids": [
+        "BG_7_1"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "asaṁśayam",
+      "legacy_transliteration": null,
+      "base_form": "asaṁśaya",
+      "english_gloss": "without doubt",
+      "grammar_note": "Glossed by Prabhupāda as 'without any doubt'.",
+      "source_text_reference": "S03 turn 9 (BG 7.1)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_UnderstandingKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly glossed within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (the Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Lord who identifies the real problem of life and whose understanding is the perfection of life; object of Kṛṣṇa consciousness yoga.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turns 2, 6, 8, 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_001",
+        "LECTURE_760618_CONV_TORONTO_S03_IC_004",
+        "LECTURE_760618_CONV_TORONTO_S03_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_002"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central entity of the segment; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual soul (ātmā)",
+      "type": "ontological_entity",
+      "aliases": [
+        "soul",
+        "jīva",
+        "ātmā"
+      ],
+      "sanskrit_labels": [
+        "ātmā"
+      ],
+      "description": "The eternal self that is never destroyed when the body is destroyed and is never born nor dies at any time (BG 2.20).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "jīva-tattva sensitive; directly stated with BG 2.20.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body (deha / śarīra)",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "śarīra"
+      ],
+      "sanskrit_labels": [
+        "śarīra",
+        "deha"
+      ],
+      "description": "The perishable body that is destroyed while the soul is not; everyone must give it up, and the liberated soul accepts no further material body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turns 4, 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_003",
+        "LECTURE_760618_CONV_TORONTO_S03_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialBody",
+        "Concept_Deha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly contrasted with the soul in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BirthDeathOldAgeDisease",
+      "label": "The four miseries: birth, death, old age, disease",
+      "type": "domain_concept",
+      "aliases": [
+        "janma-mṛtyu-jarā-vyādhi",
+        "four miseries of material existence"
+      ],
+      "sanskrit_labels": [
+        "janma-mṛtyu-jarā-vyādhi"
+      ],
+      "description": "The real problems of material life identified by Kṛṣṇa (BG 13.9) — the collective of birth, death, old age and disease.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turns 2, 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BirthDeathOldAgeDisease",
+        "Concept_FourMiseries"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named and enumerated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Birth",
+      "label": "Birth (janma)",
+      "type": "domain_concept",
+      "aliases": [
+        "janma"
+      ],
+      "sanskrit_labels": [
+        "janma"
+      ],
+      "description": "Birth, one member of the four problems; leads to the problems of disease and old age.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Birth"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of the four problems.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Death",
+      "label": "Death (mṛtyu)",
+      "type": "domain_concept",
+      "aliases": [
+        "mṛtyu"
+      ],
+      "sanskrit_labels": [
+        "mṛtyu"
+      ],
+      "description": "Death, one member of the four problems; everyone must give up the body, after which the conditioned soul transmigrates.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turns 4, 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_003",
+        "LECTURE_760618_CONV_TORONTO_S03_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_003"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Death"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of the four problems.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_OldAge",
+      "label": "Old age (jarā)",
+      "type": "domain_concept",
+      "aliases": [
+        "jarā"
+      ],
+      "sanskrit_labels": [
+        "jarā"
+      ],
+      "description": "Old age, one member of the four problems that follows birth.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_004"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_OldAge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of the four problems.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Disease",
+      "label": "Disease (vyādhi)",
+      "type": "domain_concept",
+      "aliases": [
+        "vyādhi"
+      ],
+      "sanskrit_labels": [
+        "vyādhi"
+      ],
+      "description": "Disease, one member of the four problems that follows birth.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_005"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Disease"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated member of the four problems.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RealKnowledge",
+      "label": "Real knowledge / advancement of knowledge",
+      "type": "domain_concept",
+      "aliases": [
+        "advancement of knowledge",
+        "jñāna"
+      ],
+      "sanskrit_labels": [],
+      "description": "True advancement of knowledge, defined as the ability to identify the actual problems of life rather than only temporary ones.",
+      "canonical_definition": "Advancement of knowledge means one must be able to see what the actual problems are.",
+      "definition_source_refs": [
+        "S03 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RealKnowledge",
+        "Concept_Jnana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definitional statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "state",
+      "aliases": [
+        "Kṛṣṇa conscious"
+      ],
+      "sanskrit_labels": [],
+      "description": "The state of being Kṛṣṇa conscious, presented as the cure/medicine for repeated material birth.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Central state discussed in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_UnderstandingKrishna",
+      "label": "Understanding Kṛṣṇa",
+      "type": "process",
+      "aliases": [
+        "to understand Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Coming to know Kṛṣṇa completely and without doubt; the perfection of life and the end of rebirth.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turns 8, 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_005",
+        "LECTURE_760618_CONV_TORONTO_S03_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760618_CONV_TORONTO_S03_ST_006"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_006",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_006",
+        "LECTURE_760618_CONV_TORONTO_S03_EV_007"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_002"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_UnderstandingKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva sensitive; central teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LiberationFromRebirth",
+      "label": "Liberation from rebirth (not taking another material body)",
+      "type": "state",
+      "aliases": [
+        "punar janma naiti",
+        "freedom from rebirth"
+      ],
+      "sanskrit_labels": [],
+      "description": "The condition in which the soul, after giving up this body, does not accept any further material body but attains Kṛṣṇa's abode (BG 4.9).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turns 6, 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_004",
+        "LECTURE_760618_CONV_TORONTO_S03_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LiberationFromRebirth",
+        "Concept_Moksha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation sensitive; directly tied to BG 4.9.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration / acceptance of another material body",
+      "type": "process",
+      "aliases": [
+        "accepting another body"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conditioned soul's acceptance of a new material body after death — the fate avoided by one in full knowledge of Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied by 'does not accept any more material body'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhaktiYoga",
+      "label": "Bhakti-yoga / Kṛṣṇa consciousness yoga",
+      "type": "practice",
+      "aliases": [
+        "Kṛṣṇa consciousness yoga",
+        "yoga of attachment to Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "yoga"
+      ],
+      "description": "The yoga of practicing with mind attached to Kṛṣṇa and taking refuge in Him; simply thinking of and trying to understand Kṛṣṇa, by which He is known completely without doubt (BG 7.1).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turns 8, 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_005",
+        "LECTURE_760618_CONV_TORONTO_S03_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_007"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_PC_002"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhaktiYoga",
+        "Concept_KrishnaConsciousnessYoga"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined via BG 7.1 and Prabhupāda's gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ReadingBhagavadGitaAsItIs",
+      "label": "Reading Bhagavad-gītā as it is",
+      "type": "practice",
+      "aliases": [
+        "study Bhagavad-gītā as it is",
+        "as-it-is reading"
+      ],
+      "sanskrit_labels": [],
+      "description": "The practice/instruction of reading and accepting Bhagavad-gītā directly, without interpretation or concocted meaning, because its instruction is already complete and clear.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ReadingBhagavadGitaAsItIs"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeatedly emphasized in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ScripturalMisinterpretation",
+      "label": "Scriptural misinterpretation (concocting one's own meaning)",
+      "type": "refuted_view",
+      "aliases": [
+        "concocted interpretation",
+        "screwing out meaning"
+      ],
+      "sanskrit_labels": [],
+      "description": "The practice of imposing one's own concocted meaning onto Bhagavad-gītā, described by Prabhupāda as 'the disease' done by politicians and scholars.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_009"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_INS_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ScripturalMisinterpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly refuted by Prabhupāda as a defective view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Therefore Kṛṣṇa says, \"Here is your problem = janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam [Bg. 13.9].\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "claim_text": "According to Kṛṣṇa (BG 13.9), the real problem of life is birth, death, old age and disease.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with explicit verse citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 2",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Advancement of knowledge means one must be able to see what are the actual problems. ... Temporary problem, to make a solution, that is going on.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "claim_text": "Real advancement of knowledge is the ability to identify the actual problems of life; scientists and philosophers only address temporary problems.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational definitional statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 4",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "na hanyate hanyamāne śarīre Bg. 2.20. The soul is not destroyed, na jāyate na mriyate vā kadācit, at any time.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "claim_text": "The soul is never destroyed when the body is destroyed, and it is never born nor dies at any time (BG 2.20).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with BG 2.20 citation; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 4",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "One should be very prudent to see that \"If I have no birth and no death, then what is this nonsense, birth and death?\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "claim_text": "An intelligent, prudent person inquires why, though eternal (without birth or death), one is subjected to the imposition of birth and death.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated prudence/inquiry point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 4",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "tyaktvā dehaṁ punar janma naiti Bg. 4.9. ... a person who is in thorough knowledge of Kṛṣṇa, after giving up this body, does not accept any more material body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "claim_text": "The cure for repeated birth is Kṛṣṇa consciousness: a person in thorough knowledge of Kṛṣṇa, after giving up this body, accepts no further material body (BG 4.9).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with BG 4.9; liberation-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 6",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Therefore our only business should be to understand Kṛṣṇa. That is perfection of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "claim_text": "Understanding Kṛṣṇa is the perfection of life and the solution to the problems of material existence; it should be one's only business.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 8",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "mayy āsakta-manāḥ pārtha ... asaṁśayaṁ samagraṁ māṁ yathā jñāsyasi tac chṛṇu Bg. 7.1 ... if you understand Kṛṣṇa, then tyaktvā dehaṁ punar janma naiti mām eti Bg. 4.9.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_1",
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "claim_text": "By practicing yoga with mind attached to Kṛṣṇa and taking refuge in Him, one can know Kṛṣṇa completely and without doubt (BG 7.1); understanding Kṛṣṇa thus leads to not taking birth again but attaining Him (BG 4.9).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Full verse recited with gloss; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 9",
+      "addressed_to": "Indian man",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "study Bhagavad-gītā as it is. Don't interpret. ... the instruction is there, and we haven't got to manufacture anything. ... Everything is clear.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "claim_text": "Bhagavad-gītā should be read and accepted as it is, without interpretation, because its instruction is already complete and clear and nothing needs to be manufactured.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_008"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeatedly and directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 9",
+      "addressed_to": "Indian man / professors",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Every politician, every scholar, everyone is trying to screw out some meaning. That is the disease.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "claim_text": "Imposing one's own concocted meaning on Bhagavad-gītā, as politicians and scholars do, is 'the disease' (a defective approach to scripture).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_009"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique of interpretation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S03 turn 9",
+      "addressed_to": "Indian man / professors",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "760618_CONV_TORONTO_S03_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S03",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_002",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "760618_CONV_TORONTO_S03_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this claim in his turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_003",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 2 (BG 13.9)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 13.9 cited as the scriptural basis of the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; quoting context is the conversation (P0C).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "760618_CONV_TORONTO_S03_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this in his turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_006",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "760618_CONV_TORONTO_S03_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this with BG 2.20.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_007",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 4 (BG 2.20)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.20 cited as scriptural basis.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 4 (soul not destroyed when body destroyed)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Soul stated distinct from the perishable body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "760618_CONV_TORONTO_S03_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the prudence/inquiry point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_010",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "760618_CONV_TORONTO_S03_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this with BG 4.9.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_011",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 6 (BG 4.9)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 4.9 cited as scriptural basis of the cure.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_LiberationFromRebirth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "KC presented as the cure leading to no further material body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "760618_CONV_TORONTO_S03_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this in his turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_014",
+      "applies_to_verse_ids": [
+        "BG_7_1"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "760618_CONV_TORONTO_S03_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda recites BG 7.1 and states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_015",
+      "applies_to_verse_ids": [
+        "BG_7_1"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 9 (BG 7.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 7.1 cited as basis for knowing Kṛṣṇa without doubt.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_BhaktiYoga",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_UnderstandingKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 9 (BG 7.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhakti-yoga stated as the means of knowing Kṛṣṇa completely.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "760618_CONV_TORONTO_S03_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_008"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this in his turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "760618_CONV_TORONTO_S03_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_009"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states this critique in his turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S03 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_008"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's as-it-is claim refutes concocted interpretation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_ReadingBhagavadGitaAsItIs",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_ScripturalMisinterpretation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_008"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "As-it-is reading explicitly contrasted with concocted interpretation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_UnderstandingKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_LiberationFromRebirth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turns 8-9 (BG 4.9)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_007"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Understanding Kṛṣṇa stated to end rebirth (mām eti).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_Death",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 6 (everyone gives up body; conditioned soul takes another)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Death followed by acceptance of another body for the non-liberated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_Transmigration",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_LiberationFromRebirth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Accepting another body contrasted with not taking a material body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_024",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_Birth",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_BirthDeathOldAgeDisease",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 2/4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Member of the enumerated compound.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_025",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_Death",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_BirthDeathOldAgeDisease",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 2/4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Member of the enumerated compound.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_026",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_OldAge",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_BirthDeathOldAgeDisease",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 2/4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Member of the enumerated compound.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_027",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_Disease",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_BirthDeathOldAgeDisease",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 2/4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Member of the enumerated compound.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "Concept_Birth",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Disease",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 4 (as soon as there is birth problem, there is disease problem)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated sequence birth → disease/old age.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turns 2, 6, 8, 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa is central to the segment's teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_RealKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment defines real knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_ReadingBhagavadGitaAsItIs",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment emphasizes reading the Gītā as it is.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S03 turns 1-9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's teaching directly answers the Indian man's point about perceiving the problem.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_033",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 6 (the cure, medicine)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Medicine/cure analogy illustrates the KC remedy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_034",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "LECTURE_760618_CONV_TORONTO_S03_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 9 (as a peon, we carry only)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Peon analogy illustrates faithful delivery of the Gītā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760618_CONV_TORONTO_S03_REL_035",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "source_node_id": "760618_CONV_TORONTO_S03_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760618_CONV_TORONTO_S03_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes BG 4.9 in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760618_CONV_TORONTO_S03_EV_001",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 2",
+      "canonical_source_reference": "Conversation, Toronto, 1976-06-18, S03; BG 13.9 quoted",
+      "raw_text_pointer": "janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam [Bg. 13.9]",
+      "short_evidence_phrase": "janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit verse quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760618_CONV_TORONTO_S03_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 4",
+      "canonical_source_reference": "Conversation, Toronto, 1976-06-18, S03",
+      "raw_text_pointer": "Advancement of knowledge means one must be able to see what are the actual problems.",
+      "short_evidence_phrase": "see what are the actual problems",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760618_CONV_TORONTO_S03_EV_003",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 4",
+      "canonical_source_reference": "Conversation, Toronto, 1976-06-18, S03; BG 2.20 quoted",
+      "raw_text_pointer": "na hanyate hanyamāne śarīre ... na jāyate na mriyate vā kadācit",
+      "short_evidence_phrase": "na hanyate hanyamāne śarīre",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit BG 2.20 quotation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760618_CONV_TORONTO_S03_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 4",
+      "canonical_source_reference": "Conversation, Toronto, 1976-06-18, S03",
+      "raw_text_pointer": "as soon as there is birth problem, there is disease problem, there is old age problem",
+      "short_evidence_phrase": "birth problem ... disease problem ... old age problem",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement of the problem sequence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760618_CONV_TORONTO_S03_EV_005",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turns 6-7",
+      "canonical_source_reference": "Conversation, Toronto, 1976-06-18, S03; BG 4.9 quoted and translation read",
+      "raw_text_pointer": "tyaktvā dehaṁ punar janma naiti [Bg. 4.9]; translation: 'does not ... take his birth again ... but attains My eternal abode'",
+      "short_evidence_phrase": "tyaktvā dehaṁ punar janma naiti",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit BG 4.9 quotation plus translation read by Jayādvaita.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760618_CONV_TORONTO_S03_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 8",
+      "canonical_source_reference": "Conversation, Toronto, 1976-06-18, S03",
+      "raw_text_pointer": "our only business should be to understand Kṛṣṇa. That is perfection of life.",
+      "short_evidence_phrase": "to understand Kṛṣṇa ... perfection of life",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760618_CONV_TORONTO_S03_EV_007",
+      "applies_to_verse_ids": [
+        "BG_7_1",
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 9",
+      "canonical_source_reference": "Conversation, Toronto, 1976-06-18, S03; BG 7.1 recited",
+      "raw_text_pointer": "mayy āsakta-manāḥ pārtha yogaṁ yuñjan mad-āśrayaḥ asaṁśayaṁ samagraṁ māṁ yathā jñāsyasi tac chṛṇu [Bg. 7.1]",
+      "short_evidence_phrase": "asaṁśayaṁ samagraṁ māṁ yathā jñāsyasi",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Full BG 7.1 verse recited with gloss.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760618_CONV_TORONTO_S03_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 9",
+      "canonical_source_reference": "Conversation, Toronto, 1976-06-18, S03",
+      "raw_text_pointer": "study Bhagavad-gītā as it is. Don't interpret. ... Everything is clear.",
+      "short_evidence_phrase": "study Bhagavad-gītā as it is",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760618_CONV_TORONTO_S03_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 9",
+      "canonical_source_reference": "Conversation, Toronto, 1976-06-18, S03",
+      "raw_text_pointer": "Every politician, every scholar, everyone is trying to screw out some meaning. That is the disease.",
+      "short_evidence_phrase": "trying to screw out some meaning ... That is the disease",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760618_CONV_TORONTO_S03_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 13.9 (13.8–12 list of items of knowledge)",
+      "citation_text_or_pointer": "janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam [Bg. 13.9]",
+      "quoted_text_as_appears": "janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam",
+      "quoted_text_iast": "janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The perception of the evil of birth, death, old age and disease (read by Jayādvaita as part of the list of items of knowledge).",
+      "citation_marker_text": "[Bg. 13.9]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760618_CONV_TORONTO_S03_T002",
+        "760618_CONV_TORONTO_S03_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_BirthDeathOldAgeDisease"
+      ],
+      "normalized_reference_candidate": "BG_13_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (spoken by Kṛṣṇa); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "janma-mṛtyu-jarā-vyādhi",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_13_9",
+      "linked_prabhupada_translation_node_candidate_id": "BG_13_9_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_13_9_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_13_9"
+      ],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse number noted in input as 13.9; traditionally within the 13.8–12 list — review numbering.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760618_CONV_TORONTO_S03_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 2.20",
+      "citation_text_or_pointer": "na hanyate hanyamāne śarīre ... na jāyate na mriyate vā kadācit",
+      "quoted_text_as_appears": "na hanyate hanyamāne śarīre ... na jāyate na mriyate vā kadācit",
+      "quoted_text_iast": "na hanyate hanyamāne śarīre; na jāyate na mriyate vā kadācit",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.20",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760618_CONV_TORONTO_S03_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualSoul"
+      ],
+      "normalized_reference_candidate": "BG_2_20",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (spoken by Kṛṣṇa); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "na hanyate hanyamāne śarīre",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_20",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_20_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_20_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_2_20"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit BG 2.20 fragments quoted.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760618_CONV_TORONTO_S03_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 4.9",
+      "citation_text_or_pointer": "tyaktvā dehaṁ punar janma naiti mām eti [Bg. 4.9]",
+      "quoted_text_as_appears": "tyaktvā dehaṁ punar janma naiti ... mām eti",
+      "quoted_text_iast": "tyaktvā dehaṁ punar janma naiti mām eti so 'rjuna",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode, O Arjuna.",
+      "citation_marker_text": "Bg. 4.9",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760618_CONV_TORONTO_S03_T006",
+        "760618_CONV_TORONTO_S03_T008",
+        "760618_CONV_TORONTO_S03_T009"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_005",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_LiberationFromRebirth",
+        "Concept_UnderstandingKrishna"
+      ],
+      "normalized_reference_candidate": "BG_4_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (spoken by Kṛṣṇa); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tyaktvā dehaṁ punar janma",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_9",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_9_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_9_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_4_9"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 turns 6-9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 4.9 Sanskrit fragment quoted repeatedly and its translation read by Jayādvaita.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760618_CONV_TORONTO_S03_CIT_004",
+      "applies_to_verse_ids": [
+        "BG_7_1"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 7.1",
+      "citation_text_or_pointer": "mayy āsakta-manāḥ pārtha / yogaṁ yuñjan mad-āśrayaḥ / asaṁśayaṁ samagraṁ māṁ / yathā jñāsyasi tac chṛṇu [Bg. 7.1]",
+      "quoted_text_as_appears": "mayy āsakta-manāḥ pārtha yogaṁ yuñjan mad-āśrayaḥ asaṁśayaṁ samagraṁ māṁ yathā jñāsyasi tac chṛṇu",
+      "quoted_text_iast": "mayy āsakta-manāḥ pārtha yogaṁ yuñjan mad-āśrayaḥ asaṁśayaṁ samagraṁ māṁ yathā jñāsyasi tac chṛṇu",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 7.1",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760618_CONV_TORONTO_S03_T009"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_BhaktiYoga",
+        "Concept_UnderstandingKrishna"
+      ],
+      "normalized_reference_candidate": "BG_7_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (spoken by Kṛṣṇa); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "mayy āsakta-manāḥ pārtha",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_1",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_1"
+      ],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Full BG 7.1 verse recited with explicit reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_760618_CONV_TORONTO_S03_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "BG_4_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Cure / medicine for the disease of repeated birth",
+      "source_domain": "Medicine (cure for a disease)",
+      "target_domain": "Kṛṣṇa consciousness as remedy for repeated material birth",
+      "analogy_summary": "Just as a disease has a cure and medicine, the problem of repeated birth and death has its cure/medicine in becoming Kṛṣṇa conscious (BG 4.9).",
+      "illustrates_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_LiberationFromRebirth"
+      ],
+      "source_text_reference": "S03 turn 6",
+      "limitations": "The 'disease' is metaphorical for material bondage, not a literal physical illness; the 'medicine' acts spiritually through knowledge of Kṛṣṇa, not pharmacologically.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit 'cure, medicine' comparison in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_760618_CONV_TORONTO_S03_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Preacher as a peon carrying a message",
+      "source_domain": "A peon/postman who merely carries and delivers a message",
+      "target_domain": "The preacher who delivers Bhagavad-gītā as it is without altering it",
+      "analogy_summary": "The Kṛṣṇa consciousness movement simply carries Bhagavad-gītā to people like a peon, requesting them to read it as it is without manufacturing anything.",
+      "illustrates_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_ReadingBhagavadGitaAsItIs"
+      ],
+      "source_text_reference": "S03 turn 9",
+      "limitations": "A peon merely delivers and does not exemplify or explain; the analogy emphasizes fidelity to the message, not passivity — Prabhupāda elsewhere also explains and exemplifies.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit 'as a peon, we carry only' comparison.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_760618_CONV_TORONTO_S03_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "One may interpret Bhagavad-gītā to extract one's own concocted meaning",
+      "view_summary": "The view that scholars and politicians may legitimately interpret Bhagavad-gītā and 'screw out' their own meaning rather than accept it as it is.",
+      "who_or_what_holds_view": "Politicians and scholars (as characterized by Prabhupāda)",
+      "refuted_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_008",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_009"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_008"
+      ],
+      "source_text_reference": "S03 turn 9",
+      "refutation_reason": "Bhagavad-gītā's instruction is already complete and clear; imposing concocted meaning is 'the disease' and misleads oneself and others.",
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly refuted in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_760618_CONV_TORONTO_S03_REFUTEDVIEW_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "The real problems of life are the temporary problems addressed by science and philosophy",
+      "view_summary": "The implicit view that solving temporary problems (as scientists and philosophers do) constitutes addressing the actual problem of life.",
+      "who_or_what_holds_view": "Modern scientists and philosophers (as characterized by Prabhupāda)",
+      "refuted_by_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_002",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_001"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_001"
+      ],
+      "source_text_reference": "S03 turn 4",
+      "refutation_reason": "The actual problem is birth, death, old age and disease (and the eternal soul's bondage), not the temporary problems; real knowledge first fixes what the problem is.",
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Implicitly refuted via contrast of temporary vs actual problems.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_760618_CONV_TORONTO_S03_PC_001",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "The cycle of material problems: birth, disease, old age, death, rebirth",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S03 turns 4, 6",
+      "central_claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_001",
+      "related_concept_ids": [
+        "Concept_Birth",
+        "Concept_Disease",
+        "Concept_OldAge",
+        "Concept_Death",
+        "Concept_Transmigration"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_001_STEP_001",
+          "step_label": "birth",
+          "step_description": "There is the problem of birth (janma).",
+          "source_text_reference": "S03 turn 4",
+          "related_concept_ids": [
+            "Concept_Birth"
+          ],
+          "leads_to_step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_001_STEP_002",
+          "step_label": "disease",
+          "step_description": "As soon as there is birth there is the problem of disease (vyādhi).",
+          "source_text_reference": "S03 turn 4",
+          "related_concept_ids": [
+            "Concept_Disease"
+          ],
+          "leads_to_step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_001_STEP_003",
+          "step_label": "old age",
+          "step_description": "There is the problem of old age (jarā).",
+          "source_text_reference": "S03 turn 4",
+          "related_concept_ids": [
+            "Concept_OldAge"
+          ],
+          "leads_to_step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_001_STEP_004",
+          "step_label": "death",
+          "step_description": "Everyone has to give up the body in death (mṛtyu).",
+          "source_text_reference": "S03 turns 4, 6",
+          "related_concept_ids": [
+            "Concept_Death"
+          ],
+          "leads_to_step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_001_STEP_005",
+          "step_label": "another material body (for the non-liberated)",
+          "step_description": "Without Kṛṣṇa consciousness the soul accepts another material body, continuing the cycle.",
+          "source_text_reference": "S03 turn 6",
+          "related_concept_ids": [
+            "Concept_Transmigration"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence stated by Prabhupāda; last step inferred from 'does not accept any more material body'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "LECTURE_760618_CONV_TORONTO_S03_PC_002",
+      "applies_to_verse_ids": [
+        "BG_4_9",
+        "BG_7_1"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "The solution: Kṛṣṇa consciousness leading to freedom from rebirth",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S03 turns 6, 8, 9",
+      "central_claim_id": "LECTURE_760618_CONV_TORONTO_S03_CL_005",
+      "related_concept_ids": [
+        "Concept_BhaktiYoga",
+        "Concept_UnderstandingKrishna",
+        "Concept_LiberationFromRebirth"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_002_STEP_001",
+          "step_label": "practice Kṛṣṇa consciousness yoga",
+          "step_description": "One practices bhakti-yoga, with mind attached to Kṛṣṇa and taking refuge in Him (BG 7.1).",
+          "source_text_reference": "S03 turns 8, 9",
+          "related_concept_ids": [
+            "Concept_BhaktiYoga"
+          ],
+          "leads_to_step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_002_STEP_002",
+          "step_label": "understand Kṛṣṇa fully, without doubt",
+          "step_description": "By this yoga one comes to know Kṛṣṇa completely and without doubt (asaṁśayaṁ samagram).",
+          "source_text_reference": "S03 turn 9",
+          "related_concept_ids": [
+            "Concept_UnderstandingKrishna"
+          ],
+          "leads_to_step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_002_STEP_003",
+          "step_label": "give up the present body",
+          "step_description": "At death the Kṛṣṇa conscious person gives up the material body (tyaktvā deham).",
+          "source_text_reference": "S03 turns 6, 9",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_002_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_760618_CONV_TORONTO_S03_PC_002_STEP_004",
+          "step_label": "no more material body; attain Kṛṣṇa",
+          "step_description": "Such a person does not take birth again but attains Kṛṣṇa's abode (punar janma naiti mām eti, BG 4.9).",
+          "source_text_reference": "S03 turns 6, 9",
+          "related_concept_ids": [
+            "Concept_LiberationFromRebirth"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Progression stated across turns with BG 4.9 and 7.1; liberation-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760618_CONV_TORONTO_S03_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Read and study Bhagavad-gītā as it is, without interpreting it or concocting one's own meaning.",
+      "basis_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_008",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_ReadingBhagavadGitaAsItIs",
+        "Concept_ScripturalMisinterpretation"
+      ],
+      "source_text_reference": "S03 turn 9",
+      "application_domains": [
+        "preaching_content",
+        "study_material",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly and repeatedly instructed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760618_CONV_TORONTO_S03_INS_002",
+      "applies_to_verse_ids": [
+        "BG_7_1"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Make understanding Kṛṣṇa one's only business: think of Kṛṣṇa and practice Kṛṣṇa consciousness yoga with mind attached to Him.",
+      "basis_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_006",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_UnderstandingKrishna",
+        "Concept_BhaktiYoga"
+      ],
+      "source_text_reference": "S03 turns 8-9",
+      "application_domains": [
+        "devotee_training",
+        "sādhana",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly instructed; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760618_CONV_TORONTO_S03_INS_003",
+      "applies_to_verse_ids": [
+        "BG_13_9"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Be prudent and intelligent to recognize the actual problems of life — birth, death, old age and disease — rather than being absorbed in temporary problems.",
+      "basis_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_002",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_RealKnowledge",
+        "Concept_BirthDeathOldAgeDisease"
+      ],
+      "source_text_reference": "S03 turn 4",
+      "application_domains": [
+        "study_material",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly instructed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Ontology",
+    "Jiva-tattva",
+    "Eschatology",
+    "Soteriology",
+    "Epistemology",
+    "Bhakti Science",
+    "Hermeneutics and Interpretation",
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Consciousness Studies",
+    "Preaching and Mission Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_760618_CONV_TORONTO_S03_SF_001",
+      "topic": "jiva-tattva (eternality and nature of the soul)",
+      "related_node_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_003",
+        "Concept_IndividualSoul"
+      ],
+      "senior_review_required": true,
+      "note": "Soul as eternal and distinct from the body (BG 2.20) — jīva-tattva sensitive."
+    },
+    {
+      "flag_id": "LECTURE_760618_CONV_TORONTO_S03_SF_002",
+      "topic": "Krsna-tattva (understanding Kṛṣṇa as perfection of life)",
+      "related_node_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_006",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_007",
+        "Concept_Krishna",
+        "Concept_UnderstandingKrishna"
+      ],
+      "senior_review_required": true,
+      "note": "Kṛṣṇa-tattva sensitive statements on understanding Kṛṣṇa."
+    },
+    {
+      "flag_id": "LECTURE_760618_CONV_TORONTO_S03_SF_003",
+      "topic": "liberation (freedom from rebirth via Kṛṣṇa consciousness)",
+      "related_node_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_005",
+        "Concept_LiberationFromRebirth"
+      ],
+      "senior_review_required": true,
+      "note": "Liberation-sensitive teaching tied to BG 4.9."
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "The target segment contains no narrative, incident, līlā, or personal anecdote; only philosophical teaching, cited verses and analogies.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Segment ids and turn references preserve alignment.",
+      "impact": "low",
+      "action_required": "later_timestamp_alignment"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "No character offsets supplied in the input for the target segment.",
+      "impact": "low",
+      "action_required": "optional_char_offset_backfill"
+    },
+    {
+      "gap_type": "authority_profile",
+      "layer_or_field": "authority metadata",
+      "description": "Lecture metadata declares authority_code P0C (SRILA_PRABHUPADA_PRIMARY) for this CONV/interview unit, while the per-segment input speaker_turns carried P0B. Per the mandatory inherited-authority rule for conversational units (RC/MW/IV), P0C was applied to all emitted nodes; see validation_warnings.",
+      "impact": "medium",
+      "action_required": "human_authority_confirmation"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turn T009 was labelled 'That is explained' (speaker_role audience); this is a transcription mis-split. The content ('mayy āsakta-manāḥ...', 'We are therefore requesting everyone, study Bhagavad-gītā as it is') is unambiguously Śrīla Prabhupāda's continuation of T008 and was attributed to Prabhupāda. Turn marked NEEDS_SOURCE_VERIFICATION.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Authority conflict: metadata authority_code=P0C for this interview (CONV) unit, but per-segment input speaker_turns carried P0B. Following the mandatory 'Authority is INHERITED' rule (RC/MW/IV = P0C), all nodes were emitted as P0C/SRILA_PRABHUPADA_PRIMARY with can_define_siddhanta=false. Quoted BG verses retain their own quoted-source authority P0A with P0B quoting-context.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Reviewer may wish to confirm whether this interview's Prabhupāda teaching turns should carry P0B (lecture) rather than P0C (conversational). Not acted upon in extraction; retained as P0C per manifest/category.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva (BG 2.20), Kṛṣṇa-tattva, and liberation (BG 4.9); affected claims/concepts carry senior_review_required=true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "VERSE_MARKER_MISMATCH",
+      "detail": "BG 13.9 reference as given in input; the pada 'janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam' falls within the BG 13.8–12 list of items of knowledge. Citation node marked NEEDS_SOURCE_VERIFICATION for numbering.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The segment ends mid-thought ('The beginning is,') continuing into S04 (BG 1.1, dharma-kṣetre kuru-kṣetre). Emitted as cross_segment_link_candidate rather than a finished edge.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "stories_or_events is empty: the target segment contains no narrative/incident/līlā. See source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 12,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority P0C vs P0B conflict (resolved to P0C per inherited rule)",
+      "T009 speaker mis-split corrected to Prabhupāda"
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority tier conflict between metadata (P0C) and input turns (P0B) resolved to P0C; needs human confirmation.",
+      "BG 13.9 verse numbering needs verification."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760618_CONV_TORONTO_S03_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760618_CONV_TORONTO_S03_T001",
+      "question_text_or_pointer": "One must be able to see if there's a problem; people don't see it as a problem. (How can people be brought to perceive the real problem?)",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S03 turn 1 (Indian man)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience remark/objection prompting Prabhupāda's teaching; framed as a question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760618_CONV_TORONTO_S03_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_13_9",
+        "BG_2_20",
+        "BG_4_9",
+        "BG_7_1"
+      ],
+      "applies_to_segment_ids": [
+        "760618_CONV_TORONTO_S03"
+      ],
+      "answered_by_turn_id": "760618_CONV_TORONTO_S03_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760618_CONV_TORONTO_S03_CL_001",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_002",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_003",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_005",
+        "LECTURE_760618_CONV_TORONTO_S03_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S03 turns 2-9",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda identifies the real problem (BG 13.9), establishes soul's eternality (BG 2.20), and gives the cure (BG 4.9, 7.1).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760618_CONV_TORONTO_S03_XLINK_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_760618_CONV_TORONTO_S03_Q_001",
+      "to_segment_id": "760618_CONV_TORONTO_S02",
+      "to_reference_hint": "Indian man's prior exchange on running with purpose and the aim of life; discussion of the real problem of life.",
+      "evidence_span_or_pointer": "S03 turn 1: 'The question is, one must be able to see if there's a problem. People don't see it as a problem.'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "T001 continues the problem-of-life discussion begun in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760618_CONV_TORONTO_S03_XLINK_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760618_CONV_TORONTO_S03_CL_008",
+      "to_segment_id": "760618_CONV_TORONTO_S04",
+      "to_reference_hint": "Continues 'The beginning is,' into BG 1.1 (dharma-kṣetre kuru-kṣetre) and the argument against interpreting the Gītā.",
+      "evidence_span_or_pointer": "S03 turn 9 ends: 'Everything is clear. The beginning is,' — directly continuing into S04 BG 1.1 recitation.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The segment ends mid-sentence leading into S04.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable domains, node types, relationship types, or chunk/claim types emerged; all content maps to existing categories (dialogue Q&A, scriptural citation, process chains, hermeneutics).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760618_CONV_TORONTO_S03",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use canonical registry naming (Concept_*) per P0.5; all other node IDs are prefixed with the segment source id. SpeakerTurn ids reuse the input turn_ids (segment-prefixed)."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Jīva-tattva, Kṛṣṇa-tattva and liberation topics are present and correctly presented per personalist siddhānta; flagged for senior review. No Māyāvāda/oneness-collapse or other risky wording detected."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority tier for interview Prabhupāda turns (P0C vs P0B).",
+      "Verify BG 13.9 verse numbering for the quoted pada.",
+      "Confirm speaker correction of input turn T009 to Prabhupāda."
+    ],
+    "minor_improvements": [
+      "Backfill char offsets and timestamps when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

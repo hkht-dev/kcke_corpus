@@ -1,0 +1,4739 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760621_MW_TORONTO_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760621_MW_TORONTO_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760621_MW_TORONTO.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760621_MW_TORONTO_S01",
+    "lecture_id": "760621_MW_TORONTO",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760621_MW_TORONTO_S01",
+    "segment_index": 1,
+    "total_segments": 6,
+    "previous_segment_id": null,
+    "next_segment_id": "760621_MW_TORONTO_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760621_MW_TORONTO_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760621_MW_TORONTO_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verses (Īśopaniṣad, Padma Purāṇa, Bhagavad-gītā).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary); audience members (non-authoritative)",
+    "section_type": "qa_segment",
+    "date": "1976-06-21",
+    "place": "Toronto",
+    "language": "en",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "760621_MW_TORONTO / segment S01",
+    "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, segment 1",
+    "raw_text_ref": "760621_MW_TORONTO_S01 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760621_MW_TORONTO",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1976-06-21",
+    "location": "Toronto",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760621_MW_TORONTO_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S01 of the Toronto Morning Walk, June 21, 1976 (audience Q&A with Śrīla Prabhupāda).",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T001",
+        "speaker": "Hari-śauri",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It's recording now.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T002",
+        "speaker": "Indian man",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṛṣṇa has made lot of things for human beings to enjoy---the trees and rivers and... [break]",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is the Vedic version---pūrṇam idam [Īśopaniṣad, Invocation], everything is complete.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T004",
+        "speaker": "Indian man",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It says in the Bible that animals were given to the mankind for protection and for service... they think the slaughtering of an animal is all right on that basis, that God gave the animals to the human beings.",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And how intelligent they are. I give you my child for your protection, and you cut his throat... Something is given for protection, and they're cutting the throat. This is their intelligence. [break]",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T006",
+        "speaker": "Indian man",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...the article in Back to Godhead... the purpose of life is to realize God. Could you kindly explain a little more on that?",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...human life is meant for understanding what is the goal of life. The goal of life is to go back to home, back to Godhead. If they do not... become a tree... Sthāvarā lakṣa-viṁśati [Padma Purāṇa]. Two millions you have to pass through...",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T008",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Two hundred million.",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Two hundred millions years only for passing through the vegetables. Then you become... insects. That is also 1,100,000... These rascals are wasting, four-wheel dog... Dogs are four-legged, and we are four-wheeled.",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T010",
+        "speaker": "Indian man",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...is everyone has to go through all the 84,000,000 journeys, or... on his pious or impious karma he might go through only the vegetable class or only the animal life?",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That will depend on your karma.",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T012",
+        "speaker": "Indian man (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...he always thinks that he's the chief... 'I am the leader of everything.' Why it so? In every person.",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760621_MW_TORONTO_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is the disease, material disease... Everyone wants to become Kṛṣṇa. Nobody wants to serve Kṛṣṇa... Kartāham iti manyate. Ahaṅkāra-vimūḍhātmā (Bg. 2.37)... when by cultivation of knowledge, good association, you come to the conclusion that 'I am not everything, Kṛṣṇa is everything; I am His servant,' then perfection. Otherwise he's in the māyā-cakra.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760621_MW_TORONTO_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Toronto Morning Walk, June 21 1976 — Segment 1",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — pūrṇam idam / completeness",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — refutes animal slaughter justification",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — goal of life and species transmigration",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_text_reference": "S01 turn 7",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; touches jīva-tattva/transmigration.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — vegetable/insect species and four-wheel dog",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_text_reference": "S01 turn 9",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_T011",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — species depend on karma",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_text_reference": "S01 turn 11",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_T013",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — material disease, false ego, servant of Kṛṣṇa",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; touches Kṛṣṇa-tattva/jīva-tattva/Māyāvāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Audience — Bible animal-slaughter justification (objection)",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_text_reference": "S01 turn 4",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; audience, non-authoritative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Audience — question on purpose of life",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_text_reference": "S01 turn 6",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; audience.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Audience — question on species and karma",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_text_reference": "S01 turn 10",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; audience.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760621_MW_TORONTO_S01_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Audience — question on egotism/leadership",
+      "work_id": "760621_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_text_reference": "S01 turn 12",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; audience.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "760621_MW_TORONTO_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is the Vedic version---pūrṇam idam [Īśopaniṣad, Invocation], everything is complete.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_ref": "760621_MW_TORONTO_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The Vedic version (pūrṇam idam) is that everything is complete — Kṛṣṇa's arrangement provides all that is needed.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Vedic conclusion: the complete whole (pūrṇam) — everything is complete.",
+      "answers_questions": [
+        "Is the material arrangement complete/sufficient?"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760621_MW_TORONTO_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "760621_MW_TORONTO_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; brief conversational utterance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760621_MW_TORONTO_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I give you my child for your protection, and you cut his throat... Something is given for protection, and they're cutting the throat. This is their intelligence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_ref": "760621_MW_TORONTO_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Claiming the right to slaughter animals because they were given for protection is unintelligent — like cutting the throat of a child entrusted to one's protection.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "Refutes the justification that animals given for protection may be slaughtered.",
+      "answers_questions": [
+        "Is slaughtering animals justified because they were given to mankind?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy",
+        "Economics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760621_MW_TORONTO_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "760621_MW_TORONTO_S01_REL_004",
+        "760621_MW_TORONTO_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Clear refutation with analogy; directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760621_MW_TORONTO_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "human life is meant for understanding what is the goal of life. The goal of life is to go back to home, back to Godhead.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_ref": "760621_MW_TORONTO_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Human life is meant for understanding the goal of life, which is to go back home, back to Godhead.",
+      "source_text_reference": "S01 turn 7",
+      "summary": "Purpose of human life is to understand and attain the goal: returning to Godhead.",
+      "answers_questions": [
+        "What is the purpose of life?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Theology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760621_MW_TORONTO_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "760621_MW_TORONTO_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "760621_MW_TORONTO_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated answer to purpose-of-life question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760621_MW_TORONTO_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "become a tree... Sthāvarā lakṣa-viṁśati [Padma Purāṇa]. Two millions you have to pass through... two millions of varieties of vegetables... Then you become... insects. That is also 1,100,000. In this way you'll get chance again to become a human being.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_ref": "760621_MW_TORONTO_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "If one does not return to Godhead, one transmigrates through 2,000,000 vegetable species and 1,100,000 insect species before again getting a human birth.",
+      "source_text_reference": "S01 turns 7, 9",
+      "summary": "Transmigration sequence through vast numbers of lower species before regaining human life.",
+      "answers_questions": [
+        "What happens if human life is misused?"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva",
+        "Ontology",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760621_MW_TORONTO_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "760621_MW_TORONTO_S01_REL_009",
+        "760621_MW_TORONTO_S01_REL_011"
+      ],
+      "process_chain_ids": [
+        "760621_MW_TORONTO_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but figures are spoken approximations in conversation; touches jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760621_MW_TORONTO_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "These rascals are wasting, four-wheel dog. Dogs are four-legged, and we are four-wheeled.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_ref": "760621_MW_TORONTO_S01_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Modern materialists who waste human life are no better than animals — 'four-wheeled dogs' (men in cars) compared to four-legged dogs.",
+      "source_text_reference": "S01 turn 9",
+      "summary": "Critique: materialists wasting human life are like four-wheeled dogs.",
+      "answers_questions": [
+        "How are people wasting human life?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "760621_MW_TORONTO_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "760621_MW_TORONTO_S01_REL_013",
+        "760621_MW_TORONTO_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated critique/analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760621_MW_TORONTO_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That will depend on your karma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_ref": "760621_MW_TORONTO_S01_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Which species of life the soul passes through depends on one's karma.",
+      "source_text_reference": "S01 turn 11",
+      "summary": "The route of transmigration is determined by karma.",
+      "answers_questions": [
+        "Does everyone pass through all species, or does karma determine it?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760621_MW_TORONTO_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "760621_MW_TORONTO_S01_REL_016",
+        "760621_MW_TORONTO_S01_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated answer to the question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760621_MW_TORONTO_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is the disease, material disease... Everyone wants to become Kṛṣṇa. Nobody wants to serve Kṛṣṇa... Rascal bewildered by false egotism, he's thinking, 'I am everything.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_ref": "760621_MW_TORONTO_S01_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The tendency to think oneself the chief/leader ('I am everything') is the material disease rooted in false egotism — everyone wants to become Kṛṣṇa (God), nobody wants to serve Kṛṣṇa.",
+      "source_text_reference": "S01 turn 13",
+      "summary": "Material disease: desire to become God, born of false ego; refusing to serve Kṛṣṇa.",
+      "answers_questions": [
+        "Why does everyone think he is the chief/leader?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Jiva-tattva",
+        "Comparative Philosophy",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760621_MW_TORONTO_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "760621_MW_TORONTO_S01_REL_019",
+        "760621_MW_TORONTO_S01_REL_020",
+        "760621_MW_TORONTO_S01_REL_024"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; touches Kṛṣṇa-tattva/jīva-tattva/Māyāvāda (desire to become God).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "760621_MW_TORONTO_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "when by cultivation of knowledge, good association, you come to the conclusion that 'I am not everything, Kṛṣṇa is everything; I am His servant,' then perfection. Otherwise he's in the māyā-cakra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "parent_ref": "760621_MW_TORONTO_S01_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Through cultivation of knowledge and good association one concludes 'Kṛṣṇa is everything; I am His servant' — this is perfection; otherwise one remains in the cycle of māyā (māyā-cakra).",
+      "source_text_reference": "S01 turn 13",
+      "summary": "Perfection is realizing one is Kṛṣṇa's servant; without it, one remains in the cycle of māyā.",
+      "answers_questions": [
+        "What is the cure/perfection of the material disease?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jiva-tattva",
+        "Soteriology",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "760621_MW_TORONTO_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "760621_MW_TORONTO_S01_REL_022"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "760621_MW_TORONTO_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; touches jīva-tattva (constitutional servant position).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "760621_MW_TORONTO_S01_ST_karma",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "karma",
+      "legacy_transliteration": "karma",
+      "base_form": "karma",
+      "english_gloss": "action and its reactions; work determining future embodiment",
+      "grammar_note": null,
+      "source_text_reference": "S01 turns 10-11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Karma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "760621_MW_TORONTO_S01_ST_ahankara",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ahaṅkāra",
+      "legacy_transliteration": "ahankara",
+      "base_form": "ahaṅkāra",
+      "english_gloss": "false ego; false egotism",
+      "grammar_note": "appears in quoted verse ahaṅkāra-vimūḍhātmā",
+      "source_text_reference": "S01 turn 13",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FalseEgo"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken within cited verse and explained.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "760621_MW_TORONTO_S01_ST_mayacakra",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "māyā-cakra",
+      "legacy_transliteration": "maya-cakra",
+      "base_form": "māyā-cakra",
+      "english_gloss": "the wheel/cycle of illusion (material existence)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 13",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MayaCakra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (the Supreme Lord)",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna",
+        "God",
+        "the Supreme"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, who is everything and to be served; the center of all.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 2",
+        "S01 turn 13"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Central entity; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicCompleteness",
+      "label": "Vedic completeness (pūrṇam)",
+      "type": "domain_concept",
+      "aliases": [
+        "pūrṇam idam",
+        "everything is complete"
+      ],
+      "sanskrit_labels": [
+        "pūrṇam"
+      ],
+      "description": "The Vedic conclusion that the complete whole provides everything; the arrangement is complete.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_CIT_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Purnam",
+        "Concept_CompleteWhole"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Brief conversational reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnimalSlaughter",
+      "label": "Animal slaughter",
+      "type": "modern_concept",
+      "aliases": [
+        "killing animals",
+        "meat-eating justification"
+      ],
+      "sanskrit_labels": [],
+      "description": "The killing of animals, here the claimed justification that God gave animals to be slaughtered.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 4",
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 4",
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AnimalKilling"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Protection",
+      "label": "Protection (of entrusted beings)",
+      "type": "domain_concept",
+      "aliases": [
+        "protective care"
+      ],
+      "sanskrit_labels": [],
+      "description": "The duty to protect what is entrusted to one's care; violated by slaughtering the protected.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 4",
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied concept from analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GoalOfLife",
+      "label": "Goal of life",
+      "type": "domain_concept",
+      "aliases": [
+        "purpose of life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The aim human life is meant to understand and achieve.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 6",
+        "S01 turn 7"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "760621_MW_TORONTO_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PurposeOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BackToGodhead",
+      "label": "Going back home, back to Godhead",
+      "type": "state",
+      "aliases": [
+        "return to the spiritual world"
+      ],
+      "sanskrit_labels": [],
+      "description": "The soul's return to its eternal home with Godhead; the goal of human life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 7"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Theology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated goal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanLife",
+      "label": "Human life",
+      "type": "domain_concept",
+      "aliases": [
+        "human form of life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The human form of life, meant for understanding the goal of life and returning to Godhead.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 7",
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "760621_MW_TORONTO_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "760621_MW_TORONTO_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration of the soul",
+      "type": "process",
+      "aliases": [
+        "reincarnation",
+        "cycle through species"
+      ],
+      "sanskrit_labels": [],
+      "description": "The soul's passage through successive species of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 7",
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 7",
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "760621_MW_TORONTO_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Reincarnation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpeciesOfLife",
+      "label": "Species of life",
+      "type": "ontological_entity",
+      "aliases": [
+        "8,400,000 species",
+        "varieties of life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The varieties of embodied forms (vegetables, insects, animals, humans) the soul can take.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 7",
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 7",
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "760621_MW_TORONTO_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly discussed with approximate figures.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Karma",
+      "label": "Karma",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "action and reaction",
+        "pious/impious work"
+      ],
+      "sanskrit_labels": [
+        "karma"
+      ],
+      "description": "Action and its reactions, which determine the soul's next species/body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 10",
+        "S01 turn 11"
+      ],
+      "related_sanskrit_terms": [
+        "760621_MW_TORONTO_S01_ST_karma"
+      ],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "760621_MW_TORONTO_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialDisease",
+      "label": "Material disease",
+      "type": "state",
+      "aliases": [
+        "material life",
+        "conditioned disease"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conditioned state of wanting to be the center/God, rooted in false ego.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 13"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named and defined.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DesireToBecomeGod",
+      "label": "Desire to become God/Kṛṣṇa",
+      "type": "refuted_view",
+      "aliases": [
+        "wanting to become Kṛṣṇa",
+        "I am everything"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conditioned desire to become the supreme/center oneself rather than serve Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 12",
+        "S01 turn 13"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly described; Māyāvāda/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseEgo",
+      "label": "False ego (ahaṅkāra)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "false egotism"
+      ],
+      "sanskrit_labels": [
+        "ahaṅkāra"
+      ],
+      "description": "False egotism by which the conditioned soul, bewildered, thinks 'I am everything.'",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 13"
+      ],
+      "related_sanskrit_terms": [
+        "760621_MW_TORONTO_S01_ST_ahankara"
+      ],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_CIT_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named via cited verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ServiceToKrishna",
+      "label": "Service to Kṛṣṇa (being His servant)",
+      "type": "practice",
+      "aliases": [
+        "serving Kṛṣṇa",
+        "I am His servant"
+      ],
+      "sanskrit_labels": [],
+      "description": "The constitutional position: to serve Kṛṣṇa, recognizing oneself as His servant.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 13"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "760621_MW_TORONTO_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Perfection",
+      "label": "Perfection (of life)",
+      "type": "state",
+      "aliases": [
+        "spiritual perfection"
+      ],
+      "sanskrit_labels": [],
+      "description": "The perfectional conclusion that Kṛṣṇa is everything and one is His servant.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 13"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "760621_MW_TORONTO_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MayaCakra",
+      "label": "Cycle of māyā (māyā-cakra)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "wheel of illusion",
+        "cycle of birth and death"
+      ],
+      "sanskrit_labels": [
+        "māyā-cakra"
+      ],
+      "description": "The cycle of illusion/material existence one remains in without surrender to Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 13"
+      ],
+      "related_sanskrit_terms": [
+        "760621_MW_TORONTO_S01_ST_mayacakra"
+      ],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KnowledgeCultivation",
+      "label": "Cultivation of knowledge and good association",
+      "type": "practice",
+      "aliases": [
+        "sat-saṅga",
+        "cultivation of knowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "Cultivation of knowledge with good association, by which one reaches the right conclusion.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 13"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "760621_MW_TORONTO_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated as the means to perfection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "760621_MW_TORONTO_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is the Vedic version---pūrṇam idam, everything is complete.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "claim_text": "According to the Vedic version (pūrṇam idam), everything is complete.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "760621_MW_TORONTO_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_001",
+        "760621_MW_TORONTO_S01_CIT_001"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with scriptural reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760621_MW_TORONTO_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Something is given for protection, and they're cutting the throat. This is their intelligence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "claim_text": "Justifying animal slaughter on the basis that animals were given for protection is unintelligent — one does not kill what is entrusted to one's protection.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "760621_MW_TORONTO_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated refutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760621_MW_TORONTO_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "human life is meant for understanding what is the goal of life. The goal of life is to go back to home, back to Godhead.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "claim_text": "Human life is meant for understanding the goal of life, which is to go back home, back to Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "760621_MW_TORONTO_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760621_MW_TORONTO_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "become a tree... Sthāvarā lakṣa-viṁśati... two millions of varieties of vegetables... Then... insects. That is also 1,100,000. In this way you'll get chance again to become a human being.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "claim_text": "If human life is misused, the soul transmigrates through 2,000,000 vegetable species and 1,100,000 insect species before again obtaining human birth.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 7, 9",
+      "basis_chunk_ids": [
+        "760621_MW_TORONTO_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_004",
+        "760621_MW_TORONTO_S01_CIT_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but figures are spoken approximations; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760621_MW_TORONTO_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "These rascals are wasting, four-wheel dog. Dogs are four-legged, and we are four-wheeled.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "claim_text": "Materialists who waste the human form of life are effectively no better than animals — 'four-wheeled dogs.'",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 9",
+      "basis_chunk_ids": [
+        "760621_MW_TORONTO_S01_IC_005"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated through analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760621_MW_TORONTO_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That will depend on your karma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "claim_text": "Whether and through which species the soul transmigrates depends on one's karma.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 11",
+      "basis_chunk_ids": [
+        "760621_MW_TORONTO_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760621_MW_TORONTO_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is the disease, material disease... Everyone wants to become Kṛṣṇa. Nobody wants to serve Kṛṣṇa... Rascal bewildered by false egotism, he's thinking, 'I am everything.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "claim_text": "Thinking oneself the chief/center ('I am everything') is the material disease: bewildered by false egotism, everyone wants to become Kṛṣṇa and no one wants to serve Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 13",
+      "basis_chunk_ids": [
+        "760621_MW_TORONTO_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_006",
+        "760621_MW_TORONTO_S01_CIT_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Comparative Philosophy",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva/Māyāvāda sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "760621_MW_TORONTO_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "when by cultivation of knowledge, good association, you come to the conclusion that 'I am not everything, Kṛṣṇa is everything; I am His servant,' then perfection. Otherwise he's in the māyā-cakra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "claim_text": "By cultivation of knowledge and good association one concludes 'Kṛṣṇa is everything; I am His servant' — this is perfection; otherwise one remains in the cycle of māyā.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 13",
+      "basis_chunk_ids": [
+        "760621_MW_TORONTO_S01_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jiva-tattva",
+        "Soteriology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "760621_MW_TORONTO_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly cites Īśopaniṣad invocation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Verse cited in direct support of the completeness claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "760621_MW_TORONTO_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turns 4-5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly refutes the slaughter justification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Child-protection analogy illustrates the refutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_AnimalSlaughter",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRADICTS",
+      "target_node_id": "Concept_Protection",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Concept-level relation inferred from the protection analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb CONTRADICTS; inferred.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 7, 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution across two Prabhupāda turns.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "760621_MW_TORONTO_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda cites sthāvarā lakṣa-viṁśati (Padma Purāṇa).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Padma Purāṇa reference supports the species count.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_SpeciesOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 7, 9",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Species are the stages of the transmigration process described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Four-wheel dog analogy illustrates the critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_HumanLife",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_BackToGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Human life, properly used, leads to going back to Godhead.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_GoalOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_BackToGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda defines the goal of life as going back to Godhead.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_Karma",
+      "source_node_type": "Concept",
+      "relationship_type": "CONDITIONS",
+      "target_node_id": "Concept_SpeciesOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Karma determines which species the soul receives.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "BG verse on false ego cited to support the material-disease claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "760621_MW_TORONTO_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes the BG verse on false ego.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "760621_MW_TORONTO_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_ServiceToKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_DesireToBecomeGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'Everyone wants to become Kṛṣṇa; nobody wants to serve Kṛṣṇa' — explicit contrast.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "760621_MW_TORONTO_S01_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim refutes the 'I am everything' view as material disease.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_FalseEgo",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_DesireToBecomeGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "'Bewildered by false egotism, he's thinking I am everything.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_DesireToBecomeGod",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_MaterialDisease",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The desire to become God is described as the material disease.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_DesireToBecomeGod",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_MayaCakra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Without surrender one remains in the māyā-cakra.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_KnowledgeCultivation",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Perfection",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Cultivation of knowledge/good association leads to the perfectional conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_ServiceToKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Perfection",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Concluding 'I am His servant' is stated to be perfection.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_ServiceToKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "760621_MW_TORONTO_S01_EV_007"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The servant is subordinate to Kṛṣṇa, who is everything.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_VedicCompleteness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The Īśopaniṣad invocation (pūrṇam) defines the completeness concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "760621_MW_TORONTO_S01_T013",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment structurally contains this turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_033",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_Q_003",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "760621_MW_TORONTO_S01_ANS_003",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 12-13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answers the egotism question in the same segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_034",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "760621_MW_TORONTO_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 6-7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answers the purpose-of-life question in the same segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_035",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "760621_MW_TORONTO_S01_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 10-11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda answers the species/karma question in the same segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "760621_MW_TORONTO_S01_REL_036",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "source_node_id": "760621_MW_TORONTO_S01_Q_004",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "760621_MW_TORONTO_S01_ANS_004",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 4-5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda replies to the Bible/animal-slaughter objection in the same segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "760621_MW_TORONTO_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, turn 3",
+      "raw_text_pointer": "That is the Vedic version---pūrṇam idam, everything is complete.",
+      "short_evidence_phrase": "everything is complete (pūrṇam)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760621_MW_TORONTO_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, turn 5",
+      "raw_text_pointer": "Something is given for protection, and they're cutting the throat. This is their intelligence.",
+      "short_evidence_phrase": "given for protection, cutting the throat",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760621_MW_TORONTO_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 7",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, turn 7",
+      "raw_text_pointer": "human life is meant for understanding what is the goal of life. The goal of life is to go back to home, back to Godhead.",
+      "short_evidence_phrase": "goal of life is to go back to Godhead",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760621_MW_TORONTO_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 7, 9",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, turns 7 and 9",
+      "raw_text_pointer": "two millions of varieties of vegetables... Then... insects. That is also 1,100,000. In this way you'll get chance again to become a human being.",
+      "short_evidence_phrase": "two million vegetables, 1,100,000 insects",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim but figures are spoken approximations; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760621_MW_TORONTO_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 11",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, turn 11",
+      "raw_text_pointer": "That will depend on your karma.",
+      "short_evidence_phrase": "depend on your karma",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760621_MW_TORONTO_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, turn 13",
+      "raw_text_pointer": "Everyone wants to become Kṛṣṇa. Nobody wants to serve Kṛṣṇa. That is material disease... Rascal bewildered by false egotism, he's thinking, 'I am everything.'",
+      "short_evidence_phrase": "everyone wants to become Kṛṣṇa; material disease",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance; Kṛṣṇa-tattva/Māyāvāda sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "760621_MW_TORONTO_S01_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Morning Walk, Toronto, June 21, 1976, turn 13",
+      "raw_text_pointer": "you come to the conclusion that 'I am not everything, Kṛṣṇa is everything; I am His servant,' then perfection. Otherwise he's in the māyā-cakra.",
+      "short_evidence_phrase": "Kṛṣṇa is everything; I am His servant — perfection",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "760621_MW_TORONTO_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Īśopaniṣad, Invocation (Mantra)",
+      "citation_text_or_pointer": "pūrṇam idam [Īśopaniṣad, Invocation]",
+      "quoted_text_as_appears": "pūrṇam idam",
+      "quoted_text_iast": "pūrṇam idam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "everything is complete (the complete whole)",
+      "citation_marker_text": "[Īśopaniṣad, Invocation]",
+      "appears_in_paragraph_id": "760621_MW_TORONTO_S01_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760621_MW_TORONTO_S01_T003"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicCompleteness"
+      ],
+      "normalized_reference_candidate": "Sri Isopanisad, Invocation (pūrṇam adaḥ pūrṇam idaṁ)",
+      "quoted_source_work_type": "upanisad",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "pūrṇam idam",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_INVOCATION",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 78,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Partial quote of the Īśopaniṣad invocation, explicitly marked.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760621_MW_TORONTO_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Padma Purāṇa",
+      "source_reference": "Padma Purāṇa (sthāvarā lakṣa-viṁśati)",
+      "citation_text_or_pointer": "Sthāvarā lakṣa-viṁśati [Padma Purāṇa]",
+      "quoted_text_as_appears": "Sthāvarā lakṣa-viṁśati",
+      "quoted_text_iast": "sthāvarā lakṣa-viṁśati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "two million species of non-moving (vegetable) forms",
+      "citation_marker_text": "[Padma Purāṇa]",
+      "appears_in_paragraph_id": "760621_MW_TORONTO_S01_T007",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760621_MW_TORONTO_S01_T007"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_SpeciesOfLife",
+        "Concept_Transmigration"
+      ],
+      "normalized_reference_candidate": "Padma Purāṇa, verse on 8,400,000 species (jalajā nava-lakṣāṇi... sthāvarā lakṣa-viṁśati)",
+      "quoted_source_work_type": "purana",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sthāvarā lakṣa-viṁśati",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Padma Purāṇa",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 72,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial quote/reference to Padma Purāṇa species verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "760621_MW_TORONTO_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 2.37 (as cited); verse text matches BG 3.27",
+      "citation_text_or_pointer": "Kartāham iti manyate. Ahaṅkāra-vimūḍhātmā (Bg. 2.37)",
+      "quoted_text_as_appears": "Kartāham iti manyate. Ahaṅkāra-vimūḍhātmā",
+      "quoted_text_iast": "ahaṅkāra-vimūḍhātmā kartāham iti manyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The spirit soul bewildered by false ego thinks himself the doer.",
+      "citation_marker_text": "Bg. 2.37",
+      "appears_in_paragraph_id": "760621_MW_TORONTO_S01_T013",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760621_MW_TORONTO_S01_T013"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_FalseEgo",
+        "Concept_DesireToBecomeGod"
+      ],
+      "normalized_reference_candidate": "BG 3.27",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ahaṅkāra-vimūḍhātmā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_3_27",
+      "linked_prabhupada_translation_node_candidate_id": "BG_3_27_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_3_27_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 13",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited as 'Bg. 2.37' but the wording ahaṅkāra-vimūḍhātmā kartāham iti manyate is BG 3.27 — citation-marker mismatch requires verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "760621_MW_TORONTO_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Child entrusted for protection vs. slaughtered animal",
+      "source_domain": "giving one's child to another for protection",
+      "target_domain": "animals said to be 'given' to mankind for protection",
+      "analogy_summary": "Just as cutting the throat of a child entrusted to one for protection is senseless, so is slaughtering animals on the pretext that they were given for protection.",
+      "illustrates_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_AnimalSlaughter",
+        "Concept_Protection"
+      ],
+      "source_text_reference": "S01 turn 5",
+      "limitations": "Rhetorical comparison; does not address every scriptural nuance of dominion over animals.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "760621_MW_TORONTO_S01_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Four-wheeled dog",
+      "source_domain": "a dog (four-legged animal)",
+      "target_domain": "modern materialist man (four-wheeled, in a car)",
+      "analogy_summary": "Materialists who waste the human form are like dogs — four-legged dogs versus four-wheeled 'dogs' in cars — both bound to the bodily, animal platform.",
+      "illustrates_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanLife"
+      ],
+      "source_text_reference": "S01 turn 9",
+      "limitations": "Humorous/rhetorical; not a literal species classification.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "760621_MW_TORONTO_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Animal slaughter justified because God gave animals to mankind",
+      "view_summary": "The view that slaughtering animals is permissible because the Bible says animals were given to mankind for protection and service.",
+      "who_or_what_holds_view": "Audience questioner reporting the view of meat-eaters citing the Bible (non-authoritative)",
+      "refuted_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_002"
+      ],
+      "source_text_reference": "S01 turns 4-5",
+      "refutation_reason": "Being given something for protection is the opposite of a license to kill it; the inference is unintelligent.",
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "View reported by audience and directly refuted by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "760621_MW_TORONTO_S01_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "I am everything / I am the leader of everything (desire to become God)",
+      "view_summary": "The view that oneself is the chief/center of everything — the desire to become Kṛṣṇa (God) rather than serve Him.",
+      "who_or_what_holds_view": "The conditioned soul under material disease / false ego (Māyāvāda-adjacent tendency)",
+      "refuted_by_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_007",
+        "760621_MW_TORONTO_S01_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_008"
+      ],
+      "source_text_reference": "S01 turns 12-13",
+      "refutation_reason": "This is false egotism (material disease); the correct conclusion is 'Kṛṣṇa is everything; I am His servant.'",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jiva-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly identified as material disease and corrected; Māyāvāda/Kṛṣṇa-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "760621_MW_TORONTO_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Transmigration through species after misused human life",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "S01 turns 7, 9, 11",
+      "central_claim_id": "760621_MW_TORONTO_S01_CL_004",
+      "related_concept_ids": [
+        "Concept_Transmigration",
+        "Concept_SpeciesOfLife",
+        "Concept_Karma",
+        "Concept_HumanLife"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology",
+        "Ontology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "760621_MW_TORONTO_S01_PC_001_STEP_001",
+          "step_label": "misused human life",
+          "step_description": "If one does not go back to Godhead in human life, one remains in the material world.",
+          "source_text_reference": "S01 turn 7",
+          "related_concept_ids": [
+            "Concept_HumanLife"
+          ],
+          "leads_to_step_id": "760621_MW_TORONTO_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "760621_MW_TORONTO_S01_PC_001_STEP_002",
+          "step_label": "vegetable/tree species",
+          "step_description": "One becomes a tree and passes through 2,000,000 varieties of vegetable species (sthāvarā lakṣa-viṁśati).",
+          "source_text_reference": "S01 turn 7",
+          "related_concept_ids": [
+            "Concept_SpeciesOfLife"
+          ],
+          "leads_to_step_id": "760621_MW_TORONTO_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "760621_MW_TORONTO_S01_PC_001_STEP_003",
+          "step_label": "insect species",
+          "step_description": "Then one passes through insect species, numbering 1,100,000.",
+          "source_text_reference": "S01 turn 9",
+          "related_concept_ids": [
+            "Concept_SpeciesOfLife"
+          ],
+          "leads_to_step_id": "760621_MW_TORONTO_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "760621_MW_TORONTO_S01_PC_001_STEP_004",
+          "step_label": "again human birth (per karma)",
+          "step_description": "In this way, through the succession of species — determined by karma — one again gets the chance of human life.",
+          "source_text_reference": "S01 turns 9, 11",
+          "related_concept_ids": [
+            "Concept_HumanLife",
+            "Concept_Karma"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence directly stated; figures approximate; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "760621_MW_TORONTO_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Use the human form of life to understand its goal — to go back home, back to Godhead — and do not waste it.",
+      "basis_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_003",
+        "760621_MW_TORONTO_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanLife",
+        "Concept_GoalOfLife",
+        "Concept_BackToGodhead"
+      ],
+      "source_text_reference": "S01 turns 7, 9",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical conclusion from the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "760621_MW_TORONTO_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Through cultivation of knowledge and good association, come to the conclusion that Kṛṣṇa is everything and that one is His servant — this is perfection; do not try to become the center/God.",
+      "basis_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_KnowledgeCultivation",
+        "Concept_ServiceToKrishna",
+        "Concept_Perfection"
+      ],
+      "source_text_reference": "S01 turn 13",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical conclusion; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology",
+    "Jiva-tattva",
+    "Ontology",
+    "Eschatology",
+    "Soteriology",
+    "Psychology",
+    "Consciousness Studies",
+    "Ethics and Character",
+    "Comparative Philosophy",
+    "Epistemology",
+    "Bhakti Science",
+    "Anthropology of Life Forms",
+    "Modern Commentary Layer",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "760621_MW_TORONTO_S01_SF_001",
+      "topic": "Kṛṣṇa-tattva / Māyāvāda (desire to become God)",
+      "related_node_ids": [
+        "760621_MW_TORONTO_S01_CL_007",
+        "760621_MW_TORONTO_S01_RV_002",
+        "Concept_DesireToBecomeGod"
+      ],
+      "reason": "Statement 'everyone wants to become Kṛṣṇa' concerns the distinction between the jīva and Kṛṣṇa and the Māyāvāda tendency; requires senior review though Prabhupāda presents it as the disease to be corrected.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "760621_MW_TORONTO_S01_SF_002",
+      "topic": "Jīva-tattva (constitutional servant position; transmigration)",
+      "related_node_ids": [
+        "760621_MW_TORONTO_S01_CL_008",
+        "760621_MW_TORONTO_S01_CL_004",
+        "Concept_ServiceToKrishna",
+        "Concept_Transmigration"
+      ],
+      "reason": "Teachings on the soul as eternal servant and transmigration through species are jīva-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrative, incident, līlā, or personal anecdote occurs in this segment; the child-protection and four-wheel-dog items are analogies, not stories.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start/timestamp_end",
+      "description": "No timestamps provided in the input; timestamp_status is PENDING_ALIGNMENT.",
+      "impact": "low",
+      "action_required": "align later; char offsets/segment ids preserved"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets not supplied in the input manifest.",
+      "impact": "low",
+      "action_required": "populate during ingestion if available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns and lecture metadata mark Prabhupāda turns as P0B/SRILA_PRABHUPADA_PRIMARY, but this unit is a Morning Walk (MW), which the mandatory authority rule fixes at P0C / SRILA_PRABHUPADA_CONVERSATIONAL (can_define_siddhanta=false). All Prabhupāda nodes were emitted as P0C per that overriding rule.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "quoting_context_authority_code set to P0C (conversation) rather than the schema's illustrative 'P0B', because this is a conversational MW unit; aligns with the mandatory MW authority rule.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "VERSE_MARKER_MISMATCH",
+      "detail": "Prabhupāda cites 'Bg. 2.37' for the verse ahaṅkāra-vimūḍhātmā kartāham iti manyate, whose wording corresponds to BG 3.27. Citation marker preserved as spoken; normalized candidate BG 3.27 flagged NEEDS_SOURCE_VERIFICATION.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "Concept-to-concept edges (REL_007, REL_012, REL_015, REL_017, REL_025, REL_026, REL_027) are inferred from Prabhupāda's statements; scoped to the supporting claims and given lower confidence.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Verbs CONTRADICTS (REL_007) and CONDITIONS (REL_017) are outside the core controlled list; retained as best-fit, flagged for vocabulary review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva, Kṛṣṇa-tattva, and Māyāvāda-adjacent content; relevant nodes carry senior_review_required=true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SMALL_TALK_NO_CLAIM",
+      "detail": "Turns T001 (Hari-śauri 'It's recording now'), T002 (incomplete audience remark), and T008 (Puṣṭa Kṛṣṇa 'Two hundred million') yield no doctrinal claims.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "T007 references 'That I was explaining last night' (a prior lecture outside this transcript); the material-disease topic continues into S02. Captured as cross_segment_link_candidates.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": [
+      "Authority downgraded to P0C per MW rule despite input P0B markers."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 12,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 11,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority tier reconciliation (input P0B vs MW rule P0C)",
+      "BG verse marker mismatch (2.37 vs 3.27)"
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship vocabulary contains two non-standard verbs flagged for review.",
+      "Authority reconciled to P0C per mandatory MW rule."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "760621_MW_TORONTO_S01_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760621_MW_TORONTO_S01_T004",
+      "question_text_or_pointer": "Bible says animals were given to mankind for protection/service; is slaughter justified on that basis?",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "760621_MW_TORONTO_S01_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 4",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience objection.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "760621_MW_TORONTO_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760621_MW_TORONTO_S01_T006",
+      "question_text_or_pointer": "Could you explain more on the purpose of life being to realize God?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "760621_MW_TORONTO_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 6",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "760621_MW_TORONTO_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760621_MW_TORONTO_S01_T010",
+      "question_text_or_pointer": "Does everyone pass through all 8,400,000 species, or does pious/impious karma determine the route?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "760621_MW_TORONTO_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 10",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "760621_MW_TORONTO_S01_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760621_MW_TORONTO_S01_T012",
+      "question_text_or_pointer": "Why does everyone think he is the chief/leader of everything?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "760621_MW_TORONTO_S01_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 12",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "760621_MW_TORONTO_S01_ANS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "answered_by_turn_id": "760621_MW_TORONTO_S01_T005",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "answers_question_ids": [
+        "760621_MW_TORONTO_S01_Q_004"
+      ],
+      "basis_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 5",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct reply refuting the objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "760621_MW_TORONTO_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "answered_by_turn_id": "760621_MW_TORONTO_S01_T007",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "answers_question_ids": [
+        "760621_MW_TORONTO_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_003",
+        "760621_MW_TORONTO_S01_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns 7, 9",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to purpose-of-life question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "760621_MW_TORONTO_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "answered_by_turn_id": "760621_MW_TORONTO_S01_T011",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "answers_question_ids": [
+        "760621_MW_TORONTO_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 11",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer: depends on karma.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "760621_MW_TORONTO_S01_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760621_MW_TORONTO_S01"
+      ],
+      "answered_by_turn_id": "760621_MW_TORONTO_S01_T013",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "answers_question_ids": [
+        "760621_MW_TORONTO_S01_Q_003"
+      ],
+      "basis_claim_ids": [
+        "760621_MW_TORONTO_S01_CL_007",
+        "760621_MW_TORONTO_S01_CL_008"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 13",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer; identifies material disease and its cure; sensitive topics.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "760621_MW_TORONTO_S01_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "760621_MW_TORONTO_S01_T007",
+      "to_segment_id": null,
+      "to_reference_hint": "'That I was explaining last night' — a prior lecture/class outside this transcript (not a segment of this Morning Walk).",
+      "evidence_span_or_pointer": "S01 turn 7: 'That I was explaining last night, that human life is meant for understanding what is the goal of life.'",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Explicit back-reference, but target is an external prior talk, not an in-transcript segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "760621_MW_TORONTO_S01_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "760621_MW_TORONTO_S01_CL_007",
+      "to_segment_id": "760621_MW_TORONTO_S02",
+      "to_reference_hint": "The 'material disease' theme continues in S02 ('Is this related to the past?' / 'Treat the disease').",
+      "evidence_span_or_pointer": "S01 turn 13 ('That is the disease, material disease') continues into S02.",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuation into the next segment (per read-only context).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this segment is unrepresentable by the registered domains, node types, relationship types, or chunk/claim types; all content mapped cleanly to the canonical schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760621_MW_TORONTO_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped nodes use the 760621_MW_TORONTO_S01_ prefix; canonical concept IDs (Concept_*) are intentionally registry-style and cross-corpus per P0.5."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_007 (CONTRADICTS) and REL_017 (CONDITIONS) use non-core verbs; direction reads correctly but vocabulary needs confirmation."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "'Everyone wants to become Kṛṣṇa' (Māyāvāda-adjacent, but presented as the disease to be corrected)"
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain Prabhupāda's wording verbatim; downstream use should preserve the corrective framing ('Kṛṣṇa is everything; I am His servant') so the refuted desire-to-become-God is not misread as endorsed.",
+    "notes": "The desire to become God is explicitly refuted as material disease; no doctrinally unsafe conclusion is asserted."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority reconciliation: input marked Prabhupāda turns P0B, but MW rule mandates P0C — a human should ratify.",
+      "Verify BG verse reference (cited 2.37; wording matches 3.27)."
+    ],
+    "minor_improvements": [
+      "Normalize non-standard relationship verbs CONTRADICTS/CONDITIONS to core vocabulary.",
+      "Populate char offsets/timestamps during ingestion."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,4098 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_760815_MW_BOMBAY_S05",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "760815_MW_BOMBAY_S05",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "760815_MW_BOMBAY.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_760815_MW_BOMBAY_S05",
+    "lecture_id": "760815_MW_BOMBAY",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "760815_MW_BOMBAY_S05",
+    "segment_index": 5,
+    "total_segments": 9,
+    "previous_segment_id": "760815_MW_BOMBAY_S04",
+    "next_segment_id": "760815_MW_BOMBAY_S06",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 760815_MW_BOMBAY_S05>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 760815_MW_BOMBAY_S05>>>",
+    "lecture_topic_refs": [
+      "SB_10_1_4"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "SB_10_1_4",
+      "BG_2_18"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "mixed",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English with Sanskrit verse quotations (SB 10.1.4, BG 2.18, a nīti/smṛti line) and some [Hindi] portions marked indistinct in the transcript.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupāda (conversational)",
+    "section_type": "lecture_segment",
+    "date": "1976-08-15",
+    "place": "Bombay",
+    "language": "mixed",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Morning Walk",
+    "source_path_or_reference": "760815_MW_BOMBAY / segment S05",
+    "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, segment S05",
+    "raw_text_ref": "760815_MW_BOMBAY_S05 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "760815_MW_BOMBAY",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1976-08-15",
+    "location": "Bombay",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "760815_MW_BOMBAY_S05",
+    "segment_index": 5,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S05 of Morning Walk, Bombay, 15 August 1976 (see target markers).",
+    "verse_refs": [
+      "SB_10_1_4",
+      "BG_2_18"
+    ],
+    "segment_discussed_refs": [
+      "SB_10_1_4",
+      "BG_2_18"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_10_1_4",
+      "BG_2_18"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "760815_MW_BOMBAY_S05_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "They should offer a straw ... Everyone should be received properly, even if he's enemy. Gṛhe śatrum api prāptaṁ viśvastam akutobhayam. ... nivṛtta-tarṣair ... SB 10.1.4 ... Except paśughna, nobody can be aloof from this chanting of Hare Kṛṣṇa mantra. It is bhavauṣadhi.",
+        "source_text_reference": "S05 turn 1 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760815_MW_BOMBAY_S05_T008",
+        "speaker": "Dr. Patel",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So you have got to look after that kṣetra, or what the kṣetrajña will be happy there to live there? I think I am not wrong.",
+        "source_text_reference": "S05 turn 8 (Dr. Patel)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760815_MW_BOMBAY_S05_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, you are right. Kṣetra is changeable. Kṣetrajña is permanent.",
+        "source_text_reference": "S05 turn 9 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760815_MW_BOMBAY_S05_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "However you may try, antavanta ime dehāḥ Bg. 2.18.",
+        "source_text_reference": "S05 turn 11 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760815_MW_BOMBAY_S05_T023",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It was introduced by Dr. Bose. He introduced so many Indian drugs in the...",
+        "source_text_reference": "S05 turns 21,23 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760815_MW_BOMBAY_S05_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Before this, one Monmohan Gosh, Dr. Monmohan Gosh, he was pathologist in medical college. He proved the antiseptic properties of gobara. He was Dr. Gosh's friend. So he was working in his laboratory also. I know. Long ago.",
+        "source_text_reference": "S05 turn 25 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "760815_MW_BOMBAY_S05_T027",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Gomūtra is good medicine for liver disease.",
+        "source_text_reference": "S05 turn 27 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "760815_MW_BOMBAY_S05",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_760815_MW_BOMBAY_S05_SEG",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Bombay 1976-08-15 Segment S05",
+      "work_id": "760815_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_1_4",
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "760815_MW_BOMBAY",
+      "source_text_reference": "S05 whole segment",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit in input manifest and markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760815_MW_BOMBAY_S05_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T001 (guest reception + SB 10.1.4 + bhavauṣadhi)",
+      "work_id": "760815_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "LECTURE_760815_MW_BOMBAY_S05_SEG",
+      "source_text_reference": "S05 turn 1",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T001",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker and verbatim text.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760815_MW_BOMBAY_S05_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Dr. Patel turn T008 (kṣetra must be maintained for kṣetrajña)",
+      "work_id": "760815_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "LECTURE_760815_MW_BOMBAY_S05_SEG",
+      "source_text_reference": "S05 turn 8",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Dr. Patel T008",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; audience utterance, non-authoritative.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760815_MW_BOMBAY_S05_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T009 (kṣetra changeable, kṣetrajña permanent)",
+      "work_id": "760815_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "LECTURE_760815_MW_BOMBAY_S05_SEG",
+      "source_text_reference": "S05 turn 9",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T009",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; jīva/kṣetrajña tattva content flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760815_MW_BOMBAY_S05_T011",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T011 (antavanta ime dehāḥ, BG 2.18)",
+      "work_id": "760815_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "LECTURE_760815_MW_BOMBAY_S05_SEG",
+      "source_text_reference": "S05 turn 11",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T011",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; verbatim verse reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760815_MW_BOMBAY_S05_T023",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T023 (Dr. Bose introduced Indian drugs)",
+      "work_id": "760815_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 23,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "LECTURE_760815_MW_BOMBAY_S05_SEG",
+      "source_text_reference": "S05 turns 21,23",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T023",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Historical anecdotal statement, partially cut off.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760815_MW_BOMBAY_S05_T025",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T025 (Dr. Monmohan Gosh, cow dung antiseptic)",
+      "work_id": "760815_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 25,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "LECTURE_760815_MW_BOMBAY_S05_SEG",
+      "source_text_reference": "S05 turn 25",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T025",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Personal historical anecdote recalled by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "760815_MW_BOMBAY_S05_T027",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T027 (gomūtra good for liver disease)",
+      "work_id": "760815_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 27,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_node_id": "LECTURE_760815_MW_BOMBAY_S05_SEG",
+      "source_text_reference": "S05 turn 27",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T027",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear verbatim practical statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_760815_MW_BOMBAY_S05_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They should offer a straw, \"Sir, I have no sitting place, kindly accept this straw.\" And one glass of water. This should be offered to any guest. This is Vedic system. Everyone should be received properly, even if he's enemy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "760815_MW_BOMBAY_S05_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Vedic system: offer a straw to sit and a glass of water to any guest; everyone, even an enemy, must be received properly.",
+      "source_text_reference": "S05 turn 1",
+      "summary": "Vedic hospitality requires receiving every guest properly, even an enemy, with at least a seat (straw) and water.",
+      "answers_questions": [
+        "How should a guest be received according to Vedic culture?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated in the segment; conversational authority tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760815_MW_BOMBAY_S05_IC_002",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "Gṛhe śatrum api prāptaṁ viśvastam akutobhayam.",
+      "english_rendering_for_retrieval": "Even an enemy who has come to one's home should be received with confidence and made free from fear.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "760815_MW_BOMBAY_S05_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Sanskrit nīti/smṛti line quoted to support receiving even an enemy guest.",
+      "source_text_reference": "S05 turn 1",
+      "summary": "Prabhupāda quotes a Sanskrit line supporting proper reception of even an enemy who comes as a guest.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Ethics and Character"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_REL_006",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Quote verbatim but exact scriptural source of the line is uncertain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760815_MW_BOMBAY_S05_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "sa",
+      "original_text_or_pointer": "nivṛtta-tarṣair upagīyamānād bhavauṣadhāc chrotra-mano-'bhirāmāt ka uttamaśloka-guṇānuvādāt virajyeta pumān vinā paśughnāt (SB 10.1.4)",
+      "english_rendering_for_retrieval": "Glorification of the all-good Lord, sung by those freed from material desire, is the medicine for material existence, pleasing to ear and heart; who but an animal-killer would turn away from it?",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "760815_MW_BOMBAY_S05_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Full quotation of Śrīmad-Bhāgavatam 10.1.4.",
+      "source_text_reference": "S05 turn 1",
+      "summary": "Prabhupāda recites SB 10.1.4 describing the Lord's glorification as bhavauṣadhi.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_002",
+        "LECTURE_760815_MW_BOMBAY_S05_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_REL_005",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit SB 10.1.4 reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760815_MW_BOMBAY_S05_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Except paśughna, nobody can be aloof from this chanting of Hare Kṛṣṇa mantra. It is bhavauṣadhi.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "760815_MW_BOMBAY_S05_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Everyone except the animal-killer (paśughna) can take to chanting Hare Kṛṣṇa, which is the medicine (bhavauṣadhi) for material existence.",
+      "source_text_reference": "S05 turn 1",
+      "summary": "Chanting Hare Kṛṣṇa is bhavauṣadhi; only the animal-killer stays aloof from it.",
+      "answers_questions": [
+        "Who cannot take to chanting Hare Kṛṣṇa?",
+        "What is the medicine for material existence?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_002",
+        "LECTURE_760815_MW_BOMBAY_S05_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_REL_003",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and verse-supported within the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760815_MW_BOMBAY_S05_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, you are right. Kṣetra is changeable. Kṣetrajña is permanent.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "760815_MW_BOMBAY_S05_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "The kṣetra (field/body) is changeable; the kṣetrajña (knower of the field) is permanent.",
+      "source_text_reference": "S05 turn 9",
+      "summary": "Prabhupāda distinguishes the changeable field (body) from the permanent knower of the field (soul).",
+      "answers_questions": [
+        "What is the relation between the body (kṣetra) and the soul (kṣetrajña)?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_REL_008",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_C01"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear statement; jīva-tattva content requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760815_MW_BOMBAY_S05_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "However you may try, antavanta ime dehāḥ Bg. 2.18.",
+      "english_rendering_for_retrieval": "However you may try, these material bodies are perishable (BG 2.18).",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "760815_MW_BOMBAY_S05_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Material bodies are perishable however one may try to maintain them (antavanta ime dehāḥ, BG 2.18).",
+      "source_text_reference": "S05 turn 11",
+      "summary": "Prabhupāda cites BG 2.18 to affirm that the material body is ultimately perishable.",
+      "answers_questions": [
+        "Can the material body be permanently maintained?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_REL_009",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_010",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse reference explicit; statement clear though partial quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760815_MW_BOMBAY_S05_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "It was introduced by Dr. Bose. He introduced so many Indian drugs in the...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "760815_MW_BOMBAY_S05_T023",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Dr. Bose introduced many Indian drugs (into Western/modern medicine).",
+      "source_text_reference": "S05 turns 21,23",
+      "summary": "Prabhupāda states that Dr. Bose introduced many Indian medicines.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_REL_012",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_C10"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Historical anecdote, partially cut off; not doctrinal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760815_MW_BOMBAY_S05_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Before this, one Monmohan Gosh, Dr. Monmohan Gosh, he was pathologist in medical college. He proved the antiseptic properties of gobara.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "760815_MW_BOMBAY_S05_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Dr. Monmohan Gosh, a pathologist in a medical college, proved the antiseptic properties of cow dung (gobara).",
+      "source_text_reference": "S05 turn 25",
+      "summary": "Prabhupāda recalls Dr. Monmohan Gosh, a pathologist who demonstrated the antiseptic properties of cow dung.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_REL_013",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_015",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_016",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_C09"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear personal anecdote; historical details not independently verifiable here.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_760815_MW_BOMBAY_S05_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Gomūtra is good medicine for liver disease.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "parent_ref": "760815_MW_BOMBAY_S05_T027",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Cow urine (gomūtra) is good medicine for liver disease.",
+      "source_text_reference": "S05 turn 27",
+      "summary": "Prabhupāda states that gomūtra (cow urine) is good medicine for liver disease.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_REL_014",
+        "LECTURE_760815_MW_BOMBAY_S05_REL_C08"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement; practical/medical claim, not doctrinal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_760815_MW_BOMBAY_S05_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣetra",
+      "legacy_transliteration": "ksetra",
+      "base_form": "kṣetra",
+      "english_gloss": "the field; the material body",
+      "grammar_note": null,
+      "source_text_reference": "S05 turns 6-11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Ksetra",
+        "Concept_MaterialBody"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760815_MW_BOMBAY_S05_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly and glossed in context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760815_MW_BOMBAY_S05_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣetrajña",
+      "legacy_transliteration": "ksetrajna",
+      "base_form": "kṣetrajña",
+      "english_gloss": "the knower of the field; the soul",
+      "grammar_note": null,
+      "source_text_reference": "S05 turns 6-11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Ksetrajna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760815_MW_BOMBAY_S05_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly and glossed in context; jīva-tattva.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760815_MW_BOMBAY_S05_SKT_003",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhavauṣadhi",
+      "legacy_transliteration": "bhavausadhi",
+      "base_form": "bhavauṣadha",
+      "english_gloss": "the medicine for material existence (bhava)",
+      "grammar_note": null,
+      "source_text_reference": "S05 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Bhavausadhi",
+        "Concept_BhavaRoga"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and explained from SB 10.1.4 context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760815_MW_BOMBAY_S05_SKT_004",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paśughna",
+      "legacy_transliteration": "pasughna",
+      "base_form": "paśughna",
+      "english_gloss": "animal-killer; butcher",
+      "grammar_note": null,
+      "source_text_reference": "S05 turn 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Pasughna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term from SB 10.1.4 and repeated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760815_MW_BOMBAY_S05_SKT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gomūtra",
+      "legacy_transliteration": "gomutra",
+      "base_form": "gomūtra",
+      "english_gloss": "cow urine",
+      "grammar_note": null,
+      "source_text_reference": "S05 turn 27",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Gomutra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_760815_MW_BOMBAY_S05_SKT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gobara",
+      "legacy_transliteration": "gobara",
+      "base_form": "gobara",
+      "english_gloss": "cow dung (Hindi/Bengali gobara; Skt. gomaya)",
+      "grammar_note": "Colloquial Hindi/Bengali form, not classical Sanskrit.",
+      "source_text_reference": "S05 turn 25",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Gobara"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Colloquial term spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Ksetra",
+      "label": "Kṣetra (the field / material body)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "the field",
+        "material body"
+      ],
+      "sanskrit_labels": [
+        "kṣetra"
+      ],
+      "description": "The field, i.e. the material body, which is changeable.",
+      "canonical_definition": "In Bhagavad-gītā terminology, kṣetra is the body, 'the field of activities' for the embodied soul.",
+      "definition_source_refs": [
+        "S05 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S05 turns 6-11"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760815_MW_BOMBAY_S05_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ksetra",
+        "Concept_MaterialBody",
+        "Concept_Kshetra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced; canonical registry ID to be resolved later.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ksetrajna",
+      "label": "Kṣetrajña (the knower of the field / the soul)",
+      "type": "theological_entity",
+      "aliases": [
+        "knower of the field",
+        "the soul",
+        "ātmā"
+      ],
+      "sanskrit_labels": [
+        "kṣetrajña"
+      ],
+      "description": "The knower of the field, the eternal, permanent self/soul that presides over the changeable body.",
+      "canonical_definition": "The conscious knower of the field (the body); the permanent spiritual self.",
+      "definition_source_refs": [
+        "S05 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S05 turns 6-11"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760815_MW_BOMBAY_S05_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ksetrajna",
+        "Concept_IndividualSoul",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced; jīva-tattva requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body (perishable)",
+      "type": "ontological_entity",
+      "aliases": [
+        "deha",
+        "the body"
+      ],
+      "sanskrit_labels": [
+        "deha"
+      ],
+      "description": "The material body, which is ultimately perishable (antavanta ime dehāḥ).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 11"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760815_MW_BOMBAY_S05_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialBody",
+        "Concept_Deha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced via BG 2.18 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Bhavausadhi",
+      "label": "Bhavauṣadhi (medicine for material existence)",
+      "type": "theological_entity",
+      "aliases": [
+        "medicine for material existence",
+        "bhava-auṣadha"
+      ],
+      "sanskrit_labels": [
+        "bhavauṣadhi"
+      ],
+      "description": "The glorification/chanting of the Lord described as the medicine curing the disease of material existence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 1"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760815_MW_BOMBAY_S05_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhavausadhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated from SB 10.1.4.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhavaRoga",
+      "label": "Bhava-roga (disease of material existence)",
+      "type": "domain_concept",
+      "aliases": [
+        "disease of material existence",
+        "repeated birth and death"
+      ],
+      "sanskrit_labels": [
+        "bhava-roga"
+      ],
+      "description": "The disease of repeated birth and death / material existence that bhavauṣadhi cures.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 1"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760815_MW_BOMBAY_S05_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhavaRoga",
+        "Concept_MaterialExistence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied by bhavauṣadhi in this segment; term itself elaborated in S04 context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMantraChanting",
+      "label": "Chanting of the Hare Kṛṣṇa mantra",
+      "type": "practice",
+      "aliases": [
+        "Hare Kṛṣṇa mantra",
+        "glorification of the Lord",
+        "uttamaśloka-guṇānuvāda"
+      ],
+      "sanskrit_labels": [
+        "guṇānuvāda"
+      ],
+      "description": "The congregational/individual chanting of the Hare Kṛṣṇa mantra, identified with the Lord's glorification.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_002",
+        "LECTURE_760815_MW_BOMBAY_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_002",
+        "LECTURE_760815_MW_BOMBAY_S05_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMantraChanting",
+        "Concept_Kirtana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named practice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pasughna",
+      "label": "Paśughna (animal-killer)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "animal-killer",
+        "butcher"
+      ],
+      "sanskrit_labels": [
+        "paśughna"
+      ],
+      "description": "The animal-killer, named in SB 10.1.4 as the only one who remains aloof from the Lord's glorification.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 1"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760815_MW_BOMBAY_S05_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pasughna",
+        "Concept_AnimalKiller"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "From SB 10.1.4 quoted and reiterated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicHospitality",
+      "label": "Vedic reception of guests (hospitality)",
+      "type": "domain_concept",
+      "aliases": [
+        "atithi reception",
+        "Vedic hospitality"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Vedic practice of properly receiving any guest, even an enemy, with at least a seat and water.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 1"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VedicHospitality",
+        "Concept_AtithiSatkara"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described practice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gomutra",
+      "label": "Gomūtra (cow urine)",
+      "type": "domain_concept",
+      "aliases": [
+        "cow urine"
+      ],
+      "sanskrit_labels": [
+        "gomūtra"
+      ],
+      "description": "Cow urine, stated to be a good medicine for liver disease.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 27"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 27"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760815_MW_BOMBAY_S05_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gomutra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LiverDisease",
+      "label": "Liver disease",
+      "type": "modern_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Liver disease, for which gomūtra is said to be good medicine.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 27"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 27"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LiverDisease"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Mentioned as the target of the remedy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gobara",
+      "label": "Gobara (cow dung)",
+      "type": "domain_concept",
+      "aliases": [
+        "cow dung",
+        "gomaya"
+      ],
+      "sanskrit_labels": [],
+      "description": "Cow dung, whose antiseptic properties were, per Prabhupāda, proven by Dr. Monmohan Gosh.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 25"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 25"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_760815_MW_BOMBAY_S05_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gobara",
+        "Concept_CowDung"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DrJagadishBose",
+      "label": "Dr. Bose",
+      "type": "person",
+      "aliases": [
+        "Dr. Bose"
+      ],
+      "sanskrit_labels": [],
+      "description": "A scientist/doctor (referred to as Dr. Bose) credited by Prabhupāda with introducing many Indian drugs.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turns 21,23"
+      ],
+      "source_occurrence_refs": [
+        "S05 turns 21,23"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "needs_review",
+      "merge_candidates": [
+        "Concept_DrJagadishBose"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Only 'Dr. Bose' named; exact identity (likely Sir Jagadish Chandra Bose) not confirmed in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DrMonmohanGosh",
+      "label": "Dr. Monmohan Gosh",
+      "type": "person",
+      "aliases": [
+        "Monmohan Gosh"
+      ],
+      "sanskrit_labels": [],
+      "description": "A pathologist in a medical college who, per Prabhupāda's recollection, proved the antiseptic properties of cow dung.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 25"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 25"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "needs_review",
+      "merge_candidates": [
+        "Concept_DrMonmohanGosh"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as a character in Prabhupāda's anecdote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_760815_MW_BOMBAY_S05_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This should be offered to any guest. This is Vedic system. Everyone should be received properly, even if he's enemy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "claim_text": "According to the Vedic system every guest must be received properly—at least with a seat (a straw) and a glass of water—even if he is an enemy.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_IC_001",
+        "LECTURE_760815_MW_BOMBAY_S05_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760815_MW_BOMBAY_S05_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Except paśughna, nobody can be aloof from this chanting of Hare Kṛṣṇa mantra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "claim_text": "Except the animal-killer (paśughna), no one can remain aloof from the chanting of the Hare Kṛṣṇa mantra.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_IC_004",
+        "LECTURE_760815_MW_BOMBAY_S05_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and verse-backed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760815_MW_BOMBAY_S05_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It is bhavauṣadhi.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "claim_text": "The chanting/glorification of the Lord (Hare Kṛṣṇa mantra) is bhavauṣadhi—the medicine for the disease of material existence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_IC_004",
+        "LECTURE_760815_MW_BOMBAY_S05_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated from SB 10.1.4.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760815_MW_BOMBAY_S05_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṣetra is changeable. Kṣetrajña is permanent.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "claim_text": "The kṣetra (the field, i.e. the material body) is changeable, whereas the kṣetrajña (the knower of the field, i.e. the soul) is permanent.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; jīva-tattva content requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760815_MW_BOMBAY_S05_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "However you may try, antavanta ime dehāḥ Bg. 2.18.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "claim_text": "However one may try to maintain it, the material body is ultimately perishable (antavanta ime dehāḥ, BG 2.18).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse reference explicit; standard BG teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760815_MW_BOMBAY_S05_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It was introduced by Dr. Bose. He introduced so many Indian drugs in the...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "claim_text": "Dr. Bose introduced many Indian drugs (into recognized/modern medicine).",
+      "claim_type": "historical",
+      "source_text_reference": "S05 turns 21,23",
+      "basis_chunk_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Historical anecdote, partially cut off; speaker identity not fully specified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760815_MW_BOMBAY_S05_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He proved the antiseptic properties of gobara.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "claim_text": "Dr. Monmohan Gosh, a pathologist, proved the antiseptic properties of cow dung (gobara).",
+      "claim_type": "historical",
+      "source_text_reference": "S05 turn 25",
+      "basis_chunk_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_IC_008"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_007"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear anecdote; historical claim not independently verified here.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_760815_MW_BOMBAY_S05_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Gomūtra is good medicine for liver disease.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "claim_text": "Gomūtra (cow urine) is good medicine for liver disease.",
+      "claim_type": "practical",
+      "source_text_reference": "S05 turn 27",
+      "basis_chunk_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated practical/medical claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "760815_MW_BOMBAY_S05_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_003",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_004",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_005",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Line quoted verbatim; source uncertain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_007",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse SB 10.1.4 directly supports the bhavauṣadhi claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; quoting context is conversational (P0C).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly states the kṣetra/kṣetrajña claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_C01",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Ksetra",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Ksetrajna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The changeable field is distinguished from the permanent knower.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_009",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S05 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.18 referenced explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_010",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.18 directly supports perishability of the body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; quoting context conversational (P0C).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_011",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn asserts the claim while citing BG 2.18.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T023",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turns 21,23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Turn states a historical anecdote, partially cut off.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 25",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_007"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn narrates the anecdote and its claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "760815_MW_BOMBAY_S05_T027",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 27",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn directly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_DrMonmohanGosh",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 25",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_007"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named character of the anecdote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 25",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Anecdote supports the antiseptic-cow-dung claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_017",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Medicine metaphor illustrates chanting as bhavauṣadhi.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S05 turns 8-9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Dr. Patel's question is answered by Prabhupāda in the next turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_VedicHospitality",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes the hospitality practice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Nīti line supports hospitality claim; source needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority uncertain (S3); quoting context P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_C08",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Gomutra",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_REMEDY_FOR",
+      "target_node_id": "Concept_LiverDisease",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 27",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states gomūtra remedies liver disease.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_C09",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_Gobara",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 25",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim attributes antiseptic property to cow dung.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_C10",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_DrJagadishBose",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turns 21,23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Claim describes Dr. Bose; identity uncertain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_C11",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_HareKrishnaMantraChanting",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Bhavausadhi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting is identified as the medicine (bhavauṣadhi).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_C12",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Bhavausadhi",
+      "source_node_type": "Concept",
+      "relationship_type": "REMOVES",
+      "target_node_id": "Concept_BhavaRoga",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The medicine removes the disease of material existence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_C13",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Pasughna",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_HareKrishnaMantraChanting",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The animal-killer is the sole exception who stays aloof from chanting.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_760815_MW_BOMBAY_S05_REL_C14",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "source_node_id": "Concept_Ksetra",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turns 9-11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṣetra is identified as the (perishable) material body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_760815_MW_BOMBAY_S05_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 1",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T001",
+      "raw_text_pointer": "This should be offered to any guest. This is Vedic system. Everyone should be received properly, even if he's enemy.",
+      "short_evidence_phrase": "Everyone should be received properly, even if he's enemy.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760815_MW_BOMBAY_S05_EV_002",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 1",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T001",
+      "raw_text_pointer": "Except paśughna, nobody can be aloof from this chanting of Hare Kṛṣṇa mantra.",
+      "short_evidence_phrase": "Except paśughna, nobody can be aloof from this chanting.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement grounded in SB 10.1.4.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760815_MW_BOMBAY_S05_EV_003",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 turn 1",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 10.1.4 (quoted in Morning Walk, Bombay, 15 Aug 1976, S05)",
+      "raw_text_pointer": "nivṛtta-tarṣair upagīyamānād bhavauṣadhāc chrotra-mano-'bhirāmāt ka uttamaśloka-guṇānuvādāt virajyeta pumān vinā paśughnāt",
+      "short_evidence_phrase": "bhavauṣadhāc ... (SB 10.1.4)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760815_MW_BOMBAY_S05_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 9",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T009",
+      "raw_text_pointer": "No, you are right. Kṣetra is changeable. Kṣetrajña is permanent.",
+      "short_evidence_phrase": "Kṣetra is changeable. Kṣetrajña is permanent.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760815_MW_BOMBAY_S05_EV_005",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 turn 11",
+      "canonical_source_reference": "Bhagavad-gītā 2.18 (quoted in Morning Walk, Bombay, 15 Aug 1976, S05)",
+      "raw_text_pointer": "However you may try, antavanta ime dehāḥ Bg. 2.18.",
+      "short_evidence_phrase": "antavanta ime dehāḥ (BG 2.18)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Partial verse with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760815_MW_BOMBAY_S05_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turns 21,23",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T021/T023",
+      "raw_text_pointer": "It was introduced by Dr. Bose. He introduced so many Indian drugs in the...",
+      "short_evidence_phrase": "He introduced so many Indian drugs.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Anecdote partially cut off.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760815_MW_BOMBAY_S05_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 25",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T025",
+      "raw_text_pointer": "Dr. Monmohan Gosh, he was pathologist in medical college. He proved the antiseptic properties of gobara.",
+      "short_evidence_phrase": "He proved the antiseptic properties of gobara.",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear anecdote; historical detail unverified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_760815_MW_BOMBAY_S05_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 27",
+      "canonical_source_reference": "Morning Walk, Bombay, 15 August 1976, S05, Prabhupāda T027",
+      "raw_text_pointer": "Gomūtra is good medicine for liver disease.",
+      "short_evidence_phrase": "Gomūtra is good medicine for liver disease.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim practical statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_760815_MW_BOMBAY_S05_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 10.1.4",
+      "citation_text_or_pointer": "S05 turn 1 (Prabhupāda recites full verse)",
+      "quoted_text_as_appears": "nivṛtta-tarṣair upagīyamānād bhavauṣadhāc chrotra-mano-'bhirāmāt ka uttamaśloka-guṇānuvādāt virajyeta pumān vinā paśughnāt",
+      "quoted_text_iast": "nivṛtta-tarṣair upagīyamānād bhavauṣadhāc chrotra-mano-'bhirāmāt ka uttamaśloka-guṇānuvādāt virajyeta pumān vinā paśughnāt",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 10.1.4",
+      "appears_in_paragraph_id": "760815_MW_BOMBAY_S05_T001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760815_MW_BOMBAY_S05_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_002",
+        "LECTURE_760815_MW_BOMBAY_S05_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Bhavausadhi",
+        "Concept_Pasughna",
+        "Concept_HareKrishnaMantraChanting"
+      ],
+      "normalized_reference_candidate": "SB_10_1_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śukadeva Gosvāmī (Śrīla Prabhupāda translation and purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "nivṛtta-tarṣair upagīyamānād",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_10_1_4",
+      "linked_prabhupada_translation_node_candidate_id": "SB_10_1_4_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_10_1_4_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_10_1_4"
+      ],
+      "normalization_confidence_score_percent": 95,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760815_MW_BOMBAY_S05_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Nīti / smṛti line (source uncertain)",
+      "source_reference": "Gṛhe śatrum api prāptaṁ viśvastam akutobhayam (source unconfirmed)",
+      "citation_text_or_pointer": "S05 turn 1",
+      "quoted_text_as_appears": "Gṛhe śatrum api prāptaṁ viśvastam akutobhayam.",
+      "quoted_text_iast": "gṛhe śatrum api prāptaṁ viśvastam akutobhayam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Even an enemy who comes to one's home should be received with trust and made free from fear.",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "760815_MW_BOMBAY_S05_T001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760815_MW_BOMBAY_S05_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicHospitality"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "uncertain",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "unknown",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "gṛhe śatrum api prāptaṁ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 50,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Verbatim quote but exact scriptural/nīti source unidentified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_760815_MW_BOMBAY_S05_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_2_18"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 2.18",
+      "citation_text_or_pointer": "S05 turn 11",
+      "quoted_text_as_appears": "antavanta ime dehāḥ",
+      "quoted_text_iast": "antavanta ime dehāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "These material bodies are perishable.",
+      "citation_marker_text": "Bg. 2.18",
+      "appears_in_paragraph_id": "760815_MW_BOMBAY_S05_T011",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "760815_MW_BOMBAY_S05_T011"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialBody",
+        "Concept_Ksetra"
+      ],
+      "normalized_reference_candidate": "BG_2_18",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (Bhagavad-gītā; Śrīla Prabhupāda translation and purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "antavanta ime dehāḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gita As It Is",
+      "canonical_passage_candidate_id": "BG_2_18",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_18_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_18_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_2_18"
+      ],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 11",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Partial verse with explicit BG 2.18 reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_760815_MW_BOMBAY_S05_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "scriptural_analogy",
+      "title_or_label": "Chanting as medicine (bhavauṣadhi)",
+      "source_domain": "medicine curing a disease",
+      "target_domain": "chanting/glorification of the Lord curing material existence",
+      "analogy_summary": "The glorification/chanting of the Lord is bhavauṣadhi—the medicine that cures the disease (bhava-roga) of repeated birth and death.",
+      "illustrates_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Bhavausadhi",
+        "Concept_BhavaRoga",
+        "Concept_HareKrishnaMantraChanting"
+      ],
+      "source_text_reference": "S05 turn 1",
+      "limitations": "It is a scriptural metaphor describing spiritual efficacy; chanting is not a material pharmaceutical and its 'cure' is liberation from material existence, not bodily cure.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Metaphor explicitly drawn from SB 10.1.4 term bhavauṣadhi.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_760815_MW_BOMBAY_S05_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Receive every guest properly according to the Vedic system—at minimum offer a seat (even a straw) and a glass of water—even if the visitor is an enemy.",
+      "basis_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_VedicHospitality"
+      ],
+      "source_text_reference": "S05 turn 1",
+      "application_domains": [
+        "devotee_training",
+        "temple_culture",
+        "social_etiquette"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear general instruction framed as Vedic system.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_760815_MW_BOMBAY_S05_INS_002",
+      "applies_to_verse_ids": [
+        "SB_10_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Take to the chanting of the Hare Kṛṣṇa mantra, which is the medicine (bhavauṣadhi) for material existence; only the animal-killer stays aloof from it.",
+      "basis_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_002",
+        "LECTURE_760815_MW_BOMBAY_S05_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_HareKrishnaMantraChanting",
+        "Concept_Bhavausadhi"
+      ],
+      "source_text_reference": "S05 turn 1",
+      "application_domains": [
+        "sadhana",
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied practical application of the SB 10.1.4 teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_760815_MW_BOMBAY_S05_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Dr. Monmohan Gosh proving antiseptic properties of cow dung",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls Dr. Monmohan Gosh, a pathologist at a medical college and friend of Dr. Gosh, who proved the antiseptic properties of cow dung (gobara) in his laboratory long ago.",
+      "characters_or_persons": [
+        "Dr. Monmohan Gosh",
+        "Dr. Gosh"
+      ],
+      "places": [
+        "medical college"
+      ],
+      "time_context": "long ago (pre-1976)",
+      "source_text_reference": "S05 turn 25",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Gobara",
+        "Concept_DrMonmohanGosh"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_IC_008"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Clear first-person recollection; historical details unverified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Anecdotal/historical support for cow protection; not a doctrinal basis.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ethics and Character",
+    "Sociology",
+    "Bhakti Science",
+    "Soteriology",
+    "Ontology",
+    "Jiva-tattva",
+    "Consciousness Studies",
+    "Eschatology",
+    "Economics",
+    "History / Sacred History",
+    "Modern Commentary Layer",
+    "Scriptural Citation Layer",
+    "Sadhana and Practice"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_760815_MW_BOMBAY_S05_SVF_001",
+      "topic": "jiva-tattva / kṣetrajña",
+      "related_node_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_004",
+        "Concept_Ksetrajna"
+      ],
+      "reason": "Statement distinguishing permanent kṣetrajña (soul) from changeable kṣetra (body) touches jīva-tattva; requires senior review per universal doctrinal rules.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/transformational sequence is presented within this target segment; the birth-death (bhava, punar bhava) sequence appears in the S04 context, not here.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No view is explicitly refuted in the target segment. Dr. Patel's point that the body must be maintained for the soul is gently qualified by Prabhupāda (BG 2.18) rather than refuted, so it is modeled as a Q&A exchange, not a RefutedView.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not provided; transcript-first with segment ids and turn references preserved.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "citation_source",
+      "layer_or_field": "scriptural_source_nodes CIT_002",
+      "description": "The Sanskrit line 'Gṛhe śatrum api prāptaṁ viśvastam akutobhayam' has no confirmed canonical source; marked NEEDS_SOURCE_VERIFICATION.",
+      "impact": "low",
+      "action_required": "verify_citation_source"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment contains jīva-tattva content (kṣetra/kṣetrajña distinction, BG 2.18 on perishable body); flagged senior_review_required on relevant nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input per-turn manifest assigned Prabhupāda turns authority_code P0B, but this unit is a Morning Walk (MW/CONV) whose inherited profile is P0C (can_define_siddhanta false). Per the mandatory inheritance rule, all extracted nodes were emitted as P0C. A human may review whether any statement warrants higher authority.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Transcript contains [indistinct], [Hindi], and uncertain-transcription markers ('Sagra'[?], 'seraba-sagra'[?]) within the segment's medicine discussion.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Final Prabhupāda turn ('If you drink urine of...') is cut off at the segment boundary and continues into S06.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Concept-level verbs IS_REMEDY_FOR and DESCRIBES were used where no registered verb fit precisely; flagged for vocabulary review.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "Quoted Sanskrit verses (SB 10.1.4, BG 2.18) appear in IAST (Latin script) in the transcript rather than Devanagari.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 5,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Concept-level relationship verbs IS_REMEDY_FOR/DESCRIBES need vocabulary review.",
+      "Authority emitted as P0C per inheritance rule despite input per-turn P0B labels."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_760815_MW_BOMBAY_S05_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "760815_MW_BOMBAY_S05_T008",
+      "question_text_or_pointer": "So you have got to look after that kṣetra, or what the kṣetrajña will be happy there to live there? I think I am not wrong.",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn 8 (Dr. Patel)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience question explicitly posed; non-authoritative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_760815_MW_BOMBAY_S05_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "760815_MW_BOMBAY_S05"
+      ],
+      "answered_by_turn_id": "760815_MW_BOMBAY_S05_T009",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_760815_MW_BOMBAY_S05_CL_004",
+        "LECTURE_760815_MW_BOMBAY_S05_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turns 9, 11 (Prabhupāda)",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda qualifies Dr. Patel's point: kṣetra is changeable, kṣetrajña permanent; body is ultimately perishable (BG 2.18).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_760815_MW_BOMBAY_S05_XSEG_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_001",
+      "to_segment_id": "760815_MW_BOMBAY_S04",
+      "to_reference_hint": "S04: 'According to Vedic system, if one has no sitting place, he can offer a straw.'",
+      "evidence_span_or_pointer": "S05 turn 1 continues the guest-reception teaching begun at the end of S04.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct continuation of the straw/water hospitality point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760815_MW_BOMBAY_S05_XSEG_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_760815_MW_BOMBAY_S05_CIT_001",
+      "to_segment_id": "760815_MW_BOMBAY_S04",
+      "to_reference_hint": "S04: Prabhupāda began quoting 'Nivṛtta-tarṣair upagīyamānād bhavauṣadhāc...' SB 10.1.4.",
+      "evidence_span_or_pointer": "S05 turn 1 completes/repeats the SB 10.1.4 verse first cited in S04.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Same verse (SB 10.1.4) carried over from S04.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760815_MW_BOMBAY_S05_XSEG_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_760815_MW_BOMBAY_S05_CL_008",
+      "to_segment_id": "760815_MW_BOMBAY_S06",
+      "to_reference_hint": "S06: continued discussion of gomūtra hormones, pañca-gavya, cow products.",
+      "evidence_span_or_pointer": "S05 cow-urine/cow-dung medicine discussion continues directly into S06.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The gomūtra/gobara topic continues into S06.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_760815_MW_BOMBAY_S05_XSEG_004",
+      "link_type": "topic_continued_in",
+      "from_node_id": "760815_MW_BOMBAY_S05_T029",
+      "to_segment_id": "760815_MW_BOMBAY_S06",
+      "to_reference_hint": "S06 opening continues the hormones/by-products medical discussion.",
+      "evidence_span_or_pointer": "S05 final cut-off turn ('If you drink urine of...') continues into S06.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Cut-off sentence continues into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing requiring a new domain, node type, relationship type, or chunk/claim type emerged; all content maps to existing schema (hospitality=Ethics/Sociology, bhakti=Bhakti Science, ātmā/body=Jiva-tattva/Ontology, cow products=Economics/Modern Commentary).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_760815_MW_BOMBAY_S05",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Turn IDs and concept canonical IDs intentionally retain input-manifest form (760815_MW_BOMBAY_S05_Txxx) and registry-style Concept_* IDs; all other generated nodes use the LECTURE_760815_MW_BOMBAY_S05_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "Concept-level verbs IS_REMEDY_FOR and DESCRIBES flagged for vocabulary normalization (direction verified)."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "kṣetra/kṣetrajña distinction is standard BG teaching; no risky collapse of soul and Supersoul/Lord. jīva-tattva content flagged for senior review per policy."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm exact scriptural/nīti source of 'Gṛhe śatrum api prāptaṁ viśvastam akutobhayam'.",
+      "Normalize concept-level relationship verbs (IS_REMEDY_FOR, DESCRIBES) against the controlled vocabulary.",
+      "Senior review of jīva-tattva (kṣetrajña) statements."
+    ],
+    "minor_improvements": [
+      "Resolve 'Dr. Bose' / 'Dr. Monmohan Gosh' identities in a later verification pass.",
+      "Attach timestamps when alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
