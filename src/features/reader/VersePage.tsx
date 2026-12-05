@@ -1,5 +1,5 @@
 /* /verse/:id — the full verse page. */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
@@ -86,9 +86,14 @@ function Verse({ id }: { id: string }) {
     return () => window.clearTimeout(t);
   }, [qc, prevId, nextId]);
 
-  /* ---- keyboard: ← → verses, f focus, Esc leaves focus/recitation ---- */
+  /* ---- keyboard: ← → verses, f focus, Esc leaves focus/recitation ----
+     The listener reads the neighbours from a ref that is updated before the browser paints, so a key pressed in the
+     very frame a new verse appears already uses that verse's neighbours (found by the behaviour tests, 23:31). */
+  const keys = useRef({ prev, next, mode, share });
+  useLayoutEffect(() => { keys.current = { prev, next, mode, share }; });
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
+      const { prev, next, mode, share } = keys.current;
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e) || share) return;
       if (e.defaultPrevented || isWidgetTarget(e.target)) return;      // the arrows belong to the knowledge panel's tabs or to an open dialog (embed, display settings)
       const ui = useUi.getState();
@@ -100,7 +105,7 @@ function Verse({ id }: { id: string }) {
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
-  }, [prev, next, navigate, mode, setMode, share]);
+  }, [navigate, setMode]);
 
   /* ---- #pN paragraph anchors (content arrives after the browser's own hash jump) ---- */
   const targetPara = /^#p\d+$/.test(loc.hash) ? Number(loc.hash.slice(2)) : null;

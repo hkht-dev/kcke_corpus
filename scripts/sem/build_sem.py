@@ -325,12 +325,16 @@ NB_TWIN = 0.95             # a candidate this close is the same text elsewhere (
 NB_SAME_WORK = 1           # at most this many neighbours from the unit's own work (talk, prose chapter, verse chapter)
 NB_EXTRA = 2               # besides: the best NB_EXTRA of each other collection (verse / talk / letter / book) …
 NB_EXTRA_MIN = 0.10        # … when at least this close — so that a rail can show other collections
-NB_SHARD_UNITS = 2600      # units per neighbour file (≈ 2600 × 18 × 3 bytes = 140 kB); a work never straddles two files
+NB_SHARD_UNITS = 2500      # units per neighbour file (≈ 2500 × 18 × 3 bytes = 135 kB); a work never straddles two files
 NB_DENSE_DF = 1000         # tf-idf products: stems in more units than this go through dense BLAS, the rest sparse
 MAP = dict(n_neighbors=15, min_dist=0.1, seed=42)
 CLUSTERS, CLUSTER_SEED, CLUSTER_TERMS = 100, 0, 6
-LABEL_SKIP = {"yes", "no", "hmm", "don", "indistinct", "inaudible", "break", "laughs", "laughter", "laughing", "end",
-              "transcription", "audio", "recording", "tape", "hindi", "bengali", "acha", "haan"}   # transcript notes, fillers
+LABEL_SKIP = set("""yes no hmm don indistinct inaudible break laughs laughter laughing end transcription audio recording
+    tape hindi bengali acha haan acbs pks jda adb tkg was were who one they had them his her him she very such thus
+    therefore also will would shall can could has been being did does which what when where their then than these those
+    some any many much more most other into from with upon about said says say just like well means know think see why
+    how our your my me we us an as at on or if do so up out now only even because while after before again still nice
+    always somebody nobody everyone everything something nothing""".split())   # transcript notes, fillers, initials
 NEEDS = ["numpy", "scipy", "gensim", "sklearn", "umap", "snowballstemmer"]
 
 
@@ -711,10 +715,11 @@ def make_clusters(Y, idx, CS, dropped, stems, w2s, T, kinds, texts):
         best_word.setdefault(int(w2s[i]), vocab[i])
     usable = np.array([not dropped[s] and len(best_word.get(s, "")) >= 3 and best_word.get(s) not in LABEL_SKIP
                        for s in range(len(stems))])
-    dom_k = [int(np.bincount(km_[lab == c], minlength=len(KINDS)).argmax()) for c in range(CLUSTERS)]
+    mix = np.stack([np.bincount(km_[lab == c], minlength=len(KINDS)) for c in range(CLUSTERS)]).astype(np.float64)
+    mix /= np.maximum(mix.sum(1, keepdims=True), 1)
     terms = []
-    for c in range(CLUSTERS):                              # distinctive against the region's own collection
-        p = np.maximum(bg[dom_k[c]], 1e-12)
+    for c in range(CLUSTERS):                              # distinctive against the region's own mix of collections
+        p = np.maximum(mix[c] @ bg, 1e-12)
         with np.errstate(divide="ignore", invalid="ignore"):
             sc_ = np.where((pc[c] >= 0.05) & usable, pc[c] * np.log(pc[c] / p), 0)
         o = np.argsort(-sc_, kind="stable")[:4 * CLUSTER_TERMS]
@@ -978,7 +983,7 @@ def build(a):
                      scale="both axes × the same factor, 0…65534; 65535 = not on the map"),
             clusters=dict(kind="k-means on the map coordinates (scikit-learn %s)" % _version("sklearn"), k=CLUSTERS,
                           seed=CLUSTER_SEED, terms="largest p·ln(p/p0) over stems in ≥ 5 % of the region's units, "
-                                                   "p0 = the share in the units of the region's main collection; label: "
+                                                   "p0 = the share expected from the region's mix of collections; label: "
                                                    "the first three, at most one of them a Sanskrit word")),
         chunking=dict(words=CHUNK_WORDS, hard=CHUNK_HARD),
     )

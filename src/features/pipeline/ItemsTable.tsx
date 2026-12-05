@@ -16,6 +16,7 @@ import {
 } from "@/lib/stage4";
 import { COLL_UNIT, Choice, KIND_LABEL, KIND_PART, SELECT, STATUS, StatusIcon, dateWords, monthWords, plural, stage3Route, statusSentence, useParams2, waitingOf } from "./parts";
 
+const NBSP = "\u00a0";   // a space that a flex item does not drop at its start
 const ROW_H = 58;
 type StatusFilter = "all" | "complete" | "partial" | "waiting" | "excluded";
 const STATUS_FILTERS: StatusFilter[] = ["complete", "partial", "waiting", "excluded"];
@@ -215,10 +216,10 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
                               {name}
                             </Link>
                             {/* the id gives way first: on a phone the parts and the size stay readable, and nothing runs past the row */}
-                            <span className="flex min-w-0 whitespace-pre text-xs text-faint">
+                            <span className="flex min-w-0 text-xs text-faint">
                               <span className="min-w-0 truncate font-mono">{id}</span>
-                              <span className="shrink-0 md:hidden"> · {c.exp[i] > 1 ? `${partsWords} ${KIND_PART[rows.kind][1]} · ` : ""}{c.found[i] ? s4Bytes(c.bytes[i]) : STATUS[status].short.toLowerCase()}</span>
-                              {flags.length > 0 && <span className="min-w-0 truncate text-muted"> · {flags.map((f) => FLAG_SHORT[f].toLowerCase()).join(", ")}</span>}
+                              <span className="shrink-0 md:hidden">{NBSP}· {c.exp[i] > 1 ? `${partsWords} ${KIND_PART[rows.kind][1]} · ` : ""}{c.found[i] ? s4Bytes(c.bytes[i]) : STATUS[status].short.toLowerCase()}</span>
+                              {flags.length > 0 && <span className="min-w-0 truncate text-muted">{NBSP}· {flags.map((f) => FLAG_SHORT[f].toLowerCase()).join(", ")}</span>}
                             </span>
                           </span>
                           {hasDate && <span role="cell" className="hidden truncate text-muted md:block">{dateWords(rows.date?.[i])}</span>}

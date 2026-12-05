@@ -22,9 +22,11 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 - **The data is complete and verified**: 32,705 stage 3 files unchanged; 50,933 stage 4 files byte-identical to the
   source; 31,095 of 32,705 texts (95.1 %) have their stage 4 file — every verse, talk and book chapter; 6,538 of
   6,582 letters (44 not yet extracted upstream); songs have no stage 4 upstream.
-- **What "partly verified" means:** every page loads without errors in an automatic test of all 75 addresses
-  (three themes, desktop and phone), and each builder clicked through its own pages — but no single test yet clicks
-  through every feature on the published site. That test is the first recommendation below.
+- **What "partly verified" means:** every page loads without errors in an automatic test of all 76 addresses
+  (three themes, desktop and phone), and since 23:31 a second suite **uses** the features the way a reader would:
+  48 click-through tests over 47 tracker rows (🧪 in the tracker), all passing, and part of every release from now on.
+  Still not covered by any automatic test: the 3D globe, constellation and concept galaxy (pictures), offline
+  reading, Safari/Firefox and real phones, and the site as a signed-in reader sees it on the live service.
 - **Finished since the first version of this report** (live in release 8): the reading pages (design review done:
   steadier fonts, about 1,090 more scripture references open the verse, print, phone targets) and **Themes over time**
   (`/knowledge/time`, new), with the Question atlas checked figure by figure against the data.
@@ -119,10 +121,9 @@ Each result is released and published as soon as it passes the release tests.
 
 ## 5. What can be done next (recommendations, in order)
 
-1. **A click-through test of every feature, inside every release.** Today the automatic test loads every page; a
-   second suite should *use* each feature (filters, keys, deep links, back and forward, bookmarks, highlights,
-   reading progress, the time lens, the drawer) and run before each publish. This is what turns most 🟡 into ✅,
-   and it catches regressions before the owner sees them. About half a day of work.
+1. ~~A click-through test of every feature, inside every release.~~ **Done 23:31**: 48 flows over 47 tracker rows,
+   all passing, a stage of every release (`scripts/qa/flows.mjs`; tracker 17.9). Next for it: flows for search by
+   meaning and the knowledge panel when they land, and a phone run in every release.
 2. **Finish what is in flight** (§4) and publish it.
 3. **Prove the lock with real people** (with the owner): approve a second reader; try an e-mail sign-in link; block
    and restore someone; open the site on a real iPhone and Android phone and in Safari and Firefox.

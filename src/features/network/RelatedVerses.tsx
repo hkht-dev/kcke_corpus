@@ -8,7 +8,9 @@ import { divisionKey, to, verseLabel } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { clip, toConstellation, useRelated, type RelatedRow } from "./lib";
 
-/** One related verse: label opens the drawer, the arrow opens the page, hover/focus lazily shows the translation. */
+/** One related verse: label opens the drawer, the arrow opens the page, hover or keyboard focus lazily shows the translation
+ *  (keyboard focus only: after a tap, focus comes back to the label when the drawer closes, and the preview would cover
+ *  the card below on a phone). */
 function RelatedCard({ row, top, index }: { row: RelatedRow; top: number; index: number }) {
   const [id, score, shared] = row;
   const [peek, setPeek] = useState(false);
@@ -34,7 +36,7 @@ function RelatedCard({ row, top, index }: { row: RelatedRow; top: number; index:
       </div>
       <div className="mt-1.5 text-xs tabular-nums text-muted">Together in {shared} places</div>
       {peek && (
-        <div className="pointer-events-none absolute inset-x-0 top-full z-20 mt-1 hidden rounded-xl border border-line bg-raised p-3 text-sm shadow-e3 group-focus-within:block group-hover:block">
+        <div className="pointer-events-none absolute inset-x-0 top-full z-20 mt-1 hidden rounded-xl border border-line bg-raised p-3 text-sm shadow-e3 group-hover:block group-has-[:focus-visible]:block">
           <div className="font-serif leading-snug text-ink">{tr ? clip(tr, 220) : ch.isError ? "Translation unavailable." : "Loading translation…"}</div>
         </div>
       )}
