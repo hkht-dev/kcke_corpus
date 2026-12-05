@@ -1,0 +1,3428 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_740614_RC1_PARIS_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "740614_RC1_PARIS_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "740614_RC1_PARIS.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_740614_RC1_PARIS_S01",
+    "lecture_id": "740614_RC1_PARIS",
+    "title": "Room Conversation with Professor Olivier Lacombe",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "740614_RC1_PARIS_S01",
+    "segment_index": 1,
+    "total_segments": 15,
+    "previous_segment_id": null,
+    "next_segment_id": "740614_RC1_PARIS_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 740614_RC1_PARIS_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 740614_RC1_PARIS_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English; brief untranscribed French exchange (Lacombe with Jyotirmayī); Sanskrit/Bengali proper names rendered in IAST within the English transcript.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience: Professor Olivier Lacombe, Bhagavān, Jyotirmayī, Satsvarūpa, devotees",
+    "section_type": "qa_segment",
+    "date": "1974-06-14",
+    "place": "Paris",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Room Conversations",
+    "source_path_or_reference": "740614_RC1_PARIS",
+    "canonical_source_reference": "Room Conversation with Professor Olivier Lacombe, Paris, June 14, 1974 — Segment S01",
+    "raw_text_ref": "740614_RC1_PARIS_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline manifest",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "740614_RC1_PARIS",
+    "lecture_title": "Room Conversation with Professor Olivier Lacombe",
+    "date_iso": "1974-06-14",
+    "location": "Paris",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "740614_RC1_PARIS_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Opening of a room conversation: publishing of the twelve-volume translation (Yale University advance order); Prabhupāda describes the ISKCON book format (verse, word-to-word, translation, purport) and his disciplic succession from Caitanya Mahāprabhu; discussion of his travel itinerary, Paris center, Deity installation, and forthcoming Ratha-yātrā festivals.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T001",
+        "speaker": "Bhagavān",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This book is being published in twelve volumes.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T002",
+        "speaker": "Professor Lacombe",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. It's [indistinct].",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T003",
+        "speaker": "Bhagavān",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yale University. I think you are familiar with Yale University in the United States. They have already placed advanced order for all these volumes.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T004",
+        "speaker": "Professor Lacombe",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "[French with Jyotirmayī]",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We are translating the Śrīmad-Bhāgavatam and other Vedic literature. You have seen the sample, original verse, word-to-word meaning, then translation, then giving a purport.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T006",
+        "speaker": "Professor Lacombe",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You wrote the commentary.",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T008",
+        "speaker": "Professor Lacombe",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What is the paramparā from Caitanya?",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "From Caitanya Mahāprabhu? Yes. The six Gosvāmīs = Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha. The six Gosvāmīs. Then from the Gosvāmīs there is Śrīnivāsācārya.",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T010",
+        "speaker": "Professor Lacombe",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīnivāsa.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīnivāsācārya. Then from him, I think, this Kṛṣṇadāsa Kavirāja Gosvāmī, and then Narottama dāsa Ṭhākura. Then Viśvanātha Cakravartī Ṭhākura, then Jagannātha dāsa Bābājī, then Bhaktivinoda Ṭhākura, then Gaura Kiśora dāsa Bābājī Mahārāja, then my Guru Mahārāja. Next we are. I am the tenth or eleventh, eleventh from Caitanya Mahāprabhu.",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T012",
+        "speaker": "Professor Lacombe",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And you have come to a round visit to the West now?",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I have come several times.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T015",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This time, yes, just to see my centers. I have got many...",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, this is the fourth visit.",
+        "source_text_reference": "S01 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T027",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Last year also I came. I installed the Deity.",
+        "source_text_reference": "S01 turn 27",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T029",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, I am coming from Vṛndāvana, of course, via Delhi. Then Rome, then Geneva, then Paris. Then I shall go to Frankfurt. And from there I shall go to Sydney, Australia.",
+        "source_text_reference": "S01 turn 29",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740614_RC1_PARIS_S01_T036",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "In Chicago also, Philadelphia, there will be Ratha-yātrā. This is the...",
+        "source_text_reference": "S01 turn 36",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "740614_RC1_PARIS_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "740614_RC1_PARIS_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Professor Olivier Lacombe — Segment 1",
+      "work_id": "740614_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "740614_RC1_PARIS",
+      "source_text_reference": "740614_RC1_PARIS_S01",
+      "canonical_source_reference": "Room Conversation, Paris, June 14, 1974 — Segment S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicitly provided by input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740614_RC1_PARIS_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — translation/book format",
+      "work_id": "740614_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "740614_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Room Conversation, Paris, June 14, 1974 — S01 turn 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740614_RC1_PARIS_S01_T008",
+      "node_type": "Question",
+      "label": "Lacombe question — paramparā from Caitanya",
+      "work_id": "740614_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "740614_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 8",
+      "canonical_source_reference": "Room Conversation, Paris, June 14, 1974 — S01 turn 8",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; clearly a question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740614_RC1_PARIS_S01_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — six Gosvāmīs and Śrīnivāsa",
+      "work_id": "740614_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "740614_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 9",
+      "canonical_source_reference": "Room Conversation, Paris, June 14, 1974 — S01 turn 9",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740614_RC1_PARIS_S01_T011",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — succession to Guru Mahārāja and his own place",
+      "work_id": "740614_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "740614_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 11",
+      "canonical_source_reference": "Room Conversation, Paris, June 14, 1974 — S01 turn 11",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740614_RC1_PARIS_S01_ANS_001_NODE",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer — the disciplic succession from Caitanya",
+      "work_id": "740614_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "740614_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turns 9 and 11",
+      "canonical_source_reference": "Room Conversation, Paris, June 14, 1974 — S01 turns 9, 11",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to audience question; touches guru-tattva/paramparā (sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740614_RC1_PARIS_S01_T027",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — Deity installation in Paris",
+      "work_id": "740614_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 27,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_node_id": "740614_RC1_PARIS_S01_SEG",
+      "source_text_reference": "S01 turn 27",
+      "canonical_source_reference": "Room Conversation, Paris, June 14, 1974 — S01 turn 27",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "740614_RC1_PARIS_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We are translating the Śrīmad-Bhāgavatam and other Vedic literature. You have seen the sample, original verse, word-to-word meaning, then translation, then giving a purport.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_ref": "740614_RC1_PARIS_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "We are translating the Śrīmad-Bhāgavatam and other Vedic literature... original verse, word-to-word meaning, then translation, then giving a purport.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "Prabhupāda describes the standard presentation format of his translations: original verse, word-for-word meaning, translation, and purport.",
+      "answers_questions": [
+        "What is the format of the ISKCON translations of Vedic literature?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Preaching and Mission Layer",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740614_RC1_PARIS_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "740614_RC1_PARIS_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated by Prabhupāda; descriptive factual statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740614_RC1_PARIS_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The six Gosvāmīs = Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha... Then from the Gosvāmīs there is Śrīnivāsācārya... Kṛṣṇadāsa Kavirāja Gosvāmī... Narottama dāsa Ṭhākura... Viśvanātha Cakravartī Ṭhākura... Jagannātha dāsa Bābājī... Bhaktivinoda Ṭhākura... Gaura Kiśora dāsa Bābājī Mahārāja... my Guru Mahārāja.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_ref": "740614_RC1_PARIS_S01_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "The disciplic succession (paramparā) from Caitanya Mahāprabhu: the six Gosvāmīs, Śrīnivāsācārya, Kṛṣṇadāsa Kavirāja Gosvāmī, Narottama dāsa Ṭhākura, Viśvanātha Cakravartī Ṭhākura, Jagannātha dāsa Bābājī, Bhaktivinoda Ṭhākura, Gaura Kiśora dāsa Bābājī Mahārāja, and Guru Mahārāja.",
+      "source_text_reference": "S01 turns 9, 11",
+      "summary": "Prabhupāda enumerates the Gauḍīya-Vaiṣṇava disciplic succession descending from Śrī Caitanya Mahāprabhu.",
+      "answers_questions": [
+        "What is the paramparā (disciplic succession) from Caitanya Mahāprabhu?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "740614_RC1_PARIS_S01_REL_002"
+      ],
+      "process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly enumerated by Prabhupāda; touches guru-tattva/paramparā so flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740614_RC1_PARIS_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Next we are. I am the tenth or eleventh, eleventh from Caitanya Mahāprabhu.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_ref": "740614_RC1_PARIS_S01_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "I am the tenth or eleventh, eleventh from Caitanya Mahāprabhu.",
+      "source_text_reference": "S01 turn 11",
+      "summary": "Prabhupāda states that he is the eleventh in disciplic succession from Śrī Caitanya Mahāprabhu.",
+      "answers_questions": [
+        "Where does Prabhupāda stand in the disciplic succession from Caitanya Mahāprabhu?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740614_RC1_PARIS_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "740614_RC1_PARIS_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated but Prabhupāda himself qualifies 'tenth or eleventh'; guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740614_RC1_PARIS_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Last year also I came. I installed the Deity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "parent_ref": "740614_RC1_PARIS_S01_T027",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Last year also I came. I installed the Deity.",
+      "source_text_reference": "S01 turn 27",
+      "summary": "Prabhupāda recalls that during his previous (fourth) visit he installed the Deity at the Paris center.",
+      "answers_questions": [
+        "What did Prabhupāda do on his earlier visit to the Paris center?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "740614_RC1_PARIS_S01_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Personal historical recollection; biographical context, no doctrinal weight.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "740614_RC1_PARIS_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paramparā",
+      "legacy_transliteration": null,
+      "base_form": "paramparā",
+      "english_gloss": "disciplic succession; unbroken chain of spiritual masters",
+      "grammar_note": null,
+      "source_text_reference": "S01 turns 8, 9, 11",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DisciplicSuccession"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly and glossed by context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "740614_RC1_PARIS_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gosvāmī",
+      "legacy_transliteration": null,
+      "base_form": "gosvāmī",
+      "english_gloss": "master of the senses; title of the renounced ācāryas of Vṛndāvana",
+      "grammar_note": "plural 'six Gosvāmīs'",
+      "source_text_reference": "S01 turn 9",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SixGosvamis"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Title spoken explicitly in the enumeration.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_DisciplicSuccession",
+      "label": "Disciplic Succession (paramparā)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "paramparā",
+        "disciplic succession",
+        "Gauḍīya-Vaiṣṇava succession"
+      ],
+      "sanskrit_labels": [
+        "paramparā"
+      ],
+      "description": "The unbroken chain of spiritual masters through which Vedic knowledge and bhakti are transmitted; here, the Gauḍīya line descending from Śrī Caitanya Mahāprabhu.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 8, 9, 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "740614_RC1_PARIS_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Parampara",
+        "Concept_GaudiyaParampara",
+        "Concept_BrahmaMadhvaGaudiyaSampradaya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Core concept of the segment; guru-tattva/epistemology sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SixGosvamis",
+      "label": "The Six Gosvāmīs of Vṛndāvana",
+      "type": "domain_concept",
+      "aliases": [
+        "six Gosvāmīs",
+        "ṣaḍ-gosvāmī"
+      ],
+      "sanskrit_labels": [
+        "gosvāmī"
+      ],
+      "description": "The collective of six renounced ācāryas empowered by Śrī Caitanya Mahāprabhu who form the first link of the succession after Him: Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "740614_RC1_PARIS_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SadGosvami"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Members explicitly enumerated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_CaitanyaMahaprabhu",
+      "label": "Śrī Caitanya Mahāprabhu",
+      "type": "person",
+      "aliases": [
+        "Caitanya Mahāprabhu",
+        "Lord Caitanya"
+      ],
+      "sanskrit_labels": [
+        "Śrī Caitanya Mahāprabhu"
+      ],
+      "description": "The source of the Gauḍīya-Vaiṣṇava disciplic succession named in this segment; counted as the origin from whom the paramparā is reckoned.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 8, 9, 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly; Caitanya-tattva (avatāra) is very sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_RupaGosvami",
+      "label": "Rūpa Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Śrīla Rūpa Gosvāmī"
+      ],
+      "sanskrit_labels": [
+        "Rūpa Gosvāmī"
+      ],
+      "description": "One of the six Gosvāmīs named in the succession.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_SanatanaGosvami",
+      "label": "Sanātana Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Śrīla Sanātana Gosvāmī"
+      ],
+      "sanskrit_labels": [
+        "Sanātana Gosvāmī"
+      ],
+      "description": "One of the six Gosvāmīs named in the succession.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_RaghunathaBhattaGosvami",
+      "label": "Bhaṭṭa Raghunātha (Raghunātha Bhaṭṭa Gosvāmī)",
+      "type": "person",
+      "aliases": [
+        "Bhaṭṭa Raghunātha",
+        "Raghunātha Bhaṭṭa Gosvāmī"
+      ],
+      "sanskrit_labels": [
+        "Raghunātha Bhaṭṭa Gosvāmī"
+      ],
+      "description": "One of the six Gosvāmīs named in the succession.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_JivaGosvami",
+      "label": "Śrī Jīva Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Jīva Gosvāmī",
+        "Śrī Jīva"
+      ],
+      "sanskrit_labels": [
+        "Jīva Gosvāmī"
+      ],
+      "description": "One of the six Gosvāmīs named in the succession.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_GopalaBhattaGosvami",
+      "label": "Gopāla Bhaṭṭa Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Gopāla Bhaṭṭa"
+      ],
+      "sanskrit_labels": [
+        "Gopāla Bhaṭṭa Gosvāmī"
+      ],
+      "description": "One of the six Gosvāmīs named in the succession.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_RaghunathaDasaGosvami",
+      "label": "Dāsa Raghunātha (Raghunātha dāsa Gosvāmī)",
+      "type": "person",
+      "aliases": [
+        "Dāsa Raghunātha",
+        "Raghunātha dāsa Gosvāmī"
+      ],
+      "sanskrit_labels": [
+        "Raghunātha dāsa Gosvāmī"
+      ],
+      "description": "One of the six Gosvāmīs named in the succession.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Srinivasacarya",
+      "label": "Śrīnivāsācārya",
+      "type": "person",
+      "aliases": [
+        "Śrīnivāsa",
+        "Śrīnivāsa Ācārya"
+      ],
+      "sanskrit_labels": [
+        "Śrīnivāsācārya"
+      ],
+      "description": "Ācārya in the succession immediately after the Gosvāmīs.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 9, 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_KrsnadasaKavirajaGosvami",
+      "label": "Kṛṣṇadāsa Kavirāja Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Kṛṣṇadāsa Kavirāja"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇadāsa Kavirāja Gosvāmī"
+      ],
+      "description": "Ācārya in the succession, author of Caitanya-caritāmṛta, named after Śrīnivāsācārya.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_NarottamaDasaThakura",
+      "label": "Narottama dāsa Ṭhākura",
+      "type": "person",
+      "aliases": [
+        "Narottama dāsa"
+      ],
+      "sanskrit_labels": [
+        "Narottama dāsa Ṭhākura"
+      ],
+      "description": "Ācārya in the succession named after Kṛṣṇadāsa Kavirāja Gosvāmī.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_VisvanathaCakravartiThakura",
+      "label": "Viśvanātha Cakravartī Ṭhākura",
+      "type": "person",
+      "aliases": [
+        "Viśvanātha Cakravartī"
+      ],
+      "sanskrit_labels": [
+        "Viśvanātha Cakravartī Ṭhākura"
+      ],
+      "description": "Ācārya in the succession named after Narottama dāsa Ṭhākura.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_JagannathaDasaBabaji",
+      "label": "Jagannātha dāsa Bābājī",
+      "type": "person",
+      "aliases": [
+        "Jagannātha dāsa Bābājī Mahārāja"
+      ],
+      "sanskrit_labels": [
+        "Jagannātha dāsa Bābājī"
+      ],
+      "description": "Ācārya in the succession named after Viśvanātha Cakravartī Ṭhākura.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_BhaktivinodaThakura",
+      "label": "Bhaktivinoda Ṭhākura",
+      "type": "person",
+      "aliases": [
+        "Bhaktivinoda"
+      ],
+      "sanskrit_labels": [
+        "Bhaktivinoda Ṭhākura"
+      ],
+      "description": "Ācārya in the succession named after Jagannātha dāsa Bābājī.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_GauraKisoraDasaBabaji",
+      "label": "Gaura Kiśora dāsa Bābājī Mahārāja",
+      "type": "person",
+      "aliases": [
+        "Gaura Kiśora dāsa Bābājī"
+      ],
+      "sanskrit_labels": [
+        "Gaura Kiśora dāsa Bābājī Mahārāja"
+      ],
+      "description": "Ācārya in the succession named after Bhaktivinoda Ṭhākura; the spiritual master of Prabhupāda's Guru Mahārāja.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly in enumeration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_BhaktisiddhantaSarasvati",
+      "label": "Bhaktisiddhānta Sarasvatī Ṭhākura (Prabhupāda's Guru Mahārāja)",
+      "type": "person",
+      "aliases": [
+        "Guru Mahārāja",
+        "Bhaktisiddhānta Sarasvatī"
+      ],
+      "sanskrit_labels": [
+        "Bhaktisiddhānta Sarasvatī Ṭhākura"
+      ],
+      "description": "Prabhupāda's own spiritual master, named as the link immediately preceding Prabhupāda in the succession. Identified by context as Bhaktisiddhānta Sarasvatī (confirmed in later segment S02).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named only as 'my Guru Mahārāja' in this segment; full name resolved via context (S02).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_SrilaPrabhupada",
+      "label": "Śrīla Prabhupāda (A. C. Bhaktivedanta Swami)",
+      "type": "person",
+      "aliases": [
+        "Prabhupāda",
+        "Bhaktivedanta Swami"
+      ],
+      "sanskrit_labels": [],
+      "description": "The primary speaker, who places himself as the eleventh link in the succession from Caitanya Mahāprabhu.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "740614_RC1_PARIS_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Self-identified speaker; guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SrimadBhagavatam",
+      "label": "Śrīmad-Bhāgavatam",
+      "type": "domain_concept",
+      "aliases": [
+        "Bhāgavatam",
+        "Śrīmad Bhāgavatam"
+      ],
+      "sanskrit_labels": [
+        "Śrīmad-Bhāgavatam"
+      ],
+      "description": "The Vedic scripture being translated by Prabhupāda in the described multi-volume edition; referenced (not quoted) in this segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhagavatam",
+        "Work_SrimadBhagavatam"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as the work being translated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BookPresentationFormat",
+      "label": "ISKCON Book Presentation Format (verse–word-meaning–translation–purport)",
+      "type": "domain_concept",
+      "aliases": [
+        "verse, synonyms, translation, purport format"
+      ],
+      "sanskrit_labels": [],
+      "description": "The standard four-layer presentation of Prabhupāda's translations: original verse, word-to-word meaning (synonyms), translation, and purport (commentary).",
+      "canonical_definition": "Each text is presented with the original verse, then word-to-word meaning, then translation, then a purport.",
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "740614_RC1_PARIS_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Philology and Sanskrit Semantics",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Format described explicitly and clearly by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "740614_RC1_PARIS_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We are translating the Śrīmad-Bhāgavatam and other Vedic literature... original verse, word-to-word meaning, then translation, then giving a purport.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "claim_text": "Prabhupāda's translations of the Śrīmad-Bhāgavatam and other Vedic literature are presented in four layers: the original verse, word-to-word meaning, translation, and purport.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "740614_RC1_PARIS_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated by the speaker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740614_RC1_PARIS_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The six Gosvāmīs = Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha... Śrīnivāsācārya... Kṛṣṇadāsa Kavirāja Gosvāmī... Narottama dāsa Ṭhākura... Viśvanātha Cakravartī Ṭhākura... Jagannātha dāsa Bābājī... Bhaktivinoda Ṭhākura... Gaura Kiśora dāsa Bābājī Mahārāja... my Guru Mahārāja.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "claim_text": "The disciplic succession (paramparā) from Śrī Caitanya Mahāprabhu passes through the six Gosvāmīs (Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha), then Śrīnivāsācārya, Kṛṣṇadāsa Kavirāja Gosvāmī, Narottama dāsa Ṭhākura, Viśvanātha Cakravartī Ṭhākura, Jagannātha dāsa Bābājī, Bhaktivinoda Ṭhākura, Gaura Kiśora dāsa Bābājī Mahārāja, and Prabhupāda's Guru Mahārāja.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turns 9, 11",
+      "basis_chunk_ids": [
+        "740614_RC1_PARIS_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly enumerated; guru-tattva/paramparā sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740614_RC1_PARIS_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Next we are. I am the tenth or eleventh, eleventh from Caitanya Mahāprabhu.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "claim_text": "Prabhupāda identifies himself as the eleventh link in the disciplic succession from Śrī Caitanya Mahāprabhu.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 11",
+      "basis_chunk_ids": [
+        "740614_RC1_PARIS_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated with the speaker's own hedge ('tenth or eleventh'); guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "740614_RC1_PARIS_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740614_RC1_PARIS_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct speaker-to-claim relationship.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "740614_RC1_PARIS_S01_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740614_RC1_PARIS_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 9, 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker-to-claim; paramparā sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Claim spans turns 9 and 11 (contiguous Prabhupāda thread interrupted only by Lacombe's one-word 'Śrīnivāsa').",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "740614_RC1_PARIS_S01_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740614_RC1_PARIS_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct speaker-to-claim; self-placement in succession.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "740614_RC1_PARIS_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "740614_RC1_PARIS_S01_T009",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment relationship.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "740614_RC1_PARIS_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "740614_RC1_PARIS_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 8, 9, 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Question and answer both in target segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Concept_SixGosvamis",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The six Gosvāmīs are stated as the first link of the succession.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_RupaGosvami",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SixGosvamis",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the six Gosvāmīs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_SanatanaGosvami",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SixGosvamis",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the six Gosvāmīs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_RaghunathaBhattaGosvami",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SixGosvamis",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the six Gosvāmīs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_JivaGosvami",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SixGosvamis",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the six Gosvāmīs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_GopalaBhattaGosvami",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SixGosvamis",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the six Gosvāmīs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_RaghunathaDasaGosvami",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SixGosvamis",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Enumerated member of the six Gosvāmīs.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_Srinivasacarya",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 9, 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named member of the succession.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_KrsnadasaKavirajaGosvami",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named member of the succession.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_NarottamaDasaThakura",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named member of the succession.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_VisvanathaCakravartiThakura",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named member of the succession.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_JagannathaDasaBabaji",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named member of the succession.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_BhaktivinodaThakura",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named member of the succession.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_GauraKisoraDasaBabaji",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named member of the succession.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_BhaktisiddhantaSarasvati",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referred to as 'my Guru Mahārāja'; member of the succession preceding Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_DisciplicSuccession",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda places himself as the eleventh link.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Concept_DisciplicSuccession",
+      "source_node_type": "Concept",
+      "relationship_type": "DESCENDS_FROM",
+      "target_node_id": "Person_CaitanyaMahaprabhu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 8, 9, 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The paramparā is explicitly reckoned from Caitanya Mahāprabhu.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740614_RC1_PARIS_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "source_node_id": "Concept_SrimadBhagavatam",
+      "source_node_type": "Concept",
+      "relationship_type": "HAS_PRESENTATION_FORMAT",
+      "target_node_id": "Concept_BookPresentationFormat",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740614_RC1_PARIS_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The described four-layer format is stated of the Bhāgavatam translation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Relationship verb HAS_PRESENTATION_FORMAT is non-standard; see validation_warnings.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "740614_RC1_PARIS_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Room Conversation, Paris, June 14, 1974 — S01 turn 5",
+      "raw_text_pointer": "740614_RC1_PARIS_S01_T005",
+      "short_evidence_phrase": "original verse, word-to-word meaning, then translation, then giving a purport",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim descriptive statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740614_RC1_PARIS_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 9, 11",
+      "canonical_source_reference": "Room Conversation, Paris, June 14, 1974 — S01 turns 9, 11",
+      "raw_text_pointer": "740614_RC1_PARIS_S01_T009 + 740614_RC1_PARIS_S01_T011",
+      "short_evidence_phrase": "The six Gosvāmīs... Śrīnivāsācārya... then my Guru Mahārāja",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim enumeration of the succession across two contiguous Prabhupāda turns.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740614_RC1_PARIS_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 11",
+      "canonical_source_reference": "Room Conversation, Paris, June 14, 1974 — S01 turn 11",
+      "raw_text_pointer": "740614_RC1_PARIS_S01_T011",
+      "short_evidence_phrase": "I am the tenth or eleventh, eleventh from Caitanya Mahāprabhu",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim self-placement with the speaker's own hedge.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "740614_RC1_PARIS_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Gauḍīya disciplic succession from Caitanya Mahāprabhu to Prabhupāda",
+      "process_type": "other",
+      "source_text_reference": "S01 turns 9, 11",
+      "central_claim_id": "740614_RC1_PARIS_S01_CL_002",
+      "related_concept_ids": [
+        "Concept_DisciplicSuccession",
+        "Person_CaitanyaMahaprabhu",
+        "Concept_SixGosvamis",
+        "Person_Srinivasacarya",
+        "Person_KrsnadasaKavirajaGosvami",
+        "Person_NarottamaDasaThakura",
+        "Person_VisvanathaCakravartiThakura",
+        "Person_JagannathaDasaBabaji",
+        "Person_BhaktivinodaThakura",
+        "Person_GauraKisoraDasaBabaji",
+        "Person_BhaktisiddhantaSarasvati",
+        "Person_SrilaPrabhupada"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "History / Sacred History",
+        "Genealogy and Dynasties"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_001",
+          "step_label": "Caitanya Mahāprabhu",
+          "step_description": "The succession is reckoned from Śrī Caitanya Mahāprabhu.",
+          "source_text_reference": "S01 turns 9, 11",
+          "related_concept_ids": [
+            "Person_CaitanyaMahaprabhu"
+          ],
+          "leads_to_step_id": "740614_RC1_PARIS_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_002",
+          "step_label": "the six Gosvāmīs",
+          "step_description": "From Caitanya Mahāprabhu to the six Gosvāmīs (Rūpa, Sanātana, Bhaṭṭa Raghunātha, Śrī Jīva, Gopāla Bhaṭṭa, Dāsa Raghunātha).",
+          "source_text_reference": "S01 turn 9",
+          "related_concept_ids": [
+            "Concept_SixGosvamis"
+          ],
+          "leads_to_step_id": "740614_RC1_PARIS_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_003",
+          "step_label": "Śrīnivāsācārya",
+          "step_description": "From the Gosvāmīs to Śrīnivāsācārya.",
+          "source_text_reference": "S01 turns 9, 11",
+          "related_concept_ids": [
+            "Person_Srinivasacarya"
+          ],
+          "leads_to_step_id": "740614_RC1_PARIS_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_004",
+          "step_label": "Kṛṣṇadāsa Kavirāja Gosvāmī",
+          "step_description": "From Śrīnivāsācārya to Kṛṣṇadāsa Kavirāja Gosvāmī.",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Person_KrsnadasaKavirajaGosvami"
+          ],
+          "leads_to_step_id": "740614_RC1_PARIS_S01_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_005",
+          "step_label": "Narottama dāsa Ṭhākura",
+          "step_description": "Then Narottama dāsa Ṭhākura.",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Person_NarottamaDasaThakura"
+          ],
+          "leads_to_step_id": "740614_RC1_PARIS_S01_PC_001_STEP_006"
+        },
+        {
+          "step_number": 6,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_006",
+          "step_label": "Viśvanātha Cakravartī Ṭhākura",
+          "step_description": "Then Viśvanātha Cakravartī Ṭhākura.",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Person_VisvanathaCakravartiThakura"
+          ],
+          "leads_to_step_id": "740614_RC1_PARIS_S01_PC_001_STEP_007"
+        },
+        {
+          "step_number": 7,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_007",
+          "step_label": "Jagannātha dāsa Bābājī",
+          "step_description": "Then Jagannātha dāsa Bābājī.",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Person_JagannathaDasaBabaji"
+          ],
+          "leads_to_step_id": "740614_RC1_PARIS_S01_PC_001_STEP_008"
+        },
+        {
+          "step_number": 8,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_008",
+          "step_label": "Bhaktivinoda Ṭhākura",
+          "step_description": "Then Bhaktivinoda Ṭhākura.",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Person_BhaktivinodaThakura"
+          ],
+          "leads_to_step_id": "740614_RC1_PARIS_S01_PC_001_STEP_009"
+        },
+        {
+          "step_number": 9,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_009",
+          "step_label": "Gaura Kiśora dāsa Bābājī Mahārāja",
+          "step_description": "Then Gaura Kiśora dāsa Bābājī Mahārāja.",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Person_GauraKisoraDasaBabaji"
+          ],
+          "leads_to_step_id": "740614_RC1_PARIS_S01_PC_001_STEP_010"
+        },
+        {
+          "step_number": 10,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_010",
+          "step_label": "Guru Mahārāja",
+          "step_description": "Then Prabhupāda's Guru Mahārāja (Bhaktisiddhānta Sarasvatī Ṭhākura).",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Person_BhaktisiddhantaSarasvati"
+          ],
+          "leads_to_step_id": "740614_RC1_PARIS_S01_PC_001_STEP_011"
+        },
+        {
+          "step_number": 11,
+          "step_id": "740614_RC1_PARIS_S01_PC_001_STEP_011",
+          "step_label": "Prabhupāda (eleventh from Caitanya)",
+          "step_description": "Then Prabhupāda himself, the eleventh from Caitanya Mahāprabhu.",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Person_SrilaPrabhupada"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Ordered succession explicitly enumerated; guru-tattva sensitivity; 'tenth or eleventh' hedge on final step.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [],
+  "stories_or_events": [
+    {
+      "story_id": "740614_RC1_PARIS_S01_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "biography_memory",
+      "title_or_short_label": "Prabhupāda installed the Deity at the Paris center on his previous visit",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Recounting his visits to the Paris center (this being the fourth), Prabhupāda notes that on his previous visit (last year) he installed the Deity.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda"
+      ],
+      "places": [
+        "Paris"
+      ],
+      "time_context": "Previous year (circa 1973)",
+      "source_text_reference": "S01 turn 27",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [],
+      "related_concept_ids": [
+        "Person_SrilaPrabhupada"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "740614_RC1_PARIS_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Clear biographical recollection; contextual value only.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Biographical/historical detail; not tied to a doctrinal claim.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Epistemology",
+    "History / Sacred History",
+    "Genealogy and Dynasties",
+    "Hermeneutics and Interpretation",
+    "Preaching and Mission Layer",
+    "Philology and Sanskrit Semantics"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "guru_tattva_parampara",
+      "description": "The disciplic-succession enumeration touches guru-tattva; flagged for senior review per universal doctrinal rule.",
+      "applies_to_node_ids": [
+        "740614_RC1_PARIS_S01_CL_002",
+        "740614_RC1_PARIS_S01_CL_003",
+        "Concept_DisciplicSuccession",
+        "Person_CaitanyaMahaprabhu",
+        "Person_BhaktisiddhantaSarasvati"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture, song, or ācārya work is quoted, recited, or paraphrased in this target segment; the Śrīmad-Bhāgavatam is named/referenced but not quoted, so it is modeled as a concept (work) rather than a citation occurrence.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (comparison used to explain a principle) appears in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No view is presented and refuted in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "instructions",
+      "layer_or_field": "instructions",
+      "description": "This opening segment is largely logistical/biographical with one descriptive teaching (book format) and a succession enumeration; no prescriptive instruction or practical conclusion is given.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied in the input manifest; timestamp_status set to PENDING_ALIGNMENT, stable segment/turn ids preserved for later alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets were not provided in the input; segment and turn ids used as stable anchors.",
+      "impact": "low",
+      "action_required": "backfill_offsets_if_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns carried authority_code P0B for Prabhupāda turns, but the RC (room-conversation) manifest and the lecture-metadata authority_profile classify this unit as P0C (SRILA_PRABHUPADA_CONVERSATIONAL weight, can_define_siddhanta=false). Per the mandatory 'Authority is INHERITED' rule for RC*/MW/IV units, all Prabhupāda nodes are emitted as P0C, not P0B. No content was altered.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Disciplic succession / guru-tattva and Caitanya-tattva (avatāra) are present; related claims, concepts, process chain, and relationships flagged senior_review_required=true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship REL_023 uses HAS_PRESENTATION_FORMAT, which is outside the registered relationship vocabulary; retained for the editorial-format link and proposed in emergent_discoveries. Also DESCENDS_FROM (REL_022) is a lineage verb proposed for the registry.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes, analogies, refuted_views, and instructions are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "EMPTY_WITH_REASON",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 8,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 8,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority normalized P0B→P0C per RC manifest inheritance rule; guru-tattva content flagged for senior review; one non-standard relationship verb."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "740614_RC1_PARIS_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740614_RC1_PARIS_S01_T008",
+      "question_text_or_pointer": "What is the paramparā from Caitanya?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "740614_RC1_PARIS_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 8",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear, explicit audience question with in-segment answer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "740614_RC1_PARIS_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740614_RC1_PARIS_S01"
+      ],
+      "answered_by_turn_id": "740614_RC1_PARIS_S01_T009",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "740614_RC1_PARIS_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "740614_RC1_PARIS_S01_CL_002",
+        "740614_RC1_PARIS_S01_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turns 9, 11",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer spanning turns 9 and 11; guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "740614_RC1_PARIS_S01_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_DisciplicSuccession",
+      "to_segment_id": "740614_RC1_PARIS_S02",
+      "to_reference_hint": "In S02 Prabhupāda continues the paramparā topic, identifying his Guru Mahārāja as Bhaktisiddhānta Sarasvatī and tracing the Brahma-Madhva line (Vyāsadeva → Madhvācārya → Mādhavendra Purī → Īśvara Purī → Caitanya).",
+      "evidence_span_or_pointer": "S01 turn 11: 'then my Guru Mahārāja. Next we are. I am the tenth or eleventh...'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The succession topic explicitly continues into S02 (read-only context used only to detect the link).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "740614_RC1_PARIS_S01_XSL_002",
+      "link_type": "refers_forward_to",
+      "from_node_id": "Person_BhaktisiddhantaSarasvati",
+      "to_segment_id": "740614_RC1_PARIS_S02",
+      "to_reference_hint": "S02 names Prabhupāda's Guru Mahārāja ('Bhaktisiddhānta Saras...') and shows his photograph, confirming identity only implied in S01.",
+      "evidence_span_or_pointer": "S01 turn 11: 'then my Guru Mahārāja.'",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Identity of 'Guru Mahārāja' is resolved by later segment; emitted as link candidate, not an in-segment node from context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Two candidate lineage/editorial relationship verbs (DESCENDS_FROM, HAS_PRESENTATION_FORMAT) are not in the registered vocabulary; no new domains, node subtypes, or chunk/claim types were required.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "DESCENDS_FROM",
+        "description": "A disciplic succession (or a successor in it) descends from an originating ācārya/person.",
+        "direction_rule": "succession_or_successor -> originating_person",
+        "closest_existing_relationship_type": "SUBORDINATE_TO",
+        "reason_for_addition": "Lineage descent is directional and temporal in a way SUBORDINATE_TO and PART_OF do not capture; paramparā graphs need an explicit descent edge.",
+        "example_edges_in_this_target_segment": [
+          "Concept_DisciplicSuccession DESCENDS_FROM Person_CaitanyaMahaprabhu"
+        ],
+        "source_text_reference": "S01 turns 8, 9, 11",
+        "evidence_span_or_pointer": "'What is the paramparā from Caitanya?' ... 'From Caitanya Mahāprabhu? Yes. The six Gosvāmīs...'",
+        "confidence_score_percent": 75,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      },
+      {
+        "proposed_relationship_type": "HAS_PRESENTATION_FORMAT",
+        "description": "A scripture/work is presented editorially using a defined multi-layer format.",
+        "direction_rule": "work -> presentation_format_concept",
+        "closest_existing_relationship_type": "IS_DEFINED_BY",
+        "reason_for_addition": "The editorial relationship between a translated work and its verse/word-meaning/translation/purport format is not a definitional or part-of relation; a dedicated edge would aid study-material and provenance queries.",
+        "example_edges_in_this_target_segment": [
+          "Concept_SrimadBhagavatam HAS_PRESENTATION_FORMAT Concept_BookPresentationFormat"
+        ],
+        "source_text_reference": "S01 turn 5",
+        "evidence_span_or_pointer": "'original verse, word-to-word meaning, then translation, then giving a purport'",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "740614_RC1_PARIS_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped node ids use the 740614_RC1_PARIS_S01_ prefix. Canonical concept/person ids (Concept_*, Person_*) intentionally use stable global registry ids per P0.5, with merge_candidate registry action, so they are not segment-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "740614_RC1_PARIS_S01_REL_022",
+      "740614_RC1_PARIS_S01_REL_023"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "No risky-siddhanta phrases detected. Guru-tattva/paramparā content is factual-historical but flagged for senior review per universal doctrinal rule."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Senior review of the paramparā enumeration and Prabhupāda's self-placement ('eleventh from Caitanya') is required.",
+      "Review the two non-standard relationship verbs (DESCENDS_FROM, HAS_PRESENTATION_FORMAT) for registry inclusion or remapping."
+    ],
+    "minor_improvements": [
+      "Backfill timestamps and character offsets when alignment data is available.",
+      "Confirm the identity of 'Guru Mahārāja' as Bhaktisiddhānta Sarasvatī against the cross-segment link to S02 before canonical promotion."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

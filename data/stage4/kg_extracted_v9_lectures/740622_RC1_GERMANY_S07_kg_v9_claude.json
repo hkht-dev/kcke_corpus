@@ -1,0 +1,3930 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "740622_RC1_GERMANY_S07",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "740622_RC1_GERMANY_S07",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "740622_RC1_GERMANY.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_740622_RC1_GERMANY_S07",
+    "lecture_id": "740622_RC1_GERMANY",
+    "title": "Room Conversation with Benedictine Monk Pater Emmanuel",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "740622_RC1_GERMANY_S07",
+    "segment_index": 7,
+    "total_segments": 8,
+    "previous_segment_id": "740622_RC1_GERMANY_S06",
+    "next_segment_id": "740622_RC1_GERMANY_S08",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 740622_RC1_GERMANY_S07>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 740622_RC1_GERMANY_S07>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with a Benedictine (Roman Catholic) monk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English; some audience turns were in German and are rendered by a translating devotee. A Sanskrit verse (ŚU 6.23) is quoted in IAST with an English rendering.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience: Pater Emmanuel, Haṁsadūta, Umāpati, German guest, German devotee (translator)",
+    "section_type": "qa_segment",
+    "date": "1974-06-22",
+    "place": "Germany",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "740622_RC1_GERMANY / segment S07",
+    "canonical_source_reference": "Room Conversation with Pater Emmanuel, Germany, June 22, 1974, segment S07",
+    "raw_text_ref": "740622_RC1_GERMANY_S07 target segment",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "740622_RC1_GERMANY",
+    "lecture_title": "Room Conversation with Benedictine Monk Pater Emmanuel",
+    "date_iso": "1974-06-22",
+    "location": "Germany",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "740622_RC1_GERMANY_S07",
+    "segment_index": 7,
+    "boundary_type": "speaker_turn_block",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Pater Emmanuel: No. ... [through] ... 'Anyone who has got unflinching faith in God and His representative, the spiritual master, to him only, the purport of the scriptures become revealed.' (pointer to target segment)",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T001",
+        "speaker": "Pater Emmanuel",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No.",
+        "source_text_reference": "S07 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then we should be allowed. Instead of keeping the churches locked up...",
+        "source_text_reference": "S07 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T003",
+        "speaker": "Pater Emmanuel",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "On my part, but I...",
+        "source_text_reference": "S07 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no, we are talking with you... (churches locked up, purchased churches revived; London; Los Angeles; Boston priest's leaflet; 'Why the Americans and the Germans are taking to this path?')",
+        "source_text_reference": "S07 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T005",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"How come it has expanded so quickly?\"",
+        "source_text_reference": "S07 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T006",
+        "speaker": "Pater Emmanuel",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What was your answer to this?",
+        "source_text_reference": "S07 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Answer? What the answer?",
+        "source_text_reference": "S07 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T008",
+        "speaker": "Umāpati",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Prabhupāda didn't understand, accepting him in German.",
+        "source_text_reference": "S07 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no. The answer I gave, you do not remember?",
+        "source_text_reference": "S07 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T010",
+        "speaker": "Umāpati",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"Because they are intelligent.\"",
+        "source_text_reference": "S07 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Any intelligent man will understand what is religion, what is God, in five minutes. It doesn't require even five hours. In five minutes.",
+        "source_text_reference": "S07 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T012",
+        "speaker": "Pater Emmanuel",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, I understand.",
+        "source_text_reference": "S07 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But we do not want to understand. That is the difficulty. Yes?",
+        "source_text_reference": "S07 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T014",
+        "speaker": "German guest",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "de",
+        "turn_script": "Latin",
+        "text_or_pointer": "[German]",
+        "source_text_reference": "S07 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T015",
+        "speaker": "German devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He believes that to understand God is not a question of intelligence, but it is a question of humility.",
+        "source_text_reference": "S07 turn 15 (translating German guest)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. \"The humble and meek shall go to the kingdom of God.\" Is it not? It is Bible statement?",
+        "source_text_reference": "S07 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T017",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"The humble and meek shall inherit the earth.\"",
+        "source_text_reference": "S07 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740622_RC1_GERMANY_S07_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So nowadays the rascal philosophy has spread that everyone is God... they are being educated how to become humble and meek... offering obeisances... Even on the road if they see me, they immediately fall down flat... yasya deve parā bhaktir... [ŚU 6.23] ...the purport of the scriptures become revealed.",
+        "source_text_reference": "S07 turn 18",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "740622_RC1_GERMANY_S07",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "740622_RC1_GERMANY_S07_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Germany, segment S07",
+      "work_id": "740622_RC1_GERMANY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "parent_node_id": "740622_RC1_GERMANY",
+      "source_text_reference": "S07 whole segment",
+      "canonical_source_reference": "Room Conversation, Germany, 1974-06-22, S07",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries directly given in the input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740622_RC1_GERMANY_S07_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T004 (churches / revival)",
+      "work_id": "740622_RC1_GERMANY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "parent_node_id": "740622_RC1_GERMANY_S07_SEG",
+      "source_text_reference": "S07 turn 4",
+      "canonical_source_reference": "Room Conversation, Germany, 1974-06-22, S07 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker-marked Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740622_RC1_GERMANY_S07_T018",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T018 (humility / ŚU 6.23)",
+      "work_id": "740622_RC1_GERMANY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 18,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "parent_node_id": "740622_RC1_GERMANY_S07_SEG",
+      "source_text_reference": "S07 turn 18",
+      "canonical_source_reference": "Room Conversation, Germany, 1974-06-22, S07 T018",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker-marked Prabhupāda turn; touches guru-tattva and Māyāvāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "740622_RC1_GERMANY_S07_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Instead of keeping the churches locked up, why not give it us? We shall chant twenty-four hours... Many places we have purchased churches... the church was practically locked up. Nobody was going... In Los Angeles we purchased one church... Now you go to the same church, and the same men, they are coming by thousands.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "parent_ref": "740622_RC1_GERMANY_S07_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Empty, locked-up churches should be used for chanting the holy name; such churches became empty because people stopped coming, yet where the Kṛṣṇa consciousness movement takes over a church, people come again by the thousands.",
+      "source_text_reference": "S07 turn 4",
+      "summary": "Locked/empty churches should be given for chanting; the movement revives abandoned churches.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_001"
+      ],
+      "relationship_ids": [
+        "740622_RC1_GERMANY_S07_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "740622_RC1_GERMANY_S07_INS_001"
+      ],
+      "story_or_event_ids": [
+        "740622_RC1_GERMANY_S07_ST_001",
+        "740622_RC1_GERMANY_S07_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational application; narrative example rather than doctrinal definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740622_RC1_GERMANY_S07_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Any intelligent man will understand what is religion, what is God, in five minutes... But we do not want to understand. That is the difficulty.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "parent_ref": "740622_RC1_GERMANY_S07_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "An intelligent person can understand what religion and God are very quickly; the real obstacle is not lack of intelligence but unwillingness to understand.",
+      "source_text_reference": "S07 turns 11 and 13",
+      "summary": "Intelligence allows quick understanding of God; difficulty is unwillingness.",
+      "answers_questions": [
+        "740622_RC1_GERMANY_S07_Q_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_002",
+        "740622_RC1_GERMANY_S07_CL_003"
+      ],
+      "relationship_ids": [
+        "740622_RC1_GERMANY_S07_REL_004",
+        "740622_RC1_GERMANY_S07_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear conversational statement answering an audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740622_RC1_GERMANY_S07_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "\"The humble and meek shall go to the kingdom of God.\" Is it not? It is Bible statement?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "parent_ref": "740622_RC1_GERMANY_S07_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Prabhupāda affirms (citing the Bible) that the humble and meek attain the kingdom of God, i.e. humility is the qualification for understanding/approaching God.",
+      "source_text_reference": "S07 turn 16 (with Haṁsadūta's correction in turn 17)",
+      "summary": "Bible citation: humility/meekness qualifies one for the kingdom of God.",
+      "answers_questions": [
+        "740622_RC1_GERMANY_S07_Q_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_004"
+      ],
+      "relationship_ids": [
+        "740622_RC1_GERMANY_S07_REL_012",
+        "740622_RC1_GERMANY_S07_REL_031"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrased Bible citation; exact wording corrected by a devotee in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740622_RC1_GERMANY_S07_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So nowadays the rascal philosophy has spread that everyone is God, and therefore nobody is humble and meek. If everyone thinks that he is God, then why he should be humble and meek?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "parent_ref": "740622_RC1_GERMANY_S07_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "The widespread (Māyāvāda-type) philosophy that everyone is God destroys humility and meekness, because one who thinks himself God sees no reason to be humble.",
+      "source_text_reference": "S07 turn 18",
+      "summary": "The 'everyone is God' philosophy is refuted as destroying humility.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_005"
+      ],
+      "relationship_ids": [
+        "740622_RC1_GERMANY_S07_REL_013",
+        "740622_RC1_GERMANY_S07_REL_026"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear conversational refutation; sensitive (Māyāvāda / Kṛṣṇa-tattva) so senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740622_RC1_GERMANY_S07_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "they are being educated how to become humble and meek. In the temple, to God, or to the spiritual master, the God's representative, they offer always respect by offering obeisances. That is humble and meek... This very qualification is pushing them towards spiritual realization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "parent_ref": "740622_RC1_GERMANY_S07_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Devotees are trained to become humble and meek by offering obeisances to God and to the spiritual master (God's representative); this humility advances them toward spiritual realization.",
+      "source_text_reference": "S07 turn 18",
+      "summary": "Offering obeisances to God and guru cultivates humility and advances spiritual realization.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_006"
+      ],
+      "relationship_ids": [
+        "740622_RC1_GERMANY_S07_REL_016",
+        "740622_RC1_GERMANY_S07_REL_019",
+        "740622_RC1_GERMANY_S07_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "740622_RC1_GERMANY_S07_INS_002"
+      ],
+      "story_or_event_ids": [
+        "740622_RC1_GERMANY_S07_ST_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear conversational instruction; touches guru-tattva so senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740622_RC1_GERMANY_S07_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "yasya deve parā bhaktir / yathā deve tathā gurau / tasyaite kathitā hy arthāḥ / prakāśante mahātmanaḥ [ŚU 6.23] ... 'Anyone who has got unflinching faith in God and His representative, the spiritual master, to him only, the purport of the scriptures become revealed.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "parent_ref": "740622_RC1_GERMANY_S07_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Śvetāśvatara Upaniṣad 6.23 is quoted: only to one who has unflinching devotion/faith both in God and, equally, in the spiritual master, are the meanings of the scriptures revealed.",
+      "source_text_reference": "S07 turn 18 (ŚU 6.23 quotation)",
+      "summary": "ŚU 6.23: scriptural meaning is revealed only to one with unflinching faith in God and guru.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_007"
+      ],
+      "relationship_ids": [
+        "740622_RC1_GERMANY_S07_REL_011",
+        "740622_RC1_GERMANY_S07_REL_021",
+        "740622_RC1_GERMANY_S07_REL_030"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted verbatim in IAST with Prabhupāda's rendering; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "740622_RC1_GERMANY_S07_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "parā bhakti",
+      "legacy_transliteration": null,
+      "base_form": "parā-bhakti",
+      "english_gloss": "unflinching / transcendental devotion (faith)",
+      "grammar_note": "From ŚU 6.23 'yasya deve parā bhaktir'; rendered by Prabhupāda as 'unflinching faith'.",
+      "source_text_reference": "S07 turn 18 (ŚU 6.23)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_UnflinchingFaith"
+      ],
+      "related_sanskrit_terms": [
+        "740622_RC1_GERMANY_S07_SKT_002"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in the quoted verse; gloss matches Prabhupāda's rendering.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "740622_RC1_GERMANY_S07_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "guru",
+      "legacy_transliteration": null,
+      "base_form": "guru",
+      "english_gloss": "spiritual master, God's representative",
+      "grammar_note": "From 'yathā deve tathā gurau' — faith in guru equal to faith in God.",
+      "source_text_reference": "S07 turn 18 (ŚU 6.23)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SpiritualMaster"
+      ],
+      "related_sanskrit_terms": [
+        "740622_RC1_GERMANY_S07_SKT_001"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in the quoted verse; standard gloss.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_HumilityAndMeekness",
+      "label": "Humility and meekness",
+      "type": "state",
+      "aliases": [
+        "humbleness",
+        "meekness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The disposition of being humble and meek; in this conversation it is the qualification by which one approaches and understands God, cultivated by offering obeisances.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_004",
+        "740622_RC1_GERMANY_S07_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_004",
+        "740622_RC1_GERMANY_S07_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_003",
+        "740622_RC1_GERMANY_S07_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "740622_RC1_GERMANY_S07_INS_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Humility",
+        "Concept_Meekness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central theme of the segment; registry merge expected.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_OfferingObeisances",
+      "label": "Offering obeisances",
+      "type": "practice",
+      "aliases": [
+        "offering respect",
+        "falling flat"
+      ],
+      "sanskrit_labels": [],
+      "description": "The devotional practice of offering respect/obeisances to God (in the temple) and to the spiritual master, by which humility is cultivated.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "740622_RC1_GERMANY_S07_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pranama",
+        "Concept_Obeisances"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly described practice in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualRealization",
+      "label": "Spiritual realization",
+      "type": "state",
+      "aliases": [
+        "spiritual advancement"
+      ],
+      "sanskrit_labels": [],
+      "description": "Progress toward and realization of spiritual truth, which humility and obeisances push the practitioner toward.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualRealization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named outcome in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualMaster",
+      "label": "Spiritual master (guru)",
+      "type": "theological_entity",
+      "aliases": [
+        "guru",
+        "God's representative"
+      ],
+      "sanskrit_labels": [
+        "guru"
+      ],
+      "description": "The spiritual master, God's bona fide representative; faith in him is equal to faith in God and is a condition for revelation of scripture (guru-tattva).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_005",
+        "740622_RC1_GERMANY_S07_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "740622_RC1_GERMANY_S07_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_006",
+        "740622_RC1_GERMANY_S07_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualMaster",
+        "Concept_Guru"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru-tattva sensitive concept; directly referenced.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_God",
+      "label": "God (the Supreme Lord)",
+      "type": "theological_entity",
+      "aliases": [
+        "the Supreme Lord",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Supreme Lord, in whom unflinching faith (equal to faith in His representative) is required; the object of obeisances and of the kingdom of God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_005",
+        "740622_RC1_GERMANY_S07_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Core theological entity; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_UnflinchingFaith",
+      "label": "Unflinching faith (parā-bhakti)",
+      "type": "state",
+      "aliases": [
+        "unflinching devotion",
+        "parā bhakti"
+      ],
+      "sanskrit_labels": [
+        "parā bhakti"
+      ],
+      "description": "Firm, unwavering faith/devotion directed to God and equally to the spiritual master; prerequisite for revelation of scriptural meaning per ŚU 6.23.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "740622_RC1_GERMANY_S07_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Faith",
+        "Concept_ParaBhakti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly from quoted verse; guru-tattva related.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RevelationOfScripturalMeaning",
+      "label": "Revelation of scriptural meaning",
+      "type": "process",
+      "aliases": [
+        "purport of scriptures revealed"
+      ],
+      "sanskrit_labels": [],
+      "description": "The disclosure of the true import of scripture, which per ŚU 6.23 happens only to one with unflinching faith in God and guru.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RevelationOfScripture"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly from quoted verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Intelligence",
+      "label": "Intelligence",
+      "type": "domain_concept",
+      "aliases": [
+        "intelligent man"
+      ],
+      "sanskrit_labels": [],
+      "description": "Human intelligence, by which (according to this conversation) one can quickly understand religion and God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Intelligence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_UnderstandingOfReligionAndGod",
+      "label": "Understanding of religion and God",
+      "type": "state",
+      "aliases": [
+        "God realization",
+        "understanding what is religion and God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The comprehension of what religion is and who God is; attainable quickly by the intelligent and, per Prabhupāda, also through humility.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turns 11, 15, 16"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_002",
+        "740622_RC1_GERMANY_S07_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_002",
+        "740622_RC1_GERMANY_S07_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_002",
+        "740622_RC1_GERMANY_S07_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GodRealization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the goal of understanding in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KingdomOfGod",
+      "label": "Kingdom of God",
+      "type": "theological_entity",
+      "aliases": [
+        "kingdom of God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The divine kingdom which, per the Bible citation, the humble and meek attain.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KingdomOfGod"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "From a paraphrased Bible citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EveryoneIsGodView",
+      "label": "The 'everyone is God' philosophy (refuted)",
+      "type": "refuted_view",
+      "aliases": [
+        "everyone is God",
+        "pantheistic / Māyāvāda self-as-God view"
+      ],
+      "sanskrit_labels": [],
+      "description": "The widespread philosophy that every living being is itself God; refuted here as destroying humility and meekness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MayavadaEveryoneIsGod"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly identified as a refuted view; sensitive (Māyāvāda).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_LosAngeles",
+      "label": "Los Angeles",
+      "type": "place",
+      "aliases": [
+        "L.A."
+      ],
+      "sanskrit_labels": [],
+      "description": "City where the movement purchased an empty church that is now attended by thousands.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_LosAngeles"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named place.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_London",
+      "label": "London",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "City where Prabhupāda observed hundreds and thousands of churches locked up or repurposed.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_London"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named place.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Boston",
+      "label": "Boston",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "City where a Christian priest issued a leaflet noting that formerly non-attending youths had become eager for God after joining the movement.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "740622_RC1_GERMANY_S07_ST_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Boston"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named place.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "740622_RC1_GERMANY_S07_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Many places we have purchased churches... the church was practically locked up. Nobody was going... In Los Angeles we purchased one church... Now you go to the same church, and the same men, they are coming by thousands.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "claim_text": "Churches had become empty and locked up because people stopped attending, but where the Kṛṣṇa consciousness movement takes them over, people begin coming again by the thousands.",
+      "claim_type": "practical",
+      "source_text_reference": "S07 turn 4",
+      "basis_chunk_ids": [
+        "740622_RC1_GERMANY_S07_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; experiential/narrative, conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740622_RC1_GERMANY_S07_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Any intelligent man will understand what is religion, what is God, in five minutes.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "claim_text": "Any intelligent person can understand what religion is and who God is very quickly, in a matter of minutes.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turn 11",
+      "basis_chunk_ids": [
+        "740622_RC1_GERMANY_S07_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740622_RC1_GERMANY_S07_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But we do not want to understand. That is the difficulty.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "claim_text": "The real obstacle to understanding God is not a lack of intelligence but an unwillingness to understand.",
+      "claim_type": "psychological",
+      "source_text_reference": "S07 turn 13",
+      "basis_chunk_ids": [
+        "740622_RC1_GERMANY_S07_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational point.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740622_RC1_GERMANY_S07_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "\"The humble and meek shall go to the kingdom of God.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "claim_text": "The humble and meek attain the kingdom of God; humility is the qualification for approaching and understanding God (per the Bible).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turn 16 (with turn 17)",
+      "basis_chunk_ids": [
+        "740622_RC1_GERMANY_S07_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Based on a paraphrased Bible citation, corrected in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740622_RC1_GERMANY_S07_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So nowadays the rascal philosophy has spread that everyone is God, and therefore nobody is humble and meek.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "claim_text": "The widespread philosophy that everyone is God destroys humility and meekness, since one who thinks himself God has no reason to be humble.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S07 turn 18",
+      "basis_chunk_ids": [
+        "740622_RC1_GERMANY_S07_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear refutation; Māyāvāda-sensitive, requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740622_RC1_GERMANY_S07_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they are being educated how to become humble and meek... offer always respect by offering obeisances... This very qualification is pushing them towards spiritual realization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "claim_text": "By being trained to offer obeisances/respect to God and to the spiritual master (God's representative), devotees cultivate humility and meekness, and this humility pushes them toward spiritual realization.",
+      "claim_type": "practical",
+      "source_text_reference": "S07 turn 18",
+      "basis_chunk_ids": [
+        "740622_RC1_GERMANY_S07_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740622_RC1_GERMANY_S07_CL_007",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "'Anyone who has got unflinching faith in God and His representative, the spiritual master, to him only, the purport of the scriptures become revealed.' [ŚU 6.23]",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "claim_text": "Only to one who has unflinching faith in God and, equally, in the spiritual master is the true meaning of the scriptures revealed (as stated in Śvetāśvatara Upaniṣad 6.23 and explained by Prabhupāda).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turn 18 (ŚU 6.23)",
+      "basis_chunk_ids": [
+        "740622_RC1_GERMANY_S07_IC_006"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim rests on a verbatim-quoted śāstra verse; the conversational statement is P0C, the quoted verse carries S1; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "740622_RC1_GERMANY_S07_T004",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment given in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "740622_RC1_GERMANY_S07_T018",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment given in manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 16",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim citing the Bible.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the refutation in this turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the instruction-claim in this turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 18 (ŚU 6.23)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim and quotes ŚU 6.23.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 18 (ŚU 6.23)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The quoted Upaniṣad verse directly supports the claim it is cited for.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority S1; quoting context is the P0C conversation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turns 16-17 (Bible)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "S5",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Bible (non-Vedic) paraphrase; authority classification needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Cross-tradition scripture; S5 assigned provisionally.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_EveryoneIsGodView",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim directly refutes the 'everyone is God' view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The Los Angeles/London church story supports the claim about reviving empty churches.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The Boston priest leaflet story supports the claim about renewed interest in God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_ST_003",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "740622_RC1_GERMANY_S07_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Devotees falling flat on the road illustrates the humility-cultivation claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "740622_RC1_GERMANY_S07_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S07 turns 6 and 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Question 'What was your answer?' is answered in-segment with 'they are intelligent'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "740622_RC1_GERMANY_S07_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S07 turns 15, 16, 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "German guest's humility point is answered/integrated by Prabhupāda in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "Concept_HumilityAndMeekness",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_OfferingObeisances",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Offering obeisances is described as the expression of being humble and meek.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "Concept_HumilityAndMeekness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SpiritualRealization",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'This very qualification is pushing them towards spiritual realization.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "Concept_UnflinchingFaith",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_RevelationOfScripturalMeaning",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 18 (ŚU 6.23)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Per ŚU 6.23, unflinching faith in God and guru leads to revelation of scriptural meaning.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "Concept_SpiritualMaster",
+      "source_node_type": "Concept",
+      "relationship_type": "REPRESENTS",
+      "target_node_id": "Concept_God",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "'the spiritual master, the God's representative'; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "Concept_Intelligence",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_UnderstandingOfReligionAndGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "An intelligent man quickly understands religion and God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "Concept_HumilityAndMeekness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_UnderstandingOfReligionAndGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turns 15-16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda affirms the guest's point that understanding God is a question of humility.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "Concept_HumilityAndMeekness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_KingdomOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turns 16-17 (Bible)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "'The humble and meek shall go to the kingdom of God.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "Concept_EveryoneIsGodView",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_HumilityAndMeekness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "'everyone is God, and therefore nobody is humble and meek.'",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_LosAngeles",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Los Angeles explicitly named in the church story.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_London",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "London explicitly named in the church story.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Boston",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Boston explicitly named in the priest-leaflet story.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "740622_RC1_GERMANY_S07_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S07 turn 18 (ŚU 6.23)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes ŚU 6.23 verbatim in this turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "740622_RC1_GERMANY_S07_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S07 turns 16-17 (Bible)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda paraphrases a Bible statement (the Beatitudes) in this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740622_RC1_GERMANY_S07_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "source_node_id": "740622_RC1_GERMANY_S07_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_OfferingObeisances",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740622_RC1_GERMANY_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The instruction to become humble prescribes offering obeisances to God and guru.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "740622_RC1_GERMANY_S07_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turn 4",
+      "canonical_source_reference": "Room Conversation, Germany, 1974-06-22, S07 T004",
+      "raw_text_pointer": "In Los Angeles we purchased one church. So it was sold because people were not coming. Now you go to the same church, and the same men, they are coming by thousands.",
+      "short_evidence_phrase": "churches locked up; now coming by thousands",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740622_RC1_GERMANY_S07_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turns 11 and 13",
+      "canonical_source_reference": "Room Conversation, Germany, 1974-06-22, S07 T011/T013",
+      "raw_text_pointer": "Any intelligent man will understand what is religion, what is God, in five minutes... But we do not want to understand. That is the difficulty.",
+      "short_evidence_phrase": "intelligent understand in five minutes; we do not want to understand",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740622_RC1_GERMANY_S07_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S07 turns 16-17",
+      "canonical_source_reference": "Bible, Beatitudes (cf. Matthew 5:5), as quoted in S07",
+      "raw_text_pointer": "\"The humble and meek shall go to the kingdom of God.\" / \"The humble and meek shall inherit the earth.\"",
+      "short_evidence_phrase": "the humble and meek shall inherit the earth",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S5",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrased Bible citation; authority classification of non-Vedic scripture needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740622_RC1_GERMANY_S07_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turn 18",
+      "canonical_source_reference": "Room Conversation, Germany, 1974-06-22, S07 T018",
+      "raw_text_pointer": "So nowadays the rascal philosophy has spread that everyone is God, and therefore nobody is humble and meek.",
+      "short_evidence_phrase": "everyone is God, therefore nobody is humble",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted refutation; Māyāvāda-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740622_RC1_GERMANY_S07_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turn 18",
+      "canonical_source_reference": "Room Conversation, Germany, 1974-06-22, S07 T018",
+      "raw_text_pointer": "to God, or to the spiritual master, the God's representative, they offer always respect by offering obeisances. That is humble and meek... This very qualification is pushing them towards spiritual realization.",
+      "short_evidence_phrase": "offering obeisances; humility pushes toward spiritual realization",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740622_RC1_GERMANY_S07_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S07 turn 18 (ŚU 6.23)",
+      "canonical_source_reference": "Śvetāśvatara Upaniṣad 6.23, quoted in S07 T018",
+      "raw_text_pointer": "yasya deve parā bhaktir / yathā deve tathā gurau / tasyaite kathitā hy arthāḥ / prakāśante mahātmanaḥ [ŚU 6.23]",
+      "short_evidence_phrase": "yasya deve parā bhaktir... prakāśante mahātmanaḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted verbatim in IAST with Prabhupāda's rendering.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "740622_RC1_GERMANY_S07_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śvetāśvatara Upaniṣad",
+      "source_reference": "ŚU 6.23",
+      "citation_text_or_pointer": "S07 turn 18",
+      "quoted_text_as_appears": "yasya deve parā bhaktir / yathā deve tathā gurau / tasyaite kathitā hy arthāḥ / prakāśante mahātmanaḥ",
+      "quoted_text_iast": "yasya deve parā bhaktir yathā deve tathā gurau tasyaite kathitā hy arthāḥ prakāśante mahātmanaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Anyone who has got unflinching faith in God and His representative, the spiritual master, to him only, the purport of the scriptures become revealed.",
+      "citation_marker_text": "[ŚU 6.23]",
+      "appears_in_paragraph_id": "740622_RC1_GERMANY_S07_T018",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "740622_RC1_GERMANY_S07_T018"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_UnflinchingFaith",
+        "Concept_SpiritualMaster",
+        "Concept_RevelationOfScripturalMeaning"
+      ],
+      "normalized_reference_candidate": "Svetasvatara Upanisad 6.23",
+      "quoted_source_work_type": "upanisad",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yasya deve parā bhaktir",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Svetasvatara Upanisad",
+      "canonical_passage_candidate_id": "SU_6_23",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 turn 18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim IAST quotation with explicit marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "740622_RC1_GERMANY_S07_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bible (Beatitudes)",
+      "source_reference": "cf. Matthew 5:5",
+      "citation_text_or_pointer": "S07 turns 16-17",
+      "quoted_text_as_appears": "The humble and meek shall go to the kingdom of God. / The humble and meek shall inherit the earth.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Blessed are the meek: for they shall inherit the earth.",
+      "citation_marker_text": "It is Bible statement?",
+      "appears_in_paragraph_id": "740622_RC1_GERMANY_S07_T016",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "paraphrase",
+      "quoted_or_referenced_by_node_ids": [
+        "740622_RC1_GERMANY_S07_T016",
+        "740622_RC1_GERMANY_S07_T017"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_HumilityAndMeekness",
+        "Concept_KingdomOfGod"
+      ],
+      "normalized_reference_candidate": "Bible, Matthew 5:5 (Beatitudes)",
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "other",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "other",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "The humble and meek",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Bible (New Testament, Gospel of Matthew)",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 turns 16-17",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S5",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Non-Vedic scripture paraphrased; wording and precise reference need verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S5",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "740622_RC1_GERMANY_S07_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Everyone is God",
+      "view_summary": "The widespread ('rascal') philosophy that every living being is itself God.",
+      "who_or_what_holds_view": "Modern/pantheistic (Māyāvāda-type) thinkers, per Prabhupāda",
+      "refuted_by_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_006",
+        "740622_RC1_GERMANY_S07_CL_007"
+      ],
+      "source_text_reference": "S07 turn 18",
+      "refutation_reason": "If everyone thinks he is God there is no reason to be humble and meek, so this view destroys the humility required for spiritual realization and approaching God.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and refuted; Māyāvāda-sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "740622_RC1_GERMANY_S07_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Humility cultivated by obeisances leads to spiritual realization",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S07 turn 18",
+      "central_claim_id": "740622_RC1_GERMANY_S07_CL_006",
+      "related_concept_ids": [
+        "Concept_OfferingObeisances",
+        "Concept_HumilityAndMeekness",
+        "Concept_SpiritualRealization"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "740622_RC1_GERMANY_S07_PC_001_STEP_001",
+          "step_label": "offering obeisances",
+          "step_description": "Devotees are trained to offer respect/obeisances to God (in the temple) and to the spiritual master.",
+          "source_text_reference": "S07 turn 18",
+          "related_concept_ids": [
+            "Concept_OfferingObeisances"
+          ],
+          "leads_to_step_id": "740622_RC1_GERMANY_S07_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "740622_RC1_GERMANY_S07_PC_001_STEP_002",
+          "step_label": "becoming humble and meek",
+          "step_description": "Through this practice they become humble and meek.",
+          "source_text_reference": "S07 turn 18",
+          "related_concept_ids": [
+            "Concept_HumilityAndMeekness"
+          ],
+          "leads_to_step_id": "740622_RC1_GERMANY_S07_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "740622_RC1_GERMANY_S07_PC_001_STEP_003",
+          "step_label": "pushed toward spiritual realization",
+          "step_description": "This qualification of humility pushes them toward spiritual realization.",
+          "source_text_reference": "S07 turn 18",
+          "related_concept_ids": [
+            "Concept_SpiritualRealization"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 83,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear progression stated in one turn; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "740622_RC1_GERMANY_S07_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Rather than leaving churches locked up and unused, they should be made available for chanting the holy name of God.",
+      "basis_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_001"
+      ],
+      "related_concept_ids": [],
+      "source_text_reference": "S07 turns 2 and 4",
+      "application_domains": [
+        "preaching_content",
+        "temple_management",
+        "interfaith_outreach"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Contextual preaching proposal made to the priest; not a universal doctrinal injunction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "740622_RC1_GERMANY_S07_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Become humble and meek by offering respect/obeisances to God and to the spiritual master (God's representative); humility, not mere intelligence, advances one toward understanding God.",
+      "basis_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_OfferingObeisances",
+        "Concept_HumilityAndMeekness",
+        "Concept_SpiritualMaster"
+      ],
+      "source_text_reference": "S07 turn 18",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "class_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 83,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear instruction; touches guru-tattva so senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "740622_RC1_GERMANY_S07_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "Empty churches purchased and revived (London, Los Angeles)",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts that the movement purchased churches that had become empty and locked up (hundreds in London; one in Los Angeles sold because people stopped coming), and that after the movement took them over people again attend by the thousands.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "devotees of the movement"
+      ],
+      "places": [
+        "London",
+        "Los Angeles"
+      ],
+      "time_context": "Before and up to 1974",
+      "source_text_reference": "S07 turn 4",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_001"
+      ],
+      "related_concept_ids": [
+        "Place_London",
+        "Place_LosAngeles"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "740622_RC1_GERMANY_S07_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Directly narrated by Prabhupāda as personal/experiential account.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Experiential/anecdotal; not a doctrinal source.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "740622_RC1_GERMANY_S07_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "Boston Christian priest's leaflet about the 'boys'",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda relates that a Christian priest in Boston issued a leaflet observing that these youths, who before joining the movement never came to church or inquired about God, had become 'mad after God,' asking how it had happened.",
+      "characters_or_persons": [
+        "a Christian priest in Boston",
+        "young members of the movement"
+      ],
+      "places": [
+        "Boston"
+      ],
+      "time_context": "Before 1974",
+      "source_text_reference": "S07 turn 4",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_001"
+      ],
+      "related_concept_ids": [
+        "Place_Boston"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "740622_RC1_GERMANY_S07_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Reported second-hand by Prabhupāda; anecdotal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Second-hand anecdote; not a doctrinal source.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "740622_RC1_GERMANY_S07_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "Devotees fall flat to offer obeisances even on the dusty road",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda describes how his disciples, on seeing him even on the road, immediately fall down flat to offer obeisances regardless of the dust, as an example of the humility that advances them spiritually.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "his disciples"
+      ],
+      "places": [],
+      "time_context": "Contemporary (1974)",
+      "source_text_reference": "S07 turn 18",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_OfferingObeisances",
+        "Concept_HumilityAndMeekness"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "740622_RC1_GERMANY_S07_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Directly narrated example illustrating humility; touches guru-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative example; not independent doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Preaching and Mission Layer",
+    "Epistemology",
+    "Ethics and Character",
+    "Bhakti Science",
+    "Comparative Philosophy",
+    "Theology / Bhagavat-tattva",
+    "Hermeneutics and Interpretation",
+    "Psychology",
+    "Sociology",
+    "Sādhana and Practice"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "740622_RC1_GERMANY_S07_SVF_001",
+      "topic": "Māyāvāda / 'everyone is God'",
+      "related_node_ids": [
+        "740622_RC1_GERMANY_S07_CL_005",
+        "740622_RC1_GERMANY_S07_RV_001",
+        "Concept_EveryoneIsGodView"
+      ],
+      "reason": "Statement rejecting the view that everyone is God touches Kṛṣṇa-tattva / Māyāvāda; requires senior review to ensure correct framing.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "740622_RC1_GERMANY_S07_SVF_002",
+      "topic": "Guru-tattva (faith in / obeisances to the spiritual master)",
+      "related_node_ids": [
+        "740622_RC1_GERMANY_S07_CL_006",
+        "740622_RC1_GERMANY_S07_CL_007",
+        "Concept_SpiritualMaster",
+        "Concept_UnflinchingFaith",
+        "740622_RC1_GERMANY_S07_CIT_001"
+      ],
+      "reason": "Equating faith in guru with faith in God (ŚU 6.23) and prescribing obeisances to the spiritual master are guru-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (domain-to-domain comparison) appears in this target segment; the church material and the 'falling flat' material are narrative examples (stories), not analogies.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps provided in the manifest; timestamp_status is PENDING_ALIGNMENT. Segment-prefixed IDs preserved for later alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets were not supplied in the manifest; segment and turn IDs used instead.",
+      "impact": "low",
+      "action_required": "populate_offsets_if_available"
+    },
+    {
+      "gap_type": "bible_reference_precision",
+      "layer_or_field": "scriptural_source_nodes[CIT_002]",
+      "description": "The Bible statement is paraphrased ('kingdom of God' vs 'inherit the earth'); precise verse (likely Matthew 5:5) and authority classification of a non-Vedic scripture need verification.",
+      "impact": "medium",
+      "action_required": "verify_reference_and_authority"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The input speaker_turns labeled Prabhupāda turns P0B, but this unit is a room conversation (RC1) governed by the mandatory authority rule: RC/MW/IV units are P0C (can_define_siddhanta: false). All Prabhupāda-authored nodes were therefore emitted as P0C, not P0B. A human may review whether any statement warrants higher tier; the pipeline must not raise it silently.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches Māyāvāda ('everyone is God') and guru-tattva (faith in and obeisances to the spiritual master; ŚU 6.23). Relevant chunks, claims, concepts and relationships carry senior_review_required: true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs REPRESENTS, PREVENTS, HAS_PLACE and SUPPORTS_CLAIM are used; they are directionally clear and drawn from the story/event and concept-to-concept vocabularies but should be confirmed against the canonical registry.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "ŚU 6.23 appears only in IAST (Latin script) in the transcript; no Devanāgarī was present, so quoted_text_devanagari is null.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "OTHER",
+      "detail": "A non-Vedic scripture (Bible) is quoted; provisionally classified quoted_source_authority_code S5 / SASTRA_AND_ACARYA_REFERENCE as the least-bad fit within the closed enum. Flagged NEEDS_SOURCE_VERIFICATION for a reviewer to assign correct cross-tradition authority.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": [
+      "Authority normalized from input P0B to governed P0C for all conversational nodes; recorded as AUTHORITY_ESCALATION_SUGGESTED rather than a silent repair."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 18,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 14,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority tier governed as P0C despite input P0B labels; Bible citation needs source verification."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Input turn-level P0B overridden to P0C per mandatory conversational-authority rule.",
+      "Bible citation authority provisional (S5), needs verification."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "740622_RC1_GERMANY_S07_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740622_RC1_GERMANY_S07_T006",
+      "question_text_or_pointer": "What was your answer to this? (re: why Americans/Germans take to this path)",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "740622_RC1_GERMANY_S07_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S07 turn 6",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question; answered in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "740622_RC1_GERMANY_S07_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740622_RC1_GERMANY_S07_T014",
+      "question_text_or_pointer": "German guest's point (via translator, T015): to understand God is not a question of intelligence but of humility.",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "740622_RC1_GERMANY_S07_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S07 turns 14-15",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience objection/point raised in German and translated; answered in-segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "740622_RC1_GERMANY_S07_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "answered_by_turn_id": "740622_RC1_GERMANY_S07_T011",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "740622_RC1_GERMANY_S07_Q_001"
+      ],
+      "basis_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_002",
+        "740622_RC1_GERMANY_S07_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S07 turn 11 (with turn 13)",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's answer ('because they are intelligent') directly addresses the question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "740622_RC1_GERMANY_S07_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740622_RC1_GERMANY_S07"
+      ],
+      "answered_by_turn_id": "740622_RC1_GERMANY_S07_T018",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "740622_RC1_GERMANY_S07_Q_002"
+      ],
+      "basis_claim_ids": [
+        "740622_RC1_GERMANY_S07_CL_004",
+        "740622_RC1_GERMANY_S07_CL_005",
+        "740622_RC1_GERMANY_S07_CL_006",
+        "740622_RC1_GERMANY_S07_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S07 turns 16 and 18",
+      "confidence_score_percent": 83,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda affirms the humility point and develops it (Bible, Māyāvāda critique, obeisances, ŚU 6.23).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "740622_RC1_GERMANY_S07_XS_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "740622_RC1_GERMANY_S07_Q_001",
+      "to_segment_id": "740622_RC1_GERMANY_S06",
+      "to_reference_hint": "The 'inquiry' Prabhupāda recalls ('Why the Americans and the Germans are taking to this path?') was raised earlier (yesterday / prior exchange); S06 ends the thread on chanting/joining the movement.",
+      "evidence_span_or_pointer": "S07 T004: 'Yesterday the inquiry was, \"Why the Americans and the Germans are taking to this path?\"'",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Explicit back-reference to a prior inquiry, but the exact segment is inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing in this segment exceeds the registered domains, node types, relationship types, or chunk/claim types; the interfaith-identification theme (Christ/Kṛṣṇa, Bible/śāstra parallelism) is adequately covered by Comparative Philosophy and the scriptural-citation layer.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "740622_RC1_GERMANY_S07",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*, Place_*) intentionally use global-registry style per P0.5; all segment-specific node IDs use the 740622_RC1_GERMANY_S07_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_019 (MANIFESTS_AS) and REL_026 (PREVENTS) direction confirmed but merit review of chosen verb."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "'everyone is God' (refuted, framed as rascal philosophy)",
+      "equating faith in guru with faith in God (ŚU 6.23)"
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain Prabhupāda's framing: 'everyone is God' is presented explicitly as a refuted view; ŚU 6.23 is a direct śāstra citation on the parity of faith in God and bona fide guru. No rewording needed, but senior review recommended.",
+    "notes": "Both items are handled as intended (refuted view / direct scriptural citation); flags are for governance, not for correction."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-09T10:22:17"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human review of authority governance (input P0B vs governed P0C) for this conversation.",
+      "Verify the Bible citation reference and assign correct cross-tradition authority for CIT_002."
+    ],
+    "minor_improvements": [
+      "Confirm relationship verbs REPRESENTS / PREVENTS / MANIFESTS_AS against the canonical registry.",
+      "Populate char offsets and timestamps when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

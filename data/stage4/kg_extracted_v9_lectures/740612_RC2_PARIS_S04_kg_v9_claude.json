@@ -1,0 +1,2882 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "740612_RC2_PARIS_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 96,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "740612_RC2_PARIS_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "740612_RC2_PARIS.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_740612_RC2_PARIS_S04",
+    "lecture_id": "740612_RC2_PARIS",
+    "title": "Room Conversation with M. Lallier, noted French Poet",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "740612_RC2_PARIS_S04",
+    "segment_index": 4,
+    "total_segments": 5,
+    "previous_segment_id": "740612_RC2_PARIS_S03",
+    "next_segment_id": "740612_RC2_PARIS_S05",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 740612_RC2_PARIS_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 740612_RC2_PARIS_S04>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with a French poet",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with French translation by devotees; a Sanskrit verse (BG 7.14) is quoted within the English dialogue.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience: M. Lallier, Yogeśvara, Puṣṭa Kṛṣṇa, Karandhara, Pṛthu-putra",
+    "section_type": "qa_segment",
+    "date": "1974-06-12",
+    "place": "Paris",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "740612_RC2_PARIS",
+    "canonical_source_reference": "Room Conversation with M. Lallier, Paris, June 12, 1974 — segment S04",
+    "raw_text_ref": "740612_RC2_PARIS_S04 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "740612_RC2_PARIS",
+    "lecture_title": "Room Conversation with M. Lallier, noted French Poet",
+    "date_iso": "1974-06-12",
+    "location": "Paris",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "740612_RC2_PARIS_S04",
+    "segment_index": 4,
+    "boundary_type": "speaker_turn_block",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S04: exchange on whether societal/consciousness degradation can be stopped, the four regulative principles, reversibility of degradation, and surrender to Kṛṣṇa (BG 7.14) as the way to transcend māyā.",
+    "verse_refs": [
+      "BG_7_14"
+    ],
+    "segment_discussed_refs": [
+      "BG_7_14"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_7_14"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And the more he sticks to his position, he's becoming unpopular. So his degradation is already complete, but because he's in the office, post, he does not agree that \"I am degraded.\" But from the public point of view, he's degraded. Is it not?",
+        "source_text_reference": "S04 turn T002 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T003",
+        "speaker": "M. Lallier",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. But do you think it is possible now to..., to predict, to prevent degradation?",
+        "source_text_reference": "S04 turn T003 (Lallier)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T004",
+        "speaker": "Yogeśvara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He says now there's been this degradation of human consciousness throughout the ages. So do you think it is possible now to stop this course of events, to stop this degradation in human consciousness?",
+        "source_text_reference": "S04 turn T004 (Yogeśvara, restating Lallier)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is Kṛṣṇa consciousness movement. We are trying to stop this degradation of the human society.",
+        "source_text_reference": "S04 turn T005 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T006",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Is that like in Parīkṣit Mahārāja's kingdom where, although it was Kali-yuga, the influence of Kali was not experienced by the people because of the strict obeyance to the laws of God?",
+        "source_text_reference": "S04 turn T006 (Puṣṭa Kṛṣṇa)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T008",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We read in the Bhāgavatam how in King Parīkṣit's..., under his rule, the people, there was no place for the personality of Kali to live, even though it was Kali-yuga. So is this possible even today?",
+        "source_text_reference": "S04 turn T008 (Puṣṭa Kṛṣṇa)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, why not? If you follow these four principles---no illicit sex, no gambling, no intoxication, no meat---then you'll..., you are secure. But who is going to accept this?",
+        "source_text_reference": "S04 turn T009 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T011",
+        "speaker": "M. Lallier",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, but degradation is not...? Is it not a law of nature?",
+        "source_text_reference": "S04 turn T011 (Lallier)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, the law is all right. Suppose one is degraded to become a criminal, thief, but he can be raised also to become a high, saintly person.",
+        "source_text_reference": "S04 turn T013 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T014",
+        "speaker": "Karandhara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I think what he's asking, Prabhupāda, isn't the degradation... Because in the Vedas it outlines the ages succeeding one another... isn't it inevitable that it's going to occur, that the devolution occurs inevitably, without anyone's being able to change it?",
+        "source_text_reference": "S04 turn T014 (Karandhara, restating Lallier)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740612_RC2_PARIS_S04_T015",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. It is just like winter season. The season is winter, but still, you can keep yourself warm... daivī hy eṣā guṇa-mayī mama māyā duratyayā (Bg. 7.14). Nature's course is very strong, going on, according to the program, but, mām eva ye prapadyante māyām etāṁ taranti te (Bg. 7.14): \"Anyone who surrenders unto Me, he's above this degradation.\"",
+        "source_text_reference": "S04 turn T015 (Prabhupāda, quoting BG 7.14)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "740612_RC2_PARIS_S04",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "740612_RC2_PARIS_S04_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation S04 — degradation, four principles, surrender",
+      "work_id": "740612_RC2_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "parent_node_id": "740612_RC2_PARIS",
+      "source_text_reference": "S04 target segment",
+      "canonical_source_reference": "Room Conversation, Paris, 1974-06-12, S04",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740612_RC2_PARIS_S04_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: KC movement stops degradation",
+      "work_id": "740612_RC2_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "parent_node_id": "740612_RC2_PARIS_S04_SEG",
+      "source_text_reference": "S04 turn T005",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740612_RC2_PARIS_S04_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: four principles make one secure",
+      "work_id": "740612_RC2_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "parent_node_id": "740612_RC2_PARIS_S04_SEG",
+      "source_text_reference": "S04 turn T009",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740612_RC2_PARIS_S04_T013",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: criminal can be raised to saintly",
+      "work_id": "740612_RC2_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "parent_node_id": "740612_RC2_PARIS_S04_SEG",
+      "source_text_reference": "S04 turn T013",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740612_RC2_PARIS_S04_T015",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: winter analogy + BG 7.14 surrender transcends māyā",
+      "work_id": "740612_RC2_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 15,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "parent_node_id": "740612_RC2_PARIS_S04_SEG",
+      "source_text_reference": "S04 turn T015",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn; touches transcendence of māyā (liberation-adjacent).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "740612_RC2_PARIS_S04_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And the more he sticks to his position, he's becoming unpopular. So his degradation is already complete, but because he's in the office, post, he does not agree that \"I am degraded.\" But from the public point of view, he's degraded.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "parent_ref": "740612_RC2_PARIS_S04_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "A person who clings to a degraded position becomes increasingly unpopular; his degradation is already complete from the public standpoint even though, holding office, he will not admit it.",
+      "source_text_reference": "S04 turn T002",
+      "summary": "Clinging to a degraded post increases unpopularity; degradation is publicly complete though unadmitted.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740612_RC2_PARIS_S04_CL_005"
+      ],
+      "relationship_ids": [
+        "740612_RC2_PARIS_S04_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "740612_RC2_PARIS_S04_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Subject 'he' is a pronoun resolved only via context (S03, a political leader); in-segment the generic principle is clear but the referent is context-dependent.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740612_RC2_PARIS_S04_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is Kṛṣṇa consciousness movement. We are trying to stop this degradation of the human society.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "parent_ref": "740612_RC2_PARIS_S04_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The Kṛṣṇa consciousness movement is working to stop the degradation of human society.",
+      "source_text_reference": "S04 turn T005",
+      "summary": "KC movement aims to stop societal degradation.",
+      "answers_questions": [
+        "740612_RC2_PARIS_S04_Q_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740612_RC2_PARIS_S04_CL_001"
+      ],
+      "relationship_ids": [
+        "740612_RC2_PARIS_S04_REL_001",
+        "740612_RC2_PARIS_S04_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct, explicit statement answering the audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740612_RC2_PARIS_S04_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes, why not? If you follow these four principles---no illicit sex, no gambling, no intoxication, no meat---then you'll..., you are secure. But who is going to accept this?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "parent_ref": "740612_RC2_PARIS_S04_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "By following the four regulative principles — no illicit sex, no gambling, no intoxication, no meat-eating — one becomes secure (even in Kali-yuga).",
+      "source_text_reference": "S04 turn T009",
+      "summary": "Following the four regulative principles makes one secure from Kali's degradation.",
+      "answers_questions": [
+        "740612_RC2_PARIS_S04_Q_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740612_RC2_PARIS_S04_CL_002"
+      ],
+      "relationship_ids": [
+        "740612_RC2_PARIS_S04_REL_003",
+        "740612_RC2_PARIS_S04_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "740612_RC2_PARIS_S04_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit enumeration of the four principles and the stated result.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740612_RC2_PARIS_S04_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, the law is all right. Suppose one is degraded to become a criminal, thief, but he can be raised also to become a high, saintly person.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "parent_ref": "740612_RC2_PARIS_S04_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Degradation is reversible: even one degraded to the level of a criminal or thief can be raised to become a high, saintly person.",
+      "source_text_reference": "S04 turn T013",
+      "summary": "Degradation is reversible — a criminal can be elevated to a saintly person.",
+      "answers_questions": [
+        "740612_RC2_PARIS_S04_Q_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740612_RC2_PARIS_S04_CL_003"
+      ],
+      "relationship_ids": [
+        "740612_RC2_PARIS_S04_REL_005",
+        "740612_RC2_PARIS_S04_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; part of an argument responding to 'law of nature' objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740612_RC2_PARIS_S04_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "No. It is just like winter season. The season is winter, but still, you can keep yourself warm... daivī hy eṣā guṇa-mayī mama māyā duratyayā... mām eva ye prapadyante māyām etāṁ taranti te: \"Anyone who surrenders unto Me, he's above this degradation.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "parent_ref": "740612_RC2_PARIS_S04_T015",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The degrading course of material nature (daivī māyā) is very strong and difficult to surmount, yet one who surrenders to Kṛṣṇa rises above this degradation — illustrated by keeping oneself warm though the season is winter, and supported by BG 7.14.",
+      "source_text_reference": "S04 turn T015",
+      "summary": "Nature's degrading course is insurmountable, but surrender to Kṛṣṇa transcends it (BG 7.14; winter analogy).",
+      "answers_questions": [
+        "740612_RC2_PARIS_S04_Q_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Cosmology",
+        "Soteriology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "740612_RC2_PARIS_S04_CL_004"
+      ],
+      "relationship_ids": [
+        "740612_RC2_PARIS_S04_REL_007",
+        "740612_RC2_PARIS_S04_REL_008",
+        "740612_RC2_PARIS_S04_REL_009",
+        "740612_RC2_PARIS_S04_REL_010",
+        "740612_RC2_PARIS_S04_REL_011",
+        "740612_RC2_PARIS_S04_REL_012",
+        "740612_RC2_PARIS_S04_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "740612_RC2_PARIS_S04_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct teaching with BG 7.14 quoted; touches transcendence of māyā (liberation-adjacent) so senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "740612_RC2_PARIS_S04_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "daivī māyā",
+      "legacy_transliteration": null,
+      "base_form": "māyā",
+      "english_gloss": "the divine deluding energy / strong course of material nature",
+      "grammar_note": "From BG 7.14 (daivī hy eṣā guṇa-mayī mama māyā); glossed by Prabhupāda as 'Nature's course is very strong'.",
+      "source_text_reference": "S04 turn T015 (quoted BG 7.14)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MaterialNatureMaya"
+      ],
+      "related_sanskrit_terms": [
+        "740612_RC2_PARIS_S04_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in quoted verse and is glossed in the dialogue.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "740612_RC2_PARIS_S04_SKT_002",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prapadyante",
+      "legacy_transliteration": null,
+      "base_form": "prapad",
+      "english_gloss": "surrender (those who surrender unto Me)",
+      "grammar_note": "From BG 7.14 'mām eva ye prapadyante'; rendered 'Anyone who surrenders unto Me'.",
+      "source_text_reference": "S04 turn T015 (quoted BG 7.14)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SurrenderToKrishna"
+      ],
+      "related_sanskrit_terms": [
+        "740612_RC2_PARIS_S04_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term appears in quoted verse and is rendered in the dialogue.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SocietalDegradation",
+      "label": "Degradation of human consciousness/society",
+      "type": "modern_concept",
+      "aliases": [
+        "degradation of human society",
+        "devolution of consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The progressive decline of human consciousness and society (associated with the age of Kali), discussed as something that can be checked rather than passively accepted.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "740612_RC2_PARIS_S04_IC_002",
+        "740612_RC2_PARIS_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Cosmology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaliYugaDegradation",
+        "Concept_MaterialDegradation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central topic of the segment; canonical ID a merge candidate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa consciousness movement",
+      "type": "domain_concept",
+      "aliases": [
+        "KC movement",
+        "Hare Kṛṣṇa movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement founded by Śrīla Prabhupāda, here presented as the agency working to stop the degradation of human society.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T005"
+      ],
+      "source_occurrence_refs": [
+        "740612_RC2_PARIS_S04_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ISKCON",
+        "Concept_KrsnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly named by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourRegulativePrinciples",
+      "label": "Four regulative principles",
+      "type": "practice",
+      "aliases": [
+        "no illicit sex, no gambling, no intoxication, no meat-eating"
+      ],
+      "sanskrit_labels": [],
+      "description": "The four prohibitions — no illicit sex, no gambling, no intoxication, no meat-eating — stated as the basis of security against degradation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T009"
+      ],
+      "source_occurrence_refs": [
+        "740612_RC2_PARIS_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "740612_RC2_PARIS_S04_INS_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RegulativePrinciples"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly enumerated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialNatureMaya",
+      "label": "Material nature / daivī māyā",
+      "type": "ontological_entity",
+      "aliases": [
+        "nature's course",
+        "māyā",
+        "daivī māyā",
+        "guṇa-mayī"
+      ],
+      "sanskrit_labels": [
+        "māyā",
+        "daivī māyā"
+      ],
+      "description": "The strong, difficult-to-surmount deluding energy of material nature whose degrading course is likened to winter; from BG 7.14.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T015"
+      ],
+      "source_occurrence_refs": [
+        "740612_RC2_PARIS_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "740612_RC2_PARIS_S04_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya",
+        "Concept_DaiviMaya",
+        "Concept_Prakriti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in quoted BG 7.14 and Prabhupāda's gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SurrenderToKrishna",
+      "label": "Surrender to Kṛṣṇa (prapatti)",
+      "type": "practice",
+      "aliases": [
+        "surrender unto Me",
+        "prapadyante"
+      ],
+      "sanskrit_labels": [
+        "prapadyante"
+      ],
+      "description": "Surrender to Kṛṣṇa, by which one rises above the degradation imposed by material nature (BG 7.14).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T015"
+      ],
+      "source_occurrence_refs": [
+        "740612_RC2_PARIS_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "740612_RC2_PARIS_S04_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "740612_RC2_PARIS_S04_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Saranagati",
+        "Concept_Surrender"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in BG 7.14; touches transcendence/liberation, so senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "the Supreme Lord",
+        "Me (in BG 7.14)"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, the object of surrender referred to as 'Me' in BG 7.14.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T015"
+      ],
+      "source_occurrence_refs": [
+        "740612_RC2_PARIS_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krsna",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa-tattva is sensitive; referent is explicit in BG 7.14.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualElevation",
+      "label": "Spiritual elevation / reversal of degradation",
+      "type": "process",
+      "aliases": [
+        "being raised to a saintly person",
+        "upliftment"
+      ],
+      "sanskrit_labels": [],
+      "description": "The process by which even a degraded person (e.g. a criminal) can be raised to become a high, saintly person; degradation is reversible.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T013"
+      ],
+      "source_occurrence_refs": [
+        "740612_RC2_PARIS_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Purification",
+        "Concept_Elevation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated reversibility of degradation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "740612_RC2_PARIS_S04_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is Kṛṣṇa consciousness movement. We are trying to stop this degradation of the human society.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement is working to stop the degradation of human society.",
+      "claim_type": "practical",
+      "source_text_reference": "S04 turn T005",
+      "basis_chunk_ids": [
+        "740612_RC2_PARIS_S04_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit, direct statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740612_RC2_PARIS_S04_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you follow these four principles---no illicit sex, no gambling, no intoxication, no meat---then you'll..., you are secure.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "claim_text": "By following the four regulative principles — no illicit sex, no gambling, no intoxication, no meat-eating — one becomes secure (even amid Kali-yuga's degradation).",
+      "claim_type": "practical",
+      "source_text_reference": "S04 turn T009",
+      "basis_chunk_ids": [
+        "740612_RC2_PARIS_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit enumeration and stated result.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740612_RC2_PARIS_S04_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Suppose one is degraded to become a criminal, thief, but he can be raised also to become a high, saintly person.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "claim_text": "Degradation is reversible: even one degraded to the level of a criminal or thief can be raised to become a high, saintly person.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn T013",
+      "basis_chunk_ids": [
+        "740612_RC2_PARIS_S04_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated within the degradation-as-law argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740612_RC2_PARIS_S04_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "daivī hy eṣā guṇa-mayī mama māyā duratyayā ... mām eva ye prapadyante māyām etāṁ taranti te: \"Anyone who surrenders unto Me, he's above this degradation.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "claim_text": "The degrading course of material nature (daivī māyā) is very strong and difficult to surmount, but anyone who surrenders to Kṛṣṇa rises above this degradation.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn T015 (quoting BG 7.14)",
+      "basis_chunk_ids": [
+        "740612_RC2_PARIS_S04_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly supported by quoted BG 7.14; sensitive (transcendence/liberation) so senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740612_RC2_PARIS_S04_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So his degradation is already complete, but because he's in the office, post, he does not agree that \"I am degraded.\" But from the public point of view, he's degraded.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "claim_text": "A leader who clings to a degraded position becomes increasingly unpopular and is already degraded from the public standpoint, even though, holding office, he will not admit it.",
+      "claim_type": "psychological",
+      "source_text_reference": "S04 turn T002",
+      "basis_chunk_ids": [
+        "740612_RC2_PARIS_S04_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "The subject 'he' is a pronoun resolved only via S03 context (a political leader); claim is scoped to the segment with that dependency noted.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740612_RC2_PARIS_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn T005",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim mapping.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "COUNTERACTS",
+      "target_node_id": "Concept_SocietalDegradation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T005",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the movement is trying to stop the degradation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740612_RC2_PARIS_S04_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn T009",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim mapping.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "Concept_FourRegulativePrinciples",
+      "source_node_type": "Concept",
+      "relationship_type": "COUNTERACTS",
+      "target_node_id": "Concept_SocietalDegradation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T009",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Following the four principles is stated to make one secure against degradation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740612_RC2_PARIS_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn T013",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim mapping.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "Concept_SpiritualElevation",
+      "source_node_type": "Concept",
+      "relationship_type": "REVERSES",
+      "target_node_id": "Concept_SocietalDegradation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T013",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "A criminal being raised to saintly shows degradation is reversible.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_007",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740612_RC2_PARIS_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn T015",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim mapping with quoted verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_008",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "Concept_SurrenderToKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "TRANSCENDS",
+      "target_node_id": "Concept_MaterialNatureMaya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T015 (BG 7.14)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 7.14: those who surrender cross beyond māyā.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_009",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "Concept_SurrenderToKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "DIRECTED_TOWARD",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T015 (BG 7.14)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "'surrenders unto Me' identifies Kṛṣṇa as the object of surrender.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_010",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "740612_RC2_PARIS_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn T015",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Winter analogy explicitly introduces the surrender teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_011",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "740612_RC2_PARIS_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn T015 (BG 7.14)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The quoted verse directly supports the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_012",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_T015",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "740612_RC2_PARIS_S04_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S04 turn T015",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly recited in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_013",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "740612_RC2_PARIS_S04_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turn T015",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's teaching directly rebuts the 'degradation is inescapable law' view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "740612_RC2_PARIS_S04_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns T003/T004 → T005",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear adjacency of question and answer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "740612_RC2_PARIS_S04_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns T006/T008 → T009",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's 'Yes, why not?' directly answers the Parīkṣit question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_016",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_Q_003",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "740612_RC2_PARIS_S04_ANS_003",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns T011/T014 → T013/T015",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'law of nature' objection is directly answered by the winter analogy and BG 7.14.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740612_RC2_PARIS_S04_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn T002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740612_RC2_PARIS_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn-to-claim mapping clear; referent of 'he' context-dependent.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Subject resolved via S03 context (a political leader).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740612_RC2_PARIS_S04_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "source_node_id": "740612_RC2_PARIS_S04_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "740612_RC2_PARIS_S04_T015",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04 segment",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "740612_RC2_PARIS_S04_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn T005",
+      "canonical_source_reference": "Room Conversation, Paris, 1974-06-12, S04, T005",
+      "raw_text_pointer": "That is Kṛṣṇa consciousness movement. We are trying to stop this degradation of the human society.",
+      "short_evidence_phrase": "We are trying to stop this degradation of the human society.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740612_RC2_PARIS_S04_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn T009",
+      "canonical_source_reference": "Room Conversation, Paris, 1974-06-12, S04, T009",
+      "raw_text_pointer": "If you follow these four principles---no illicit sex, no gambling, no intoxication, no meat---then you'll..., you are secure.",
+      "short_evidence_phrase": "four principles ... you are secure",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740612_RC2_PARIS_S04_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn T013",
+      "canonical_source_reference": "Room Conversation, Paris, 1974-06-12, S04, T013",
+      "raw_text_pointer": "Suppose one is degraded to become a criminal, thief, but he can be raised also to become a high, saintly person.",
+      "short_evidence_phrase": "a criminal ... can be raised ... to become a high, saintly person",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740612_RC2_PARIS_S04_EV_004",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S04 turn T015 (BG 7.14)",
+      "canonical_source_reference": "Bhagavad-gītā 7.14 (quoted in Room Conversation, Paris, 1974-06-12, S04)",
+      "raw_text_pointer": "daivī hy eṣā guṇa-mayī mama māyā duratyayā / mām eva ye prapadyante māyām etāṁ taranti te",
+      "short_evidence_phrase": "mām eva ye prapadyante māyām etāṁ taranti te",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly quoted; quoted source authority recorded on the scriptural_source_node.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740612_RC2_PARIS_S04_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn T002",
+      "canonical_source_reference": "Room Conversation, Paris, 1974-06-12, S04, T002",
+      "raw_text_pointer": "So his degradation is already complete, but because he's in the office, post, he does not agree that \"I am degraded.\" But from the public point of view, he's degraded.",
+      "short_evidence_phrase": "from the public point of view, he's degraded",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation; subject is a context-resolved pronoun.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "740612_RC2_PARIS_S04_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 7.14",
+      "citation_text_or_pointer": "daivī hy eṣā guṇa-mayī mama māyā duratyayā / mām eva ye prapadyante māyām etāṁ taranti te",
+      "quoted_text_as_appears": "daivī hy eṣā guṇa-mayī\nmama māyā duratyayā\n...\nmām eva ye prapadyante\nmāyām etāṁ taranti te",
+      "quoted_text_iast": "daivī hy eṣā guṇa-mayī mama māyā duratyayā mām eva ye prapadyante māyām etāṁ taranti te",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "\"Anyone who surrenders unto Me, he's above this degradation.\" (Prabhupāda's rendering; full verse: this divine energy of Mine, consisting of the three modes of material nature, is difficult to overcome, but those who surrender unto Me can easily cross beyond it.)",
+      "citation_marker_text": "Bg. 7.14",
+      "appears_in_paragraph_id": "740612_RC2_PARIS_S04_T015",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "740612_RC2_PARIS_S04_T015"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialNatureMaya",
+        "Concept_SurrenderToKrishna",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_7_14",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "daivī hy eṣā guṇa-mayī",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_14",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_14_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_14_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_14"
+      ],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 turn T015",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited with clear 'Bg. 7.14' marker; matches BG 7.14.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "740612_RC2_PARIS_S04_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "Śrīmad-Bhāgavatam (Parīkṣit Mahārāja's rule; personality of Kali) — reference only",
+      "citation_text_or_pointer": "We read in the Bhāgavatam how in King Parīkṣit's... under his rule, the people, there was no place for the personality of Kali to live, even though it was Kali-yuga.",
+      "quoted_text_as_appears": "We read in the Bhāgavatam how in King Parīkṣit's..., under his rule, the people, there was no place for the personality of Kali to live, even though it was Kali-yuga.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "the Bhāgavatam",
+      "appears_in_paragraph_id": "740612_RC2_PARIS_S04_T008",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "740612_RC2_PARIS_S04_T006",
+        "740612_RC2_PARIS_S04_T008"
+      ],
+      "citation_function": "provides_parallel_reference",
+      "supports_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_SocietalDegradation"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); narrated by Śukadeva Gosvāmī",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam (First Canto, Parīkṣit / Kali episode)",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 turns T006/T008 (Puṣṭa Kṛṣṇa, audience)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "General reference to SB raised by an audience member; no specific verse number given.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "740612_RC2_PARIS_S04_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Keeping warm in winter",
+      "source_domain": "Seasons / weather (winter)",
+      "target_domain": "Transcending the degrading course of material nature",
+      "analogy_summary": "Although the season is winter (unavoidably cold), one can still keep oneself warm; similarly, although the degrading course of material nature is strong and goes on according to its program, one who surrenders to Kṛṣṇa can keep oneself above the degradation.",
+      "illustrates_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialNatureMaya",
+        "Concept_SurrenderToKrishna"
+      ],
+      "source_text_reference": "S04 turn T015",
+      "limitations": "The analogy concerns protection within an unfavorable but ongoing condition (one does not stop winter, one shelters from it); the spiritual point is transcendence by surrender, not a material technique, and warmth is a bodily arrangement whereas crossing māyā is spiritual.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated introducing the surrender teaching.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "740612_RC2_PARIS_S04_RV_001",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Degradation is an inescapable law of nature",
+      "view_summary": "The view that the devolution of consciousness through the succeeding ages is an inevitable law of nature that no one can change or escape.",
+      "who_or_what_holds_view": "M. Lallier (audience), articulated/sharpened by Karandhara as the questioner's point",
+      "refuted_by_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_004",
+        "740612_RC2_PARIS_S04_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_004"
+      ],
+      "source_text_reference": "S04 turns T011/T014; refuted at T015 (and T013)",
+      "refutation_reason": "Though nature's course (daivī māyā) is strong and goes on according to program, one who surrenders to Kṛṣṇa crosses beyond it (BG 7.14); and even a degraded person can be raised, so degradation is not an unbreakable law.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Cosmology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "View is explicitly raised and explicitly answered.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "740612_RC2_PARIS_S04_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Follow the four regulative principles — no illicit sex, no gambling, no intoxication, and no meat-eating — to remain secure against degradation.",
+      "basis_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_FourRegulativePrinciples",
+        "Concept_SocietalDegradation"
+      ],
+      "source_text_reference": "S04 turn T009",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "ethical_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly prescribed with the stated result of security.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "740612_RC2_PARIS_S04_INS_002",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Surrender to Kṛṣṇa in order to rise above the degradation imposed by the strong course of material nature.",
+      "basis_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_SurrenderToKrishna",
+        "Concept_MaterialNatureMaya",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "S04 turn T015 (BG 7.14)",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly grounded in quoted BG 7.14; sensitive (transcendence/liberation).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "740612_RC2_PARIS_S04_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "The leader who clings to a degraded post",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A political leader clinging to his office becomes increasingly unpopular; his degradation is already complete from the public standpoint even though, holding the post, he will not admit he is degraded. (The referent, named 'Mr. Nixon' in the prior segment S03, is a pronoun 'he' within this segment.)",
+      "characters_or_persons": [
+        "an unnamed political leader (resolved via S03 context to Mr. Nixon)"
+      ],
+      "places": [],
+      "time_context": "1974 (contemporary at time of conversation)",
+      "source_text_reference": "S04 turn T002",
+      "teaching_purpose": "illustrates_claim",
+      "related_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_SocietalDegradation"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "740612_RC2_PARIS_S04_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "senior_review_required": false,
+      "confidence_reason": "Example is clear but its subject is a context-resolved pronoun; identity drawn from S03.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Topical/illustrative political example; not a doctrinal basis.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Consciousness Studies",
+    "Cosmology",
+    "Soteriology",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Ethics and Character",
+    "Comparative Philosophy",
+    "Preaching and Mission Layer",
+    "Leadership and Political Science",
+    "Psychology",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "740612_RC2_PARIS_S04_SVF_001",
+      "topic": "Transcending māyā by surrender (liberation-adjacent)",
+      "related_node_ids": [
+        "740612_RC2_PARIS_S04_CL_004",
+        "Concept_SurrenderToKrishna",
+        "740612_RC2_PARIS_S04_RV_001"
+      ],
+      "reason": "Touches transcendence of material nature / liberation; authority of this unit is conversational (P0C, cannot define siddhānta).",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered multi-step process, causal sequence, or transformation chain is present in this segment; degradation→reversal is a single contrast, not a staged chain.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are not available (PENDING_ALIGNMENT); stable segment-prefixed IDs used so confidence is not penalized.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets were not supplied in the input; segment and turn IDs preserve alignment.",
+      "impact": "low",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses transcending māyā by surrender to Kṛṣṇa (liberation-adjacent) and Kṛṣṇa-tattva; senior review flagged on related nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The pronoun 'he' in T002 and the named referent (Nixon) originate in context segment S03; resolved via context, not imported as a claim.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "CROSS_VERSE_LINK_NOTED",
+      "detail": "SB reference (Parīkṣit / personality of Kali) was raised by an audience member without a specific verse number; recorded as reference_only scriptural_source_node, NEEDS_SOURCE_VERIFICATION.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input embedded speaker_turns tag Prabhupāda turns as P0B, but the RC2 manifest profile is P0C (conversational). Per the inherited-authority rule, P0C is retained on all nodes; a human may review whether any statement warrants higher tier. Not acted on here.",
+      "severity": "info",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Prabhupāda turns authority inherited as P0C per RC2 manifest despite embedded P0B tags; escalation suggestion logged."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "740612_RC2_PARIS_S04_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740612_RC2_PARIS_S04_T003",
+      "question_text_or_pointer": "Is it possible now to predict/prevent — to stop — this degradation of human consciousness? (Lallier, restated by Yogeśvara T004)",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "740612_RC2_PARIS_S04_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turns T003/T004",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear audience question, restated by a devotee translator.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "740612_RC2_PARIS_S04_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740612_RC2_PARIS_S04_T006",
+      "question_text_or_pointer": "Is it like Parīkṣit Mahārāja's kingdom, where in Kali-yuga Kali's influence was not felt because of strict obeyance to the laws of God — is this possible even today? (Puṣṭa Kṛṣṇa, T006/T008)",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "740612_RC2_PARIS_S04_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turns T006/T008",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear audience question referencing the Bhāgavatam.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "740612_RC2_PARIS_S04_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740612_RC2_PARIS_S04_T011",
+      "question_text_or_pointer": "Is degradation not a law of nature — since the Vedas outline the ages succeeding one another, isn't the devolution inevitable and unchangeable? (Lallier T011, sharpened by Karandhara T014)",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "740612_RC2_PARIS_S04_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turns T011/T014",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Objection clearly stated and reframed by a devotee.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "740612_RC2_PARIS_S04_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "answered_by_turn_id": "740612_RC2_PARIS_S04_T005",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "740612_RC2_PARIS_S04_Q_001"
+      ],
+      "basis_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_001"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn T005",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to the question of stopping degradation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "740612_RC2_PARIS_S04_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "answered_by_turn_id": "740612_RC2_PARIS_S04_T009",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "740612_RC2_PARIS_S04_Q_002"
+      ],
+      "basis_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn T009",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct affirmative answer with the four principles as the means.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "740612_RC2_PARIS_S04_ANS_003",
+      "applies_to_verse_ids": [
+        "BG_7_14"
+      ],
+      "applies_to_segment_ids": [
+        "740612_RC2_PARIS_S04"
+      ],
+      "answered_by_turn_id": "740612_RC2_PARIS_S04_T015",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "740612_RC2_PARIS_S04_Q_003"
+      ],
+      "basis_claim_ids": [
+        "740612_RC2_PARIS_S04_CL_004",
+        "740612_RC2_PARIS_S04_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turns T013 and T015",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Winter analogy + BG 7.14 answer the law-of-nature objection; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "740612_RC2_PARIS_S04_XSL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "740612_RC2_PARIS_S04_CL_005",
+      "to_segment_id": "740612_RC2_PARIS_S03",
+      "to_reference_hint": "Mr. Nixon example (elected president being 'dragged, come down') introduced in S03; the pronoun 'he' in S04 T002 refers back to it.",
+      "evidence_span_or_pointer": "S04 T002: 'the more he sticks to his position, he's becoming unpopular'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Pronoun continuation from the immediately preceding segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "740612_RC2_PARIS_S04_XSL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "740612_RC2_PARIS_S04_CL_001",
+      "to_segment_id": "740612_RC2_PARIS_S03",
+      "to_reference_hint": "The theme of degradation through the four ages and evolution/devolution of consciousness is carried over from S03.",
+      "evidence_span_or_pointer": "S04 T004/T005 continue the 'degradation of human consciousness throughout the ages' discussion begun in S03.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit topical continuity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this segment falls outside the registered domains, node types, relationship types, or chunk/claim types; all content maps cleanly to existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "740612_RC2_PARIS_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical registry-style names (merge candidates) per P0.5; all segment-scoped IDs carry the 740612_RC2_PARIS_S04 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Anyone who surrenders unto Me, he's above this degradation (transcending māyā)",
+        "why_flagged": "Liberation/transcendence topic; must be presented as supported by BG 7.14, not as a conversational definition of siddhānta (unit is P0C).",
+        "handling": "Retained with scriptural support (BG 7.14, P0A quoted source); senior_review_required true on related nodes."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Frame as: 'According to BG 7.14, those who surrender to Kṛṣṇa cross beyond the insurmountable modes of material nature.'",
+    "notes": "No doctrinally unsafe wording (no jīva-Kṛṣṇa oneness, no Māyāvāda conclusions); content aligns with personalist siddhānta and is scripturally grounded."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human review of authority inheritance (manifest P0C vs embedded P0B tags) is advised but does not block staging.",
+      "Verify the SB (Parīkṣit/Kali) reference and attach a specific passage ID during citation normalization."
+    ],
+    "minor_improvements": [
+      "Attach timestamps and character offsets when available.",
+      "Confirm the S03 referent (Nixon) when promoting the leader story/claim."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

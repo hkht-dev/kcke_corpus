@@ -1,0 +1,2109 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_740613_RC1_PARIS_S15",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "740613_RC1_PARIS_S15",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "740613_RC1_PARIS.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_740613_RC1_PARIS_S15",
+    "lecture_id": "740613_RC1_PARIS",
+    "title": "Room Conversation with Mr. Deshimaru",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "740613_RC1_PARIS_S15",
+    "segment_index": 15,
+    "total_segments": 16,
+    "previous_segment_id": "740613_RC1_PARIS_S14",
+    "next_segment_id": "740613_RC1_PARIS_S16",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 740613_RC1_PARIS_S15>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 740613_RC1_PARIS_S15>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Room conversation in English; the guest Mr. Deshimaru speaks in French (marked [French]) and is translated by devotees. Target segment English turns extracted; untranslated [French] turns carry no extractable content.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary); audience: Mr. Deshimaru (guest), Puṣṭa Kṛṣṇa, Yogeśvara, Karandhara (devotees)",
+    "section_type": "qa_segment",
+    "date": "1974-06-13",
+    "place": "Paris",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "740613_RC1_PARIS_S15",
+    "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — segment S15",
+    "raw_text_ref": "740613_RC1_PARIS_S15 target segment",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "740613_RC1_PARIS",
+    "lecture_title": "Room Conversation with Mr. Deshimaru",
+    "date_iso": "1974-06-13",
+    "location": "Paris",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "740613_RC1_PARIS_S15",
+    "segment_index": 15,
+    "boundary_type": "pipeline_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue on whether the living force (soul) and the body are the same or distinct. Prabhupāda argues the body becomes dead because the soul departs, while the living force continues; the materialist/Zen view that soul and body are identical cannot be proven.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 60,
+    "speaker_turns": [
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But you are a fool. \"In your own way\" means foolish way. You do not know.",
+        "source_text_reference": "S15 turn 2 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T004",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The example is that this body, there is a living force within the body which is causing it to move and to work, and that living force is the soul. And when the soul leaves this body, then the body is no longer moving and eating and talking and hearing and seeing. So in the same way, in this universe there is a greater, spiritual person, and His body, in a sense, is this whole universe, and it is moving on the same principle because He is the supreme consciousness.",
+        "source_text_reference": "S15 turn 4 (Puṣṭa Kṛṣṇa, devotee restating Prabhupāda's analogy)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T005",
+        "speaker": "M. Deshimaru",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But what do you know about the soul leaving the body? Maybe when the body leaves the soul, the soul also dies.",
+        "source_text_reference": "S15 turn 5 (Deshimaru, guest)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T007",
+        "speaker": "M. Deshimaru",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I think it is same thing.",
+        "source_text_reference": "S15 turn 7 (Deshimaru, guest)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You think, but how you can prove?",
+        "source_text_reference": "S15 turn 8 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, you cannot prove. When the soul is gone...",
+        "source_text_reference": "S15 turn 10 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, I can prove that the body is dead because the soul is gone.",
+        "source_text_reference": "S15 turn 12 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How you can explain? Why the body's hand is there, leg is there, head is there, why it stopped working?",
+        "source_text_reference": "S15 turn 17 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So why don't you... If you know that, then replace that cell.",
+        "source_text_reference": "S15 turn 20 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How you can change? Can you make the dead body alive?",
+        "source_text_reference": "S15 turn 25 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T029",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, he says that the living force and the body is the same.",
+        "source_text_reference": "S15 turn 29 (Prabhupāda restating Deshimaru's view)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740613_RC1_PARIS_S15_T031",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Does he not say? But why the body becomes dead, and the living force go on? Why?",
+        "source_text_reference": "S15 turn 31 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "740613_RC1_PARIS_S15",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_740613_RC1_PARIS_S15",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Mr. Deshimaru — segment S15",
+      "work_id": "740613_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 15,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "parent_node_id": "740613_RC1_PARIS",
+      "source_text_reference": "S15 full segment",
+      "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — S15",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly provided in the input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740613_RC1_PARIS_S15_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — body is dead because soul is gone",
+      "work_id": "740613_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "parent_node_id": "LECTURE_740613_RC1_PARIS_S15",
+      "source_text_reference": "S15 turn 12",
+      "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — S15 T012",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with clear speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740613_RC1_PARIS_S15_T031",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — body dies but living force goes on",
+      "work_id": "740613_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 31,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "parent_node_id": "LECTURE_740613_RC1_PARIS_S15",
+      "source_text_reference": "S15 turn 31",
+      "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — S15 T031",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with clear speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740613_RC1_PARIS_S15_T005",
+      "node_type": "Question",
+      "label": "Deshimaru objection — maybe when the body dies the soul also dies",
+      "work_id": "740613_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "parent_node_id": "LECTURE_740613_RC1_PARIS_S15",
+      "source_text_reference": "S15 turn 5",
+      "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — S15 T005",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit guest turn; non-authoritative objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_740613_RC1_PARIS_S15_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You think, but how you can prove? ... Yes, you cannot prove.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "parent_ref": "LECTURE_740613_RC1_PARIS_S15",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda challenges the guest's assertion that soul and body are the same: 'You think, but how you can prove?' and 'Yes, you cannot prove.' The claim of identity between soul and body is an unprovable belief.",
+      "source_text_reference": "S15 turns 8, 10",
+      "summary": "The materialist assertion that soul and body are identical cannot be proven.",
+      "answers_questions": [
+        "Can it be proven that body and soul are the same?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement; authority capped at P0C per conversation-unit inheritance rule.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740613_RC1_PARIS_S15_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes, I can prove that the body is dead because the soul is gone. ... Why the body's hand is there, leg is there, head is there, why it stopped working?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "parent_ref": "LECTURE_740613_RC1_PARIS_S15",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda proves the soul-body distinction empirically: the body is dead because the soul has departed. Although the hand, leg, and head all remain present in the corpse, the body has stopped working — demonstrating that the animating living force is distinct from the physical limbs.",
+      "source_text_reference": "S15 turns 12, 17",
+      "summary": "The body is dead because the soul departs; the intact-but-nonfunctioning corpse proves soul and body are distinct.",
+      "answers_questions": [
+        "How can the soul-body distinction be proven?",
+        "Why does an intact body stop working at death?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_002",
+        "LECTURE_740613_RC1_PARIS_S15_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_REL_003",
+        "LECTURE_740613_RC1_PARIS_S15_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear, direct conversational argument from Prabhupāda; authority capped at P0C.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740613_RC1_PARIS_S15_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "How you can change? Can you make the dead body alive?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "parent_ref": "LECTURE_740613_RC1_PARIS_S15",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda replies to the suggestion that the terms could be reinterpreted: 'Can you make the dead body alive?' The irreversibility of death — the impossibility of restoring life to a dead body by material means — confirms that life/the soul is not a producible material property of the body.",
+      "source_text_reference": "S15 turns 20, 25",
+      "summary": "A dead body cannot be made alive again by material means, confirming life is not a material product of the body.",
+      "answers_questions": [
+        "Can materialists restore the dead body to life by replacing cells?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct rhetorical challenge; clear content, authority capped at P0C.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740613_RC1_PARIS_S15_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But why the body becomes dead, and the living force go on? Why?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "parent_ref": "LECTURE_740613_RC1_PARIS_S15",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda presses the point: if the living force and the body were the same, why does the body become dead while the living force continues on? The divergent fates of the perishing body and the continuing living force refute the identity thesis.",
+      "source_text_reference": "S15 turn 31",
+      "summary": "The body perishes while the living force continues, proving the two are distinct rather than identical.",
+      "answers_questions": [
+        "If body and living force are the same, why does only the body die?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_REL_004",
+        "LECTURE_740613_RC1_PARIS_S15_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational argument distinguishing soul from body; authority capped at P0C.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_LivingForceSoul",
+      "label": "Living force / soul (ātmā)",
+      "type": "ontological_entity",
+      "aliases": [
+        "living force",
+        "soul",
+        "spirit soul",
+        "ātmā"
+      ],
+      "sanskrit_labels": [
+        "ātmā"
+      ],
+      "description": "The conscious animating principle within the body that causes it to move, eat, talk, hear and see; identified in this segment as the soul, distinct from the material body and continuing after the body dies.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S15 turn 4",
+        "S15 turn 12",
+        "S15 turn 31"
+      ],
+      "source_occurrence_refs": [
+        "S15 turns 4, 10, 12, 29, 31"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_002",
+        "LECTURE_740613_RC1_PARIS_S15_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_INS_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Atma",
+        "Concept_LivingForce"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present; per-segment registry action set to merge_candidate pending global resolution.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material body",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "physical body",
+        "dead body",
+        "corpse"
+      ],
+      "sanskrit_labels": [
+        "deha",
+        "śarīra"
+      ],
+      "description": "The physical body with its limbs (hand, leg, head); here contrasted with the living force — it stops working and becomes dead when the soul departs, though its parts remain present.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S15 turn 17"
+      ],
+      "source_occurrence_refs": [
+        "S15 turns 4, 12, 17, 25, 31"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PhysicalBody",
+        "Concept_Deha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present; registry action merge_candidate in per-segment mode.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Death",
+      "label": "Death (departure of the soul)",
+      "type": "process",
+      "aliases": [
+        "death",
+        "dead body",
+        "bodily death"
+      ],
+      "sanskrit_labels": [
+        "mṛtyu"
+      ],
+      "description": "The event in which the body ceases to function; in this segment, caused by the departure of the living force (soul) from the body, while the body's parts remain present.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S15 turn 12",
+        "S15 turn 31"
+      ],
+      "source_occurrence_refs": [
+        "S15 turns 12, 17, 25, 31"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mrtyu",
+        "Concept_BodilyDeath"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present in the death-argument; merge_candidate pending global resolution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremePersonConsciousness",
+      "label": "Supreme Person / supreme consciousness",
+      "type": "theological_entity",
+      "aliases": [
+        "greater spiritual person",
+        "supreme consciousness",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [],
+      "description": "The greater spiritual person who is the supreme consciousness animating the entire universe, in the devotee's macrocosmic analogy: as the soul animates the individual body, the Supreme Person animates the universe, which is in a sense His body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S15 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S15 turn 4 (Puṣṭa Kṛṣṇa, devotee restatement)"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhagavan",
+        "Concept_Supersoul",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Stated by a disciple (Puṣṭa Kṛṣṇa) restating Prabhupāda's cosmic analogy, not directly by Prabhupāda in this segment; Kṛṣṇa-tattva sensitive — flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Universe",
+      "label": "Universe (cosmic manifestation)",
+      "type": "ontological_entity",
+      "aliases": [
+        "whole universe",
+        "cosmic manifestation"
+      ],
+      "sanskrit_labels": [],
+      "description": "The entire universe, presented in the devotee's analogy as, in a sense, the body of the Supreme Person, moving by the same principle as the body is moved by the soul.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S15 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S15 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CosmicManifestation",
+        "Concept_Brahmanda"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Appears only within the disciple's macrocosmic analogy; merge_candidate pending global resolution.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_740613_RC1_PARIS_S15_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You think, but how you can prove? ... Yes, you cannot prove.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "claim_text": "The assertion that the soul (living force) and the body are the same thing is a mere belief that cannot be proven.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S15 turns 8, 10 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Prabhupāda statement; conversational authority capped at P0C.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740613_RC1_PARIS_S15_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yes, I can prove that the body is dead because the soul is gone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "claim_text": "The body becomes dead because the soul has departed from it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S15 turn 12 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Prabhupāda statement; conversational authority capped at P0C.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740613_RC1_PARIS_S15_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Why the body's hand is there, leg is there, head is there, why it stopped working?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "claim_text": "Although all the body's parts (hand, leg, head) remain present in the dead body, the body stops working — which materialism cannot explain and which indicates the departure of the distinct animating soul.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S15 turn 17 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Consciousness Studies",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Prabhupāda argument; conversational authority capped at P0C.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740613_RC1_PARIS_S15_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "How you can change? Can you make the dead body alive?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "claim_text": "A dead body cannot be made alive again by material means, showing that life is not a producible material property of the body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S15 turns 20, 25 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_005"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct rhetorical challenge from Prabhupāda; conversational authority capped at P0C.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740613_RC1_PARIS_S15_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But why the body becomes dead, and the living force go on? Why?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "claim_text": "The body perishes while the living force continues on; this divergence proves the living force (soul) is distinct from the body and not identical to it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S15 turn 31 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_006"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct Prabhupāda argument distinguishing soul from body; conversational authority capped at P0C.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "LECTURE_740613_RC1_PARIS_S15",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_740613_RC1_PARIS_S15_T012",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S15 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment relationship, directly supported by segment structure.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "LECTURE_740613_RC1_PARIS_S15_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_740613_RC1_PARIS_S15_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S15 turns 8, 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "LECTURE_740613_RC1_PARIS_S15_EV_002",
+      "source_node_type": "Evidence",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_740613_RC1_PARIS_S15_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S15 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Evidence pointer directly supports the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "LECTURE_740613_RC1_PARIS_S15_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_740613_RC1_PARIS_S15_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S15 turn 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_006"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim directly refutes the identity-of-soul-and-body view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "Concept_LivingForceSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S15 turns 12, 17, 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_002",
+        "LECTURE_740613_RC1_PARIS_S15_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Central ontological distinction asserted by Prabhupāda throughout the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "Concept_LivingForceSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "REMAINS_SAME_ACROSS",
+      "target_node_id": "Concept_Death",
+      "target_node_type": "Concept",
+      "source_text_reference": "S15 turn 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the living force 'go on' while the body becomes dead; persistence of the soul through death.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "Concept_MaterialBody",
+      "source_node_type": "Concept",
+      "relationship_type": "UNDERGOES",
+      "target_node_id": "Concept_Death",
+      "target_node_type": "Concept",
+      "source_text_reference": "S15 turns 12, 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The body becoming dead is directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "LECTURE_740613_RC1_PARIS_S15_T031",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_740613_RC1_PARIS_S15_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S15 turn 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_006"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn directly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "LECTURE_740613_RC1_PARIS_S15_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_SupremePersonConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S15 turn 4",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Analogy stated by a disciple restating Prabhupāda's cosmic teaching; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "Concept_Universe",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_SupremePersonConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S15 turn 4",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_004"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "The universe is presented as the body moved by the Supreme Person/supreme consciousness in the disciple's analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740613_RC1_PARIS_S15_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "source_node_id": "LECTURE_740613_RC1_PARIS_S15_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_740613_RC1_PARIS_S15_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S15 turns 9, 13 (question) → turn 12 (answer)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The guest/devotee question about proving the soul-body distinction is answered by Prabhupāda within the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_740613_RC1_PARIS_S15_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S15 turns 8, 10 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — S15",
+      "raw_text_pointer": "You think, but how you can prove? ... Yes, you cannot prove.",
+      "short_evidence_phrase": "how you can prove? ... you cannot prove",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational evidence from Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740613_RC1_PARIS_S15_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S15 turn 12 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — S15",
+      "raw_text_pointer": "Yes, I can prove that the body is dead because the soul is gone.",
+      "short_evidence_phrase": "the body is dead because the soul is gone",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational evidence from Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740613_RC1_PARIS_S15_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S15 turn 17 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — S15",
+      "raw_text_pointer": "Why the body's hand is there, leg is there, head is there, why it stopped working?",
+      "short_evidence_phrase": "hand is there, leg is there, head is there, why it stopped working",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational evidence from Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740613_RC1_PARIS_S15_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S15 turn 4 (Puṣṭa Kṛṣṇa, devotee)",
+      "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — S15",
+      "raw_text_pointer": "there is a living force within the body which is causing it to move and to work, and that living force is the soul ... in this universe there is a greater, spiritual person, and His body, in a sense, is this whole universe ... because He is the supreme consciousness.",
+      "short_evidence_phrase": "living force within the body ... in the universe a greater spiritual person, supreme consciousness",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 72,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Spoken by a disciple restating Prabhupāda's cosmic analogy; not a direct Prabhupāda turn in this segment. Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740613_RC1_PARIS_S15_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S15 turns 20, 25 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — S15",
+      "raw_text_pointer": "If you know that, then replace that cell. ... How you can change? Can you make the dead body alive?",
+      "short_evidence_phrase": "Can you make the dead body alive?",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational evidence from Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740613_RC1_PARIS_S15_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S15 turn 31 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation with Mr. Deshimaru, Paris, June 13, 1974 — S15",
+      "raw_text_pointer": "But why the body becomes dead, and the living force go on? Why?",
+      "short_evidence_phrase": "why the body becomes dead, and the living force go on",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational evidence from Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_740613_RC1_PARIS_S15_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Soul in the body : Supreme Person in the universe",
+      "source_domain": "the living force (soul) animating the individual body",
+      "target_domain": "the Supreme Person (supreme consciousness) animating the whole universe, which is in a sense His body",
+      "analogy_summary": "As the living force (soul) within the body causes it to move, eat, talk, hear and see — and the body becomes inert when the soul leaves — so in the universe there is a greater spiritual person, the supreme consciousness, whose body is in a sense the whole universe, which is moved by the same principle. Stated by the disciple Puṣṭa Kṛṣṇa restating Prabhupāda's cosmic teaching.",
+      "illustrates_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_LivingForceSoul",
+        "Concept_SupremePersonConsciousness",
+        "Concept_Universe"
+      ],
+      "source_text_reference": "S15 turn 4 (Puṣṭa Kṛṣṇa)",
+      "limitations": "An analogy; the macrocosmic parallel is illustrative and must not be pressed to imply that the universe is literally the Supreme Lord's material form in every respect, nor used to define Kṛṣṇa/Bhagavān-tattva. Spoken by a disciple, not Prabhupāda directly in this segment; requires senior doctrinal review.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Clearly present but spoken by a disciple restating Prabhupāda; Kṛṣṇa-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_740613_RC1_PARIS_S15_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The soul (living force) and the body are the same thing",
+      "view_summary": "The guest Mr. Deshimaru holds that the living force and the body are identical ('I think it is same thing'), and that when the body dies the soul also dies ('Maybe when the body leaves the soul, the soul also dies'). He further claims materialists can reinterpret life and death at will.",
+      "who_or_what_holds_view": "Mr. Deshimaru (Zen/materialist standpoint); supported by a materialist/scientific appeal to cellular movement (via Yogeśvara's relay)",
+      "refuted_by_claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_002",
+        "LECTURE_740613_RC1_PARIS_S15_CL_003",
+        "LECTURE_740613_RC1_PARIS_S15_CL_004",
+        "LECTURE_740613_RC1_PARIS_S15_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_005"
+      ],
+      "source_text_reference": "S15 turns 5, 7, 15, 24, 29 (Deshimaru/relay) vs. Prabhupāda turns 12, 17, 25, 31",
+      "refutation_reason": "If body and soul were identical, the intact body (hand, leg, head present) would not stop working at death, and the living force would not continue on while the body perishes; the identity thesis is also unprovable and cannot restore a dead body to life.",
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Comparative Philosophy",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The refuted view and its refutation are both explicit in the segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_740613_RC1_PARIS_S15_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that the living force (soul) is distinct from the material body — proven by the fact that an intact body stops working, becomes dead, and cannot be revived once the soul departs, while the living force continues on.",
+      "basis_claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_002",
+        "LECTURE_740613_RC1_PARIS_S15_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_LivingForceSoul",
+        "Concept_MaterialBody"
+      ],
+      "source_text_reference": "S15 turns 12, 17, 25, 31",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived understanding-instruction implicit in Prabhupāda's repeated proof of the soul-body distinction; conversational authority.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Ontology",
+    "Jiva-tattva",
+    "Eschatology",
+    "Consciousness Studies",
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Epistemology",
+    "Modern Commentary Layer",
+    "Cosmology"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "SENSITIVE_TOPIC",
+      "topic": "jiva-tattva (soul distinct from body and continuing after death)",
+      "node_refs": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_002",
+        "LECTURE_740613_RC1_PARIS_S15_CL_005",
+        "LECTURE_740613_RC1_PARIS_S15_RV_001",
+        "Concept_LivingForceSoul"
+      ],
+      "senior_review_required": true,
+      "note": "Soul-body distinction and survival of the soul are jīva-tattva; conversation unit is P0C and cannot define siddhānta — review before any doctrinal use."
+    },
+    {
+      "flag_type": "SENSITIVE_TOPIC",
+      "topic": "Krishna-tattva / Bhagavat-tattva (Supreme Person as supreme consciousness animating the universe)",
+      "node_refs": [
+        "LECTURE_740613_RC1_PARIS_S15_ANALOGY_001",
+        "Concept_SupremePersonConsciousness",
+        "Concept_Universe"
+      ],
+      "senior_review_required": true,
+      "note": "Macrocosmic analogy spoken by a disciple; must not be used to define Bhagavān-tattva. Senior doctrinal review required."
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture, song, or ācārya work is quoted or paraphrased within this target segment; the discussion is a free philosophical exchange.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/progression sequence of stages is present; the segment is argumentative dialogue, not a staged process.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrated story, incident, līlā, or anecdote occurs in the target segment; it is a live debate on body/soul identity.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "sanskrit_terms",
+      "layer_or_field": "sanskrit_terms",
+      "description": "No Sanskrit/IAST terms are spoken within the target segment (no verse recited here).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "timestamps",
+      "description": "timestamp_start/timestamp_end are null (PENDING_ALIGNMENT); char offsets also absent. Node IDs are stable and segment-prefixed so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_required": "align timestamps/char offsets in a later pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva (soul distinct from and surviving the body) and Kṛṣṇa/Bhagavat-tattva (Supreme Person as supreme consciousness). Relevant nodes flagged senior_review_required.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The target-segment input manifest labels Prabhupāda's speaker_turns as P0B, but the lecture metadata and the mandatory conversation-unit inheritance rule classify this room conversation (RC1) as P0C (can_define_siddhanta: false). Per the overriding rule, all extracted Prabhupāda nodes were emitted as P0C, not P0B. A human may review whether any statement warrants escalation; the pipeline must not act on this silently.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "The macrocosmic soul→universe analogy and the Supreme-consciousness concept were spoken by the disciple Puṣṭa Kṛṣṇa (audience role), not by Prabhupāda directly in this segment. They are recorded as P0C context/analogy with review_status NEEDS_SENIOR_REVIEW and are NOT attributed to Prabhupāda as authoritative siddhānta.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship REL_006 uses REMAINS_SAME_ACROSS (Concept_LivingForceSoul → Concept_Death) to express the soul's persistence through bodily death; verb drawn from the mandatory direction-rule table, flagged for vocabulary review.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 8,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Conversation-unit authority capped at P0C despite per-turn P0B in input (see AUTHORITY_ESCALATION_SUGGESTED).",
+      "Disciple-spoken macrocosmic analogy flagged for senior review; not attributed to Prabhupāda as siddhānta.",
+      "REMAINS_SAME_ACROSS verb flagged for relationship-vocabulary review."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_740613_RC1_PARIS_S15_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740613_RC1_PARIS_S15_T009",
+      "question_text_or_pointer": "How you can prove that the body...? / how can we prove the body [and soul are distinct]?",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S15 turns 9, 13 (Deshimaru/Puṣṭa Kṛṣṇa relay)",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Question about how the soul-body distinction can be proven is explicit; partly relayed by devotee.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_740613_RC1_PARIS_S15_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740613_RC1_PARIS_S15_T005",
+      "question_text_or_pointer": "What do you know about the soul leaving the body? Maybe when the body leaves the soul, the soul also dies.",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S15 turn 5 (Deshimaru, guest)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit guest objection; non-authoritative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_740613_RC1_PARIS_S15_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740613_RC1_PARIS_S15"
+      ],
+      "answered_by_turn_id": "740613_RC1_PARIS_S15_T012",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_740613_RC1_PARIS_S15_CL_002",
+        "LECTURE_740613_RC1_PARIS_S15_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S15 turns 12, 17 (Prabhupāda)",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda directly answers how the distinction is proven: the body is dead because the soul is gone, though the limbs remain. Authority capped at P0C per conversation-unit rule.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_740613_RC1_PARIS_S15_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_740613_RC1_PARIS_S15_ANALOGY_001",
+      "to_segment_id": "740613_RC1_PARIS_S14",
+      "to_reference_hint": "The pilot-of-the-cosmic-manifestation analogy (soul moving body :: Supreme pilot moving the cosmic manifestation) developed by Prabhupāda in S14; Puṣṭa Kṛṣṇa's S15 restatement continues it.",
+      "evidence_span_or_pointer": "S15 turn 4: 'in this universe there is a greater, spiritual person, and His body, in a sense, is this whole universe'; S15 turn 3 notes Deshimaru 'understands the analogy but not what it's meant to prove'.",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "The macrocosmic analogy here clearly continues the cosmic-pilot teaching of the previous segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_740613_RC1_PARIS_S15_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_740613_RC1_PARIS_S15_CL_005",
+      "to_segment_id": "740613_RC1_PARIS_S16",
+      "to_reference_hint": "Prabhupāda's question 'why the body becomes dead, and the living force go on?' is pursued in S16, where Deshimaru answers that karma persists and the cut-hand consciousness argument is developed.",
+      "evidence_span_or_pointer": "S15 turn 31 'But why the body becomes dead, and the living force go on? Why?' leads directly into S16.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The closing question of S15 is taken up at the start of S16.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No novelty beyond the registered schema: the segment is a standard body/soul ontology debate with a macrocosmic analogy, fully representable by existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_740613_RC1_PARIS_S15",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped IDs use the LECTURE_740613_RC1_PARIS_S15_ prefix; concept IDs use canonical Concept_ registry IDs (merge_candidate) per P0.5."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_006 uses REMAINS_SAME_ACROSS for soul persistence through death — confirm verb vocabulary."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Macrocosmic analogy equating the universe with the Supreme Person's body ('His body, in a sense, is this whole universe') — risk of implying Māyāvāda-style identity if pressed beyond analogy."
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Keep the universe-as-body statement explicitly as an analogy for the Supreme consciousness animating the cosmos; do not assert literal material identity of the Lord and the universe.",
+    "notes": "Disciple-spoken analogy; recorded as P0C context and flagged NEEDS_SENIOR_REVIEW. No statement collapses jīva and Supreme into identity; the segment in fact distinguishes soul from body."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human review of the P0B→P0C authority reconciliation for this room conversation.",
+      "Senior doctrinal review of the disciple-spoken macrocosmic Supreme-consciousness analogy."
+    ],
+    "minor_improvements": [
+      "Align timestamps/char offsets in a later pass.",
+      "Confirm REMAINS_SAME_ACROSS relationship verb in the controlled vocabulary."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

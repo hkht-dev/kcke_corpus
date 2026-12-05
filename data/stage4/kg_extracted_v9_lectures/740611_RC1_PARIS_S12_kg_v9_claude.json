@@ -1,0 +1,3473 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_740611_RC1_PARIS_S12",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "740611_RC1_PARIS_S12",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "740611_RC1_PARIS.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_740611_RC1_PARIS_S12",
+    "lecture_id": "740611_RC1_PARIS",
+    "title": "Room Conversation with Monsieur Mesman",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "740611_RC1_PARIS_S12",
+    "segment_index": 12,
+    "total_segments": 12,
+    "previous_segment_id": "740611_RC1_PARIS_S11",
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 740611_RC1_PARIS_S12>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 740611_RC1_PARIS_S12>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "SB_2_1_2",
+      "SB_7_5_31",
+      "BG_18_61"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation / guest reception",
+      "deity_or_person_honored": null,
+      "ceremony_stage": "conclusion",
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verse fragments (BG/SB) and a quoted Bengali/Hindi phrase (āmāra ājñā hana isko bolo naya[?])",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience devotees non-authoritative",
+    "section_type": "qa_segment",
+    "date": "1974-06-11",
+    "place": "Paris",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "740611_RC1_PARIS / segment S12",
+    "canonical_source_reference": "Room Conversation with Monsieur Mesman, Paris, June 11, 1974 — segment 12",
+    "raw_text_ref": "LECTURE_740611_RC1_PARIS_S12",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "740611_RC1_PARIS",
+    "lecture_title": "Room Conversation with Monsieur Mesman",
+    "date_iso": "1974-06-11",
+    "location": "Paris",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "740611_RC1_PARIS_S12",
+    "segment_index": 12,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S12 — see transcript between markers (preserved; quoted verses represented as scriptural_source_nodes).",
+    "verse_refs": [
+      "SB_2_1_2",
+      "SB_7_5_31",
+      "BG_18_61"
+    ],
+    "segment_discussed_refs": [
+      "SB_2_1_2",
+      "SB_7_5_31",
+      "BG_18_61"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_2_1_2",
+      "SB_7_5_31",
+      "BG_18_61"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "740611_RC1_PARIS_S12_T000",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Everyone has got obligation. Even the tiger... [saintly person feeding tigers milk; animals can be trained like dogs and appreciate love/food; Haridāsa Ṭhākura and the snake; BG 18.61 Kṛṣṇa in everyone's heart dictating; cow-killers throw milk to hogs and are proud of civilization like jackals and vultures; KC movement will transform them; SB 2.1.2 and SB 7.5.31 — materialists absorbed in external features do not know ātma-tattva].",
+        "source_text_reference": "S12 opening Prabhupāda monologue (continuation; unlabeled in input turns array)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740611_RC1_PARIS_S12_T001",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You said, Prabhupāda, about these restaurants... invite them and give them everything. They can have wife, family, place to stay, nice food. Simply they have to be civilized.",
+        "source_text_reference": "S12 turn T001",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740611_RC1_PARIS_S12_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We do not deny anything. We simply request, 'Be civilized, Kṛṣṇa conscious.' And this is practical; everyone is seeing this. We have got gṛhasthas, vānaprasthas, brahmacārī, sannyāsī. We have no such objection.",
+        "source_text_reference": "S12 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740611_RC1_PARIS_S12_T005",
+        "speaker": "Yogeśvara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "College reform groups (YMCA, church groups, social workers) tried to reform wild young people but could not; anecdote of one troubled boy indistinguishable from the rest.",
+        "source_text_reference": "S12 turn T005",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "740611_RC1_PARIS_S12",
+    "paragraphs": [
+      {
+        "paragraph_id": "740611_RC1_PARIS_S12_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Everyone has got obligation. Even the tiger... (animal-training / saintly person / Haridāsa Ṭhākura / BG 18.61 / critique of material civilization / SB 2.1.2 / SB 7.5.31).",
+        "source_text_reference": "S12 Prabhupāda opening monologue",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "740611_RC1_PARIS_S12_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "We do not deny anything. We simply request, 'Be civilized, Kṛṣṇa conscious.' ... gṛhasthas, vānaprasthas, brahmacārī, sannyāsī. We have no such objection.",
+        "source_text_reference": "S12 turn T004",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "740611_RC1_PARIS_S12_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Monsieur Mesman — Segment 12",
+      "work_id": "740611_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_2_1_2",
+        "SB_7_5_31",
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_node_id": "740611_RC1_PARIS",
+      "source_text_reference": "S12 full segment",
+      "canonical_source_reference": "Room Conversation with Monsieur Mesman, Paris, June 11, 1974 — segment 12",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit in input markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740611_RC1_PARIS_S12_T000",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda opening teaching monologue (S12)",
+      "work_id": "740611_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_2_1_2",
+        "SB_7_5_31",
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_node_id": "740611_RC1_PARIS_S12_SEG",
+      "source_text_reference": "S12 opening Prabhupāda monologue",
+      "canonical_source_reference": "Room Conversation, Paris, June 11, 1974 — S12",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Speaker clearly Prabhupāda (continuation of his speech; no other speaker label precedes the restaurant exchange).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740611_RC1_PARIS_S12_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Puṣṭa Kṛṣṇa — restaurant recollection/clarification",
+      "work_id": "740611_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_node_id": "740611_RC1_PARIS_S12_SEG",
+      "source_text_reference": "S12 turn T001",
+      "canonical_source_reference": "Room Conversation, Paris, June 11, 1974 — S12 T001",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740611_RC1_PARIS_S12_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — 'We do not deny anything' (answer)",
+      "work_id": "740611_RC1_PARIS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_node_id": "740611_RC1_PARIS_S12_SEG",
+      "source_text_reference": "S12 turn T004",
+      "canonical_source_reference": "Room Conversation, Paris, June 11, 1974 — S12 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740611_RC1_PARIS_S12_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "BG 18.61 citation (īśvaraḥ sarva-bhūtānāṁ hṛd-deśe...)",
+      "work_id": "BG",
+      "chapter_id": "BG_18",
+      "verse_id": "BG_18_61",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_node_id": "740611_RC1_PARIS_S12_T000",
+      "source_text_reference": "S12 opening monologue",
+      "canonical_source_reference": "Bhagavad-gītā 18.61",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse fragment and reference explicitly quoted.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740611_RC1_PARIS_S12_CIT_002",
+      "node_type": "ScripturalCitation",
+      "label": "SB 2.1.2 citation (apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām)",
+      "work_id": "SB",
+      "chapter_id": "SB_2_1",
+      "verse_id": "SB_2_1_2",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_2_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_node_id": "740611_RC1_PARIS_S12_T000",
+      "source_text_reference": "S12 opening monologue",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 2.1.2",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse fragment and reference explicitly quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "740611_RC1_PARIS_S12_CIT_003",
+      "node_type": "ScripturalCitation",
+      "label": "SB 7.5.31 citation (bahir-artha-māninaḥ)",
+      "work_id": "SB",
+      "chapter_id": "SB_7_5",
+      "verse_id": "SB_7_5_31",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_node_id": "740611_RC1_PARIS_S12_T000",
+      "source_text_reference": "S12 opening monologue",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 7.5.31",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Only the phrase 'bahir-artha-māninaḥ' quoted with reference; partial.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "740611_RC1_PARIS_S12_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Everyone has got obligation. Even the tiger... Tigers can be trained up just like dog... They can understand also that 'This man loves me. He gives me food. He's my friend.' They also appreciate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_ref": "740611_RC1_PARIS_S12_T000",
+      "parent_paragraph_id": "740611_RC1_PARIS_S12_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Even ferocious animals such as tigers can be trained and reclaimed through love and food; they understand friendship and appreciate the one who loves and feeds them.",
+      "source_text_reference": "S12 opening monologue",
+      "summary": "Animals, even tigers, can be trained and respond to love and food; they have perception and gratitude.",
+      "answers_questions": [
+        "Can even fierce animals be reclaimed through kindness?"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740611_RC1_PARIS_S12_CL_001"
+      ],
+      "relationship_ids": [
+        "740611_RC1_PARIS_S12_REL_001"
+      ],
+      "process_chain_ids": [
+        "740611_RC1_PARIS_S12_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "740611_RC1_PARIS_S12_ST_001",
+        "740611_RC1_PARIS_S12_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated by Prabhupāda; illustrated by anecdotes; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740611_RC1_PARIS_S12_IC_002",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "And from reason also, īśvaraḥ sarva-bhūtānāṁ hṛd-deśe... Bg. 18.61. Kṛṣṇa is in everyone's heart. He's dictating. So Kṛṣṇa can dictate to the animals, to the serpent, to the man, everyone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_ref": "740611_RC1_PARIS_S12_T000",
+      "parent_paragraph_id": "740611_RC1_PARIS_S12_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Quoting BG 18.61, the Lord (īśvara) is situated in everyone's heart and directs/dictates to all living beings — animals, serpents, and humans alike.",
+      "source_text_reference": "S12 opening monologue; BG 18.61",
+      "summary": "Kṛṣṇa as the Lord in the heart dictates to every living being, which is why animals too can respond.",
+      "answers_questions": [
+        "How can animals respond to a saintly person?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "740611_RC1_PARIS_S12_CL_002"
+      ],
+      "relationship_ids": [
+        "740611_RC1_PARIS_S12_REL_002",
+        "740611_RC1_PARIS_S12_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse explicitly quoted and applied; Kṛṣṇa/Paramātmā-tattva sensitive, so senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740611_RC1_PARIS_S12_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "These people, they do not know. They kill the cows and throw the milk away to the hogs. And they are proud of their civilization. Like jackals and vultures.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_ref": "740611_RC1_PARIS_S12_T000",
+      "parent_paragraph_id": "740611_RC1_PARIS_S12_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Those who kill cows and waste the milk, while proud of their civilization, are compared to jackals and vultures.",
+      "source_text_reference": "S12 opening monologue",
+      "summary": "Cow-killing modern society is uncivilized, likened to jackals and vultures.",
+      "answers_questions": [
+        "Why does Prabhupāda call modern civilization uncivilized?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics",
+        "Ethics and Character",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740611_RC1_PARIS_S12_CL_003"
+      ],
+      "relationship_ids": [
+        "740611_RC1_PARIS_S12_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct critique in Prabhupāda's words; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740611_RC1_PARIS_S12_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Actually, Kṛṣṇa consciousness movement will transform these uncivilized men to real civilization. Their civilization is now compact in masonry work, collecting stones and bricks and piling them. This much, their civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_ref": "740611_RC1_PARIS_S12_T000",
+      "parent_paragraph_id": "740611_RC1_PARIS_S12_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The Kṛṣṇa consciousness movement will transform uncivilized people into real civilization; modern civilization is reduced to masonry — piling stones and bricks.",
+      "source_text_reference": "S12 opening monologue",
+      "summary": "KC movement brings real civilization; modern civilization is mere masonry/material construction.",
+      "answers_questions": [
+        "What is the function of the Kṛṣṇa consciousness movement?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740611_RC1_PARIS_S12_CL_004",
+        "740611_RC1_PARIS_S12_CL_005"
+      ],
+      "relationship_ids": [
+        "740611_RC1_PARIS_S12_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740611_RC1_PARIS_S12_IC_005",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām SB 2.1.2 ... They do not know what is ātma-tattvam. Bahir-artha-māninaḥ SB 7.5.31. The external feature, material nature, they're interested. These scientists, these philosophers... simply interested in the external features. Internally what is important they do not know.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_1_2",
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_ref": "740611_RC1_PARIS_S12_T000",
+      "parent_paragraph_id": "740611_RC1_PARIS_S12_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Quoting SB 2.1.2 and SB 7.5.31: materialistic householders and modern scientists/philosophers, absorbed in external material features, do not know ātma-tattva (the science of the self).",
+      "source_text_reference": "S12 opening monologue; SB 2.1.2, SB 7.5.31",
+      "summary": "Materialists interested in external features do not know the self (ātma-tattva), supported by SB 2.1.2 and SB 7.5.31.",
+      "answers_questions": [
+        "Why do modern scientists and materialists not know the real goal of life?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Epistemology",
+        "Hermeneutics and Interpretation",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "740611_RC1_PARIS_S12_CL_006"
+      ],
+      "relationship_ids": [
+        "740611_RC1_PARIS_S12_REL_006",
+        "740611_RC1_PARIS_S12_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Two verses explicitly cited (partial) and applied; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740611_RC1_PARIS_S12_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We do not deny anything. We simply request, 'Be civilized, Kṛṣṇa conscious.' ... We have got gṛhasthas, vānaprasthas, brahmacārī, sannyāsī. We have no such objection.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_ref": "740611_RC1_PARIS_S12_T004",
+      "parent_paragraph_id": "740611_RC1_PARIS_S12_P002",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The Kṛṣṇa consciousness movement denies nothing; it only requests people to be civilized and Kṛṣṇa conscious, and it accommodates all four spiritual orders (gṛhastha, vānaprastha, brahmacārī, sannyāsī).",
+      "source_text_reference": "S12 turn T004",
+      "summary": "KC movement accommodates all āśramas and simply asks people to become civilized and Kṛṣṇa conscious.",
+      "answers_questions": [
+        "Does the movement require renouncing family life?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Sadhana and Practice",
+        "Dharma and Duty",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "740611_RC1_PARIS_S12_CL_007"
+      ],
+      "relationship_ids": [
+        "740611_RC1_PARIS_S12_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "740611_RC1_PARIS_S12_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda in answer to Puṣṭa Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740611_RC1_PARIS_S12_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Audience/context statement (Yogeśvara's reminiscence about failed college reform groups) — non-authoritative context, not a Prabhupāda claim; modeled as a story/context node only.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I can remember now, when I was in college there were so many groups trying to reform the young people... Couldn't do a thing... all of the children would be the same way...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_ref": "740611_RC1_PARIS_S12_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Yogeśvara recalls that secular reform groups (YMCA, church, social workers) could not reform wild young people.",
+      "source_text_reference": "S12 turn T005",
+      "summary": "Non-authoritative devotee anecdote contrasting failed secular reform with implied KC success.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Education",
+        "Sociology",
+        "Psychology"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "740611_RC1_PARIS_S12_ST_004"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear audience anecdote; non-authoritative, no claim extracted.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "740611_RC1_PARIS_S12_IC_008",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Logistical small talk (next meeting, psychiatrist arriving, taking leave, obeisances, distributing prasādam to devotees/guests) — social/logistical content yields no doctrinal claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Is there any other meeting? ... The man coming will be a psychiatrist. ... So we can take your leave until then. ... Should I distribute this to the devotees? Yes. ... Or you keep it for the guest, and devotees may take down. [end]",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "parent_ref": "740611_RC1_PARIS_S12_SEG",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Closing logistics and prasādam distribution.",
+      "source_text_reference": "S12 turns T006–T013",
+      "summary": "Segment-closing logistics and prasādam distribution; no claim.",
+      "answers_questions": [],
+      "domain_tags": [],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly logistical; SMALL_TALK_NO_CLAIM.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "740611_RC1_PARIS_S12_SKT_001",
+      "applies_to_verse_ids": [
+        "SB_2_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ātma-tattva",
+      "legacy_transliteration": "atma-tattvam",
+      "base_form": "ātma-tattva",
+      "english_gloss": "the science/truth of the self (the soul); self-realization",
+      "grammar_note": "Compound: ātmā (self) + tattva (truth/principle). Appears as ātma-tattvam in quoted SB 2.1.2.",
+      "source_text_reference": "S12 opening monologue; SB 2.1.2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "ātmā",
+        "tattva"
+      ],
+      "related_concepts": [
+        "Concept_AtmaTattva",
+        "Concept_IndividualSoul"
+      ],
+      "related_sanskrit_terms": [
+        "740611_RC1_PARIS_S12_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly spoken and glossed in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "740611_RC1_PARIS_S12_SKT_002",
+      "applies_to_verse_ids": [
+        "SB_2_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gṛha-medhī",
+      "legacy_transliteration": "grha-medhi",
+      "base_form": "gṛha-medhin",
+      "english_gloss": "a materialistic householder absorbed in home and family, not seeing the self",
+      "grammar_note": "Appears as gṛha-medhinām (genitive plural) in quoted SB 2.1.2.",
+      "source_text_reference": "S12 opening monologue; SB 2.1.2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "gṛha",
+        "medhin"
+      ],
+      "related_concepts": [
+        "Concept_MaterialisticHouseholder",
+        "Concept_AtmaTattva"
+      ],
+      "related_sanskrit_terms": [
+        "740611_RC1_PARIS_S12_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term within quoted verse; gloss contextual.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "740611_RC1_PARIS_S12_SKT_003",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bahir-artha-mānin",
+      "legacy_transliteration": "bahir-artha-maninah",
+      "base_form": "bahir-artha-mānin",
+      "english_gloss": "one who considers external (material) things to be the real purpose/value",
+      "grammar_note": "Appears as bahir-artha-māninaḥ (nominative/accusative plural) in quoted SB 7.5.31.",
+      "source_text_reference": "S12 opening monologue; SB 7.5.31",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "bahiḥ",
+        "artha",
+        "mānin"
+      ],
+      "related_concepts": [
+        "Concept_ExternalMaterialFeatures"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted as a phrase and glossed in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "740611_RC1_PARIS_S12_SKT_004",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "īśvara",
+      "legacy_transliteration": "isvara",
+      "base_form": "īśvara",
+      "english_gloss": "the Supreme Lord / controller situated in the heart (here, Kṛṣṇa as Paramātmā)",
+      "grammar_note": "Appears as īśvaraḥ (nominative) in quoted BG 18.61.",
+      "source_text_reference": "S12 opening monologue; BG 18.61",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Supersoul"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted from BG 18.61 and applied.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "740611_RC1_PARIS_S12_SKT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gṛhastha, vānaprastha, brahmacārī, sannyāsī",
+      "legacy_transliteration": "grhastha, vanaprastha, brahmacari, sannyasi",
+      "base_form": "āśrama (four orders)",
+      "english_gloss": "the four spiritual orders of life: householder, retired, celibate student, renunciant",
+      "grammar_note": "Enumerated by Prabhupāda as the orders accommodated by the movement.",
+      "source_text_reference": "S12 turn T004",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FourAshramas"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Four orders explicitly enumerated.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Supersoul",
+      "label": "Supersoul (Paramātmā / Kṛṣṇa in the heart)",
+      "type": "theological_entity",
+      "aliases": [
+        "Paramātmā",
+        "Lord in the heart",
+        "īśvara in the heart"
+      ],
+      "sanskrit_labels": [
+        "īśvara",
+        "Paramātmā"
+      ],
+      "description": "Kṛṣṇa as the Supreme Lord situated in the heart of all living beings, directing them, as cited from BG 18.61.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "BG_18_61"
+      ],
+      "source_occurrence_refs": [
+        "740611_RC1_PARIS_S12_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "740611_RC1_PARIS_S12_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Paramatma",
+        "Concept_LordInHeart"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced via BG 18.61; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa consciousness movement",
+      "type": "domain_concept",
+      "aliases": [
+        "KC movement",
+        "ISKCON mission"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement that, per Prabhupāda, transforms uncivilized people into real civilization and accommodates all spiritual orders.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "740611_RC1_PARIS_S12_IC_004",
+        "740611_RC1_PARIS_S12_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_004",
+        "740611_RC1_PARIS_S12_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "740611_RC1_PARIS_S12_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrsnaConsciousnessMovement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AtmaTattva",
+      "label": "Ātma-tattva (science of the self)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "self-knowledge",
+        "knowledge of the soul"
+      ],
+      "sanskrit_labels": [
+        "ātma-tattva"
+      ],
+      "description": "The truth/science of the self (the soul), which materialistic householders and modern scientists do not perceive (SB 2.1.2).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "SB_2_1_2"
+      ],
+      "source_occurrence_refs": [
+        "740611_RC1_PARIS_S12_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "740611_RC1_PARIS_S12_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SelfRealization"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named via SB 2.1.2 and glossed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ExternalMaterialFeatures",
+      "label": "External material features (bahir-artha)",
+      "type": "ontological_entity",
+      "aliases": [
+        "external nature",
+        "material externals"
+      ],
+      "sanskrit_labels": [
+        "bahir-artha"
+      ],
+      "description": "The external, material aspect of reality in which materialists and scientists are exclusively interested, neglecting the internal/spiritual (SB 7.5.31).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "SB_7_5_31"
+      ],
+      "source_occurrence_refs": [
+        "740611_RC1_PARIS_S12_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "740611_RC1_PARIS_S12_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialNature"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from quoted phrase bahir-artha-māninaḥ and its gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialisticHouseholder",
+      "label": "Materialistic householder (gṛha-medhī)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "gṛha-medhī",
+        "materially attached householder"
+      ],
+      "sanskrit_labels": [
+        "gṛha-medhin"
+      ],
+      "description": "The householder absorbed in home and family who does not perceive the science of the self (SB 2.1.2).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "SB_2_1_2"
+      ],
+      "source_occurrence_refs": [
+        "740611_RC1_PARIS_S12_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "740611_RC1_PARIS_S12_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GrhaMedhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "From quoted verse term.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourAshramas",
+      "label": "Four spiritual orders (āśramas)",
+      "type": "domain_concept",
+      "aliases": [
+        "gṛhastha, vānaprastha, brahmacārī, sannyāsī",
+        "varṇāśrama orders"
+      ],
+      "sanskrit_labels": [
+        "gṛhastha",
+        "vānaprastha",
+        "brahmacārī",
+        "sannyāsī"
+      ],
+      "description": "The four orders of spiritual life accommodated within the Kṛṣṇa consciousness movement without objection.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "740611_RC1_PARIS_S12_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "740611_RC1_PARIS_S12_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ashrama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Enumerated explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RealCivilization",
+      "label": "Real (spiritual) civilization",
+      "type": "domain_concept",
+      "aliases": [
+        "genuine civilization",
+        "Kṛṣṇa conscious civilization"
+      ],
+      "sanskrit_labels": [],
+      "description": "True civilization grounded in self-knowledge and Kṛṣṇa consciousness, contrasted with mere material construction.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "740611_RC1_PARIS_S12_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_004",
+        "740611_RC1_PARIS_S12_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied/stated contrast in Prabhupāda's words.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnimalTrainabilityThroughLove",
+      "label": "Reclaiming animals through love and food",
+      "type": "domain_concept",
+      "aliases": [
+        "animal training through kindness"
+      ],
+      "sanskrit_labels": [],
+      "description": "Even ferocious animals can be trained/pacified by love and feeding; they perceive friendship.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "740611_RC1_PARIS_S12_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "740611_RC1_PARIS_S12_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated with anecdotal support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HaridasaThakura",
+      "label": "Haridāsa Ṭhākura",
+      "type": "person",
+      "aliases": [
+        "Nāmācārya Haridāsa Ṭhākura"
+      ],
+      "sanskrit_labels": [
+        "Haridāsa Ṭhākura"
+      ],
+      "description": "The great devotee saint referenced in connection with a picture in which a large snake, recognizing his saintliness, departs without disturbing him.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "740611_RC1_PARIS_S12_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "740611_RC1_PARIS_S12_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Tigers can be trained up just like dog... They can understand also that 'This man loves me. He gives me food. He's my friend.' They also appreciate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "claim_text": "Even ferocious animals such as tigers can be trained and reclaimed through love and food, because they perceive friendship and appreciate the one who cares for them.",
+      "claim_type": "psychological",
+      "source_text_reference": "S12 opening monologue",
+      "basis_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with anecdotal support; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740611_RC1_PARIS_S12_CL_002",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Kṛṣṇa is in everyone's heart. He's dictating. So Kṛṣṇa can dictate to the animals, to the serpent, to the man, everyone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "claim_text": "Kṛṣṇa, as the Lord in the heart (BG 18.61), is present in every living being and directs all of them — animals, serpents, and humans alike.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S12 opening monologue; BG 18.61",
+      "basis_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by BG 18.61; Kṛṣṇa/Paramātmā-tattva sensitive, requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740611_RC1_PARIS_S12_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They kill the cows and throw the milk away to the hogs. And they are proud of their civilization. Like jackals and vultures.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "claim_text": "A society that kills cows and wastes their milk, while being proud of its civilization, is uncivilized — comparable to jackals and vultures.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S12 opening monologue",
+      "basis_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_006"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Ethics and Character",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct critique in Prabhupāda's words.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740611_RC1_PARIS_S12_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa consciousness movement will transform these uncivilized men to real civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement will transform uncivilized men into real (spiritual) civilization.",
+      "claim_type": "practical",
+      "source_text_reference": "S12 opening monologue",
+      "basis_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740611_RC1_PARIS_S12_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Their civilization is now compact in masonry work, collecting stones and bricks and piling them. This much, their civilization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "claim_text": "Modern material civilization is reduced to masonry work — collecting and piling stones and bricks.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S12 opening monologue",
+      "basis_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740611_RC1_PARIS_S12_CL_006",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām ... bahir-artha-māninaḥ ... These scientists, these philosophers... simply interested in the external features. Internally what is important they do not know.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_2_1_2",
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "claim_text": "Materialistic householders, scientists, and philosophers are absorbed in external material features and therefore do not know ātma-tattva, the science of the self (supported by SB 2.1.2 and SB 7.5.31).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S12 opening monologue; SB 2.1.2, SB 7.5.31",
+      "basis_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_004",
+        "740611_RC1_PARIS_S12_EV_005"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Epistemology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by two cited verses; conversational application.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "740611_RC1_PARIS_S12_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We do not deny anything. We simply request, 'Be civilized, Kṛṣṇa conscious.' ... We have got gṛhasthas, vānaprasthas, brahmacārī, sannyāsī. We have no such objection.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement denies nothing and accommodates all four spiritual orders (gṛhastha, vānaprastha, brahmacārī, sannyāsī); it only requests people to become civilized and Kṛṣṇa conscious.",
+      "claim_type": "practical",
+      "source_text_reference": "S12 turn T004",
+      "basis_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Sadhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740611_RC1_PARIS_S12_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 opening monologue",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_002",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "740611_RC1_PARIS_S12_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 opening monologue; BG 18.61",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited to support the claim about the Lord in the heart.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A (BG, Prabhupāda-commented); quoting-context conversational (P0C).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_003",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_Supersoul",
+      "target_node_type": "Concept",
+      "source_text_reference": "S12 opening monologue; BG 18.61",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse names īśvara in the heart = Supersoul concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740611_RC1_PARIS_S12_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 opening monologue",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_006"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda asserts the critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_RealCivilization",
+      "target_node_type": "Concept",
+      "source_text_reference": "S12 opening monologue (CL_004)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the movement transforms people into real civilization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_006",
+      "applies_to_verse_ids": [
+        "SB_2_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "740611_RC1_PARIS_S12_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 opening monologue; SB 2.1.2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited to support claim about materialists not knowing the self.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_007",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "740611_RC1_PARIS_S12_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 opening monologue; SB 7.5.31",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_005"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase cited to support claim about interest in external features.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "ACCOMMODATES",
+      "target_node_id": "Concept_FourAshramas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S12 turn T004 (CL_007)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Movement explicitly stated to include all four orders; relationship verb ACCOMMODATES is non-standard (flagged).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "ACCOMMODATES proposed; closest existing INCLUDES/CONTAINS. See validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_ST_003",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_HaridasaThakura",
+      "target_node_type": "Concept",
+      "source_text_reference": "S12 opening monologue",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Haridāsa Ṭhākura named as subject of the snake account.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "740611_RC1_PARIS_S12_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 opening monologue",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_006"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Jackals/vultures comparison illustrates the critique of cow-killing society.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "740611_RC1_PARIS_S12_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S12 opening monologue; BG 18.61",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes BG 18.61 within the turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_012",
+      "applies_to_verse_ids": [
+        "SB_2_1_2",
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "740611_RC1_PARIS_S12_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S12 opening monologue; SB 2.1.2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes SB 2.1.2 within the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "740611_RC1_PARIS_S12_T000",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S12 segment structure",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "740611_RC1_PARIS_S12_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S12 turns T001–T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's 'We do not deny anything' answers Puṣṭa Kṛṣṇa's restaurant clarification.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_015",
+      "applies_to_verse_ids": [
+        "SB_2_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "Concept_MaterialisticHouseholder",
+      "source_node_type": "Concept",
+      "relationship_type": "LACKS_KNOWLEDGE_OF",
+      "target_node_id": "Concept_AtmaTattva",
+      "target_node_type": "Concept",
+      "source_text_reference": "S12 opening monologue; SB 2.1.2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_004"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 2.1.2 (apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām) directly states this.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "LACKS_KNOWLEDGE_OF proposed verb; closest existing none exact. See validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "740611_RC1_PARIS_S12_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "source_node_id": "740611_RC1_PARIS_S12_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "740611_RC1_PARIS_S12_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S12 opening monologue",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "740611_RC1_PARIS_S12_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim and applies BG 18.61.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "740611_RC1_PARIS_S12_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S12 opening monologue",
+      "canonical_source_reference": "Room Conversation, Paris, June 11, 1974 — S12",
+      "raw_text_pointer": "Tigers can be trained up just like dog... They can understand also that 'This man loves me...'",
+      "short_evidence_phrase": "Tigers can be trained up just like dog; they appreciate.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740611_RC1_PARIS_S12_EV_002",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S12 opening monologue; BG 18.61",
+      "canonical_source_reference": "Bhagavad-gītā 18.61",
+      "raw_text_pointer": "īśvaraḥ sarva-bhūtānāṁ hṛd-deśe... Kṛṣṇa is in everyone's heart. He's dictating.",
+      "short_evidence_phrase": "īśvaraḥ sarva-bhūtānāṁ hṛd-deśe — Kṛṣṇa in everyone's heart dictating.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse fragment and reference quoted.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740611_RC1_PARIS_S12_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S12 opening monologue + turn T004",
+      "canonical_source_reference": "Room Conversation, Paris, June 11, 1974 — S12",
+      "raw_text_pointer": "Kṛṣṇa consciousness movement will transform these uncivilized men to real civilization... We have got gṛhasthas, vānaprasthas, brahmacārī, sannyāsī.",
+      "short_evidence_phrase": "KC movement transforms people to real civilization; accommodates all āśramas.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotes.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740611_RC1_PARIS_S12_EV_004",
+      "applies_to_verse_ids": [
+        "SB_2_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S12 opening monologue; SB 2.1.2",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 2.1.2",
+      "raw_text_pointer": "apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām SB 2.1.2. They do not know what is ātma-tattvam.",
+      "short_evidence_phrase": "apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām — materialistic householders do not see the self.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse fragment and reference quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740611_RC1_PARIS_S12_EV_005",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S12 opening monologue; SB 7.5.31",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 7.5.31",
+      "raw_text_pointer": "Bahir-artha-māninaḥ SB 7.5.31. The external feature, material nature, they're interested.",
+      "short_evidence_phrase": "bahir-artha-māninaḥ — interested in external material features.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase and reference quoted (partial).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "740611_RC1_PARIS_S12_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S12 opening monologue",
+      "canonical_source_reference": "Room Conversation, Paris, June 11, 1974 — S12",
+      "raw_text_pointer": "They kill the cows and throw the milk away to the hogs. And they are proud of their civilization. Like jackals and vultures.",
+      "short_evidence_phrase": "Cow-killers proud of civilization — like jackals and vultures.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "740611_RC1_PARIS_S12_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_18_61"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 18.61",
+      "citation_text_or_pointer": "īśvaraḥ sarva-bhūtānāṁ hṛd-deśe...",
+      "quoted_text_as_appears": "īśvaraḥ sarva-bhūtānāṁ hṛd-deśe...",
+      "quoted_text_iast": "īśvaraḥ sarva-bhūtānāṁ hṛd-deśe 'rjuna tiṣṭhati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The Supreme Lord is situated in everyone's heart, O Arjuna.",
+      "citation_marker_text": "Bg. 18.61",
+      "appears_in_paragraph_id": "740611_RC1_PARIS_S12_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "740611_RC1_PARIS_S12_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Supersoul"
+      ],
+      "normalized_reference_candidate": "BG_18_61",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (spoken by Kṛṣṇa); translation/purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "īśvaraḥ sarva-bhūtānāṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_61",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_61_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_61_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_18_61"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S12 opening monologue",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse fragment and reference explicitly cited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "740611_RC1_PARIS_S12_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_2_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 2.1.2",
+      "citation_text_or_pointer": "apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām",
+      "quoted_text_as_appears": "apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām",
+      "quoted_text_iast": "apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "...of those materialistic householders who do not see the truth of the self.",
+      "citation_marker_text": "SB 2.1.2",
+      "appears_in_paragraph_id": "740611_RC1_PARIS_S12_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "740611_RC1_PARIS_S12_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_AtmaTattva",
+        "Concept_MaterialisticHouseholder"
+      ],
+      "normalized_reference_candidate": "SB_2_1_2",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śukadeva Gosvāmī; translation/purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "śrotavyādīni rājendra",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_2_1_2",
+      "linked_prabhupada_translation_node_candidate_id": "SB_2_1_2_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_2_1_2_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_2_1_2"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S12 opening monologue",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse fragment and reference explicitly cited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "740611_RC1_PARIS_S12_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 7.5.31",
+      "citation_text_or_pointer": "bahir-artha-māninaḥ",
+      "quoted_text_as_appears": "Bahir-artha-māninaḥ",
+      "quoted_text_iast": "ye bahir-artha-māninaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "...who think the external (material) energy to be all in all.",
+      "citation_marker_text": "SB 2.3.19 / 7.5.31 (spoken as SB 7.5.31)",
+      "appears_in_paragraph_id": "740611_RC1_PARIS_S12_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "740611_RC1_PARIS_S12_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_ExternalMaterialFeatures"
+      ],
+      "normalized_reference_candidate": "SB_7_5_31",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Prahlāda Mahārāja (SB 7.5.31); translation/purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "na te viduḥ svārtha-gatiṁ hi viṣṇuṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_7_5_31",
+      "linked_prabhupada_translation_node_candidate_id": "SB_7_5_31_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_7_5_31_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_7_5_31"
+      ],
+      "normalization_confidence_score_percent": 78,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S12 opening monologue",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Only the phrase 'bahir-artha-māninaḥ' quoted with reference SB 7.5.31; reference should be verified.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "740611_RC1_PARIS_S12_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Cow-killing civilization compared to jackals and vultures",
+      "source_domain": "scavenging animals (jackals, vultures) that consume dead/killed bodies",
+      "target_domain": "modern cow-killing human society proud of its 'civilization'",
+      "analogy_summary": "A society that kills cows, wastes milk, and prides itself on civilization is compared to jackals and vultures that live on killed/dead bodies.",
+      "illustrates_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_RealCivilization"
+      ],
+      "source_text_reference": "S12 opening monologue",
+      "limitations": "A rhetorical moral comparison, not a biological equivalence; it illustrates the degradation of flesh-based culture rather than defining the animals literally.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly drawn.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "740611_RC1_PARIS_S12_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Tigers trainable just like dogs",
+      "source_domain": "a trained dog that recognizes and befriends its feeder",
+      "target_domain": "ferocious animals (tiger, lion) that can likewise be tamed by love and food",
+      "analogy_summary": "Tigers and lions can be trained and befriended through love and feeding, just as a dog is.",
+      "illustrates_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_AnimalTrainabilityThroughLove"
+      ],
+      "source_text_reference": "S12 opening monologue",
+      "limitations": "Illustrative of animal responsiveness to kindness; does not deny that wild animals are naturally dangerous.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly drawn ('just like dog').",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "740611_RC1_PARIS_S12_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "SB_7_5_31"
+      ],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Material/external construction is real civilization",
+      "view_summary": "The view that civilization consists of material achievement — masonry, piling stones and bricks, and interest only in external features — while being proud of it.",
+      "who_or_what_holds_view": "Modern materialistic society; scientists and philosophers interested only in external features",
+      "refuted_by_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_004",
+        "740611_RC1_PARIS_S12_CL_005",
+        "740611_RC1_PARIS_S12_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_004"
+      ],
+      "source_text_reference": "S12 opening monologue; SB 2.1.2, SB 7.5.31",
+      "refutation_reason": "Such people do not know ātma-tattva (the self) and are absorbed in bahir-artha (external energy); real civilization is grounded in self-knowledge and Kṛṣṇa consciousness.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Ontology",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "View clearly characterized and contrasted with real civilization; refutation backed by cited verses.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "740611_RC1_PARIS_S12_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Reclaiming a ferocious animal through love and food",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S12 opening monologue",
+      "central_claim_id": "740611_RC1_PARIS_S12_CL_001",
+      "related_concept_ids": [
+        "Concept_AnimalTrainabilityThroughLove"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Psychology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "740611_RC1_PARIS_S12_PC_001_STEP_001",
+          "step_label": "offer milk / food and friendship",
+          "step_description": "A saintly person (or trainer) regularly offers milk/food and affection to the animal.",
+          "source_text_reference": "S12 opening monologue",
+          "related_concept_ids": [
+            "Concept_AnimalTrainabilityThroughLove"
+          ],
+          "leads_to_step_id": "740611_RC1_PARIS_S12_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "740611_RC1_PARIS_S12_PC_001_STEP_002",
+          "step_label": "animal perceives friendship",
+          "step_description": "The animal understands 'This man loves me, he gives me food, he's my friend.'",
+          "source_text_reference": "S12 opening monologue",
+          "related_concept_ids": [
+            "Concept_AnimalTrainabilityThroughLove"
+          ],
+          "leads_to_step_id": "740611_RC1_PARIS_S12_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "740611_RC1_PARIS_S12_PC_001_STEP_003",
+          "step_label": "animal appreciates and is pacified",
+          "step_description": "The animal appreciates the care and becomes tame, not attacking.",
+          "source_text_reference": "S12 opening monologue",
+          "related_concept_ids": [
+            "Concept_AnimalTrainabilityThroughLove"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 75,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence implied/stated in anecdote; mildly interpretive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "740611_RC1_PARIS_S12_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Become civilized and Kṛṣṇa conscious; one need not renounce family life, because the movement accommodates all four spiritual orders (gṛhastha, vānaprastha, brahmacārī, sannyāsī).",
+      "basis_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousnessMovement",
+        "Concept_FourAshramas"
+      ],
+      "source_text_reference": "S12 turn T004",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit request/instruction by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "740611_RC1_PARIS_S12_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "Saintly person in the jungle who feeds tigers milk",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A saintly person in the jungle kept milk a little away from the āśrama; tigers would come, drink it, and go away, never attacking the inmates. He called them like dogs and said (in a Bengali/Hindi phrase) 'They are my men; don't harm them.'",
+      "characters_or_persons": [
+        "an unnamed saintly person",
+        "tigers"
+      ],
+      "places": [
+        "a jungle āśrama"
+      ],
+      "time_context": null,
+      "source_text_reference": "S12 opening monologue",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_AnimalTrainabilityThroughLove"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_001"
+      ],
+      "related_analogy_ids": [
+        "740611_RC1_PARIS_S12_ANALOGY_002"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Narrated by Prabhupāda; includes an unclear Bengali/Hindi phrase marked [?] in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative preaching example; doctrinal weight only through the claim it supports.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "740611_RC1_PARIS_S12_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "World Fair trainer playing with a tiger and a lion",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls seeing at the World Fair a man who had trained a tiger and a lion and played with them just as one plays with a dog.",
+      "characters_or_persons": [
+        "an animal trainer",
+        "a tiger",
+        "a lion"
+      ],
+      "places": [
+        "World Fair"
+      ],
+      "time_context": null,
+      "source_text_reference": "S12 opening monologue",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_AnimalTrainabilityThroughLove"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_001"
+      ],
+      "related_analogy_ids": [
+        "740611_RC1_PARIS_S12_ANALOGY_002"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "First-person observation narrated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative anecdote only.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "740611_RC1_PARIS_S12_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Haridāsa Ṭhākura and the snake (picture)",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Referring to a picture of Haridāsa Ṭhākura, Prabhupāda notes that a large snake, recognizing him as a saintly person, departs without disturbing him — reasoned also by BG 18.61 (Kṛṣṇa in the heart directing all beings).",
+      "characters_or_persons": [
+        "Haridāsa Ṭhākura",
+        "a snake"
+      ],
+      "places": [],
+      "time_context": null,
+      "source_text_reference": "S12 opening monologue",
+      "teaching_purpose": "illustrates_claim",
+      "related_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_HaridasaThakura",
+        "Concept_Supersoul"
+      ],
+      "related_verse_ids": [
+        "BG_18_61"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_001",
+        "740611_RC1_PARIS_S12_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Hagiographic reference tied to Kṛṣṇa-tattva (BG 18.61); senior review advised.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Referenced via a picture; illustrative, not an independent doctrinal source.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "740611_RC1_PARIS_S12_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Yogeśvara's college reform groups failed to tame wild youth",
+      "narrator_or_speaker": "Yogeśvara",
+      "speaker_status": "disciple",
+      "story_summary": "Yogeśvara recalls that at college many reform groups (YMCA, church groups, social workers) tried to make restless young people less wild but accomplished nothing; the one 'troubled' boy he visited was indistinguishable from the rest.",
+      "characters_or_persons": [
+        "Yogeśvara",
+        "a troubled young boy",
+        "reform-group workers"
+      ],
+      "places": [
+        "a college / school (USA)"
+      ],
+      "time_context": "Yogeśvara's college years",
+      "source_text_reference": "S12 turn T005",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [],
+      "related_concept_ids": [],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "740611_RC1_PARIS_S12_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Education",
+        "Sociology",
+        "Psychology"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Non-authoritative devotee anecdote; context only.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Spoken by a disciple; not Prabhupāda's teaching and not doctrinal.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Jiva-tattva",
+    "Ontology",
+    "Epistemology",
+    "Anthropology of Life Forms",
+    "Psychology",
+    "Sociology",
+    "Education",
+    "Economics",
+    "Ethics and Character",
+    "Modern Commentary Layer",
+    "Preaching and Mission Layer",
+    "Scriptural Citation Layer",
+    "History / Sacred History",
+    "Sadhana and Practice",
+    "Dharma and Duty"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "740611_RC1_PARIS_S12_SVF_001",
+      "topic": "Kṛṣṇa-tattva / Paramātmā (Lord in the heart, BG 18.61)",
+      "affected_node_ids": [
+        "740611_RC1_PARIS_S12_CL_002",
+        "Concept_Supersoul",
+        "740611_RC1_PARIS_S12_CIT_001",
+        "740611_RC1_PARIS_S12_ST_003"
+      ],
+      "reason": "Statements about Kṛṣṇa as Paramātmā directing all beings are Kṛṣṇa-tattva-sensitive and require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps provided; timestamp_status is PENDING_ALIGNMENT. Char offsets also not provided; segment id used for alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "untranscribed_phrase",
+      "layer_or_field": "stories_or_events[ST_001]",
+      "description": "The Bengali/Hindi phrase 'āmāra ajni hana isko bolo naya[?]' is marked uncertain in the transcript.",
+      "impact": "low",
+      "action_required": "verify_phrase_with_native_speaker"
+    },
+    {
+      "gap_type": "citation_reference",
+      "layer_or_field": "scriptural_source_nodes[CIT_003]",
+      "description": "The phrase 'bahir-artha-māninaḥ' is cited to SB 7.5.31 per the input; exact verse reference should be verified against the canonical registry.",
+      "impact": "low",
+      "action_required": "verify_citation_reference"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority conflict in input: per-turn speaker_turns carried authority_code P0B for Prabhupāda, while the lecture manifest is a Room Conversation (RC1) with authority_code P0C. Per the mandatory authority-inheritance rule (RC*/MW/IV = P0C), all emitted KG nodes/claims/concepts/relationships were set to P0C (family SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta=false). Quoted scripture nodes retain their own quoted-source authority (P0A). quoting_context_authority_code left as 'P0B' per that field's enum, but represents conversational (P0C) context.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Kṛṣṇa-tattva / Paramātmā content (BG 18.61, Lord in the heart) present; senior_review_required set on affected nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs ACCOMMODATES (REL_008) and LACKS_KNOWLEDGE_OF (REL_015) are outside the registered vocabulary; mapped as INCLUDES-like and a negative-epistemic relation respectively. See emergent_discoveries.proposed_relationship_types.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Transcript contains an uncertain phrase marked '[?]' (āmāra ajni hana isko bolo naya[?]).",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SMALL_TALK_NO_CLAIM",
+      "detail": "Closing logistics (meeting, psychiatrist, leave, obeisances, prasādam distribution) yielded no claims (chunk IC_008).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "emergent_discoveries proposal arrays are mostly minimal; cross-segment candidates and refuted_views populated as applicable. No further unrepresentable material found.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true
+  },
+  "question_nodes": [
+    {
+      "question_id": "740611_RC1_PARIS_S12_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740611_RC1_PARIS_S12_T001",
+      "question_text_or_pointer": "Puṣṭa Kṛṣṇa recalls the restaurant plan — people get everything (wife, family, place, food); simply they have to be civilized. (seeking confirmation)",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "740611_RC1_PARIS_S12_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S12 turn T001 (and T003)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit speaker marker; clarification/confirmation prompt.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "740611_RC1_PARIS_S12_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740611_RC1_PARIS_S12"
+      ],
+      "answered_by_turn_id": "740611_RC1_PARIS_S12_T004",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "740611_RC1_PARIS_S12_Q_001"
+      ],
+      "basis_claim_ids": [
+        "740611_RC1_PARIS_S12_CL_007"
+      ],
+      "answer_scope": "general_teaching",
+      "source_text_reference": "S12 turns T002 ('That's all') and T004",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda confirms and expands the point (deny nothing; all āśramas accommodated).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "740611_RC1_PARIS_S12_XSEG_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "740611_RC1_PARIS_S12_Q_001",
+      "to_segment_id": "740611_RC1_PARIS_S10",
+      "to_reference_hint": "Prabhupāda's restaurant proposal ('We can open our own restaurant...') discussed in S10–S11.",
+      "evidence_span_or_pointer": "Puṣṭa Kṛṣṇa: 'You said, Prabhupāda, about these restaurants...'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit back-reference to the restaurant discussion in prior segments.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "740611_RC1_PARIS_S12_XSEG_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "740611_RC1_PARIS_S12_CIT_002",
+      "to_segment_id": "740611_RC1_PARIS",
+      "to_reference_hint": "'The explanation I gave this morning' — SB 2.1.2 explained in a separate morning program (outside this conversation).",
+      "evidence_span_or_pointer": "apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām SB 2.1.2. The explanation I gave this morning.",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit reference to a prior (same-day morning) explanation; target unit outside this conversation transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "740611_RC1_PARIS_S12_XSEG_003",
+      "link_type": "topic_continued_from",
+      "from_node_id": "740611_RC1_PARIS_S12_CL_003",
+      "to_segment_id": "740611_RC1_PARIS_S08",
+      "to_reference_hint": "Cow protection / cow-killing / milk vs slaughterhouse theme developed across S04–S11.",
+      "evidence_span_or_pointer": "They kill the cows and throw the milk away to the hogs... proud of their civilization.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct continuation of the cow-protection theme from earlier segments.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Two relationship-verb proposals surfaced (ACCOMMODATES, LACKS_KNOWLEDGE_OF); no new domains, node subtypes, or chunk/claim types required — existing schema represented all target-segment material.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "ACCOMMODATES",
+        "description": "A movement/institution includes and makes room for distinct sub-orders or roles without requiring their abandonment.",
+        "direction_rule": "movement/institution -> order/role it includes",
+        "closest_existing_relationship_type": "CONTAINS / INCLUDES",
+        "reason_for_addition": "CONTAINS implies structural parthood; here the nuance is non-exclusion ('We have no such objection') — the movement welcomes all four āśramas rather than merely containing them.",
+        "example_edges_in_this_target_segment": [
+          "Concept_KrishnaConsciousnessMovement ACCOMMODATES Concept_FourAshramas"
+        ],
+        "source_text_reference": "S12 turn T004",
+        "evidence_span_or_pointer": "We have got gṛhasthas, vānaprasthas, brahmacārī, sannyāsī. We have no such objection.",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      },
+      {
+        "proposed_relationship_type": "LACKS_KNOWLEDGE_OF",
+        "description": "A class of persons fails to perceive/know a specified truth or principle.",
+        "direction_rule": "person/class -> truth/principle not perceived",
+        "closest_existing_relationship_type": "none exact (inverse of IS_DEFINED_BY / negated DEFINES)",
+        "reason_for_addition": "The registry has no negative-epistemic relation; SB 2.1.2 'apaśyatām ātma-tattvam' explicitly predicates non-perception of the self by materialistic householders.",
+        "example_edges_in_this_target_segment": [
+          "Concept_MaterialisticHouseholder LACKS_KNOWLEDGE_OF Concept_AtmaTattva"
+        ],
+        "source_text_reference": "S12 opening monologue; SB 2.1.2",
+        "evidence_span_or_pointer": "apaśyatām ātma-tattvaṁ gṛheṣu gṛha-medhinām",
+        "confidence_score_percent": 68,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_740611_RC1_PARIS_S12",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node/structure/chunk/claim/relationship/evidence/story/citation IDs use the 740611_RC1_PARIS_S12 segment prefix. Concept IDs use canonical Concept_* registry form (cross-segment by design). Quoted-scripture verse references (BG_18_61, SB_2_1_2, SB_7_5_31) are canonical verse keys, not source-local IDs."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "740611_RC1_PARIS_S12_REL_008 (ACCOMMODATES verb)",
+      "740611_RC1_PARIS_S12_REL_015 (LACKS_KNOWLEDGE_OF verb)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Kṛṣṇa is in everyone's heart / dictating to animals, serpent, man (BG 18.61 application)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain Prabhupāda's wording; in downstream use, frame as the Paramātmā feature (the Lord in the heart directing all beings per BG 18.61), carefully distinguished from the jīva — preserving jīva/Paramātmā distinction.",
+    "notes": "No Māyāvāda, jīva-Kṛṣṇa oneness, or liberation-as-loss-of-individuality claims present. Kṛṣṇa-tattva flagged for senior review only."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-10-27T22:35:45"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve authority conflict (input P0B vs RC manifest P0C) at pipeline level so quoting_context_authority can carry P0C explicitly.",
+      "Senior review of Kṛṣṇa-tattva (BG 18.61) claim/concept/citation.",
+      "Adjudicate the two proposed relationship verbs before canonical import."
+    ],
+    "minor_improvements": [
+      "Verify SB 7.5.31 reference for the 'bahir-artha-māninaḥ' phrase.",
+      "Transliterate/confirm the uncertain Bengali/Hindi phrase in ST_001.",
+      "Populate char offsets / input-file trace when source file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

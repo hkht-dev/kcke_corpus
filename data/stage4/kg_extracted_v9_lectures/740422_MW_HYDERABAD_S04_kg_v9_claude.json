@@ -1,0 +1,2440 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_740422_MW_HYDERABAD_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "740422_MW_HYDERABAD_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "740422_MW_HYDERABAD.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_740422_MW_HYDERABAD_S04",
+    "lecture_id": "740422_MW_HYDERABAD",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "740422_MW_HYDERABAD_S04",
+    "segment_index": 4,
+    "total_segments": 9,
+    "previous_segment_id": "740422_MW_HYDERABAD_S03",
+    "next_segment_id": "740422_MW_HYDERABAD_S05",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 740422_MW_HYDERABAD_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 740422_MW_HYDERABAD_S04>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English dialogue with a single quoted Sanskrit verse (BG 9.26) in IAST within Prabhupāda's turn.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda (primary) with devotees",
+    "author_attribution": "Śrīla Prabhupāda and disciples",
+    "section_type": "qa_segment",
+    "date": "1974-04-22",
+    "place": "Hyderabad",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "740422_MW_HYDERABAD / segment S04",
+    "canonical_source_reference": "Morning Walk, Hyderabad, 22 April 1974, segment S04",
+    "raw_text_ref": "740422_MW_HYDERABAD_S04 transcript",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+    "siddhanta_weight": "contextual_only",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "740422_MW_HYDERABAD",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1974-04-22",
+    "location": "Hyderabad",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "740422_MW_HYDERABAD_S04",
+    "segment_index": 4,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S04 of Morning Walk, Hyderabad, 22 April 1974: a preaching-strategy dialogue on the charge that Christians disobey 'Thou shall not kill', obedience as the proof of love of God, worship for reward versus love, and the offering of food to Kṛṣṇa (BG 9.26).",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_9_26"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_9_26"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T001",
+        "speaker": "Satsvarūpa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We are always arguing with them. They say they are following. They are allowed to kill animals.",
+        "source_text_reference": "S04 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T002",
+        "speaker": "Pañcadraviḍa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"I am accepting Christ; therefore I am saved. I am following closely Christianity.\"",
+        "source_text_reference": "S04 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no. If you love God, then why you are disobeying His order. That is my charge, first thing. God says, \"Thou shall not kill,\" but why you are killing? This is the charge I give to the Christians.",
+        "source_text_reference": "S04 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. There they are captured.",
+        "source_text_reference": "S04 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, everyone... We are not talking of everyone. We are talking of you. You love God. So why you are killing? No, killing... There is open declaration, \"Thou shall not kill.\" So you are deliberately disobeying. Then where is the love?",
+        "source_text_reference": "S04 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no, that is not questioned. God says that you shall not kill. But you are killing. Where is your love? You cannot argue with God. Then you do not love. You cannot put your argument, logic, \"What God has said I must do.\" That is love.",
+        "source_text_reference": "S04 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T015",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is your argument. But God says that \"Thou shall not kill.\" You cannot argue. This is the first theory. Suppose if I say something to you, order, you cannot argue. That is not obedience. Obedience means without argument accepted. That is obedience. That is love.",
+        "source_text_reference": "S04 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T017",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, that is business. That is not love. I go to somebody and flatter him to get something. Just like a shopkeeper does also like that. He flatters the customers in so many ways to sell goods so that he can make some profit. So there is no question of love.",
+        "source_text_reference": "S04 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T021",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh, therefore I am a better Christian, better than you. Love... Therefore the Bhāgavata is perfect. Bhāgavata says that... Bhagavad-gītā says... Kṛṣṇa says that patraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati (Bg. 9.26). So we are obeying Kṛṣṇa. We offer patraṁ puṣpaṁ phalaṁ toyaṁ, and we eat the remains of the foodstuff. Therefore we love. That is the proof. But you are not loving Jesus Christ, because you are disobeying the order.",
+        "source_text_reference": "S04 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T023",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then you are all right. But they... Who put forward the argument that \"You are also killing vegetable\"? Then how can kill vegetable?",
+        "source_text_reference": "S04 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T018",
+        "speaker": "Akṣayānanda",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But that \"I am following Jesus Christ and I am a vegetarian,\" so that's all right, isn't it?",
+        "source_text_reference": "S04 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740422_MW_HYDERABAD_S04_T022",
+        "speaker": "Pañcadraviḍa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How disobeying if the person says, \"I am vegetarian. I do not kill. I am a Christian, but I am vegetarian. I do not kill animals\"?",
+        "source_text_reference": "S04 turn 22",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "740422_MW_HYDERABAD_S04",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_740422_MW_HYDERABAD_S04_SEG",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Hyderabad 1974-04-22 Segment S04",
+      "work_id": "740422_MW_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_740422_MW_HYDERABAD",
+      "source_text_reference": "S04 full segment",
+      "canonical_source_reference": "Morning Walk, Hyderabad, 22 April 1974, S04",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly given in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740422_MW_HYDERABAD_S04_T003_NODE",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T003 — the charge: love requires obedience",
+      "work_id": "740422_MW_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_740422_MW_HYDERABAD_S04_SEG",
+      "source_text_reference": "S04 turn 3",
+      "canonical_source_reference": "Morning Walk, Hyderabad, 22 April 1974, S04 T003",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740422_MW_HYDERABAD_S04_T021_NODE",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T021 — offering to Kṛṣṇa as proof of love (quotes BG 9.26)",
+      "work_id": "740422_MW_HYDERABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 21,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_740422_MW_HYDERABAD_S04_SEG",
+      "source_text_reference": "S04 turn 21",
+      "canonical_source_reference": "Morning Walk, Hyderabad, 22 April 1974, S04 T021",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; contains the quoted verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_740422_MW_HYDERABAD_S04_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If you love God, then why you are disobeying His order... God says, \"Thou shall not kill,\" but why you are killing? This is the charge I give to the Christians.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "parent_ref": "LECTURE_740422_MW_HYDERABAD_S04_T003_NODE",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "If you love God, then why you are disobeying His order. That is my charge, first thing. God says, \"Thou shall not kill,\" but why you are killing? This is the charge I give to the Christians.",
+      "source_text_reference": "S04 turn 3",
+      "summary": "Prabhupāda's core charge against professed Christians: if they love God they should not disobey His commandment 'Thou shall not kill' by killing.",
+      "answers_questions": [
+        "How can professed love of God be tested?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_001",
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda; conversational authority context noted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740422_MW_HYDERABAD_S04_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You cannot argue with God... Obedience means without argument accepted. That is obedience. That is love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "parent_ref": "LECTURE_740422_MW_HYDERABAD_S04_T011_NODE",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "You cannot argue with God. Then you do not love... This is the first theory. Suppose if I say something to you, order, you cannot argue. That is not obedience. Obedience means without argument accepted. That is obedience. That is love.",
+      "source_text_reference": "S04 turns 11, 15",
+      "summary": "Prabhupāda defines obedience as accepting God's order without argument, and equates that unargued obedience with love.",
+      "answers_questions": [
+        "What does obedience to God mean?",
+        "How is love of God proven?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definitional statement by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740422_MW_HYDERABAD_S04_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "that is business. That is not love... Just like a shopkeeper... flatters the customers... to make some profit. So there is no question of love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "parent_ref": "LECTURE_740422_MW_HYDERABAD_S04_T017_NODE",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Yes, that is business. That is not love. I go to somebody and flatter him to get something. Just like a shopkeeper does also like that. He flatters the customers in so many ways to sell goods so that he can make some profit. So there is no question of love.",
+      "source_text_reference": "S04 turn 17",
+      "summary": "Approaching God for material reward is business, not love; illustrated by a shopkeeper flattering customers for profit.",
+      "answers_questions": [
+        "Is worship for reward love of God?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740422_MW_HYDERABAD_S04_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Kṛṣṇa says that patraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati (Bg. 9.26). So we are obeying Kṛṣṇa. We offer... and we eat the remains of the foodstuff. Therefore we love. That is the proof.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "parent_ref": "LECTURE_740422_MW_HYDERABAD_S04_T021_NODE",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Therefore the Bhāgavata is perfect... Bhagavad-gītā says... Kṛṣṇa says that patraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati (Bg. 9.26). So we are obeying Kṛṣṇa. We offer patraṁ puṣpaṁ phalaṁ toyaṁ, and we eat the remains of the foodstuff. Therefore we love. That is the proof. But you are not loving Jesus Christ, because you are disobeying the order.",
+      "source_text_reference": "S04 turn 21",
+      "summary": "Prabhupāda cites BG 9.26: devotees obey Kṛṣṇa by offering fruit, flower, water, leaf and eating the remnants — this obedient offering is the proof of their love, contrasted with Christians who disobey Christ's order.",
+      "answers_questions": [
+        "How do devotees prove love for God?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer",
+        "Sādhana and Practice",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_005",
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_REL_005",
+        "LECTURE_740422_MW_HYDERABAD_S04_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted explicitly (partial); references Kṛṣṇa-tattva so senior review flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_740422_MW_HYDERABAD_S04_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "patraṁ puṣpaṁ phalaṁ toyaṁ",
+      "legacy_transliteration": null,
+      "base_form": "patra-puṣpa-phala-toya",
+      "english_gloss": "leaf, flower, fruit and water (items of offering)",
+      "grammar_note": "Enumerated accusative offering items as quoted from BG 9.26.",
+      "source_text_reference": "S04 turn 21",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_OfferingFoodToKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted verbatim from BG 9.26 as spoken.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_LoveOfGod",
+      "label": "Love of God",
+      "type": "theological_entity",
+      "aliases": [
+        "love for God",
+        "love of Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Genuine affection for God, which Prabhupāda here defines by its practical proof: unargued obedience to God's order rather than worship for material reward.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 11, 15"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 3, 9, 11, 15, 17, 21"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_001",
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LoveOfGodhead",
+        "Concept_PremaBhakti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept of the segment; merge candidate pending registry resolution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ObedienceToGodsOrder",
+      "label": "Obedience to God's order",
+      "type": "domain_concept",
+      "aliases": [
+        "obedience without argument",
+        "following God's command"
+      ],
+      "sanskrit_labels": [],
+      "description": "Acceptance of God's order without argument or logic; Prabhupāda identifies this unargued obedience as the very content of love of God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 15"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 3, 9, 11, 15"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_INS_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Dharma and Duty",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Surrender",
+        "Concept_Obedience"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined in turn 15.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ThouShaltNotKill",
+      "label": "The commandment 'Thou shalt not kill'",
+      "type": "domain_concept",
+      "aliases": [
+        "Thou shall not kill",
+        "commandment against killing"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Biblical commandment attributed to Jesus Christ / God, which Prabhupāda uses as the test of a Christian's obedience and therefore of his love of God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 3, 9, 11, 15"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced repeatedly as the commandment under discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_OfferingFoodToKrishna",
+      "label": "Offering food to Kṛṣṇa (prasāda)",
+      "type": "practice",
+      "aliases": [
+        "offering to Kṛṣṇa",
+        "patraṁ puṣpaṁ offering",
+        "prasāda"
+      ],
+      "sanskrit_labels": [
+        "patraṁ puṣpaṁ phalaṁ toyaṁ"
+      ],
+      "description": "The devotional practice of offering leaf, flower, fruit and water to Kṛṣṇa and eating the remnants, which Prabhupāda presents as obedient service proving love of God, grounded in BG 9.26.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 21"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 21"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740422_MW_HYDERABAD_S04_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prasadam",
+        "Concept_Bhoga_Offering"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Practice explicitly described in turn 21 with scriptural basis.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_WorshipForMaterialReward",
+      "label": "Worship of God for material reward",
+      "type": "refuted_view",
+      "aliases": [
+        "approaching God for reward",
+        "business with God"
+      ],
+      "sanskrit_labels": [],
+      "description": "Approaching God in order to obtain something material; Prabhupāda characterizes this as business/flattery, not love.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 17"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 17"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly contrasted with love in turn 17.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "Krishna",
+        "the Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, who in BG 9.26 asks that leaf, flower, fruit and water be offered to Him; the object of the devotees' obedient offering.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S04 turn 21"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly; Kṛṣṇa-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_JesusChrist",
+      "label": "Jesus Christ",
+      "type": "person",
+      "aliases": [
+        "Christ",
+        "Lord Jesus Christ"
+      ],
+      "sanskrit_labels": [],
+      "description": "The founder of Christianity, to whom the commandment 'Thou shall not kill' is attributed; Prabhupāda argues that disobeying this order means not loving Christ.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S04 turns 18, 21"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly multiple times.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you love God, then why you are disobeying His order.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "claim_text": "Genuine love of God entails obedience to His order; to disobey God's order while professing love is contradictory.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turns 3, 9",
+      "basis_chunk_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "God says, \"Thou shall not kill,\" but why you are killing? ... So you are deliberately disobeying. Then where is the love?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "claim_text": "Christians who kill deliberately disobey the commandment 'Thou shall not kill' and therefore do not actually love God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turns 3, 9",
+      "basis_chunk_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly argued; applies to a specific comparative-religious context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Obedience means without argument accepted. That is obedience. That is love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "claim_text": "Obedience to God means accepting His order without argument or logic, and such unargued obedience is itself love.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turns 11, 15",
+      "basis_chunk_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definitional claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "that is business. That is not love... So there is no question of love.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "claim_text": "Approaching God in order to obtain material reward is business, like a shopkeeper flattering customers for profit, and is not love of God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 17",
+      "basis_chunk_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_IC_003"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated with supporting analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So we are obeying Kṛṣṇa. We offer patraṁ puṣpaṁ phalaṁ toyaṁ, and we eat the remains of the foodstuff. Therefore we love. That is the proof.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "claim_text": "Devotees obey Kṛṣṇa by offering leaf, flower, fruit and water (per BG 9.26) and eating the remnants, and this obedient offering is the practical proof of their love of God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 21",
+      "basis_chunk_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit and scripture-backed; Kṛṣṇa-tattva sensitivity flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But you are not loving Jesus Christ, because you are disobeying the order.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "claim_text": "Those who disobey Jesus Christ's order do not actually love Jesus Christ, whereas devotees who obey Kṛṣṇa's order do love God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 21",
+      "basis_chunk_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated comparative conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "LECTURE_740422_MW_HYDERABAD_S04_T003_NODE",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 3",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "Concept_LoveOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_ObedienceToGodsOrder",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda equates unargued obedience with love in this context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to this segment's argument, not asserted as an unconditional universal definition.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "LECTURE_740422_MW_HYDERABAD_S04_T015_NODE",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 15",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly defines obedience as love.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "LECTURE_740422_MW_HYDERABAD_S04_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 17",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Shopkeeper analogy explicitly illustrates worship-for-reward as business.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_005",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "LECTURE_740422_MW_HYDERABAD_S04_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 21",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 9.26 quoted directly in support of the offering-as-proof claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A; quoting-context (Prabhupāda's conversational use) is P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_006",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "LECTURE_740422_MW_HYDERABAD_S04_T021_NODE",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_740422_MW_HYDERABAD_S04_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S04 turn 21",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly recites BG 9.26.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_007",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "Concept_OfferingFoodToKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "DEMONSTRATES",
+      "target_node_id": "Concept_LoveOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 21",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda presents the offering as the proof of love.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_008",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "Concept_OfferingFoodToKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "OFFERED_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 21",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 9.26 names Kṛṣṇa as recipient of the offering; Kṛṣṇa-tattva flagged.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "Concept_ThouShaltNotKill",
+      "source_node_type": "Concept",
+      "relationship_type": "ATTRIBUTED_TO",
+      "target_node_id": "Concept_JesusChrist",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turns 3, 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda attributes the 'order' not to kill to Christ/God in this argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "Concept_WorshipForMaterialReward",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_LoveOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 17",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly contrasts business/reward with love.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "LECTURE_740422_MW_HYDERABAD_S04_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_740422_MW_HYDERABAD_S04_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 18/20 → 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn 21 directly answers Akṣayānanda's vegetarian-Christian question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "LECTURE_740422_MW_HYDERABAD_S04_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_740422_MW_HYDERABAD_S04_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turn 22 → 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn 23 answers Pañcadraviḍa's follow-up about the vegetarian Christian.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740422_MW_HYDERABAD_S04_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "source_node_id": "LECTURE_740422_MW_HYDERABAD_S04_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_740422_MW_HYDERABAD_S04_T021_NODE",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_740422_MW_HYDERABAD_S04_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S04 turns 3, 9, 11, 15, 21",
+      "canonical_source_reference": "Morning Walk, Hyderabad, 22 April 1974, S04",
+      "raw_text_pointer": "If you love God, then why you are disobeying His order... Obedience means without argument accepted. That is love.",
+      "short_evidence_phrase": "Obedience without argument is love of God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's own words in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740422_MW_HYDERABAD_S04_EV_002",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S04 turn 21",
+      "canonical_source_reference": "Bhagavad-gītā 9.26 (quoted)",
+      "raw_text_pointer": "patraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati",
+      "short_evidence_phrase": "BG 9.26 offering of leaf, flower, fruit, water",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted (partial) within the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740422_MW_HYDERABAD_S04_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S04 turn 17",
+      "canonical_source_reference": "Morning Walk, Hyderabad, 22 April 1974, S04 T017",
+      "raw_text_pointer": "Just like a shopkeeper... flatters the customers... to make some profit. So there is no question of love.",
+      "short_evidence_phrase": "Shopkeeper flattery analogy for reward-worship",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy stated in turn 17.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_740422_MW_HYDERABAD_S04_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 9.26",
+      "citation_text_or_pointer": "S04 turn 21",
+      "quoted_text_as_appears": "patraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati",
+      "quoted_text_iast": "patraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 9.26",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_T021_NODE"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_OfferingFoodToKrishna",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_9_26",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Kṛṣṇa (spoken); Prabhupāda translation",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "patraṁ puṣpaṁ phalaṁ toyaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_26",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_26_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_26_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 turn 21",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted partially and explicitly marked Bg. 9.26.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_740422_MW_HYDERABAD_S04_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Shopkeeper flattering customers for profit",
+      "source_domain": "commerce / shopkeeping",
+      "target_domain": "worship of God for material reward",
+      "analogy_summary": "A shopkeeper flatters customers in many ways to sell goods and make profit; similarly, one who approaches God to get something is doing business, not loving God.",
+      "illustrates_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_WorshipForMaterialReward",
+        "Concept_LoveOfGod"
+      ],
+      "source_text_reference": "S04 turn 17",
+      "limitations": "The comparison targets the motive (self-interested exchange); it does not imply all transactional courtesy is sinful, only that reward-seeking worship is not love.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly drawn by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_740422_MW_HYDERABAD_S04_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Killing is unavoidable since even eating plants is killing, so the commandment against killing need not restrain meat-eating",
+      "view_summary": "The audience voices the argument that since vegetables are also alive and everyone is killing something, the commandment 'Thou shall not kill' cannot be used to forbid meat-eating.",
+      "who_or_what_holds_view": "Audience devotees voicing a Christian meat-eater's defense (Pañcadraviḍa, devil's-advocate)",
+      "refuted_by_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_001",
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_005"
+      ],
+      "source_text_reference": "S04 turns 6, 8, 14; refuted in 11, 15",
+      "refutation_reason": "Prabhupāda holds that one cannot argue with God's order; obedience means accepting the command without argument, and the devotional alternative (offering to Kṛṣṇa per BG 9.26) resolves the necessity of eating.",
+      "domain_tags": [
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "View voiced by audience and explicitly countered by Prabhupāda within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_740422_MW_HYDERABAD_S04_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Accept God's order without argument; true obedience, and therefore love of God, means not disputing or re-interpreting His command.",
+      "basis_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_ObedienceToGodsOrder",
+        "Concept_LoveOfGod"
+      ],
+      "source_text_reference": "S04 turns 11, 15",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "comparative_religion_dialogue"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instructional conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_740422_MW_HYDERABAD_S04_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not approach God for material reward; such reward-seeking is business, not love.",
+      "basis_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_WorshipForMaterialReward",
+        "Concept_LoveOfGod"
+      ],
+      "source_text_reference": "S04 turn 17",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct practical implication of the business-vs-love contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_740422_MW_HYDERABAD_S04_INS_003",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Offer leaf, flower, fruit and water to Kṛṣṇa (as He asks in BG 9.26) and eat the remnants; this obedient offering is the practical proof of love of God and resolves the necessity of eating.",
+      "basis_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_OfferingFoodToKrishna",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "S04 turn 21",
+      "application_domains": [
+        "sādhana",
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Practice explicitly taught with scriptural basis; Kṛṣṇa-tattva flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_740422_MW_HYDERABAD_S04_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Preaching rehearsal: answering the Christian who claims to love Christ yet kills",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "During the morning walk, devotees rehearse arguments against a professed Christian's claims; Prabhupāda models the counter-argument that disobeying 'Thou shall not kill' disproves love of God, while offering food to Kṛṣṇa (BG 9.26) proves it.",
+      "characters_or_persons": [
+        "Prabhupāda",
+        "Satsvarūpa",
+        "Pañcadraviḍa",
+        "Akṣayānanda",
+        "Jesus Christ (referenced)",
+        "Kṛṣṇa (referenced)"
+      ],
+      "places": [
+        "Hyderabad"
+      ],
+      "time_context": "22 April 1974, morning walk",
+      "source_text_reference": "S04 full segment",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_001",
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_LoveOfGod",
+        "Concept_ObedienceToGodsOrder"
+      ],
+      "related_verse_ids": [
+        "BG_9_26"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_IC_001",
+        "LECTURE_740422_MW_HYDERABAD_S04_IC_004"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Dialogue context is explicit; not a narrated past event but an argument rehearsal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "This is a preaching-strategy exchange; doctrinal conclusions must rest on the linked claims and BG 9.26, not on the dialogue framing itself.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ethics and Character",
+    "Bhakti Science",
+    "Comparative Philosophy",
+    "Epistemology",
+    "Dharma and Duty",
+    "Preaching and Mission Layer",
+    "Sādhana and Practice",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_740422_MW_HYDERABAD_S04_SVF_001",
+      "topic": "Kṛṣṇa-tattva (Kṛṣṇa as recipient of offering, BG 9.26)",
+      "reason": "References to Kṛṣṇa and offering to Him carry Kṛṣṇa-tattva sensitivity requiring senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "The segment contains argumentative exchange and definitions but no ordered causal/temporal sequence to model as a process chain.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start / timestamp_end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Segment ids and turn references preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input manifest speaker_turns assign Prabhupāda turns authority_code P0B, while the governing authority-inheritance rule for MW (morning walk) units requires P0C / SRILA_PRABHUPADA_CONVERSATIONAL, can_define_siddhanta false. All extracted nodes were emitted as P0C per the inheritance rule; a human may review whether the P0B marking on individual turns should stand.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Kṛṣṇa-tattva referenced via BG 9.26 offering; relevant nodes flagged senior_review_required.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs DEMONSTRATES, OFFERED_TO, ATTRIBUTED_TO are used; they fall outside the core illustrated vocabulary and are proposed for registry confirmation.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Transcript contains [aside:] and [break] markers within the segment (turns 7-9); treated as non-claim transcript apparatus.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship vocabulary includes proposed verbs; authority P0B/P0C tension noted in validation_warnings."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_740422_MW_HYDERABAD_S04_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740422_MW_HYDERABAD_S04_T018",
+      "question_text_or_pointer": "If one follows Jesus Christ and is a vegetarian, that's all right, isn't it? (he does not kill)",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turns 18, 20",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_740422_MW_HYDERABAD_S04_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "740422_MW_HYDERABAD_S04_T022",
+      "question_text_or_pointer": "How is a vegetarian Christian disobeying, if he says he does not kill animals?",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turn 22",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience follow-up question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_740422_MW_HYDERABAD_S04_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_9_26"
+      ],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "answered_by_turn_id": "740422_MW_HYDERABAD_S04_T021",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "answers_question_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_005",
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn 21",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly answers the vegetarian-Christian question using BG 9.26.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_740422_MW_HYDERABAD_S04_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740422_MW_HYDERABAD_S04"
+      ],
+      "answered_by_turn_id": "740422_MW_HYDERABAD_S04_T023",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "answers_question_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_740422_MW_HYDERABAD_S04_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn 23",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda concedes the vegetarian is 'all right' and redirects to who raised the vegetable-killing argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_740422_MW_HYDERABAD_S04_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_740422_MW_HYDERABAD_S04_CL_001",
+      "to_segment_id": "740422_MW_HYDERABAD_S03",
+      "to_reference_hint": "S03: Prabhupāda first raises 'if you love God, why you disobey His order' and 'Thou shall not kill'.",
+      "evidence_span_or_pointer": "S04 turn 3 'That is my charge, first thing' continues the charge introduced in S03.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit continuation of the obedience/killing argument from the prior segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_740422_MW_HYDERABAD_S04_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_740422_MW_HYDERABAD_S04_CIT_001",
+      "to_segment_id": "740422_MW_HYDERABAD_S05",
+      "to_reference_hint": "S05: Nitāi 'In Bhagavad-gītā Kṛṣṇa... Just as you quoted' and Prabhupāda re-expounds BG 9.26 / BG 3.13.",
+      "evidence_span_or_pointer": "S04 turn 21 BG 9.26 quotation is taken up and expanded in S05.",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The BG 9.26 discussion explicitly continues into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No field of knowledge, node subtype, relationship, or chunk/claim type was found that the registered schema cannot represent; the segment is standard comparative-religion preaching dialogue.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_740422_MW_HYDERABAD_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical global registry naming (Concept_*) per P0.5; all segment-specific IDs carry the LECTURE_740422_MW_HYDERABAD_S04 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "Proposed verbs DEMONSTRATES/OFFERED_TO/ATTRIBUTED_TO should be confirmed against the controlled vocabulary."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Obedience means without argument accepted. That is love.",
+        "risk_note": "Equating obedience with love is contextually sound but should not be universalized into a complete definition of prema without qualification."
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Prabhupāda teaches that in this context love of God is proven by unargued obedience to His order; this is a practical test, not an exhaustive definition of pure love of God.",
+    "notes": "Kṛṣṇa-tattva reference via BG 9.26 also flagged for senior review."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority: input turns marked P0B vs MW inheritance rule P0C.",
+      "Confirm non-standard relationship verbs against registry."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Add input_file_trace offsets once the source file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

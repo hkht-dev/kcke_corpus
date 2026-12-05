@@ -1,0 +1,4246 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_740408_MW_BOMBAY_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "740408_MW_BOMBAY_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "740408_MW_BOMBAY.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_740408_MW_BOMBAY_S04",
+    "lecture_id": "740408_MW_BOMBAY",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "740408_MW_BOMBAY_S04",
+    "segment_index": 4,
+    "total_segments": 6,
+    "previous_segment_id": "740408_MW_BOMBAY_S03",
+    "next_segment_id": "740408_MW_BOMBAY_S05",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 740408_MW_BOMBAY_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 740408_MW_BOMBAY_S04>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 92,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English with quoted/technical Sanskrit terms (rājasika, tāmasika, sāttvika, ācārya, samādhi, caittya-guru) and one Sanskrit verse quoted (SB 7.6.1); one [Hindi] aside noted.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary), with audience participants (Girirāja, Gurudāsa, Yaśomatīnandana, Satsvarūpa, Devotees, Students, Indian man)",
+    "section_type": "lecture_segment",
+    "date": "1974-04-08",
+    "place": "Bombay",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "740408_MW_BOMBAY / segment S04",
+    "canonical_source_reference": "Morning Walk, Bombay, April 8, 1974 — segment S04",
+    "raw_text_ref": "740408_MW_BOMBAY_S04",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": "740408_MW_BOMBAY.txt",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "740408_MW_BOMBAY",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1974-04-08",
+    "location": "Bombay",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "740408_MW_BOMBAY_S04",
+    "segment_index": 4,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Girirāja: [reading] ... three modes ... different kinds of religiosity. Prabhupāda: rājasika/tāmasika/sāttvika worship; tomb worship and false incarnation worship as tāmasika; samādhi/ācārya worship vs Māyāvāda; all philosophies more or less Māyāvāda; SB 7.6.1 and Prahlāda teaching bhāgavata-dharma from childhood.",
+    "verse_refs": [
+      "SB_7_6_1"
+    ],
+    "segment_discussed_refs": [
+      "SB_7_6_1"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_7_6_1"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T001",
+        "speaker": "Girirāja",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[reading] \"According to the different associations in the three modes of material nature, the living entities are tasting different kinds of religiosity...\" [break] \"...kinds of...\"",
+        "source_text_reference": "S04 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That religiosity also different kinds = rājasika, tāmasika, and sāttvika, according to one's nature. The sāttvikas, they worship Viṣṇu. The rājasika, they worship the demigods. And the tāmasika, they worship bhūta, preta, piśāca...",
+        "source_text_reference": "S04 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T003",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Demons.",
+        "source_text_reference": "S04 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Demons. You'll see the Muhammadans, they worship the tomb. And Christian also, they worship the tomb. They offer wreath on the tomb. So tāmasika. ... And this, this so-called incarnation worship, is also tāmasika. By tāmasika, in darkness they accept somebody as incarnation, and they worship.",
+        "source_text_reference": "S04 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T005",
+        "speaker": "Gurudāsa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīla Prabhupāda?",
+        "source_text_reference": "S04 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S04 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T007",
+        "speaker": "Gurudāsa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If someone said to us that \"You are worshiping samādhi,\" what is the answer?",
+        "source_text_reference": "S04 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Samādhi, we are offering respect to the ācāryas. ... We are worshiping Kṛṣṇa also, side by side. ... Ācārya is, although worshiped as the Supreme Lord, but the Lord is also worshiped. And these Māyāvādīs, they give up the worship of Lord. ... In Māyāvādī temple you'll find the picture of the guru and not the picture of Kṛṣṇa. I have seen in Surat, one temple of \"Rāma.\" There is no Rāma. Guru is Rāma. ... caittya-guru, because he has merged into the existence of Lord, he has become Lord.",
+        "source_text_reference": "S04 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T009",
+        "speaker": "Yaśomatīnandana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The Jains have the same kind of philosophy also.",
+        "source_text_reference": "S04 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Everyone. All philosophies, they are more or less Māyāvāda. All Māyāvāda, different types of Māyāvāda philosophy. Therefore they should be discarded. [aside:] Hare Kṛṣṇa. Thank you very much. What you are? All students?",
+        "source_text_reference": "S04 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T011",
+        "speaker": "Students",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. [indistinct]",
+        "source_text_reference": "S04 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "740408_MW_BOMBAY_S04_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Every young boy, or even young child... Kaumāra ācaret prājño dharmān bhāgavatān iha (SB 7.6.1). And that is the instruction of Prahlāda Mahārāja. He was a five-years-old child, and he was teaching his class friend Kṛṣṇa consciousness. ... \"This science, bhagavat-dharma, should be learned from the very beginning of life.\" That is Vedic culture. Brahmacārīs, they were living at the place of guru and learning this science.",
+        "source_text_reference": "S04 turn 18",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "740408_MW_BOMBAY_S04",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_740408_MW_BOMBAY_S04",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Bombay 1974-04-08 — Segment S04",
+      "work_id": "740408_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "parent_node_id": "LECTURE_740408_MW_BOMBAY",
+      "source_text_reference": "S04 full segment",
+      "canonical_source_reference": "Morning Walk, Bombay, April 8, 1974 — S04",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries explicitly marked in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740408_MW_BOMBAY_S04_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching — three modes of religiosity",
+      "work_id": "740408_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "parent_node_id": "LECTURE_740408_MW_BOMBAY_S04",
+      "source_text_reference": "S04 turn 2",
+      "canonical_source_reference": "Morning Walk, Bombay, 1974-04-08 — S04 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740408_MW_BOMBAY_S04_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching — tomb/false-incarnation worship as tāmasika",
+      "work_id": "740408_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "parent_node_id": "LECTURE_740408_MW_BOMBAY_S04",
+      "source_text_reference": "S04 turn 4",
+      "canonical_source_reference": "Morning Walk, Bombay, 1974-04-08 — S04 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn; comparative-religion sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740408_MW_BOMBAY_S04_T008",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer — samādhi/ācārya worship vs Māyāvāda",
+      "work_id": "740408_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "parent_node_id": "LECTURE_740408_MW_BOMBAY_S04",
+      "source_text_reference": "S04 turn 8",
+      "canonical_source_reference": "Morning Walk, Bombay, 1974-04-08 — S04 T008",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer turn; guru-tattva/Māyāvāda sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_740408_MW_BOMBAY_S04_T018",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching — bhāgavata-dharma from childhood (SB 7.6.1, Prahlāda)",
+      "work_id": "740408_MW_BOMBAY",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 18,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "parent_node_id": "LECTURE_740408_MW_BOMBAY_S04",
+      "source_text_reference": "S04 turn 18",
+      "canonical_source_reference": "Morning Walk, Bombay, 1974-04-08 — S04 T018",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn quoting SB 7.6.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_740408_MW_BOMBAY_S04_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That religiosity also different kinds = rājasika, tāmasika, and sāttvika, according to one's nature. The sāttvikas, they worship Viṣṇu. The rājasika, they worship the demigods. And the tāmasika, they worship bhūta, preta, piśāca.",
+      "english_rendering_for_retrieval": "Religiosity is of three kinds according to the modes of nature: those in goodness worship Viṣṇu, those in passion worship the demigods, and those in ignorance worship ghosts and spirits.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "parent_ref": "LECTURE_740408_MW_BOMBAY_S04_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Religiosity is of three kinds — rājasika, tāmasika, sāttvika — according to one's nature; sāttvikas worship Viṣṇu, rājasika worship demigods, tāmasika worship bhūta/preta/piśāca.",
+      "source_text_reference": "S04 turn 2",
+      "summary": "Threefold classification of religiosity by the modes of material nature and their respective objects of worship.",
+      "answers_questions": [
+        "How does religiosity differ according to the modes of nature?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ontology",
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct, clearly stated classification in the target turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740408_MW_BOMBAY_S04_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You'll see the Muhammadans, they worship the tomb. And Christian also, they worship the tomb. ... So tāmasika. ... And this, this so-called incarnation worship, is also tāmasika. By tāmasika, in darkness they accept somebody as incarnation, and they worship.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "parent_ref": "LECTURE_740408_MW_BOMBAY_S04_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Tomb worship (cited examples of Muslims and Christians) and acceptance of a false/so-called incarnation in ignorance are classed as worship in the mode of ignorance (tāmasika).",
+      "source_text_reference": "S04 turn 4",
+      "summary": "Tomb worship and uncritical acceptance of false incarnations are classified as worship in ignorance.",
+      "answers_questions": [
+        "What kinds of worship are in the mode of ignorance?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_002",
+        "LECTURE_740408_MW_BOMBAY_S04_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_REL_010",
+        "LECTURE_740408_MW_BOMBAY_S04_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement; comparative-religion references raise review sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740408_MW_BOMBAY_S04_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Samādhi, we are offering respect to the ācāryas. ... We are worshiping Kṛṣṇa also, side by side. ... Ācārya is, although worshiped as the Supreme Lord, but the Lord is also worshiped. And these Māyāvādīs, they give up the worship of Lord. ... In Māyāvādī temple you'll find the picture of the guru and not the picture of Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "parent_ref": "LECTURE_740408_MW_BOMBAY_S04_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Offering respect at the ācārya's samādhi is accompanied by worship of Kṛṣṇa; the ācārya is honored while the Lord is also worshiped. Māyāvādīs, by contrast, give up the worship of the Lord (their temples show the guru, not Kṛṣṇa).",
+      "source_text_reference": "S04 turn 8",
+      "summary": "Vaiṣṇava honoring of the ācārya's samādhi is distinct from Māyāvāda because worship of Kṛṣṇa is maintained alongside it, whereas Māyāvādīs abandon worship of the Lord.",
+      "answers_questions": [
+        "How is honoring a samādhi/ācārya different from Māyāvāda worship?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_004",
+        "LECTURE_740408_MW_BOMBAY_S04_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_REL_012",
+        "LECTURE_740408_MW_BOMBAY_S04_REL_013",
+        "LECTURE_740408_MW_BOMBAY_S04_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_INS_002"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer; guru-tattva and Māyāvāda sensitivity require senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740408_MW_BOMBAY_S04_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Everyone. All philosophies, they are more or less Māyāvāda. All Māyāvāda, different types of Māyāvāda philosophy. Therefore they should be discarded.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "parent_ref": "LECTURE_740408_MW_BOMBAY_S04_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Impersonalist philosophies generally are more or less Māyāvāda and should therefore be discarded.",
+      "source_text_reference": "S04 turn 10",
+      "summary": "A general critique that impersonalist philosophies amount to varieties of Māyāvāda and are to be rejected.",
+      "answers_questions": [
+        "What is Prabhupāda's assessment of impersonalist philosophies?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct but sweeping/general statement in conversational context; needs careful qualification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_740408_MW_BOMBAY_S04_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kaumāra ācaret prājño dharmān bhāgavatān iha (SB 7.6.1). ... This science, bhagavat-dharma, should be learned from the very beginning of life. That is Vedic culture. Brahmacārīs, they were living at the place of guru and learning this science.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "parent_ref": "LECTURE_740408_MW_BOMBAY_S04_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Citing SB 7.6.1 (Prahlāda's instruction), bhāgavata-dharma / Kṛṣṇa consciousness should be learned from the very beginning of life; this is Vedic culture, exemplified by brahmacārīs living with the guru.",
+      "source_text_reference": "S04 turn 18",
+      "summary": "On the authority of SB 7.6.1 and Prahlāda Mahārāja, spiritual science should be cultivated from childhood as part of Vedic culture.",
+      "answers_questions": [
+        "When should bhāgavata-dharma be learned?"
+      ],
+      "domain_tags": [
+        "Education",
+        "Bhakti Science",
+        "Sadhana and Practice",
+        "Dharma and Duty",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_REL_016",
+        "LECTURE_740408_MW_BOMBAY_S04_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_INS_001"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement supported by an explicitly cited verse (SB 7.6.1).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_740408_MW_BOMBAY_S04_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sāttvika",
+      "legacy_transliteration": "sattvika",
+      "base_form": "sāttvika",
+      "english_gloss": "pertaining to the mode of goodness",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ModeOfGoodness"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_002",
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken technical term.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_740408_MW_BOMBAY_S04_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "rājasika",
+      "legacy_transliteration": "rajasika",
+      "base_form": "rājasika",
+      "english_gloss": "pertaining to the mode of passion",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ModeOfPassion"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_001",
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken technical term.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_740408_MW_BOMBAY_S04_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "tāmasika",
+      "legacy_transliteration": "tamasika",
+      "base_form": "tāmasika",
+      "english_gloss": "pertaining to the mode of ignorance",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ModeOfIgnorance"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_001",
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken technical term.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_740408_MW_BOMBAY_S04_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ācārya",
+      "legacy_transliteration": "acarya",
+      "base_form": "ācārya",
+      "english_gloss": "spiritual preceptor who teaches by example",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn 8",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Acarya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken technical term.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_740408_MW_BOMBAY_S04_SKT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "caittya-guru",
+      "legacy_transliteration": "caittya-guru",
+      "base_form": "caittya-guru",
+      "english_gloss": "the Lord within the heart acting as internal guide; here invoked in a Māyāvāda misinterpretation",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn 8",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_CaittyaGuru"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Spoken term used in context of a refuted Māyāvāda claim; sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_740408_MW_BOMBAY_S04_SKT_006",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "bhāgavata-dharma",
+      "legacy_transliteration": "bhagavata-dharma",
+      "base_form": "bhāgavata-dharma",
+      "english_gloss": "the science/religion of devotion to the Supreme Lord",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn 18",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BhagavataDharma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken technical term tied to cited verse.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_ThreeModesOfMaterialNature",
+      "label": "Three modes of material nature (triguṇa)",
+      "type": "ontological_entity",
+      "aliases": [
+        "triguṇa",
+        "three guṇas"
+      ],
+      "sanskrit_labels": [
+        "sattva",
+        "rajas",
+        "tamas"
+      ],
+      "description": "The three qualities of material nature — goodness, passion, ignorance — that condition living entities and shape their religiosity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_001",
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_002",
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ThreeModesOfNature",
+        "Concept_Triguna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Core concept directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModeOfGoodness",
+      "label": "Mode of goodness (sattva)",
+      "type": "ontological_entity",
+      "aliases": [
+        "sāttvika"
+      ],
+      "sanskrit_labels": [
+        "sattva"
+      ],
+      "description": "The mode of goodness; persons in this mode worship Viṣṇu.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModeOfPassion",
+      "label": "Mode of passion (rajas)",
+      "type": "ontological_entity",
+      "aliases": [
+        "rājasika"
+      ],
+      "sanskrit_labels": [
+        "rajas"
+      ],
+      "description": "The mode of passion; persons in this mode worship the demigods.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Rajas"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModeOfIgnorance",
+      "label": "Mode of ignorance (tamas)",
+      "type": "ontological_entity",
+      "aliases": [
+        "tāmasika"
+      ],
+      "sanskrit_labels": [
+        "tamas"
+      ],
+      "description": "The mode of ignorance; persons in this mode worship ghosts/spirits, tombs, and in darkness accept false incarnations.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2",
+        "S04 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_001",
+        "LECTURE_740408_MW_BOMBAY_S04_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Tamas"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vishnu",
+      "label": "Viṣṇu",
+      "type": "theological_entity",
+      "aliases": [
+        "Lord Viṣṇu"
+      ],
+      "sanskrit_labels": [
+        "Viṣṇu"
+      ],
+      "description": "The Supreme Lord worshiped by those in the mode of goodness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LordVishnu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named as object of sāttvika worship.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Demigods",
+      "label": "Demigods (devas)",
+      "type": "theological_entity",
+      "aliases": [
+        "devatās"
+      ],
+      "sanskrit_labels": [
+        "devatā"
+      ],
+      "description": "Empowered administrators of the universe worshiped by those in the mode of passion.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Devatas"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named as object of rājasika worship.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GhostsBhutaPretaPisaca",
+      "label": "Ghosts and spirits (bhūta, preta, piśāca)",
+      "type": "ontological_entity",
+      "aliases": [
+        "spirits",
+        "demons"
+      ],
+      "sanskrit_labels": [
+        "bhūta",
+        "preta",
+        "piśāca"
+      ],
+      "description": "Ghostly/spirit entities worshiped by those in the mode of ignorance.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhutaPretaPisaca"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named as object of tāmasika worship.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Religiosity",
+      "label": "Religiosity (dharma) conditioned by the modes",
+      "type": "domain_concept",
+      "aliases": [
+        "kinds of religiosity"
+      ],
+      "sanskrit_labels": [
+        "dharma"
+      ],
+      "description": "Religious observance which takes different forms according to the mode of nature conditioning the worshiper.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept of the classification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TombWorship",
+      "label": "Tomb worship",
+      "type": "modern_concept",
+      "aliases": [
+        "grave worship"
+      ],
+      "sanskrit_labels": [],
+      "description": "Worship offered at a tomb/grave (examples given: Muslim and Christian practices of offering wreaths), classed as worship in ignorance.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced; comparative-religion sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseIncarnationWorship",
+      "label": "Worship of a false/so-called incarnation",
+      "type": "refuted_view",
+      "aliases": [
+        "so-called incarnation worship"
+      ],
+      "sanskrit_labels": [],
+      "description": "Accepting and worshiping someone as an incarnation out of ignorance (in darkness), classed as tāmasika.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced; avatāra-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Acarya",
+      "label": "Ācārya (spiritual preceptor)",
+      "type": "person",
+      "aliases": [
+        "spiritual master teaching by example"
+      ],
+      "sanskrit_labels": [
+        "ācārya"
+      ],
+      "description": "The bona fide spiritual preceptor, honored at his samādhi and worshiped as a representative of the Lord while the Lord Himself is also worshiped.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_INS_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualMaster",
+        "Concept_GuruTattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced; guru-tattva is senior-review sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SamadhiWorship",
+      "label": "Honoring the ācārya's samādhi",
+      "type": "practice",
+      "aliases": [
+        "samādhi worship"
+      ],
+      "sanskrit_labels": [
+        "samādhi"
+      ],
+      "description": "The Vaiṣṇava practice of offering respect at the samādhi (memorial tomb) of an ācārya, done alongside worship of Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced; tied to guru-tattva distinction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MayavadaPhilosophy",
+      "label": "Māyāvāda philosophy",
+      "type": "refuted_view",
+      "aliases": [
+        "impersonalism",
+        "Māyāvādī doctrine"
+      ],
+      "sanskrit_labels": [
+        "māyāvāda"
+      ],
+      "description": "Impersonalist philosophy which, as described here, gives up worship of the Personal Lord and identifies the guru with the Lord; stated to pervade most philosophies and to be rejected.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8",
+        "S04 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_003",
+        "LECTURE_740408_MW_BOMBAY_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_005",
+        "LECTURE_740408_MW_BOMBAY_S04_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_INS_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mayavada",
+        "Concept_Impersonalism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced; Māyāvāda is senior-review sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaittyaGuru",
+      "label": "Caittya-guru (as misapplied in Māyāvāda)",
+      "type": "refuted_view",
+      "aliases": [
+        "internal guide misidentified as merged Lord"
+      ],
+      "sanskrit_labels": [
+        "caittya-guru"
+      ],
+      "description": "In the refuted Māyāvāda usage described here, the claim that the guru, having merged into the Lord's existence, has himself become the Lord.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_005"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced within a refuted Māyāvāda claim; highly sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa, the Supreme Personality of Godhead",
+      "type": "theological_entity",
+      "aliases": [
+        "the Lord",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, whose worship Vaiṣṇavas maintain alongside honoring the ācārya, and whom Māyāvādīs are said to abandon worshiping.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central theological entity directly referenced.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Guru",
+      "label": "Guru (spiritual master)",
+      "type": "person",
+      "aliases": [
+        "spiritual master"
+      ],
+      "sanskrit_labels": [
+        "guru"
+      ],
+      "description": "The spiritual master; distinct from the Supreme Lord. Māyāvādī temples are said to show only the guru's picture, not Kṛṣṇa's.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Acarya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced; guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavataDharma",
+      "label": "Bhāgavata-dharma",
+      "type": "domain_concept",
+      "aliases": [
+        "the science of devotion",
+        "Kṛṣṇa consciousness"
+      ],
+      "sanskrit_labels": [
+        "bhāgavata-dharma"
+      ],
+      "description": "The science/religion of devotion to the Supreme Lord, which should be learned from the very beginning of life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_740408_MW_BOMBAY_S04_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Education",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named and tied to SB 7.6.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "state",
+      "aliases": [
+        "KC"
+      ],
+      "sanskrit_labels": [],
+      "description": "Consciousness centered on Kṛṣṇa; identified with bhāgavata-dharma and taught even to children (as Prahlāda did).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavataDharma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicCulture",
+      "label": "Vedic culture",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The traditional culture in which bhāgavata-dharma is learned from childhood and brahmacārīs live and study at the guru's place.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Education",
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahmacari",
+      "label": "Brahmacārī (celibate student)",
+      "type": "person",
+      "aliases": [
+        "celibate student"
+      ],
+      "sanskrit_labels": [
+        "brahmacārī"
+      ],
+      "description": "A celibate student who in Vedic culture lives at the place of the guru and learns spiritual science.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Education",
+        "Sadhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PrahladaMaharaja",
+      "label": "Prahlāda Mahārāja",
+      "type": "person",
+      "aliases": [
+        "Prahlāda"
+      ],
+      "sanskrit_labels": [
+        "Prahlāda"
+      ],
+      "description": "The great devotee who, as a five-year-old child, taught his classmates Kṛṣṇa consciousness (SB 7.6.1).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person directly referenced.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Surat",
+      "label": "Surat",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A city in Gujarat where Prabhupāda reports seeing a temple of 'Rāma' in which the guru is treated as Rāma.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named place directly referenced.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_740408_MW_BOMBAY_S04_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That religiosity also different kinds = rājasika, tāmasika, and sāttvika, according to one's nature. The sāttvikas, they worship Viṣṇu. The rājasika, they worship the demigods. And the tāmasika, they worship bhūta, preta, piśāca.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "claim_text": "Religiosity differs according to the three modes of nature: those in goodness (sāttvika) worship Viṣṇu, those in passion (rājasika) worship the demigods, and those in ignorance (tāmasika) worship ghosts and spirits (bhūta, preta, piśāca).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear, direct classification stated in the target turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740408_MW_BOMBAY_S04_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You'll see the Muhammadans, they worship the tomb. And Christian also, they worship the tomb. They offer wreath on the tomb. So tāmasika.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "claim_text": "Tomb worship (cited examples: Muslim and Christian offering of wreaths at tombs) is worship in the mode of ignorance.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement; comparative-religion examples need sensitive handling.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740408_MW_BOMBAY_S04_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And this, this so-called incarnation worship, is also tāmasika. By tāmasika, in darkness they accept somebody as incarnation, and they worship.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "claim_text": "Worship of a so-called/false incarnation — accepting someone as an incarnation out of ignorance — is also worship in the mode of ignorance.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; avatāra-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740408_MW_BOMBAY_S04_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Samādhi, we are offering respect to the ācāryas. ... We are worshiping Kṛṣṇa also, side by side. ... Ācārya is, although worshiped as the Supreme Lord, but the Lord is also worshiped.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "claim_text": "In honoring an ācārya's samādhi, Vaiṣṇavas offer respect to the ācārya while simultaneously worshiping Kṛṣṇa; the ācārya is honored as a representative of the Lord, but the Lord Himself is also worshiped.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer; guru-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740408_MW_BOMBAY_S04_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And these Māyāvādīs, they give up the worship of Lord. So therefore they are Māyāvādīs. In Māyāvādī temple you'll find the picture of the guru and not the picture of Kṛṣṇa. ... caittya-guru, because he has merged into the existence of Lord, he has become Lord.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "claim_text": "Māyāvādīs give up worship of the Personal Lord and, holding that the guru has merged into and become the Lord, display the guru's picture rather than Kṛṣṇa's; this distinguishes them from Vaiṣṇava ācārya-worship.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement; Māyāvāda and guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740408_MW_BOMBAY_S04_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everyone. All philosophies, they are more or less Māyāvāda. All Māyāvāda, different types of Māyāvāda philosophy. Therefore they should be discarded.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "claim_text": "Impersonalist philosophies are, more or less, varieties of Māyāvāda and should therefore be discarded.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct but sweeping statement in conversational reply; needs qualification/review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_740408_MW_BOMBAY_S04_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kaumāra ācaret prājño dharmān bhāgavatān iha (SB 7.6.1). ... This science, bhagavat-dharma, should be learned from the very beginning of life. That is Vedic culture.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "claim_text": "On the authority of SB 7.6.1 (Prahlāda Mahārāja's instruction), bhāgavata-dharma / Kṛṣṇa consciousness should be learned from the very beginning of life, as was done in Vedic culture.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 18",
+      "basis_chunk_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Bhakti Science",
+        "Dharma and Duty",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement supported by explicitly cited verse SB 7.6.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_ModeOfGoodness",
+      "source_node_type": "Concept",
+      "relationship_type": "DIRECTS_WORSHIP_TOWARD",
+      "target_node_id": "Concept_Vishnu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Source pairs the mode of goodness with worship of Viṣṇu.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb; proposed in emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_ModeOfPassion",
+      "source_node_type": "Concept",
+      "relationship_type": "DIRECTS_WORSHIP_TOWARD",
+      "target_node_id": "Concept_Demigods",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Source pairs the mode of passion with worship of demigods.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_ModeOfIgnorance",
+      "source_node_type": "Concept",
+      "relationship_type": "DIRECTS_WORSHIP_TOWARD",
+      "target_node_id": "Concept_GhostsBhutaPretaPisaca",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Source pairs the mode of ignorance with worship of ghosts/spirits.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_ModeOfGoodness",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_ThreeModesOfMaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Member of the enumerated three modes.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_ModeOfPassion",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_ThreeModesOfMaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Member of the enumerated three modes.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_ModeOfIgnorance",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_ThreeModesOfMaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Member of the enumerated three modes.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_ThreeModesOfMaterialNature",
+      "source_node_type": "Concept",
+      "relationship_type": "CONDITIONS",
+      "target_node_id": "Concept_Religiosity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Religiosity varies 'according to one's nature' (mode).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_TombWorship",
+      "source_node_type": "Concept",
+      "relationship_type": "CLASSIFIED_AS",
+      "target_node_id": "Concept_ModeOfIgnorance",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Tomb worship explicitly called tāmasika.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_FalseIncarnationWorship",
+      "source_node_type": "Concept",
+      "relationship_type": "CLASSIFIED_AS",
+      "target_node_id": "Concept_ModeOfIgnorance",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "False-incarnation worship explicitly called tāmasika.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_T008",
+      "source_node_type": "Answer",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Answer turn states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_Acarya",
+      "source_node_type": "Concept",
+      "relationship_type": "WORSHIPED_ALONGSIDE",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Ācārya honored while the Lord is also worshiped.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb; proposed in emergent_discoveries. Guru-tattva sensitive.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_MayavadaPhilosophy",
+      "source_node_type": "Concept",
+      "relationship_type": "REJECTS_WORSHIP_OF",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Māyāvādīs said to give up worship of the Lord.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb; proposed in emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn states the claim; sweeping statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_016",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S04 turn 18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted with reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_017",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Education"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Cited SB 7.6.1 supports the claim about learning bhāgavata-dharma from childhood.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority P0A (SB); quoting-context authority P0C/P0B (lecture conversation).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's statement refutes the Māyāvāda guru=Lord view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_MayavadaPhilosophy",
+      "source_node_type": "Concept",
+      "relationship_type": "PROMOTES",
+      "target_node_id": "Concept_CaittyaGuru",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Māyāvāda idea that the guru merges and becomes the Lord.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb; proposed in emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_Guru",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Implicit in the critique that Māyāvādīs wrongly identify guru with the Lord; the Vaiṣṇava view keeps them distinct.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred doctrinal distinction underlying the refutation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_SamadhiWorship",
+      "source_node_type": "Concept",
+      "relationship_type": "RENDERS_RESPECT_TO",
+      "target_node_id": "Concept_Acarya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Samādhi honor is respect offered to the ācārya.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb; proposed in emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_022",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_023",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 18",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prahlāda story exemplifies learning bhāgavata-dharma from childhood.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_024",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_PrahladaMaharaja",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 18",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prahlāda is the central character of the narrated episode.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Surat",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Surat is the place of the reported temple observation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Surat temple anecdote illustrates Māyāvāda replacement of the Lord with the guru.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_027",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_BhagavataDharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction prescribes learning bhāgavata-dharma from childhood.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_Brahmacari",
+      "source_node_type": "Concept",
+      "relationship_type": "LEARNS_UNDER",
+      "target_node_id": "Concept_Guru",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 18",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Brahmacārīs lived at the guru's place learning the science.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb; proposed in emergent_discoveries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_029",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_BhagavataDharma",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_VedicCulture",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 18",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Learning bhāgavata-dharma from childhood is characterized as Vedic culture.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_030",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "ASPECT_OF",
+      "target_node_id": "Concept_BhagavataDharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 18",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prahlāda taught Kṛṣṇa consciousness, equated with bhāgavata-dharma.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_T008",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_740408_MW_BOMBAY_S04_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "source_node_id": "LECTURE_740408_MW_BOMBAY_S04_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_740408_MW_BOMBAY_S04_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 7–8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Gurudāsa's samādhi question is directly answered by Prabhupāda in turn 8.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_740408_MW_BOMBAY_S04_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 2",
+      "canonical_source_reference": "Morning Walk, Bombay, 1974-04-08 — S04 T002",
+      "raw_text_pointer": "That religiosity also different kinds = rājasika, tāmasika, and sāttvika...",
+      "short_evidence_phrase": "sāttvikas worship Viṣṇu; rājasika worship demigods; tāmasika worship bhūta/preta/piśāca",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740408_MW_BOMBAY_S04_EV_002",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 18",
+      "canonical_source_reference": "Morning Walk, Bombay, 1974-04-08 — S04 T018 (quoting SB 7.6.1)",
+      "raw_text_pointer": "Kaumāra ācaret prājño dharmān bhāgavatān iha (SB 7.6.1)",
+      "short_evidence_phrase": "bhāgavata-dharma should be learned from the very beginning of life",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly cited verse with reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740408_MW_BOMBAY_S04_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 4",
+      "canonical_source_reference": "Morning Walk, Bombay, 1974-04-08 — S04 T004",
+      "raw_text_pointer": "...worship the tomb. ...so-called incarnation worship, is also tāmasika. By tāmasika, in darkness they accept somebody as incarnation...",
+      "short_evidence_phrase": "tomb worship and false-incarnation worship are tāmasika",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation; comparative-religion sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740408_MW_BOMBAY_S04_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 8",
+      "canonical_source_reference": "Morning Walk, Bombay, 1974-04-08 — S04 T008",
+      "raw_text_pointer": "Samādhi, we are offering respect to the ācāryas. ... Māyāvādīs, they give up the worship of Lord. ... caittya-guru ... he has become Lord.",
+      "short_evidence_phrase": "ācārya honored while Kṛṣṇa also worshiped; Māyāvādīs give up worship of the Lord",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation; guru-tattva/Māyāvāda sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_740408_MW_BOMBAY_S04_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 10",
+      "canonical_source_reference": "Morning Walk, Bombay, 1974-04-08 — S04 T010",
+      "raw_text_pointer": "All philosophies, they are more or less Māyāvāda. ... Therefore they should be discarded.",
+      "short_evidence_phrase": "all philosophies more or less Māyāvāda; should be discarded",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation; sweeping statement needing qualification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_740408_MW_BOMBAY_S04_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 7.6.1",
+      "citation_text_or_pointer": "Kaumāra ācaret prājño dharmān bhāgavatān iha",
+      "quoted_text_as_appears": "Kaumāra ācaret prājño dharmān bhāgavatān iha",
+      "quoted_text_iast": "kaumāra ācaret prājño dharmān bhāgavatān iha",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 7.6.1",
+      "appears_in_paragraph_id": "LECTURE_740408_MW_BOMBAY_S04_T018",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_T018"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavataDharma",
+        "Concept_PrahladaMaharaja",
+        "Concept_VedicCulture"
+      ],
+      "normalized_reference_candidate": "SB_7_6_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śukadeva Gosvāmī (narrating Prahlāda Mahārāja); translated/commented by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "Kaumāra ācaret prājño",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_7_6_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_7_6_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_7_6_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 turn 18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted (partial) with SB 7.6.1 reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_740408_MW_BOMBAY_S04_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "The guru has merged into and become the Lord (Māyāvāda caittya-guru)",
+      "view_summary": "The Māyāvāda position that, because the guru has merged into the existence of the Lord, he has himself become the Lord — so that worship of the Lord is given up and only the guru's picture is displayed.",
+      "who_or_what_holds_view": "Māyāvādīs / impersonalists",
+      "refuted_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_004"
+      ],
+      "source_text_reference": "S04 turn 8",
+      "refutation_reason": "Vaiṣṇavas worship Kṛṣṇa side by side with honoring the ācārya; the ācārya is the Lord's representative, not the Lord Himself, whereas Māyāvādīs abandon worship of the Personal Lord.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly presented and rejected in the answer; guru-tattva/Māyāvāda sensitivity.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_740408_MW_BOMBAY_S04_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Accepting someone as an incarnation in ignorance",
+      "view_summary": "The practice of accepting and worshiping somebody as an incarnation of God out of ignorance (in darkness), which Prabhupāda classes as tāmasika worship.",
+      "who_or_what_holds_view": "Those under the mode of ignorance who worship so-called incarnations",
+      "refuted_by_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_003"
+      ],
+      "corrected_view_claim_ids": [],
+      "source_text_reference": "S04 turn 4",
+      "refutation_reason": "Such acceptance is made in darkness (ignorance) without proper knowledge; it is therefore worship in the mode of ignorance, not bona fide worship of the Supreme.",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly characterized as tāmasika; avatāra-tattva sensitivity.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_740408_MW_BOMBAY_S04_INS_001",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Learn the science of bhāgavata-dharma / Kṛṣṇa consciousness from the very beginning of life (childhood), as taught by Prahlāda Mahārāja (SB 7.6.1).",
+      "basis_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavataDharma",
+        "Concept_KrishnaConsciousness",
+        "Concept_VedicCulture"
+      ],
+      "source_text_reference": "S04 turn 18",
+      "application_domains": [
+        "devotee_training",
+        "education",
+        "class_material",
+        "preaching_content"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and verse-supported instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_740408_MW_BOMBAY_S04_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "When honoring an ācārya's samādhi, maintain worship of Kṛṣṇa side by side; do not give up worship of the Personal Lord (which is what distinguishes Vaiṣṇava practice from Māyāvāda).",
+      "basis_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_004",
+        "LECTURE_740408_MW_BOMBAY_S04_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_SamadhiWorship",
+        "Concept_Acarya",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "S04 turn 8",
+      "application_domains": [
+        "devotee_training",
+        "guru_tattva",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; guru-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_740408_MW_BOMBAY_S04_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "instruction_scope": "requires_review",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Reject/discard impersonalist (Māyāvāda) philosophies.",
+      "basis_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_MayavadaPhilosophy"
+      ],
+      "source_text_reference": "S04 turn 10",
+      "application_domains": [
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from a sweeping conversational statement; needs careful qualification before use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_740408_MW_BOMBAY_S04_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Surat 'Rāma' temple where the guru is treated as Rāma",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda reports having seen in Surat a temple of 'Rāma' in which there is no Rāma — the guru is treated as Rāma — illustrating the Māyāvāda replacement of the Lord with the guru.",
+      "characters_or_persons": [
+        "guru (unnamed)"
+      ],
+      "places": [
+        "Surat"
+      ],
+      "time_context": null,
+      "source_text_reference": "S04 turn 8",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_MayavadaPhilosophy",
+        "Concept_Guru",
+        "Place_Surat"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Prabhupāda's own reported observation; Māyāvāda sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "An illustrative personal observation; not an independent doctrinal proof.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_740408_MW_BOMBAY_S04_ST_002",
+      "applies_to_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Five-year-old Prahlāda teaching his classmates Kṛṣṇa consciousness",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts that Prahlāda Mahārāja, a five-year-old child, taught his class friends Kṛṣṇa consciousness; when they said 'Let us play,' he replied with SB 7.6.1 that this science of bhagavat-dharma should be learned from the very beginning of life.",
+      "characters_or_persons": [
+        "Prahlāda Mahārāja",
+        "Prahlāda's classmates"
+      ],
+      "places": [],
+      "time_context": "Prahlāda's childhood (Satya-yuga narrative)",
+      "source_text_reference": "S04 turn 18",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_PrahladaMaharaja",
+        "Concept_BhagavataDharma",
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_verse_ids": [
+        "SB_7_6_1"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Education",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "senior_review_required": false,
+      "confidence_reason": "Clearly narrated scriptural episode tied to SB 7.6.1.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Supports the instruction to learn bhāgavata-dharma from childhood; tied to SB 7.6.1 evidence.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Comparative Philosophy",
+    "Bhakti Science",
+    "Epistemology",
+    "Theology / Bhagavat-tattva",
+    "Education",
+    "Sadhana and Practice",
+    "Dharma and Duty",
+    "Hermeneutics and Interpretation",
+    "History / Sacred History",
+    "Scriptural Citation Layer",
+    "Modern Commentary Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_740408_MW_BOMBAY_S04_SVF_001",
+      "topic": "guru-tattva / Māyāvāda caittya-guru",
+      "related_node_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_004",
+        "LECTURE_740408_MW_BOMBAY_S04_CL_005",
+        "LECTURE_740408_MW_BOMBAY_S04_RV_001",
+        "Concept_Acarya",
+        "Concept_CaittyaGuru"
+      ],
+      "reason": "Statements distinguishing bona fide ācārya worship from the Māyāvāda identification of guru with the Lord are guru-tattva sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_740408_MW_BOMBAY_S04_SVF_002",
+      "topic": "avatāra-tattva (false incarnation worship)",
+      "related_node_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_003",
+        "LECTURE_740408_MW_BOMBAY_S04_RV_002",
+        "Concept_FalseIncarnationWorship"
+      ],
+      "reason": "Discussion of so-called/false incarnations touches avatāra-tattva.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_740408_MW_BOMBAY_S04_SVF_003",
+      "topic": "Māyāvāda / comparative religion",
+      "related_node_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_002",
+        "LECTURE_740408_MW_BOMBAY_S04_CL_006"
+      ],
+      "reason": "Sweeping statements about Māyāvāda and about Muslim/Christian tomb worship require careful, context-sensitive handling.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (explanatory comparison between domains) appears in this target segment; the fire/warmth and ocean-reduction analogies belong to read-only context segments S03/S05, not S04.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "The three-modes-of-worship material is a classification, not an ordered/causal sequence; no transformation or stage-by-stage progression is present in the target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "read_source_unidentified",
+      "layer_or_field": "source_hierarchy.speaker_turns[T001]",
+      "description": "Girirāja's reading ('According to the different associations in the three modes of material nature...') is read aloud from an unidentified source text; the exact work/passage could not be determined from the segment, so no scriptural_source_node was created for it. Prabhupāda restates the content authoritatively in T002.",
+      "impact": "low",
+      "action_required": "identify_source_work_in_review"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not provided (timestamp_status PENDING_ALIGNMENT); char offsets also absent. Segment-prefixed IDs preserve alignment for later timestamp attachment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Lecture manifest authority_profile is P0C (morning-walk/conversational), so all extracted Prabhupāda nodes were emitted as P0C per the mandatory inherited-authority rule. The per-turn input metadata, however, labeled Prabhupāda turns P0B. This discrepancy is recorded for human decision; authority was NOT raised by the extractor.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches guru-tattva, avatāra-tattva, and Māyāvāda; affected claims, concepts, relationships, and refuted views carry senior_review_required: true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Verbs DIRECTS_WORSHIP_TOWARD, WORSHIPED_ALONGSIDE, REJECTS_WORSHIP_OF, RENDERS_RESPECT_TO, LEARNS_UNDER, PROMOTES, ASPECT_OF, CLASSIFIED_AS, CONDITIONS are outside the core registered vocabulary; proposed under emergent_discoveries.proposed_relationship_types for governance review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Read-only context segments (S01–S03, S05–S06) contain additional verses (BG 7.15, BG 15.15, SB 1.1.1, BG 14.26, SB 1.2.6, SB 10.14.58, etc.) and the 'mad-bhāva' thread continued from S03; these were deliberately NOT extracted as this segment's nodes. The S04 opening ('That religiosity...') continues the modes-of-religiosity thread introduced in S03/S04 Girirāja reading — noted as a boundary continuation.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 14,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 16,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority discrepancy between manifest (P0C) and per-turn metadata (P0B) — see validation_warnings AUTHORITY_ESCALATION_SUGGESTED.",
+      "Several relationship verbs are non-standard and staged for governance review.",
+      "Girirāja's read source (T001) is unidentified — see source_gap_report."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_740408_MW_BOMBAY_S04_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_740408_MW_BOMBAY_S04_T007",
+      "question_text_or_pointer": "If someone said 'You are worshiping samādhi,' what is the answer?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turn 7",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_740408_MW_BOMBAY_S04_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "740408_MW_BOMBAY_S04"
+      ],
+      "answered_by_turn_id": "LECTURE_740408_MW_BOMBAY_S04_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_740408_MW_BOMBAY_S04_CL_004",
+        "LECTURE_740408_MW_BOMBAY_S04_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn 8",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly answers the samādhi question.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_740408_MW_BOMBAY_S04_XSL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_740408_MW_BOMBAY_S04_IC_001",
+      "to_segment_id": "740408_MW_BOMBAY_S03",
+      "to_reference_hint": "S03 discussion of material religiosity (dharma artha kāma mokṣa) and the different tastes of religiosity by mode; Girirāja's reading bridges into S04.",
+      "evidence_span_or_pointer": "S04 T001–T002: 'According to the different associations in the three modes of material nature, the living entities are tasting different kinds of religiosity...' continues the religiosity-by-mode thread from S03.",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuity, but exact linkage must be confirmed by the later linking pass.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No new domains, node subtypes, or chunk/claim types needed; several worship-specific relationship verbs are proposed for registry governance.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "DIRECTS_WORSHIP_TOWARD",
+        "description": "A mode of material nature (or a disposition) orients a worshiper toward a particular object of worship.",
+        "direction_rule": "mode/disposition -> object of worship",
+        "closest_existing_relationship_type": "LEADS_TO",
+        "reason_for_addition": "Captures the mode→object-of-worship mapping (sattva→Viṣṇu, rajas→demigods, tamas→ghosts) more precisely than LEADS_TO.",
+        "example_edges_in_this_target_segment": [
+          "Concept_ModeOfGoodness DIRECTS_WORSHIP_TOWARD Concept_Vishnu",
+          "Concept_ModeOfPassion DIRECTS_WORSHIP_TOWARD Concept_Demigods",
+          "Concept_ModeOfIgnorance DIRECTS_WORSHIP_TOWARD Concept_GhostsBhutaPretaPisaca"
+        ],
+        "source_text_reference": "S04 turn 2",
+        "evidence_span_or_pointer": "The sāttvikas, they worship Viṣṇu. The rājasika, they worship the demigods. And the tāmasika, they worship bhūta, preta, piśāca.",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      },
+      {
+        "proposed_relationship_type": "WORSHIPED_ALONGSIDE",
+        "description": "Two objects of worship are venerated together without conflating their ontological status.",
+        "direction_rule": "subordinate object of worship -> supreme object of worship",
+        "closest_existing_relationship_type": "SUBORDINATE_TO",
+        "reason_for_addition": "Expresses the Vaiṣṇava practice of honoring the ācārya while simultaneously worshiping Kṛṣṇa, which SUBORDINATE_TO alone does not convey.",
+        "example_edges_in_this_target_segment": [
+          "Concept_Acarya WORSHIPED_ALONGSIDE Concept_Krishna"
+        ],
+        "source_text_reference": "S04 turn 8",
+        "evidence_span_or_pointer": "Ācārya is, although worshiped as the Supreme Lord, but the Lord is also worshiped.",
+        "confidence_score_percent": 68,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_740408_MW_BOMBAY_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-local nodes use the LECTURE_740408_MW_BOMBAY_S04_ prefix. Canonical/global concept IDs (Concept_*, Place_Surat) intentionally use registry-style IDs per P0.5 and are flagged merge_candidate."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_740408_MW_BOMBAY_S04_REL_020 (inferred Guru DISTINCT_FROM Krishna direction/scope)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "caittya-guru ... he has become Lord (presented as refuted Māyāvāda view)",
+      "All philosophies, they are more or less Māyāvāda. ... Therefore they should be discarded."
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Keep the caittya-guru/guru-is-Lord statement strictly marked as a REFUTED Māyāvāda view; qualify 'all philosophies are Māyāvāda' as a critique of impersonalist tendencies rather than a literal universal.",
+    "notes": "The guru=Lord statement is correctly modeled as a refuted view, not accepted siddhānta."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-09T00:49:02"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human decision required on P0C vs P0B authority discrepancy between manifest and per-turn metadata.",
+      "Senior devotee review required for guru-tattva, avatāra-tattva, and Māyāvāda content.",
+      "Governance review of non-standard worship relationship verbs."
+    ],
+    "minor_improvements": [
+      "Identify the source Girirāja reads in T001.",
+      "Align timestamps when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
