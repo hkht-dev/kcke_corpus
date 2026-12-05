@@ -83,6 +83,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Sent with every page the server renders. The library is private: this keeps its pages out of search indexes
+  // even for crawlers that do not read the robots <meta> tag below.
+  headers: () => ({ "X-Robots-Tag": "noindex, nofollow" }),
   head: () => ({
     // Site-wide defaults for Vāṇī Atlas (mirrors kcke_corpus/index.html). Each content route, / included, must
     // still set its own head(). Never add og:image or twitter:image here: every page without its own would

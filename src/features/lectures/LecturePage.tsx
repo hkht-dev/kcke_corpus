@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link, useLocation, useNavigationType, useParams } from "react-router-dom";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { ArrowLeft, ArrowRight, BookOpenText, Braces, CalendarDays, ChevronDown, ChevronUp, Clock, Mail, MapPin, Minus, Plus, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenText, Braces, CalendarDays, ChevronDown, ChevronUp, Clock, Copy, History, Mail, MapPin, Minus, Plus, Search, ShieldCheck, Users, X } from "lucide-react";
 import { useDays, useLecture, useLectureMap, useLectures, useLetterMap, usePeople } from "@/lib/data";
 import { catLabel, fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
@@ -12,8 +12,16 @@ import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { continuesChord, isWidgetTarget } from "@/features/shell/dom";
-import { NameChip, RefContext, SegmentView, VERSE_CHIP } from "./Transcript";
-import { COL_LABEL, byDate, catColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, readTime, resolveRefs, segAnchor, speakerKeys, stemRef, voicesOf, type Voice } from "./lib";
+import { NameChip, RefContext, SegmentView } from "./Transcript";
+import {
+  COL_LABEL, VERSE_CHIP, byDate, catColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, partialNote, readTime, refKey, resolveRefs, segAnchor, speakerKeys,
+  splitDate, stemRef, talkDateLabel, voicesOf, type Voice,
+} from "./lib";
+import { FIND_MAX, FIND_MIN, buildFindIndex, canHighlight, clearPaint, findAll, findNeedle, matchRange, paintCurrent, paintMatches, type FindIndex } from "./find";
+import { arrival, clearPos, loadPos, savePos, type TalkPos } from "./position";
+
+/** The line of the viewport (px from its top) that counts as "where the reader is". */
+const READ_LINE = 170;
 
 const guessCol = (id: string): LectureCol => {
   const m = id.match(/^[0-9A-Za-z]+_(BG|SB|CC)(?:_|$)/);
@@ -40,7 +48,7 @@ function TalkLink({ l, label, seg }: { l: LectureStub; label?: string; seg?: num
         <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: catColor(l.cat) }} />
         <div className="min-w-0">
           <div className="truncate text-sm font-medium text-ink group-hover:text-accent">{l.t}</div>
-          <div className="truncate text-xs text-muted">{fmtDate(l.d, { year: "numeric", month: "short", day: "numeric" })}{l.loc ? ` · ${l.loc}` : ""} · {catLabel(l.cat)}</div>
+          <div className="truncate text-xs text-muted">{talkDateLabel(l, "short")}{l.loc ? ` · ${l.loc}` : ""} · {catLabel(l.cat)}</div>
         </div>
       </div>
     </Link>
@@ -69,37 +77,69 @@ function SameDayLetters({ ids }: { ids: string[] }) {
   );
 }
 
-function OtherTalks({ verses, all, selfId }: { verses: string[]; all: LectureStub[]; selfId: string }) {
+/** Talks about a verse of this class: first the classes given on that verse, then the other talks that cite it.
+ *  A recording filed twice is listed once, and the present talk (or its twin file) never. */
+function OtherTalks({ verses, all, selfId, twinId }: { verses: string[]; all: LectureStub[]; selfId: string; twinId?: string }) {
   const [sel, setSel] = useState(verses[0]);
   const cur = verses.includes(sel) ? sel : verses[0];
   const [more, setMore] = useState(false);
-  const hits = useMemo(() => all.filter((l) => l.id !== selfId && l.refs.includes(cur)).sort(byDate), [all, cur, selfId]);
-  const shown = more ? hits.slice(0, 40) : hits.slice(0, 6);
+  const { on, citing } = useMemo(() => {
+    const pool = all.filter((l) => l.id !== selfId && l.id !== twinId && !l.dupOf);
+    const on = pool.filter((l) => l.tv?.includes(cur)).sort(byDate);
+    const seen = new Set(on.map((l) => l.id));
+    return { on, citing: pool.filter((l) => !seen.has(l.id) && l.refs.includes(cur)).sort(byDate) };
+  }, [all, cur, selfId, twinId]);
+  const total = on.length + citing.length;
+  const limit = more ? 40 : 6;
+  const onShown = on.slice(0, limit), citingShown = citing.slice(0, Math.max(0, limit - onShown.length));
   return (
-    <Card title="Other talks on this verse" icon={<BookOpenText className="size-3.5" />} count={hits.length}>
+    <Card title="Other talks on this verse" icon={<BookOpenText className="size-3.5" />} count={total}>
       {verses.length > 1 && (
-        <div className="mb-2 flex flex-wrap gap-1.5" role="tablist" aria-label="Verse">
+        <div className="mb-2 flex flex-wrap gap-1.5" role="group" aria-label="Verse">
           {verses.map((v) => (
-            <button key={v} type="button" role="tab" aria-selected={v === cur} onClick={() => { setSel(v); setMore(false); }}
+            <button key={v} type="button" aria-pressed={v === cur} onClick={() => { setSel(v); setMore(false); }}
               className={cn("chip transition-colors", v === cur ? "!border-accent !bg-accent-soft !text-accent" : "hover:text-ink")}>{verseLabel(v)}</button>
           ))}
         </div>
       )}
-      {hits.length === 0 && <p className="text-sm text-muted">No other talk in the corpus cites {verseLabel(cur)}.</p>}
-      {shown.map((l) => <TalkLink key={l.id} l={l} />)}
+      {total === 0 && <p className="text-sm text-muted">No other talk in the corpus cites {verseLabel(cur)}.</p>}
+      {onShown.length > 0 && <div className="mt-1 font-sans text-[10px] font-semibold uppercase tracking-widest text-faint">Classes on {verseLabel(cur)} · {nf(on.length)}</div>}
+      {onShown.map((l) => <TalkLink key={l.id} l={l} />)}
+      {citingShown.length > 0 && <div className="mt-2 font-sans text-[10px] font-semibold uppercase tracking-widest text-faint">{on.length ? "Also cited in" : "Cited in"} · {nf(citing.length)} {citing.length === 1 ? "talk" : "talks"}</div>}
+      {citingShown.map((l) => <TalkLink key={l.id} l={l} />)}
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-        {hits.length > 6 && <button type="button" onClick={() => setMore(!more)} className="text-accent hover:underline">{more ? "Show fewer" : `Show ${Math.min(40, hits.length) - 6} more`}</button>}
+        {total > 6 && <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="text-accent hover:underline">{more ? "Show fewer" : `Show ${Math.min(40, total) - 6} more`}</button>}
         <VerseRef id={cur} className="text-xs">Read {verseLabel(cur)}</VerseRef>
+        {on.length > 0 && <Link to={`${to.lectures()}?tv=${refKey(cur)}`} className="text-muted hover:text-accent">All classes on it →</Link>}
         <Link to={to.verse(cur)} className="text-muted hover:text-accent">Everything on this verse →</Link>
       </div>
     </Card>
   );
 }
 
-function Rail({ segs, active, onJump }: { segs: { n: number; wc: number; qa: boolean; refs: number }[]; active: number; onJump: (n: number) => void }) {
+/** The archive keeps some recordings under two file names. Both pages say so, quietly, and point at each other. */
+function TwinNote({ other, second }: { other: LectureStub; second: boolean }) {
+  return (
+    <p role="note" className="flex max-w-3xl items-start gap-2.5 rounded-xl border border-dashed border-line px-3.5 py-2.5 font-sans text-sm text-muted">
+      <Copy className="mt-0.5 size-4 shrink-0 text-faint" aria-hidden />
+      <span className="min-w-0">
+        {second ? "Same recording as " : "The archive also keeps this recording as "}
+        <Link to={to.lecture(other.id)} className="font-medium text-accent hover:underline">{other.t}</Link>
+        <span> ({talkDateLabel(other)}{other.loc ? `, ${other.loc}` : ""}).</span>{" "}
+        {second
+          ? "This page is the second file the archive keeps of it. Lists, totals and charts count the recording once, under the other file."
+          : "Lists, totals and charts count the recording once, under this page."}
+      </span>
+    </p>
+  );
+}
+
+function Rail({ segs, active, onJump, onFind }: { segs: { n: number; wc: number; qa: boolean; refs: number }[]; active: number; onJump: (n: number) => void; onFind: () => void }) {
   const total = segs.length;
   return (
-    <nav aria-label="Segments of this talk" className="sticky top-24 hidden w-14 flex-col xl:flex" style={{ height: `min(calc(100dvh - 8rem), ${Math.max(180, total * 56)}px)` }}>
+    <nav aria-label="Segments of this talk" className="sticky top-24 hidden w-14 flex-col xl:flex" style={{ height: `min(calc(100dvh - 8rem), ${Math.max(220, total * 56 + 44)}px)` }}>
+      <button type="button" onClick={onFind} aria-label="Find in this talk" title="Find in this talk (f)"
+        className="mb-3 ml-auto grid size-8 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted hover:border-accent hover:text-accent"><Search className="size-3.5" /></button>
       <div className="mb-2 text-right font-sans text-[11px] font-semibold tabular-nums text-ink">S{pad2(active)}<span className="font-normal text-faint"> / {total}</span></div>
       <ol className="flex min-h-0 flex-1 flex-col gap-[3px]">
         {segs.map((s) => (

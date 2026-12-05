@@ -9,6 +9,7 @@ import { Tracker, HeaderMe } from "@/features/me/Tracker";
 import { SelectionToolbar } from "@/features/highlights/SelectionToolbar";
 import { Shortcuts } from "@/features/shell/Shortcuts";
 import { TimeLensChip } from "@/features/shell/TimeLens";
+import { recoverFromStaleChunks } from "@/features/shell/stale";
 import { JourneyBar } from "@/features/journeys/JourneyBar";
 import { Brand } from "./shell/Brand";
 import { MegaNav } from "./shell/MegaNav";
@@ -21,6 +22,9 @@ import { applyTheme } from "./shell/theme";
 // Apply the stored theme as soon as this module loads, so the first paint is already in the reader's theme.
 // (Embed frames theme themselves from their URL and never render this layout.)
 if (typeof window !== "undefined" && !/^\/embed\/./.test(window.location.pathname)) applyTheme(usePrefs.getState().theme);
+
+// A tab that is older than the current release reloads itself, once, when a lazily loaded piece is no longer on the server.
+recoverFromStaleChunks();
 
 export function Layout() {
   const { theme, readingScale } = usePrefs();

@@ -844,7 +844,8 @@ def reduce_file(kind, uid, seg, d, out):
         for k_, v_ in chunk_con.items():
             if v_:
                 chcon.setdefault(nid(k_), v_)
-        out["_aq"].append({"seg": seg, "q": qn, "a": an, "cl": cl_x, "ccon": claim_con, "chcon": chcon, "tags": ptags, "top": top_cids})
+        clab = [(" " + textkey(c[1]) + " ", c[0]) for c in concepts] if qn else ()       # to find the part's concepts named in a question or its answer
+        out["_aq"].append({"seg": seg, "q": qn, "a": an, "cl": cl_x, "ccon": claim_con, "chcon": chcon, "tags": ptags, "clab": clab})
     return {"seg": seg, "tags": ptags, "summary": summaries, "concepts": concepts, "claims": claims, "instr": instr, "chains": chains,
             "analogies": analogies, "refuted": refuted, "stories": stories, "cites": cites, "questions": questions, "flags": flags, "status": status}
 
@@ -1032,11 +1033,17 @@ def asked_of_talk(uid, files, st):
                 r["flags"].append("unanswered:" + ("no_pointer" if not (aids or answers) else "answer_node_missing" if not answers else "answer_without_claims"))
                 if ncross:
                     r["flags"].append("unanswered_but_cross_segment_candidates")
-                cids = list(f["top"])                                   # no answer: what this part of the talk is about
-                tg_ = list(f["tags"][:2])
-            else:
-                first = {t_: i_ for i_, t_ in enumerate(tags)}          # most frequent among the answering claims, then first seen
-                tg_ = sorted(tags, key=lambda t_: (-tags[t_], first[t_]))[:ASKED_NTAG]
+            # concepts: those the answering claims define, those found in the passages the claims rest on, then the concepts of
+            # this part of the talk that the question or its answer names. Nothing looser: a question may have none
+            hay = " " + textkey(" ".join([text] + texts)) + " "
+            for (lab, c) in f["clab"]:
+                if len(lab) > 4 and c not in cids and lab in hay:
+                    cids.append(c)
+            first = {t_: i_ for i_, t_ in enumerate(tags)}              # most frequent among the answering claims, then first seen
+            tg_ = sorted(tags, key=lambda t_: (-tags[t_], first[t_]))[:ASKED_NTAG]
+            if not tg_:
+                r["flags"].append("tags_from_part")
+                tg_ = list(f["tags"][:2])                               # no answer (or untagged claims): what this part of the talk is about
             r["a"], r["cids"], r["tags"] = texts, cids[:8], tg_
             # ---- who asked: the speaker of the turn the extraction points to, read in the stage-3 transcript
             key = turn_key(tid)
@@ -1859,7 +1866,191 @@ def trim_catalogs(out_dir, factor):
         write(os.path.join(cdir, "index.json"), idx)
 
 
-def finish(A, meta, out_dir, rep, t0, budget, mode):
+def write_timeline(A, out_dir, keep, nn, label, ctype, domains):
+    """timeline.json — mentions per year in the dated sources (talks and letters), for the most-mentioned concepts and every
+    domain, with the per-year totals needed to normalise them. No time stamp: the file is byte-stable for the same input."""
+    ys = sorted(int(y) for k in ("l", "t") for y in A.tl[k]["units"] if y)
+    years = list(range(ys[0], ys[-1] + 1)) if ys else []
+    keys = [str(y) for y in years]
+
+    def ser(c):
+        return [c.get(k, 0) for k in keys]
+
+    def split(both, letters):
+        return {"l": [both.get(k, 0) - letters.get(k, 0) for k in keys], "t": ser(letters)}
+
+    cands = sorted((-sum(R.byYear.values()), A.cids[i], i) for i, R in enumerate(A.full) if R is not None and R.byYear and keep[i] and nn[i] >= 3)
+    concepts = []
+    for (neg, cid, i) in cands[:TIMELINE_TOP]:
+        R = A.full[i]
+        concepts.append(dict({"id": cid, "label": cut(label[i], 70), "type": ctype[i], "n": -neg, "all": nn[i]}, **split(R.byYear, R.byYearT or {})))
+    doms = [dict({"tag": t, "slug": sl, "n": sum(A.dom_year[t].values()), "all": n}, **split(A.dom_year[t], A.dom_year_t[t])) for (t, sl, n) in domains]
+    obj = {
+        "years": years,
+        "units": {k: ser(A.tl[k]["units"]) for k in ("l", "t")},
+        "parts": {k: ser(A.tl[k]["parts"]) for k in ("l", "t")},
+        "mentions": {k: ser(A.tl[k]["mentions"]) for k in ("l", "t")},
+        "concepts": concepts,
+        "domains": doms,
+        "leftOut": {k: {m: A.tl[k][m].get("", 0) for m in ("units", "parts", "mentions")} for k in ("v", "l", "t", "b")},
+        "note": "Counts per year in the dated sources only: talks (l) and letters (t), by the year of their date; a partial date counts "
+                "when its year is known. Verses and book chapters (v, b) carry no date and are left out, and so are the talks and letters "
+                "without a known year: leftOut says how much that is. A concept is counted once per part (talk segment, letter) that "
+                "mentions it; a domain series counts the parts tagged with the domain. " + NOTICE,
+    }
+    size = write(os.path.join(out_dir, "timeline.json"), obj)
+    return {"years": [years[0], years[-1]] if years else [], "concepts": len(concepts), "least_dated_mentions": concepts[-1]["n"] if concepts else 0,
+            "domains": len(doms), "dated": {k: {m: sum(obj[m][k]) for m in ("units", "parts", "mentions")} for k in ("l", "t")},
+            "left_out": obj["leftOut"], "bytes": size}
+
+
+def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
+    """asked/ — the questions the audience put to Śrīla Prabhupāda in the talks (question_nodes), each with the claims its
+    answer nodes point to. index.json, one shard per year (split at talk boundaries when a year is larger than ASKED_SHARD) and
+    all.json, a compact table of every question for filtering in the browser. No time stamps."""
+    st = A.st
+    talk, year_of, date_of, dp_of = meta["talk"], meta["year"], meta["date"], meta["dp"]
+    size_of = disk if mode == "disk" else (lambda n: n)
+    recs = []
+    for q in A.asked:
+        uid = q[0]
+        d = date_of.get(uid)
+        dp = dp_of.get(uid) if not d else None
+        y = year_of.get(uid)
+        recs.append(((y or "9999", d or dp or "9999", uid, q[1], q[2]), y, d, dp, q))
+    recs.sort(key=lambda x: x[0])
+    stat = Counter()
+    for lv, (ncap, alen) in enumerate(ASKED_LEVELS):
+        items = []                                    # (year key, talk, date, encoded item, row for all.json)
+        stat.clear()
+        by_year, ans_year, by_cat, by_type, by_tag, talks = Counter(), Counter(), Counter(), Counter(), Counter(), set()
+        for (_, y, d, dp, (uid, seg, pos, text, qtype, who, slug, a, na, cids, tags, review)) in recs:
+            r = talk.get(uid) or {}
+            shown = [cut(t, alen) for t in a[:ncap]]
+            it = {"id": "%s_S%02d_Q%02d" % (uid, seg, pos), "q": text, "type": qtype, "who": who, "whoSlug": slug, "talk": uid, "seg": seg, "d": d}
+            if dp:
+                it["dp"] = dp
+            it.update({"y": int(y) if y else None, "loc": r.get("loc"), "place": r.get("place"), "title": clean(r.get("t")), "cat": clean(r.get("cat")) or "unknown", "a": shown})
+            if na > len(shown):
+                it["more"] = na - len(shown)
+                stat["answers_capped"] += 1
+            it["concepts"] = [c for c in cids if searchable(c)][:ASKED_NCON]
+            it["tags"] = [t for t in tags if t in tag_ok][:ASKED_NTAG]
+            it["review"] = bool(review)
+            if isinstance(r.get("dupOf"), str):
+                it["dupOf"] = r["dupOf"]
+                stat["in_duplicate_recordings"] += 1
+            yk = y or "undated"
+            by_year[yk] += 1
+            by_cat[it["cat"]] += 1
+            by_type[qtype] += 1
+            talks.add(uid)
+            for t in it["tags"]:
+                by_tag[t] += 1
+            if shown:
+                ans_year[yk] += 1
+            stat["named"] += 1 if who else 0
+            stat["with_person"] += 1 if slug else 0
+            stat["no_date"] += 0 if y else 1
+            stat["partial_date"] += 1 if (dp and y) else 0
+            stat["talk_not_in_index"] += 0 if r else 1
+            stat["without_concepts"] += 0 if it["concepts"] else 1
+            stat["without_tags"] += 0 if it["tags"] else 1
+            stat["review"] += 1 if review else 0
+            items.append((yk, uid, d or dp, dumps(it).encode("utf-8"), it))
+        # ---- shards: a year, cut at talk boundaries into equal parts when it is larger than ASKED_SHARD
+        shards, i, n = [], 0, len(items)
+        while i < n:
+            j = i
+            while j < n and items[j][0] == items[i][0]:
+                j += 1
+            groups, k = [], i
+            while k < j:
+                m = k
+                while m < j and items[m][1] == items[k][1]:
+                    m += 1
+                w = sum(len(items[x][3]) + 1 for x in range(k, m))
+                if w > ASKED_SHARD // 3:               # one talk as large as a third of a shard (never seen): cut inside it
+                    groups.extend((x, x + 1, len(items[x][3]) + 1) for x in range(k, m))
+                else:
+                    groups.append((k, m, w))
+                k = m
+            total = sum(g_[2] for g_ in groups) + 1
+            parts = max(1, -(-total // ASKED_SHARD))
+            while True:
+                target, cuts, cur, acc = total / float(parts), [], [], 0
+                for (k0, k1, w) in groups:
+                    if cur and len(cuts) < parts - 1 and acc + w / 2.0 > target:
+                        cuts.append(cur)
+                        cur, acc = [], 0
+                    cur.append((k0, k1))
+                    acc += w
+                cuts.append(cur)
+                if max(sum(len(items[x][3]) + 1 for (k0, k1) in c for x in range(k0, k1)) for c in cuts) + 1 <= ASKED_SHARD + 80000 or parts >= len(groups):
+                    break
+                parts += 1
+            for ci, c in enumerate(cuts):
+                idx = [x for (k0, k1) in c for x in range(k0, k1)]
+                shards.append((items[i][0] if len(cuts) == 1 else "%s-%d" % (items[i][0], ci + 1), idx))
+            i = j
+        tags = [t for t, _ in sorted(by_tag.items(), key=lambda kv: (-kv[1], kv[0]))]
+        cats = [c for c, _ in sorted(by_cat.items(), key=lambda kv: (-kv[1], kv[0]))]
+        tix, cix = {t: x for x, t in enumerate(tags)}, {c: x for x, c in enumerate(cats)}
+        files, rows, shard_rows = {}, [], []
+        for (sid, idx) in shards:
+            files[sid + ".json"] = b"[" + b",".join(items[x][3] for x in idx) + b"]"
+            dates = [items[x][2] for x in idx if items[x][2]]
+            first = items[idx[0]][4]
+            shard_rows.append({"id": sid, "year": first["y"], "n": len(idx), "from": min(dates) if dates else None, "to": max(dates) if dates else None})
+            for x in idx:
+                it = items[x][4]
+                rows.append([it["id"], it["q"], it["y"], it["talk"], sid, 1 if it["a"] else 0, cix[it["cat"]], [tix[t] for t in it["tags"]]])
+        n_ans = sum(ans_year.values())
+        order = sorted(by_year, key=lambda k: (k == "undated", k))
+        index = {
+            "total": n, "answered": n_ans, "unanswered": n - n_ans, "named": stat["named"], "withPerson": stat["with_person"], "talks": len(talks),
+            "byYear": {k: by_year[k] for k in order}, "answeredByYear": {k: ans_year.get(k, 0) for k in order},
+            "byCat": {c: by_cat[c] for c in cats}, "byType": dict(sorted(by_type.items(), key=lambda kv: (-kv[1], kv[0]))),
+            "byTag": [[t, by_tag[t]] for t in tags],
+            "shards": shard_rows,
+            "caps": {"q": ASKED_Q_LEN, "a": ncap, "aLen": alen, "concepts": ASKED_NCON, "tags": ASKED_NTAG},
+            "notice": NOTICE,
+        }
+        files["all.json"] = dumps({"tags": tags, "cats": cats, "rows": rows}).encode("utf-8")
+        files["index.json"] = dumps(index).encode("utf-8")
+        used = sum(size_of(len(b)) for b in files.values()) + (BLOCK if mode == "disk" else 0)
+        if used <= allowance or lv == len(ASKED_LEVELS) - 1:
+            break
+    adir = os.path.join(out_dir, "asked")
+    shutil.rmtree(adir, ignore_errors=True)
+    os.makedirs(adir, exist_ok=True)
+    for name, b in sorted(files.items()):
+        with open(os.path.join(adir, name), "wb") as f:
+            f.write(b)
+    drop = {k: st["asked:" + k] for k in ("dropped_no_text", "dropped_repeat")}
+    una = {k: st["asked:unanswered:" + k] for k in ("no_pointer", "answer_node_missing", "answer_without_claims")}
+    return {
+        "question_nodes": st["asked:extracted"], "answer_nodes": st["asked:answer_nodes"], "published": n,
+        "dropped": {"without_text": drop["dropped_no_text"], "exact_repeat_in_talk": drop["dropped_repeat"]},
+        "answered": n_ans,
+        "no_resolvable_answer": dict(una, total=n - n_ans, of_which_with_cross_segment_candidates=st["asked:unanswered_but_cross_segment_candidates"]),
+        "pointers": {k: st["asked:" + k] for k in ("answer_pointer_unresolved", "claim_pointer_unresolved", "answer_by_reverse_pointer_only", "answer_in_other_segment")},
+        "answers_capped": stat["answers_capped"], "question_text_cut": st["asked:text_cut"],
+        "asker": dict({"named": stat["named"], "with_person_page": stat["with_person"]},
+                      **{k: st["asked:" + k] for k in ("turn_text_verbatim", "turn_text_paraphrased", "turn_corrected_by_text", "turn_not_in_transcript",
+                                                       "turn_id_unparsable", "no_turn_id", "turn_is_lecturer", "speaker_label_not_usable")}),
+        "talks_without_transcript_turns": st["asked:talks_without_transcript_turns"],
+        "no_date": stat["no_date"], "partial_date": stat["partial_date"], "talk_not_in_index": stat["talk_not_in_index"],
+        "in_duplicate_recordings": stat["in_duplicate_recordings"], "without_concepts": stat["without_concepts"], "without_tags": stat["without_tags"],
+        "tags_from_part": st["asked:tags_from_part"],
+        "flagged_for_review": stat["review"], "talks": len(talks), "by_year": index["byYear"],
+        "level": lv, "caps": index["caps"],
+        "shards": [[sid, len(idx), len(files[sid + ".json"])] for (sid, idx) in shards],
+        "all_bytes": len(files["all.json"]), "bytes": sum(len(b) for b in files.values()), "used": used, "errors": st["skip:asked_error"],
+    }
+
+
+def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
     N = len(A.cids)
     nn = A.n
     keep = [A.full[i] is not None and nn[i] >= 2 for i in range(N)]
@@ -2111,7 +2302,7 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
 
     # ---- catalogues: share out exactly what is left of the budget (water-filling over the catalogue shares); inside a
     #      catalogue every source kind gets a quota (weight x items extracted from it) and items compete within their kind
-    tb, td, _ = du_tree(out_dir)
+    tb, td, _ = du_tree(out_dir, EXTRA_NAMES)
     cat_left = budget - (td if mode == "disk" else tb) - int(1.2 * 1048576)
 
     def water(total, want, weight):
@@ -2199,8 +2390,17 @@ def finish(A, meta, out_dir, rep, t0, budget, mode):
     }
     write(os.path.join(out_dir, "manifest.json"), manifest)
 
+    # ---- the families with their own allowance: knowledge over time, and the questions the audience asked
+    rep["timeline"] = write_timeline(A, out_dir, keep, nn, label, ctype, domains)
+    tl_used = disk(rep["timeline"]["bytes"]) if mode == "disk" else rep["timeline"]["bytes"]
+    rep["asked"] = write_asked(A, meta, out_dir, lambda c: c in A.cidx and keep[A.cidx[c]] and nn[A.cidx[c]] >= 3, set(slug_of), extra_budget - tl_used, mode)
+    print("  timeline: %d concepts, years %s, %.0f KB;  asked: %d questions (%d answered) in %d shards + all.json, %.1f MB  (%.0fs)" % (
+        rep["timeline"]["concepts"], rep["timeline"]["years"], rep["timeline"]["bytes"] / 1e3, rep["asked"]["published"], rep["asked"]["answered"],
+        len(rep["asked"]["shards"]), rep["asked"]["bytes"] / 1e6, time.time() - t0), flush=True)
+
     rep["generatedAt"] = gen
-    rep["budget"] = {"mode": mode, "budget_bytes": budget, "unit_files_used": unit_used, "concept_budget": cbudget, "catalog_budget": max(0, cat_left)}
+    rep["budget"] = {"mode": mode, "budget_bytes": budget, "unit_files_used": unit_used, "concept_budget": cbudget, "catalog_budget": max(0, cat_left),
+                     "extra_budget_bytes": extra_budget, "extra_used": tl_used + rep["asked"]["used"], "total_budget_bytes": budget + extra_budget}
     rep["units"] = manifest["units"]
     rep["parts"] = st["parts"]
     rep["unit_bytes"] = dict(A.unit_bytes)
@@ -2237,7 +2437,8 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--index", default=os.path.join(ROOT, "public", "index"))
     ap.add_argument("--corpus", default=os.path.join(ROOT, "public", "corpus", "stage3"))
-    ap.add_argument("--budget-mb", type=float, default=BUDGET_MB, help="hard size budget for the whole output folder, MiB (default %d)" % BUDGET_MB)
+    ap.add_argument("--budget-mb", type=float, default=BUDGET_MB, help="hard size budget of the core families (unit, concepts, catalog, domains …), MiB (default %d)" % BUDGET_MB)
+    ap.add_argument("--extra-mb", type=float, default=EXTRA_MB, help="allowance on top of it for asked/ and timeline.json, MiB (default %d; the folder may reach the sum)" % EXTRA_MB)
     ap.add_argument("--commit", default=None, help="commit of the source repository the stage-4 files come from (default: the one recorded in SOURCE_stage4.json beside --src)")
     ap.add_argument("--budget-mode", choices=("disk", "bytes"), default="disk",
                     help="disk = as `du -sh` counts it (4 KB blocks; ~31k small unit files round up); bytes = sum of file sizes (deploy payload)")
@@ -2245,6 +2446,7 @@ def main():
     t0 = time.time()
     OUT = os.path.abspath(args.out)
     budget = int(args.budget_mb * 1048576)
+    extra = int(args.extra_mb * 1048576)
     rep = {"notes": [], "skipped_names": defaultdict(list), "units_not_in_mirror": defaultdict(list), "units_remapped": defaultdict(list)}
     rep["source"] = read_source(args.src, args.commit)
     print("source: %(repo)s@%(commit)s:%(path)s" % rep["source"], flush=True)
@@ -2255,9 +2457,9 @@ def main():
     nfiles = sum(len(t[2]) for t in tasks)
     print("units: %d (%s)  files: %d" % (len(tasks), dict(Counter(t[0] for t in tasks)), nfiles), flush=True)
     if os.path.isdir(OUT):
-        for sub in ("unit", "concepts", "catalog", "domains"):
+        for sub in ("unit", "concepts", "catalog", "domains", "asked"):
             shutil.rmtree(os.path.join(OUT, sub), ignore_errors=True)
-        for f in ("manifest.json", "review.json", "SOURCE.json", "build_report.json"):
+        for f in ("manifest.json", "review.json", "SOURCE.json", "build_report.json", "timeline.json"):
             try:                                         # all four are rewritten below; a leftover would count against the
                 os.remove(os.path.join(OUT, f))          # catalogue budget and make a rebuild in place differ from a fresh one
             except OSError:
@@ -2279,10 +2481,11 @@ def main():
     rep["input"] = {"units": len(tasks), "files": nfiles}
     t_map = time.time() - t0
     print("map phase done in %.0fs" % t_map, flush=True)
-    rep = finish(A, meta, OUT, rep, t0, budget, args.budget_mode)
-    # ---- hard budget guard: measure what is really on disk; trim the catalogue tails if the plan overshot
+    rep = finish(A, meta, OUT, rep, t0, budget, args.budget_mode, extra)
+    # ---- hard budget guard: measure what is really on disk; trim the catalogue tails if the plan overshot. (asked/ and
+    #      timeline.json live on their own allowance — they are not part of this budget and are never trimmed here)
     for _ in range(4):
-        tb, td, nf = du_tree(OUT)
+        tb, td, nf = du_tree(OUT, EXTRA_NAMES)
         used = td if args.budget_mode == "disk" else tb
         if used <= budget or args.limit:
             break
@@ -2308,15 +2511,21 @@ def main():
             biggest.append((os.path.getsize(p), os.path.relpath(p, OUT)))
     biggest.sort(reverse=True)
     tb, td, nf = du_tree(OUT)
-    rep["output"] = {"files": nf + 1, "bytes": tb, "disk_bytes": td, "largest": [[b, a] for a, b in biggest[:12]], "over_5MB": [b for a, b in biggest if a > MAX_FILE]}
+    ctb, ctd, _ = du_tree(OUT, EXTRA_NAMES)
+    rep["output"] = {"files": nf + 1, "bytes": tb, "disk_bytes": td, "core_bytes": ctb, "core_disk_bytes": ctd, "extra_bytes": tb - ctb, "extra_disk_bytes": td - ctd,
+                     "largest": [[b, a] for a, b in biggest[:12]], "over_5MB": [b for a, b in biggest if a > MAX_FILE]}
+    total_used = td if args.budget_mode == "disk" else tb
+    rep["output"]["within_total_budget"] = bool(total_used <= budget + extra)
     rep["skipped_names"] = {k: v[:50] for k, v in rep["skipped_names"].items()}
     rep["units_not_in_mirror"] = {k: {"n": len(v), "sample": v[:30]} for k, v in rep["units_not_in_mirror"].items()}
     rep["units_remapped"] = {k: v[:60] for k, v in rep["units_remapped"].items()}
     write(os.path.join(OUT, "build_report.json"), rep)
-    print(json.dumps({k: rep[k] for k in ("units", "parts", "counts", "concepts", "skips", "shape_issues", "questions", "catalogs", "budget", "runtime_seconds")}, ensure_ascii=False, indent=1))
+    print(json.dumps({k: rep[k] for k in ("units", "parts", "counts", "concepts", "skips", "shape_issues", "questions", "catalogs", "timeline", "asked", "budget", "runtime_seconds")}, ensure_ascii=False, indent=1))
     print("output: %d files, %.1f MB sum of bytes, %.1f MiB on disk (du); largest: %s" % (nf + 1, tb / 1e6, td / 1048576.0, ", ".join("%s %.2fMB" % (b, a / 1e6) for a, b in biggest[:6])))
     if rep["output"]["over_5MB"]:
         print("WARNING files over 5 MB:", rep["output"]["over_5MB"])
+    if not rep["output"]["within_total_budget"] and not args.limit:
+        print("WARNING over the total budget: %.1f MiB used, %.1f MiB allowed" % (total_used / 1048576.0, (budget + extra) / 1048576.0))
 
 
 if __name__ == "__main__":

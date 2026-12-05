@@ -78,6 +78,8 @@ export const to = {
   search: (q?: string) => `/search${q ? `?q=${encodeURIComponent(q)}` : ""}`,
   explore: () => "/explore",
   source: (relPath: string) => `/source/${relPath}`,
+  /** the source-file browser itself (no trailing slash, unlike source("")) */
+  sources: () => "/source",
   whatsNew: () => "/whats-new",
   openData: () => "/open-data",
   about: () => "/about",
@@ -87,6 +89,8 @@ export const to = {
   songs: () => "/songs",
   song: (id: string) => `/songs/${id}`,
   knowledge: () => "/knowledge",
+  /** the six knowledge catalogues, listed (each catalogue has its own builder in lib/kg: kgTo.catalog) */
+  catalogues: () => "/knowledge/browse",
   pipeline: () => "/pipeline",
   /** stage 3 → stage 4 view of one unit; kind: v verse · l talk · t letter · b prose chapter · s song */
   stage4: (kind: string, id: string) => `/stage4/${kind}/${encodeURIComponent(id)}`,

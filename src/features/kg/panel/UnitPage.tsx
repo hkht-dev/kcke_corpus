@@ -211,7 +211,7 @@ function Block({ title, n, children }: { title: string; n?: number; children: Re
 /** Every section of one part, expanded. */
 function PartNotes({ part, kind, id, multi, bookCode }: { part: KgPart; kind: KgKind; id: string; multi: boolean; bookCode?: string }) {
   const v = useMemo(() => buildView([part]), [part]);
-  const ctx: SectionCtx = { kind, id, showSeg: false, limit: Infinity, anchors: true };
+  const ctx: SectionCtx = { kind, id, showSeg: false, limit: Infinity, anchors: true, domains: multi };   // one part: its domains are already in "At a glance"
   const noun = partNoun(kind);
   const secs = SECTIONS.filter((s) => sectionCount(v, s.key) > 0);
   const brief = secs.find((s) => s.key === "brief");

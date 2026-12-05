@@ -131,13 +131,13 @@ export default function GalaxyPage() {
       <input type="range" min={0} max={100} value={step} onChange={(e) => setStep(Number(e.target.value))} aria-label="Minimum number of mentions" className={cn("accent-[var(--accent)]", full ? "min-w-0 flex-1" : "w-28")} />
     </label>
   );
-  const kindChips = (wrap: boolean) => (
-    <div className={cn("flex items-center gap-1.5", wrap ? "flex-wrap" : "scrollbar-thin -mx-1 overflow-x-auto px-1 pb-1")} role="group" aria-label="Kinds of concept shown">
+  const kindChips = () => (
+    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Kinds of concept shown">
       {stats.fams.map(({ fam, n }) => {
         const on = !off.has(fam.key);
         return (
           <button key={fam.key} type="button" aria-pressed={on} onClick={() => setOff((old) => { const next = new Set(old); if (next.has(fam.key)) next.delete(fam.key); else next.add(fam.key); return next; })}
-            className={cn(pill, "shrink-0 whitespace-nowrap px-2.5 text-xs hover:text-ink", !on && "text-faint line-through opacity-60")}>
+            className={cn(pill, "shrink-0 whitespace-nowrap px-2.5 text-xs hover:text-ink lg:px-2", !on && "text-faint line-through opacity-60")}>
             <FamilyMark fam={mode === "type" ? fam : { shape: fam.shape, css: "var(--faint)" }} size={11} />
             {fam.plural} <span className="tabular-nums text-faint">{nf(n)}</span>
           </button>
@@ -185,7 +185,7 @@ export default function GalaxyPage() {
               {viewBtn("list", <List aria-hidden className="size-4" />, "Browse as list")}
             </div>
           </div>
-          <div className="mb-3 hidden sm:block">{kindChips(false)}</div>
+          <div className="mb-3 hidden sm:block">{kindChips()}</div>
           <p className="mb-3 text-sm text-muted" aria-live="polite">
             Showing <span className="tabular-nums text-ink">{nf(visible.length)}</span> of {nf(stubs.length)} most-discussed concepts
             {manifest.data ? <span className="hidden sm:inline"> (of {nf(manifest.data.counts.concepts)} extracted in all)</span> : null}.
@@ -200,7 +200,7 @@ export default function GalaxyPage() {
               <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Colour and shape show</div>{modeToggle}</div>
               <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Only one domain</div>{domainSelect(true)}</div>
               <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Most-mentioned only</div>{mentions(true)}</div>
-              <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Kinds of concept</div>{kindChips(true)}</div>
+              <div><div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-faint">Kinds of concept</div>{kindChips()}</div>
             </div>
           </Sheet>
 

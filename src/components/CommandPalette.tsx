@@ -1,6 +1,8 @@
 /**
  * Global ⌘K palette (useUi().paletteOpen). Owned by the search feature.
- * Reference jumps · section navigation · people / places / books / songs lookup · live full-text hits · recents · themes.
+ * Reference jumps · section navigation · commands (themes, keyboard shortcuts) · people / places / books / songs lookup ·
+ * live full-text hits · recents. Order matters, because Enter takes the first row: a reference, then whatever the
+ * typed text names — a section or a command — then the lookups, and only then "search the texts for …".
  * Nothing heavy is loaded until the palette is opened for the first time.
  */
 import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
@@ -9,18 +11,19 @@ import { useQuery } from "@tanstack/react-query";
 import { Command } from "cmdk";
 import {
   Activity, ArrowRight, Bookmark, BookMarked, BookOpen, Braces, BrainCircuit, CalendarDays, Check, CodeXml, Compass, CornerDownLeft, Database, Earth, FileText, Highlighter, History, House, Info,
-  Languages, Library, LoaderCircle, Mail, MapPin, MapPinned, MessageCircleQuestion, MicVocal, Moon, Music, Network, Orbit, Palette, Route, ScrollText, Search, Shapes, Sparkles, Sun, TextSearch, User, Users, Waypoints,
+  Keyboard, Languages, Library, LoaderCircle, Mail, MapPin, MapPinned, MessageCircleQuestion, MicVocal, Moon, Music, Network, Orbit, Palette, Route, ScrollText, Search, Shapes, Sparkles, Sun, TextSearch, User, Users, Waypoints,
 } from "lucide-react";
 import { usePrefs, useUi, type Theme } from "@/lib/store";
 import { getJSON, indexUrl } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, fold, to } from "@/lib/refs";
 import type { PersonStub, Place, ProseBook } from "@/lib/types";
 import { cn } from "@/lib/cn";
-import { KIND_META, SearchIndexMissing, exactTitleFirst, hitHref, kindOf, loadPagefind, type Kind, type PagefindDoc } from "@/features/search/pagefind";
+import { KIND_META, SearchIndexMissing, bestOfEachKind, exactTitleFirst, hitHref, kindOf, loadKindIndex, loadPagefind, type Kind, type PagefindDoc } from "@/features/search/pagefind";
 import { parseRef, resolveRef, useRefsFile, useSongsFile } from "@/features/search/refparse";
 import { planQuery } from "@/features/search/deva";
 import { kgTo } from "@/lib/kg";
 import { songTo } from "@/features/songs/lib";
+import { openShortcutsHelp } from "@/features/shell/Shortcuts";
 
 type IconKey = "nav" | "verse" | "chapter" | "day" | "person" | "place" | "book" | "talk" | "letter" | "song" | "search";
 type Icon = ComponentType<{ className?: string }>;
@@ -71,11 +74,11 @@ const NAV: (Omit<Entry, "id" | "icon"> & { Icon: Icon; more?: boolean })[] = [
   { label: "Questions & answers", href: to.qa(), Icon: MessageCircleQuestion, keywords: "qa q&a questions answers" },
   { label: "Letters", sub: "Correspondence 1947–1977", href: to.letters(), Icon: Mail, keywords: "correspondence mail" },
   { label: "People", sub: "Disciples, correspondents, guests", href: to.people(), Icon: Users, keywords: "persons devotees recipients speakers" },
-  { label: "People network", sub: "Who wrote to and spoke with whom", href: "/people/network", Icon: Network, keywords: "network graph connections relationships social" },
-  { label: "Constellation", sub: "Everything connected to one verse, person or place", href: "/constellation", Icon: Orbit, keywords: "network graph connections links star map" },
+  { label: "People network", sub: "Who wrote to and spoke with whom", href: to.network(), Icon: Network, keywords: "network graph connections relationships social" },
+  { label: "Constellation", sub: "Everything connected to one verse, person or place", href: to.constellation(), Icon: Orbit, keywords: "network graph connections links star map" },
   { label: "Knowledge atlas", sub: "The teachings as a map of ideas", href: kgTo.hub(), Icon: BrainCircuit, keywords: "knowledge graph kg concepts ideas domains stage 4 atlas" },
   { label: "Concept galaxy", sub: "Every concept on one map", href: kgTo.atlas(), Icon: BrainCircuit, keywords: "knowledge atlas galaxy concepts map graph", more: true },
-  { label: "Knowledge catalogues", sub: "Analogies, stories, questions, instructions…", href: "/knowledge/browse", Icon: Shapes, keywords: "knowledge browse catalogues catalogs", more: true },
+  { label: "Knowledge catalogues", sub: "Analogies, stories, questions, instructions…", href: `${to.knowledge()}/browse`, Icon: Shapes, keywords: "knowledge browse catalogues catalogs", more: true },
   { label: "Analogies", sub: "Knowledge catalogue", href: kgTo.catalog("analogies"), Icon: Shapes, keywords: "knowledge examples comparisons", more: true },
   { label: "Refuted views", sub: "Knowledge catalogue", href: kgTo.catalog("refuted"), Icon: Shapes, keywords: "knowledge refutations mayavada arguments philosophies", more: true },
   { label: "Reasoning chains", sub: "Knowledge catalogue", href: kgTo.catalog("chains"), Icon: Shapes, keywords: "knowledge logic arguments chains", more: true },
@@ -83,18 +86,18 @@ const NAV: (Omit<Entry, "id" | "icon"> & { Icon: Icon; more?: boolean })[] = [
   { label: "Stories", sub: "Knowledge catalogue", href: kgTo.catalog("stories"), Icon: Shapes, keywords: "knowledge narratives pastimes", more: true },
   { label: "Questions", sub: "Knowledge catalogue", href: kgTo.catalog("questions"), Icon: Shapes, keywords: "knowledge questions asked answered", more: true },
   { label: "Pipeline health", sub: "Stage 3 → stage 4 coverage and review status", href: kgTo.review(), Icon: Activity, keywords: "pipeline coverage stage 3 stage 4 review extraction status team" },
-  { label: "Journeys", sub: "Guided paths through the teachings", href: "/journeys", Icon: Route, keywords: "journey guided tour path story" },
+  { label: "Journeys", sub: "Guided paths through the teachings", href: to.journeys(), Icon: Route, keywords: "journey guided tour path story" },
   { label: "Timeline", href: to.timeline(), Icon: History, keywords: "years chronology history" },
   { label: "Globe", sub: "Where it was spoken and written", href: to.globe(), Icon: Earth, keywords: "map places world travel journey" },
-  { label: "Places", sub: "Every city and temple in the record", href: "/places", Icon: MapPinned, keywords: "cities temples locations map", more: true },
+  { label: "Places", sub: "Every city and temple in the record", href: to.places(), Icon: MapPinned, keywords: "cities temples locations map", more: true },
   { label: "On this day", href: to.today(), Icon: CalendarDays, keywords: "today calendar anniversary" },
   { label: "Sanskrit dictionary", sub: "Word-for-word meanings", href: to.dictionary(), Icon: Languages, keywords: "synonyms words glossary" },
   { label: "Śloka index", sub: "Verses by first line", href: to.slokas(), Icon: ScrollText, keywords: "sloka first line index verse finder" },
   { label: "Explore", sub: "Charts and connections", href: to.explore(), Icon: Compass, keywords: "visualisations graphs statistics citations" },
   { label: "Full-text search", href: to.search(), Icon: Search, keywords: "find query" },
   { label: "My library", sub: "Bookmarks and history", href: to.me(), Icon: Bookmark, keywords: "me saved bookmarks notes" },
-  { label: "My highlights", sub: "Passages you marked, as quote cards", href: "/me/highlights", Icon: Highlighter, keywords: "highlights quotes marked passages notes share" },
-  { label: "Embeds", sub: "Put a verse, letter or talk on your own site", href: "/embed", Icon: CodeXml, keywords: "embed widget iframe share website", more: true },
+  { label: "My highlights", sub: "Passages you marked, as quote cards", href: to.highlights(), Icon: Highlighter, keywords: "highlights quotes marked passages notes share" },
+  { label: "Embeds", sub: "Put a verse, letter or talk on your own site", href: to.embed(), Icon: CodeXml, keywords: "embed widget iframe share website", more: true },
   { label: "What's new", href: to.whatsNew(), Icon: Sparkles, keywords: "changelog updates sync" },
   { label: "Source files", sub: "The untouched stage-3 JSON", href: to.source(""), Icon: Braces, keywords: "json raw provenance files" },
   { label: "Open data", href: to.openData(), Icon: Database, keywords: "download api dataset" },
@@ -102,6 +105,12 @@ const NAV: (Omit<Entry, "id" | "icon"> & { Icon: Icon; more?: boolean })[] = [
 ];
 const THEMES: { theme: Theme; label: string; Icon: Icon }[] = [
   { theme: "light", label: "Light", Icon: Sun }, { theme: "sepia", label: "Sepia", Icon: Palette }, { theme: "dark", label: "Dark", Icon: Moon },
+];
+/** Commands: rows that do something here instead of going somewhere. Found by name like the sections ("sepia", "dark mode", "keys"). */
+interface Action { id: string; label: string; Icon: Icon; group: "Theme" | "Help"; hay: string; hint?: string }
+const ACTIONS: Action[] = [
+  ...THEMES.map(({ theme, label, Icon }): Action => ({ id: `theme:${theme}`, label: `${label} theme`, Icon, group: "Theme", hay: fold(`${label} theme appearance mode colour color display`) })),
+  { id: "help:shortcuts", label: "Keyboard shortcuts", Icon: Keyboard, group: "Help", hay: fold("keyboard shortcuts keys hotkeys help ?"), hint: "?" },
 ];
 
 /* ------------------------------------------------------------------ helpers */
@@ -139,7 +148,11 @@ function useLiveHits(q: string, fallback: string | null, enabled: boolean, n = 6
         const pf = await loadPagefind();
         let res = await pf.search(q);
         if (!res.results.length && fallback) res = await pf.search(fallback);
-        const docs = exactTitleFirst(await Promise.all(res.results.slice(0, n).map((h) => h.data())), q);
+        // one of each kind first (verse, talk, letter, book chapter, song) rather than six songs; the kind index is
+        // usually at hand by now — if it is not within half a second, Pagefind's own order will do for this keystroke
+        const kinds = await Promise.race([loadKindIndex().catch(() => null), new Promise<null>((r) => setTimeout(() => r(null), 500))]);
+        const hits = kinds ? bestOfEachKind(res.results, kinds) : res.results;
+        const docs = exactTitleFirst(await Promise.all(hits.slice(0, n).map((h) => h.data())), q);
         if (id === run.current) setState({ q, docs, total: res.results.length, status: "ready" });
       } catch (e) {
         if (id === run.current) setState({ q, docs: [], total: 0, status: e instanceof SearchIndexMissing ? "missing" : "ready" });
@@ -168,7 +181,7 @@ function PaletteDialog() {
   const [recent, setRecent] = useState<Recent[]>([]);
   const listRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { if (open) { setRecent(readRecent()); loadPagefind().catch(() => {}); } else setQ(""); }, [open]);
+  useEffect(() => { if (open) { setRecent(readRecent()); loadPagefind().catch(() => {}); loadKindIndex().catch(() => {}); } else setQ(""); }, [open]);
   useEffect(() => { listRef.current?.scrollTo({ top: 0 }); }, [q]);
 
   // light indexes, fetched on first open only
@@ -226,10 +239,24 @@ function PaletteDialog() {
     return { personEntries, placeEntries, bookEntries, navEntries, songEntries };
   }, [tokens, folded]);
 
+  // commands the typed text names; they lead the list when they match better than any section ("light" is the theme, not "My highlights")
+  const actions = useMemo(() => {
+    if (!tokens.length) return { list: ACTIONS, first: false };
+    const scored = ACTIONS.map((a) => ({ a, s: score(a.hay, tokens) })).filter((x) => x.s > 0).sort((x, y) => y.s - x.s);
+    const navBest = Math.max(0, ...folded.nav.map((x) => score(x.hay, tokens)));
+    return { list: scored.map((x) => x.a), first: scored.length > 0 && fold(query).length >= 3 && scored[0].s > navBest };
+  }, [tokens, folded.nav, query]);
+
   const go = (e: Recent) => {
     setRecent(pushRecent(e));
     setOpen(false);
     navigate(e.href);
+  };
+  const runAction = (a: Action) => {
+    setOpen(false);
+    if (a.id.startsWith("theme:")) setTheme(a.id.slice("theme:".length) as Theme);
+    // after the palette has gone and handed focus back, so the overlay's own focus is not taken from it
+    else if (a.id === "help:shortcuts") window.setTimeout(openShortcutsHelp, 80);
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     // ⌘K / Ctrl+K toggles: close here and keep the Layout's window listener from re-opening
@@ -239,7 +266,18 @@ function PaletteDialog() {
   const hasLookups = !!groups && (groups.personEntries.length + groups.placeEntries.length + groups.bookEntries.length + groups.navEntries.length + groups.songEntries.length > 0);
   const showHits = query.length >= 2 && live.docs.length > 0;
   const searching = query.length >= 2 && live.status === "loading";
-  const nothing = !!query && !jump && !hasLookups && !showHits && !searching;
+  const nothing = !!query && !jump && !hasLookups && !actions.list.length && !showHits && !searching;
+  const actionRows = (list: Action[]) => list.map((a) => (
+    <Command.Item key={a.id} value={a.id} onSelect={() => runAction(a)} className={cn(ITEM, "items-center")}>
+      <IconBox><a.Icon className="size-4" /></IconBox>
+      <span className="flex-1 text-ink">{a.label}</span>
+      {a.id === `theme:${theme}` && <Check className="size-4 text-accent" aria-label="current theme" />}
+      {a.hint && <Kbd>{a.hint}</Kbd>}
+    </Command.Item>
+  ));
+  const matchedActions = !!query && actions.list.length > 0 && (
+    <Group heading={actions.list.every((a) => a.group === actions.list[0].group) ? actions.list[0].group : "Commands"}>{actionRows(actions.list)}</Group>
+  );
 
   return (
     <Command.Dialog open={open} onOpenChange={setOpen} label="Search or jump anywhere" shouldFilter={false} loop onKeyDown={onKeyDown}
@@ -275,11 +313,13 @@ function PaletteDialog() {
           </Group>
         )}
 
+        {actions.first && matchedActions}
         {groups && groups.navEntries.length > 0 && (
           <Group heading="Go to">
             {groups.navEntries.map((n) => <NavRow key={n.href} n={n} onSelect={() => go({ label: n.label, sub: n.sub, href: n.href, icon: "nav" })} />)}
           </Group>
         )}
+        {!actions.first && matchedActions}
         {groups && groups.personEntries.length > 0 && <Group heading="People">{groups.personEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
         {groups && groups.placeEntries.length > 0 && <Group heading="Places">{groups.placeEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
         {groups && groups.bookEntries.length > 0 && <Group heading="Books">{groups.bookEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
@@ -318,18 +358,9 @@ function PaletteDialog() {
             <Group heading="Go to">
               {NAV.filter((n) => !n.more).map((n) => <NavRow key={n.href} n={n} onSelect={() => go({ label: n.label, sub: n.sub, href: n.href, icon: "nav" })} />)}
             </Group>
+            <Group heading="Theme">{actionRows(ACTIONS.filter((a) => a.group === "Theme"))}</Group>
+            <Group heading="Help">{actionRows(ACTIONS.filter((a) => a.group === "Help"))}</Group>
           </>
-        )}
-        {(!query || tokens.some((t) => "theme light sepia dark appearance mode".includes(t))) && (
-          <Group heading="Theme">
-            {THEMES.filter((t) => !query || score(fold(`theme ${t.label} appearance mode`), tokens) > 0).map(({ theme: t, label, Icon }) => (
-              <Command.Item key={t} value={`theme:${t}`} onSelect={() => { setTheme(t); setOpen(false); }} className={cn(ITEM, "items-center")}>
-                <IconBox><Icon className="size-4" /></IconBox>
-                <span className="flex-1">{label} theme</span>
-                {theme === t && <Check className="size-4 text-accent" aria-label="current theme" />}
-              </Command.Item>
-            ))}
-          </Group>
         )}
       </Command.List>
 

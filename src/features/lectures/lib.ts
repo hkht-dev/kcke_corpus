@@ -39,6 +39,15 @@ export function talkInLens(l: Dated, lens: { from: string | null; to: string | n
   return (!lens.to || start <= lens.to) && (!lens.from || end >= lens.from);
 }
 
+/** A raw `date_iso` ("1973-03-14", "1972-02-00", "1966-00-00") as the index's pair of full and partial date. */
+export function splitDate(iso: string | null | undefined): { d: string | null; dp: string | null } {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? "");
+  if (!m) return { d: null, dp: null };
+  if (m[2] === "00") return { d: null, dp: m[1] };
+  if (m[3] === "00") return { d: null, dp: `${m[1]}-${m[2]}` };
+  return { d: m[0], dp: null };
+}
+
 /* ---------- duplicate recordings ----------
    149 recordings are kept in the archive under two file names (the same tape filed twice, e.g. under two places).
    The second file carries `dupOf`, the id of the first. Lists, totals and charts count a recording once: they leave

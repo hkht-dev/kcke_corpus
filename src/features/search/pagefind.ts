@@ -146,15 +146,48 @@ export type KindIndex = Map<string, Kind>;
 const LISTED: Kind[] = ["Book", "Song", "Letter", "Verse"];      // smallest first
 const UNLISTED: Kind = "Talk";
 let kindIndex: Promise<KindIndex> | null = null;
+
+/* The index is kept between visits (localStorage, ids only — no text), under the stamp of the search bundle it was made
+   from: a rebuilt bundle has another stamp and the index is worked out afresh. */
+const KIND_CACHE = "vani-search-kinds";
+/** The stamp of the search bundle on the server (the hash in pagefind-entry.json), or null when it cannot be read. */
+async function bundleStamp(): Promise<string | null> {
+  try {
+    const res = await fetch(`${PAGEFIND_BASE}pagefind-entry.json`, { cache: "no-cache" });
+    if (!res.ok) return null;
+    const entry = (await res.json()) as { version?: string; languages?: Record<string, { hash?: string }> };
+    const hashes = Object.values(entry.languages ?? {}).map((l) => l.hash).filter(Boolean);
+    return hashes.length ? `${entry.version ?? ""}:${hashes.join("+")}` : null;
+  } catch { return null; }
+}
+function readKindCache(stamp: string): KindIndex | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KIND_CACHE) ?? "null") as ({ stamp?: string } & Partial<Record<Kind, string>>) | null;
+    if (!saved || saved.stamp !== stamp) return null;
+    const index: KindIndex = new Map();
+    for (const kind of LISTED) for (const id of (saved[kind] ?? "").split(",")) if (id) index.set(id, kind);
+    return index.size ? index : null;
+  } catch { return null; }
+}
+function writeKindCache(stamp: string, index: KindIndex) {
+  try {
+    const ids: Record<string, string[]> = {};
+    for (const [id, kind] of index) (ids[kind] ??= []).push(id);
+    localStorage.setItem(KIND_CACHE, JSON.stringify({ stamp, ...Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, v.join(",")])) }));
+  } catch { /* private mode, or no room: the index is simply worked out again next time */ }
+}
 /**
- * Which kind every record is, worked out once per visit from four filter-only searches (about a second, in a worker of
- * its own). Pagefind ranks a short song far above a verse or a talk that says the same word, and its own per-kind
- * counting takes seconds for a common word; with this index a result list is split by kind at once, so the kind tabs
- * get exact counts immediately and the "All" tab can take the best of each kind in turn.
+ * Which kind every record is, worked out once from four filter-only searches (about a second, in a worker of its own)
+ * and then kept between visits. Pagefind ranks a short song far above a verse or a talk that says the same word, and
+ * its own per-kind counting takes seconds for a common word; with this index a result list is split by kind at once,
+ * so the kind tabs get exact counts immediately and the "All" tab can take the best of each kind in turn.
  */
 export function loadKindIndex(): Promise<KindIndex> {
   if (!kindIndex) {
     const p = (async () => {
+      const stamp = await bundleStamp();
+      const kept = stamp ? readKindCache(stamp) : null;
+      if (kept) return kept;
       const pf = await loadPagefind("kinds");
       const index: KindIndex = new Map();
       for (const kind of LISTED) {
@@ -162,6 +195,7 @@ export function loadKindIndex(): Promise<KindIndex> {
         for (const h of res.results) index.set(h.id, kind);
       }
       if (!index.size) throw new Error("the search index has no kind filter");
+      if (stamp) writeKindCache(stamp, index);
       return index;
     })();
     kindIndex = p;

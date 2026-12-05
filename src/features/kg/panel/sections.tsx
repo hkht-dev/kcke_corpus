@@ -18,6 +18,7 @@ export interface SectionCtx {
   showSeg: boolean;      // items carry a "§3" marker of the part they come from (aggregated views)
   limit: number;         // rows shown before "Show all" (Infinity on the full page)
   anchors?: boolean;     // give questions an in-page anchor (full page only — one per document)
+  domains?: boolean;     // false: leave the domain tags out of "In brief" (the page already shows them once, at a glance)
 }
 
 /** A machine code (snake_case / SCREAMING_SNAKE) rather than a written label. */
@@ -142,7 +143,7 @@ function Brief({ v, c }: { v: KgView; c: SectionCtx }) {
           )}
         </Capped>
       )}
-      <DomainTags tags={v.tags} />
+      {c.domains !== false && <DomainTags tags={v.tags} />}
     </div>
   );
 }
