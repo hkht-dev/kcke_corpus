@@ -1,0 +1,3480 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LTR_19750725_MADHAVANANDA_001",
+    "source_type": "letter",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Letters_Complete_Prompt_v1_0",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "whole_letter_is_the_unit": true,
+      "target_letter_id": "LTR_19750725_MADHAVANANDA_001",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "whole_letter_is_the_unit_no_external_context_used"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "KCKE_Extraction_Agent_Opus",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD",
+    "extraction_corpus": "letters",
+    "source_manifest": "letter_extraction_ready_manifest",
+    "unit_id": "LTR_19750725_MADHAVANANDA_001",
+    "extracted_at": "2026-11-30T12:46:40"
+  },
+  "source_record": {
+    "source_id": "LTR_19750725_MADHAVANANDA_001",
+    "letter_id": "LTR_19750725_MADHAVANANDA_001",
+    "title": "Letter to Madhavananda, 25 July 1975",
+    "extraction_unit_type": "letter",
+    "recipient_name": "Madhavananda",
+    "recipient_role_as_stated_in_letter": "temple_president",
+    "recipient_address": null,
+    "date_written": "1975-07-25",
+    "place_written": "Los Angeles",
+    "salutation": "My Dear Madhavananda dasa,",
+    "closing_signature": "Your ever well-wisher, A.C. Bhaktivedanta Swami",
+    "has_postscript": false,
+    "is_reply_to_previous_correspondence": true,
+    "letter_purpose_type": "initiation_or_sannyasa",
+    "letter_purpose_confidence_score_percent": 95,
+    "topics_addressed": [
+      "acknowledgement of correspondence",
+      "status of Paris temple",
+      "acceptance of first-initiation disciples",
+      "acceptance of brahmana (second) initiates",
+      "enclosed sacred threads and mantra sheets",
+      "instruction to hold the fire sacrifice",
+      "instruction on initiation vows",
+      "instruction to maintain 16 rounds and four regulative principles",
+      "temple president's supervisory responsibility"
+    ],
+    "sequence_in_source_file": null,
+    "multiple_letters_in_input_detected": false,
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "section_type": "letter_body",
+    "language": "en",
+    "edition_or_collection": null,
+    "source_path_or_reference": "LTR_19750725_MADHAVANANDA_001",
+    "canonical_source_reference": "Letter to Madhavananda, Los Angeles, 25 July 1975",
+    "raw_text_ref": "LTR_19750725_MADHAVANANDA_001_BODY",
+    "verification_status": "needs_review",
+    "authority_code": "P0D",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_personal_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "requires_source_backing": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE_letters_corpus",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "letter",
+    "letter_id": "LTR_19750725_MADHAVANANDA_001",
+    "recipient_name": "Madhavananda",
+    "date_iso": "1975-07-25",
+    "place_written": "Los Angeles",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "sequence_index": null,
+    "boundary_type": "whole_letter",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": 0,
+    "char_end": null,
+    "letter_text": null,
+    "verse_refs": [],
+    "letter_discussed_refs": [],
+    "letter_basis_type": "general_teaching",
+    "letter_occasion_role": "event_instruction",
+    "letter_basis_refs": [],
+    "basis_ref_confidence_score_percent": 0,
+    "speaker_turns": [],
+    "letter_text_ref": "LTR_19750725_MADHAVANANDA_001_BODY",
+    "paragraphs": [
+      {
+        "paragraph_id": "LTR_19750725_MADHAVANANDA_001_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Greeting, acknowledgement of letter, Paris temple status, acceptance of disciples and brahmanas, enclosures, and ceremonial instructions.",
+        "source_text_reference": "Please accept my blessings. I am in due receipt of your letter dated July 25, 1975",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LTR_19750725_MADHAVANANDA_001_LETTER",
+      "node_type": "Other",
+      "label": "Letter to Madhavananda, 25 July 1975 (Los Angeles)",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "My Dear Madhavananda dasa,",
+      "canonical_source_reference": "Letter to Madhavananda, Los Angeles, 25 July 1975",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Letter identity and author directly supplied by source metadata and salutation/closing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19750725_MADHAVANANDA_001_SALUTATION",
+      "node_type": "Other",
+      "label": "Salutation",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "parent_node_id": "LTR_19750725_MADHAVANANDA_001_LETTER",
+      "source_text_reference": "My Dear Madhavananda dasa,",
+      "canonical_source_reference": "Letter to Madhavananda, salutation",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim salutation line.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19750725_MADHAVANANDA_001_BODY",
+      "node_type": "Other",
+      "label": "Body",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "parent_node_id": "LTR_19750725_MADHAVANANDA_001_LETTER",
+      "source_text_reference": "Please accept my blessings.",
+      "canonical_source_reference": "Letter to Madhavananda, body",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Body is the extraction target.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19750725_MADHAVANANDA_001_CLOSING",
+      "node_type": "Other",
+      "label": "ClosingSignature",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "parent_node_id": "LTR_19750725_MADHAVANANDA_001_LETTER",
+      "source_text_reference": "Your ever well-wisher,",
+      "canonical_source_reference": "Letter to Madhavananda, closing signature",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim closing.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LTR_19750725_MADHAVANANDA_001_IC_001",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Please accept my blessings. I am in due receipt of your letter dated July 25, 1975 and I am glad to know that everything is going on well in the Paris temple.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "parent_ref": "LTR_19750725_MADHAVANANDA_001_BODY",
+      "parent_paragraph_id": "LTR_19750725_MADHAVANANDA_001_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Please accept my blessings. I am in due receipt of your letter dated July 25, 1975 and I am glad to know that everything is going on well in the Paris temple.",
+      "source_text_reference": "I am in due receipt of your letter dated July 25, 1975 and I am glad to know that everything is going on well in the Paris temple.",
+      "summary": "Blessing and acknowledgement of Madhavananda's letter; Prabhupada is glad the Paris temple is going on well.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated greeting and acknowledgement; 'going on well' is Prabhupada's remark reflecting the recipient's report.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750725_MADHAVANANDA_001_IC_002",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Upon your recommendation I am accepting the following as my initiated disciples: Olivier Anconne—Bhusana dasa Frank—Visodhana dasa Frances Marlier—Anisa devi dasi",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "parent_ref": "LTR_19750725_MADHAVANANDA_001_BODY",
+      "parent_paragraph_id": "LTR_19750725_MADHAVANANDA_001_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Upon your recommendation I am accepting the following as my initiated disciples: Olivier Anconne—Bhusana dasa Frank—Visodhana dasa Frances Marlier—Anisa devi dasi",
+      "source_text_reference": "Upon your recommendation I am accepting the following as my initiated disciples:",
+      "summary": "On Madhavananda's recommendation, Prabhupada accepts three named candidates as first-initiated disciples and assigns their spiritual names.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_001"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LTR_19750725_MADHAVANANDA_001_ST_001"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit acceptance of named disciples; acceptance is scoped to Prabhupada's personal act upon the recipient's recommendation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750725_MADHAVANANDA_001_IC_003",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Also upon your recommendation, I am accepting the following as twice-born initiated brahmanas: ... Their sanctified threads and mantra sheets are enclosed.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "parent_ref": "LTR_19750725_MADHAVANANDA_001_BODY",
+      "parent_paragraph_id": "LTR_19750725_MADHAVANANDA_001_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Also upon your recommendation, I am accepting the following as twice-born initiated brahmanas: Indriyadamana dasa Brahmacari Mahabala dasa Brahmacari Brajisma dasa Brahmacari Vrsaktri dasa Brahmacari Avyaya dasa Adhikari Jyestha devi dasi Navalanga devi dasi. Their sanctified threads and mantra sheets are enclosed.",
+      "source_text_reference": "Also upon your recommendation, I am accepting the following as twice-born initiated brahmanas:",
+      "summary": "On Madhavananda's recommendation, Prabhupada accepts seven named devotees as twice-born (brahmana / second) initiates; their sanctified threads and mantra sheets are enclosed.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology",
+        "Sociology"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_002"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LTR_19750725_MADHAVANANDA_001_ST_001"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit brahmana-initiation acceptance with enclosures named; sacred-thread/mantra detail retained as particulars.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750725_MADHAVANANDA_001_IC_004",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Please hold the fire sacrifice and impress upon them that they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "parent_ref": "LTR_19750725_MADHAVANANDA_001_BODY",
+      "parent_paragraph_id": "LTR_19750725_MADHAVANANDA_001_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Please hold the fire sacrifice and impress upon them that they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas.",
+      "source_text_reference": "Please hold the fire sacrifice and impress upon them that they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas.",
+      "summary": "Madhavananda is to hold the fire sacrifice and impress on the initiates that they vow before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_003"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [
+        "LTR_19750725_MADHAVANANDA_001_PC_001"
+      ],
+      "instruction_ids": [
+        "LTR_19750725_MADHAVANANDA_001_INS_001",
+        "LTR_19750725_MADHAVANANDA_001_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit ceremonial instruction; touches guru-tattva (vows before the Spiritual Master) so senior review required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750725_MADHAVANANDA_001_IC_005",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Please see that they are chanting 16 rounds and following the four regulative principles. This is your responsibiity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "parent_ref": "LTR_19750725_MADHAVANANDA_001_BODY",
+      "parent_paragraph_id": "LTR_19750725_MADHAVANANDA_001_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Please see that they are chanting 16 rounds and following the four regulative principles. This is your responsibiity.",
+      "source_text_reference": "Please see that they are chanting 16 rounds and following the four regulative principles.",
+      "summary": "Madhavananda is to ensure the initiates chant 16 rounds and follow the four regulative principles; Prabhupada states this is his (the temple president's) responsibility.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_004"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19750725_MADHAVANANDA_001_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit supervisory instruction scoped to the recipient; source contains a typo ('responsibiity') preserved verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LTR_19750725_MADHAVANANDA_001_ST_brahmana",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brāhmaṇa",
+      "legacy_transliteration": "brahmana",
+      "base_form": "brahmana",
+      "english_gloss": "twice-born initiated brahmana (second initiation)",
+      "grammar_note": "used here for second-initiation status ('twice-born initiated brahmanas')",
+      "source_text_reference": "I am accepting the following as twice-born initiated brahmanas:",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_BrahminicalInitiation"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term appears in the letter as a status designation; gloss follows the letter's own usage.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19750725_MADHAVANANDA_001_ST_brahmacari",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahmacārī",
+      "legacy_transliteration": "brahmacari",
+      "base_form": "brahmacari",
+      "english_gloss": "celibate student; ashrama designation appended to several initiates' names",
+      "grammar_note": null,
+      "source_text_reference": "Indriyadamana dasa Brahmacari",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Ashrama title appears attached to names; standard meaning.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19750725_MADHAVANANDA_001_ST_mantra",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mantra",
+      "legacy_transliteration": "mantra",
+      "base_form": "mantra",
+      "english_gloss": "sacred formula; here the gayatri mantra given at brahmana initiation (on the enclosed 'mantra sheets')",
+      "grammar_note": null,
+      "source_text_reference": "Their sanctified threads and mantra sheets are enclosed.",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_InitiationMantra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Term appears in the letter; gayatri specificity inferred from brahmana-initiation context, kept as context not asserted.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19750725_MADHAVANANDA_001_ST_vaisnavas",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vaiṣṇava",
+      "legacy_transliteration": "vaisnava",
+      "base_form": "vaisnava",
+      "english_gloss": "devotee of Visnu/Krsna; here the assembly witnessing the initiation vows",
+      "grammar_note": "plural: 'assembled Vaisnavas'",
+      "source_text_reference": "and the assembled Vaisnavas",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AssembledVaisnavas"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in the vows instruction.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_HarinamaInitiation",
+      "label": "First (harinama) initiation",
+      "type": "practice",
+      "aliases": [
+        "first initiation",
+        "initiated disciple acceptance"
+      ],
+      "sanskrit_labels": [
+        "dīkṣā"
+      ],
+      "description": "Acceptance of a candidate as an initiated disciple with a spiritual name, as performed by Prabhupada here upon the temple president's recommendation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_002"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19750725_MADHAVANANDA_001_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Diksa",
+        "Concept_HarinamaInitiation",
+        "Concept_FirstInitiation"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Concept directly instantiated by the acceptance of first-initiation disciples.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BrahminicalInitiation",
+      "label": "Brahmana (second / twice-born) initiation",
+      "type": "practice",
+      "aliases": [
+        "second initiation",
+        "twice-born initiation",
+        "brahmana initiation"
+      ],
+      "sanskrit_labels": [
+        "brāhmaṇa-dīkṣā"
+      ],
+      "description": "Acceptance as a twice-born initiated brahmana, accompanied by the sacred thread and gayatri mantra, as granted here upon the temple president's recommendation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19750725_MADHAVANANDA_001_ST_brahmana"
+      ],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19750725_MADHAVANANDA_001_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BrahminicalInitiation",
+        "Concept_SecondInitiation"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly instantiated by the brahmana-initiation acceptance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FireSacrifice",
+      "label": "Fire sacrifice (yajna)",
+      "type": "practice",
+      "aliases": [
+        "fire sacrifice",
+        "yajna",
+        "homa",
+        "fire yajna"
+      ],
+      "sanskrit_labels": [
+        "yajña"
+      ],
+      "description": "The fire ceremony to be held as part of the initiation, mentioned in the letter in English as 'the fire sacrifice'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19750725_MADHAVANANDA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19750725_MADHAVANANDA_001_INS_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FireSacrifice",
+        "Concept_Yajna"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named in the instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Chanting16Rounds",
+      "label": "Chanting sixteen rounds",
+      "type": "practice",
+      "aliases": [
+        "16 rounds",
+        "sixteen rounds of japa"
+      ],
+      "sanskrit_labels": [
+        "japa"
+      ],
+      "description": "The daily minimum of sixteen rounds of Hare Krsna japa that initiates must maintain, as stipulated in the letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_005"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19750725_MADHAVANANDA_001_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Chanting16Rounds",
+        "Concept_JapaRounds"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named standard.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourRegulativePrinciples",
+      "label": "Four regulative principles",
+      "type": "practice",
+      "aliases": [
+        "four regulative principles",
+        "four rules"
+      ],
+      "sanskrit_labels": [],
+      "description": "The four regulative principles that initiates must follow, referenced in the letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_005"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19750725_MADHAVANANDA_001_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FourRegulativePrinciples"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly named standard.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SacredThread",
+      "label": "Sacred thread",
+      "type": "domain_concept",
+      "aliases": [
+        "sanctified thread",
+        "brahmana thread",
+        "upavita"
+      ],
+      "sanskrit_labels": [
+        "yajñopavīta"
+      ],
+      "description": "The sanctified thread conferred at brahmana initiation; enclosed with the letter for the new brahmanas.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SacredThread",
+        "Concept_Yajnopavita"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "'sanctified threads ... enclosed' directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_InitiationMantra",
+      "label": "Initiation mantra (gayatri)",
+      "type": "domain_concept",
+      "aliases": [
+        "mantra sheets",
+        "gayatri mantra"
+      ],
+      "sanskrit_labels": [
+        "gāyatrī mantra"
+      ],
+      "description": "The mantra conferred at brahmana initiation, supplied on the enclosed 'mantra sheets'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19750725_MADHAVANANDA_001_ST_mantra"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_InitiationMantra",
+        "Concept_GayatriMantra"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "'mantra sheets ... enclosed' stated; gayatri specificity is context-inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_InitiationVows",
+      "label": "Initiation vows",
+      "type": "practice",
+      "aliases": [
+        "taking vows",
+        "initiation vows"
+      ],
+      "sanskrit_labels": [],
+      "description": "The vows the initiates take, which (per the letter) are made before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19750725_MADHAVANANDA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19750725_MADHAVANANDA_001_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_InitiationVows"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; touches guru-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TemplePresidentResponsibility",
+      "label": "Temple president's supervisory responsibility",
+      "type": "domain_concept",
+      "aliases": [
+        "your responsibility",
+        "temple president duty"
+      ],
+      "sanskrit_labels": [],
+      "description": "The responsibility, assigned here to Madhavananda as temple president, to ensure the initiates maintain their standards.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_005"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19750725_MADHAVANANDA_001_INS_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TemplePresidentResponsibility"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "'This is your responsibiity' directly assigns the duty to the recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_SrilaPrabhupada",
+      "label": "A.C. Bhaktivedanta Swami Prabhupada",
+      "type": "person",
+      "aliases": [
+        "Srila Prabhupada",
+        "A.C. Bhaktivedanta Swami"
+      ],
+      "sanskrit_labels": [],
+      "description": "Author of the letter and the spiritual master accepting the disciples and brahmanas.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_CLOSING"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_SrilaPrabhupada"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Author of the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Madhavananda",
+      "label": "Madhavananda dasa",
+      "type": "person",
+      "aliases": [
+        "Madhavananda",
+        "Madhavananda dasa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Recipient of the letter; temple president of the Paris temple, who recommended the candidates and is charged with holding the ceremony and supervising standards.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_001"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_SALUTATION"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19750725_MADHAVANANDA_001_INS_001",
+        "LTR_19750725_MADHAVANANDA_001_INS_002",
+        "LTR_19750725_MADHAVANANDA_001_INS_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Madhavananda"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Recipient named; Paris-temple presidency inferred from 'Paris temple' and the supervisory charge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_BhusanaDasa",
+      "label": "Bhusana dasa (Olivier Anconne)",
+      "type": "person",
+      "aliases": [
+        "Olivier Anconne",
+        "Bhusana dasa"
+      ],
+      "sanskrit_labels": [],
+      "description": "First-initiation disciple accepted in this letter; given name Olivier Anconne, spiritual name Bhusana dasa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_BhusanaDasa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named with given and spiritual name.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_VisodhanaDasa",
+      "label": "Visodhana dasa (Frank)",
+      "type": "person",
+      "aliases": [
+        "Frank",
+        "Visodhana dasa"
+      ],
+      "sanskrit_labels": [],
+      "description": "First-initiation disciple accepted in this letter; given name Frank, spiritual name Visodhana dasa.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_VisodhanaDasa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named with given and spiritual name.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_AnisaDeviDasi",
+      "label": "Anisa devi dasi (Frances Marlier)",
+      "type": "person",
+      "aliases": [
+        "Frances Marlier",
+        "Anisa devi dasi"
+      ],
+      "sanskrit_labels": [],
+      "description": "First-initiation disciple accepted in this letter; given name Frances Marlier, spiritual name Anisa devi dasi.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_AnisaDeviDasi"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named with given and spiritual name.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_IndriyadamanaDasa",
+      "label": "Indriyadamana dasa Brahmacari",
+      "type": "person",
+      "aliases": [
+        "Indriyadamana dasa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotee accepted as a twice-born brahmana in this letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_IndriyadamanaDasa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named in brahmana list.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_MahabalaDasa",
+      "label": "Mahabala dasa Brahmacari",
+      "type": "person",
+      "aliases": [
+        "Mahabala dasa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotee accepted as a twice-born brahmana in this letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_MahabalaDasa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named in brahmana list.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_BrajismaDasa",
+      "label": "Brajisma dasa Brahmacari",
+      "type": "person",
+      "aliases": [
+        "Brajisma dasa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotee accepted as a twice-born brahmana in this letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_BrajismaDasa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named in brahmana list.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_VrsaktriDasa",
+      "label": "Vrsaktri dasa Brahmacari",
+      "type": "person",
+      "aliases": [
+        "Vrsaktri dasa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotee accepted as a twice-born brahmana in this letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_VrsaktriDasa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named in brahmana list.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_AvyayaDasaAdhikari",
+      "label": "Avyaya dasa Adhikari",
+      "type": "person",
+      "aliases": [
+        "Avyaya dasa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotee accepted as a twice-born brahmana in this letter; bears the 'Adhikari' (householder) designation.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_AvyayaDasaAdhikari"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named in brahmana list.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_JyesthaDeviDasi",
+      "label": "Jyestha devi dasi",
+      "type": "person",
+      "aliases": [
+        "Jyestha devi dasi"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotee accepted as a twice-born brahmana in this letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_JyesthaDeviDasi"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named in brahmana list.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_NavalangaDeviDasi",
+      "label": "Navalanga devi dasi",
+      "type": "person",
+      "aliases": [
+        "Navalanga devi dasi"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotee accepted as a twice-born brahmana in this letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_NavalangaDeviDasi"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Named in brahmana list.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RadhaKrsna",
+      "label": "Radha Krsna",
+      "type": "theological_entity",
+      "aliases": [
+        "Radha Krsna",
+        "Radha-Krishna"
+      ],
+      "sanskrit_labels": [
+        "Rādhā-Kṛṣṇa"
+      ],
+      "description": "The Divine Couple before whom the initiation vows are taken, per the letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RadhaKrsna"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the vows instruction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualMaster",
+      "label": "The Spiritual Master",
+      "type": "theological_entity",
+      "aliases": [
+        "Spiritual Master",
+        "guru"
+      ],
+      "sanskrit_labels": [
+        "guru"
+      ],
+      "description": "The spiritual master, named as one of the three witnesses before whom the initiation vows are taken. Guru-tattva sensitive.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualMaster",
+        "Concept_Guru"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the vows instruction; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AssembledVaisnavas",
+      "label": "Assembled Vaisnavas",
+      "type": "person",
+      "aliases": [
+        "assembled Vaisnavas",
+        "the Vaisnavas"
+      ],
+      "sanskrit_labels": [
+        "vaiṣṇava"
+      ],
+      "description": "The assembly of devotees who witness the initiation vows, per the letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19750725_MADHAVANANDA_001_ST_vaisnavas"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AssembledVaisnavas"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the vows instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_ParisTemple",
+      "label": "Paris temple",
+      "type": "place",
+      "aliases": [
+        "Paris temple",
+        "ISKCON Paris"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ISKCON temple in Paris, reported as going on well and the locus of the initiations.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750725_MADHAVANANDA_001_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_ParisTemple"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "'the Paris temple' directly named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LTR_19750725_MADHAVANANDA_001_CL_001",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Upon your recommendation I am accepting the following as my initiated disciples: Olivier Anconne—Bhusana dasa; Frank—Visodhana dasa; Frances Marlier—Anisa devi dasi",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "claim_text": "Prabhupada accepts Olivier Anconne (Bhusana dasa), Frank (Visodhana dasa), and Frances Marlier (Anisa devi dasi) as his initiated disciples, upon Madhavananda's recommendation.",
+      "claim_type": "practical",
+      "source_text_reference": "Upon your recommendation I am accepting the following as my initiated disciples:",
+      "basis_chunk_ids": [
+        "LTR_19750725_MADHAVANANDA_001_IC_002"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit, verbatim acceptance of named disciples; scoped to this personal act on the recipient's recommendation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19750725_MADHAVANANDA_001_CL_002",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Also upon your recommendation, I am accepting the following as twice-born initiated brahmanas: Indriyadamana, Mahabala, Brajisma, Vrsaktri, Avyaya, Jyestha, Navalanga",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "claim_text": "Prabhupada accepts seven named devotees (Indriyadamana dasa, Mahabala dasa, Brajisma dasa, Vrsaktri dasa, Avyaya dasa Adhikari, Jyestha devi dasi, Navalanga devi dasi) as twice-born initiated brahmanas, upon Madhavananda's recommendation; their sacred threads and mantra sheets are enclosed.",
+      "claim_type": "practical",
+      "source_text_reference": "Also upon your recommendation, I am accepting the following as twice-born initiated brahmanas:",
+      "basis_chunk_ids": [
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit brahmana-initiation acceptance with enclosures stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19750725_MADHAVANANDA_001_CL_003",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "claim_text": "The initiates take their vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas",
+      "basis_chunk_ids": [
+        "LTR_19750725_MADHAVANANDA_001_IC_004"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; states a principle of initiation vows but is personal/situational and requires P0A/P0B corroboration before being treated as settled doctrine (requires_source_backing).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19750725_MADHAVANANDA_001_CL_004",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "see that they are chanting 16 rounds and following the four regulative principles. This is your responsibiity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "claim_text": "Ensuring that these initiates chant sixteen rounds and follow the four regulative principles is Madhavananda's (the temple president's) responsibility.",
+      "claim_type": "instruction",
+      "source_text_reference": "Please see that they are chanting 16 rounds and following the four regulative principles.",
+      "basis_chunk_ids": [
+        "LTR_19750725_MADHAVANANDA_001_IC_005"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated supervisory charge scoped to the recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "LTR_19750725_MADHAVANANDA_001_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Person_Madhavananda",
+      "target_node_type": "Person",
+      "source_text_reference": "Please hold the fire sacrifice",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction directly addressed to the recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Defining letter edge: instruction scoped to addressee.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "LTR_19750725_MADHAVANANDA_001_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Person_Madhavananda",
+      "target_node_type": "Person",
+      "source_text_reference": "impress upon them that they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction addressed to the recipient.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "LTR_19750725_MADHAVANANDA_001_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Person_Madhavananda",
+      "target_node_type": "Person",
+      "source_text_reference": "Please see that they are chanting 16 rounds and following the four regulative principles. This is your responsibiity.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "'This is your responsibiity' explicitly assigns the duty to the recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_Madhavananda",
+      "source_node_type": "Person",
+      "relationship_type": "HAS_RESPONSIBILITY_FOR",
+      "target_node_id": "Concept_TemplePresidentResponsibility",
+      "target_node_type": "Concept",
+      "source_text_reference": "This is your responsibiity.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Responsibility explicitly assigned.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "LTR_19750725_MADHAVANANDA_001_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_FireSacrifice",
+      "target_node_type": "Concept",
+      "source_text_reference": "Please hold the fire sacrifice",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction names the fire sacrifice.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "LTR_19750725_MADHAVANANDA_001_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Chanting16Rounds",
+      "target_node_type": "Concept",
+      "source_text_reference": "they are chanting 16 rounds",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated standard.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "LTR_19750725_MADHAVANANDA_001_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_FourRegulativePrinciples",
+      "target_node_type": "Concept",
+      "source_text_reference": "following the four regulative principles",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated standard.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Concept_InitiationVows",
+      "source_node_type": "Concept",
+      "relationship_type": "TAKEN_BEFORE",
+      "target_node_id": "Concept_RadhaKrsna",
+      "target_node_type": "Concept",
+      "source_text_reference": "they are taking vows before Radha Krsna",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Member of the enumerated three witnesses, scoped individually per 5a.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Collective witnesses expanded to individual edges (REL_008/009/010).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Concept_InitiationVows",
+      "source_node_type": "Concept",
+      "relationship_type": "TAKEN_BEFORE",
+      "target_node_id": "Concept_SpiritualMaster",
+      "target_node_type": "Concept",
+      "source_text_reference": "the Spiritual Master",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Member of the enumerated three witnesses; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Concept_InitiationVows",
+      "source_node_type": "Concept",
+      "relationship_type": "TAKEN_BEFORE",
+      "target_node_id": "Concept_AssembledVaisnavas",
+      "target_node_type": "Concept",
+      "source_text_reference": "and the assembled Vaisnavas",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Member of the enumerated three witnesses.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Person",
+      "relationship_type": "ACCEPTS_AS_DISCIPLE",
+      "target_node_id": "Person_BhusanaDasa",
+      "target_node_type": "Person",
+      "source_text_reference": "Olivier Anconne—Bhusana dasa",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named first-initiation disciple.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Enumerated disciples expanded individually (REL_011/012/013).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Person",
+      "relationship_type": "ACCEPTS_AS_DISCIPLE",
+      "target_node_id": "Person_VisodhanaDasa",
+      "target_node_type": "Person",
+      "source_text_reference": "Frank—Visodhana dasa",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named first-initiation disciple.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Person",
+      "relationship_type": "ACCEPTS_AS_DISCIPLE",
+      "target_node_id": "Person_AnisaDeviDasi",
+      "target_node_type": "Person",
+      "source_text_reference": "Frances Marlier—Anisa devi dasi",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named first-initiation disciple.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Person",
+      "relationship_type": "GRANTS_BRAHMANA_INITIATION_TO",
+      "target_node_id": "Person_IndriyadamanaDasa",
+      "target_node_type": "Person",
+      "source_text_reference": "Indriyadamana dasa Brahmacari",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named brahmana initiate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Enumerated brahmana initiates expanded individually (REL_014–020).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Person",
+      "relationship_type": "GRANTS_BRAHMANA_INITIATION_TO",
+      "target_node_id": "Person_MahabalaDasa",
+      "target_node_type": "Person",
+      "source_text_reference": "Mahabala dasa Brahmacari",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named brahmana initiate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Person",
+      "relationship_type": "GRANTS_BRAHMANA_INITIATION_TO",
+      "target_node_id": "Person_BrajismaDasa",
+      "target_node_type": "Person",
+      "source_text_reference": "Brajisma dasa Brahmacari",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named brahmana initiate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Person",
+      "relationship_type": "GRANTS_BRAHMANA_INITIATION_TO",
+      "target_node_id": "Person_VrsaktriDasa",
+      "target_node_type": "Person",
+      "source_text_reference": "Vrsaktri dasa Brahmacari",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named brahmana initiate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Person",
+      "relationship_type": "GRANTS_BRAHMANA_INITIATION_TO",
+      "target_node_id": "Person_AvyayaDasaAdhikari",
+      "target_node_type": "Person",
+      "source_text_reference": "Avyaya dasa Adhikari",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named brahmana initiate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Person",
+      "relationship_type": "GRANTS_BRAHMANA_INITIATION_TO",
+      "target_node_id": "Person_JyesthaDeviDasi",
+      "target_node_type": "Person",
+      "source_text_reference": "Jyestha devi dasi",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named brahmana initiate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Person",
+      "relationship_type": "GRANTS_BRAHMANA_INITIATION_TO",
+      "target_node_id": "Person_NavalangaDeviDasi",
+      "target_node_type": "Person",
+      "source_text_reference": "Navalanga devi dasi",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Named brahmana initiate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Concept_SacredThread",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_BrahminicalInitiation",
+      "target_node_type": "Concept",
+      "source_text_reference": "Their sanctified threads and mantra sheets are enclosed.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Sacred thread enclosed with the brahmana-initiation acceptance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Concept_InitiationMantra",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_BrahminicalInitiation",
+      "target_node_type": "Concept",
+      "source_text_reference": "Their sanctified threads and mantra sheets are enclosed.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Mantra sheets enclosed with the brahmana-initiation acceptance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Person_Madhavananda",
+      "source_node_type": "Person",
+      "relationship_type": "RECOMMENDED_FOR_INITIATION",
+      "target_node_id": "Concept_HarinamaInitiation",
+      "target_node_type": "Concept",
+      "source_text_reference": "Upon your recommendation I am accepting the following as my initiated disciples:",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The recipient's recommendation is the stated basis for acceptance; modelled as the recipient's reported role, not a Prabhupada doctrinal claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Recipient's recommendation is context (his action), not Prabhupada's claim.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750725_MADHAVANANDA_001_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "source_node_id": "Concept_HarinamaInitiation",
+      "source_node_type": "Concept",
+      "relationship_type": "LOCATED_AT",
+      "target_node_id": "Place_ParisTemple",
+      "target_node_type": "Place",
+      "source_text_reference": "everything is going on well in the Paris temple",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "LTR_19750725_MADHAVANANDA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Paris temple is the recipient's temple; the initiations' location there is inferred, not explicitly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred locale link; flagged INFERRED_RELATIONSHIP.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LTR_19750725_MADHAVANANDA_001_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Upon your recommendation I am accepting the following as my initiated disciples:",
+      "canonical_source_reference": "Letter to Madhavananda, Los Angeles, 25 July 1975",
+      "raw_text_pointer": "LTR_19750725_MADHAVANANDA_001_BODY",
+      "short_evidence_phrase": "accepting ... as my initiated disciples",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19750725_MADHAVANANDA_001_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Also upon your recommendation, I am accepting the following as twice-born initiated brahmanas:",
+      "canonical_source_reference": "Letter to Madhavananda, Los Angeles, 25 July 1975",
+      "raw_text_pointer": "LTR_19750725_MADHAVANANDA_001_BODY",
+      "short_evidence_phrase": "accepting ... as twice-born initiated brahmanas",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19750725_MADHAVANANDA_001_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Please hold the fire sacrifice and impress upon them that they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas.",
+      "canonical_source_reference": "Letter to Madhavananda, Los Angeles, 25 July 1975",
+      "raw_text_pointer": "LTR_19750725_MADHAVANANDA_001_BODY",
+      "short_evidence_phrase": "hold the fire sacrifice ... vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19750725_MADHAVANANDA_001_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Please see that they are chanting 16 rounds and following the four regulative principles.",
+      "canonical_source_reference": "Letter to Madhavananda, Los Angeles, 25 July 1975",
+      "raw_text_pointer": "LTR_19750725_MADHAVANANDA_001_BODY",
+      "short_evidence_phrase": "chanting 16 rounds and following the four regulative principles",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LTR_19750725_MADHAVANANDA_001_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "process_chain_scope": "source_unit",
+      "title": "Initiation ceremony and post-initiation maintenance sequence (Paris, this occasion)",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "Please hold the fire sacrifice and impress upon them that they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas. Please see that they are chanting 16 rounds and following the four regulative principles.",
+      "central_claim_id": "LTR_19750725_MADHAVANANDA_001_CL_003",
+      "related_concept_ids": [
+        "Concept_FireSacrifice",
+        "Concept_InitiationVows",
+        "Concept_Chanting16Rounds",
+        "Concept_FourRegulativePrinciples"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Leadership and Political Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LTR_19750725_MADHAVANANDA_001_PC_001_STEP_001",
+          "step_label": "hold the fire sacrifice",
+          "step_description": "Madhavananda holds the fire sacrifice for the new initiates.",
+          "source_text_reference": "Please hold the fire sacrifice",
+          "related_concept_ids": [
+            "Concept_FireSacrifice"
+          ],
+          "leads_to_step_id": "LTR_19750725_MADHAVANANDA_001_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LTR_19750725_MADHAVANANDA_001_PC_001_STEP_002",
+          "step_label": "impress the gravity of the vows",
+          "step_description": "He impresses on them that they vow before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas.",
+          "source_text_reference": "impress upon them that they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas",
+          "related_concept_ids": [
+            "Concept_InitiationVows"
+          ],
+          "leads_to_step_id": "LTR_19750725_MADHAVANANDA_001_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LTR_19750725_MADHAVANANDA_001_PC_001_STEP_003",
+          "step_label": "maintain standards",
+          "step_description": "He then ensures the initiates chant 16 rounds and follow the four regulative principles.",
+          "source_text_reference": "Please see that they are chanting 16 rounds and following the four regulative principles.",
+          "related_concept_ids": [
+            "Concept_Chanting16Rounds",
+            "Concept_FourRegulativePrinciples"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Ordered ceremonial/maintenance sequence stated in the letter; scoped to this occasion and recipient, not a universal rite specification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LTR_19750725_MADHAVANANDA_001_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Hold the fire sacrifice for the newly accepted initiates.",
+      "basis_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_FireSacrifice"
+      ],
+      "source_text_reference": "Please hold the fire sacrifice",
+      "application_domains": [
+        "temple_ceremony",
+        "initiation_administration"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit directive to the recipient for this occasion; not a general injunction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19750725_MADHAVANANDA_001_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Impress upon the initiates that they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas.",
+      "basis_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_InitiationVows",
+        "Concept_RadhaKrsna",
+        "Concept_SpiritualMaster",
+        "Concept_AssembledVaisnavas"
+      ],
+      "source_text_reference": "impress upon them that they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas",
+      "application_domains": [
+        "initiation_administration",
+        "devotee_training"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit directive; touches guru-tattva (vows before the Spiritual Master).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19750725_MADHAVANANDA_001_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "practice_instruction",
+      "instruction": "See that these initiates chant 16 rounds and follow the four regulative principles; this supervision is the temple president's responsibility.",
+      "basis_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Chanting16Rounds",
+        "Concept_FourRegulativePrinciples",
+        "Concept_TemplePresidentResponsibility"
+      ],
+      "source_text_reference": "Please see that they are chanting 16 rounds and following the four regulative principles. This is your responsibiity.",
+      "application_domains": [
+        "devotee_training",
+        "temple_management",
+        "spiritual_standards_maintenance"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit supervisory charge addressed to the recipient; scoped to 'them' (this letter's initiates).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LTR_19750725_MADHAVANANDA_001_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750725_MADHAVANANDA_001"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "Paris initiations of July 1975",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Upon Madhavananda's recommendation, Prabhupada accepts three devotees for first initiation and seven for brahmana initiation at the Paris temple, enclosing threads and mantra sheets and directing that the fire sacrifice be held.",
+      "characters_or_persons": [
+        "Madhavananda",
+        "Bhusana dasa",
+        "Visodhana dasa",
+        "Anisa devi dasi",
+        "Indriyadamana dasa",
+        "Mahabala dasa",
+        "Brajisma dasa",
+        "Vrsaktri dasa",
+        "Avyaya dasa Adhikari",
+        "Jyestha devi dasi",
+        "Navalanga devi dasi"
+      ],
+      "places": [
+        "Paris temple",
+        "Los Angeles"
+      ],
+      "time_context": "1975-07-25",
+      "source_text_reference": "Upon your recommendation I am accepting the following as my initiated disciples:",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LTR_19750725_MADHAVANANDA_001_CL_001",
+        "LTR_19750725_MADHAVANANDA_001_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_HarinamaInitiation",
+        "Concept_BrahminicalInitiation"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LTR_19750725_MADHAVANANDA_001_IC_002",
+        "LTR_19750725_MADHAVANANDA_001_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "senior_review_required": true,
+      "confidence_reason": "Event directly described; a historical administrative occasion, not doctrine.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "A specific administrative event at the Paris temple; not generalisable as a doctrinal rite specification.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Sādhana and Practice",
+    "Epistemology",
+    "Leadership and Political Science",
+    "Sociology",
+    "Preaching and Mission Layer",
+    "Theology / Bhagavat-tattva",
+    "Ethics and Character",
+    "Bhakti Science",
+    "Philology and Sanskrit Semantics"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LTR_19750725_MADHAVANANDA_001_SVF_001",
+      "topic": "guru-tattva",
+      "description": "Initiation vows are taken before the Spiritual Master; guru-tattva sensitive content requires senior review.",
+      "source_text_reference": "they are taking vows before Radha Krsna, the Spiritual Master, and the assembled Vaisnavas",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LTR_19750725_MADHAVANANDA_001_SVF_002",
+      "topic": "authority_override_p0d",
+      "description": "Input authority_profile asserted can_define_siddhanta=true / siddhanta_weight=primary_doctrinal. Overridden to can_define_siddhanta=false / primary_personal_contextual because a letter is personal and situational and must never define siddhanta.",
+      "source_text_reference": "N/A (metadata override)",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "recipient_metadata",
+      "layer_or_field": "recipient_location / recipient_address",
+      "description": "Recipient location supplied as None in input; Paris-temple presidency inferred only from the body ('the Paris temple'). Exact address left null.",
+      "impact": "low",
+      "action_required": "confirm recipient location in review"
+    },
+    {
+      "gap_type": "unresolved_reference",
+      "layer_or_field": "prior_correspondence",
+      "description": "Letter acknowledges Madhavananda's letter dated July 25, 1975, which is not supplied. No target letter id fabricated.",
+      "impact": "low",
+      "action_required": "link in cross-letter pass if the referenced letter exists in corpus"
+    },
+    {
+      "gap_type": "enclosure",
+      "layer_or_field": "enclosed_documents",
+      "description": "Sanctified threads and mantra sheets are referenced as enclosed but are not part of the letter text.",
+      "impact": "none",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "Input authority_profile set can_define_siddhanta=true and siddhanta_weight=primary_doctrinal for a letter; per P0D discipline this was forced to false / primary_personal_contextual. A private instruction must never define doctrine.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Initiation vows before the Spiritual Master (guru-tattva) appear; senior review advised on the vows claim, concepts, and instruction.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "PERSONAL_INSTRUCTION_SCOPE",
+      "detail": "All three instructions are addressed to Madhavananda for this specific occasion and set of initiates; none is a general injunction.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "RECIPIENT_METADATA_MISSING",
+      "detail": "recipient_location supplied as None; role (temple_president) inferred from the body, not from input metadata.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "INPUT_TYPO_CORRECTED",
+      "detail": "Source contains the typo 'responsibiity' (for 'responsibility'); preserved verbatim in source_text_reference, not altered. Noted for reviewers.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "REL_024 (initiation LOCATED_AT Paris temple) is inferred from context, not explicitly stated; low confidence.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "ACCEPTS_AS_DISCIPLE, GRANTS_BRAHMANA_INITIATION_TO, TAKEN_BEFORE, RECOMMENDED_FOR_INITIATION, HAS_RESPONSIBILITY_FOR are clear directional verbs used but outside a fixed registry; see emergent_discoveries.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes, analogies, refuted_views empty: the letter quotes no scripture, uses no analogy, and corrects no misconception. question_nodes/answer_nodes/synonym_words empty by letter-type rule (not a gap).",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Authority override applied per P0D discipline; see repair_log."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 20,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 20,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": false,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority override from input profile applied (P0D discipline)."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "NOT_APPLICABLE",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "NOT_APPLICABLE",
+    "lecture_basis_detection_status": "NOT_APPLICABLE",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship vocabulary uses clear but non-registry verbs for the initiation-granting acts; staged for registry review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_letter_link_candidates": [
+    {
+      "link_id": "LTR_19750725_MADHAVANANDA_001_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LTR_19750725_MADHAVANANDA_001_IC_001",
+      "to_letter_id": null,
+      "to_reference_hint": "Madhavananda's letter dated July 25, 1975 (recommending the candidates)",
+      "evidence_span_or_pointer": "I am in due receipt of your letter dated July 25, 1975",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Letter is explicitly a reply; target id unknown (is_reply_to is a boolean, no target supplied).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No new domains/node/chunk types needed; one relationship-vocabulary observation on initiation-granting acts is proposed for registry review.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "GRANTS_INITIATION_TO",
+        "description": "A spiritual master confers initiation (first or brahmana) upon a named candidate.",
+        "direction_rule": "SpiritualMaster/Guru -> initiated candidate",
+        "closest_existing_relationship_type": "PRESCRIBES / APPLIES_TO",
+        "reason_for_addition": "Acceptance into discipleship and brahmana status is a distinctive conferral act not well captured by generic APPLIES_TO/PRESCRIBES; it recurs across the letters corpus and merits a controlled verb.",
+        "example_edges_in_this_letter": [
+          "Person_SrilaPrabhupada GRANTS_INITIATION_TO Person_BhusanaDasa",
+          "Person_SrilaPrabhupada GRANTS_INITIATION_TO Person_IndriyadamanaDasa"
+        ],
+        "source_text_reference": "I am accepting the following as my initiated disciples:",
+        "evidence_span_or_pointer": "Upon your recommendation I am accepting the following as my initiated disciples:",
+        "confidence_score_percent": 70,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LTR_19750725_MADHAVANANDA_001_OBS_001",
+        "observation": "Letters frequently record formal initiation events (name assignments, status conferrals, enclosures of threads/mantra sheets). An 'InitiationEvent' node type with slots for candidates, status granted, recommender, and enclosures would model this more faithfully than a generic management_context story.",
+        "why_not_captured": "Modelled here as a management_context story plus person edges; no dedicated initiation-event node type exists.",
+        "suggested_handling": "new_node_type",
+        "source_text_reference": "Their sanctified threads and mantra sheets are enclosed.",
+        "evidence_span_or_pointer": "I am accepting the following as twice-born initiated brahmanas:",
+        "confidence_score_percent": 65,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LTR_19750725_MADHAVANANDA_001",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept/Person/Place canonical IDs intentionally use registry-style stable IDs (not letter-prefixed) per global concept registry rule P0.5; all letter-local objects (IC/CL/REL/EV/INS/PC/ST/CIT/XL/SVF) carry the letter_id prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LTR_19750725_MADHAVANANDA_001_REL_024 (inferred locale edge)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "input profile claimed letter can_define_siddhanta=true / primary_doctrinal"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Treat all letter claims as primary_personal_contextual support only; require P0A/P0B corroboration before any doctrinal conclusion (e.g. on initiation vows).",
+    "notes": "Override logged in repair_log; guru-tattva content (vows before the Spiritual Master) also flagged for senior review."
+  },
+  "repair_log": [
+    {
+      "issue_type": "risky_phrase",
+      "original_value": "{can_define_siddhanta: true, siddhanta_weight: primary_doctrinal} (from input authority_profile)",
+      "corrected_value": "{can_define_siddhanta: false, siddhanta_weight: primary_personal_contextual}",
+      "reason": "A letter is personal and situational; per the Letters P0D discipline it may support but never define siddhanta. Input authority_profile over-asserted doctrinal weight and was overridden.",
+      "review_required": true
+    },
+    {
+      "repair_type": "AUTHORITY_RESTORED_FROM_MANIFEST",
+      "detail": "166 authority field(s) on LTR_19750725_MADHAVANANDA_001 were replaced with the manifest's authority_profile (P0D). Observed values: {\"semantic_chunks.siddhanta_weight\": [\"primary_personal_contextual\"], \"semantic_chunks.can_define_siddhanta\": [\"False\"], \"claim_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"claim_nodes.can_define_siddhanta\": [\"False\"], \"concept_nodes.siddhanta_weight\": [\"contextual_only\", \"primary_personal_contextual\"], \"concept_nodes.can_define_siddhanta\": [\"False\"], \"relationship_records.siddhanta_weight\": [\"primary_personal_contextual\"], \"relationship_records.can_define_siddhanta\": [\"False\"], \"stories_or_events.siddhanta_weight\": [\"contextual_only\"], \"stories_or_events.can_define_siddhanta\": [\"False\"], \"instructions.siddhanta_weight\": [\"primary_personal_contextual\"], \"process_chains.siddhanta_weight\": [\"primary_personal_contextual\"]}",
+      "repaired_by": "extract_prose_letters_session.enforce_authority",
+      "repaired_at": "2026-11-30T12:46:40"
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm recipient location (null in input).",
+      "Senior review of guru-tattva vows content and the authority override."
+    ],
+    "minor_improvements": [
+      "Register the initiation-granting relationship verbs.",
+      "Verify spiritual names' spellings against official initiation records."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}

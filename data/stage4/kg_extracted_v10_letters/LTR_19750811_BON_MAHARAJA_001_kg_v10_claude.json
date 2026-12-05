@@ -1,0 +1,2703 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LTR_19750811_BON_MAHARAJA_001",
+    "source_type": "letter",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Letters_Complete_Prompt_v1_0",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "whole_letter_is_the_unit": true,
+      "target_letter_id": "LTR_19750811_BON_MAHARAJA_001",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "whole_letter_is_the_unit_no_external_context_used"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD",
+    "extraction_corpus": "letters",
+    "source_manifest": "letter_extraction_ready_manifest",
+    "unit_id": "LTR_19750811_BON_MAHARAJA_001",
+    "extracted_at": "2026-12-01T00:14:16"
+  },
+  "source_record": {
+    "source_id": "LTR_19750811_BON_MAHARAJA_001",
+    "letter_id": "LTR_19750811_BON_MAHARAJA_001",
+    "title": "Letter to Bon Maharaja, 11 August 1975",
+    "extraction_unit_type": "letter",
+    "recipient_name": "Bon Maharaja",
+    "recipient_role_as_stated_in_letter": "sannyasi",
+    "recipient_address": null,
+    "date_written": "1975-08-11",
+    "place_written": "Indre",
+    "salutation": "My Dear Sripada Bon Maharaja:",
+    "closing_signature": "Affectionately yours, A.C. Bhaktivedanta Swami",
+    "has_postscript": false,
+    "is_reply_to_previous_correspondence": true,
+    "letter_purpose_type": "mixed",
+    "letter_purpose_confidence_score_percent": 88,
+    "topics_addressed": [
+      "French farm community at Lucay-le-Male",
+      "self-sufficient farm community program in Europe and America",
+      "proposal for Gurukula land on Bon Maharaja's college property in Vrindaban",
+      "decision to travel to India immediately to start the Gurukula",
+      "travel itinerary (London, Bombay, Vrindaban)",
+      "Bombay temple and residential construction",
+      "invitation to visit ISKCON temples"
+    ],
+    "sequence_in_source_file": null,
+    "multiple_letters_in_input_detected": false,
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "section_type": "letter_body",
+    "language": "en",
+    "edition_or_collection": null,
+    "source_path_or_reference": "LTR_19750811_BON_MAHARAJA_001",
+    "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975, Indre",
+    "raw_text_ref": "LTR_19750811_BON_MAHARAJA_001_body",
+    "verification_status": "needs_review",
+    "authority_code": "P0D",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_personal_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "requires_source_backing": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "letter",
+    "letter_id": "LTR_19750811_BON_MAHARAJA_001",
+    "recipient_name": "Bon Maharaja",
+    "date_iso": "1975-08-11",
+    "place_written": "Indre",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "sequence_index": null,
+    "boundary_type": "whole_letter",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "letter_text": null,
+    "verse_refs": [],
+    "letter_discussed_refs": [],
+    "letter_basis_type": "general_teaching",
+    "letter_occasion_role": "none",
+    "letter_basis_refs": [],
+    "basis_ref_confidence_score_percent": 0,
+    "speaker_turns": [],
+    "letter_text_ref": "LTR_19750811_BON_MAHARAJA_001_body",
+    "paragraphs": [
+      {
+        "paragraph_id": "LTR_19750811_BON_MAHARAJA_001_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Salutation and main body (farm community, Gurukula proposal, travel itinerary, Bombay construction, invitation).",
+        "source_text_reference": "My Dear Sripada Bon Maharaja: Please accept my humble dandabats at your lotus feet.",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LTR_19750811_BON_MAHARAJA_001_LETTER",
+      "node_type": "Other",
+      "label": "Letter to Bon Maharaja, 11 August 1975",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "My Dear Sripada Bon Maharaja:",
+      "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975, Indre",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Letter identity and metadata clearly supplied in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19750811_BON_MAHARAJA_001_SALUTATION",
+      "node_type": "Other",
+      "label": "Salutation",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_node_id": "LTR_19750811_BON_MAHARAJA_001_LETTER",
+      "source_text_reference": "My Dear Sripada Bon Maharaja: Please accept my humble dandabats at your lotus feet.",
+      "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975 — salutation",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim salutation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19750811_BON_MAHARAJA_001_BODY",
+      "node_type": "Other",
+      "label": "Body",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_node_id": "LTR_19750811_BON_MAHARAJA_001_LETTER",
+      "source_text_reference": "At the present moment I am staying in our French castle in the village of Lucay-le-Male.",
+      "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975 — body",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Body text present verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "source_structure_node_id": "LTR_19750811_BON_MAHARAJA_001_CLOSING",
+      "node_type": "Other",
+      "label": "ClosingSignature",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_node_id": "LTR_19750811_BON_MAHARAJA_001_LETTER",
+      "source_text_reference": "Affectionately yours, A.C. Bhaktivedanta Swami",
+      "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975 — closing",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim closing.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LTR_19750811_BON_MAHARAJA_001_IC_001",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We have purchased recently 250 acres of land with a big palace.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_ref": "LTR_19750811_BON_MAHARAJA_001_BODY",
+      "parent_paragraph_id": "LTR_19750811_BON_MAHARAJA_001_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "At the present moment I am staying in our French castle in the village of Lucay-le-Male. We have purchased recently 250 acres of land with a big palace. Some photos are enclosed herewith.",
+      "source_text_reference": "We have purchased recently 250 acres of land with a big palace.",
+      "summary": "Prabhupada reports he is staying at the newly purchased French castle/farm (250 acres) at Lucay-le-Male, with photos enclosed.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; purely factual/managerial report.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750811_BON_MAHARAJA_001_IC_002",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I am now organizing in Europe and America many farm lands so that my devotees can live there peacefully, grow their own foodstuffs, produce cloth, and save time for chanting Hare Krishna.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_ref": "LTR_19750811_BON_MAHARAJA_001_BODY",
+      "parent_paragraph_id": "LTR_19750811_BON_MAHARAJA_001_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "I am now organizing in Europe and America many farm lands so that my devotees can live there peacefully, grow their own foodstuffs, produce cloth, and save time for chanting Hare Krishna. This scheme has been successful in New Vrindaban, West Virginia; New Orleans; and Pennsylvania. So the same attempt is being made here in France.",
+      "source_text_reference": "I am now organizing in Europe and America many farm lands so that my devotees can live there peacefully, grow their own foodstuffs, produce cloth, and save time for chanting Hare Krishna.",
+      "summary": "Prabhupada describes the farm-community program: self-sufficient land where devotees grow food, produce cloth, and save time for chanting; successful in New Vrindaban, New Orleans and Pennsylvania, now being attempted in France.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics",
+        "Sociology",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_CL_001",
+        "LTR_19750811_BON_MAHARAJA_001_CL_002"
+      ],
+      "relationship_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_REL_001",
+        "LTR_19750811_BON_MAHARAJA_001_REL_002",
+        "LTR_19750811_BON_MAHARAJA_001_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_ST_001"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Program purpose and locations stated directly; preaching-strategy, not doctrine.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750811_BON_MAHARAJA_001_IC_003",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They are growing vegetables, fruits, and flowers, and keeping cows with great enthusiasm. They are chanting Hare Krishna also village to village in buses, so the propaganda work is going on nicely.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_ref": "LTR_19750811_BON_MAHARAJA_001_BODY",
+      "parent_paragraph_id": "LTR_19750811_BON_MAHARAJA_001_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "This place is a little interior from Paris about 180 miles, and there are about 100 devotees already. They are growing vegetables, fruits, and flowers, and keeping cows with great enthusiasm. They are chanting Hare Krishna also village to village in buses, so the propaganda work is going on nicely.",
+      "source_text_reference": "They are growing vegetables, fruits, and flowers, and keeping cows with great enthusiasm.",
+      "summary": "At the French farm (about 180 miles from Paris) around 100 devotees grow produce and keep cows, and perform village-to-village Hare Krishna chanting from buses as preaching.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_CL_003"
+      ],
+      "relationship_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_REL_003",
+        "LTR_19750811_BON_MAHARAJA_001_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_ST_001"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated factual report of French farm activity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750811_BON_MAHARAJA_001_IC_004",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Now Bon Maharaja is prepared to make a proposition regarding allowing the construction of the Gurukula on two acres in his college property. He has assured us that the land will be registered in the Society's name.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_ref": "LTR_19750811_BON_MAHARAJA_001_BODY",
+      "parent_paragraph_id": "LTR_19750811_BON_MAHARAJA_001_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "I have received recently one letter from Dhananjaya in which amongst other things he gives me the following information: \"Now Bon Maharaja is prepared to make a proposition regarding allowing the construction of the Gurukula on two acres in his college property. He has assured us that the land will be registered in the Society's name.\"",
+      "source_text_reference": "I have received recently one letter from Dhananjaya in which amongst other things he gives me the following information:",
+      "summary": "Prabhupada relays Dhananjaya's reported words about Bon Maharaja's proposition to allow Gurukula construction on two acres of his college property, registered in the Society's name. This is reported context, not Prabhupada's own doctrinal claim.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted third-party (Dhananjaya) report; recorded as context only, not as a Prabhupada assertion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750811_BON_MAHARAJA_001_IC_005",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I am very much anxious to start this Gurukula scheme immediately, and as you have kindly agreed to give us the vacant land for our Gurukula, I am starting for India immediately by cancelling other programs.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_ref": "LTR_19750811_BON_MAHARAJA_001_BODY",
+      "parent_paragraph_id": "LTR_19750811_BON_MAHARAJA_001_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "I have received your letter dated July 15, 1975, and I have replied from Los Angeles. I am very much anxious to start this Gurukula scheme immediately, and as you have kindly agreed to give us the vacant land for our Gurukula, I am starting for India immediately by cancelling other programs.",
+      "source_text_reference": "I am very much anxious to start this Gurukula scheme immediately, and as you have kindly agreed to give us the vacant land for our Gurukula, I am starting for India immediately by cancelling other programs.",
+      "summary": "Prabhupada, acknowledging Bon Maharaja's agreement to give vacant land, decides to start for India immediately, cancelling other programs, to begin the Gurukula scheme.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_CL_004"
+      ],
+      "relationship_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_REL_006"
+      ],
+      "process_chain_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_PC_001"
+      ],
+      "instruction_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated decision with conditional reference to agreed land.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750811_BON_MAHARAJA_001_IC_006",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "From here I shall go to London for one or two days, and from there I shall take one Quantas plane which goes directly to Bombay in eight hours.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_ref": "LTR_19750811_BON_MAHARAJA_001_BODY",
+      "parent_paragraph_id": "LTR_19750811_BON_MAHARAJA_001_P001",
+      "chunk_sequence_number": 6,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "From here I shall go to London for one or two days, and from there I shall take one Quantas plane which goes directly to Bombay in eight hours. Then I shall see Bombay affairs ... After inspecting for a few days how things are going on there, I shall go back to Vrindaban via New Delhi, and if you kindly give us the land I shall begin the constructing of the Gurukula building immediately.",
+      "source_text_reference": "From here I shall go to London for one or two days, and from there I shall take one Quantas plane which goes directly to Bombay in eight hours.",
+      "summary": "Prabhupada's travel itinerary: London (1-2 days) to Bombay (Qantas, 8 hours), inspect Bombay affairs, then Vrindaban via New Delhi, and — conditional on receiving the land — begin constructing the Gurukula building immediately.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_REL_007"
+      ],
+      "process_chain_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_PC_001"
+      ],
+      "instruction_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Itinerary and conditional instruction stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750811_BON_MAHARAJA_001_IC_007",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Then I shall see Bombay affairs where we are constructing a very big temple and residential quarters. There are six houses of two stories already on a spacious land of 20,000 sq. yards.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_ref": "LTR_19750811_BON_MAHARAJA_001_BODY",
+      "parent_paragraph_id": "LTR_19750811_BON_MAHARAJA_001_P001",
+      "chunk_sequence_number": 7,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Then I shall see Bombay affairs where we are constructing a very big temple and residential quarters. There are six houses of two stories already on a spacious land of 20,000 sq. yards. We have already constructed one floor more on each house to accommodate our devotees, and still we are constructing another two towers for receiving guests, as well as a very big temple in that land.",
+      "source_text_reference": "There are six houses of two stories already on a spacious land of 20,000 sq. yards.",
+      "summary": "Report on the Bombay project: a large temple and residential quarters under construction — six two-story houses on 20,000 sq. yards, a floor added to each, two more towers for guests and a very big temple being built.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_CL_005"
+      ],
+      "relationship_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_ST_002"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated managerial/construction report.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19750811_BON_MAHARAJA_001_IC_008",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Next time if you kindly come either to Europe or America please visit all our temples, especially I will request you to visit our temples in Los Angeles, Detroit, London, and Paris (Lucay-le-Male.)",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "parent_ref": "LTR_19750811_BON_MAHARAJA_001_BODY",
+      "parent_paragraph_id": "LTR_19750811_BON_MAHARAJA_001_P001",
+      "chunk_sequence_number": 8,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "I am coming here via Toronto and Montreal, and it was a great pleasure for me to know that you saw our temples there. Next time if you kindly come either to Europe or America please visit all our temples, especially I will request you to visit our temples in Los Angeles, Detroit, London, and Paris (Lucay-le-Male.)",
+      "source_text_reference": "Next time if you kindly come either to Europe or America please visit all our temples, especially I will request you to visit our temples in Los Angeles, Detroit, London, and Paris (Lucay-le-Male.)",
+      "summary": "Prabhupada notes Bon Maharaja saw the Toronto and Montreal temples, and warmly invites him to visit the ISKCON temples in Los Angeles, Detroit, London and Paris next time he comes to Europe or America.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_REL_009",
+        "LTR_19750811_BON_MAHARAJA_001_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Personal invitation stated verbatim; scoped to the recipient.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LTR_19750811_BON_MAHARAJA_001_ST_dandabats",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "daṇḍavat",
+      "legacy_transliteration": "dandabats",
+      "base_form": "daṇḍavat",
+      "english_gloss": "obeisances offered flat like a rod; respectful prostrated obeisances",
+      "grammar_note": "Written 'dandabats' in the letter; preserved as given.",
+      "source_text_reference": "Please accept my humble dandabats at your lotus feet.",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term present as written; gloss is standard but letter supplies no definition.",
+      "senior_review_required": true,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19750811_BON_MAHARAJA_001_ST_gurukula",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gurukula",
+      "legacy_transliteration": "Gurukula",
+      "base_form": "gurukula",
+      "english_gloss": "traditional school where students live and study under a guru; here the proposed devotee school",
+      "grammar_note": null,
+      "source_text_reference": "I am very much anxious to start this Gurukula scheme immediately",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Gurukula"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term used as the central subject but not defined in the letter.",
+      "senior_review_required": true,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19750811_BON_MAHARAJA_001_ST_harekrishna",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "Hare Kṛṣṇa",
+      "legacy_transliteration": "Hare Krishna",
+      "base_form": "Hare Kṛṣṇa",
+      "english_gloss": "the Hare Kṛṣṇa mahā-mantra / its chanting",
+      "grammar_note": null,
+      "source_text_reference": "save time for chanting Hare Krishna",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ChantingHareKrishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used directly; standard reference.",
+      "senior_review_required": true,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19750811_BON_MAHARAJA_001_ST_vrindaban",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Vṛndāvana",
+      "legacy_transliteration": "Vrindaban",
+      "base_form": "Vṛndāvana",
+      "english_gloss": "the holy place Vṛndāvana, India (location of the proposed Gurukula); also referenced as New Vrindaban, West Virginia",
+      "grammar_note": "Spelled 'Vrindaban' / 'New Vrindaban' in the letter; preserved as given.",
+      "source_text_reference": "I shall go back to Vrindaban via New Delhi",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Place name present verbatim.",
+      "senior_review_required": true,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Concept_PrabhupadaFarmCommunity",
+      "label": "Self-sufficient devotee farm community",
+      "type": "domain_concept",
+      "aliases": [
+        "farm land program",
+        "farm community",
+        "simple living for chanting"
+      ],
+      "sanskrit_labels": [],
+      "description": "Program of organizing farm lands where devotees live peacefully, grow their own foodstuffs, produce cloth, keep cows, and save time for chanting Hare Krishna.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_002"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_002",
+        "LTR_19750811_BON_MAHARAJA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FarmCommunity",
+        "Concept_SimpleLivingHighThinking",
+        "Concept_VarnasramaFarmProject"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly described; merge target in global registry uncertain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Concept_ChantingHareKrishna",
+      "label": "Chanting Hare Krishna",
+      "type": "practice",
+      "aliases": [
+        "chanting",
+        "Hare Krishna mantra"
+      ],
+      "sanskrit_labels": [
+        "Hare Kṛṣṇa"
+      ],
+      "description": "The chanting of the Hare Krishna mantra, for which the farm community is designed to save devotees' time.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_002",
+        "LTR_19750811_BON_MAHARAJA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19750811_BON_MAHARAJA_001_ST_harekrishna"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMantra",
+        "Concept_Kirtana",
+        "Concept_Japa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced practice; registry merge uncertain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Concept_Gurukula",
+      "label": "Gurukula (devotee school)",
+      "type": "modern_concept",
+      "aliases": [
+        "Gurukula scheme",
+        "Gurukula building"
+      ],
+      "sanskrit_labels": [
+        "gurukula"
+      ],
+      "description": "The proposed devotee school to be constructed on two acres of Bon Maharaja's college property in Vrindaban, land to be registered in the Society's name.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_004",
+        "LTR_19750811_BON_MAHARAJA_001_IC_005",
+        "LTR_19750811_BON_MAHARAJA_001_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19750811_BON_MAHARAJA_001_ST_gurukula"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_INS_001",
+        "LTR_19750811_BON_MAHARAJA_001_INS_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gurukula",
+        "Concept_DevoteeEducation"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central subject of the letter; particular Vrindaban Gurukula instance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Concept_CowProtection",
+      "label": "Cow protection / keeping cows",
+      "type": "domain_concept",
+      "aliases": [
+        "keeping cows"
+      ],
+      "sanskrit_labels": [],
+      "description": "Keeping cows as part of the self-sufficient farm community activity.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CowProtection",
+        "Concept_GoSamrakshana"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Mentioned as farm activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Concept_SankirtanaPreaching",
+      "label": "Village-to-village sankirtana preaching",
+      "type": "practice",
+      "aliases": [
+        "propaganda work",
+        "chanting village to village in buses"
+      ],
+      "sanskrit_labels": [],
+      "description": "Preaching by chanting Hare Krishna village to village in buses, described as the propaganda work going on nicely from the French farm.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sankirtana",
+        "Concept_BusPreaching",
+        "Concept_Harinama"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly described preaching activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Concept_ISKCONTempleConstruction",
+      "label": "Bombay temple and residential construction project",
+      "type": "modern_concept",
+      "aliases": [
+        "Bombay temple",
+        "Bombay affairs"
+      ],
+      "sanskrit_labels": [],
+      "description": "The large temple and residential quarters being constructed in Bombay on 20,000 sq. yards — six two-story houses with added floors, two guest towers, and a big temple.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BombayTemple",
+        "Concept_HareKrishnaLand",
+        "Concept_ISKCONTemple"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly described project.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Person_BonMaharaja",
+      "label": "Bon Maharaja",
+      "type": "person",
+      "aliases": [
+        "Sripada Bon Maharaja"
+      ],
+      "sanskrit_labels": [],
+      "description": "The recipient; addressed with dandabats as a respected senior Vaishnava (Maharaja/sannyasi) who holds a college property in Vrindaban and has agreed to allow Gurukula construction on two acres, registered in the Society's name.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_004",
+        "LTR_19750811_BON_MAHARAJA_001_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_INS_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_BhaktiHridayaBonMaharaja"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Recipient identity from letter; role (sannyasi/senior godbrother) inferred from honorifics only.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Person_Dhananjaya",
+      "label": "Dhananjaya",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A devotee whose letter conveyed to Prabhupada the information about Bon Maharaja's proposition for the Gurukula land.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Dhananjaya"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in the letter as the informant.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Person_ABhaktivedantaSwami",
+      "label": "A.C. Bhaktivedanta Swami Prabhupada",
+      "type": "person",
+      "aliases": [
+        "Prabhupada",
+        "A.C. Bhaktivedanta Swami"
+      ],
+      "sanskrit_labels": [],
+      "description": "The author of the letter.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_CLOSING"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_INS_001",
+        "LTR_19750811_BON_MAHARAJA_001_INS_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_SrilaPrabhupada"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Author attribution explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Place_LucayLeMale",
+      "label": "Lucay-le-Male (French farm/castle)",
+      "type": "place",
+      "aliases": [
+        "French castle",
+        "Paris (Lucay-le-Male)"
+      ],
+      "sanskrit_labels": [],
+      "description": "Village near Indre, about 180 miles from Paris, where ISKCON purchased 250 acres and a palace for the French farm community; place of writing.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_LucayLeMale",
+        "Place_NewMayapurFrance"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Place_Vrindaban",
+      "label": "Vrindaban (India)",
+      "type": "place",
+      "aliases": [
+        "Vrindaban"
+      ],
+      "sanskrit_labels": [
+        "Vṛndāvana"
+      ],
+      "description": "Holy place in India, location of Bon Maharaja's college property and the proposed Gurukula; Prabhupada plans to go there via New Delhi.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19750811_BON_MAHARAJA_001_ST_vrindaban"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_INS_001"
+      ],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Vrindavana"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named verbatim as Gurukula location.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Place_Bombay",
+      "label": "Bombay (India)",
+      "type": "place",
+      "aliases": [
+        "Bombay"
+      ],
+      "sanskrit_labels": [],
+      "description": "City in India where ISKCON is constructing a large temple and residential quarters on 20,000 sq. yards.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Bombay",
+        "Place_Mumbai"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "LTR_19750811_BON_MAHARAJA_001_Place_NewVrindaban",
+      "label": "New Vrindaban, West Virginia",
+      "type": "place",
+      "aliases": [
+        "New Vrindaban"
+      ],
+      "sanskrit_labels": [],
+      "description": "Farm community in West Virginia cited as a successful example of the self-sufficient farm scheme (with New Orleans and Pennsylvania).",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_NewVrindaban"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named verbatim as a successful example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LTR_19750811_BON_MAHARAJA_001_CL_001",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I am now organizing in Europe and America many farm lands so that my devotees can live there peacefully, grow their own foodstuffs, produce cloth, and save time for chanting Hare Krishna.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "claim_text": "Prabhupada is organizing many farm lands in Europe and America so that his devotees can live peacefully, grow their own foodstuffs, produce cloth, and save time for chanting Hare Krishna.",
+      "claim_type": "practical",
+      "source_text_reference": "I am now organizing in Europe and America many farm lands so that my devotees can live there peacefully, grow their own foodstuffs, produce cloth, and save time for chanting Hare Krishna.",
+      "basis_chunk_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_002"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated purpose of the farm program.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19750811_BON_MAHARAJA_001_CL_002",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This scheme has been successful in New Vrindaban, West Virginia; New Orleans; and Pennsylvania.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "claim_text": "The self-sufficient farm scheme has been successful in New Vrindaban (West Virginia), New Orleans, and Pennsylvania.",
+      "claim_type": "historical",
+      "source_text_reference": "This scheme has been successful in New Vrindaban, West Virginia; New Orleans; and Pennsylvania.",
+      "basis_chunk_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_002"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated factual report.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19750811_BON_MAHARAJA_001_CL_003",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "there are about 100 devotees already. They are growing vegetables, fruits, and flowers, and keeping cows with great enthusiasm.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "claim_text": "At the French farm (about 180 miles from Paris) there are already about 100 devotees growing vegetables, fruits and flowers, keeping cows, and chanting Hare Krishna village to village in buses.",
+      "claim_type": "historical",
+      "source_text_reference": "They are growing vegetables, fruits, and flowers, and keeping cows with great enthusiasm.",
+      "basis_chunk_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_003"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated factual report of the French farm.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19750811_BON_MAHARAJA_001_CL_004",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I am very much anxious to start this Gurukula scheme immediately ... I am starting for India immediately by cancelling other programs.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "claim_text": "Prabhupada, acknowledging Bon Maharaja's agreement to give the vacant land, is anxious to start the Gurukula scheme immediately and is starting for India immediately, cancelling other programs.",
+      "claim_type": "practical",
+      "source_text_reference": "I am very much anxious to start this Gurukula scheme immediately, and as you have kindly agreed to give us the vacant land for our Gurukula, I am starting for India immediately by cancelling other programs.",
+      "basis_chunk_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_005"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated decision; scoped to this situation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19750811_BON_MAHARAJA_001_CL_005",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then I shall see Bombay affairs where we are constructing a very big temple and residential quarters.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "claim_text": "In Bombay a very big temple and residential quarters are being constructed on 20,000 sq. yards — six two-story houses (with an added floor each), two more guest towers, and a very big temple.",
+      "claim_type": "historical",
+      "source_text_reference": "Then I shall see Bombay affairs where we are constructing a very big temple and residential quarters.",
+      "basis_chunk_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_007"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated construction report.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_PrabhupadaFarmCommunity",
+      "source_node_type": "concept",
+      "relationship_type": "ENABLES",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_ChantingHareKrishna",
+      "target_node_type": "concept",
+      "source_text_reference": "grow their own foodstuffs, produce cloth, and save time for chanting Hare Krishna",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Letter states the farm saves time for chanting.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to Prabhupada's farm program as described, not a universal doctrine.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_PrabhupadaFarmCommunity",
+      "source_node_type": "concept",
+      "relationship_type": "INCLUDES",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_CowProtection",
+      "target_node_type": "concept",
+      "source_text_reference": "keeping cows with great enthusiasm",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Cow keeping listed as a farm activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_SankirtanaPreaching",
+      "source_node_type": "concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_PrabhupadaFarmCommunity",
+      "target_node_type": "concept",
+      "source_text_reference": "They are chanting Hare Krishna also village to village in buses, so the propaganda work is going on nicely.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Bus preaching described as an activity of the farm devotees.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_PrabhupadaFarmCommunity",
+      "source_node_type": "concept",
+      "relationship_type": "LOCATED_AT",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Place_LucayLeMale",
+      "target_node_type": "place",
+      "source_text_reference": "So the same attempt is being made here in France.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "French farm located at Lucay-le-Male per the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_PrabhupadaFarmCommunity",
+      "source_node_type": "concept",
+      "relationship_type": "EXEMPLIFIED_BY",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Place_NewVrindaban",
+      "target_node_type": "place",
+      "source_text_reference": "This scheme has been successful in New Vrindaban, West Virginia; New Orleans; and Pennsylvania.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "New Vrindaban cited as a successful instance of the scheme.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "New Orleans and Pennsylvania also cited; not minted as separate place nodes.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_INS_001",
+      "source_node_type": "instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_Gurukula",
+      "target_node_type": "concept",
+      "source_text_reference": "I am very much anxious to start this Gurukula scheme immediately ... I am starting for India immediately by cancelling other programs.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Decision applies to the Vrindaban Gurukula project.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_INS_002",
+      "source_node_type": "instruction",
+      "relationship_type": "CONDITIONAL_ON",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_Gurukula",
+      "target_node_type": "concept",
+      "source_text_reference": "if you kindly give us the land I shall begin the constructing of the Gurukula building immediately",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Construction explicitly conditioned on Bon Maharaja giving the land.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Conditionality ('if you kindly give us the land') preserved.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_Concept_ISKCONTempleConstruction",
+      "source_node_type": "concept",
+      "relationship_type": "LOCATED_AT",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Place_Bombay",
+      "target_node_type": "place",
+      "source_text_reference": "Then I shall see Bombay affairs where we are constructing a very big temple and residential quarters.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Temple project located in Bombay per letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_Person_ABhaktivedantaSwami",
+      "source_node_type": "person",
+      "relationship_type": "INVITES",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Person_BonMaharaja",
+      "target_node_type": "person",
+      "source_text_reference": "Next time if you kindly come either to Europe or America please visit all our temples",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Invitation stated directly to the recipient.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_Person_Dhananjaya",
+      "source_node_type": "person",
+      "relationship_type": "REPORTS_TO",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Person_ABhaktivedantaSwami",
+      "target_node_type": "person",
+      "source_text_reference": "I have received recently one letter from Dhananjaya in which amongst other things he gives me the following information:",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Letter states Dhananjaya conveyed information; the conveyed content is context, not Prabhupada's claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Dhananjaya's quoted words recorded as context only.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19750811_BON_MAHARAJA_001_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "source_node_id": "LTR_19750811_BON_MAHARAJA_001_INS_003",
+      "source_node_type": "instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "LTR_19750811_BON_MAHARAJA_001_Person_BonMaharaja",
+      "target_node_type": "person",
+      "source_text_reference": "I will request you to visit our temples in Los Angeles, Detroit, London, and Paris (Lucay-le-Male.)",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Personal invitation scoped to Bon Maharaja.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LTR_19750811_BON_MAHARAJA_001_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "I am now organizing in Europe and America many farm lands so that my devotees can live there peacefully, grow their own foodstuffs, produce cloth, and save time for chanting Hare Krishna.",
+      "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975 — body",
+      "raw_text_pointer": "LTR_19750811_BON_MAHARAJA_001_body",
+      "short_evidence_phrase": "save time for chanting Hare Krishna",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19750811_BON_MAHARAJA_001_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "as you have kindly agreed to give us the vacant land for our Gurukula, I am starting for India immediately by cancelling other programs.",
+      "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975 — body",
+      "raw_text_pointer": "LTR_19750811_BON_MAHARAJA_001_body",
+      "short_evidence_phrase": "starting for India immediately by cancelling other programs",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19750811_BON_MAHARAJA_001_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "They are growing vegetables, fruits, and flowers, and keeping cows with great enthusiasm. They are chanting Hare Krishna also village to village in buses, so the propaganda work is going on nicely.",
+      "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975 — body",
+      "raw_text_pointer": "LTR_19750811_BON_MAHARAJA_001_body",
+      "short_evidence_phrase": "keeping cows ... chanting Hare Krishna village to village in buses",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19750811_BON_MAHARAJA_001_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "There are six houses of two stories already on a spacious land of 20,000 sq. yards.",
+      "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975 — body",
+      "raw_text_pointer": "LTR_19750811_BON_MAHARAJA_001_body",
+      "short_evidence_phrase": "six houses of two stories ... 20,000 sq. yards",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19750811_BON_MAHARAJA_001_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "This scheme has been successful in New Vrindaban, West Virginia; New Orleans; and Pennsylvania.",
+      "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975 — body",
+      "raw_text_pointer": "LTR_19750811_BON_MAHARAJA_001_body",
+      "short_evidence_phrase": "successful in New Vrindaban ... New Orleans ... Pennsylvania",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19750811_BON_MAHARAJA_001_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Next time if you kindly come either to Europe or America please visit all our temples, especially I will request you to visit our temples in Los Angeles, Detroit, London, and Paris (Lucay-le-Male.)",
+      "canonical_source_reference": "Letter to Bon Maharaja, 11 August 1975 — body",
+      "raw_text_pointer": "LTR_19750811_BON_MAHARAJA_001_body",
+      "short_evidence_phrase": "please visit all our temples",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LTR_19750811_BON_MAHARAJA_001_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "process_chain_scope": "source_unit",
+      "title": "Travel itinerary to begin the Gurukula",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "From here I shall go to London for one or two days, and from there I shall take one Quantas plane which goes directly to Bombay in eight hours.",
+      "central_claim_id": "LTR_19750811_BON_MAHARAJA_001_CL_004",
+      "related_concept_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_Concept_Gurukula",
+        "LTR_19750811_BON_MAHARAJA_001_Place_Bombay",
+        "LTR_19750811_BON_MAHARAJA_001_Place_Vrindaban"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LTR_19750811_BON_MAHARAJA_001_PC_001_STEP_001",
+          "step_label": "London (1-2 days)",
+          "step_description": "From France go to London for one or two days.",
+          "source_text_reference": "From here I shall go to London for one or two days",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LTR_19750811_BON_MAHARAJA_001_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LTR_19750811_BON_MAHARAJA_001_PC_001_STEP_002",
+          "step_label": "Bombay (Qantas, 8 hours)",
+          "step_description": "Take a Qantas plane direct to Bombay (eight hours) and inspect Bombay affairs for a few days.",
+          "source_text_reference": "from there I shall take one Quantas plane which goes directly to Bombay in eight hours",
+          "related_concept_ids": [
+            "LTR_19750811_BON_MAHARAJA_001_Place_Bombay"
+          ],
+          "leads_to_step_id": "LTR_19750811_BON_MAHARAJA_001_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LTR_19750811_BON_MAHARAJA_001_PC_001_STEP_003",
+          "step_label": "Vrindaban via New Delhi",
+          "step_description": "After inspecting Bombay, go back to Vrindaban via New Delhi.",
+          "source_text_reference": "I shall go back to Vrindaban via New Delhi",
+          "related_concept_ids": [
+            "LTR_19750811_BON_MAHARAJA_001_Place_Vrindaban"
+          ],
+          "leads_to_step_id": "LTR_19750811_BON_MAHARAJA_001_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LTR_19750811_BON_MAHARAJA_001_PC_001_STEP_004",
+          "step_label": "Begin Gurukula construction (conditional)",
+          "step_description": "If Bon Maharaja kindly gives the land, begin constructing the Gurukula building immediately.",
+          "source_text_reference": "if you kindly give us the land I shall begin the constructing of the Gurukula building immediately",
+          "related_concept_ids": [
+            "LTR_19750811_BON_MAHARAJA_001_Concept_Gurukula"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence stated explicitly; final step conditional on land.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LTR_19750811_BON_MAHARAJA_001_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "managerial",
+      "instruction": "Start for India immediately, cancelling other programs, in order to begin the Gurukula scheme at Vrindaban without delay.",
+      "applies_to_person": "A.C. Bhaktivedanta Swami Prabhupada (his own decision/plan)",
+      "applies_to_situation": "Immediate establishment of the Gurukula at Vrindaban following Bon Maharaja's agreement to provide land (August 1975).",
+      "basis_claim_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_CL_004"
+      ],
+      "related_concept_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_Concept_Gurukula",
+        "LTR_19750811_BON_MAHARAJA_001_Place_Vrindaban"
+      ],
+      "source_text_reference": "I am starting for India immediately by cancelling other programs.",
+      "application_domains": [
+        "organizational_management",
+        "educational_project"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Decision stated verbatim; scoped to this situation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19750811_BON_MAHARAJA_001_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "organisational",
+      "instruction": "Begin constructing the Gurukula building immediately at Vrindaban — but only if Bon Maharaja kindly gives the land.",
+      "applies_to_person": "A.C. Bhaktivedanta Swami Prabhupada (his own plan), contingent on Bon Maharaja",
+      "applies_to_situation": "Construction of the Gurukula on two acres of Bon Maharaja's college property, conditional on the land being given/registered in the Society's name.",
+      "basis_claim_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_CL_004"
+      ],
+      "related_concept_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_Concept_Gurukula"
+      ],
+      "source_text_reference": "if you kindly give us the land I shall begin the constructing of the Gurukula building immediately",
+      "application_domains": [
+        "organizational_management",
+        "educational_project"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly conditional ('if you kindly give us the land'); conditionality preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19750811_BON_MAHARAJA_001_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "personal_guidance",
+      "instruction": "Next time you come to Europe or America, please visit all our temples, especially those in Los Angeles, Detroit, London, and Paris (Lucay-le-Male).",
+      "applies_to_person": "Bon Maharaja",
+      "applies_to_situation": "A personal invitation to the recipient for a future visit; not a general injunction.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_Person_BonMaharaja"
+      ],
+      "source_text_reference": "I will request you to visit our temples in Los Angeles, Detroit, London, and Paris (Lucay-le-Male.)",
+      "application_domains": [
+        "personal_correspondence"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Invitation stated verbatim; scoped to the recipient.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LTR_19750811_BON_MAHARAJA_001_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "Success of the farm-community scheme and its French expansion",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupada recounts that the self-sufficient farm scheme has succeeded in New Vrindaban (West Virginia), New Orleans and Pennsylvania, and is now being attempted in France at Lucay-le-Male, where about 100 devotees grow produce, keep cows, and preach village to village in buses.",
+      "characters_or_persons": [
+        "A.C. Bhaktivedanta Swami Prabhupada"
+      ],
+      "places": [
+        "New Vrindaban, West Virginia",
+        "New Orleans",
+        "Pennsylvania",
+        "Lucay-le-Male, France"
+      ],
+      "time_context": "1975-08-11",
+      "source_text_reference": "This scheme has been successful in New Vrindaban, West Virginia; New Orleans; and Pennsylvania. So the same attempt is being made here in France.",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_CL_001",
+        "LTR_19750811_BON_MAHARAJA_001_CL_002",
+        "LTR_19750811_BON_MAHARAJA_001_CL_003"
+      ],
+      "related_concept_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_Concept_PrabhupadaFarmCommunity"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_002",
+        "LTR_19750811_BON_MAHARAJA_001_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics",
+        "Sociology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Directly narrated managerial/historical context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "Historical/managerial report scoped to 1975; not a doctrinal statement.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LTR_19750811_BON_MAHARAJA_001_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19750811_BON_MAHARAJA_001"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "Bombay temple and residential construction progress",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupada describes the Bombay project: a very big temple and residential quarters under construction on 20,000 sq. yards, with six existing two-story houses to which a floor has been added, two more towers being built for guests, and a large temple.",
+      "characters_or_persons": [
+        "A.C. Bhaktivedanta Swami Prabhupada"
+      ],
+      "places": [
+        "Bombay"
+      ],
+      "time_context": "1975-08-11",
+      "source_text_reference": "Then I shall see Bombay affairs where we are constructing a very big temple and residential quarters.",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_CL_005"
+      ],
+      "related_concept_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_Concept_ISKCONTempleConstruction",
+        "LTR_19750811_BON_MAHARAJA_001_Place_Bombay"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LTR_19750811_BON_MAHARAJA_001_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Directly narrated managerial/construction context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "Historical/managerial report scoped to 1975.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Preaching and Mission Layer",
+    "Education",
+    "Economics",
+    "Sociology",
+    "Sādhana and Practice",
+    "History / Sacred History"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LTR_19750811_BON_MAHARAJA_001_SVF_001",
+      "flag_type": "context_collapse_risk",
+      "description": "The farm-community purpose statement ('save time for chanting Hare Krishna') and the managerial decisions are personal/situational. They must not be universalised into siddhanta; can_define_siddhanta is false and all are scoped.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LTR_19750811_BON_MAHARAJA_001_SVF_002",
+      "flag_type": "authority_profile_conflict",
+      "description": "Input authority_profile asserted can_define_siddhanta:true and siddhanta_weight 'primary_doctrinal'. Overridden per non-negotiable letter discipline to can_define_siddhanta:false, siddhanta_weight 'primary_personal_contextual'. Flagged for senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "prior_correspondence",
+      "layer_or_field": "referenced_letter",
+      "description": "The letter refers to 'your letter dated July 15, 1975' and 'I have replied from Los Angeles'; neither the received letter nor Prabhupada's reply is included in this input.",
+      "impact": "low",
+      "action_required": "link via cross_letter_link_candidate; do not reconstruct content"
+    },
+    {
+      "gap_type": "referenced_document",
+      "layer_or_field": "dhananjaya_letter",
+      "description": "Prabhupada quotes a letter from Dhananjaya conveying Bon Maharaja's land proposition; the full Dhananjaya letter is not included.",
+      "impact": "low",
+      "action_required": "record quoted fragment as context only; link as cross_letter_link_candidate"
+    },
+    {
+      "gap_type": "recipient_metadata",
+      "layer_or_field": "recipient_role_and_location",
+      "description": "Input metadata gives recipient role and location as None. Role 'sannyasi' inferred only from honorifics ('Sripada ... Maharaja', 'dandabats at your lotus feet') and college-property context; location left null.",
+      "impact": "medium",
+      "action_required": "human verification of recipient identity and role"
+    },
+    {
+      "gap_type": "enclosure",
+      "layer_or_field": "photos",
+      "description": "'Some photos are enclosed herewith.' — the enclosed photos are not part of the text input.",
+      "impact": "none",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "RECIPIENT_METADATA_MISSING",
+      "detail": "Input metadata recipient role and location were None; role inferred as 'sannyasi' from honorifics and college-property context only, location left null.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "PERSONAL_INSTRUCTION_SCOPE",
+      "detail": "All instructions (start for India, construct Gurukula, visit temples) are scoped to this recipient/situation and are not general injunctions.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input authority_profile set can_define_siddhanta:true / siddhanta_weight 'primary_doctrinal', conflicting with the non-negotiable letter discipline. Overridden to can_define_siddhanta:false / 'primary_personal_contextual' throughout and flagged for senior review.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes, analogies, refuted_views empty: the letter quotes no scripture, uses no analogy, and refutes no view. question_nodes/answer_nodes/synonym_words empty by letter-type rule.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "NOT_APPLICABLE",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "NOT_APPLICABLE",
+    "lecture_basis_detection_status": "NOT_APPLICABLE",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority profile conflict overridden to letter discipline; recipient role inferred, not supplied."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_letter_link_candidates": [
+    {
+      "link_id": "LTR_19750811_BON_MAHARAJA_001_CLC_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LTR_19750811_BON_MAHARAJA_001_IC_005",
+      "to_letter_id": null,
+      "to_reference_hint": "Bon Maharaja's letter dated July 15, 1975 (and Prabhupada's reply sent from Los Angeles)",
+      "evidence_span_or_pointer": "I have received your letter dated July 15, 1975, and I have replied from Los Angeles.",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear reference to prior correspondence; no target letter id available.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LTR_19750811_BON_MAHARAJA_001_CLC_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LTR_19750811_BON_MAHARAJA_001_IC_004",
+      "to_letter_id": null,
+      "to_reference_hint": "Letter from Dhananjaya conveying Bon Maharaja's Gurukula land proposition",
+      "evidence_span_or_pointer": "I have received recently one letter from Dhananjaya in which amongst other things he gives me the following information:",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit reference to an unseen letter from Dhananjaya.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable emerged; the letter's managerial/organizational and preaching-strategy content maps cleanly to existing instruction, process-chain, story, and concept structures.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LTR_19750811_BON_MAHARAJA_001",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "All node, chunk, claim, relationship, evidence, instruction, story and process-chain IDs are prefixed with the letter_id."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Prabhupada's contextual instruction treated as universal doctrine",
+        "location": "instructions INS_001/INS_002",
+        "handling": "All instructions scoped to recipient/situation; can_define_siddhanta false; authority_profile over-assertion overridden."
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Keep instructions phrased as Prabhupada's situational decisions for the 1975 Vrindaban Gurukula and farm program, not as general rules.",
+    "notes": "No doctrinal/sensitive-tattva content; main risk is context collapse of managerial direction and the input authority_profile's over-assertion."
+  },
+  "repair_log": [
+    {
+      "repair_type": "AUTHORITY_RESTORED_FROM_MANIFEST",
+      "detail": "132 authority field(s) on LTR_19750811_BON_MAHARAJA_001 were replaced with the manifest's authority_profile (P0D). Observed values: {\"semantic_chunks.siddhanta_weight\": [\"primary_personal_contextual\"], \"semantic_chunks.can_define_siddhanta\": [\"False\"], \"claim_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"claim_nodes.can_define_siddhanta\": [\"False\"], \"concept_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"concept_nodes.can_define_siddhanta\": [\"False\"], \"relationship_records.siddhanta_weight\": [\"primary_personal_contextual\"], \"relationship_records.can_define_siddhanta\": [\"False\"], \"stories_or_events.siddhanta_weight\": [\"contextual_only\"], \"stories_or_events.can_define_siddhanta\": [\"False\"], \"instructions.siddhanta_weight\": [\"primary_personal_contextual\"], \"process_chains.siddhanta_weight\": [\"primary_personal_contextual\"]}",
+      "repaired_by": "extract_prose_letters_session.enforce_authority",
+      "repaired_at": "2026-12-01T00:14:16"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human verification of Bon Maharaja's identity/role and the two referenced prior letters.",
+      "Senior review of the overridden authority_profile (input claimed doctrinal authority for a letter)."
+    ],
+    "minor_improvements": [
+      "Populate char offsets / input_file_trace when the raw file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}
