@@ -36,7 +36,8 @@ say()    { printf '%s: %s\n' "$TOOL" "$*"; }
 result() { RESULT_PRINTED=1; printf 'RESULT: %s\n' "$*"; }
 die()    { result "FAILED — $*"; exit 1; }
 usage_error() { result "FAILED — $* (try --help)"; exit 2; }
-stage()  { STAGE="$1"; say "$1${2:+ — $2}"; }
+clock()  { local s=$(( $(date +%s) - STARTED_AT )); printf '%d:%02d' $((s / 60)) $((s % 60)); }
+stage()  { STAGE="$1"; say "[$(clock)] $1${2:+ — $2}"; }
 elapsed() { local s=$(( $(date +%s) - STARTED_AT )); printf '%d min %02d s' $((s / 60)) $((s % 60)); }
 show_tail() { tail -n "${2:-15}" "$1" 2>/dev/null | sed 's/^/    /' || true; }
 # print the leading comment block of a script as its help text (so the two can never disagree)

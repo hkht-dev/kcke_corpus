@@ -58,6 +58,12 @@ fi
 [ -f "$COPY/.output/server/index.mjs" ] || die "the build left no .output/server/index.mjs (log: $LOGS/locktest-build.log)"
 grep -rqF "127.0.0.1:$PORT_MOCK" "$COPY/.output/public" 2>/dev/null \
   || die "the built pages do not point at the mock login backend ($MOCK_URL) — not running browser tests that could reach a real backend"
+# …and must not know the address of the real one (read from the clone's .env only to make sure it is absent; never printed)
+REAL_URL=$(sed -n 's/^VITE_SUPABASE_URL=//p' "$LOVABLE_DIR/.env" 2>/dev/null | head -n 1 | tr -d "\"' \r" || true)
+if [ -n "$REAL_URL" ] && [ "$REAL_URL" != "$MOCK_URL" ] && grep -rqF "$REAL_URL" "$COPY/.output" 2>/dev/null; then
+  die "the copy was built with the address of the real login backend in it — not running browser tests against it (log: $LOGS/locktest-build.log)"
+fi
+unset REAL_URL
 
 stage "servers" "mock login backend :$PORT_MOCK, harness :$PORT_HARNESS, harness without the pass cookie :$PORT_NOCOOKIE"
 ensure_data_origin
