@@ -1,0 +1,264 @@
+# Vāṇī Atlas — hand-over: start here
+
+This file lets anyone — a person, or a Claude session on any account — pick up the project from the repository alone.
+It is kept current: **append to the session log (§11) at every release and whenever work starts or stops**, and
+update §5–§7 when they change. Times are UTC.
+
+Last updated: **5 December 2026, 22:40 UTC** (release 7 live; six builders at work — §6).
+
+---
+
+## 0. In one paragraph
+
+Vāṇī Atlas presents the complete teachings of Śrīla Prabhupāda — 20,301 verses, 3,854 talks, 6,582 letters, 402 book
+chapters, 1,566 songs — as one connected, searchable, visualised library, with an AI-extracted knowledge layer
+(stage 4: concepts, claims, questions answered, analogies, stories …) beside the texts. The texts come unchanged from
+the source repository `zelarhq/kkce-kg-poc`. The app (React 19 + TypeScript + Vite + Tailwind v4) lives in this
+repository; it is published on **Lovable** at <https://vani-atlas.lovable.app> through a second repository,
+`hkht-dev/v-atlas`, and it is **locked**: only readers an administrator has approved can see anything; the server
+refuses every data file without an access pass. Every feature and how far it is built: `docs/FEATURE_TRACKER.md`.
+What is done, what is not, what to do next: `docs/STATUS_REPORT.md`.
+
+## 1. The owner's standing instructions (all still in force)
+
+The owner (the Bhaktivedanta Book Trust side of the project) holds the rights to the texts. In their words or close to them:
+
+1. Build a showcase of Śrīla Prabhupāda's teachings that "the world has not seen": modern, high-tech design, every
+   kind of visualisation — "rethink how we visualize those things, and build a top-notch application".
+2. Content comes from `zelarhq/kkce-kg-poc` (`data/stage3`, `data/stage4`). **Periodically pull new stage 3 and
+   stage 4 content into this repository without altering any stage 3 file** ("don't change the foundational stage 3
+   content files").
+3. For every stage 3 file, show whether the corresponding stage 4 file exists, link them, and show summary statistics.
+4. Keep a detailed tracker in the repository of every suggestion, how far it is implemented and further
+   improvements (`docs/FEATURE_TRACKER.md`), and implement everything in the original ten-section list.
+5. Host on Lovable. **Only this corpus repository's app is connected to Lovable — never the POC repository.**
+   "Continue pushing the updates and deploying on Lovable as and when you finish each thing so that I can keep
+   seeing." "I want to see everything on Lovable."
+6. **Everything locked**: only people the owners approve may see anything. Use Lovable's built-in authentication;
+   make signing in easy. No pricing model for now.
+7. Work in parallel with many builders; take decisions without asking many questions; don't stop work that is
+   running.
+8. (22:1x, 5 Dec) Record everything in the repository so a new Claude account or session can continue from one
+   file; record everything that is built there; compare against the feature list and build, revise, optimise;
+   report what is done and what can be done.
+
+Facts the owner set: `hkht-dev/kcke_corpus` was made **public** by the owner (this conflicts with a true content lock:
+see §8 decision 1). The owner signed in with Google on 5 Dec at 19:34 and holds the administrator's seat.
+
+## 2. Where everything is
+
+| What | Where | Notes |
+|---|---|---|
+| Source (read only) | `github.com/zelarhq/kkce-kg-poc`, branch `main` | `data/stage3` (texts), `data/stage4` (AI extractions). Never push there. |
+| This repository | `github.com/hkht-dev/kcke_corpus` (public) | Working branch **`claude/kind-dirac-nvp8a3`** — the only branch, so GitHub treats it as default. If a new session is told to use another branch, create it from the tip of this one (`git fetch origin claude/kind-dirac-nvp8a3 && git checkout -b <new> FETCH_HEAD`), push it, and record it here: releases read the data at a pinned commit, so any pushed branch works; the data proxy's fallback branch is `DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
+| Lovable repository | `github.com/hkht-dev/v-atlas`, branch `main` | What Lovable builds and hosts (TanStack Start template + our overlay). Written only by `scripts/release/release.sh` (normal pushes). Lovable itself also commits there (e.g. its Google sign-in integration) — the release fast-forwards first. |
+| Lovable project | "Vani Atlas", id `831ca51d-f84b-40e2-9c59-b730ca0ef3e9` | Editor <https://lovable.dev/projects/831ca51d-f84b-40e2-9c59-b730ca0ef3e9>; published <https://vani-atlas.lovable.app> (publish slug `vani-atlas`). Free plan (the "Edit with Lovable" badge and agent/database limits come from it). |
+| Sign-in and database | Lovable Cloud (Supabase) of that project | Tables and rules: `supabase/migrations/0001–0004` (applied live). Administrators approve readers at `/admin/access`. Everything about the lock: `docs/LOVABLE_SUPABASE.md`. |
+| Secrets | Lovable → Project Settings → Secrets | Names and meaning only in `docs/LOVABLE_SUPABASE.md` §7. Lovable Cloud provides `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`. `GITHUB_DATA_TOKEN` is **not set** (the repository is public); it becomes necessary if the repository is made private. Never put a value in the repository or a chat. |
+| Data on the site | read by the published app from GitHub at one pinned commit of this repository | `src/vani/data-ref.ts` in v-atlas (written by every release: the newest pushed commit that changed a data folder). So: **push data before releasing**. |
+
+Repository layout (the README has the full table):
+
+| Path | What |
+|---|---|
+| `public/corpus/stage3/` | untouched mirror of stage 3 (32,705 files, 701 MB); `public/corpus/SOURCE.json` = source commit |
+| `data/stage4/` | untouched mirror of stage 4 (50,933 files, 5.96 GB; byte-identical to the source at `4dae31fe7d87`); `data/SOURCE_stage4.json` |
+| `public/index/` (57 MB) | generated indexes, incl. `stage4/` = stage 3 ↔ stage 4 links and coverage |
+| `public/kg/` (241 MB) | generated knowledge digest (concepts, catalogues, units, questions asked, timeline) |
+| `public/pagefind/` (118 MB) | generated full-text search index (52,624 records) |
+| `src/` | the app; one folder per feature in `src/features/` |
+| `lovable/` | turns the app into the Lovable project: `apply_overlay.sh`, `overlay/` (server: data proxy + access lock) |
+| `scripts/` | generators (`build_all.py` runs the stale ones), sync, `release/` (release + lock tests), `ops/` (day-to-day operations), `qa/` (smoke test and probes), `sem/` (search by meaning, in progress) |
+| `supabase/migrations/` | the database: readers' own data and access control |
+| `docs/` | the guides (§10) |
+
+## 3. Setting up a new session
+
+1. **Repositories**: attach `hkht-dev/kcke_corpus` (push), `hkht-dev/v-atlas` (push) and `zelarhq/kkce-kg-poc` (read).
+   Clone them side by side, e.g. `/home/user/kcke_corpus`, `/home/user/v-atlas`, `/home/user/kkce-kg-poc`. This
+   repository is about 7 GB with its data (most of it `data/stage4`); clone it fully — the QA servers serve the data
+   from the working tree.
+2. **Tools**: Node 22 (`npm install` in this repository), Bun 1.4 (`bun install` in v-atlas; install Bun with
+   `npm install -g bun` if it is missing), Python 3 with numpy (generators), Playwright with Chromium (preinstalled
+   in Claude's cloud image — never `playwright install` there), git, curl, bash.
+3. **Connectors**: the **Lovable** connector (MCP) for publishing (`get_project`, `deploy_project`). Without it the
+   owner presses "Publish → Update" in the Lovable editor after each release.
+4. **Network**: GitHub (clone, push, `raw.githubusercontent.com`), npm and PyPI registries, and
+   `vani-atlas.lovable.app` (for the checks from outside — in this cloud environment the owner had to approve that
+   host). Never work around a network refusal; ask the owner to allow the host.
+5. **Working rules for agents**: `CLAUDE.md`; builders: `docs/BUILD_BRIEF.md` + `docs/DESIGN_RULES.md`.
+6. **Before changing anything**, look at the end of the session log (§11) and `git log -5` on both repositories: if
+   another session is still working (commits in the last hour), coordinate instead of running a second coordinator.
+
+## 4. Day-to-day operations
+
+All commands run from this repository's top folder. Locks: give every script the same `LOCK_DIR` if you set one.
+
+### 4.1 Save work (several builders, one writer to git)
+```bash
+COMMIT_TRAILER="<your session's attribution lines>" bash scripts/ops/savepoint.sh "wip: what changed"
+```
+Commits everything and pushes the current branch (never force). Builders never run git commands that write.
+
+### 4.2 Release, publish, check
+```bash
+LOVABLE_DIR=../v-atlas bash scripts/ops/wait_and_release.sh "<message here>" "<message for the Lovable repository>"
+```
+Waits for a moment when the tree type-checks, commits + pushes it, and runs `scripts/release/release.sh` on exactly
+that commit: export → type-check → build → smoke test of every route (75 today) → sync onto the Lovable clone pinned
+to the data commit → Lovable build + type-check → server lock tests (56) → browser lock tests (35 + 7 without the pass
+cookie) → commit + push v-atlas. It stops at the first failure and pushes nothing. Rehearsal: `PUSH=0`. Full guide:
+`docs/RELEASING.md`. If the tree is quiet, `LOVABLE_DIR=../v-atlas bash scripts/release/release.sh "<message>"` does
+the same for the head of the pushed branch.
+
+Then **publish** (Lovable connector):
+1. `get_project(project_id "831ca51d-f84b-40e2-9c59-b730ca0ef3e9")` until `latest_commit_sha` equals the pushed v-atlas
+   commit (usually within a minute).
+2. `deploy_project(project_id …, name "vani-atlas")` → note the `deployment_id`.
+3. `bash scripts/ops/verify_live.sh <deployment_id>` — waits until the site sends that id in `x-deployment-id`, then
+   checks noindex, the session endpoint ("enforced, ready, not valid" without a pass) and 401 on every data folder.
+4. `node scripts/qa/liveprobe.cjs <out dir>` — a real browser, signed out: only the sign-in page, no data request,
+   no console error.
+5. Append the release to §11 (commits, deployment id, checks) and update §5.
+
+### 4.3 New content in the source repository
+```bash
+SOURCE_DIR=../kkce-kg-poc bash scripts/ops/watch_source.sh      # background; returns when the source has new commits
+SOURCE_DIR=../kkce-kg-poc bash scripts/ops/sync_source.sh       # mirror stage 3 + 4 unchanged, rebuild, validate, verify
+```
+Look at what changed first (`git -C ../kkce-kg-poc diff --stat HEAD origin/main`): commits that touch only
+`reports/` or `registry/` need no sync. After a sync: savepoint with a `data:` message, then release (the release
+pins the new data commit). The sync refuses unknown files, mass deletions and an older source (`docs/DATA_PIPELINE.md`).
+
+### 4.4 Quality checks
+- Production build without copying the data: `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <dir> --emptyOutDir`
+- Serve it with the data: `node scripts/qa/serve.mjs --dist <dir> --port <port>`
+- Smoke test of every route: `node scripts/qa/smoke.mjs --base http://127.0.0.1:<port> [--themes dark,light,sepia] [--mobile] [--only /a,/b] --out <dir>`
+- What sticks out at 375 px: `node scripts/qa/phone_overflow.cjs <base> <out.json>` (routes in `scripts/qa/design_routes.cjs`)
+- Screenshots: `node scripts/qa/shots.cjs <base> <out dir> /route@1440 /route@375`
+- What a built entry pulls in: `python3 scripts/qa/chunkgraph.py <assets dir> '<entry regex>' [--dyn '<regex>']`
+- Knowledge digest: `python3 scripts/kg/validate_kg.py --full`; mirrors: `python3 scripts/verify_mirror.py`
+
+### 4.5 Working with parallel builders
+One coordinator writes to git, releases and publishes; builders each own folders (§6) and follow
+`docs/BUILD_BRIEF.md`. Give each builder: its folders, its QA port, its scratch folder (outside the repository), the
+review sections that concern it (`docs/reviews/2026-12-05-design-review.md` §E1–E6), and the hand-back format. Fold
+every hand-back into §11 and the tracker. Never let two builders own the same file; shared files (`src/App.tsx`,
+`src/components/shell/nav.ts`, `src/components/ui.tsx`, `src/index.css`, `scripts/qa/smoke.mjs`) get one-line,
+flagged changes only.
+
+## 5. What is live now
+
+**Release 7**, published 22:21:42 UTC, 5 Dec 2026 — Lovable deployment `170caf69-de5f-5c25-9a42-a0064f1d2db4`.
+- v-atlas `1698cd3` ← app `hkht-dev/kcke_corpus@b673c69`, data pinned at `d126d23`.
+- Release run (in-repository script, first real use): type-check, build, smoke 75/75, server lock 56/56, browser
+  lock 35/35 + 7/7, 2 min 25 s.
+- From outside after publishing: `x-deployment-id` matches; `x-robots-tag: noindex, nofollow`; session endpoint
+  `{"ok":true,"enforced":true,"ready":true,"valid":false}`; 401 on `/index`, `/index/stage4`, `/kg`, stage 3 and
+  stage 4 files and the search index; `/pagefind/pagefind.js` served (library code, by design). Real browser signed
+  out (1440 and 375 px, home, a verse deep link, `/knowledge/asked`): sign-in page only, 0 data requests, 0 errors.
+- New in release 7: the **Question atlas** (`/knowledge/asked`, in the Knowledge menu), My Atlas year calendar and
+  time-by-section bars, and the third wave's polish up to its pause (globe, talks, letters, network, knowledge
+  catalogues, coverage pages, search).
+- Data: stage 3 32,705 files (source `b25a86038f61`); stage 4 50,933 files (source `4dae31fe7d87`); coverage: 31,095 of
+  32,705 texts have their stage 4 file (95.1 %) — verses 20,301/20,301, talks 3,854/3,854, prose 402/402, letters
+  6,538/6,582 (44 waiting upstream), songs 0/1,566 (no stage 4 exists for songs).
+- Source watched: the source moved to `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
+
+## 6. Work in progress (at 22:40 UTC, 5 Dec)
+
+At 21:43–21:47 every builder of the third wave stopped together on a model usage limit; their edits were committed
+(`df4022b`, one type error fixed by the coordinator). At 22:20 six builders were started again to continue:
+
+| Builder | Folders it owns | Task | QA port |
+|---|---|---|---|
+| meaning | `scripts/sem/**`, `public/index/sem/**`, `src/features/sem/**`, `docs/SEM_NOTES.md` | Search by meaning (`/meaning`), "Close in meaning" rail, map data. Measured so far: plain word search (BM25) r@10 0.367 on 3,464 extracted questions; LSA much worse (r@10 ≤ 0.094); word2vec models trained, not yet evaluated; next: hybrids + a paraphrase test. Ships only what beats word search honestly. | 4815 |
+| time | `src/features/kg/asked/**`, `src/features/kg/time/**` | Themes over time (`/knowledge/time`, new); QA of the Question atlas | 4816 |
+| perf | `src/features/{search,home,shell,songs,embed}/**`, `src/components/**`, `src/App.tsx`, `src/main.tsx`, `src/index.css`; gate files for import weight only | First search < 1.5 s (now 3–5 s cold); signed-out page weight (426 KiB gzip JS in 93 chunks + 350 KB fonts today); home page weight; review §E1 | 4817 |
+| reader | `src/features/{reader,language,provenance,highlights}/**`, VerseDrawer, RichText, Guarded, BookmarkButton | Review §E2; reading experience end to end; font reflow | 4818 |
+| knowledge | `src/features/kg/{atlas,catalogs,panel}/**`, KgNotice, `src/features/pipeline/**` | Stage 4 marker as one quiet line; names ("Extraction coverage", "Review status"); review §E5; Maintainers/Gaps pages finished or unrouted | 4819 |
+| talks-time-me | `src/features/{lectures,letters,network,timeplace,journeys,explore,me}/**` (not the gate files) | Finish My Atlas, globe, constellation; review §E3, §E4, §E6 | 4820 |
+
+If this session ends before they report: their edits are in the working tree of the machine they ran on and in the
+last savepoint on GitHub; continue from the code (`git log -- <folder>`), the review sections and this table.
+
+## 7. What is not done, and what to do next
+
+The full comparison with the feature list is `docs/STATUS_REPORT.md`. In short, in priority order:
+1. Finish the six tasks of §6 and release them.
+2. Search by meaning (`/meaning`) and the corpus map by meaning — the one idea of the original list not built yet.
+3. Behaviour tests: the smoke test only loads pages. A click-through suite (filters, keyboard, deep links, back and
+   forward, reading progress, bookmarks) inside the release would turn many 🟡 rows into ✅.
+4. With the owner (§8): a second real reader approved on the live site; e-mail sign-in tried; a real phone; Safari
+   and Firefox.
+5. Songs have no knowledge layer (no stage 4 exists upstream) and are not in the corpus atlas.
+6. Per-page titles and previews on Lovable (the server sends one head for every address).
+7. Data hygiene: partial dates shown as "undated", duplicate recordings, `LANDING_FIGURES` hard-coded on the sign-in
+   page, a people-network slug undercount (`LetterStub.toSlug`), "restore access" clears the block reason.
+
+## 8. Decisions waiting for the owner
+
+The tracker's "Open decisions" section has the details; the short list:
+1. **A real content lock**: make `hkht-dev/kcke_corpus` private again and add a read-only `GITHUB_DATA_TOKEN` in
+   Lovable — today every file can be read on GitHub whatever the site does.
+2. Further administrators and the first readers to approve (also proves the waiting/approval flow live).
+3. Google only, or e-mail sign-in links as well (e-mail not yet tried with a real account).
+4. A `main` branch as default, and the `SOURCE_REPO_TOKEN` secret for the scheduled GitHub sync.
+5. May approved readers see the AI-extracted layer as it is, labelled "pending review"?
+6. Song translations are "translator unnamed, reference only" in the data: show with that label, or hide?
+7. Embeds, link previews, search-engine pages: on hold because of the lock — drop, or allow a small public surface?
+8. What the sign-in page shows everyone (collection totals), Lovable's badge (covers part of the e-mail button on
+   phones; removable only by a paid plan), Lovable's visitor statistics script.
+9. A custom domain. 10. Long-term data hosting (6 GB on GitHub; a bucket/CDN?). 11. Lovable plan (free today).
+
+## 9. Known faults and traps
+
+- First search after opening the site takes 3–5 s (the per-kind index blocks the first results) — being fixed (§6).
+- The signed-out sign-in page downloads most of the app before it shows — being fixed (§6).
+- After a publish, files of the previous deployment answer 404; an open tab reloads itself once (`src/features/shell/stale.ts`).
+- Lovable's free-plan badge covers part of "Email me a sign-in link" on a phone's first screen. Do not hide it with CSS
+  (owner decision 8/11).
+- The Lovable database tool is rate-limited on the free plan; no design may depend on running SQL often.
+- Lovable does not use this repository's `index.html`, `src/main.tsx` or `vite.config.ts`; the overlay
+  (`lovable/overlay/src/routes/__root.tsx`, `src/vani/*`) does that work there.
+- Any change under `public/index/` (even `build_state.json`) moves the data pin at the next release (cold edge cache).
+- Machine limits: four cores shared by all builders; `vite dev` watchers hit file limits — always test production builds.
+- Never run two coordinators (two writers to git, two releases) at once.
+
+## 10. Map of the documents
+
+| Document | For |
+|---|---|
+| `CLAUDE.md` | rules for every session (auto-loaded by Claude Code) |
+| `docs/FEATURE_TRACKER.md` | every feature: status, where it lives, how it was verified, further improvements |
+| `docs/STATUS_REPORT.md` | done / partly / not built / on hold, and what can be done next |
+| `docs/BUILD_BRIEF.md`, `docs/DESIGN_RULES.md`, `docs/reviews/2026-12-05-design-review.md` | how builders work; binding design rules; the design review (findings by owner) |
+| `docs/RELEASING.md`, `docs/LOVABLE_DEPLOY.md` | making a release; how the Lovable side fits |
+| `docs/LOVABLE_SUPABASE.md` | the lock: sign-in, approval, administrators, settings, the server lock, what is stored about a person |
+| `docs/DATA_PIPELINE.md`, `docs/INDEX_NOTES.md` | syncing the mirrors; what the indexes contain |
+| `docs/STAGE4_LINKS.md`, `docs/KG_PIPELINE.md` | stage 3 ↔ stage 4 links and coverage; the knowledge digest |
+| `docs/SEARCH_NOTES.md`, `docs/SEO.md` | full-text search; previews and search engines (only for an open build) |
+
+## 11. Session log (append-only; newest last)
+
+- **5 Dec 2026, ≈17:45–18:10** — Lovable project created; stage 3 mirrored and verified; first builders started
+  (about twenty in parallel: reader, talks, letters, time and place, explore, language, search, provenance, me,
+  journeys, network, highlights, embed, shell, songs, knowledge, data pipeline, SEO).
+- **18:40** — Owner: the whole site must be locked; only approved readers. Access gate, administrators' page and
+  server-side lock built; `kcke_corpus` made public by the owner.
+- **19:28** — First publish with the lock on (`vani-atlas.lovable.app`). 19:34 the owner signed in with Google and
+  became the administrator. Releases 2–4 at 19:40, 19:55, 20:10 (releases now built from a pushed commit and pinned to
+  one data commit; checks from outside possible after the owner allowed the host at 19:56).
+- **19:41–21:09** — Stage 4 mirror grew to 50,889 then 50,933 files (44 new letters at 21:08); coverage and digest
+  rebuilt and validated each time.
+- **19:57** — Third wave: reader, talks, time/place, shell, knowledge integrator, auditor, design critic; 21:00 design
+  review adopted as `docs/DESIGN_RULES.md`; 21:03–21:27 more builders (Question atlas, coverage pages, My Atlas,
+  tooling, tracker, search by meaning).
+- **21:05** — Release 5 (deployment `53d3f562`). **21:19** — Release 6 (deployment `ed184634`; Bengali script font,
+  44 newly extracted letters, shared design classes).
+- **21:43–21:47** — All builders stopped on a model usage limit; work saved. 22:13 tree fixed (My Atlas charts),
+  pushed `df4022b`.
+- **22:15–22:40** — Model switched; this hand-over file, `CLAUDE.md`, the current builder brief, ops scripts and QA
+  probes moved into the repository. In-repository release script rehearsed (`PUSH=0`, all stages passed) and then
+  used for **release 7** (v-atlas `1698cd3` from `b673c69`, data `d126d23`; deployment `170caf69`, live 22:21:42;
+  Question atlas wired into the Knowledge menu and smoke test). Six builders restarted (§6).

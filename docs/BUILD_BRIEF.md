@@ -1,10 +1,81 @@
-# Vāṇī Atlas — shared build brief (read fully before coding)
+# Vāṇī Atlas — builder brief (read fully before touching anything)
 
+This is the brief every builder (a person or an AI agent) follows. The **current rules** come first; the older wave
+addenda further down are kept for their reference material and are marked where they are out of date.
+Where things stand and what is being built: `HANDOFF.md` (repository root). Design rules: `docs/DESIGN_RULES.md`.
+
+## What this is
+A React 19 + TypeScript + Vite + Tailwind v4 single-page app in this repository that presents the complete teachings
+of Śrīla Prabhupāda (20,301 verses, 3,854 talks, 6,582 letters, 402 book chapters, 1,566 songs) plus an AI-extracted
+knowledge layer ("stage 4"). It is published on Lovable behind a sign-in lock: only readers an administrator has
+approved see anything. The owner (BBT) wants a site "the world has not seen": modern, precise, beautiful, with rich
+visualisation. Every defect removed and every rough edge polished is visible to them at the next release.
+
+## Hard rules
+1. NEVER alter, move or delete anything under `public/corpus/stage3/` or `data/stage4/` (byte-for-byte mirrors of the
+   source repository). Never edit generated data by hand (`public/index/**`, `public/kg/**`, `public/pagefind/**`) —
+   change the generator script instead, and only if your task says the script is yours.
+2. Stay inside the folders your task gives you. Other builders edit other folders at the same time. If a fix needs a
+   file outside your area, make the smallest possible change and list it in your hand-back.
+3. `src/` must type-check at every step: write an export before the import that needs it; run
+   `npx tsc --noEmit -p .` (≈5 s) after every multi-file change. Releases are made from whatever the tree holds at a
+   moment when it type-checks — a broken tree blocks every release.
+4. Builders do NOT run git commands that write (no add/commit/push/stash/checkout/reset). The coordinator commits
+   (`scripts/ops/savepoint.sh`) and releases (`scripts/ops/wait_and_release.sh`, `docs/RELEASING.md`).
+5. Do NOT start `vite dev` servers (file-watcher limits). Test on a production build:
+   `BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir <your scratch>/dist --emptyOutDir` (≈3 s), then
+   `node scripts/qa/serve.mjs --dist <your scratch>/dist --port <your port>` (serves public/ and data/stage4 next to
+   the build, SPA fallback) and drive it with Playwright (`require('playwright')`; `chromium.launch()`; never install
+   Playwright). Kill your own server when done; never kill a process you did not start.
+6. Scratch files go into your own scratch folder — never into the repository.
+7. The lock: QA builds have no login backend configured, so the gate is open there (intended). Do not touch
+   `src/features/me/{AccessGate,Landing,access,pass,accessAdmin,AdminAccessPage,supabaseClient}.ts*`, `lovable/**`
+   or `supabase/**` unless your task names them.
+8. Wording and tone: this is sacred literature. Plain, respectful, exact. Names with diacritics exactly as in the data
+   (Śrīla Prabhupāda, Kṛṣṇa, Bhagavad-gītā). No invented quotes, no paraphrase presented as quotation. Anything from
+   the knowledge layer is "AI-extracted, pending review" and stays labelled so (`<KgNotice/>`).
+9. Privacy: never put a person's e-mail address, a key, a token or a password into the repository, a log that is
+   committed, or a request to an outside service.
+
+## How to work
+- Use the app like a demanding reader: click everything in your area, use the keyboard, resize to 375 px, switch the
+  three themes (class on `<html>`: dark | light | sepia; the reader's choice is in localStorage `vani-prefs`), open
+  deep links, go back and forward. Watch the console: zero errors is the bar.
+- Fix what you find, in your area, at the root cause; re-test the fix in the browser. Prefer ten solid fixes to one
+  new feature — unless your task asks for a feature.
+- Design system: `src/index.css` (tokens `--bg --surface --raised --ink --muted --faint --line --accent …`; its first
+  line must stay exactly `@import "tailwindcss";`), shared UI in `src/components/ui.tsx`, shell in
+  `src/components/shell`, helpers in `src/lib` (`data.ts` loaders, `refs.ts` ids and links `to.*`, `types.ts`). Reuse
+  them; do not re-invent buttons, cards, tabs, dialogs. `docs/DESIGN_RULES.md` is binding (one colour per
+  collection, one heading/label scale, one card, one primary button per view, `grid-cols-1` on every responsive grid,
+  44 px controls and 12 px text on phones, charts with title + unit + legend on linear scales).
+- Data loads through `getJSON()` in `src/lib/data.ts` from `/index/**`, `/corpus/stage3/**`, `/kg/**`,
+  `/corpus/stage4/**`. Field meanings: `src/lib/types.ts`, `src/lib/kg.ts`, `src/lib/stage4.ts`.
+- Whole-app smoke test: `node scripts/qa/smoke.mjs --base http://127.0.0.1:<port> [--only /a,/b] [--themes dark,light,sepia] [--mobile] [--shots] --out <scratch>/r1`.
+  Run it for your routes before you hand back; all must pass. New pages: add them to its route list.
+- Other probes: `scripts/qa/phone_overflow.cjs` (what sticks out at 375 px), `scripts/qa/shots.cjs` (screenshots),
+  `scripts/qa/chunkgraph.py` (what a built entry pulls in), `scripts/qa/liveprobe.cjs` (the published site, signed out).
+
+## Hand-back (your final message — it is all the coordinator sees)
+- What you verified in a real browser on the real data (routes × themes × widths × interactions), stated exactly.
+- Defects found → fixed (file, one line each); defects found → NOT fixed (why).
+- Files changed (full paths). Anything outside your area, flagged.
+- What you did NOT verify. No optimism: "not checked" is a useful answer.
+- Suggestions worth building next (short).
+
+---
+# Reference material from the earlier waves
+
+Kept for the data, UI and design sections. **Out of date:** the site is no longer public (it is locked); `package.json`
+may now be changed by the coordinator; stage 4 is mirrored inside this repository at `data/stage4/` (served at
+`/corpus/stage4/…`), not outside it; `--c-convo` is now `--c-songs`; builders do not commit.
+
+## Wave 1 brief
 A public website showcasing Śrīla Prabhupāda's complete teachings (stage-3 corpus): 20,301 verses (BG, SB, CC, ISO, NOI),
 3,854 lectures/conversations (1966–77), 6,582 letters (1947–77), 402 chapters of 17 prose books. The owner (BBT) wants a
 site "the world has not seen": beautiful, deeply interconnected, richly visualised, fast, mobile-first.
 
-## Hard rules
+## Hard rules (wave 1 — superseded by the current rules above)
 - Repo: /home/user/kcke_corpus. Several agents work here AT THE SAME TIME. Only create/edit files inside the folders you own
   (given in your task). Never edit: package.json (all deps are installed — use them; do not `npm install`), src/App.tsx,
   src/lib/*, src/components/ui.tsx, RichText.tsx, Layout.tsx, src/index.css, public/corpus/** (untouched source mirror), or

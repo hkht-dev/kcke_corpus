@@ -11,7 +11,9 @@ Two rules hold everywhere:
   server refuses the data files without an access pass (`docs/LOVABLE_SUPABASE.md`). Note that this lock is the
   site's: while this repository is public, its files can still be read on GitHub.
 
-`docs/FEATURE_TRACKER.md` lists every feature, how far it is built and how it was checked.
+**Start with `HANDOFF.md`**: the owner's standing instructions, where everything is, how to release and publish,
+what is live, what is being built and the session log. `docs/FEATURE_TRACKER.md` lists every feature, how far it is
+built and how it was checked; `docs/STATUS_REPORT.md` says what is done, what is not and what to do next.
 
 ## How it is organised
 
@@ -22,7 +24,7 @@ Two rules hold everywhere:
 | `public/index/` | Generated indexes: tables of contents, cross-references, places, people, questions and answers, dictionary, songs, statistics, and `stage4/` — which stage 3 file has which stage 4 files (`docs/STAGE4_LINKS.md`). |
 | `public/kg/` | Generated digest of stage 4 for the knowledge pages (`docs/KG_PIPELINE.md`). |
 | `public/pagefind/` | Generated full-text search index (`docs/SEARCH_NOTES.md`). |
-| `scripts/` | Sync from the source repository, the generators (`build_all.py` runs the stale ones in order), QA tools (`scripts/qa/`), release tools (`scripts/release/`). |
+| `scripts/` | Sync from the source repository, the generators (`build_all.py` runs the stale ones in order), QA tools (`scripts/qa/`), release tools (`scripts/release/`), day-to-day operations (`scripts/ops/`: savepoint, wait-and-release, verify the live site, watch and sync the source). |
 | `src/` | The website: React + TypeScript + Vite + Tailwind. One folder per feature under `src/features/`. |
 | `lovable/` | What turns this app into the published site: `apply_overlay.sh` puts it on top of the Lovable repository, `overlay/` holds the server side (data proxy, access lock). |
 | `supabase/migrations/` | Database tables and rules: readers' own data (reading time, bookmarks, notes, highlights) and access control (approval, administrators). |
@@ -75,7 +77,8 @@ procedure) and `docs/LOVABLE_DEPLOY.md` (how the pieces fit).
 
 | Guide | For |
 |---|---|
-| `docs/FEATURE_TRACKER.md` | every feature: status, where it lives, how it was verified, open decisions |
+| `HANDOFF.md` · `CLAUDE.md` | start here: state, procedures, session log · rules for every session |
+| `docs/FEATURE_TRACKER.md` · `docs/STATUS_REPORT.md` | every feature: status, where it lives, how it was verified, open decisions · done / not done / next |
 | `docs/LOVABLE_SUPABASE.md` | the lock: approving readers, administrators, sign-in settings, troubleshooting |
 | `docs/LOVABLE_DEPLOY.md` · `docs/RELEASING.md` | hosting on Lovable · making a release |
 | `docs/DATA_PIPELINE.md` · `docs/INDEX_NOTES.md` | syncing the mirrors · what the indexes contain |
