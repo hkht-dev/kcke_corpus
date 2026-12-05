@@ -1,0 +1,3143 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "750302_MW_ATLANTA_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750302_MW_ATLANTA_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8-KCKE-extraction-agent",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750302_MW_ATLANTA.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750302_MW_ATLANTA_S01",
+    "lecture_id": "750302_MW_ATLANTA",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750302_MW_ATLANTA_S01",
+    "segment_index": 1,
+    "total_segments": 2,
+    "previous_segment_id": null,
+    "next_segment_id": "750302_MW_ATLANTA_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750302_MW_ATLANTA_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750302_MW_ATLANTA_S01>>>",
+    "lecture_topic_refs": [
+      "BG_7_5"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_7_5"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English; a Sanskrit verse fragment (BG 7.5) and a Bengali proverb are quoted within the English conversation, both transcribed in Latin/IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Svarūpa Dāmodara, Tamāla Kṛṣṇa, Rūpānuga (audience/participants)",
+    "section_type": "qa_segment",
+    "date": "1975-03-02",
+    "place": "Atlanta",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750302_MW_ATLANTA",
+    "canonical_source_reference": "Morning Walk, Atlanta, March 2, 1975 — Segment 1",
+    "raw_text_ref": "LECTURE_750302_MW_ATLANTA_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750302_MW_ATLANTA",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-03-02",
+    "location": "Atlanta",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750302_MW_ATLANTA_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda: Matter is also there, but matter means it is sometimes manifest, sometimes not. But life is always existing. ... Prabhupāda: Oh. That is somewhere in India still. But here they keep cows not for protection---for eating. [break] ...chemical. Life is already there.",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_7_5"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_7_5"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Matter is also there, but matter means it is sometimes manifest, sometimes not. But life is always existing.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T002",
+        "speaker": "Svarūpa Dāmodara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Unless the matter is touched by life, it cannot, er, it cannot...",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Manifest. Just like this coat. It has not automatically come on my body. I have gathered it. Similarly, life is there, and it is gathering the matter to dress himself in a particular way. This is the varieties of life.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T004",
+        "speaker": "Svarūpa Dāmodara",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We give that example that the difference between life and matter... We live in a material body, but the material bodies, when a living entity stays inside a body, is fully automated, fully equipped.",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Life is enjoying, or trying to enjoy, the matter. Matter is prakṛti, and the living entity is puruṣa. The chief puruṣa is Kṛṣṇa, and we are trying to imitate Kṛṣṇa to enjoy. That is stated in the Bhagavad-gītā. Living entity is superior prakṛti. Apareyam itas tu viddhi me prakṛtiṁ paraḥ. It is a prakṛti, but we are trying to become puruṣa. This is struggle for existence.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Another nonsense. They are not producing food, they are producing motor tires, and still they will say \"shortage.\" Now, in this city of Atlanta or any big, big city, who is producing food? Everyone is eating; nobody is producing.",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Farmers are producing, and you are eating, but you are not producing. Therefore gradually your food will be shortage. You are depending on others. The farmers, they do not produce food for human being; they produce food for the cows.",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T012",
+        "speaker": "Svarūpa Dāmodara",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "For the cows?",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. You do not know this? These rascal produce for the animals, not for human.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T019",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "In the Bengali there is a saying, tomara ye bhalo vasa, mussulmane murgi posaya. That \"Your love is like the Muhammadans keeping chickens and love him.\" That means \"The chickens be fat, and I shall eat it.\" This is your love. They are keeping cows not for love, but for eating.",
+        "source_text_reference": "S01 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750302_MW_ATLANTA_S01_T021",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh. That is somewhere in India still. But here they keep cows not for protection---for eating. [break] ...chemical. Life is already there.",
+        "source_text_reference": "S01 turn 21",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750302_MW_ATLANTA_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750302_MW_ATLANTA_S01",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Atlanta 1975-03-02 Segment 1",
+      "work_id": "750302_MW_ATLANTA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_node_id": "750302_MW_ATLANTA",
+      "source_text_reference": "Segment 1",
+      "canonical_source_reference": "Morning Walk, Atlanta, March 2, 1975 — Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly provided in the input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750302_MW_ATLANTA_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 1 (matter vs life)",
+      "work_id": "750302_MW_ATLANTA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_node_id": "LECTURE_750302_MW_ATLANTA_S01",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Morning Walk, Atlanta, 1975-03-02, S01 T001",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750302_MW_ATLANTA_S01_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 3 (coat analogy)",
+      "work_id": "750302_MW_ATLANTA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_node_id": "LECTURE_750302_MW_ATLANTA_S01",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Morning Walk, Atlanta, 1975-03-02, S01 T003",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750302_MW_ATLANTA_S01_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn 5 (prakṛti/puruṣa, BG 7.5)",
+      "work_id": "750302_MW_ATLANTA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_node_id": "LECTURE_750302_MW_ATLANTA_S01",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Morning Walk, Atlanta, 1975-03-02, S01 T005",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript; quotes BG 7.5.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750302_MW_ATLANTA_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "BG 7.5 citation occurrence",
+      "work_id": "BG",
+      "chapter_id": "7",
+      "verse_id": "BG_7_5",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_node_id": "750302_MW_ATLANTA_S01_T005",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Bhagavad-gītā 7.5",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse fragment is partially/loosely quoted in conversation; reference BG 7.5 explicitly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "750302_MW_ATLANTA_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Matter is also there, but matter means it is sometimes manifest, sometimes not. But life is always existing.",
+      "english_rendering_for_retrieval": "Matter is sometimes manifest and sometimes unmanifest, but life always exists.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_ref": "750302_MW_ATLANTA_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Matter is also there, but matter means it is sometimes manifest, sometimes not. But life is always existing.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Matter is intermittently manifest/unmanifest; life (the living force) is always existing.",
+      "answers_questions": [
+        "What distinguishes matter from life?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "750302_MW_ATLANTA_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750302_MW_ATLANTA_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement by Prabhupāda; conversational context and jīva-tattva sensitivity reduce score.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750302_MW_ATLANTA_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like this coat. It has not automatically come on my body. I have gathered it. Similarly, life is there, and it is gathering the matter to dress himself in a particular way. This is the varieties of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_ref": "750302_MW_ATLANTA_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Just like this coat. It has not automatically come on my body. I have gathered it. Similarly, life is there, and it is gathering the matter to dress himself in a particular way. This is the varieties of life.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "As a coat does not come onto the body by itself but is gathered, the living entity gathers matter to clothe itself, producing the varieties of life.",
+      "answers_questions": [
+        "How does the living entity acquire a material body?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "750302_MW_ATLANTA_S01_REL_004",
+        "750302_MW_ATLANTA_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit analogy stated by Prabhupāda; jīva-tattva sensitivity and conversational context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750302_MW_ATLANTA_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Life is enjoying, or trying to enjoy, the matter. Matter is prakṛti, and the living entity is puruṣa. The chief puruṣa is Kṛṣṇa, and we are trying to imitate Kṛṣṇa to enjoy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_ref": "750302_MW_ATLANTA_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Life is enjoying, or trying to enjoy, the matter. Matter is prakṛti, and the living entity is puruṣa. The chief puruṣa is Kṛṣṇa, and we are trying to imitate Kṛṣṇa to enjoy.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "The living entity tries to enjoy matter (prakṛti) as puruṣa; Kṛṣṇa is the chief puruṣa whom the living entity imitates in the desire to enjoy.",
+      "answers_questions": [
+        "What is the relationship of the living entity to matter?",
+        "Who is the real puruṣa?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_003",
+        "750302_MW_ATLANTA_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "750302_MW_ATLANTA_S01_REL_005",
+        "750302_MW_ATLANTA_S01_REL_006"
+      ],
+      "process_chain_ids": [
+        "750302_MW_ATLANTA_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching; touches Kṛṣṇa-tattva and jīva-tattva, requiring senior review; conversational source.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750302_MW_ATLANTA_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Living entity is superior prakṛti. Apareyam itas tu viddhi me prakṛtiṁ paraḥ. It is a prakṛti, but we are trying to become puruṣa. This is struggle for existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_ref": "750302_MW_ATLANTA_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Living entity is superior prakṛti. Apareyam itas tu viddhi me prakṛtiṁ paraḥ. It is a prakṛti, but we are trying to become puruṣa. This is struggle for existence.",
+      "source_text_reference": "S01 turn 5",
+      "summary": "Citing BG 7.5, the living entity is Kṛṣṇa's superior energy (prakṛti); though prakṛti, it tries to become puruṣa (enjoyer), which is the struggle for existence.",
+      "answers_questions": [
+        "What is the living entity according to Bhagavad-gītā?",
+        "What is the cause of the struggle for existence?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "750302_MW_ATLANTA_S01_REL_007",
+        "750302_MW_ATLANTA_S01_REL_008",
+        "750302_MW_ATLANTA_S01_REL_009"
+      ],
+      "process_chain_ids": [
+        "750302_MW_ATLANTA_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Doctrine supported by quoted BG 7.5, but verse text is loosely quoted; jīva/Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750302_MW_ATLANTA_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In this city of Atlanta or any big, big city, who is producing food? Everyone is eating; nobody is producing. ... you are eating, but you are not producing. Therefore gradually your food will be shortage. You are depending on others.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_ref": "750302_MW_ATLANTA_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "In this city of Atlanta or any big, big city, who is producing food? Everyone is eating; nobody is producing. ... you are eating, but you are not producing. Therefore gradually your food will be shortage. You are depending on others.",
+      "source_text_reference": "S01 turns 7, 11",
+      "summary": "In modern cities people only consume and do not produce food; dependence on others' production will gradually cause food shortage.",
+      "answers_questions": [
+        "Why will food shortage occur in modern civilization?"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "Modern Commentary Layer",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "750302_MW_ATLANTA_S01_REL_012",
+        "750302_MW_ATLANTA_S01_REL_013"
+      ],
+      "process_chain_ids": [
+        "750302_MW_ATLANTA_S01_PC_002"
+      ],
+      "instruction_ids": [
+        "750302_MW_ATLANTA_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct, clear practical critique spanning two Prabhupāda turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750302_MW_ATLANTA_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They are keeping cows not for love, but for eating. ... here they keep cows not for protection---for eating.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "parent_ref": "750302_MW_ATLANTA_S01_T019",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "They are keeping cows not for love, but for eating. ... here they keep cows not for protection---for eating.",
+      "source_text_reference": "S01 turns 19, 21",
+      "summary": "In the West cows are kept not for protection or love but to be eaten, illustrated by a Bengali proverb about fattening chickens to eat them.",
+      "answers_questions": [
+        "Why do people in the West keep cows?"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Ethics and Character",
+        "Dharma and Duty",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "750302_MW_ATLANTA_S01_REL_014",
+        "750302_MW_ATLANTA_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750302_MW_ATLANTA_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement supported by a proverb analogy; conversational context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "750302_MW_ATLANTA_S01_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prakṛti",
+      "legacy_transliteration": "prakrti",
+      "base_form": "prakṛti",
+      "english_gloss": "material nature / energy; here, matter and also the living entity as superior energy",
+      "grammar_note": "feminine noun",
+      "source_text_reference": "S01 turn 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Prakriti",
+        "Concept_Matter",
+        "Concept_LivingEntity"
+      ],
+      "related_sanskrit_terms": [
+        "750302_MW_ATLANTA_S01_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly spoken and glossed in context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750302_MW_ATLANTA_S01_SKT_002",
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "puruṣa",
+      "legacy_transliteration": "purusa",
+      "base_form": "puruṣa",
+      "english_gloss": "enjoyer / person; the supreme enjoyer is Kṛṣṇa",
+      "grammar_note": "masculine noun",
+      "source_text_reference": "S01 turn 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Purusha",
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [
+        "750302_MW_ATLANTA_S01_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term explicitly spoken and glossed in context.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Matter",
+      "label": "Matter",
+      "type": "ontological_entity",
+      "aliases": [
+        "material energy"
+      ],
+      "sanskrit_labels": [
+        "prakṛti"
+      ],
+      "description": "Material substance that is sometimes manifest and sometimes unmanifest, inert until associated with life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 1",
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [
+        "750302_MW_ATLANTA_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750302_MW_ATLANTA_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialNature",
+        "Concept_Prakriti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept clearly present; canonical registry id to be confirmed in merge pass.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LivingEntity",
+      "label": "Living entity (jīva)",
+      "type": "theological_entity",
+      "aliases": [
+        "life",
+        "living force",
+        "soul"
+      ],
+      "sanskrit_labels": [
+        "jīva",
+        "prakṛti (superior)"
+      ],
+      "description": "The eternal living force that always exists, gathers matter to form bodies, and is Kṛṣṇa's superior energy that tries to enjoy matter as if it were the enjoyer.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1",
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 1",
+        "S01 turn 3",
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [
+        "750302_MW_ATLANTA_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_001",
+        "750302_MW_ATLANTA_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_001",
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "750302_MW_ATLANTA_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "750302_MW_ATLANTA_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Core jīva-tattva concept; sensitive, registry id pending.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Prakriti",
+      "label": "Prakṛti (energy/nature)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "nature",
+        "energy"
+      ],
+      "sanskrit_labels": [
+        "prakṛti"
+      ],
+      "description": "Energy of the Supreme; the inferior (material) energy is matter and the superior energy is the living entity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [
+        "750302_MW_ATLANTA_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_003",
+        "750302_MW_ATLANTA_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prakrti",
+        "Concept_Energy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named; registry resolution pending.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Purusha",
+      "label": "Puruṣa (enjoyer)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "enjoyer",
+        "person"
+      ],
+      "sanskrit_labels": [
+        "puruṣa"
+      ],
+      "description": "The enjoyer/person; the chief and real puruṣa is Kṛṣṇa, whom the living entity falsely tries to imitate.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [
+        "750302_MW_ATLANTA_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "750302_MW_ATLANTA_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Purusa",
+        "Concept_Enjoyer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and contrasted; registry resolution pending.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "the chief puruṣa",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead; the chief and only real puruṣa (enjoyer), whom living entities try to imitate.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [
+        "750302_MW_ATLANTA_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krsna",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva concept explicitly named; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_StruggleForExistence",
+      "label": "Struggle for existence",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The condition in which the living entity, though it is prakṛti, tries to become puruṣa (the enjoyer), resulting in a constant struggle.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "750302_MW_ATLANTA_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_StruggleForExistence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named as the consequence of the jīva imitating the puruṣa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VarietiesOfLife",
+      "label": "Varieties of life (species)",
+      "type": "domain_concept",
+      "aliases": [
+        "species of life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The diversity of bodily forms that arise from the living entity gathering matter to dress itself in particular ways.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpeciesOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as the outcome of the coat analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FoodShortage",
+      "label": "Food shortage",
+      "type": "modern_concept",
+      "aliases": [
+        "food scarcity"
+      ],
+      "sanskrit_labels": [],
+      "description": "The looming scarcity of food in modern society caused by a population that consumes but does not produce and depends on others.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 11"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 7",
+        "S01 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "750302_MW_ATLANTA_S01_PC_002"
+      ],
+      "related_instruction_ids": [
+        "750302_MW_ATLANTA_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FoodScarcity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly discussed as a modern economic consequence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CowProtection",
+      "label": "Cow protection",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The Vedic principle of keeping cows for protection rather than for slaughter and eating; contrasted here with Western cow-keeping for eating.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 21"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 19",
+        "S01 turn 21"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750302_MW_ATLANTA_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CowProtection"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied and contrasted (protection vs eating) in the discussion of cows.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "750302_MW_ATLANTA_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Matter is also there, but matter means it is sometimes manifest, sometimes not. But life is always existing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "claim_text": "Matter is sometimes manifest and sometimes unmanifest, but life (the living entity) is always existing.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "750302_MW_ATLANTA_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda; jīva-tattva sensitivity and conversational authority.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750302_MW_ATLANTA_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "life is there, and it is gathering the matter to dress himself in a particular way. This is the varieties of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "claim_text": "The living entity gathers matter to clothe itself in a particular way, and this produces the varieties of life (species).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 3",
+      "basis_chunk_ids": [
+        "750302_MW_ATLANTA_S01_IC_002"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated via coat analogy; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750302_MW_ATLANTA_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Life is enjoying, or trying to enjoy, the matter. Matter is prakṛti, and the living entity is puruṣa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "claim_text": "The living entity tries to enjoy matter; matter is prakṛti and the living entity acts as puruṣa (enjoyer).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "750302_MW_ATLANTA_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; jīva-tattva and prakṛti/puruṣa sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750302_MW_ATLANTA_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "The chief puruṣa is Kṛṣṇa, and we are trying to imitate Kṛṣṇa to enjoy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "claim_text": "Kṛṣṇa is the chief (real) puruṣa, and living entities are trying to imitate Kṛṣṇa in order to enjoy.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "750302_MW_ATLANTA_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva sensitivity requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750302_MW_ATLANTA_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Living entity is superior prakṛti. ... It is a prakṛti, but we are trying to become puruṣa. This is struggle for existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "claim_text": "As stated in Bhagavad-gītā (7.5), the living entity is the superior energy (prakṛti) of Kṛṣṇa; though it is prakṛti, it tries to become puruṣa, and this attempt is the struggle for existence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 5",
+      "basis_chunk_ids": [
+        "750302_MW_ATLANTA_S01_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by BG 7.5 citation but verse loosely quoted; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750302_MW_ATLANTA_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everyone is eating; nobody is producing. ... you are eating, but you are not producing. Therefore gradually your food will be shortage. You are depending on others.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "claim_text": "In modern cities people consume food without producing it, depending on others; this dependence will gradually cause food shortage.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turns 7, 11",
+      "basis_chunk_ids": [
+        "750302_MW_ATLANTA_S01_IC_005"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clear practical argument assembled across two Prabhupāda turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750302_MW_ATLANTA_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They are keeping cows not for love, but for eating. ... here they keep cows not for protection---for eating.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "claim_text": "In the West cows are kept not for protection or love but to be eaten.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turns 19, 21",
+      "basis_chunk_ids": [
+        "750302_MW_ATLANTA_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated and reinforced with a proverb analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "LECTURE_750302_MW_ATLANTA_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "750302_MW_ATLANTA_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_002",
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "LECTURE_750302_MW_ATLANTA_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "750302_MW_ATLANTA_S01_T005",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750302_MW_ATLANTA_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn directly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750302_MW_ATLANTA_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn asserts the claim via the coat analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750302_MW_ATLANTA_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn directly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "Concept_LivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied: Kṛṣṇa is the chief puruṣa whom the living entity merely imitates.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Living entity is a small part/energy; Kṛṣṇa is the chief enjoyer.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_007",
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750302_MW_ATLANTA_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly recites a fragment of BG 7.5.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_008",
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750302_MW_ATLANTA_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 7.5 cited to support that the living entity is the superior energy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750302_MW_ATLANTA_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn asserts the struggle-for-existence claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "Concept_LivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_Matter",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 1, 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Life (always existing) is explicitly distinguished from matter (intermittently manifest).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "Concept_LivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_VarietiesOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The living entity gathering matter produces the varieties of life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "Concept_Matter",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Prakriti",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "\"Matter is prakṛti\" stated explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Purusha",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "\"The chief puruṣa is Kṛṣṇa\" stated explicitly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Kṛṣṇa is identified as the chief (real) puruṣa.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "Concept_StruggleForExistence",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSED_BY",
+      "target_node_id": "Concept_LivingEntity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 81,
+      "confidence_band": "medium",
+      "confidence_reason": "The living entity (prakṛti) trying to become puruṣa is stated to be the struggle for existence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Struggle for existence arises from the living entity trying to become the enjoyer (puruṣa).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750302_MW_ATLANTA_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 7, 11",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turns assert the food-shortage critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "750302_MW_ATLANTA_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turns 6, 7",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "750302_MW_ATLANTA_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the premise that ocean/technological schemes answer food scarcity, locating the real cause in non-production.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_T019",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750302_MW_ATLANTA_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 19, 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states cows are kept for eating not protection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "750302_MW_ATLANTA_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 19",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The chicken-fattening proverb illustrates keeping cows for eating.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "750302_MW_ATLANTA_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The coat analogy illustrates how the living entity gathers a body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_CowProtection",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 21",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied prescription: cows should be kept for protection, not eating.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750302_MW_ATLANTA_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "source_node_id": "750302_MW_ATLANTA_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "750302_MW_ATLANTA_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 12, 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Svarūpa's clarifying question 'For the cows?' is answered by Prabhupāda in the next turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "750302_MW_ATLANTA_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 1, 3",
+      "canonical_source_reference": "Morning Walk, Atlanta, 1975-03-02, S01",
+      "raw_text_pointer": "Matter is also there... But life is always existing. ... life is there, and it is gathering the matter to dress himself in a particular way.",
+      "short_evidence_phrase": "life is always existing; it gathers matter to dress itself",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from Prabhupāda's turns.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750302_MW_ATLANTA_S01_EV_002",
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 5",
+      "canonical_source_reference": "Morning Walk, Atlanta, 1975-03-02, S01 T005 (citing BG 7.5)",
+      "raw_text_pointer": "Matter is prakṛti, and the living entity is puruṣa. The chief puruṣa is Kṛṣṇa... Living entity is superior prakṛti. Apareyam itas tu viddhi me prakṛtiṁ paraḥ.",
+      "short_evidence_phrase": "living entity is superior prakṛti; chief puruṣa is Kṛṣṇa (BG 7.5)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct turn with a loosely quoted BG 7.5 fragment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750302_MW_ATLANTA_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turns 7, 11",
+      "canonical_source_reference": "Morning Walk, Atlanta, 1975-03-02, S01",
+      "raw_text_pointer": "Everyone is eating; nobody is producing. ... you are eating, but you are not producing. Therefore gradually your food will be shortage. You are depending on others.",
+      "short_evidence_phrase": "consume but not produce → depend on others → food shortage",
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from Prabhupāda's turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "750302_MW_ATLANTA_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 7.5",
+      "citation_text_or_pointer": "S01 turn 5",
+      "quoted_text_as_appears": "Apareyam itas tu viddhi me prakṛtiṁ paraḥ",
+      "quoted_text_iast": "apareyam itas tu viddhi me prakṛtiṁ paraḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "But besides this inferior nature, understand My superior energy (prakṛti).",
+      "citation_marker_text": "That is stated in the Bhagavad-gītā ... Bg. 7.5",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750302_MW_ATLANTA_S01_T005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_LivingEntity",
+        "Concept_Prakriti"
+      ],
+      "normalized_reference_candidate": "BG_7_5",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Kṛṣṇa in the Gītā",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "apareyam itas tu",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_5",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_5_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_5_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_5"
+      ],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Reference BG 7.5 explicitly named, but the Sanskrit fragment is loosely quoted ('apareyam itas tu' vs canonical 'apareyam itas tv anyām'); needs source verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "750302_MW_ATLANTA_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Coat gathered onto the body",
+      "source_domain": "a person gathering and putting on a coat",
+      "target_domain": "the living entity gathering matter to form a body",
+      "analogy_summary": "Just as a coat does not come onto the body automatically but is gathered and worn, the living entity gathers matter to dress itself in a particular bodily form, giving rise to the varieties of life.",
+      "illustrates_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_LivingEntity",
+        "Concept_Matter",
+        "Concept_VarietiesOfLife"
+      ],
+      "source_text_reference": "S01 turn 3",
+      "limitations": "A coat is inert and externally chosen; the acquisition of a body is governed by nature and karma rather than casual free choice, so the analogy illustrates agency and covering, not the mechanism of embodiment.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "750302_MW_ATLANTA_S01_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "cultural_example",
+      "title_or_label": "Muhammadans fattening chickens (Bengali proverb)",
+      "source_domain": "someone lovingly feeding chickens to fatten them for eating",
+      "target_domain": "people keeping cows ostensibly out of love but actually for slaughter",
+      "analogy_summary": "A Bengali saying (tomara ye bhalo vasa, mussulmane murgi posaya) compares professed 'love' for cows to the way chickens are kept and fattened only to be eaten — such love is really appetite.",
+      "illustrates_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_CowProtection"
+      ],
+      "source_text_reference": "S01 turn 19",
+      "limitations": "A proverb about chickens generalizes motive; it illustrates self-interested affection, not a precise analysis of all animal husbandry.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Proverb explicitly cited and explained by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "750302_MW_ATLANTA_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Impending food shortage will be solved by ocean/technological food schemes",
+      "view_summary": "Because food on the earth's surface is said to be running short, planners have schemes to procure food from under the ocean to meet the coming scarcity.",
+      "who_or_what_holds_view": "modern scientists / planners (reported by Svarūpa Dāmodara)",
+      "refuted_by_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_006"
+      ],
+      "source_text_reference": "S01 turns 6, 7",
+      "refutation_reason": "Prabhupāda calls it 'nonsense': the real cause of scarcity is that everyone eats but nobody produces food, not a lack of technological schemes; people produce motor tires, not food.",
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "View is reported by audience and explicitly dismissed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "750302_MW_ATLANTA_S01_PC_001",
+      "applies_to_verse_ids": [
+        "BG_7_5"
+      ],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Living entity imitating the enjoyer and the struggle for existence",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S01 turn 5",
+      "central_claim_id": "750302_MW_ATLANTA_S01_CL_005",
+      "related_concept_ids": [
+        "Concept_LivingEntity",
+        "Concept_Prakriti",
+        "Concept_Purusha",
+        "Concept_Krishna",
+        "Concept_StruggleForExistence"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "750302_MW_ATLANTA_S01_PC_001_STEP_001",
+          "step_label": "living entity is superior prakṛti",
+          "step_description": "The living entity is constitutionally Kṛṣṇa's superior energy (prakṛti).",
+          "source_text_reference": "S01 turn 5",
+          "related_concept_ids": [
+            "Concept_LivingEntity",
+            "Concept_Prakriti"
+          ],
+          "leads_to_step_id": "750302_MW_ATLANTA_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "750302_MW_ATLANTA_S01_PC_001_STEP_002",
+          "step_label": "tries to become puruṣa",
+          "step_description": "Though prakṛti, the living entity tries to become puruṣa (the enjoyer), imitating Kṛṣṇa.",
+          "source_text_reference": "S01 turn 5",
+          "related_concept_ids": [
+            "Concept_Purusha",
+            "Concept_Krishna"
+          ],
+          "leads_to_step_id": "750302_MW_ATLANTA_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "750302_MW_ATLANTA_S01_PC_001_STEP_003",
+          "step_label": "struggle for existence",
+          "step_description": "This attempt to be the enjoyer results in the struggle for existence.",
+          "source_text_reference": "S01 turn 5",
+          "related_concept_ids": [
+            "Concept_StruggleForExistence"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 83,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence explicitly laid out by Prabhupāda; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "750302_MW_ATLANTA_S01_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Consuming without producing leads to food shortage",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S01 turns 7, 11",
+      "central_claim_id": "750302_MW_ATLANTA_S01_CL_006",
+      "related_concept_ids": [
+        "Concept_FoodShortage"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sociology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "750302_MW_ATLANTA_S01_PC_002_STEP_001",
+          "step_label": "everyone eats, nobody produces",
+          "step_description": "In big cities everyone consumes food but no one produces it.",
+          "source_text_reference": "S01 turn 7",
+          "related_concept_ids": [],
+          "leads_to_step_id": "750302_MW_ATLANTA_S01_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "750302_MW_ATLANTA_S01_PC_002_STEP_002",
+          "step_label": "dependence on others",
+          "step_description": "Consumers become dependent on others (farmers) for their food.",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [],
+          "leads_to_step_id": "750302_MW_ATLANTA_S01_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "750302_MW_ATLANTA_S01_PC_002_STEP_003",
+          "step_label": "gradual food shortage",
+          "step_description": "This dependence gradually results in food shortage.",
+          "source_text_reference": "S01 turn 11",
+          "related_concept_ids": [
+            "Concept_FoodShortage"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Causal sequence explicitly reasoned by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "750302_MW_ATLANTA_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that life (the living entity) is always existing and distinct from matter, which is only sometimes manifest.",
+      "basis_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_LivingEntity",
+        "Concept_Matter"
+      ],
+      "source_text_reference": "S01 turn 1",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied understanding-instruction from the life/matter distinction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "750302_MW_ATLANTA_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "application",
+      "instruction": "Produce one's own food rather than only consuming and depending on others, to avoid the gradual onset of food shortage.",
+      "basis_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_FoodShortage"
+      ],
+      "source_text_reference": "S01 turns 7, 11",
+      "application_domains": [
+        "preaching_content",
+        "economics",
+        "community_development"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied practical application of the food-shortage critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "750302_MW_ATLANTA_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Keep cows for protection, not for eating; genuine care is not the self-interested affection that fattens an animal to slaughter it.",
+      "basis_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_CowProtection"
+      ],
+      "source_text_reference": "S01 turns 19, 21",
+      "application_domains": [
+        "cow_protection",
+        "preaching_content",
+        "ethics"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "application_only",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied prescription from the protection-vs-eating contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Ontology",
+    "Jiva-tattva",
+    "Theology / Bhagavat-tattva",
+    "Consciousness Studies",
+    "Philology and Sanskrit Semantics",
+    "Scriptural Citation Layer",
+    "Economics",
+    "Sociology",
+    "Modern Commentary Layer",
+    "Dharma and Duty",
+    "Ethics and Character",
+    "Preaching and Mission Layer",
+    "Anthropology of Life Forms"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "750302_MW_ATLANTA_S01_SF_001",
+      "topic": "jiva-tattva / Krishna-tattva (prakṛti vs puruṣa; living entity imitating Kṛṣṇa)",
+      "node_ids": [
+        "750302_MW_ATLANTA_S01_CL_003",
+        "750302_MW_ATLANTA_S01_CL_004",
+        "750302_MW_ATLANTA_S01_CL_005",
+        "Concept_LivingEntity",
+        "Concept_Krishna",
+        "Concept_Purusha"
+      ],
+      "senior_review_required": true,
+      "note": "Sensitive jīva/Kṛṣṇa-tattva content: the living entity (prakṛti) is distinct from and subordinate to Kṛṣṇa (chief puruṣa). Must not be read as oneness/identity.",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "The segment contains analogies (coat; Bengali chicken proverb) and philosophical/economic discussion but no narrated incident, episode, līlā, or personal anecdote; the proverb is modeled as an analogy, not a story.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps provided; timestamp_status is PENDING_ALIGNMENT. Segment ids and turn references preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets were not supplied in the manifest; turn-level references are used instead.",
+      "impact": "low",
+      "action_required": "populate_offsets_if_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses jīva-tattva and Kṛṣṇa-tattva (prakṛti/puruṣa, living entity imitating Kṛṣṇa). Related chunks, claims, concepts, and the citation carry senior_review_required: true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "The input manifest metadata gives authority_code P0C (Morning Walk / conversational) while the input speaker_turns carried P0B. Per the inheritance rule for MW/RC/IV units, P0C (family SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta false) was emitted on all Prabhupāda nodes; the quoted BG verse retains its own P0A quoted-source authority with P0B quoting-context. Flagging the P0B/P0C discrepancy for human confirmation.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NEEDS_SOURCE_VERIFICATION",
+      "detail": "BG 7.5 is loosely quoted ('apareyam itas tu viddhi me prakṛtiṁ paraḥ' vs canonical 'apareyam itas tv anyāṁ prakṛtiṁ viddhi me parām'). Verse text and reference should be verified against Bhagavad-gītā As It Is before canonical import.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The segment ends mid-thought ('[break] ...chemical. Life is already there.'), continuing into S02's discussion of molecules/chemicals and the origin of life. Captured as a cross_segment_link_candidate.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "stories_or_events is empty; the segment has analogies and discussion but no narrative incident. See source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 14,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 11,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "BG 7.5 loosely quoted — verify verse text.",
+      "Authority P0C emitted per MW inheritance rule despite P0B in input turns."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "750302_MW_ATLANTA_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750302_MW_ATLANTA_S01_T012",
+      "question_text_or_pointer": "For the cows?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750302_MW_ATLANTA_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 12",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Short clarifying question by Svarūpa Dāmodara, immediately answered.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "750302_MW_ATLANTA_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750302_MW_ATLANTA_S01"
+      ],
+      "answered_by_turn_id": "750302_MW_ATLANTA_S01_T013",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750302_MW_ATLANTA_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "750302_MW_ATLANTA_S01_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 13",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda confirms grain is grown to feed animals that are then eaten.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "750302_MW_ATLANTA_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "750302_MW_ATLANTA_S01_T021",
+      "to_segment_id": "750302_MW_ATLANTA_S02",
+      "to_reference_hint": "Segment ends '[break] ...chemical. Life is already there.' continuing into S02's debate on whether life arises from molecules/chemicals.",
+      "evidence_span_or_pointer": "S01 turn 21: '...chemical. Life is already there.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear mid-thought continuation into the molecule/life-origin discussion of S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema; all content (life/matter ontology, prakṛti/puruṣa, modern economic critique, cow protection) maps to existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "750302_MW_ATLANTA_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node IDs use the segment prefix 750302_MW_ATLANTA_S01_ (or LECTURE_750302_MW_ATLANTA_S01 for the segment node). Canonical concept IDs (Concept_*) intentionally use the shared global registry namespace per the global concept registry rule, with merge_candidate actions."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Maintain the distinction that the living entity (prakṛti) merely imitates Kṛṣṇa (the chief puruṣa) and is not identical with or equal to Him.",
+    "notes": "Prakṛti/puruṣa and 'imitate Kṛṣṇa' language is doctrinally safe as stated (eternal distinction preserved); flagged for senior review only due to jīva/Kṛṣṇa-tattva sensitivity."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the loosely quoted BG 7.5 Sanskrit against Bhagavad-gītā As It Is.",
+      "Human confirmation of P0C vs P0B authority for Prabhupāda's Morning Walk turns."
+    ],
+    "minor_improvements": [
+      "Populate char offsets and timestamps when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

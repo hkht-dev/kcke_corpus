@@ -1,0 +1,4001 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750314_RC2_TEHRAN_S05",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750314_RC2_TEHRAN_S05",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "750314_RC2_TEHRAN.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750314_RC2_TEHRAN_S05",
+    "lecture_id": "750314_RC2_TEHRAN",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750314_RC2_TEHRAN_S05",
+    "segment_index": 5,
+    "total_segments": 31,
+    "previous_segment_id": "750314_RC2_TEHRAN_S04",
+    "next_segment_id": "750314_RC2_TEHRAN_S06",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750314_RC2_TEHRAN_S05>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750314_RC2_TEHRAN_S05>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room Conversation, Tehran",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with a quoted Sanskrit verse (BG 2.20) within it.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience guests non-authoritative",
+    "section_type": "qa_segment",
+    "date": "1975-03-14",
+    "place": "Tehran",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750314_RC2_TEHRAN / segment S05",
+    "canonical_source_reference": "Room Conversation, Tehran, 14 March 1975, segment S05",
+    "raw_text_ref": "750314_RC2_TEHRAN_S05",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750314_RC2_TEHRAN",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1975-03-14",
+    "location": "Tehran",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750314_RC2_TEHRAN_S05",
+    "segment_index": 5,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S05 of the Tehran Room Conversation, covering laws of nature as laws of God executed through material nature, God's rule being perfect, the indestructibility and transmigration of the soul (BG 2.20), karma determining the next body, and the human form as the opportunity to realize the Absolute.",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_2_20"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_2_20"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T001",
+        "speaker": "Ātreya Ṛṣi",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Do the laws of nature also make distinction, Prabhupāda?",
+        "source_text_reference": "S05 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Laws of nature means laws of God. It is executed through the machine of nature.",
+        "source_text_reference": "S05 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T003",
+        "speaker": "Ātreya Ṛṣi",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "And that machine also makes distinction, doesn't it?",
+        "source_text_reference": "S05 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No.",
+        "source_text_reference": "S05 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T005",
+        "speaker": "Ātreya Ṛṣi",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No judgment?",
+        "source_text_reference": "S05 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The machine... Just like I push certain button, it acts in a certain way. I push another button, it acts in another way. Just as computer machine, it is a very complicated machine, but it does not act automatically. One man who knows, he puts the button and it acts.",
+        "source_text_reference": "S05 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T007",
+        "speaker": "Guest (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If the laws of nature are the laws of God, then how is it that sometimes they're even crueler... more violent than the actions which ordinary men do, than that of a tyrant or a murderer?",
+        "source_text_reference": "S05 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Rules, God rules, are perfect, and it is being perfectly done. Sometimes we misunderstand.",
+        "source_text_reference": "S05 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T009",
+        "speaker": "Guest (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then how do we take the meaning of earthquakes and natural disasters which could destroy the lives of pure people as well as impure people?",
+        "source_text_reference": "S05 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "No, every life is pure. The body is pure and impure. So anyway, after destruction, the life is not destroyed. Na hanyate hanyamāne śarīre (Bg. 2.20). The destruction of body does not mean that the soul is destroyed. He gets another body... he transmigrates to another body. And so far your question about the earthquake... suppose if there is plane crash, there are many good men, bad men, so everyone is crashed. But the good man gets a good body again; the bad man gets a bad body again.",
+        "source_text_reference": "S05 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T011",
+        "speaker": "Guest (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The good man gets a better body or a good body?",
+        "source_text_reference": "S05 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "Good, better or worst, bad, according to his karma. Just like your shirt, you throw away on account of being old. Now you have to purchase another. But there are many varieties of shirt-coat. As you pay for it, you get. If you can pay nice price, you get silk shirt-coat. But if you cannot, you get ordinary cotton or jute. So your body will be according to your karma, or work. [pause] Why the other boys went away? Two, three boys?",
+        "source_text_reference": "S05 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T013",
+        "speaker": "Parivrājakācārya",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They said they had to go.",
+        "source_text_reference": "S05 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh. So these things has to be learned first, that 'I am not this body; I am spirit soul. I am changing my body, and this is botheration.' So if there is any way to stop this changing, that is required. That is possible to be done in this human form of life.",
+        "source_text_reference": "S05 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T015",
+        "speaker": "Guest (3)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Is there any chance to understand how the Absolute thing?",
+        "source_text_reference": "S05 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, this is the chance, human body. If you want to know, you can know. Here is the chance.",
+        "source_text_reference": "S05 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T017",
+        "speaker": "Guest (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Is there a way of knowing that the body you inhabited before was of a inferior quality than the one you're inhabiting now, or...",
+        "source_text_reference": "S05 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S05_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Inferior quality, just like cats and dog. That is inferior quality.",
+        "source_text_reference": "S05 turn 18",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750314_RC2_TEHRAN_S05",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "750314_RC2_TEHRAN_S05_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Tehran — Segment S05",
+      "work_id": "750314_RC2_TEHRAN",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_node_id": "750314_RC2_TEHRAN",
+      "source_text_reference": "S05",
+      "canonical_source_reference": "Room Conversation, Tehran, 1975-03-14, S05",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary and content explicit in the delimited target.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750314_RC2_TEHRAN_S05_T002_NODE",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — laws of nature are laws of God",
+      "work_id": "750314_RC2_TEHRAN",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_node_id": "750314_RC2_TEHRAN_S05_SEG",
+      "source_text_reference": "S05 turn 2",
+      "canonical_source_reference": "Room Conversation Tehran S05 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750314_RC2_TEHRAN_S05_T010_NODE",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — soul indestructible, transmigrates by karma",
+      "work_id": "750314_RC2_TEHRAN",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_node_id": "750314_RC2_TEHRAN_S05_SEG",
+      "source_text_reference": "S05 turn 10",
+      "canonical_source_reference": "Room Conversation Tehran S05 T010",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; quotes BG 2.20.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750314_RC2_TEHRAN_S05_CIT_001_NODE",
+      "node_type": "ScripturalCitation",
+      "label": "BG 2.20 — na hanyate hanyamāne śarīre",
+      "work_id": "BG",
+      "chapter_id": "BG_2",
+      "verse_id": "BG_2_20",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_node_id": "750314_RC2_TEHRAN_S05_T010_NODE",
+      "source_text_reference": "S05 turn 10",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 2.20",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse fragment explicitly cited with reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S05_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Laws of nature means laws of God. It is executed through the machine of nature.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S05_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Laws of nature means laws of God. It is executed through the machine of nature.",
+      "source_text_reference": "S05 turn 2",
+      "summary": "The laws of nature are identical with the laws of God, enforced through the agency (machine) of material nature.",
+      "answers_questions": [
+        "750314_RC2_TEHRAN_S05_Q_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_001"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S05_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda; conversational context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S05_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "computer machine... it does not act automatically. One man who knows, he puts the button and it acts.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S05_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "The machine... Just like I push certain button, it acts in a certain way... Just as computer machine, it is a very complicated machine, but it does not act automatically. One man who knows, he puts the button and it acts.",
+      "source_text_reference": "S05 turn 6",
+      "summary": "Material nature works like a computer/machine that does not act on its own; it is operated by a conscious controller (God).",
+      "answers_questions": [
+        "750314_RC2_TEHRAN_S05_Q_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology",
+        "Theology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_002"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S05_REL_002",
+        "750314_RC2_TEHRAN_S05_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicit; interpretation of 'one man who knows' as God is contextually clear.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S05_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Rules, God rules, are perfect, and it is being perfectly done. Sometimes we misunderstand.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S05_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Rules, God rules, are perfect, and it is being perfectly done. Sometimes we misunderstand.",
+      "source_text_reference": "S05 turn 8",
+      "summary": "God's laws are perfect and perfectly executed; apparent cruelty is a human misunderstanding.",
+      "answers_questions": [
+        "750314_RC2_TEHRAN_S05_Q_003"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_003"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S05_REL_003",
+        "750314_RC2_TEHRAN_S05_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated refutation of the 'God is cruel' objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S05_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "every life is pure. The body is pure and impure... the life is not destroyed. Na hanyate hanyamāne śarīre... The destruction of body does not mean that the soul is destroyed... he transmigrates to another body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S05_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "No, every life is pure. The body is pure and impure. So anyway, after destruction, the life is not destroyed. Na hanyate hanyamāne śarīre [Bg. 2.20]. The destruction of body does not mean that the soul is destroyed. No. He gets another body... he transmigrates to another body.",
+      "source_text_reference": "S05 turn 10",
+      "summary": "The soul (life) is always pure and is never destroyed when the body perishes; it transmigrates to another body — supported by BG 2.20.",
+      "answers_questions": [
+        "750314_RC2_TEHRAN_S05_Q_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Eschatology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_004",
+        "750314_RC2_TEHRAN_S05_CL_005",
+        "750314_RC2_TEHRAN_S05_CL_006"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S05_REL_004",
+        "750314_RC2_TEHRAN_S05_REL_005",
+        "750314_RC2_TEHRAN_S05_REL_013",
+        "750314_RC2_TEHRAN_S05_REL_014"
+      ],
+      "process_chain_ids": [
+        "750314_RC2_TEHRAN_S05_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and scripturally grounded (BG 2.20); jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S05_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "according to his karma. Just like your shirt... many varieties of shirt-coat. As you pay for it, you get... So your body will be according to your karma, or work.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S05_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "Good, better or worst, bad, according to his karma. Just like your shirt, you throw away on account of being old... there are many varieties of shirt-coat. As you pay for it, you get. If you can pay nice price, you get silk shirt-coat. But if you cannot, you get ordinary cotton or jute. So your body will be according to your karma, or work.",
+      "source_text_reference": "S05 turn 12",
+      "summary": "The quality of one's next body is determined by one's karma (work), illustrated by the purchase of varieties of shirt-coat.",
+      "answers_questions": [
+        "750314_RC2_TEHRAN_S05_Q_005"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_007"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S05_REL_006",
+        "750314_RC2_TEHRAN_S05_REL_015"
+      ],
+      "process_chain_ids": [
+        "750314_RC2_TEHRAN_S05_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Causal claim stated with supporting analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S05_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "these things has to be learned first, that 'I am not this body; I am spirit soul...' So if there is any way to stop this changing, that is required. That is possible to be done in this human form of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S05_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "So these things has to be learned first, that 'I am not this body; I am spirit soul. I am changing my body, and this is botheration.' So if there is any way to stop this changing, that is required. That is possible to be done in this human form of life.",
+      "source_text_reference": "S05 turn 14",
+      "summary": "One must first learn that the self is not the body but spirit soul; stopping the repeated change of bodies is the real necessity and is achievable in the human form of life.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Soteriology",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_008",
+        "750314_RC2_TEHRAN_S05_CL_009"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S05_REL_007",
+        "750314_RC2_TEHRAN_S05_REL_016",
+        "750314_RC2_TEHRAN_S05_REL_017"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750314_RC2_TEHRAN_S05_INS_001",
+        "750314_RC2_TEHRAN_S05_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction; touches liberation/jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S05_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes, this is the chance, human body. If you want to know, you can know. Here is the chance.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S05_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Yes, this is the chance, human body. If you want to know, you can know. Here is the chance.",
+      "source_text_reference": "S05 turn 16",
+      "summary": "The human form of life is the opportunity to understand the Absolute Truth.",
+      "answers_questions": [
+        "750314_RC2_TEHRAN_S05_Q_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_010"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S05_REL_008",
+        "750314_RC2_TEHRAN_S05_REL_018"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement answering the question about understanding the Absolute.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S05_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Inferior quality, just like cats and dog. That is inferior quality.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S05_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Inferior quality, just like cats and dog. That is inferior quality.",
+      "source_text_reference": "S05 turn 18",
+      "summary": "Animal bodies such as those of cats and dogs are examples of an inferior grade of body.",
+      "answers_questions": [
+        "750314_RC2_TEHRAN_S05_Q_007"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_011"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S05_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Brief direct statement; some dependence on prior turn for referent.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "750314_RC2_TEHRAN_S05_ST_karma",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "karma",
+      "legacy_transliteration": "karma",
+      "base_form": "karma",
+      "english_gloss": "work; fruitive action determining one's next body",
+      "grammar_note": null,
+      "source_text_reference": "S05 turn 12",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Karma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken in the segment with gloss 'work'.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750314_RC2_TEHRAN_S05_ST_nahanyate",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "other",
+      "sanskrit": null,
+      "iast": "na hanyate hanyamāne śarīre",
+      "legacy_transliteration": "na hanyate hanyamane sarire",
+      "base_form": null,
+      "english_gloss": "(the soul) is not slain when the body is slain",
+      "grammar_note": "Fragment of BG 2.20 quoted within the conversation.",
+      "source_text_reference": "S05 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_IndividualSoul",
+        "Concept_MaterialBody"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse fragment explicitly quoted with BG 2.20 reference.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_LawsOfNature",
+      "label": "Laws of Nature",
+      "type": "domain_concept",
+      "aliases": [
+        "natural law"
+      ],
+      "sanskrit_labels": [],
+      "description": "The regulating principles governing material nature, understood as identical with the laws of God.",
+      "canonical_definition": "The laws operating in material nature, which are the laws of God enacted through nature's agency.",
+      "definition_source_refs": [
+        "S05 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 1",
+        "S05 turn 2",
+        "S05 turn 7"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NatureLaws",
+        "Concept_MaterialLaw"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LawsOfGod",
+      "label": "Laws of God",
+      "type": "theological_entity",
+      "aliases": [
+        "God's rules",
+        "divine law"
+      ],
+      "sanskrit_labels": [],
+      "description": "The perfect ordinances of the Supreme Lord that govern all nature and action.",
+      "canonical_definition": "The laws of the Supreme Lord, perfect and perfectly executed.",
+      "definition_source_refs": [
+        "S05 turn 2",
+        "S05 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 2",
+        "S05 turn 8"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_001",
+        "750314_RC2_TEHRAN_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_001",
+        "750314_RC2_TEHRAN_S05_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DivineLaw"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLord",
+      "label": "God (Supreme Lord)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "the Supreme"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Supreme controller who directs material nature and whose laws are the laws of nature.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S05 turn 2",
+        "S05 turn 6",
+        "S05 turn 8"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_God",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "God identified as the controller behind nature's machine.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialNature",
+      "label": "Material Nature (machine of nature)",
+      "type": "ontological_entity",
+      "aliases": [
+        "prakṛti",
+        "nature's machine"
+      ],
+      "sanskrit_labels": [
+        "prakṛti"
+      ],
+      "description": "The inert material energy that executes God's laws like a machine and does not act independently.",
+      "canonical_definition": "The material energy functioning as God's machine, inert and acting only under divine direction.",
+      "definition_source_refs": [
+        "S05 turn 2",
+        "S05 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 2",
+        "S05 turn 3",
+        "S05 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Prakriti"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Machine-of-nature imagery explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual Soul (spirit soul)",
+      "type": "theological_entity",
+      "aliases": [
+        "spirit soul",
+        "ātmā",
+        "jīva",
+        "life"
+      ],
+      "sanskrit_labels": [
+        "ātmā",
+        "jīva"
+      ],
+      "description": "The eternal living entity, always pure, that is never destroyed when the body perishes.",
+      "canonical_definition": "The indestructible spiritual self, distinct from the material body, that transmigrates from body to body.",
+      "definition_source_refs": [
+        "S05 turn 10",
+        "S05 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 10",
+        "S05 turn 14"
+      ],
+      "related_sanskrit_terms": [
+        "750314_RC2_TEHRAN_S05_ST_nahanyate"
+      ],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_004",
+        "750314_RC2_TEHRAN_S05_CL_005",
+        "750314_RC2_TEHRAN_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "750314_RC2_TEHRAN_S05_PC_001"
+      ],
+      "related_instruction_ids": [
+        "750314_RC2_TEHRAN_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Jiva",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Core jīva-tattva concept directly taught and scripturally grounded.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialBody",
+      "label": "Material Body",
+      "type": "ontological_entity",
+      "aliases": [
+        "body",
+        "śarīra"
+      ],
+      "sanskrit_labels": [
+        "śarīra"
+      ],
+      "description": "The temporary material covering of the soul, which is pure or impure and is changed at death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 10",
+        "S05 turn 12",
+        "S05 turn 14",
+        "S05 turn 18"
+      ],
+      "related_sanskrit_terms": [
+        "750314_RC2_TEHRAN_S05_ST_nahanyate"
+      ],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_005",
+        "750314_RC2_TEHRAN_S05_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004",
+        "750314_RC2_TEHRAN_S05_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "750314_RC2_TEHRAN_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Deha",
+        "Concept_PhysicalBody"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Repeatedly referenced and contrasted with the soul.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Transmigration",
+      "label": "Transmigration of the Soul",
+      "type": "process",
+      "aliases": [
+        "reincarnation",
+        "change of body"
+      ],
+      "sanskrit_labels": [],
+      "description": "The soul's passage from a destroyed body into a new body, the next body determined by karma.",
+      "canonical_definition": "The process by which the indestructible soul takes a new body after the destruction of the present one.",
+      "definition_source_refs": [
+        "S05 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 10",
+        "S05 turn 12",
+        "S05 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_004",
+        "750314_RC2_TEHRAN_S05_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "750314_RC2_TEHRAN_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Samsara",
+        "Concept_Reincarnation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly taught process.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Karma",
+      "label": "Karma (work)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "work",
+        "fruitive action"
+      ],
+      "sanskrit_labels": [
+        "karma"
+      ],
+      "description": "One's actions, which determine the quality of the body obtained in the next life.",
+      "canonical_definition": "Work or action that conditions the type of body a soul receives after death.",
+      "definition_source_refs": [
+        "S05 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 12"
+      ],
+      "related_sanskrit_terms": [
+        "750314_RC2_TEHRAN_S05_ST_karma"
+      ],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "750314_RC2_TEHRAN_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Karma",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Karma_canonical"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term and function explicitly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanFormOfLife",
+      "label": "Human Form of Life",
+      "type": "domain_concept",
+      "aliases": [
+        "human body",
+        "human life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The human birth, which is the opportunity to stop transmigration and understand the Absolute Truth.",
+      "canonical_definition": "The human form of life, uniquely able to realize God and stop the cycle of bodily change.",
+      "definition_source_refs": [
+        "S05 turn 14",
+        "S05 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 14",
+        "S05 turn 16"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_009",
+        "750314_RC2_TEHRAN_S05_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750314_RC2_TEHRAN_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated as the chance for realization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BodilyIdentification",
+      "label": "Bodily Identification",
+      "type": "refuted_view",
+      "aliases": [
+        "I am this body"
+      ],
+      "sanskrit_labels": [],
+      "description": "The misconception that the self is the material body, to be corrected by spiritual knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750314_RC2_TEHRAN_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BodilyConceptOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Referenced as the error to be corrected.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SelfRealization",
+      "label": "Knowledge of the Self (I am spirit soul)",
+      "type": "state",
+      "aliases": [
+        "spiritual knowledge",
+        "self-knowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "The realization that one is not the body but eternal spirit soul.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750314_RC2_TEHRAN_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Epistemology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SoulKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated as what must be learned first.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Liberation",
+      "label": "Liberation (stopping bodily change)",
+      "type": "state",
+      "aliases": [
+        "mokṣa",
+        "stopping transmigration"
+      ],
+      "sanskrit_labels": [],
+      "description": "The cessation of the repeated change of material bodies, the real goal, attainable in human life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750314_RC2_TEHRAN_S05_INS_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Moksha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Liberation referenced as 'stop this changing'; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AbsoluteTruth",
+      "label": "Absolute Truth",
+      "type": "theological_entity",
+      "aliases": [
+        "the Absolute"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ultimate reality that the human form of life has the opportunity to understand.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 turn 15",
+        "S05 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "S05 turn 15",
+        "S05 turn 16"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AbsoluteTruth_canonical"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "high",
+      "confidence_reason": "Referenced in the Q&A about understanding the Absolute.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Laws of nature means laws of God. It is executed through the machine of nature.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "The laws of nature are the laws of God, executed through the agency (machine) of material nature.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 2",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just as computer machine... it does not act automatically. One man who knows, he puts the button and it acts.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "Material nature functions like a complex machine and does not act on its own; it works only under the direction of the conscious controller (God).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 6",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_002"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology",
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Stated via the computer analogy; the controller is contextually God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Rules, God rules, are perfect, and it is being perfectly done. Sometimes we misunderstand.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "God's laws are perfect and perfectly executed; what appears cruel or unjust is due to human misunderstanding.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 8",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated in reply to the 'God is cruel' objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_004",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "the life is not destroyed. Na hanyate hanyamāne śarīre... The destruction of body does not mean that the soul is destroyed... he transmigrates to another body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "When the body is destroyed the soul is not destroyed; the soul transmigrates to another body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 10",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 94,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and grounded in BG 2.20.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "every life is pure. The body is pure and impure.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "Every living being (soul) is pure; purity and impurity pertain to the material body, not to the soul.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 10",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the good man gets a good body again; the bad man gets a bad body again.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "After death a good man again receives a good body and a bad man again receives a bad body, even when many die together (as in a disaster or crash).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 10",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated answering the disaster question.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So your body will be according to your karma, or work.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "The quality of the body one obtains next is determined by one's karma (work), as a shirt-coat is obtained according to the price one pays.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 12",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_005"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Causal claim stated with supporting analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I am not this body; I am spirit soul. I am changing my body, and this is botheration.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "One must first learn that one is not the material body but spirit soul that continually changes bodies, which is a source of trouble.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 14",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated as the first thing to be learned.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if there is any way to stop this changing, that is required. That is possible to be done in this human form of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "Stopping the repeated change of bodies is the real necessity, and it can be accomplished in the human form of life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 14",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; liberation sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yes, this is the chance, human body. If you want to know, you can know.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "The human body is the opportunity to understand the Absolute Truth; one who wants to know can know.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 16",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S05_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Inferior quality, just like cats and dog. That is inferior quality.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "claim_text": "Animal bodies such as those of cats and dogs are examples of an inferior grade of body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 turn 18",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S05_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Brief statement, referent from prior question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_T002_NODE",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750314_RC2_TEHRAN_S05_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "750314_RC2_TEHRAN_S05_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 6",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Computer analogy illustrates nature-as-directed-machine.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_T008_CL_003_SRC",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "750314_RC2_TEHRAN_S05_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S05 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's claim (CL_003) refutes the 'God's laws are cruel' view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "source_node_id aliases Claim 750314_RC2_TEHRAN_S05_CL_003.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_004",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_T010_NODE",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750314_RC2_TEHRAN_S05_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.20 explicitly quoted in the turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_005",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750314_RC2_TEHRAN_S05_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "BG 2.20 supports the indestructibility-of-soul claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "750314_RC2_TEHRAN_S05_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 12",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Shirt-coat analogy illustrates karma-determined body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_T014_NODE2",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750314_RC2_TEHRAN_S05_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn asserts the 'not this body' claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "source_node_id refers to speaker turn T014 (see source_hierarchy).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "SUPPORTED_BY",
+      "target_node_id": "750314_RC2_TEHRAN_S05_EV_006",
+      "target_node_type": "Evidence",
+      "source_text_reference": "S05 turn 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Claim pointed to its evidence span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_CL_011",
+      "source_node_type": "Claim",
+      "relationship_type": "SUPPORTED_BY",
+      "target_node_id": "750314_RC2_TEHRAN_S05_EV_007",
+      "target_node_type": "Evidence",
+      "source_text_reference": "S05 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Claim pointed to its evidence span.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "Concept_LawsOfNature",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_LawsOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "'Laws of nature means laws of God' is an identity/definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "Concept_MaterialNature",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_SupremeLord",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 6",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Nature acts only under God's direction (machine/operator).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "Concept_SupremeLord",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_MaterialNature",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 6",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "God operates (sets in motion) nature's machine.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to the segment's machine/operator teaching, not a general cosmogony claim.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Soul not destroyed when body is destroyed — distinct entities.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "UNDERGOES",
+      "target_node_id": "Concept_Transmigration",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Soul transmigrates to another body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "Concept_Karma",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_MaterialBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 12",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Karma",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Karma determines the quality of the next body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "Concept_SelfRealization",
+      "source_node_type": "Concept",
+      "relationship_type": "CORRECTS",
+      "target_node_id": "Concept_BodilyIdentification",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Knowledge 'I am spirit soul' corrects bodily identification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Liberation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Stopping bodily change is possible in human life.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_AbsoluteTruth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 turn 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Human body is the chance to understand the Absolute.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_Q_004",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "750314_RC2_TEHRAN_S05_ANS_004",
+      "target_node_type": "Answer",
+      "source_text_reference": "S05 turns 9-10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Disaster question answered by the soul/transmigration reply.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S05_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S05_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "750314_RC2_TEHRAN_S05_T002_NODE",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S05",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 96,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of turn within segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S05_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 2",
+      "canonical_source_reference": "Room Conversation Tehran 1975-03-14 S05 T002",
+      "raw_text_pointer": "Laws of nature means laws of God. It is executed through the machine of nature.",
+      "short_evidence_phrase": "Laws of nature means laws of God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S05_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 6",
+      "canonical_source_reference": "Room Conversation Tehran 1975-03-14 S05 T006",
+      "raw_text_pointer": "Just as computer machine... it does not act automatically. One man who knows, he puts the button and it acts.",
+      "short_evidence_phrase": "computer does not act automatically",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S05_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 8",
+      "canonical_source_reference": "Room Conversation Tehran 1975-03-14 S05 T008",
+      "raw_text_pointer": "Rules, God rules, are perfect, and it is being perfectly done. Sometimes we misunderstand.",
+      "short_evidence_phrase": "God rules are perfect",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S05_EV_004",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S05 turn 10",
+      "canonical_source_reference": "Room Conversation Tehran S05 T010 quoting Bhagavad-gītā 2.20",
+      "raw_text_pointer": "the life is not destroyed. Na hanyate hanyamāne śarīre [Bg. 2.20]. The destruction of body does not mean that the soul is destroyed... he transmigrates to another body.",
+      "short_evidence_phrase": "na hanyate hanyamāne śarīre",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance quoting BG 2.20.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S05_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 12",
+      "canonical_source_reference": "Room Conversation Tehran 1975-03-14 S05 T012",
+      "raw_text_pointer": "So your body will be according to your karma, or work.",
+      "short_evidence_phrase": "body according to karma",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance with shirt-coat analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S05_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turns 14-16",
+      "canonical_source_reference": "Room Conversation Tehran 1975-03-14 S05 T014/T016",
+      "raw_text_pointer": "'I am not this body; I am spirit soul...' ...if there is any way to stop this changing, that is required. That is possible to be done in this human form of life. ...this is the chance, human body.",
+      "short_evidence_phrase": "human form is the chance to stop bodily change",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance across adjacent Prabhupāda turns.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S05_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 turn 18",
+      "canonical_source_reference": "Room Conversation Tehran 1975-03-14 S05 T018",
+      "raw_text_pointer": "Inferior quality, just like cats and dog. That is inferior quality.",
+      "short_evidence_phrase": "cats and dogs are inferior bodies",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "750314_RC2_TEHRAN_S05_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 2.20",
+      "citation_text_or_pointer": "S05 turn 10",
+      "quoted_text_as_appears": "Na hanyate hanyamāne śarīre",
+      "quoted_text_iast": "na hanyate hanyamāne śarīre",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 2.20",
+      "appears_in_paragraph_id": "750314_RC2_TEHRAN_S05_T010",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750314_RC2_TEHRAN_S05_T010_NODE"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_MaterialBody",
+        "Concept_Transmigration"
+      ],
+      "normalized_reference_candidate": "BG_2_20",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation/purport); spoken by Lord Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "na hanyate",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_2_20",
+      "linked_prabhupada_translation_node_candidate_id": "BG_2_20_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_2_20_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_2_20"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 turn 10",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse fragment explicitly quoted with BG 2.20 reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "750314_RC2_TEHRAN_S05_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Computer/button machine operated by a knower",
+      "source_domain": "a complicated computer machine that acts only when a knowing operator pushes a button",
+      "target_domain": "material nature, which executes God's laws only under the direction of the Supreme controller",
+      "analogy_summary": "A computer, however complex, does not act automatically; a man who knows presses the button and it acts — just as material nature does not act on its own but under God's direction.",
+      "illustrates_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialNature",
+        "Concept_SupremeLord"
+      ],
+      "source_text_reference": "S05 turn 6",
+      "limitations": "A machine is inert and designed; the analogy should not imply God is merely a mechanical operator or that nature has no living entities acting within it.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicit in the turn.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "750314_RC2_TEHRAN_S05_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Varieties of shirt-coat bought according to price",
+      "source_domain": "throwing away an old shirt and purchasing another (silk, cotton, or jute) according to the price one pays",
+      "target_domain": "the soul receiving a new body whose quality is determined by one's karma",
+      "analogy_summary": "As one discards an old shirt and obtains a new shirt-coat of a quality matching the price paid, the soul discards the old body and obtains a new body of a quality matching its karma.",
+      "illustrates_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Karma",
+        "Concept_MaterialBody",
+        "Concept_Transmigration"
+      ],
+      "source_text_reference": "S05 turn 12",
+      "limitations": "Purchasing a garment is a voluntary market transaction; the next body is awarded by karmic law and divine arrangement, not chosen at will.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicit in the turn.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "750314_RC2_TEHRAN_S05_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "God's natural laws are cruel/unjust",
+      "view_summary": "The view, raised by the guest, that because the laws of nature can be more violent and cruel than a tyrant or murderer and because disasters destroy pure and impure alike, God's laws are cruel or unjust.",
+      "who_or_what_holds_view": "Guest (2) (audience questioner)",
+      "refuted_by_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_003",
+        "750314_RC2_TEHRAN_S05_CL_004",
+        "750314_RC2_TEHRAN_S05_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_003",
+        "750314_RC2_TEHRAN_S05_CL_004"
+      ],
+      "source_text_reference": "S05 turns 7, 9",
+      "refutation_reason": "Prabhupāda replies that God's rules are perfect and perfectly executed and that we sometimes misunderstand; further, the soul is never destroyed (BG 2.20) and each being receives a body according to its karma, so no real injustice occurs.",
+      "domain_tags": [
+        "Theology",
+        "Ethics and Character",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Objection and refutation both explicit in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "750314_RC2_TEHRAN_S05_PC_001",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Transmigration: body destroyed, soul takes a new body according to karma",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "S05 turns 10, 12",
+      "central_claim_id": "750314_RC2_TEHRAN_S05_CL_004",
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_MaterialBody",
+        "Concept_Transmigration",
+        "Concept_Karma"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jiva-tattva",
+        "Karma"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "750314_RC2_TEHRAN_S05_PC_001_STEP_001",
+          "step_label": "body destroyed",
+          "step_description": "The present material body is destroyed (e.g., by death, disaster, or crash).",
+          "source_text_reference": "S05 turn 10",
+          "related_concept_ids": [
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "750314_RC2_TEHRAN_S05_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "750314_RC2_TEHRAN_S05_PC_001_STEP_002",
+          "step_label": "soul not destroyed",
+          "step_description": "The soul (life) is not destroyed when the body is destroyed (na hanyate hanyamāne śarīre, BG 2.20).",
+          "source_text_reference": "S05 turn 10",
+          "related_concept_ids": [
+            "Concept_IndividualSoul"
+          ],
+          "leads_to_step_id": "750314_RC2_TEHRAN_S05_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "750314_RC2_TEHRAN_S05_PC_001_STEP_003",
+          "step_label": "soul takes another body",
+          "step_description": "The soul transmigrates to another body.",
+          "source_text_reference": "S05 turn 10",
+          "related_concept_ids": [
+            "Concept_Transmigration",
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": "750314_RC2_TEHRAN_S05_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "750314_RC2_TEHRAN_S05_PC_001_STEP_004",
+          "step_label": "quality determined by karma",
+          "step_description": "The quality of the new body (good/bad) is determined by the soul's karma, as a shirt-coat is obtained according to the price paid.",
+          "source_text_reference": "S05 turns 10, 12",
+          "related_concept_ids": [
+            "Concept_Karma",
+            "Concept_MaterialBody"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence explicitly taught and grounded in BG 2.20.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "750314_RC2_TEHRAN_S05_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "First learn and understand that 'I am not this body; I am spirit soul,' and that one is continually changing bodies, which is a source of trouble.",
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_SelfRealization",
+        "Concept_IndividualSoul",
+        "Concept_BodilyIdentification"
+      ],
+      "source_text_reference": "S05 turn 14",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated as the first thing to be learned.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "750314_RC2_TEHRAN_S05_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Seek the way to stop the repeated change of bodies, understanding that this is the real necessity and that it can be achieved in the human form of life.",
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_009",
+        "750314_RC2_TEHRAN_S05_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanFormOfLife",
+        "Concept_Liberation",
+        "Concept_AbsoluteTruth"
+      ],
+      "source_text_reference": "S05 turns 14, 16",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; liberation sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology",
+    "Ontology",
+    "Cosmology",
+    "Jiva-tattva",
+    "Eschatology",
+    "Karma",
+    "Soteriology",
+    "Epistemology",
+    "Anthropology of Life Forms",
+    "Ethics and Character",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "750314_RC2_TEHRAN_S05_SVF_001",
+      "topic": "jiva-tattva",
+      "detail": "Teaching on the indestructibility and transmigration of the individual soul (distinct from the body), grounded in BG 2.20.",
+      "node_refs": [
+        "750314_RC2_TEHRAN_S05_CL_004",
+        "750314_RC2_TEHRAN_S05_CL_005",
+        "Concept_IndividualSoul",
+        "750314_RC2_TEHRAN_S05_PC_001"
+      ],
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "750314_RC2_TEHRAN_S05_SVF_002",
+      "topic": "liberation",
+      "detail": "Teaching that the repeated change of bodies can be stopped in the human form of life (liberation).",
+      "node_refs": [
+        "750314_RC2_TEHRAN_S05_CL_009",
+        "Concept_Liberation",
+        "750314_RC2_TEHRAN_S05_INS_002"
+      ],
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "The target segment contains Q&A dialogue and two teaching analogies but no narrated story, incident, līlā, or personal anecdote, so no Story/Event node was created.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are not aligned (timestamp_status PENDING_ALIGNMENT); segment-prefixed IDs and turn references preserve alignment for later timestamp attachment.",
+      "impact": "low",
+      "action_required": "timestamp_alignment_pass"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets were not supplied in the input manifest for S05; turn ordinals are used as source references.",
+      "impact": "low",
+      "action_required": "offset_alignment_pass"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input segment speaker_turns carried authority_code P0B for Prabhupāda, but the lecture manifest and the mandatory authority-inheritance rule classify RC (room conversation) units as P0C (can_define_siddhanta false). P0C was emitted on all nodes per the overriding rule; a human may review whether P0B is intended.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment contains jīva-tattva (soul, transmigration) and liberation teaching; senior review flagged on the relevant nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "quoting_context_authority_code set to null for the BG 2.20 citation because the quoting context is a P0C room conversation, which is outside the schema enum (P0B | null) for that field; quoted-source authority recorded as P0A.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "stories_or_events is empty; see source_gap_report — the segment contains no narrative/story material (analogies are modeled separately).",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 8,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority tier conflict between input turns (P0B) and manifest/mandatory rule (P0C); resolved to P0C."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "750314_RC2_TEHRAN_S05_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750314_RC2_TEHRAN_S05_T001",
+      "question_text_or_pointer": "Do the laws of nature also make distinction?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750314_RC2_TEHRAN_S05_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn 1",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "750314_RC2_TEHRAN_S05_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750314_RC2_TEHRAN_S05_T003",
+      "question_text_or_pointer": "And that machine also makes distinction / no judgment?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750314_RC2_TEHRAN_S05_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turns 3, 5",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit follow-up question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "750314_RC2_TEHRAN_S05_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750314_RC2_TEHRAN_S05_T007",
+      "question_text_or_pointer": "Why are the laws of nature sometimes crueler/more violent than a tyrant or murderer, if they are God's laws?",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750314_RC2_TEHRAN_S05_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn 7",
+      "confidence_score_percent": 94,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit objection.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "750314_RC2_TEHRAN_S05_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750314_RC2_TEHRAN_S05_T009",
+      "question_text_or_pointer": "How to take the meaning of earthquakes and disasters that destroy pure and impure alike?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750314_RC2_TEHRAN_S05_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn 9",
+      "confidence_score_percent": 94,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "750314_RC2_TEHRAN_S05_Q_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750314_RC2_TEHRAN_S05_T011",
+      "question_text_or_pointer": "Does the good man get a better body or a good body?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750314_RC2_TEHRAN_S05_ANS_005"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn 11",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "750314_RC2_TEHRAN_S05_Q_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750314_RC2_TEHRAN_S05_T015",
+      "question_text_or_pointer": "Is there any chance to understand the Absolute?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750314_RC2_TEHRAN_S05_ANS_006"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn 15",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit (somewhat elliptical) question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "750314_RC2_TEHRAN_S05_Q_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750314_RC2_TEHRAN_S05_T017",
+      "question_text_or_pointer": "Is there a way of knowing that the body inhabited before was of inferior quality to the present one?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750314_RC2_TEHRAN_S05_ANS_007"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 turn 17",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "750314_RC2_TEHRAN_S05_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "answered_by_turn_id": "750314_RC2_TEHRAN_S05_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750314_RC2_TEHRAN_S05_Q_001"
+      ],
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_001"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn 2",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "750314_RC2_TEHRAN_S05_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "answered_by_turn_id": "750314_RC2_TEHRAN_S05_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750314_RC2_TEHRAN_S05_Q_002"
+      ],
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turns 4, 6",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer via the computer analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "750314_RC2_TEHRAN_S05_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "answered_by_turn_id": "750314_RC2_TEHRAN_S05_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750314_RC2_TEHRAN_S05_Q_003"
+      ],
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn 8",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer refuting the cruelty objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "750314_RC2_TEHRAN_S05_ANS_004",
+      "applies_to_verse_ids": [
+        "BG_2_20"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "answered_by_turn_id": "750314_RC2_TEHRAN_S05_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750314_RC2_TEHRAN_S05_Q_004"
+      ],
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_004",
+        "750314_RC2_TEHRAN_S05_CL_005",
+        "750314_RC2_TEHRAN_S05_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn 10",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer grounded in BG 2.20.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "750314_RC2_TEHRAN_S05_ANS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "answered_by_turn_id": "750314_RC2_TEHRAN_S05_T012",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750314_RC2_TEHRAN_S05_Q_005"
+      ],
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn 12",
+      "confidence_score_percent": 91,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer with shirt-coat analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "750314_RC2_TEHRAN_S05_ANS_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "answered_by_turn_id": "750314_RC2_TEHRAN_S05_T016",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750314_RC2_TEHRAN_S05_Q_006"
+      ],
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_010"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn 16",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "750314_RC2_TEHRAN_S05_ANS_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S05"
+      ],
+      "answered_by_turn_id": "750314_RC2_TEHRAN_S05_T018",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750314_RC2_TEHRAN_S05_Q_007"
+      ],
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S05_CL_011"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 turn 18",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct (partial) answer giving cats and dogs as inferior bodies.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "750314_RC2_TEHRAN_S05_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "750314_RC2_TEHRAN_S05_CL_008",
+      "to_segment_id": "750314_RC2_TEHRAN_S03",
+      "to_reference_hint": "Prior discussion that 'I am not this body; I am spirit soul' (child's body/changing body argument).",
+      "evidence_span_or_pointer": "S05 turn 14: 'these things has to be learned first, that I am not this body; I am spirit soul.'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation of the body/soul teaching from S03.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "750314_RC2_TEHRAN_S05_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "750314_RC2_TEHRAN_S05_CL_009",
+      "to_segment_id": "750314_RC2_TEHRAN_S06",
+      "to_reference_hint": "Next segment develops how to stop the change of bodies via Kṛṣṇa consciousness / purification (four regulative principles).",
+      "evidence_span_or_pointer": "S05 turn 14: 'if there is any way to stop this changing, that is required. That is possible to be done in this human form of life.'",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'way to stop changing' is taken up explicitly in S06.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable by the registered schema/domains emerged; all content maps to existing node, relationship, chunk, and domain types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "750314_RC2_TEHRAN_S05",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "All node IDs are prefixed with the segment id 750314_RC2_TEHRAN_S05, except shared global concept IDs (Concept_*) and the normalized verse reference BG_2_20, which are canonical cross-source identifiers by design."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Teachings on jīva-tattva (indestructible, transmigrating soul distinct from body) and liberation are handled within standard siddhānta; flagged for senior review per sensitivity rule, no doctrinally unsafe wording detected."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the P0B vs P0C authority conflict between the input speaker_turns and the manifest/mandatory rule.",
+      "Attach timestamps and character offsets in a later alignment pass."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace fields if the source file name/offsets become available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

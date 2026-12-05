@@ -1,0 +1,2422 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750314_RC2_TEHRAN_S21",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750314_RC2_TEHRAN_S21",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "750314_RC2_TEHRAN.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750314_RC2_TEHRAN_S21",
+    "lecture_id": "750314_RC2_TEHRAN",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750314_RC2_TEHRAN_S21",
+    "segment_index": 21,
+    "total_segments": 31,
+    "previous_segment_id": "750314_RC2_TEHRAN_S20",
+    "next_segment_id": "750314_RC2_TEHRAN_S22",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750314_RC2_TEHRAN_S21>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750314_RC2_TEHRAN_S21>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_7_7",
+      "BG_18_65"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English room conversation with quoted Sanskrit verses (BG 7.7, BG 18.65) in IAST.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "qa_segment",
+    "date": "1975-03-14",
+    "place": "Tehran",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750314_RC2_TEHRAN / segment S21",
+    "canonical_source_reference": "Room Conversation, Tehran, March 14, 1975 — segment S21",
+    "raw_text_ref": "750314_RC2_TEHRAN_S21",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750314_RC2_TEHRAN",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1975-03-14",
+    "location": "Tehran",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750314_RC2_TEHRAN_S21",
+    "segment_index": 21,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue in which Prabhupāda establishes, from Bhagavad-gītā 7.7 and 18.65, that God means the Supreme, that Kṛṣṇa declares Himself that Supreme, and that whatever form God has must be accepted as God; with a refutation of Radhakrishnan's impersonalist reading.",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_7_7",
+      "BG_18_65"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_7_7",
+      "BG_18_65"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "750314_RC2_TEHRAN_S21_T001",
+        "speaker": "Guest (5)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I think we have to define the concept of God first, and then only...",
+        "source_text_reference": "S21 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S21_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That He says, mattaḥ parataraṁ nānyat Bg. 7.7. 'God' means the Supreme. So He says, 'There is no more superior supreme than Me,' then He is God...",
+        "source_text_reference": "S21 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S21_T024",
+        "speaker": "Dr. Movebhed",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, I think, sir, when they say that comment, Radhakrishnan, when they say that, it's not important to know whether...",
+        "source_text_reference": "S21 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750314_RC2_TEHRAN_S21_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But Radhakrishnan says, 'It is not to Kṛṣṇa.' When Kṛṣṇa says, man-manā bhava mad-bhakto mad-yājī māṁ namaskuru Bg. 18.65...",
+        "source_text_reference": "S21 turn 25",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750314_RC2_TEHRAN_S21",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "750314_RC2_TEHRAN_S21_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation Tehran — segment S21 (concept of God)",
+      "work_id": "750314_RC2_TEHRAN",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 21,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_7",
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "parent_node_id": "750314_RC2_TEHRAN",
+      "source_text_reference": "S21",
+      "canonical_source_reference": "Room Conversation, Tehran, 1975-03-14, S21",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly provided in manifest and markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750314_RC2_TEHRAN_S21_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — God means the Supreme (BG 7.7)",
+      "work_id": "750314_RC2_TEHRAN",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "parent_node_id": "750314_RC2_TEHRAN_S21_SEG",
+      "source_text_reference": "S21 turn 4",
+      "canonical_source_reference": "Room Conversation, Tehran, 1975-03-14, S21 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn with explicit speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750314_RC2_TEHRAN_S21_T025",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — Radhakrishnan contradiction (BG 18.65)",
+      "work_id": "750314_RC2_TEHRAN",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 25,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "parent_node_id": "750314_RC2_TEHRAN_S21_SEG",
+      "source_text_reference": "S21 turn 25",
+      "canonical_source_reference": "Room Conversation, Tehran, 1975-03-14, S21 T025",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn with explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750314_RC2_TEHRAN_S21_T003",
+      "node_type": "SpeakerTurn",
+      "label": "Guest (5) question — what is that concept of God",
+      "work_id": "750314_RC2_TEHRAN",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "parent_node_id": "750314_RC2_TEHRAN_S21_SEG",
+      "source_text_reference": "S21 turn 3",
+      "canonical_source_reference": "Room Conversation, Tehran, 1975-03-14, S21 T003",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Audience question with explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S21_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That He says, mattaḥ parataraṁ nānyat Bg. 7.7. 'God' means the Supreme. So He says, 'There is no more superior supreme than Me,' then He is God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S21_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "That He says, mattaḥ parataraṁ nānyat Bg. 7.7. 'God' means the Supreme. So He says, 'There is no more superior supreme than Me,' then He is God.",
+      "source_text_reference": "S21 turn 4",
+      "summary": "God is defined as the Supreme; Kṛṣṇa in BG 7.7 declares none is superior to Him, hence He is God.",
+      "answers_questions": [
+        "750314_RC2_TEHRAN_S21_Q_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_001"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S21_REL_001",
+        "750314_RC2_TEHRAN_S21_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with explicit verse reference; Krishna-tattva sensitivity lowers from full.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S21_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And if you accept the teachings of Bhagavad-gītā, then you have to accept He is God. Otherwise what you have understood, Bhagavad-gītā? You have manufactured your own way.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S21_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "And if you accept the teachings of Bhagavad-gītā, then you have to accept He is God. Otherwise what you have understood, Bhagavad-gītā? You have manufactured your own way.",
+      "source_text_reference": "S21 turn 4",
+      "summary": "Accepting Bhagavad-gītā entails accepting Kṛṣṇa as God; interpreting it otherwise is manufacturing one's own concept.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_002"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S21_REL_002",
+        "750314_RC2_TEHRAN_S21_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750314_RC2_TEHRAN_S21_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; involves hermeneutic/Krishna-tattva sensitivity requiring review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S21_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, no, no. There may be different form, but that form is God. Then you have to accept Him God. ... Whatever it may be, that form is God. ... Kṛṣṇa may have many forms, God may have many forms, but that form is God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S21_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "There may be different form, but that form is God. Then you have to accept Him God. ... Whatever it may be, that form is God. ... Kṛṣṇa may have many forms, God may have many forms, but that form is God.",
+      "source_text_reference": "S21 turns 10, 14, 16, 21, 23",
+      "summary": "Whatever form God has — personal, multiple, or even conceived as formless/light — that form is God and must be accepted as God; the Supreme form of God is the defining point of Bhagavad-gītā.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_003"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S21_REL_003",
+        "750314_RC2_TEHRAN_S21_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750314_RC2_TEHRAN_S21_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeated and clear in the turns; Kṛṣṇa-tattva / form-of-God sensitivity warrants senior review before doctrinal use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750314_RC2_TEHRAN_S21_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But Radhakrishnan says, 'It is not to Kṛṣṇa.' When Kṛṣṇa says, man-manā bhava mad-bhakto mad-yājī māṁ namaskuru Bg. 18.65, Radhakrishnan says, 'It is not to Kṛṣṇa.' Then if he accepts Kṛṣṇa as God, why does he say, 'It is not to Kṛṣṇa'?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "parent_ref": "750314_RC2_TEHRAN_S21_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "But Radhakrishnan says, 'It is not to Kṛṣṇa.' When Kṛṣṇa says, man-manā bhava mad-bhakto mad-yājī māṁ namaskuru Bg. 18.65, Radhakrishnan says, 'It is not to Kṛṣṇa.' Then if he accepts Kṛṣṇa as God, why does he say, 'It is not to Kṛṣṇa'?",
+      "source_text_reference": "S21 turn 25",
+      "summary": "Radhakrishnan's commentary is self-contradictory: it diverts BG 18.65's command to think of and surrender to Kṛṣṇa away from Kṛṣṇa, while nominally accepting Kṛṣṇa as God.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_004"
+      ],
+      "relationship_ids": [
+        "750314_RC2_TEHRAN_S21_REL_007",
+        "750314_RC2_TEHRAN_S21_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated critique; Māyāvāda/impersonalist sensitivity requires review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "750314_RC2_TEHRAN_S21_ST_001",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "parataram",
+      "legacy_transliteration": null,
+      "base_form": "paratara",
+      "english_gloss": "superior; higher",
+      "grammar_note": "Used in 'mattaḥ parataram' = superior to Me.",
+      "source_text_reference": "S21 turn 4 (BG 7.7 quoted)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_GodAsSupreme"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken within quoted verse; gloss standard.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750314_RC2_TEHRAN_S21_ST_002",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "dhanañjaya",
+      "legacy_transliteration": null,
+      "base_form": "dhanañjaya",
+      "english_gloss": "winner of wealth; a name of Arjuna",
+      "grammar_note": "Vocative address to Arjuna in BG 7.7.",
+      "source_text_reference": "S21 turn 4 (BG 7.7 quoted)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Arjuna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Standard name of Arjuna spoken in quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna",
+        "Keśava",
+        "Supreme Personality of Godhead"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Being who in Bhagavad-gītā declares Himself the highest, than whom there is nothing superior, and is therefore God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S21 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S21 turn 4",
+        "S21 turn 23",
+        "S21 turn 25"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject of the segment; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodAsSupreme",
+      "label": "God as the Supreme",
+      "type": "theological_entity",
+      "aliases": [
+        "the Supreme",
+        "Supreme Being",
+        "supreme"
+      ],
+      "sanskrit_labels": [],
+      "description": "The definition of God as that than whom there is none superior; the highest being.",
+      "canonical_definition": "God means the Supreme — that than whom there is no one higher.",
+      "definition_source_refs": [
+        "S21 turn 4",
+        "S21 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "S21 turn 4",
+        "S21 turn 22",
+        "S21 turn 23"
+      ],
+      "related_sanskrit_terms": [
+        "750314_RC2_TEHRAN_S21_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GodAsSupreme",
+        "Concept_SupremeBeing"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined by Prabhupāda in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FormOfGod",
+      "label": "Form of God",
+      "type": "theological_entity",
+      "aliases": [
+        "form of the Supreme",
+        "God's form"
+      ],
+      "sanskrit_labels": [],
+      "description": "The form in which God appears; whatever that form (personal, multiple, or conceived as formless/light), it is God and must be accepted as God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S21 turn 14",
+        "S21 turn 16",
+        "S21 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "S21 turn 8",
+        "S21 turn 10",
+        "S21 turn 14",
+        "S21 turn 16",
+        "S21 turn 21",
+        "S21 turn 23"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750314_RC2_TEHRAN_S21_INS_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FormOfGod"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeatedly asserted; form-of-God / Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "domain_concept",
+      "aliases": [
+        "Bhagavad-gita",
+        "Gītā"
+      ],
+      "sanskrit_labels": [
+        "bhagavad-gītā"
+      ],
+      "description": "The scripture spoken by Kṛṣṇa, treated here as the authoritative source for the concept of God; must be accepted as it is rather than reinterpreted.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S21 turn 2",
+        "S21 turn 4",
+        "S21 turn 23"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750314_RC2_TEHRAN_S21_INS_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Repeatedly named as the authoritative source in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Radhakrishnan",
+      "label": "Dr. Radhakrishnan",
+      "type": "person",
+      "aliases": [
+        "Sarvepalli Radhakrishnan"
+      ],
+      "sanskrit_labels": [],
+      "description": "A modern commentator on Bhagavad-gītā whom Prabhupāda critiques for diverting BG 18.65's instruction away from Kṛṣṇa while nominally accepting Kṛṣṇa as God.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S21 turn 24",
+        "S21 turn 25"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Radhakrishnan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as the subject of the critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Arjuna",
+      "label": "Arjuna (Dhanañjaya)",
+      "type": "person",
+      "aliases": [
+        "Dhanañjaya",
+        "Pārtha"
+      ],
+      "sanskrit_labels": [
+        "arjuna",
+        "dhanañjaya"
+      ],
+      "description": "The recipient of Bhagavad-gītā, addressed as Dhanañjaya in the quoted verse BG 7.7.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S21 turn 4"
+      ],
+      "related_sanskrit_terms": [
+        "750314_RC2_TEHRAN_S21_ST_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Arjuna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named via vocative 'dhanañjaya' in the quoted verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "750314_RC2_TEHRAN_S21_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That He says, mattaḥ parataraṁ nānyat Bg. 7.7. 'God' means the Supreme. So He says, 'There is no more superior supreme than Me,' then He is God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "claim_text": "God means the Supreme; since Kṛṣṇa declares in Bhagavad-gītā 7.7 that there is no one superior to Him, He is God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S21 turn 4",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S21_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with explicit verse citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S21_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And if you accept the teachings of Bhagavad-gītā, then you have to accept He is God. Otherwise what you have understood, Bhagavad-gītā? You have manufactured your own way.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "claim_text": "To genuinely accept the teachings of Bhagavad-gītā is to accept Kṛṣṇa as God; reading it otherwise is to manufacture one's own concept rather than understanding the Gītā.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S21 turn 4",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S21_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_002"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; hermeneutic doctrinal sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S21_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There may be different form, but that form is God. Then you have to accept Him God. ... Whatever it may be, that form is God. ... Kṛṣṇa may have many forms, God may have many forms, but that form is God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "claim_text": "Whatever form God has — personal, in many forms, or even conceived as formless/light — that form is God and must be accepted as God; this is the understanding of Bhagavad-gītā.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S21 turns 10, 14, 16, 21, 23",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S21_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeated and clear; Kṛṣṇa-tattva / form-of-God sensitivity requires senior review before any doctrinal use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750314_RC2_TEHRAN_S21_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But Radhakrishnan says, 'It is not to Kṛṣṇa.' When Kṛṣṇa says, man-manā bhava mad-bhakto mad-yājī māṁ namaskuru Bg. 18.65 ... Then if he accepts Kṛṣṇa as God, why does he say, 'It is not to Kṛṣṇa'?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "claim_text": "Radhakrishnan's reading of Bhagavad-gītā 18.65 is self-contradictory: it claims the verse's instruction to think of, worship and surrender to Kṛṣṇa is 'not to Kṛṣṇa', even while nominally accepting Kṛṣṇa as God.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S21 turn 25",
+      "basis_chunk_ids": [
+        "750314_RC2_TEHRAN_S21_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated critique with explicit verse citation; Māyāvāda/impersonalist sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_001",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750314_RC2_TEHRAN_S21_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S21 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim attribution.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_002",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750314_RC2_TEHRAN_S21_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S21 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_002"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim attribution.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750314_RC2_TEHRAN_S21_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S21 turns 14, 16, 21, 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct turn-to-claim attribution; sensitive content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_004",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750314_RC2_TEHRAN_S21_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S21 turn 4 (BG 7.7)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 7.7 explicitly cited to establish the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted verse supports the conversational claim; quoted-source authority P0A, quoting context P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_BhagavadGita",
+      "target_node_type": "Concept",
+      "source_text_reference": "S21 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_002"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim links acceptance of God to the Bhagavad-gītā as authority; direction clear.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "750314_RC2_TEHRAN_S21_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S21 turns 9, 13, 14, 15, 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim directly refutes the audience's imaginary/formless-form view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_007",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750314_RC2_TEHRAN_S21_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S21 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_004"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim attribution.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_008",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "750314_RC2_TEHRAN_S21_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S21 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim exposes and refutes Radhakrishnan's reading.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_009",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750314_RC2_TEHRAN_S21_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S21 turn 25 (BG 18.65)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_010",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750314_RC2_TEHRAN_S21_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S21 turn 4 (BG 7.7)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_011",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_GodAsSupreme",
+      "target_node_type": "Concept",
+      "source_text_reference": "S21 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda identifies Kṛṣṇa as the Supreme/God; concept-level link scoped to this claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Kṛṣṇa is identified as God, the Supreme, per BG 7.7 as spoken in this segment.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "Concept_FormOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_GodAsSupreme",
+      "target_node_type": "Concept",
+      "source_text_reference": "S21 turns 14, 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "The form of God is asserted to be God the Supreme; concept link scoped to the segment's claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Whatever form is discussed, it is identified as God the Supreme.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_013",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "Concept_Radhakrishnan",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_SUBJECT_OF",
+      "target_node_id": "750314_RC2_TEHRAN_S21_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S21 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750314_RC2_TEHRAN_S21_EV_004"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Radhakrishnan is the named holder of the refuted interpretation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb IS_SUBJECT_OF links the person to the view they hold; flagged for vocabulary review.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_014",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "750314_RC2_TEHRAN_S21_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S21 turns 3-4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn 4 directly answers the Guest's turn 3 question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750314_RC2_TEHRAN_S21_REL_015",
+      "applies_to_verse_ids": [
+        "BG_7_7",
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "source_node_id": "750314_RC2_TEHRAN_S21_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "750314_RC2_TEHRAN_S21_T004",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S21_EV_001",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S21 turn 4",
+      "canonical_source_reference": "Room Conversation, Tehran, 1975-03-14, S21 T004",
+      "raw_text_pointer": "That He says, mattaḥ parataraṁ nānyat Bg. 7.7. 'God' means the Supreme.",
+      "short_evidence_phrase": "God means the Supreme; no one superior to Me",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement with verse reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S21_EV_002",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S21 turn 4",
+      "canonical_source_reference": "Room Conversation, Tehran, 1975-03-14, S21 T004",
+      "raw_text_pointer": "And if you accept the teachings of Bhagavad-gītā, then you have to accept He is God ... You have manufactured your own way.",
+      "short_evidence_phrase": "accept Gītā = accept Kṛṣṇa as God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S21_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S21 turns 10, 14, 16, 21, 23",
+      "canonical_source_reference": "Room Conversation, Tehran, 1975-03-14, S21",
+      "raw_text_pointer": "There may be different form, but that form is God ... Kṛṣṇa may have many forms, God may have many forms, but that form is God.",
+      "short_evidence_phrase": "whatever the form, that form is God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeated across turns; sensitive content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750314_RC2_TEHRAN_S21_EV_004",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S21 turn 25",
+      "canonical_source_reference": "Room Conversation, Tehran, 1975-03-14, S21 T025",
+      "raw_text_pointer": "But Radhakrishnan says, 'It is not to Kṛṣṇa.' When Kṛṣṇa says, man-manā bhava mad-bhakto ... Then if he accepts Kṛṣṇa as God, why does he say, 'It is not to Kṛṣṇa'?",
+      "short_evidence_phrase": "Radhakrishnan's self-contradiction on BG 18.65",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement with verse reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "750314_RC2_TEHRAN_S21_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā 7.7",
+      "citation_text_or_pointer": "mattaḥ parataraṁ nānyat kiñcid asti dhanañjaya",
+      "quoted_text_as_appears": "mattaḥ parataraṁ nānyat ... mattaḥ parataraṁ nānyat kiñcid asti dhanañjaya",
+      "quoted_text_iast": "mattaḥ parataraṁ nānyat kiñcid asti dhanañjaya",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "There is no truth superior to Me, O Dhanañjaya (Arjuna).",
+      "citation_marker_text": "Bg. 7.7",
+      "appears_in_paragraph_id": "750314_RC2_TEHRAN_S21_T004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750314_RC2_TEHRAN_S21_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_001",
+        "750314_RC2_TEHRAN_S21_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_GodAsSupreme"
+      ],
+      "normalized_reference_candidate": "BG_7_7",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mattaḥ parataraṁ nānyat",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_7",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_7_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_7_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_7"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S21 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly cited twice in the turn with marker 'Bg. 7.7'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "750314_RC2_TEHRAN_S21_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā 18.65",
+      "citation_text_or_pointer": "man-manā bhava mad-bhakto mad-yājī māṁ namaskuru",
+      "quoted_text_as_appears": "man-manā bhava mad-bhakto mad-yājī māṁ namaskuru",
+      "quoted_text_iast": "man-manā bhava mad-bhakto mad-yājī māṁ namaskuru",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Always think of Me, become My devotee, worship Me and offer your homage unto Me.",
+      "citation_marker_text": "Bg. 18.65",
+      "appears_in_paragraph_id": "750314_RC2_TEHRAN_S21_T025",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750314_RC2_TEHRAN_S21_T025"
+      ],
+      "citation_function": "refutes_view",
+      "supports_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_Radhakrishnan"
+      ],
+      "normalized_reference_candidate": "BG_18_65",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "man-manā bhava mad-bhakto",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_65",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_65_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_65_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_18_65"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S21 turn 25",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted with marker 'Bg. 18.65'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "750314_RC2_TEHRAN_S21_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "God's form is imaginary / God need not have a definite form (formless conception)",
+      "view_summary": "The audience position that Kṛṣṇa need not be one definite form, that His form is merely an imagination, and that God may be formless rather than possessing a definite form.",
+      "who_or_what_holds_view": "Audience members (Indian man; Indian man (2), echoing the lady who 'sees that God is a light'); impersonalist conception generally.",
+      "refuted_by_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_003"
+      ],
+      "source_text_reference": "S21 turns 7, 9, 13, 15, 20",
+      "refutation_reason": "Prabhupāda holds that whatever form God has — personal, multiple, or even conceived as formless/light — that form is still God and must be accepted as God; the point is that God is the Supreme, so His form cannot be dismissed as imagination.",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "View clearly stated by audience and clearly rebutted; impersonalist/Kṛṣṇa-tattva sensitivity.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "750314_RC2_TEHRAN_S21_RV_002",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Radhakrishnan: BG 18.65's instruction 'is not to Kṛṣṇa'",
+      "view_summary": "Radhakrishnan's commentary holds that Kṛṣṇa's command in BG 18.65 to think of, worship and surrender to 'Me' is not directed to Kṛṣṇa personally, even while nominally treating Kṛṣṇa as God.",
+      "who_or_what_holds_view": "Dr. Sarvepalli Radhakrishnan (modern commentator)",
+      "refuted_by_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_004"
+      ],
+      "source_text_reference": "S21 turn 25",
+      "refutation_reason": "The reading is self-contradictory: if Kṛṣṇa is accepted as God, there is no basis to divert the verse's personal address away from Kṛṣṇa.",
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly attributed and refuted by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "750314_RC2_TEHRAN_S21_INS_001",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Accept Bhagavad-gītā's statement as it is — that Kṛṣṇa is the Supreme, than whom there is none higher, and therefore God — rather than manufacturing one's own concept of God.",
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGita",
+        "Concept_GodAsSupreme"
+      ],
+      "source_text_reference": "S21 turn 4",
+      "application_domains": [
+        "preaching_content",
+        "study_material",
+        "comparative_philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical instruction derived from the teaching turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "750314_RC2_TEHRAN_S21_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Accept the Supreme in whatever form He has — personal, many-formed, or even conceived as formless/light — as God; do not dismiss His form as imagination.",
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_FormOfGod",
+        "Concept_GodAsSupreme"
+      ],
+      "source_text_reference": "S21 turns 14, 16, 23",
+      "application_domains": [
+        "preaching_content",
+        "comparative_philosophy",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction derived from repeated teaching; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Epistemology",
+    "Hermeneutics and Interpretation",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Ontology",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "KRISHNA_TATTVA_SENSITIVE",
+      "description": "Segment makes identity-level claims about Kṛṣṇa as the Supreme/God and the form of God; requires senior review before any doctrinal use.",
+      "node_ids": [
+        "750314_RC2_TEHRAN_S21_CL_001",
+        "750314_RC2_TEHRAN_S21_CL_003",
+        "Concept_Krishna",
+        "Concept_FormOfGod"
+      ],
+      "senior_review_required": true
+    },
+    {
+      "flag_type": "IMPERSONALISM_MAYAVADA_SENSITIVE",
+      "description": "Refuted views concern impersonalist/formless conception of God and Radhakrishnan's reading; review for safe presentation.",
+      "node_ids": [
+        "750314_RC2_TEHRAN_S21_RV_001",
+        "750314_RC2_TEHRAN_S21_RV_002"
+      ],
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (explanatory comparison) is present in this target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal sequence or progression appears in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "No narrative incident, episode, līlā or anecdote appears; the Radhakrishnan reference is a critique of a commentator, captured as a refuted view, not a story.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "timestamps",
+      "description": "Timestamps are not provided (timestamp_status PENDING_ALIGNMENT); transcript segment/turn ids preserve alignment.",
+      "impact": "low",
+      "action_required": "later timestamp alignment"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment makes Kṛṣṇa-tattva / form-of-God identity claims and addresses impersonalist and Radhakrishnan interpretations; senior review set on affected nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship 750314_RC2_TEHRAN_S21_REL_013 uses IS_SUBJECT_OF to link Radhakrishnan to the refuted view he holds; not in the registered vocabulary, flagged for normalization.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies, process_chains and stories_or_events are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "OTHER",
+      "detail": "Manifest speaker_turns tagged Prabhupāda turns P0B, but the unit is a room conversation (RC2) whose authority profile is P0C per the conversation-authority rule; P0C applied to all conversational nodes while quoted BG verses keep P0A quoted-source authority.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Quoting-context authority field enum only permits P0B|null; conceptually this is a P0C conversation. Recorded as P0B to satisfy schema enum; a human may wish to confirm handling.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 10,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship vocabulary warning on IS_SUBJECT_OF; authority-tier note on conversation P0C vs manifest P0B."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "750314_RC2_TEHRAN_S21_Q_001",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750314_RC2_TEHRAN_S21_T003",
+      "question_text_or_pointer": "What is that concept [of God] first, please?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750314_RC2_TEHRAN_S21_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S21 turn 3",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "750314_RC2_TEHRAN_S21_Q_002",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750314_RC2_TEHRAN_S21_T024",
+      "question_text_or_pointer": "Dr. Movebhed raises Radhakrishnan's comment that it's not important to know whether... (cut off)",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750314_RC2_TEHRAN_S21_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S21 turn 24",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn is interrupted/cut off; intent inferred from Prabhupāda's reply.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "750314_RC2_TEHRAN_S21_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_7_7"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "answered_by_turn_id": "750314_RC2_TEHRAN_S21_T004",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750314_RC2_TEHRAN_S21_Q_001"
+      ],
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_001",
+        "750314_RC2_TEHRAN_S21_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S21 turn 4",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly answers the concept-of-God question from BG 7.7.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "750314_RC2_TEHRAN_S21_ANS_002",
+      "applies_to_verse_ids": [
+        "BG_18_65"
+      ],
+      "applies_to_segment_ids": [
+        "750314_RC2_TEHRAN_S21"
+      ],
+      "answered_by_turn_id": "750314_RC2_TEHRAN_S21_T025",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750314_RC2_TEHRAN_S21_Q_002"
+      ],
+      "basis_claim_ids": [
+        "750314_RC2_TEHRAN_S21_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S21 turn 25",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda replies to Movebhed's raising of Radhakrishnan by exposing the contradiction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "750314_RC2_TEHRAN_S21_XS_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "750314_RC2_TEHRAN_S21_SEG",
+      "to_segment_id": "750314_RC2_TEHRAN_S20",
+      "to_reference_hint": "Prior discussion that one must understand Kṛṣṇa as the person speaking Bhagavad-gītā and accept 'mattaḥ parataraṁ nānyat' (BG 7.7).",
+      "evidence_span_or_pointer": "S21 continues the thread from S20 on accepting Kṛṣṇa/God from the Gītā.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuation; BG 7.7 cited in both.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "750314_RC2_TEHRAN_S21_XS_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "750314_RC2_TEHRAN_S21_T021",
+      "to_segment_id": "750314_RC2_TEHRAN_S13",
+      "to_reference_hint": "The 'lady' (Girl, follower of Guru Maharaj-ji) who said she sees God as light/music/water.",
+      "evidence_span_or_pointer": "Indian man (2): 'same thing as that lady was telling, she sees that God is a light.'",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit back-reference to the earlier 'God is light' statement by the Girl in S13-S14.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "750314_RC2_TEHRAN_S21_XS_003",
+      "link_type": "topic_continued_from",
+      "from_node_id": "750314_RC2_TEHRAN_S21_CL_004",
+      "to_segment_id": "750314_RC2_TEHRAN_S10",
+      "to_reference_hint": "Earlier critique of Radhakrishnan (and Gandhi) for mistakes in understanding Bhagavad-gītā.",
+      "evidence_span_or_pointer": "Radhakrishnan critique recurs; raised earlier in S09-S10.",
+      "confidence_score_percent": 75,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Radhakrishnan critique thread carried across segments.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "750314_RC2_TEHRAN_S21_XS_004",
+      "link_type": "topic_continued_in",
+      "from_node_id": "750314_RC2_TEHRAN_S21_CL_004",
+      "to_segment_id": "750314_RC2_TEHRAN_S22",
+      "to_reference_hint": "Continuation of whether the commentator accepts Kṛṣṇa as God and the 'do not distort Bhagavad-gītā' point.",
+      "evidence_span_or_pointer": "S21 ends 'That he does not accept.'; S22 continues on Radhakrishnan/Śaṅkarācārya and not distorting the Gītā.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct topical continuation into the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable by the current schema/domains; the segment is standard theological Q&A dialogue with verse citations and a commentator critique, all captured by existing node, edge, chunk and domain types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750314_RC2_TEHRAN_S21",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical global registry prefixes (Concept_*) per P0.5; all segment-local nodes use the 750314_RC2_TEHRAN_S21_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "750314_RC2_TEHRAN_S21_REL_013 uses non-standard verb IS_SUBJECT_OF"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "'that form is God' applied even to a formless/light conception — must be read as Prabhupāda's point that God is the Supreme person, not as endorsing impersonalism"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Clarify that Prabhupāda affirms the Supreme is a person with form, meeting the audience's formless conception by insisting that whatever they conceive as God is still the Supreme, which the Gītā reveals as the personal Kṛṣṇa.",
+    "notes": "Kṛṣṇa-tattva and impersonalist/Māyāvāda topics present; flagged for senior review."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human review of the conversation authority tier (P0C vs manifest P0B) for Prabhupāda turns.",
+      "Normalize the IS_SUBJECT_OF relationship verb to a registered vocabulary term."
+    ],
+    "minor_improvements": [
+      "Attach timestamps once alignment is available.",
+      "Populate input_file_trace offsets when source file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,4765 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750311_MW_LONDON_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750311_MW_LONDON_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750311_MW_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750311_MW_LONDON_S01",
+    "lecture_id": "750311_MW_LONDON",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750311_MW_LONDON_S01",
+    "segment_index": 1,
+    "total_segments": 5,
+    "previous_segment_id": null,
+    "next_segment_id": "750311_MW_LONDON_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750311_MW_LONDON_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750311_MW_LONDON_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit/Bengali (Caitanya-caritāmṛta verse) and Sanskrit technical terms interspersed.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); devotees as audience",
+    "section_type": "qa_segment",
+    "date": "1975-03-11",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750311_MW_LONDON",
+    "canonical_source_reference": "Morning Walk, London, 11 March 1975 — Segment 1",
+    "raw_text_ref": "750311_MW_LONDON_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750311_MW_LONDON",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-03-11",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750311_MW_LONDON_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment 750311_MW_LONDON_S01 (verbatim between extract markers).",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "750311_MW_LONDON_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no. Any place where there is no sunshine, that is condemned.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750311_MW_LONDON_S01_T002",
+        "speaker": "Brahmānanda",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "In your Śrīmad-Bhāgavatam, you write that the sun purifies a dirty place and also the mind.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750311_MW_LONDON_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We have the Kṛṣṇa sun.",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750311_MW_LONDON_S01_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Puṇya-bhūmi, pious land. Still, so fallen, whenever there is a question of spiritual meeting, thousands, lakhs, will come. You have seen Kumbha-melā?",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750311_MW_LONDON_S01_T021",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "And it was so nice to live there... Therefore Caitanya Mahāprabhu said, bhārata-bhūmite... manuṣya-janma haila. ... Bhārata-bhumite manuṣya-janma haila yāra (Cc. Ādi 9.41). He is fifty percent prepared by birth.",
+        "source_text_reference": "S01 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750311_MW_LONDON_S01_T023",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. And then, by culture, another fifty percent... Prayāga, severest cold, eh, I took bath in the Ganges... chanting Hare Kṛṣṇa. No care... That's in India still.",
+        "source_text_reference": "S01 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750311_MW_LONDON_S01_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Otherwise, how we have gone there? Africa was part of India.",
+        "source_text_reference": "S01 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750311_MW_LONDON_S01_T030",
+        "speaker": "Indian man",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Geological information it was. It was together. And Australia was fitting in the Bay of Bengal. This is the theory. I learned from my lecturer, Dr. Willinghurst.",
+        "source_text_reference": "S01 turn 30",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750311_MW_LONDON_S01_T031",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because from Bhāgavata we understand that the black man who was born out of the body of King Vena, he was thief. So he was sent to the African jungle... they're still thief.",
+        "source_text_reference": "S01 turn 31",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750311_MW_LONDON_S01_T035",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, he was the emperor of the whole world... The whole world was known as Bhārata-varṣa, this planet. Nine varṣas: Bhārata-varṣa, Ketumāla-varṣa, Ilāvṛta-varṣa... The whole universal situation is mentioned.",
+        "source_text_reference": "S01 turn 35",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750311_MW_LONDON_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750311_MW_LONDON_S01",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk London 1975-03-11, Segment 1",
+      "work_id": "750311_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_node_id": "750311_MW_LONDON",
+      "source_text_reference": "Segment 1 full text",
+      "canonical_source_reference": "Morning Walk, London, 11 March 1975 — Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries given explicitly in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750311_MW_LONDON_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (sunshine condemned)",
+      "work_id": "750311_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_750311_MW_LONDON_S01",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750311_MW_LONDON_S01_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (puṇya-bhūmi / Kumbha-melā)",
+      "work_id": "750311_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_750311_MW_LONDON_S01",
+      "source_text_reference": "S01 turn 14",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750311_MW_LONDON_S01_T021",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (Cc Ādi 9.41, fifty percent by birth)",
+      "work_id": "750311_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 21,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_750311_MW_LONDON_S01",
+      "source_text_reference": "S01 turn 21",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750311_MW_LONDON_S01_T031",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn (Vena / African jungle)",
+      "work_id": "750311_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 31,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_750311_MW_LONDON_S01",
+      "source_text_reference": "S01 turn 31",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; socially sensitive content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750311_MW_LONDON_S01_AC_001",
+      "node_type": "AudienceContext",
+      "label": "Indian man — continental-drift geological theory (Dr. Willinghurst)",
+      "work_id": "750311_MW_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 30,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_node_id": "LECTURE_750311_MW_LONDON_S01",
+      "source_text_reference": "S01 turn 30",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience statement; non-authoritative context only.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750311_MW_LONDON_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, no. Any place where there is no sunshine, that is condemned.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_750311_MW_LONDON_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Any place where there is no sunshine is condemned.",
+      "source_text_reference": "S01 turn 1",
+      "summary": "Prabhupāda states that a place without sunshine is condemned.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Psychology",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_750311_MW_LONDON_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; general remark, non-doctrinal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750311_MW_LONDON_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We have the Kṛṣṇa sun.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_750311_MW_LONDON_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "In reply to the point that devotees do not rely on the material sun to purify the mind, Prabhupāda says devotees have 'the Kṛṣṇa sun.'",
+      "source_text_reference": "S01 turns 4-7",
+      "summary": "Devotees rely on Kṛṣṇa (the 'Kṛṣṇa sun') rather than the material sun.",
+      "answers_questions": [
+        "LECTURE_750311_MW_LONDON_S01_Q_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Aesthetics and Divine Art"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_750311_MW_LONDON_S01_REL_006",
+        "LECTURE_750311_MW_LONDON_S01_REL_019"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; analogy meaning inferred from exchange.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750311_MW_LONDON_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Puṇya-bhūmi, pious land. Still, so fallen, whenever there is a question of spiritual meeting, thousands, lakhs, will come... sixty lakhs, without any advertisement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_750311_MW_LONDON_S01_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "India is puṇya-bhūmi (pious land); even though fallen, huge crowds (e.g. sixty lakhs at Kumbha-melā) gather for spiritual meetings without advertisement.",
+      "source_text_reference": "S01 turns 14-18",
+      "summary": "India is a pious land where crowds spontaneously gather for spiritual events.",
+      "answers_questions": [
+        "LECTURE_750311_MW_LONDON_S01_Q_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_003",
+        "LECTURE_750311_MW_LONDON_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_750311_MW_LONDON_S01_REL_007",
+        "LECTURE_750311_MW_LONDON_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; figures are illustrative recollection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750311_MW_LONDON_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "on the bank of the Ganges and Yamunā. Immediately you go, you become spiritualized. Vṛndāvana is also like that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_750311_MW_LONDON_S01_T021",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Residing on the banks of the Ganges and Yamunā, and in Vṛndāvana, immediately spiritualizes a person.",
+      "source_text_reference": "S01 turn 21",
+      "summary": "Holy places (Ganges, Yamunā, Vṛndāvana) have an immediate spiritualizing effect.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750311_MW_LONDON_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750311_MW_LONDON_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Caitanya Mahāprabhu said, bhārata-bhūmite... manuṣya-janma haila yāra (Cc. Ādi 9.41). He is fifty percent prepared by birth... by culture, another fifty percent.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_750311_MW_LONDON_S01_T021",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Citing Cc. Ādi 9.41, one who takes human birth in Bhārata-bhūmi is fifty percent prepared by birth; the remaining fifty percent comes by culture.",
+      "source_text_reference": "S01 turns 21-23",
+      "summary": "A human born in Bhārata is fifty percent spiritually prepared by birth, completed by culture.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "History / Sacred History",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750311_MW_LONDON_S01_REL_010",
+        "LECTURE_750311_MW_LONDON_S01_REL_015",
+        "LECTURE_750311_MW_LONDON_S01_REL_016"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750311_MW_LONDON_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_750311_MW_LONDON_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse paraphrased/partially quoted with explicit reference; fifty-percent gloss is Prabhupāda's explanation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750311_MW_LONDON_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Prayāga, severest cold... I took bath in the Ganges... they are taking bath and smearing over the body the ashes and sit down, chanting Hare Kṛṣṇa. No care...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_750311_MW_LONDON_S01_T023",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Personal recollection of bathing in the freezing Ganges at Prayāga, and of Indians bathing, smearing ashes, and chanting Hare Kṛṣṇa without anxiety for food.",
+      "source_text_reference": "S01 turn 23",
+      "summary": "Prabhupāda recounts the austere faith of bathers at Prayāga who chant without care for subsistence.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice",
+        "History / Sacred History"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LECTURE_750311_MW_LONDON_S01_REL_027"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750311_MW_LONDON_S01_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct first-person recollection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750311_MW_LONDON_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Africa was part of India.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_750311_MW_LONDON_S01_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Africa was formerly part of India (the whole world being Bhārata-varṣa).",
+      "source_text_reference": "S01 turns 25-35",
+      "summary": "Africa was once part of India / the unified earth known as Bhārata-varṣa.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_750311_MW_LONDON_S01_REL_011",
+        "LECTURE_750311_MW_LONDON_S01_REL_035"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; historical/geographical claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750311_MW_LONDON_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "from Bhāgavata we understand that the black man who was born out of the body of King Vena, he was thief. So he was sent to the African jungle... they're still thief.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_750311_MW_LONDON_S01_T031",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Per the Bhāgavata, the dark being born from King Vena's body was a thief who was sent to the African jungle.",
+      "source_text_reference": "S01 turn 31",
+      "summary": "A Bhāgavata-based narrative claim linking the being born from Vena's body to Africa.",
+      "answers_questions": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Genealogy and Dynasties",
+        "Anthropology of Life Forms",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_750311_MW_LONDON_S01_REL_012",
+        "LECTURE_750311_MW_LONDON_S01_REL_017",
+        "LECTURE_750311_MW_LONDON_S01_REL_038"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750311_MW_LONDON_S01_STORY_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote but socially sensitive racial statement; scriptural basis stated as general 'from Bhāgavata' without precise reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750311_MW_LONDON_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "he was the emperor of the whole world... The whole world was known as Bhārata-varṣa, this planet. Nine varṣas: Bhārata-varṣa, Ketumāla-varṣa, Ilāvṛta-varṣa...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "parent_ref": "LECTURE_750311_MW_LONDON_S01_T035",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Mahārāja Pṛthu (born from Vena's body) was emperor of the whole world, formerly known as Bhārata-varṣa, divided into nine varṣas as described in the Bhāgavata.",
+      "source_text_reference": "S01 turns 32-35",
+      "summary": "Pṛthu ruled the whole earth, which was called Bhārata-varṣa and divided into nine varṣas per the Bhāgavata cosmology.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Cosmology",
+        "Genealogy and Dynasties",
+        "History / Sacred History"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_009",
+        "LECTURE_750311_MW_LONDON_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_750311_MW_LONDON_S01_REL_013",
+        "LECTURE_750311_MW_LONDON_S01_REL_014",
+        "LECTURE_750311_MW_LONDON_S01_REL_018",
+        "LECTURE_750311_MW_LONDON_S01_REL_037"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote referencing Bhāgavata cosmology; varṣa list truncated in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750311_MW_LONDON_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "puṇya-bhūmi",
+      "legacy_transliteration": "punya-bhumi",
+      "base_form": "puṇya-bhūmi",
+      "english_gloss": "pious land; land of piety",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 14",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "puṇya",
+        "bhūmi"
+      ],
+      "related_concepts": [
+        "Concept_BharataBhumi",
+        "Concept_PunyaBhumi"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750311_MW_LONDON_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "manuṣya-janma",
+      "legacy_transliteration": "manushya-janma",
+      "base_form": "manuṣya-janma",
+      "english_gloss": "human birth; human form of life",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 21",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "manuṣya",
+        "janma"
+      ],
+      "related_concepts": [
+        "Concept_HumanBirthInBharata"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken within quoted verse.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750311_MW_LONDON_S01_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "varṣa",
+      "legacy_transliteration": "varsha",
+      "base_form": "varṣa",
+      "english_gloss": "a division/region of the earth (as in the nine varṣas of Jambūdvīpa)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 35",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_NineVarsas",
+        "Concept_BharataVarsa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750311_MW_LONDON_S01_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Bhārata-varṣa",
+      "legacy_transliteration": "Bharata-varsha",
+      "base_form": "Bhārata-varṣa",
+      "english_gloss": "the land/region named after Bharata; formerly the designation of the whole earth",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 35",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "Bhārata",
+        "varṣa"
+      ],
+      "related_concepts": [
+        "Concept_BharataVarsa",
+        "Concept_NineVarsas"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Name spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750311_MW_LONDON_S01_ST_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "lakṣa",
+      "legacy_transliteration": "lakh",
+      "base_form": "lakṣa",
+      "english_gloss": "one hundred thousand (a lakh)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turns 14, 18",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KumbhaMela"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Numeral unit spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, referred to as the 'Kṛṣṇa sun' on whom devotees rely.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 7"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central theological entity; per-segment merge candidate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaSun",
+      "label": "The Kṛṣṇa sun",
+      "type": "analogy_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Metaphor of Kṛṣṇa as a sun on whom devotees rely for purification, in contrast to the material sun.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 7"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 7"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Aesthetics and Divine Art"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy concept explicit in text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BharataBhumi",
+      "label": "Bhārata-bhūmi (India)",
+      "type": "place",
+      "aliases": [
+        "India",
+        "Bharata"
+      ],
+      "sanskrit_labels": [
+        "Bhārata-bhūmi"
+      ],
+      "description": "The pious land of India where human birth is considered a special prerogative.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 14, 21, 25"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750311_MW_LONDON_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named repeatedly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PunyaBhumi",
+      "label": "Puṇya-bhūmi (pious land)",
+      "type": "domain_concept",
+      "aliases": [
+        "pious land"
+      ],
+      "sanskrit_labels": [
+        "puṇya-bhūmi"
+      ],
+      "description": "A land of piety; applied to India/Bhārata.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 14"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750311_MW_LONDON_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanBirthInBharata",
+      "label": "Human birth in Bhārata-bhūmi",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "manuṣya-janma"
+      ],
+      "description": "Taking a human birth in India, considered to bestow fifty percent spiritual preparation by birth.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 21"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 21-23"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750311_MW_LONDON_S01_ST_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750311_MW_LONDON_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750311_MW_LONDON_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept explicit, with Cc Ādi 9.41 basis.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicCulture",
+      "label": "Vedic culture",
+      "type": "domain_concept",
+      "aliases": [
+        "culture"
+      ],
+      "sanskrit_labels": [],
+      "description": "Spiritual culture that completes the remaining fifty percent of preparation; said to have been given up.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 23"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_750311_MW_LONDON_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750311_MW_LONDON_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ganges",
+      "label": "Ganges (Ganga)",
+      "type": "place",
+      "aliases": [
+        "Ganga"
+      ],
+      "sanskrit_labels": [
+        "Gaṅgā"
+      ],
+      "description": "Sacred river; bathing in it at Prayāga and residing on its bank is spiritualizing.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 21, 23"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Yamuna",
+      "label": "Yamunā",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Yamunā"
+      ],
+      "description": "Sacred river; residing on its bank is spiritualizing.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 21"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vrndavana",
+      "label": "Vṛndāvana",
+      "type": "place",
+      "aliases": [
+        "Vrindavan"
+      ],
+      "sanskrit_labels": [
+        "Vṛndāvana"
+      ],
+      "description": "Holy place with immediate spiritualizing effect.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 21"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Prayaga",
+      "label": "Prayāga",
+      "type": "place",
+      "aliases": [
+        "Allahabad"
+      ],
+      "sanskrit_labels": [
+        "Prayāga"
+      ],
+      "description": "Holy confluence site where Prabhupāda bathed in the freezing Ganges.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 23"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KumbhaMela",
+      "label": "Kumbha-melā",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Kumbha-melā"
+      ],
+      "description": "Mass spiritual gathering in India where sixty lakhs gather without advertisement.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 14, 18"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750311_MW_LONDON_S01_ST_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Event named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhu",
+      "label": "Caitanya Mahāprabhu",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Caitanya Mahāprabhu"
+      ],
+      "description": "The speaker of the quoted Cc. Ādi 9.41 verse on birth in Bhārata-bhūmi.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 21"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly as source of verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KingVena",
+      "label": "King Vena",
+      "type": "person",
+      "aliases": [
+        "Vena"
+      ],
+      "sanskrit_labels": [
+        "Vena"
+      ],
+      "description": "King from whose body (per the Bhāgavata) both a sinful dark being and Mahārāja Pṛthu manifested.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 31-35"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Genealogy and Dynasties",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaharajaPrithu",
+      "label": "Mahārāja Pṛthu",
+      "type": "person",
+      "aliases": [
+        "Pṛthu"
+      ],
+      "sanskrit_labels": [
+        "Pṛthu"
+      ],
+      "description": "Emperor of the whole world who manifested from King Vena's body.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 32-35"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Genealogy and Dynasties",
+        "Leadership and Political Science",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Nisada",
+      "label": "Dark being born from Vena (Niṣāda)",
+      "type": "person",
+      "aliases": [
+        "the thief born from Vena"
+      ],
+      "sanskrit_labels": [
+        "Niṣāda"
+      ],
+      "description": "The dark sinful being said (per Prabhupāda's Bhāgavata reference) to have been born from King Vena's body and sent to the African jungle. Canonical identity (Niṣāda) is a candidate pending verification.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 31"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Genealogy and Dynasties",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "needs_review",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Being described but not named in transcript; socially sensitive; canonical identity inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NineVarsas",
+      "label": "Nine varṣas of Bhārata-varṣa",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "navavarṣa"
+      ],
+      "description": "The nine divisions (varṣas) of the earth described in the Bhāgavata, including Bhārata-varṣa, Ketumāla-varṣa, Ilāvṛta-varṣa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 35"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 35"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750311_MW_LONDON_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept explicit; varṣa list truncated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BharataVarsa",
+      "label": "Bhārata-varṣa",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Bhārata-varṣa"
+      ],
+      "description": "One of the nine varṣas; also the former designation of the whole earth/planet.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 35"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 35"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750311_MW_LONDON_S01_ST_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Africa",
+      "label": "Africa",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Region said to have formerly been part of India/Bhārata-varṣa and the destination of the being born from Vena.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 25, 31"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaChanting",
+      "label": "Chanting Hare Kṛṣṇa",
+      "type": "practice",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Hare Kṛṣṇa"
+      ],
+      "description": "The chanting performed by Indians bathing at the Ganges without anxiety for food.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 23"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Practice named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750311_MW_LONDON_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Any place where there is no sunshine, that is condemned.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "claim_text": "Any place where there is no sunshine is condemned.",
+      "claim_type": "other",
+      "source_text_reference": "S01 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; general remark.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750311_MW_LONDON_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We have the Kṛṣṇa sun.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "claim_text": "Devotees rely on Kṛṣṇa ('the Kṛṣṇa sun') for purification rather than on the material sun.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 4-7",
+      "basis_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_002"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; devotional-theology content, conversational tier.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750311_MW_LONDON_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Puṇya-bhūmi, pious land.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "claim_text": "India (Bhārata) is puṇya-bhūmi, a pious land.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 14",
+      "basis_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750311_MW_LONDON_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "whenever there is a question of spiritual meeting, thousands, lakhs, will come... sixty lakhs, without any advertisement.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "claim_text": "In India, even poor people gather in enormous numbers (e.g. sixty lakhs at Kumbha-melā) for spiritual events without any advertisement.",
+      "claim_type": "sociological",
+      "source_text_reference": "S01 turns 14-18",
+      "basis_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; figures illustrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750311_MW_LONDON_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "on the bank of the Ganges and Yamunā. Immediately you go, you become spiritualized. Vṛndāvana is also like that.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "claim_text": "Residing on the banks of the Ganges and Yamunā, and in Vṛndāvana, immediately spiritualizes a person.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 21",
+      "basis_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750311_MW_LONDON_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "He is fifty percent prepared by birth... by culture, another fifty percent.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "claim_text": "A human born in Bhārata-bhūmi is fifty percent spiritually prepared by birth (per Cc. Ādi 9.41), with the remaining fifty percent attained by culture.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 21-23",
+      "basis_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_005"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse cited; percentages are Prabhupāda's gloss.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750311_MW_LONDON_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Africa was part of India.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "claim_text": "Africa was formerly part of India (the whole earth being Bhārata-varṣa).",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turns 25-35",
+      "basis_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_007"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; historical/geographical assertion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750311_MW_LONDON_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "from Bhāgavata we understand that the black man who was born out of the body of King Vena, he was thief. So he was sent to the African jungle.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "claim_text": "Per the Bhāgavata, the dark being born from King Vena's body was a thief and was sent to the African jungle.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 31",
+      "basis_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_008"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties",
+        "Anthropology of Life Forms",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote but socially sensitive; scriptural reference given generically as 'from Bhāgavata'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750311_MW_LONDON_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "No, he was the emperor of the whole world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "claim_text": "Mahārāja Pṛthu (born from Vena's body) was the emperor of the whole world.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turns 32-35",
+      "basis_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_009"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; confirms audience statement about Pṛthu.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750311_MW_LONDON_S01_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "The whole world was known as Bhārata-varṣa, this planet. Nine varṣas: Bhārata-varṣa, Ketumāla-varṣa, Ilāvṛta-varṣa...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "claim_text": "The whole planet was formerly known as Bhārata-varṣa and is divided into nine varṣas (Bhārata-varṣa, Ketumāla-varṣa, Ilāvṛta-varṣa, etc.) as described in the Bhāgavata.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 35",
+      "basis_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_009"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; Bhāgavata cosmology, varṣa list truncated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_T014",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_T021",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_T031",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_001"
+      ],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_003"
+      ],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 14-18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_003"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts claim across turns 14-18.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Figure 'sixty lakhs' stated in turn 18.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T021",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T021",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 21-23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_007"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T031",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_008"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Turn asserts socially sensitive claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T035",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 35",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_009"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T035",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 35",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_009"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_T021",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 21",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted with reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 21-23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Cited verse supports the claim about birth in Bhārata.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted source is Prabhupāda-commented Cc (P0A); surrounding conversational claim stays P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 31",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_008"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Generic 'from Bhāgavata' reference; precise passage unverified.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 35",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_009"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 74,
+      "confidence_band": "low",
+      "confidence_reason": "Bhāgavata cosmology referenced generically.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy illustrates the claim about reliance on Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "Concept_KrishnaSun",
+      "source_node_type": "Concept",
+      "relationship_type": "REPRESENTS",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'Kṛṣṇa sun' metaphor represents Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_BharataBhumi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterises India as pious land.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb DESCRIBES used for claim→concept scoping.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "Concept_BharataBhumi",
+      "source_node_type": "Concept",
+      "relationship_type": "IDENTIFIED_AS",
+      "target_node_id": "Concept_PunyaBhumi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "India identified as puṇya-bhūmi.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb IDENTIFIED_AS.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Ganges",
+      "source_node_type": "Concept",
+      "relationship_type": "LOCATED_IN",
+      "target_node_id": "Concept_BharataBhumi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Ganges is in India.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb LOCATED_IN.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Yamuna",
+      "source_node_type": "Concept",
+      "relationship_type": "LOCATED_IN",
+      "target_node_id": "Concept_BharataBhumi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Yamunā is in India.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb LOCATED_IN.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Vrndavana",
+      "source_node_type": "Concept",
+      "relationship_type": "LOCATED_IN",
+      "target_node_id": "Concept_BharataBhumi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 21",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_004"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Vṛndāvana is in India.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb LOCATED_IN.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "Concept_HareKrishnaChanting",
+      "source_node_type": "Concept",
+      "relationship_type": "PRACTICED_IN",
+      "target_node_id": "Concept_BharataBhumi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_006"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting observed among Ganges bathers in India.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb PRACTICED_IN.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "LOCATED_AT",
+      "target_node_id": "Concept_Prayaga",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_006"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Anecdote set at Prayāga.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb LOCATED_AT.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_KumbhaMela",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 14-18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_003"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim describes the Kumbha-melā gathering.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb DESCRIBES.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SPOKEN_BY",
+      "target_node_id": "Concept_CaitanyaMahaprabhu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 21",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda attributes the verse to Caitanya Mahāprabhu.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb SPOKEN_BY.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_HumanBirthInBharata",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 21-23",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim describes the special status of human birth in Bhārata.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb DESCRIBES.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_VedicCulture",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 23",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to complete preparation through culture.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "Concept_KingVena",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_MaharajaPrithu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 32-35",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_009"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Pṛthu manifested from Vena's body (confirmed by Prabhupāda).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_033",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "Concept_KingVena",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Nisada",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_008"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Dark being said to be born from Vena's body; socially sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_034",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "Concept_Nisada",
+      "source_node_type": "Concept",
+      "relationship_type": "LOCATED_IN",
+      "target_node_id": "Concept_Africa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_008"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 68,
+      "confidence_band": "low",
+      "confidence_reason": "Said to be sent to the African jungle; socially sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb LOCATED_IN.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_035",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_Africa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_007"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim describes Africa's former connection to India.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb DESCRIBES.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_036",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "Concept_BharataVarsa",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_NineVarsas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 35",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_009"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhārata-varṣa is one of the nine varṣas.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_037",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_NineVarsas",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 35",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_009"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim describes the nine-varṣa division.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb DESCRIBES.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_038",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_STORY_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 31-35",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_750311_MW_LONDON_S01_E_008"
+      ],
+      "domain_tags": [
+        "Genealogy and Dynasties"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Vena episode exemplifies the stated claim; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_039",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 13-14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answers the question about Kṛṣṇa appearing in India.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750311_MW_LONDON_S01_REL_040",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "source_node_id": "LECTURE_750311_MW_LONDON_S01_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750311_MW_LONDON_S01_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 4-7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answers that devotees rely on the Kṛṣṇa sun.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750311_MW_LONDON_S01_E_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Morning Walk, London, 11 March 1975, Segment 1, turn 1",
+      "raw_text_pointer": "No, no. Any place where there is no sunshine, that is condemned.",
+      "short_evidence_phrase": "no sunshine... condemned",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750311_MW_LONDON_S01_E_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 7",
+      "canonical_source_reference": "Morning Walk, London, 11 March 1975, Segment 1, turn 7",
+      "raw_text_pointer": "We have the Kṛṣṇa sun.",
+      "short_evidence_phrase": "the Kṛṣṇa sun",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750311_MW_LONDON_S01_E_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 14-18",
+      "canonical_source_reference": "Morning Walk, London, 11 March 1975, Segment 1, turns 14-18",
+      "raw_text_pointer": "Puṇya-bhūmi, pious land... sixty lakhs, without any advertisement.",
+      "short_evidence_phrase": "puṇya-bhūmi; sixty lakhs without advertisement",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750311_MW_LONDON_S01_E_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 21",
+      "canonical_source_reference": "Morning Walk, London, 11 March 1975, Segment 1, turn 21",
+      "raw_text_pointer": "on the bank of the Ganges and Yamunā. Immediately you go, you become spiritualized. Vṛndāvana is also like that.",
+      "short_evidence_phrase": "immediately you become spiritualized",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750311_MW_LONDON_S01_E_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turns 21-23",
+      "canonical_source_reference": "Cc. Ādi 9.41 (as quoted); Morning Walk, London, 11 March 1975, turns 21-23",
+      "raw_text_pointer": "Bhārata-bhumite manuṣya-janma haila yāra (Cc. Ādi 9.41)... He is fifty percent prepared by birth... by culture, another fifty percent.",
+      "short_evidence_phrase": "bhārata-bhūmite manuṣya-janma; fifty percent by birth",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted with explicit reference; gloss is Prabhupāda's.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750311_MW_LONDON_S01_E_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 23",
+      "canonical_source_reference": "Morning Walk, London, 11 March 1975, Segment 1, turn 23",
+      "raw_text_pointer": "Prayāga, severest cold... I took bath in the Ganges... chanting Hare Kṛṣṇa. No care... That's in India still.",
+      "short_evidence_phrase": "bathing in freezing Ganges, chanting without care",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "First-person recollection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750311_MW_LONDON_S01_E_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 25-35",
+      "canonical_source_reference": "Morning Walk, London, 11 March 1975, Segment 1, turns 25-35",
+      "raw_text_pointer": "Africa was part of India. ... The whole world was known as Bhārata-varṣa.",
+      "short_evidence_phrase": "Africa was part of India",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750311_MW_LONDON_S01_E_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 31",
+      "canonical_source_reference": "Morning Walk, London, 11 March 1975, Segment 1, turn 31",
+      "raw_text_pointer": "from Bhāgavata we understand that the black man who was born out of the body of King Vena, he was thief. So he was sent to the African jungle.",
+      "short_evidence_phrase": "born from Vena's body; sent to African jungle",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 72,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Direct quote; socially sensitive; generic scriptural reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750311_MW_LONDON_S01_E_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 35",
+      "canonical_source_reference": "Morning Walk, London, 11 March 1975, Segment 1, turn 35",
+      "raw_text_pointer": "he was the emperor of the whole world... The whole world was known as Bhārata-varṣa... Nine varṣas: Bhārata-varṣa, Ketumāla-varṣa, Ilāvṛta-varṣa...",
+      "short_evidence_phrase": "emperor of whole world; nine varṣas",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750311_MW_LONDON_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "Cc. Ādi 9.41",
+      "citation_text_or_pointer": "bhārata-bhūmite... manuṣya-janma haila... Bhārata-bhumite manuṣya-janma haila yāra",
+      "quoted_text_as_appears": "bhārata-bhūmite janma haila..., manuṣya-janma haila... Bhārata-bhumite manuṣya-janma haila yāra",
+      "quoted_text_iast": "bhārata-bhūmite haila manuṣya-janma yāra",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "One who has taken his birth as a human being in the land of Bhārata (India)...",
+      "citation_marker_text": "Cc. Ādi 9.41",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750311_MW_LONDON_S01_T021"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanBirthInBharata",
+        "Concept_BharataBhumi",
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "normalized_reference_candidate": "CC_ADI_9_41",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (text); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "bhārata-bhūmite",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta Ādi-līlā",
+      "canonical_passage_candidate_id": "CC_ADI_9_41",
+      "linked_prabhupada_translation_node_candidate_id": "CC_ADI_9_41_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "CC_ADI_9_41_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "CC_ADI_9_41"
+      ],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 21",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse explicitly quoted with reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750311_MW_LONDON_S01_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "Śrīmad-Bhāgavatam (birth from King Vena — passage unspecified; cf. SB Canto 4)",
+      "citation_text_or_pointer": "from Bhāgavata we understand that the black man who was born out of the body of King Vena, he was thief",
+      "quoted_text_as_appears": "from Bhāgavata we understand that the black man who was born out of the body of King Vena, he was thief. So he was sent to the African jungle.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "from Bhāgavata",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750311_MW_LONDON_S01_T031"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_KingVena",
+        "Concept_Nisada",
+        "Concept_Africa"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Vyāsadeva (text); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 45,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 31",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 60,
+      "confidence_band": "low",
+      "confidence_reason": "Only a generic 'from Bhāgavata' reference; exact passage not given, socially sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750311_MW_LONDON_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "Śrīmad-Bhāgavatam (nine varṣas / Jambūdvīpa cosmology — cf. SB Canto 5)",
+      "citation_text_or_pointer": "The whole universal situation is mentioned, where different lands are there. Nine varṣas: Bhārata-varṣa, Ketumāla-varṣa, Ilāvṛta-varṣa...",
+      "quoted_text_as_appears": "Nine varṣas: Bhārata-varṣa, Ketumāla-varṣa, Ilāvṛta-varṣa... The whole universal situation is mentioned, where different lands are there.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "The whole universal situation is mentioned",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750311_MW_LONDON_S01_T035"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_NineVarsas",
+        "Concept_BharataVarsa"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Vyāsadeva (text); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "mixed",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": null,
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam Canto 5",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 50,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 35",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 66,
+      "confidence_band": "low",
+      "confidence_reason": "General reference to Bhāgavata cosmology; no precise passage, varṣa list truncated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750311_MW_LONDON_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "The Kṛṣṇa sun",
+      "source_domain": "the sun / sunshine (material purifier)",
+      "target_domain": "Kṛṣṇa as the purifying presence devotees rely upon",
+      "analogy_summary": "Just as the material sun purifies dirty places, devotees rely on 'the Kṛṣṇa sun' — Kṛṣṇa Himself — for purification, rather than the physical sun.",
+      "illustrates_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_KrishnaSun"
+      ],
+      "source_text_reference": "S01 turns 2-7",
+      "limitations": "The comparison is brief and conversational; the material sun's purification is physical while Kṛṣṇa's is spiritual — the two are not equivalent in scope.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy expressed briefly; meaning inferred from the exchange.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750311_MW_LONDON_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Spiritual preparation of one born in Bhārata-bhūmi",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 turns 21-23",
+      "central_claim_id": "LECTURE_750311_MW_LONDON_S01_CL_006",
+      "related_concept_ids": [
+        "Concept_HumanBirthInBharata",
+        "Concept_VedicCulture",
+        "Concept_BharataBhumi"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750311_MW_LONDON_S01_PC_001_STEP_001",
+          "step_label": "human birth in Bhārata",
+          "step_description": "One takes a human birth in Bhārata-bhūmi (India).",
+          "source_text_reference": "S01 turn 21",
+          "related_concept_ids": [
+            "Concept_HumanBirthInBharata",
+            "Concept_BharataBhumi"
+          ],
+          "leads_to_step_id": "LECTURE_750311_MW_LONDON_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750311_MW_LONDON_S01_PC_001_STEP_002",
+          "step_label": "fifty percent prepared by birth",
+          "step_description": "By that birth he is already fifty percent prepared spiritually.",
+          "source_text_reference": "S01 turn 21",
+          "related_concept_ids": [
+            "Concept_HumanBirthInBharata"
+          ],
+          "leads_to_step_id": "LECTURE_750311_MW_LONDON_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750311_MW_LONDON_S01_PC_001_STEP_003",
+          "step_label": "remaining fifty percent by culture",
+          "step_description": "The remaining fifty percent is attained by cultivating spiritual (Vedic) culture.",
+          "source_text_reference": "S01 turn 23",
+          "related_concept_ids": [
+            "Concept_VedicCulture"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Two-stage preparation stated explicitly; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750311_MW_LONDON_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Recognize that human birth in Bhārata-bhūmi bestows fifty percent spiritual preparation, and complete the remaining fifty percent by cultivating spiritual culture (which should not be given up).",
+      "basis_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanBirthInBharata",
+        "Concept_VedicCulture"
+      ],
+      "source_text_reference": "S01 turns 21-23",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Instruction partly inferred from the two-stage preparation teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750311_MW_LONDON_S01_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Bathing in the freezing Ganges at Prayāga",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls taking bath in the bitterly cold Ganges at Prayāga, and describes Indians who still bathe, smear ashes on the body, and sit chanting Hare Kṛṣṇa with no anxiety about where food will come from.",
+      "characters_or_persons": [
+        "Prabhupāda",
+        "Indian pilgrims/bathers"
+      ],
+      "places": [
+        "Prayāga",
+        "Ganges"
+      ],
+      "time_context": "Prabhupāda's earlier life in India",
+      "source_text_reference": "S01 turn 23",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Prayaga",
+        "Concept_Ganges",
+        "Concept_HareKrishnaChanting"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "First-person recollection, clearly narrated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative recollection; not a doctrinal basis.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_750311_MW_LONDON_S01_STORY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Beings born from the body of King Vena",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Referring to the Bhāgavata, Prabhupāda recounts that from King Vena's body a dark, thieving being was produced and sent to the African jungle, and that Mahārāja Pṛthu (emperor of the whole world) also came from Vena's body.",
+      "characters_or_persons": [
+        "King Vena",
+        "Mahārāja Pṛthu",
+        "the dark being born from Vena"
+      ],
+      "places": [
+        "Africa",
+        "Bhārata-varṣa"
+      ],
+      "time_context": "ancient / puranic history",
+      "source_text_reference": "S01 turns 31-35",
+      "teaching_purpose": "gives_history",
+      "related_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_008",
+        "LECTURE_750311_MW_LONDON_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_KingVena",
+        "Concept_MaharajaPrithu",
+        "Concept_Nisada",
+        "Concept_Africa"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750311_MW_LONDON_S01_IC_008",
+        "LECTURE_750311_MW_LONDON_S01_IC_009"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Genealogy and Dynasties",
+        "History / Sacred History",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "senior_review_required": true,
+      "confidence_reason": "Scriptural episode narrated loosely; socially sensitive content; exact passage unverified.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational retelling; racially sensitive; must not be used as doctrine without source verification and senior review.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "History / Sacred History",
+    "Cosmology",
+    "Bhakti Science",
+    "Sociology",
+    "Genealogy and Dynasties",
+    "Anthropology of Life Forms",
+    "Sādhana and Practice",
+    "Epistemology",
+    "Theology / Bhagavat-tattva"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_750311_MW_LONDON_S01_SVF_001",
+      "flag_type": "socially_sensitive_claim",
+      "related_node_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_008",
+        "LECTURE_750311_MW_LONDON_S01_STORY_002",
+        "Concept_Nisada"
+      ],
+      "description": "Racially sensitive statement linking a being born from King Vena to the African population, attributed generically to the Bhāgavata.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW"
+    },
+    {
+      "flag_id": "LECTURE_750311_MW_LONDON_S01_SVF_002",
+      "flag_type": "authority_tier_discrepancy",
+      "related_node_ids": [
+        "LECTURE_750311_MW_LONDON_S01"
+      ],
+      "description": "Input speaker_turns carried authority_code P0B, but the lecture_category is a morning walk (conversational); per the governing inheritance rule, all extracted Prabhupāda nodes are emitted as P0C.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No view is explicitly refuted in the target segment; the audience's geological continental-drift remark is treated as approving context, not a refuted view.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps or char offsets supplied; segment IDs and turn ordinals preserve alignment (PENDING_ALIGNMENT).",
+      "impact": "low",
+      "action_required": "timestamp_alignment_later"
+    },
+    {
+      "gap_type": "scriptural_reference_precision",
+      "layer_or_field": "scriptural_source_nodes (CIT_002, CIT_003)",
+      "description": "Bhāgavata references for the Vena episode and the nine varṣas are generic ('from Bhāgavata'); exact passages not stated in the segment.",
+      "impact": "medium",
+      "action_required": "source_verification"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input speaker_turns were marked P0B; because this unit is a morning walk (conversational), all Prabhupāda nodes are emitted as P0C per the mandatory inheritance rule. A human may review whether any tier adjustment is warranted.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Turn 31 contains a racially sensitive statement (being born from King Vena sent to the African jungle; 'still thief'). Flagged for senior review; recorded faithfully but not as defined siddhānta.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Descriptive verbs DESCRIBES, IDENTIFIED_AS, LOCATED_IN, LOCATED_AT, PART_OF, PRACTICED_IN, REPRESENTS, SPOKEN_BY, MANIFESTS_AS, EXEMPLIFIES were used for claim→concept and concept→concept scoping; MANIFESTS_AS/PART_OF/REPRESENTS are in the registered concept vocabulary, the others are descriptive and should be normalized in review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_INSTRUCTION",
+      "detail": "INS_001 is partly inferred from the two-stage preparation teaching rather than stated as an explicit directive.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Segment contains [break], [laughter], [dog barking] markers and truncated verse/varṣa lists; extraction based on available text.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Segment ends mid-topic at a [break]; the Bhārata-varṣa / ancient-world discussion continues into S02.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": [
+      "Non-standard relationship verbs present.",
+      "Socially sensitive content flagged for senior review."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 8,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Socially sensitive Vena/Africa claim requires senior review before any use."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verbs used for concept scoping.",
+      "Two Bhāgavata references are generic and need source verification."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750311_MW_LONDON_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750311_MW_LONDON_S01_T013",
+      "question_text_or_pointer": "Does the intense sun in India have something to do with Kṛṣṇa appearing there?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750311_MW_LONDON_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 13",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750311_MW_LONDON_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750311_MW_LONDON_S01_T004",
+      "question_text_or_pointer": "Devotees do not rely on the sun to purify the mind (implied: what do they rely on?).",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750311_MW_LONDON_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turns 4-6",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience remark functioning as implicit question, answered by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750311_MW_LONDON_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "answered_by_turn_id": "750311_MW_LONDON_S01_T014",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750311_MW_LONDON_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 14",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda replies that India is puṇya-bhūmi.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750311_MW_LONDON_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750311_MW_LONDON_S01"
+      ],
+      "answered_by_turn_id": "750311_MW_LONDON_S01_T007",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750311_MW_LONDON_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750311_MW_LONDON_S01_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 7",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda replies that devotees have 'the Kṛṣṇa sun.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750311_MW_LONDON_S01_XSL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750311_MW_LONDON_S01_CL_010",
+      "to_segment_id": "750311_MW_LONDON_S02",
+      "to_reference_hint": "Discussion of the ancient world / Bhārata-varṣa, races, and civilizations continues into S02.",
+      "evidence_span_or_pointer": "S01 turn 35 ends mid-topic at [break]; S02 opens on minerals and the ancient world.",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Topical continuity inferred from segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750311_MW_LONDON_S01_XSL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "Concept_MaharajaPrithu",
+      "to_segment_id": "750311_MW_LONDON_S02",
+      "to_reference_hint": "Vena/Pṛthu and varṇa-origin-of-races theme recurs when S02 discusses kṣatriyas fleeing India.",
+      "evidence_span_or_pointer": "S01 turns 31-35 (Vena/Pṛthu); S02 discusses origins of races and varṇas.",
+      "confidence_score_percent": 62,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Thematic continuity; not an explicit back-reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domain, node type, relationship type, or chunk/claim type emerged; existing schema (history, cosmology, genealogy, bhakti) covers the segment. Socially sensitive content is handled via existing sensitivity flags, not a new type.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750311_MW_LONDON_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept nodes use canonical global IDs (Concept_*) per the global registry rule rather than the segment prefix, as required for cross-source concept merging; all other node IDs are segment-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "Descriptive verbs (DESCRIBES, LOCATED_IN, etc.) should be normalized to the controlled vocabulary during review."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "the black man who was born out of the body of King Vena... sent to the African jungle... still thief"
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Record the statement verbatim as a conversational (P0C) remark attributed to the Bhāgavata narrative of King Vena; do not generalize it as doctrine about any ethnic group. Verify the exact Śrīmad-Bhāgavatam passage before any public/teaching use.",
+    "notes": "Socially and theologically sensitive; retained with full fidelity but flagged for senior review and source verification. Cannot define siddhānta (P0C)."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify exact Śrīmad-Bhāgavatam passages for the Vena episode and the nine-varṣa cosmology.",
+      "Normalize descriptive relationship verbs to the controlled vocabulary."
+    ],
+    "minor_improvements": [
+      "Add char offsets / timestamps when alignment data becomes available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

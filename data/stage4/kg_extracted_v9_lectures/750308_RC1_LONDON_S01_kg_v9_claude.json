@@ -1,0 +1,1276 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "750308_RC1_LONDON_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750308_RC1_LONDON_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750308_RC1_LONDON.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750308_RC1_LONDON_S01",
+    "lecture_id": "750308_RC1_LONDON",
+    "title": "Bhajans and Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750308_RC1_LONDON_S01",
+    "segment_index": 1,
+    "total_segments": 1,
+    "previous_segment_id": null,
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750308_RC1_LONDON_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750308_RC1_LONDON_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "no_specific_textual_basis",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 90,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English room conversation with a quoted Bengali/Gauḍīya bhajan line ('Gāy gorā madhur sware') sung by Śrīla Prabhupāda.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary); Haṁsadūta, Brahmānanda, Śrutakīrti (audience devotees)",
+    "section_type": "qa_segment",
+    "date": "1975-03-08",
+    "place": "London",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750308_RC1_LONDON",
+    "canonical_source_reference": "Room Conversation, London, March 8, 1975 — Segment 1",
+    "raw_text_ref": "750308_RC1_LONDON_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "low",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": "750308_RC1_LONDON.txt",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750308_RC1_LONDON",
+    "lecture_title": "Bhajans and Room Conversation",
+    "date_iso": "1975-03-08",
+    "location": "London",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750308_RC1_LONDON_S01",
+    "segment_index": 1,
+    "boundary_type": "full_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Room conversation opening: Śrīla Prabhupāda sings a bhajan on the harmonium, discusses the harmonium's provenance with Haṁsadūta, notes that kīrtana is going on in many places including Paris, instructs that cotton cloth is better than silk because silk becomes loose, and asks about a piece of land being considered for purchase near the London property.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "general_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "750308_RC1_LONDON_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just try.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750308_RC1_LONDON_S01_T002",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I can't. No one can do like you do.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750308_RC1_LONDON_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "reading",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Gāy gorācand madhur sware. [break] I think I have sung this song. Huh? ... Wherefrom you have purchased it?",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750308_RC1_LONDON_S01_T004",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This harmonium was originally made for Nara-nārāyaṇa ... I took this one. Because I think it's very good, huh?",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750308_RC1_LONDON_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It is not very good.",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750308_RC1_LONDON_S01_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "So kīrtana is going on, here and there.",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750308_RC1_LONDON_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I think you change that silk cloth. Ordinary cloth is, because it does not stand, it becomes loose.",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750308_RC1_LONDON_S01_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Cotton is better.",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750308_RC1_LONDON_S01_T018",
+        "speaker": "Haṁsadūta",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You know the lady in the front here ... It is confidential.",
+        "source_text_reference": "S01 turn 18",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750308_RC1_LONDON_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "750308_RC1_LONDON_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation London 1975-03-08 Segment 1",
+      "work_id": "750308_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "Segment 1",
+      "canonical_source_reference": "Room Conversation, London, March 8, 1975 — Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly given in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750308_RC1_LONDON_S01_T007",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — kīrtana is going on here and there",
+      "work_id": "750308_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "750308_RC1_LONDON_S01_SEG",
+      "source_text_reference": "S01 turn 7",
+      "canonical_source_reference": "Room Conversation, London, 1975-03-08, turn 7",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750308_RC1_LONDON_S01_T013",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — change silk cloth, it becomes loose",
+      "work_id": "750308_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "750308_RC1_LONDON_S01_SEG",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Room Conversation, London, 1975-03-08, turn 13",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750308_RC1_LONDON_S01_T003",
+      "node_type": "ScriptureRecitation",
+      "label": "Prabhupāda sings bhajan 'Gāy gorā madhur sware'",
+      "work_id": "750308_RC1_LONDON",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "parent_node_id": "750308_RC1_LONDON_S01_SEG",
+      "source_text_reference": "S01 turn 3",
+      "canonical_source_reference": "Room Conversation, London, 1975-03-08, turn 3",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Song line explicitly sung/quoted in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "750308_RC1_LONDON_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Gāy gorācand madhur sware. [Prabhupāda plays harmonium and sings]",
+      "english_rendering_for_retrieval": "Śrīla Prabhupāda sings the bhajan line 'Gāy gorā(cand) madhur sware' on the harmonium.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "parent_ref": "750308_RC1_LONDON_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "[Prabhupāda plays harmonium and sings 'Gāy gorā madhur sware'] ... Gāy gorācand madhur sware. I think I have sung this song.",
+      "source_text_reference": "S01 turn 3",
+      "summary": "Prabhupāda sings a Gauḍīya bhajan line, 'Gāy gorā(cand) madhur sware', on the harmonium.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Aesthetics and Divine Art",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "750308_RC1_LONDON_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Song line clearly sung, but exact song/ācārya source not stated in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750308_RC1_LONDON_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So kīrtana is going on, here and there. ... Paris also?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "parent_ref": "750308_RC1_LONDON_S01_T007",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So kīrtana is going on, here and there.",
+      "source_text_reference": "S01 turn 7",
+      "summary": "Prabhupāda observes that kīrtana is being performed in many places.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750308_RC1_LONDON_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "750308_RC1_LONDON_S01_REL_001",
+        "750308_RC1_LONDON_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational observation; factual/situational, not doctrinal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750308_RC1_LONDON_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I think you change that silk cloth. Ordinary cloth is, because it does not stand, it becomes loose. ... Cotton is better.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "parent_ref": "750308_RC1_LONDON_S01_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "I think you change that silk cloth. Ordinary cloth is, because it does not stand, it becomes loose. ... Cotton is better.",
+      "source_text_reference": "S01 turns 13-14",
+      "summary": "Prabhupāda advises changing the silk cloth to cotton because silk does not hold its shape and becomes loose; cotton is better.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750308_RC1_LONDON_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "750308_RC1_LONDON_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750308_RC1_LONDON_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated practical instruction about cloth material; context-bound and non-doctrinal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750308_RC1_LONDON_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Haṁsadūta's account of the harmonium's provenance and the land-purchase discussion are logistical/anecdotal small talk by audience devotees; no doctrinal claim and no authoritative teaching.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This harmonium was originally made for Nara-nārāyaṇa ... I took this one. ... You know the lady in the front here ... It is confidential.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "parent_ref": "750308_RC1_LONDON_S01_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "This harmonium was originally made for Nara-nārāyaṇa, and then ... never delivered ... picked up by Maṇibaṇḍha ... left it in Amsterdam ... I took this one.",
+      "source_text_reference": "S01 turns 4, 18",
+      "summary": "Audience devotee relates the provenance of the harmonium and describes a nearby parcel of land under consideration for purchase.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "750308_RC1_LONDON_S01_ST_001"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear audience anecdote/logistics; correctly carries no claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "750308_RC1_LONDON_S01_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kīrtana",
+      "legacy_transliteration": "kirtana",
+      "base_form": "kīrtana",
+      "english_gloss": "congregational chanting / glorification of the holy name",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 7",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Kirtana"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken verbatim in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Kirtana",
+      "label": "Kīrtana",
+      "type": "practice",
+      "aliases": [
+        "chanting",
+        "congregational chanting"
+      ],
+      "sanskrit_labels": [
+        "kīrtana"
+      ],
+      "description": "Congregational chanting and glorification of the Supreme Lord's holy names, a primary process of devotional service, here referenced as spreading in many places.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "750308_RC1_LONDON_S01_T007"
+      ],
+      "related_sanskrit_terms": [
+        "750308_RC1_LONDON_S01_SKT_001"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "750308_RC1_LONDON_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kirtana",
+        "Concept_Sankirtana",
+        "Concept_Chanting"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept referenced by name but not defined in the segment; registry merge expected.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "750308_RC1_LONDON_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So kīrtana is going on, here and there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "claim_text": "Kīrtana is being performed in many places.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 7",
+      "basis_chunk_ids": [
+        "750308_RC1_LONDON_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750308_RC1_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational observation about the movement's activity; situational, not doctrinal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750308_RC1_LONDON_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Ordinary cloth [silk], because it does not stand, it becomes loose. ... Cotton is better.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "claim_text": "Cotton cloth is better than silk for this use because silk does not hold its shape and becomes loose.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turns 13-14",
+      "basis_chunk_ids": [
+        "750308_RC1_LONDON_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750308_RC1_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated practical preference; context-bound, non-doctrinal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "750308_RC1_LONDON_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "source_node_id": "750308_RC1_LONDON_S01_T007",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750308_RC1_LONDON_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750308_RC1_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750308_RC1_LONDON_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "source_node_id": "750308_RC1_LONDON_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Kirtana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 7",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750308_RC1_LONDON_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment references kīrtana as a topic.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750308_RC1_LONDON_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "source_node_id": "750308_RC1_LONDON_S01_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750308_RC1_LONDON_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 13-14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750308_RC1_LONDON_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the practical claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750308_RC1_LONDON_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "source_node_id": "750308_RC1_LONDON_S01_T003",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750308_RC1_LONDON_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Aesthetics and Divine Art",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda sings/quotes the bhajan line in this turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted song; source work not named in segment.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "750308_RC1_LONDON_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 7",
+      "canonical_source_reference": "Room Conversation, London, 1975-03-08, turn 7",
+      "raw_text_pointer": "So kīrtana is going on, here and there.",
+      "short_evidence_phrase": "kīrtana is going on, here and there",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Exact verbatim statement present in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750308_RC1_LONDON_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 13-14",
+      "canonical_source_reference": "Room Conversation, London, 1975-03-08, turns 13-14",
+      "raw_text_pointer": "because it does not stand, it becomes loose. ... Cotton is better.",
+      "short_evidence_phrase": "Cotton is better",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Exact verbatim statement present in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "750308_RC1_LONDON_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Gauḍīya Vaiṣṇava bhajan (unidentified)",
+      "source_reference": "Song line: 'Gāy gorā madhur sware' / 'Gāy gorācand madhur sware'",
+      "citation_text_or_pointer": "S01 turn 3 (sung on harmonium)",
+      "quoted_text_as_appears": "Gāy gorā madhur sware / Gāy gorācand madhur sware",
+      "quoted_text_iast": "gāy gorācand madhur sware",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "750308_RC1_LONDON_S01_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750308_RC1_LONDON_S01_T003"
+      ],
+      "citation_function": "other",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "acarya_song",
+      "quoted_source_category": "acarya_song",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "bhajan",
+      "quoted_source_opening_words": "Gāy gorā madhur sware",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 40,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 55,
+      "confidence_band": "very_low",
+      "confidence_reason": "A Gauḍīya bhajan line is clearly sung, but the specific song and its author are not identified in the segment; source verification required.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "750308_RC1_LONDON_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Change the silk cloth to cotton, because silk does not hold its shape and becomes loose; cotton is better.",
+      "basis_claim_ids": [
+        "750308_RC1_LONDON_S01_CL_002"
+      ],
+      "related_concept_ids": [],
+      "source_text_reference": "S01 turns 13-14",
+      "application_domains": [
+        "temple_management",
+        "practical_arrangements"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated contextual instruction; not a universal doctrine.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "750308_RC1_LONDON_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750308_RC1_LONDON_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Provenance of the harmonium",
+      "narrator_or_speaker": "Haṁsadūta",
+      "speaker_status": "disciple",
+      "story_summary": "Haṁsadūta relates that the harmonium was originally made for Nara-nārāyaṇa but never delivered, was picked up by Maṇibaṇḍha and left in Amsterdam, and that he eventually acquired it by exchanging another harmonium.",
+      "characters_or_persons": [
+        "Haṁsadūta",
+        "Nara-nārāyaṇa",
+        "Maṇibaṇḍha"
+      ],
+      "places": [
+        "Amsterdam"
+      ],
+      "time_context": null,
+      "source_text_reference": "S01 turn 4",
+      "teaching_purpose": "source_context",
+      "related_claim_ids": [],
+      "related_concept_ids": [],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "750308_RC1_LONDON_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Clear audience anecdote; non-authoritative background.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Logistical anecdote narrated by a disciple; carries no doctrinal authority.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Preaching and Mission Layer",
+    "Aesthetics and Divine Art"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes.quoted_source_author_name / canonical_work_candidate",
+      "description": "The sung bhajan line 'Gāy gorā madhur sware' is not identified by title or author within the segment; the canonical song and its ācārya author could not be determined from the target segment alone.",
+      "impact": "low",
+      "action_required": "Verify the song's identity and author against a Gauḍīya bhajan registry before canonical import."
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered sequence, causal progression, or transformation is present in this conversational segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy or explanatory comparison appears in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No view is refuted in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "The questions in the segment (e.g. 'Wherefrom you have purchased it?', 'Paris also?', 'what is the description of the land?') are logistical conversational prompts by Prabhupāda to devotees, not doctrinal audience questions; no doctrinal Q&A teaching unit is present.",
+      "impact": "none",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turn records label Prabhupāda turns P0B, but the lecture manifest/authority profile classifies this RC (room conversation) unit as P0C (SRILA_PRABHUPADA_CONVERSATIONAL weight). Per the inherited-authority rule for RC/MW/IV units, all Prabhupāda-authored nodes were emitted as P0C, can_define_siddhanta=false.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SMALL_TALK_NO_CLAIM",
+      "detail": "Much of the segment (harmonium provenance, Paris kīrtana confirmation, land-purchase logistics) is social/logistical talk and yields no doctrinal claims; chunk IC_004 marked no_claim_extracted.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "NEEDS_SOURCE_VERIFICATION",
+      "detail": "Quoted bhajan 'Gāy gorā madhur sware' could not be matched to a named ācārya work/author within the segment; assigned S3 pending registry verification.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 3,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 1,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "WARNING",
+    "blocking_issues": [],
+    "warnings": [
+      "Quoted bhajan source unidentified; authority on Prabhupāda nodes forced to P0C per RC manifest rule overriding input P0B labels."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing emerged that the registered schema/domains cannot represent; the segment is ordinary room-conversation small talk plus one unidentified quoted bhajan, all representable with existing node/edge/chunk types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "750308_RC1_LONDON_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "All generated IDs are prefixed with the segment id, except canonical global concept IDs (Concept_Kirtana), which are intentionally registry-scoped."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "none",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Segment contains no doctrinal/siddhanta-sensitive conclusions; content is conversational and practical."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Identify the quoted bhajan 'Gāy gorā madhur sware' and its ācārya author to upgrade the scriptural_source_node confidence and authority."
+    ],
+    "minor_improvements": [
+      "Populate input_file_trace offsets/paragraph ids if raw file byte offsets become available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}

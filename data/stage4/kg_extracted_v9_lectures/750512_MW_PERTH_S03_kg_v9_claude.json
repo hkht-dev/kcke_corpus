@@ -1,0 +1,3451 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750512_MW_PERTH_S03",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750512_MW_PERTH_S03",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "750512_MW_PERTH.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750512_MW_PERTH_S03",
+    "lecture_id": "750512_MW_PERTH",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750512_MW_PERTH_S03",
+    "segment_index": 3,
+    "total_segments": 8,
+    "previous_segment_id": "750512_MW_PERTH_S02",
+    "next_segment_id": "750512_MW_PERTH_S04",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750512_MW_PERTH_S03>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750512_MW_PERTH_S03>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English dialogue with quoted Sanskrit verse fragments (lābha-pūjā-pratiṣṭhā; na dhanaṁ na janaṁ; ahaṁ vivasvate yogaṁ proktavān) embedded.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary); audience devotees (Paramahaṁsa, Gaṇeśa, Amogha, Śrutakīrti)",
+    "section_type": "qa_segment",
+    "date": "1975-05-12",
+    "place": "Perth",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "750512_MW_PERTH",
+    "canonical_source_reference": "Morning Walk, Perth, May 12, 1975 — segment S03",
+    "raw_text_ref": "LECTURE_750512_MW_PERTH_S03",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": "750512_MW_PERTH",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750512_MW_PERTH",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-05-12",
+    "location": "Perth",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750512_MW_PERTH_S03",
+    "segment_index": 3,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Paramahaṁsa: That's the cheating propensity. / Prabhupāda: Yes. In material world they have come to imitate God... [full target segment].",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 75,
+    "speaker_turns": [
+      {
+        "turn_id": "750512_MW_PERTH_S03_T001",
+        "speaker": "Paramahaṁsa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's the cheating propensity.",
+        "source_text_reference": "S03 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. In material world they have come to imitate God---adoration, fame, material profit. Just like this man. He has come to this country. He is getting money, he is getting woman, and becoming God amongst the fools. He is satisfied, that's all. This is not gain? If I get woman, money and adoration, is it not gain for me?",
+        "source_text_reference": "S03 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T003",
+        "speaker": "Gaṇeśa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, just like Hiraṇyakaśipu.",
+        "source_text_reference": "S03 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Materialistic man means he wants all these things in different way. Somebody is becoming God, somebody is becoming philosopher, somebody is becoming scientist, in this way. Real purpose is these three things = lābha-pūjā-pratiṣṭhā [Cc. Madhya 19.159]. Hare Kṛṣṇa. And our philosophy? We don't want anything of this. Just see. Negation. Na dhanaṁ na janaṁ na sundarīṁ kavitāṁ [Cc. Antya 20.29, Śikṣāṣṭaka 4]. Say... All denial, \"We don't want.\" That is Vaiṣṇavism. Then what do you want? \"We want simply to serve Kṛṣṇa.\" This is our position. They don't want to serve Kṛṣṇa; they want to imitate Kṛṣṇa. And that is going on.",
+        "source_text_reference": "S03 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T005",
+        "speaker": "Amogha",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīla Prabhupāda, many times when I am seeing professors or students also, they seem to think that traditional Hinduism... they say that the Māyāvādī philosophy, or monist, they think this is traditional... because there's so many translations of the Bhagavad-gītā and the Upaniṣads they've read, and they're all impersonal. So I was wondering what is the best way to convince them that actually... that is not actually the original tradition of understanding?",
+        "source_text_reference": "S03 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "How they are becoming foolish, that they are reading Bhagavad-gītā and they are accepting original tradition of the Māyāvāda? In the original tradition of Bhagavad-gītā it is said, Kṛṣṇa said, ahaṁ vivasvate yogaṁ proktavān: \"I said.\" \"I am person.\" How these rascals are accepting imperson?... Bhagavad-gītā is popular; therefore they are taking advantage of Bhagavad-gītā and pushing on impersonalism. But here the tradition begins, ahaṁ vivasvate yogaṁ. Where is imperson?... They are reading Bhagavad-gītā and deviating from the words of Bhagavad-gītā. Then what is the meaning?",
+        "source_text_reference": "S03 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T007",
+        "speaker": "Amogha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They don't know. They simply...",
+        "source_text_reference": "S03 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "That means they are so rascal, that... You are reading Bhagavad-gītā. You must take the words of Bhagavad-gītā. Why you are taking other words? What business you have got?",
+        "source_text_reference": "S03 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T009",
+        "speaker": "Amogha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They think by majority, most people think like this...",
+        "source_text_reference": "S03 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Majority or minority, it doesn't matter. But why you should take Bhagavad-gītā to establish your rascal theories? That means you are cheating.",
+        "source_text_reference": "S03 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T011",
+        "speaker": "Amogha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "But they think that's the meaning of Bhagavad-gītā.",
+        "source_text_reference": "S03 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's the meaning how?",
+        "source_text_reference": "S03 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T013",
+        "speaker": "Amogha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's what they think. They think, because they've read so many commentaries...",
+        "source_text_reference": "S03 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750512_MW_PERTH_S03_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Why do they think? If I have written one book, my words are my meaning. Why you should give meaning? I shall kick on your face. What right you have got? You write another book. Why should you take my book and give your meaning? What is this?",
+        "source_text_reference": "S03 turn 14",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "LECTURE_750512_MW_PERTH_S03",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750512_MW_PERTH_S03",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Perth 1975-05-12 — Segment S03",
+      "work_id": "750512_MW_PERTH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_node_id": "750512_MW_PERTH",
+      "source_text_reference": "Morning Walk, Perth, May 12, 1975, segment S03",
+      "canonical_source_reference": "Morning Walk, Perth, May 12, 1975 — S03",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly given by markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750512_MW_PERTH_S03_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — imitation of God",
+      "work_id": "750512_MW_PERTH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_node_id": "LECTURE_750512_MW_PERTH_S03",
+      "source_text_reference": "S03 turn 2",
+      "canonical_source_reference": "Morning Walk, Perth, May 12, 1975 — S03 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker, direct speech.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750512_MW_PERTH_S03_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn — lābha-pūjā-pratiṣṭhā and Vaiṣṇavism as negation",
+      "work_id": "750512_MW_PERTH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_node_id": "LECTURE_750512_MW_PERTH_S03",
+      "source_text_reference": "S03 turn 4",
+      "canonical_source_reference": "Morning Walk, Perth, May 12, 1975 — S03 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; quotes two scriptural references.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750512_MW_PERTH_S03_T006",
+      "node_type": "Answer",
+      "label": "Prabhupāda answer turn — BG begins personally, not impersonally",
+      "work_id": "750512_MW_PERTH",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_node_id": "LECTURE_750512_MW_PERTH_S03",
+      "source_text_reference": "S03 turn 6",
+      "canonical_source_reference": "Morning Walk, Perth, May 12, 1975 — S03 T006",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; direct answer to Amogha's question with BG 4.1 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750512_MW_PERTH_S03_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "In material world they have come to imitate God---adoration, fame, material profit. Just like this man. He has come to this country. He is getting money, he is getting woman, and becoming God amongst the fools.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_ref": "LECTURE_750512_MW_PERTH_S03_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "In material world they have come to imitate God---adoration, fame, material profit. Just like this man... getting money... woman, and becoming God amongst the fools.",
+      "source_text_reference": "S03 turn 2",
+      "summary": "In the material world people come to imitate God, seeking adoration, fame, and material profit; a cheater becomes 'God' among fools and obtains money, women, and adoration.",
+      "answers_questions": [
+        "What do materialists gain by claiming to be God?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_001",
+        "LECTURE_750512_MW_PERTH_S03_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_750512_MW_PERTH_S03_REL_001",
+        "LECTURE_750512_MW_PERTH_S03_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750512_MW_PERTH_S03_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; conversational context-bound ('this man' resolved from read-only context).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750512_MW_PERTH_S03_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Real purpose is these three things = lābha-pūjā-pratiṣṭhā. ... Materialistic man... Somebody is becoming God, somebody is becoming philosopher, somebody is becoming scientist.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_ref": "LECTURE_750512_MW_PERTH_S03_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Materialistic man means he wants all these things in different way. Somebody is becoming God, somebody is becoming philosopher, somebody is becoming scientist... Real purpose is these three things = lābha-pūjā-pratiṣṭhā.",
+      "source_text_reference": "S03 turn 4",
+      "summary": "The materialistic man seeks the same three ends — gain, adoration, fame (lābha-pūjā-pratiṣṭhā) — in different disguises: as God, philosopher, or scientist.",
+      "answers_questions": [
+        "What is the real motive behind materialistic pursuits?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Comparative Philosophy",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750512_MW_PERTH_S03_REL_003",
+        "LECTURE_750512_MW_PERTH_S03_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with explicit scriptural citation (CC Madhya 19.159).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750512_MW_PERTH_S03_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "And our philosophy? We don't want anything of this. Negation. Na dhanaṁ na janaṁ na sundarīṁ kavitāṁ. All denial, 'We don't want.' That is Vaiṣṇavism. 'We want simply to serve Kṛṣṇa.' They don't want to serve Kṛṣṇa; they want to imitate Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_ref": "LECTURE_750512_MW_PERTH_S03_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Negation. Na dhanaṁ na janaṁ na sundarīṁ kavitāṁ. All denial, 'We don't want.' That is Vaiṣṇavism... 'We want simply to serve Kṛṣṇa.' They don't want to serve Kṛṣṇa; they want to imitate Kṛṣṇa.",
+      "source_text_reference": "S03 turn 4",
+      "summary": "Vaiṣṇavism is defined as the negation of material desire (wealth, followers, beauty) and the sole aim of serving Kṛṣṇa; materialists/impersonalists want to imitate Kṛṣṇa rather than serve Him.",
+      "answers_questions": [
+        "What is Vaiṣṇavism? How does it differ from imitating God?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Comparative Philosophy",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_004",
+        "LECTURE_750512_MW_PERTH_S03_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750512_MW_PERTH_S03_REL_005",
+        "LECTURE_750512_MW_PERTH_S03_REL_006",
+        "LECTURE_750512_MW_PERTH_S03_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct definitional statement with Śikṣāṣṭaka citation; doctrinally weighty but context-bound (P0C).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750512_MW_PERTH_S03_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "In the original tradition of Bhagavad-gītā it is said, Kṛṣṇa said, ahaṁ vivasvate yogaṁ proktavān: 'I said.' 'I am person.' How these rascals are accepting imperson?... here the tradition begins, ahaṁ vivasvate yogaṁ. Where is imperson?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_ref": "LECTURE_750512_MW_PERTH_S03_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "In the original tradition of Bhagavad-gītā... Kṛṣṇa said, ahaṁ vivasvate yogaṁ proktavān: 'I said.' 'I am person.' ... here the tradition begins... Where is imperson?",
+      "source_text_reference": "S03 turn 6",
+      "summary": "Bhagavad-gītā's original tradition is personalist: it begins with Kṛṣṇa speaking as a person ('ahaṁ vivasvate yogaṁ proktavān'), so accepting impersonalism from it is contradictory.",
+      "answers_questions": [
+        "Is impersonalism the original tradition of understanding Bhagavad-gītā?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750512_MW_PERTH_S03_REL_008",
+        "LECTURE_750512_MW_PERTH_S03_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with BG 4.1 citation; Māyāvāda-sensitive, requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750512_MW_PERTH_S03_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Bhagavad-gītā is popular; therefore they are taking advantage of Bhagavad-gītā and pushing on impersonalism... They are reading Bhagavad-gītā and deviating from the words of Bhagavad-gītā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_ref": "LECTURE_750512_MW_PERTH_S03_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Bhagavad-gītā is popular; therefore they are taking advantage of Bhagavad-gītā and pushing on impersonalism... deviating from the words of Bhagavad-gītā.",
+      "source_text_reference": "S03 turn 6",
+      "summary": "Impersonalists exploit Bhagavad-gītā's popularity to promote impersonalism while deviating from its actual words — a form of cheating.",
+      "answers_questions": [
+        "Why do impersonalists use Bhagavad-gītā?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_750512_MW_PERTH_S03_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct critique; Māyāvāda-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750512_MW_PERTH_S03_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "You are reading Bhagavad-gītā. You must take the words of Bhagavad-gītā. Why you are taking other words?... why you should take Bhagavad-gītā to establish your rascal theories? That means you are cheating.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_ref": "LECTURE_750512_MW_PERTH_S03_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "You must take the words of Bhagavad-gītā. Why you are taking other words?... why you should take Bhagavad-gītā to establish your rascal theories? That means you are cheating.",
+      "source_text_reference": "S03 turns 8 and 10",
+      "summary": "One who reads Bhagavad-gītā must accept its own words and not use it to establish contrary theories (regardless of majority opinion); doing so is cheating.",
+      "answers_questions": [
+        "How should Bhagavad-gītā be read?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_750512_MW_PERTH_S03_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750512_MW_PERTH_S03_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct instruction spanning two Prabhupāda turns reassembled.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750512_MW_PERTH_S03_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If I have written one book, my words are my meaning. Why you should give meaning?... Why should you take my book and give your meaning?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "parent_ref": "LECTURE_750512_MW_PERTH_S03_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "If I have written one book, my words are my meaning. Why you should give meaning?... Why should you take my book and give your meaning?",
+      "source_text_reference": "S03 turn 14",
+      "summary": "Analogy of authorship: a book's meaning belongs to its author; imposing one's own meaning on another's book is illegitimate — illustrating that the Bhagavad-gītā's meaning is Kṛṣṇa's, not the interpreter's.",
+      "answers_questions": [
+        "Who determines the meaning of a book / of Bhagavad-gītā?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_750512_MW_PERTH_S03_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct analogy, clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750512_MW_PERTH_S03_ST_labha_puja_pratistha",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "lābha-pūjā-pratiṣṭhā",
+      "legacy_transliteration": null,
+      "base_form": "lābha-pūjā-pratiṣṭhā",
+      "english_gloss": "material gain, adoration, and fame/position (the three material motives)",
+      "grammar_note": "Compound of three nouns: lābha (gain), pūjā (worship/adoration), pratiṣṭhā (fame/position).",
+      "source_text_reference": "S03 turn 4 (cf. Cc. Madhya 19.159)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "lābha",
+        "pūjā",
+        "pratiṣṭhā"
+      ],
+      "related_concepts": [
+        "Concept_LabhaPujaPratishtha",
+        "Concept_MaterialMotivation"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken and cited to CC Madhya 19.159; standard Gauḍīya term.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750512_MW_PERTH_S03_ST_mayavada",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Māyāvāda / Māyāvādī",
+      "legacy_transliteration": null,
+      "base_form": "māyāvāda",
+      "english_gloss": "impersonalist/monist philosophy (and its adherents)",
+      "grammar_note": "māyā (illusion) + vāda (doctrine); Māyāvādī = adherent.",
+      "source_text_reference": "S03 turns 5, 6",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Mayavada"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Standard term, used explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750512_MW_PERTH_S03_ST_vaisnavism",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "Vaiṣṇavism",
+      "legacy_transliteration": null,
+      "base_form": "vaiṣṇava",
+      "english_gloss": "the devotional path of worship of Viṣṇu/Kṛṣṇa, defined here as negation of material desire and pure service",
+      "grammar_note": null,
+      "source_text_reference": "S03 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Vaisnavism"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Used explicitly and defined by speaker.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_MaterialWorld",
+      "label": "Material World",
+      "type": "ontological_entity",
+      "aliases": [
+        "material existence",
+        "material nature"
+      ],
+      "sanskrit_labels": [],
+      "description": "The domain of material existence in which living entities pursue imitation of God and material enjoyment.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialExistence",
+        "Concept_MaterialNature"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Core concept referenced directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ImitationOfGod",
+      "label": "Imitation of God",
+      "type": "domain_concept",
+      "aliases": [
+        "claiming to be God",
+        "becoming God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The materialistic propensity to imitate or claim the position of God in order to obtain adoration, fame, and material profit, rather than to serve Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 2",
+        "S03 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 2",
+        "S03 turn 4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750512_MW_PERTH_S03_ST_labha_puja_pratistha"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_001",
+        "LECTURE_750512_MW_PERTH_S03_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FalseGod",
+        "Concept_ImpersonalistSelfDeification"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Central theme of segment, directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LabhaPujaPratishtha",
+      "label": "Lābha-pūjā-pratiṣṭhā (gain, adoration, fame)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "three material motives",
+        "profit, adoration, distinction"
+      ],
+      "sanskrit_labels": [
+        "lābha-pūjā-pratiṣṭhā"
+      ],
+      "description": "The three underlying material motivations — material gain (lābha), worship/adoration (pūjā), and fame/position (pratiṣṭhā) — that drive materialistic endeavor.",
+      "canonical_definition": "The real purpose of materialistic men is these three things: lābha, pūjā, pratiṣṭhā.",
+      "definition_source_refs": [
+        "S03 turn 4",
+        "Cc. Madhya 19.159"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750512_MW_PERTH_S03_ST_labha_puja_pratistha"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialMotivation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined and cited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vaisnavism",
+      "label": "Vaiṣṇavism",
+      "type": "theological_entity",
+      "aliases": [
+        "Vaiṣṇava philosophy",
+        "devotional path"
+      ],
+      "sanskrit_labels": [
+        "Vaiṣṇava"
+      ],
+      "description": "The devotional path defined here as total negation of material desires (wealth, followers, beauty) and the sole aspiration to serve Kṛṣṇa.",
+      "canonical_definition": "All denial, 'We don't want' — that is Vaiṣṇavism; we want simply to serve Kṛṣṇa.",
+      "definition_source_refs": [
+        "S03 turn 4",
+        "Śikṣāṣṭaka 4 / Cc. Antya 20.29"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750512_MW_PERTH_S03_ST_vaisnavism"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PureDevotionalService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined by speaker with scriptural support.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ServiceToKrishna",
+      "label": "Service to Kṛṣṇa",
+      "type": "practice",
+      "aliases": [
+        "serving Kṛṣṇa",
+        "devotional service"
+      ],
+      "sanskrit_labels": [],
+      "description": "The sole aspiration of the Vaiṣṇava — to serve Kṛṣṇa — contrasted with the materialist/impersonalist desire to imitate Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DevotionalService",
+        "Concept_KrishnaSeva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as the Vaiṣṇava position.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mayavada",
+      "label": "Māyāvāda / Impersonalism",
+      "type": "refuted_view",
+      "aliases": [
+        "impersonalism",
+        "monism",
+        "Māyāvādī philosophy"
+      ],
+      "sanskrit_labels": [
+        "Māyāvāda",
+        "Māyāvādī"
+      ],
+      "description": "The impersonalist/monist doctrine that interprets Bhagavad-gītā impersonally; presented here as a deviation from the Gītā's own personalist words and refuted.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turns 5, 6"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 5",
+        "S03 turn 6"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750512_MW_PERTH_S03_ST_mayavada"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Impersonalism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and refuted; Māyāvāda-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaSupremePerson",
+      "label": "Kṛṣṇa as Supreme Person (personalism)",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa the person",
+        "Personal Godhead",
+        "Bhagavān"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "Kṛṣṇa as a person — the speaker of Bhagavad-gītā ('ahaṁ vivasvate yogaṁ proktavān', 'I am person') — establishing the personalist understanding against impersonalism.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 4",
+        "S03 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_PersonalGodhead"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Personalism asserted via BG 4.1; Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā",
+      "type": "other",
+      "aliases": [
+        "Gītā",
+        "BG"
+      ],
+      "sanskrit_labels": [
+        "Bhagavad-gītā"
+      ],
+      "description": "The scripture under discussion; its original tradition is personalist and its words must be taken as they are.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turns 5, 6, 8, 10, 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750512_MW_PERTH_S03_INS_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Work_BhagavadGita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Repeatedly named as the text under discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AuthorialMeaning",
+      "label": "Authorial meaning of a text",
+      "type": "domain_concept",
+      "aliases": [
+        "author's own meaning",
+        "fidelity to the words of the text"
+      ],
+      "sanskrit_labels": [],
+      "description": "The hermeneutic principle that a book's meaning belongs to its author and must be taken from the author's own words, not imposed by an interpreter.",
+      "canonical_definition": "If I have written one book, my words are my meaning.",
+      "definition_source_refs": [
+        "S03 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750512_MW_PERTH_S03_INS_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ScripturalFidelity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly articulated principle via analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CheatingPropensity",
+      "label": "Cheating propensity",
+      "type": "domain_concept",
+      "aliases": [
+        "cheating",
+        "deception"
+      ],
+      "sanskrit_labels": [],
+      "description": "The tendency to deceive — here, using Bhagavad-gītā's popularity and imposing one's own meaning on it to establish contrary theories.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S03 turns 1, 4, 6, 10"
+      ],
+      "source_occurrence_refs": [
+        "S03 turn 10"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_007",
+        "LECTURE_750512_MW_PERTH_S03_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Deception"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Recurring theme; Prabhupāda repeatedly calls the practice cheating.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Hiranyakasipu",
+      "label": "Hiraṇyakaśipu",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [
+        "Hiraṇyakaśipu"
+      ],
+      "description": "The demon king cited (by a devotee and confirmed by Prabhupāda) as an archetype of the materialist who wants to imitate/become God.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S03 turn 3",
+        "S03 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Hiranyakasipu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by audience (Gaṇeśa) and confirmed 'Yes' by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750512_MW_PERTH_S03_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In material world they have come to imitate God---adoration, fame, material profit.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "claim_text": "In the material world people come to imitate God, motivated by adoration, fame, and material profit.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750512_MW_PERTH_S03_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750512_MW_PERTH_S03_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is getting money, he is getting woman, and becoming God amongst the fools.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "claim_text": "A false claimant to Godhood gains money, women, and adoration from fools — which constitutes material 'gain' that motivates the cheating.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750512_MW_PERTH_S03_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Context-bound ('this man' from prior context); directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750512_MW_PERTH_S03_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Real purpose is these three things = lābha-pūjā-pratiṣṭhā. Somebody is becoming God, somebody is becoming philosopher, somebody is becoming scientist.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "claim_text": "The real purpose of the materialistic man is the three things lābha-pūjā-pratiṣṭhā (gain, adoration, fame), pursued in different disguises — as God, philosopher, or scientist.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_750512_MW_PERTH_S03_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with scriptural citation (CC Madhya 19.159).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750512_MW_PERTH_S03_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "All denial, 'We don't want.' That is Vaiṣṇavism... 'We want simply to serve Kṛṣṇa.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "claim_text": "Vaiṣṇavism is the negation of all material desire (wealth, followers, beauty) with the sole aim of serving Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_750512_MW_PERTH_S03_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Definitional statement with Śikṣāṣṭaka support.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750512_MW_PERTH_S03_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They don't want to serve Kṛṣṇa; they want to imitate Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "claim_text": "Materialists and impersonalists do not want to serve Kṛṣṇa; they want to imitate Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_750512_MW_PERTH_S03_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750512_MW_PERTH_S03_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "In the original tradition of Bhagavad-gītā... Kṛṣṇa said, ahaṁ vivasvate yogaṁ proktavān: 'I said.' 'I am person.' ... here the tradition begins... Where is imperson?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "claim_text": "The original tradition of Bhagavad-gītā is personalist — it begins with Kṛṣṇa speaking as a person ('ahaṁ vivasvate yogaṁ proktavān') — so accepting impersonalism from the Gītā is contradictory.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_750512_MW_PERTH_S03_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated with BG 4.1 citation; Māyāvāda/Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750512_MW_PERTH_S03_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bhagavad-gītā is popular; therefore they are taking advantage of Bhagavad-gītā and pushing on impersonalism... deviating from the words of Bhagavad-gītā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "claim_text": "Impersonalists exploit the popularity of Bhagavad-gītā to promote impersonalism while deviating from its actual words.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S03 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_750512_MW_PERTH_S03_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique; Māyāvāda-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750512_MW_PERTH_S03_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You must take the words of Bhagavad-gītā... why you should take Bhagavad-gītā to establish your rascal theories? That means you are cheating.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "claim_text": "Using Bhagavad-gītā to establish one's own contrary theories — rather than taking its own words — is cheating, regardless of majority or minority support.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turns 8, 10",
+      "basis_chunk_ids": [
+        "LECTURE_750512_MW_PERTH_S03_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Reassembled across two Prabhupāda turns; directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750512_MW_PERTH_S03_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If I have written one book, my words are my meaning. Why should you take my book and give your meaning?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "claim_text": "A book's meaning belongs to its author (the author's words are the author's meaning); an interpreter has no right to impose a different meaning on another's book.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S03 turn 14",
+      "basis_chunk_ids": [
+        "LECTURE_750512_MW_PERTH_S03_IC_007"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated principle via authorship analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750512_MW_PERTH_S03_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_ABOUT",
+      "target_node_id": "Concept_ImitationOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim concerns the concept of imitating God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750512_MW_PERTH_S03_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_LabhaPujaPratishtha",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim identifies the three material motives concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750512_MW_PERTH_S03_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly defines Vaiṣṇavism.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "Concept_Vaisnavism",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_ServiceToKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Vaiṣṇavism defined as sole service to Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "Concept_Vaisnavism",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_ImitationOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Serving Kṛṣṇa (Vaiṣṇavism) contrasted with imitating Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750512_MW_PERTH_S03_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 6 (BG 4.1)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 4.1 quoted to support the personalist reading.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_Mayavada",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Personalist claim refutes impersonalism as the Gītā's tradition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_ABOUT",
+      "target_node_id": "Concept_CheatingPropensity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Exploiting the Gītā's popularity is characterized as cheating.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_AuthorialMeaning",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turns 8, 14",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to take the author's own words enacts the authorial-meaning principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750512_MW_PERTH_S03_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 14",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_005"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Authorship analogy illustrates the authorial-meaning claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750512_MW_PERTH_S03_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn quotes lābha-pūjā-pratiṣṭhā (CC Madhya 19.159).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750512_MW_PERTH_S03_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn quotes na dhanaṁ na janaṁ (Śikṣāṣṭaka 4 / CC Antya 20.29).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750512_MW_PERTH_S03_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Śikṣāṣṭaka 4 supports the definition of Vaiṣṇavism as negation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750512_MW_PERTH_S03_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn quotes BG 4.1 (ahaṁ vivasvate yogaṁ proktavān).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "LECTURE_750512_MW_PERTH_S03_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750512_MW_PERTH_S03_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S03 turns 5, 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Amogha's question is directly answered by Prabhupāda in the same segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "Concept_ImitationOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Hiranyakasipu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turns 3, 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Gaṇeśa likens the imitator to Hiraṇyakaśipu and Prabhupāda confirms 'Yes'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Comparison introduced by audience (Gaṇeśa), confirmed by Prabhupāda.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750512_MW_PERTH_S03_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "source_node_id": "Concept_Mayavada",
+      "source_node_type": "Concept",
+      "relationship_type": "MISINTERPRETS",
+      "target_node_id": "Concept_BhagavadGita",
+      "target_node_type": "Concept",
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750512_MW_PERTH_S03_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Māyāvāda reads impersonalism into the Gītā, deviating from its words.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "MISINTERPRETS is a proposed relationship verb (see emergent_discoveries); closest existing is CONTRASTS_WITH/REFUTES.",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750512_MW_PERTH_S03_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 2",
+      "canonical_source_reference": "Morning Walk, Perth, May 12, 1975 — S03 T002",
+      "raw_text_pointer": "In material world they have come to imitate God---adoration, fame, material profit.",
+      "short_evidence_phrase": "come to imitate God — adoration, fame, material profit",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from Prabhupāda's turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750512_MW_PERTH_S03_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 4",
+      "canonical_source_reference": "Morning Walk, Perth, May 12, 1975 — S03 T004 (cf. Cc. Madhya 19.159)",
+      "raw_text_pointer": "Real purpose is these three things = lābha-pūjā-pratiṣṭhā.",
+      "short_evidence_phrase": "lābha-pūjā-pratiṣṭhā",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation with citation to CC Madhya 19.159.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750512_MW_PERTH_S03_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 4",
+      "canonical_source_reference": "Morning Walk, Perth, May 12, 1975 — S03 T004 (cf. Śikṣāṣṭaka 4 / Cc. Antya 20.29)",
+      "raw_text_pointer": "Negation. Na dhanaṁ na janaṁ na sundarīṁ kavitāṁ... All denial, 'We don't want.' That is Vaiṣṇavism.",
+      "short_evidence_phrase": "Na dhanaṁ na janaṁ — that is Vaiṣṇavism",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation with Śikṣāṣṭaka citation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750512_MW_PERTH_S03_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 6",
+      "canonical_source_reference": "Morning Walk, Perth, May 12, 1975 — S03 T006 (cf. BG 4.1)",
+      "raw_text_pointer": "Kṛṣṇa said, ahaṁ vivasvate yogaṁ proktavān: 'I said.' 'I am person.' ... Where is imperson?",
+      "short_evidence_phrase": "ahaṁ vivasvate yogaṁ proktavān — I am person",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation with BG 4.1 citation; Māyāvāda-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750512_MW_PERTH_S03_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S03 turn 14",
+      "canonical_source_reference": "Morning Walk, Perth, May 12, 1975 — S03 T014",
+      "raw_text_pointer": "If I have written one book, my words are my meaning... Why should you take my book and give your meaning?",
+      "short_evidence_phrase": "my words are my meaning",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of the authorship analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750512_MW_PERTH_S03_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "Cc. Madhya 19.159",
+      "citation_text_or_pointer": "lābha-pūjā-pratiṣṭhā",
+      "quoted_text_as_appears": "lābha-pūjā-pratiṣṭhā",
+      "quoted_text_iast": "lābha-pūjā-pratiṣṭhā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "material gain, adoration, and fame/position",
+      "citation_marker_text": "Cc. Madhya 19.159",
+      "appears_in_paragraph_id": "LECTURE_750512_MW_PERTH_S03_T004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750512_MW_PERTH_S03_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_LabhaPujaPratishtha"
+      ],
+      "normalized_reference_candidate": "CC_Madhya_19_159",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (text); A.C. Bhaktivedanta Swami Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "lābha-pūjā-pratiṣṭhā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_Madhya_19_159",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Reference marker given in transcript; exact CC location to verify.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750512_MW_PERTH_S03_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śikṣāṣṭaka (Caitanya Mahāprabhu), quoted in Caitanya-caritāmṛta",
+      "source_reference": "Śikṣāṣṭaka 4 / Cc. Antya 20.29",
+      "citation_text_or_pointer": "Na dhanaṁ na janaṁ na sundarīṁ kavitāṁ",
+      "quoted_text_as_appears": "Na dhanaṁ na janaṁ na sundarīṁ kavitāṁ",
+      "quoted_text_iast": "na dhanaṁ na janaṁ na sundarīṁ kavitāṁ vā jagad-īśa kāmaye",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "O Lord of the universe, I do not desire wealth, followers, beautiful women, or fruitive activities described in flowery language.",
+      "citation_marker_text": "Cc. Antya 20.29, Śikṣāṣṭaka 4",
+      "appears_in_paragraph_id": "LECTURE_750512_MW_PERTH_S03_T004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750512_MW_PERTH_S03_T004"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Vaisnavism",
+        "Concept_ServiceToKrishna"
+      ],
+      "normalized_reference_candidate": "Siksastaka_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrī Caitanya Mahāprabhu (Śikṣāṣṭaka); as presented in Caitanya-caritāmṛta with Prabhupāda's translation/purport",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Śikṣāṣṭaka prayer",
+      "quoted_source_opening_words": "na dhanaṁ na janaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta (Antya 20.29 / Śikṣāṣṭaka 4)",
+      "canonical_passage_candidate_id": "CC_Antya_20_29",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 82,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Opening words quoted and citation marker given; standard Śikṣāṣṭaka verse 4.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750512_MW_PERTH_S03_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 4.1",
+      "citation_text_or_pointer": "ahaṁ vivasvate yogaṁ proktavān",
+      "quoted_text_as_appears": "ahaṁ vivasvate yogaṁ proktavān",
+      "quoted_text_iast": "imaṁ vivasvate yogaṁ proktavān aham avyayam (BG 4.1); as spoken: ahaṁ vivasvate yogaṁ proktavān",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "I instructed this imperishable science of yoga to the sun-god Vivasvān ('I said'); establishing Kṛṣṇa as a person.",
+      "citation_marker_text": "ahaṁ vivasvate yogaṁ (BG 4.1)",
+      "appears_in_paragraph_id": "LECTURE_750512_MW_PERTH_S03_T006",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750512_MW_PERTH_S03_T006"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaSupremePerson",
+        "Concept_BhagavadGita"
+      ],
+      "normalized_reference_candidate": "BG_4_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrī Kṛṣṇa (speaker); A.C. Bhaktivedanta Swami Prabhupāda (translation/purport, Bhagavad-gītā As It Is)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ahaṁ vivasvate yogaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_1",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S03 turn 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Spoken paraphrase of BG 4.1 opening ('ahaṁ' for 'imaṁ...aham'); reference clear, wording to verify.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750512_MW_PERTH_S03_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Author's own book and its meaning",
+      "source_domain": "authorship / writing a book",
+      "target_domain": "interpretation of Bhagavad-gītā",
+      "analogy_summary": "Just as the author of a book determines its meaning by his own words and no reader has the right to impose a different meaning, so the Bhagavad-gītā's meaning is Kṛṣṇa's own, and interpreters should not impose contrary meanings.",
+      "illustrates_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_AuthorialMeaning",
+        "Concept_BhagavadGita"
+      ],
+      "source_text_reference": "S03 turn 14",
+      "limitations": "An informal rhetorical comparison; it establishes authorial authority over meaning but does not by itself address legitimate paramparā-based commentary (which Prabhupāda endorses elsewhere).",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated comparison.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750512_MW_PERTH_S03_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Māyāvāda/impersonalism is the original tradition of understanding Bhagavad-gītā",
+      "view_summary": "The view (attributed to some professors, students, and translators) that the impersonalist/monist (Māyāvādī) reading is the traditional, original understanding of Bhagavad-gītā and the Upaniṣads.",
+      "who_or_what_holds_view": "Professors, students, impersonalist translators/commentators (as reported by Amogha)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_006",
+        "LECTURE_750512_MW_PERTH_S03_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_006"
+      ],
+      "source_text_reference": "S03 turns 5, 6",
+      "refutation_reason": "Bhagavad-gītā itself begins personally — Kṛṣṇa says 'ahaṁ vivasvate yogaṁ proktavān' ('I said', 'I am person') — so impersonalism is not its tradition; impersonalists deviate from the Gītā's own words, which is cheating.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "View is explicitly reported and refuted by Prabhupāda.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_750512_MW_PERTH_S03_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "The meaning of Bhagavad-gītā is decided by majority opinion / accumulated commentaries",
+      "view_summary": "The view that because many scholars, svāmīs, and commentaries read the Gītā impersonally, that majority reading is its meaning.",
+      "who_or_what_holds_view": "Professors/students (as reported by Amogha)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_008",
+        "LECTURE_750512_MW_PERTH_S03_CL_009"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_008"
+      ],
+      "source_text_reference": "S03 turns 9, 10, 11, 13, 14",
+      "refutation_reason": "Majority or minority does not determine meaning; a book's meaning is fixed by the author's own words, and using the Gītā to establish contrary theories is cheating.",
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Reported and refuted across several turns.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750512_MW_PERTH_S03_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "When reading Bhagavad-gītā (or any book), take the author's own words as the meaning; do not impose an external interpretation or use the text to establish contrary theories.",
+      "basis_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_008",
+        "LECTURE_750512_MW_PERTH_S03_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_AuthorialMeaning",
+        "Concept_BhagavadGita"
+      ],
+      "source_text_reference": "S03 turns 8, 14",
+      "application_domains": [
+        "preaching_content",
+        "study_material",
+        "devotee_training",
+        "hermeneutics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly prescribed across turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750512_MW_PERTH_S03_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "application",
+      "instruction": "To convince impersonalists that impersonalism is not the original tradition of the Gītā, point out that the Gītā itself begins with Kṛṣṇa speaking as a person ('ahaṁ vivasvate yogaṁ proktavān').",
+      "basis_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaSupremePerson",
+        "Concept_Mayavada"
+      ],
+      "source_text_reference": "S03 turn 6",
+      "application_domains": [
+        "preaching_content",
+        "debate_preparation",
+        "apologetics"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer to Amogha's 'how to convince' question; Māyāvāda-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750512_MW_PERTH_S03_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "The man who comes to this country and becomes 'God' among fools",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda cites a contemporary false guru ('this man', resolved from context as the self-proclaimed God discussed in the walk) who comes to the Western country and obtains money, women, and adoration by becoming God among fools — used to illustrate the materialistic motive of imitating God.",
+      "characters_or_persons": [
+        "an unnamed self-proclaimed 'God' (contextually the false guru under discussion)"
+      ],
+      "places": [
+        "this country (the West/Australia)"
+      ],
+      "time_context": "contemporary (1975)",
+      "source_text_reference": "S03 turn 2",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_001",
+        "LECTURE_750512_MW_PERTH_S03_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_ImitationOfGod",
+        "Concept_LabhaPujaPratishtha"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750512_MW_PERTH_S03_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Psychology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'This man' is contextually resolved from the read-only surrounding discussion; example stated directly in the target segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A contextual contemporary example, not a scriptural narrative; supports preaching/illustration only.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Hermeneutics and Interpretation",
+    "Psychology",
+    "Bhakti Science",
+    "Soteriology",
+    "Epistemology",
+    "Ethics and Character",
+    "Modern Commentary Layer",
+    "Philology and Sanskrit Semantics",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_750512_MW_PERTH_S03_SF_001",
+      "topic": "Māyāvāda / impersonalism vs personalism",
+      "detail": "Segment contrasts impersonalism (Māyāvāda) with the personalist reading of Bhagavad-gītā and refutes impersonalism as the Gītā's tradition. Māyāvāda-sensitive; requires senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_750512_MW_PERTH_S03_SF_002",
+      "topic": "Kṛṣṇa-tattva (Kṛṣṇa as Supreme Person)",
+      "detail": "Claim that Kṛṣṇa speaks as a person in BG 4.1 touches Kṛṣṇa-tattva; preserve dual-authority of the quoted BG verse and keep for senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/transformational sequence is present in this target segment; the teaching is definitional and polemical, not sequential.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied in the input manifest; timestamp_status is PENDING_ALIGNMENT. Segment ids and turn references preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "character_identity",
+      "layer_or_field": "stories_or_events.characters_or_persons",
+      "description": "'This man' in turn 2 refers to a false guru discussed in surrounding (read-only) context; identity not asserted within the target segment itself.",
+      "impact": "low",
+      "action_required": "resolve_from_full_lecture_if_needed"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment treats Māyāvāda/impersonalism and Kṛṣṇa-tattva; senior review advised for claims CL_006, CL_007 and concept Concept_Mayavada / Concept_KrishnaSupremePerson.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "INTERRUPTED_CLAIM_REASSEMBLED",
+      "detail": "Claim CL_008 reassembled across Prabhupāda turns T008 and T010, which are separated by Amogha's interjection T009.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "PROPOSED_RELATIONSHIP_VOCABULARY",
+      "detail": "Relationship REL_019 uses proposed verb MISINTERPRETS (closest existing: CONTRASTS_WITH / REFUTES). Recorded in emergent_discoveries for governance review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns tagged Prabhupāda turns P0B, but the lecture manifest and the mandatory MW authority rule set this Morning Walk unit to P0C (conversational); extracted nodes emitted as P0C accordingly. Quoted-scripture quoting_context_authority_code retained as P0B per the field enum.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship REL_019 uses a proposed verb (MISINTERPRETS); input turn authority (P0B) differs from applied unit authority (P0C) per MW mandatory rule."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750512_MW_PERTH_S03_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750512_MW_PERTH_S03_T005",
+      "question_text_or_pointer": "What is the best way to convince professors/students that impersonalism/Māyāvāda is not the original tradition of understanding Bhagavad-gītā and the Upaniṣads?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750512_MW_PERTH_S03_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S03 turn 5",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question by Amogha.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750512_MW_PERTH_S03_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750512_MW_PERTH_S03"
+      ],
+      "answered_by_turn_id": "LECTURE_750512_MW_PERTH_S03_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750512_MW_PERTH_S03_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750512_MW_PERTH_S03_CL_006",
+        "LECTURE_750512_MW_PERTH_S03_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S03 turn 6",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer citing BG 4.1 to show the Gītā's personalist origin.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750512_MW_PERTH_S03_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750512_MW_PERTH_S03_CL_009",
+      "to_segment_id": "750512_MW_PERTH_S04",
+      "to_reference_hint": "S04 continues the same argument (needing commentaries, 'gañjā/hand' analogy, interpreting the text).",
+      "evidence_span_or_pointer": "S03 T014 'Why should you take my book and give your meaning?' continues directly into S04's discussion of needing commentaries.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Continuity of the interpretation argument across segment boundary."
+    },
+    {
+      "link_id": "LECTURE_750512_MW_PERTH_S03_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750512_MW_PERTH_S03_CL_009",
+      "to_segment_id": "750512_MW_PERTH_S04",
+      "to_reference_hint": "S04 continues the same argument (needing commentaries, 'gañjā/hand' analogy, interpreting the text).",
+      "evidence_span_or_pointer": "S03 T014 'Why should you take my book and give your meaning?' continues directly into S04's discussion of needing commentaries.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Continuity of the interpretation argument across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750512_MW_PERTH_S03_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750512_MW_PERTH_S03_ST_001",
+      "to_segment_id": "750512_MW_PERTH_S02",
+      "to_reference_hint": "The 'this man' false-guru example and lābha-pūjā-pratiṣṭhā motive continue the discussion of self-proclaimed gods (Guru Maharaj-ji) begun in S02.",
+      "evidence_span_or_pointer": "S03 T002 'Just like this man. He has come to this country' refers back to the false guru discussed in S02.",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "'This man' resolves to the self-proclaimed God discussed earlier in the walk.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One proposed relationship verb (MISINTERPRETS) for a text-interpretation edge not cleanly covered by existing concept-to-concept verbs; otherwise the registered schema represents this segment adequately.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "MISINTERPRETS",
+        "description": "A philosophical school or interpreter reads a meaning into a text that deviates from the text's own words.",
+        "direction_rule": "interpreting_school -> text_being_misread",
+        "closest_existing_relationship_type": "CONTRASTS_WITH / REFUTES",
+        "reason_for_addition": "Existing verbs capture refutation of a view or contrast of concepts, but not the specific relation 'school X distorts the plain meaning of text Y'. Hermeneutic edges recur across the lecture corpus and a dedicated verb would aid retrieval of 'who misreads which scripture'.",
+        "example_edges_in_this_target_segment": [
+          "Concept_Mayavada MISINTERPRETS Concept_BhagavadGita"
+        ],
+        "source_text_reference": "S03 turn 6",
+        "evidence_span_or_pointer": "'They are reading Bhagavad-gītā and deviating from the words of Bhagavad-gītā.'",
+        "confidence_score_percent": 70,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_750512_MW_PERTH_S03_OBS_001",
+        "observation": "Prabhupāda repeatedly ties a hermeneutic failing (imposing one's own meaning on a scripture) to a moral/ethical failing (cheating), linking the Hermeneutics domain to the Ethics/Character domain within a single argument move.",
+        "why_not_captured": "The schema tags domains per node but does not model the recurring 'hermeneutic deviation = cheating' equivalence as a reusable pattern.",
+        "suggested_handling": "new_relationship_type",
+        "source_text_reference": "S03 turns 6, 10",
+        "evidence_span_or_pointer": "'That means you are cheating' following 'deviating from the words of Bhagavad-gītā'.",
+        "confidence_score_percent": 68,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750512_MW_PERTH_S03",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use the global canonical-registry form (Concept_*) per P0.5, not the segment prefix; all per-occurrence node IDs (turns, chunks, claims, relationships, evidence, citations, Q/A, stories, instructions, analogies, cross-links) carry the LECTURE_750512_MW_PERTH_S03_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LECTURE_750512_MW_PERTH_S03_REL_019 (proposed verb MISINTERPRETS; direction interpreting-school -> text is intended)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "They want to imitate Kṛṣṇa / becoming God amongst the fools",
+        "why_risky": "Touches Kṛṣṇa-tattva and the distinction between imitating and serving God; must not be read as equating any being with Kṛṣṇa.",
+        "handling": "Preserved as P0C conversational claim; can_define_siddhanta false."
+      },
+      {
+        "phrase": "impersonalism is not the original tradition of Bhagavad-gītā",
+        "why_risky": "Māyāvāda-sensitive doctrinal contrast.",
+        "handling": "Flagged senior_review_required on CL_006/CL_007 and Concept_Mayavada."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Claims are source-grounded and correctly scoped as conversational (P0C); impersonalist position is marked RefutedView, never as accepted doctrine."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: cross_segment_link_candidates_continued -> cross_segment_link_candidates (+2); emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-03T02:50:16"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm exact scriptural references (CC Madhya 19.159; Śikṣāṣṭaka 4 / CC Antya 20.29; BG 4.1 wording) — marked NEEDS_SOURCE_VERIFICATION.",
+      "Senior review of Māyāvāda / Kṛṣṇa-tattva claims (CL_006, CL_007) and concepts.",
+      "Governance review of proposed relationship verb MISINTERPRETS."
+    ],
+    "minor_improvements": [
+      "Resolve identity of 'this man' from full-lecture context if needed for ST_001.",
+      "Align timestamps when available (currently PENDING_ALIGNMENT)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

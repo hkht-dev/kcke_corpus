@@ -1,0 +1,4481 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750225_AR_MIAMI_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750225_AR_MIAMI_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750225_AR_MIAMI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750225_AR_MIAMI_S01",
+    "lecture_id": "750225_AR_MIAMI",
+    "title": "Arrival Lecture",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750225_AR_MIAMI_S01",
+    "segment_index": 1,
+    "total_segments": 1,
+    "previous_segment_id": null,
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750225_AR_MIAMI_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750225_AR_MIAMI_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "event_or_ceremony_lecture",
+    "lecture_occasion_name": "arrival_address",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_7_3",
+      "SB_11_5_32"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Arrival address at new Miami temple",
+      "deity_or_person_honored": "Śrī Caitanya Mahāprabhu and Nityānanda Prabhu",
+      "ceremony_stage": "main_talk",
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit verses (BG, SB) and a quoted Bengali/Brajabuli song of Narottama dāsa Ṭhākura.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (A. C. Bhaktivedanta Swami)",
+    "section_type": "festival_address",
+    "date": "1975-02-25",
+    "place": "Miami",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750225_AR_MIAMI",
+    "canonical_source_reference": "Arrival Lecture, Miami, February 25, 1975, Segment 1",
+    "raw_text_ref": "750225_AR_MIAMI_S01 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750225_AR_MIAMI",
+    "lecture_title": "Arrival Lecture",
+    "date_iso": "1975-02-25",
+    "location": "Miami",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750225_AR_MIAMI_S01",
+    "segment_index": 1,
+    "boundary_type": "full_lecture_single_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Full target-segment transcript as supplied between the extract markers (Devotee invocation, Prabhupāda arrival teaching, Devotees invocation).",
+    "verse_refs": [
+      "BG_7_3",
+      "SB_11_5_32"
+    ],
+    "segment_discussed_refs": [
+      "BG_7_3",
+      "SB_11_5_32"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "event_instruction",
+    "target_segment_basis_refs": [
+      "BG_7_3",
+      "SB_11_5_32"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "750225_AR_MIAMI_S01_T001",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "*Jaya* Śrīla Prabhupāda.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750225_AR_MIAMI_S01_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So I am very glad to see this Miami temple ... He will bless you sufficiently to become successful in getting shelter of the lotus feet of Rādhā and Kṛṣṇa. Thank you very much.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750225_AR_MIAMI_S01_T003",
+        "speaker": "Devotees",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "*Jaya* Śrīla Prabhupāda. [end]",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750225_AR_MIAMI_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "750225_AR_MIAMI_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "So I am very glad to see this Miami temple ... you will get Kṛṣṇa's mercy through the mercy of Caitanya Mahāprabhu.",
+        "source_text_reference": "S01 turn 2 para 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "750225_AR_MIAMI_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "To understand Kṛṣṇa is not so easy thing. (BG 7.3 recited) ... this human form of life is a good chance to get out of this chain of changing body one after another.",
+        "source_text_reference": "S01 turn 2 para 2-3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "750225_AR_MIAMI_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "The soul is eternal and blissful ... And this is going on continuously.",
+        "source_text_reference": "S01 turn 2 para 4",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "750225_AR_MIAMI_S01_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "So Śrī Caitanya Mahāprabhu, out of His great compassion ... and you will get success in your life. This is a fact.",
+        "source_text_reference": "S01 turn 2 para 5",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "750225_AR_MIAMI_S01_P005",
+        "paragraph_number": 5,
+        "paragraph_text_or_pointer": "So I am very glad that you are worshiping Caitanya Mahāprabhu ... getting shelter of the lotus feet of Rādhā and Kṛṣṇa. Thank you very much.",
+        "source_text_reference": "S01 turn 2 para 6",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750225_AR_MIAMI_S01",
+      "node_type": "LectureSegment",
+      "label": "Arrival Lecture, Miami, 1975 — Segment 1",
+      "work_id": "750225_AR_MIAMI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_3",
+        "SB_11_5_32"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_node_id": "LECTURE_750225_AR_MIAMI",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Arrival Lecture, Miami, February 25, 1975, Segment 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries supplied explicitly in manifest and markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750225_AR_MIAMI_S01_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn",
+      "work_id": "750225_AR_MIAMI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_3",
+        "SB_11_5_32"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_node_id": "LECTURE_750225_AR_MIAMI_S01",
+      "source_text_reference": "S01 turn 2",
+      "canonical_source_reference": "Arrival Lecture, Miami, 1975, turn 2",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750225_AR_MIAMI_S01_T001",
+      "node_type": "AudienceContext",
+      "label": "Devotee invocation",
+      "work_id": "750225_AR_MIAMI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_node_id": "LECTURE_750225_AR_MIAMI_S01",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Arrival Lecture, Miami, 1975, turn 1",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience marker; non-authoritative invocation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Śrī Caitanya Mahāprabhu appeared for delivering all kinds of fallen souls in this age. ... Kṛṣṇa has appeared as the son of mother Śacī, and Balarāma has appeared as Nityānanda, and Their business is to deliver all fallen souls, especially in this age, Kali-yuga.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Caitanya Mahāprabhu is Kṛṣṇa appeared as the son of mother Śacī, and Nityānanda is Balarāma; Their business is to deliver all fallen souls, especially in Kali-yuga.",
+      "source_text_reference": "S01 turn 2 para 1",
+      "summary": "Identity and mission of Caitanya Mahāprabhu and Nityānanda as Kṛṣṇa and Balarāma delivering fallen souls in Kali-yuga.",
+      "answers_questions": [
+        "Who are Caitanya Mahāprabhu and Nityānanda?",
+        "Why did They appear?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_001",
+        "750225_AR_MIAMI_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "750225_AR_MIAMI_S01_REL_001",
+        "750225_AR_MIAMI_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda; avatāra-tattva sensitive so flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Caitanya Mahāprabhu's mission was that He should be present by His name, by His form, by His pastime, in every town and village of the world. And you are fulfilling His mission.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Caitanya Mahāprabhu's mission is that He be present by His name, form and pastime in every town and village of the world.",
+      "source_text_reference": "S01 turn 2 para 1",
+      "summary": "Mission of Caitanya Mahāprabhu to be present in every town and village through His name, form, and pastime.",
+      "answers_questions": [
+        "What is Caitanya Mahāprabhu's mission?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_003"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda; echoes well-known Caitanya-Bhāgavata prediction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "To understand Kṛṣṇa is not so easy thing. (BG 7.3) Out of many thousands, millions people, one is anxious to make his life successful ... they do not know what is actually success of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_3"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "To understand Kṛṣṇa is not easy; out of many thousands/millions only one endeavors for success of life, and hardly anyone knows Kṛṣṇa in truth.",
+      "source_text_reference": "S01 turn 2 para 2, quoting BG 7.3",
+      "summary": "Rarity of those who endeavor for perfection and know Kṛṣṇa in truth, grounded on BG 7.3.",
+      "answers_questions": [
+        "How rare is it to understand Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "750225_AR_MIAMI_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and verse-grounded.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The modern civilization, everyone is thinking, \"If I get a good wife and nice motorcar and a nice apartment, that is success.\" That is not success. That is temporary. Real success is to get out of the clutches of *māyā,* means this material conditional life which comprehends birth, death, old age and disease.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Modern civilization's idea of success (good wife, motorcar, apartment) is temporary and not real success; real success is to get free from the clutches of māyā — the material conditional life of birth, death, old age and disease.",
+      "source_text_reference": "S01 turn 2 para 2",
+      "summary": "Refutes materialist conception of success and defines real success as liberation from māyā.",
+      "answers_questions": [
+        "What is real success of human life?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Soteriology",
+        "Ontology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "750225_AR_MIAMI_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; contrast between material and real success is explicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We are passing through many varieties of life, and this human form of life is a good chance to get out of this chain of changing body one after another.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P002",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The living being passes through many species; the human form is a good opportunity to get out of the chain of repeatedly changing bodies.",
+      "source_text_reference": "S01 turn 2 para 3",
+      "summary": "Human life is the opportunity to stop the cycle of transmigration.",
+      "answers_questions": [
+        "What is the value of human life?"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "750225_AR_MIAMI_S01_REL_004"
+      ],
+      "process_chain_ids": [
+        "750225_AR_MIAMI_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_005"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The soul is eternal and blissful because part and parcel of Kṛṣṇa, God---*sac-cid-ānanda,* eternal, full of bliss, full of knowledge. ... they do not know that we are eternal, blissful and full of knowledge, and due to this material body we are subjected to birth, death, old age and disease.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P003",
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The soul is eternal and blissful, part and parcel of Kṛṣṇa, sac-cid-ānanda (eternal, full of knowledge, full of bliss); due to the material body it is subjected to birth, death, old age and disease.",
+      "source_text_reference": "S01 turn 2 para 4",
+      "summary": "Ontological nature of the soul as eternal, full of knowledge and bliss, part and parcel of Kṛṣṇa, bound by the material body.",
+      "answers_questions": [
+        "What is the constitutional nature of the soul?"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_007",
+        "750225_AR_MIAMI_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "750225_AR_MIAMI_S01_REL_005",
+        "750225_AR_MIAMI_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated jīva-tattva; sensitive, flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_007",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There is no science. The other day one psychiatrist came to see me. \"And where is your education for understanding the soul, his constitutional position?\" So practically the whole world is in darkness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P003",
+      "chunk_sequence_number": 7,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "There is no modern science or education for understanding the soul's constitutional position, so practically the whole world is in darkness — illustrated by a psychiatrist's recent visit.",
+      "source_text_reference": "S01 turn 2 para 4",
+      "summary": "Critique that modern education/science lacks knowledge of the soul; illustrated by a psychiatrist's visit.",
+      "answers_questions": [
+        "Does modern science know the soul?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_009"
+      ],
+      "relationship_ids": [
+        "750225_AR_MIAMI_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "750225_AR_MIAMI_S01_ST_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; the psychiatrist anecdote is partially paraphrased in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_008",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So Śrī Caitanya Mahāprabhu, out of His great compassion for the fallen souls, He appeared. Kṛṣṇa comes also, but Kṛṣṇa is not so liberal. Kṛṣṇa makes condition, that \"First of all you surrender. Then I take charge of you.\" But Caitanya Mahāprabhu is more compassionate than Kṛṣṇa, although Kṛṣṇa and Caitanya Mahāprabhu, the same thing. So by Caitanya Mahāprabhu's mercy we are so easily understanding Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P004",
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Caitanya Mahāprabhu appeared out of great compassion; although non-different from Kṛṣṇa, He is more compassionate because Kṛṣṇa requires surrender first, whereas by Caitanya's mercy one easily understands Kṛṣṇa.",
+      "source_text_reference": "S01 turn 2 para 5",
+      "summary": "Caitanya Mahāprabhu is non-different from Kṛṣṇa yet more compassionate, bestowing easy understanding of Kṛṣṇa.",
+      "answers_questions": [
+        "Why is Caitanya Mahāprabhu called more compassionate than Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_010",
+        "750225_AR_MIAMI_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "750225_AR_MIAMI_S01_REL_007"
+      ],
+      "process_chain_ids": [
+        "750225_AR_MIAMI_S01_PC_002"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; avatāra-tattva and the 'more compassionate' comparison require careful qualification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_009",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You worship Him. It is not very difficult. *Yajñaiḥ saṅkīrtanaiḥ...* (SB 11.5.32) You simply chant Hare Kṛṣṇa *mantra,* and whatever you can, offer Caitanya Mahāprabhu. He is very kind. He does not take offense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_11_5_32"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P004",
+      "chunk_sequence_number": 9,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Worshiping Caitanya Mahāprabhu is easy — by saṅkīrtana (SB 11.5.32); simply chant Hare Kṛṣṇa and offer whatever one can; He is kind and does not take offense.",
+      "source_text_reference": "S01 turn 2 para 5, quoting SB 11.5.32",
+      "summary": "Easy worship of Caitanya Mahāprabhu through saṅkīrtana, grounded on SB 11.5.32.",
+      "answers_questions": [
+        "How should one worship Caitanya Mahāprabhu?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_012"
+      ],
+      "relationship_ids": [
+        "750225_AR_MIAMI_S01_REL_008",
+        "750225_AR_MIAMI_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction, verse-grounded.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_010",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But do not neglect. Because He is very kind and compassionate, that does not mean we should forget His position. He is the Supreme Personality of Godhead, so we should offer Him very great respect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P004",
+      "chunk_sequence_number": 10,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "One should not neglect Caitanya Mahāprabhu's position; He is the Supreme Personality of Godhead and should be offered great respect despite His kindness.",
+      "source_text_reference": "S01 turn 2 para 5",
+      "summary": "Caitanya Mahāprabhu is the Supreme Personality of Godhead and must be offered great respect, not neglected.",
+      "answers_questions": [
+        "How should one regard Caitanya Mahāprabhu's position?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_013"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; Kṛṣṇa-tattva/Caitanya identity sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_011",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Simply you chant Hare Kṛṣṇa *mahā-mantra* and dance, and Caitanya Mahāprabhu will be very pleased. He introduced this dancing and chanting, and this is the easiest process for God realization. ... at least four times, six times, chant Hare Kṛṣṇa *mantra* before Caitanya Mahāprabhu, and you will get success in your life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P004",
+      "chunk_sequence_number": 11,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Chanting the Hare Kṛṣṇa mahā-mantra and dancing — introduced by Caitanya Mahāprabhu — is the easiest process for God realization; chant twenty-four hours if possible, at least four to six times, and attain success in life.",
+      "source_text_reference": "S01 turn 2 para 5",
+      "summary": "Chanting and dancing is the easiest process for God realization and yields success in life.",
+      "answers_questions": [
+        "What is the easiest process for God realization?",
+        "How much should one chant?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_014"
+      ],
+      "relationship_ids": [
+        "750225_AR_MIAMI_S01_REL_009",
+        "750225_AR_MIAMI_S01_REL_013"
+      ],
+      "process_chain_ids": [
+        "750225_AR_MIAMI_S01_PC_003"
+      ],
+      "instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction and claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750225_AR_MIAMI_S01_IC_012",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "There is no need of installing Rādhā-Kṛṣṇa, at least at the present moment. ... Caitanya Mahāprabhu is sufficient. *Śrī-kṛṣṇa-caitanya rādhā-kṛṣṇa nahe anya.* Caitanya Mahāprabhu is combination of Rādhā-Kṛṣṇa. In one place you worship Rādhā and Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "parent_ref": "750225_AR_MIAMI_S01_T002",
+      "parent_paragraph_id": "750225_AR_MIAMI_S01_P005",
+      "chunk_sequence_number": 12,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "At present no need to install Rādhā-Kṛṣṇa Deities; Caitanya Mahāprabhu is sufficient because, as the quoted line states, Caitanya Mahāprabhu is the combination of Rādhā and Kṛṣṇa, so worshiping Him is to worship Rādhā-Kṛṣṇa in one place.",
+      "source_text_reference": "S01 turn 2 para 6, quoting CC line",
+      "summary": "Caitanya Mahāprabhu, being the combined form of Rādhā and Kṛṣṇa, is sufficient for worship at this stage.",
+      "answers_questions": [
+        "Must Rādhā-Kṛṣṇa Deities be installed now?",
+        "What is Caitanya Mahāprabhu's relationship to Rādhā-Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Sādhana and Practice",
+        "Aesthetics and Divine Art"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "750225_AR_MIAMI_S01_CL_015",
+        "750225_AR_MIAMI_S01_CL_016"
+      ],
+      "relationship_ids": [
+        "750225_AR_MIAMI_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; touches rasa/Rādhā-Kṛṣṇa tattva and avatāra-tattva — sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "750225_AR_MIAMI_S01_TERM_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": "माया",
+      "iast": "māyā",
+      "legacy_transliteration": null,
+      "base_form": "māyā",
+      "english_gloss": "material illusory energy; the clutches of material conditional life",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 2 para 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Maya",
+        "Concept_MaterialConditionalLife"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken explicitly and glossed in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750225_AR_MIAMI_S01_TERM_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": "सच्चिदानन्द",
+      "iast": "sac-cid-ānanda",
+      "legacy_transliteration": null,
+      "base_form": "sac-cid-ānanda",
+      "english_gloss": "eternal, full of knowledge, full of bliss",
+      "grammar_note": "compound: sat (eternal) + cit (knowledge) + ānanda (bliss)",
+      "source_text_reference": "S01 turn 2 para 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "sat",
+        "cit",
+        "ānanda"
+      ],
+      "related_concepts": [
+        "Concept_IndividualSoul",
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750225_AR_MIAMI_S01_TERM_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": "सङ्कीर्तन",
+      "iast": "saṅkīrtana",
+      "legacy_transliteration": null,
+      "base_form": "saṅkīrtana",
+      "english_gloss": "congregational chanting of the holy names",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 2 para 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sankirtana",
+        "Concept_HareKrishnaMantra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken in context of SB 11.5.32.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750225_AR_MIAMI_S01_TERM_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": "कलियुग",
+      "iast": "Kali-yuga",
+      "legacy_transliteration": null,
+      "base_form": "Kali-yuga",
+      "english_gloss": "the present age of quarrel and hypocrisy",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 2 para 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "Kali",
+        "yuga"
+      ],
+      "related_concepts": [
+        "Concept_KaliYuga"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750225_AR_MIAMI_S01_TERM_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "mantra_term",
+      "sanskrit": "महामन्त्र",
+      "iast": "mahā-mantra",
+      "legacy_transliteration": null,
+      "base_form": "mahā-mantra",
+      "english_gloss": "the great chant (Hare Kṛṣṇa mahā-mantra)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 2 para 5",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "mahā",
+        "mantra"
+      ],
+      "related_concepts": [
+        "Concept_HareKrishnaMantra"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhu",
+      "label": "Śrī Caitanya Mahāprabhu",
+      "type": "theological_entity",
+      "aliases": [
+        "Caitanya Mahāprabhu",
+        "Gaurāṅga",
+        "Śacī-suta"
+      ],
+      "sanskrit_labels": [
+        "Śrī Caitanya Mahāprabhu"
+      ],
+      "description": "Kṛṣṇa appeared as the son of mother Śacī in Kali-yuga; the most compassionate incarnation, combined form of Rādhā and Kṛṣṇa, who delivers the fallen souls.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 1",
+        "S01 turn 2 para 6"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_001",
+        "750225_AR_MIAMI_S01_IC_008",
+        "750225_AR_MIAMI_S01_IC_012"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_001",
+        "750225_AR_MIAMI_S01_CL_010",
+        "750225_AR_MIAMI_S01_CL_016"
+      ],
+      "supported_by_evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_SriKrishnaChaitanya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central entity, directly described; avatāra-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Nityananda",
+      "label": "Nityānanda Prabhu",
+      "type": "theological_entity",
+      "aliases": [
+        "Nitāi",
+        "Nityānanda"
+      ],
+      "sanskrit_labels": [
+        "Nityānanda"
+      ],
+      "description": "Balarāma appeared as Nityānanda Prabhu, companion of Caitanya Mahāprabhu in delivering the fallen souls.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 1"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Nityananda",
+        "Concept_Balarama"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly identified as Balarāma; avatāra-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "God",
+        "Brajendra-nandana"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, source of the soul; appears as Caitanya Mahāprabhu in Kali-yuga; requires surrender before taking charge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 1",
+        "S01 turn 2 para 5"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_001",
+        "750225_AR_MIAMI_S01_IC_006",
+        "750225_AR_MIAMI_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_001",
+        "750225_AR_MIAMI_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "750225_AR_MIAMI_S01_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Central entity, directly described.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual soul (jīva/ātmā)",
+      "type": "ontological_entity",
+      "aliases": [
+        "soul",
+        "the living entity",
+        "spirit soul"
+      ],
+      "sanskrit_labels": [
+        "jīva",
+        "ātmā"
+      ],
+      "description": "The eternal, blissful, knowledge-full living entity, part and parcel of Kṛṣṇa (sac-cid-ānanda), bound to birth, death, old age and disease due to the material body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 4"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "750225_AR_MIAMI_S01_TERM_002"
+      ],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_007",
+        "750225_AR_MIAMI_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "750225_AR_MIAMI_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Jīva-tattva directly defined.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Maya",
+      "label": "Māyā (material illusory energy)",
+      "type": "ontological_entity",
+      "aliases": [
+        "clutches of māyā",
+        "material conditional life"
+      ],
+      "sanskrit_labels": [
+        "māyā"
+      ],
+      "description": "The material conditional life, comprehending birth, death, old age and disease, from which real success means becoming free.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 2"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "750225_AR_MIAMI_S01_TERM_001"
+      ],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "750225_AR_MIAMI_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly glossed in context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourfoldMaterialMiseries",
+      "label": "Birth, death, old age and disease",
+      "type": "domain_concept",
+      "aliases": [
+        "birth-death-old-age-disease",
+        "material miseries"
+      ],
+      "sanskrit_labels": [],
+      "description": "The four defining conditions of material conditional life caused by the material body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 2",
+        "S01 turn 2 para 4"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_004",
+        "750225_AR_MIAMI_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_005",
+        "750225_AR_MIAMI_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FourfoldMaterialMiseries"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Repeatedly and directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMantra",
+      "label": "Hare Kṛṣṇa mahā-mantra",
+      "type": "practice",
+      "aliases": [
+        "Hare Kṛṣṇa mantra",
+        "mahā-mantra"
+      ],
+      "sanskrit_labels": [
+        "mahā-mantra"
+      ],
+      "description": "The great chant that one offers to Caitanya Mahāprabhu; chanting it and dancing is the easiest process for God realization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 5"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_009",
+        "750225_AR_MIAMI_S01_IC_011"
+      ],
+      "related_sanskrit_terms": [
+        "750225_AR_MIAMI_S01_TERM_005"
+      ],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_014"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "750225_AR_MIAMI_S01_PC_003"
+      ],
+      "related_instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMantra",
+        "Concept_Sankirtana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly prescribed and described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sankirtana",
+      "label": "Saṅkīrtana (congregational chanting)",
+      "type": "practice",
+      "aliases": [
+        "saṅkīrtana",
+        "chanting and dancing"
+      ],
+      "sanskrit_labels": [
+        "saṅkīrtana"
+      ],
+      "description": "The process of congregational chanting and dancing introduced by Caitanya Mahāprabhu, the easiest method of God realization and the recommended worship in this age.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 5"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_009",
+        "750225_AR_MIAMI_S01_IC_011"
+      ],
+      "related_sanskrit_terms": [
+        "750225_AR_MIAMI_S01_TERM_003"
+      ],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_012",
+        "750225_AR_MIAMI_S01_CL_014"
+      ],
+      "supported_by_evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "750225_AR_MIAMI_S01_PC_003"
+      ],
+      "related_instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sankirtana"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Verse-grounded (SB 11.5.32) and directly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RealSuccessOfLife",
+      "label": "Real success of life",
+      "type": "domain_concept",
+      "aliases": [
+        "success of life",
+        "perfection of life"
+      ],
+      "sanskrit_labels": [],
+      "description": "Getting free from the clutches of māyā (birth, death, old age, disease), as opposed to the temporary material conception of success.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 2"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_003",
+        "750225_AR_MIAMI_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RealSuccessOfLife"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly contrasted with material success.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanFormOfLife",
+      "label": "Human form of life",
+      "type": "domain_concept",
+      "aliases": [
+        "human life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The rare opportunity among many species of life to get free from the chain of changing bodies.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 3"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "750225_AR_MIAMI_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanFormOfLife"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Surrender",
+      "label": "Surrender to Kṛṣṇa",
+      "type": "practice",
+      "aliases": [
+        "surrender",
+        "śaraṇāgati"
+      ],
+      "sanskrit_labels": [],
+      "description": "The condition Kṛṣṇa sets — first surrender, then He takes charge — contrasted with Caitanya Mahāprabhu's unconditional mercy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 5"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "750225_AR_MIAMI_S01_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Surrender"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as a paraphrase/allusion of Kṛṣṇa's instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FallenSouls",
+      "label": "Fallen souls",
+      "type": "domain_concept",
+      "aliases": [
+        "pāpī-tāpī",
+        "conditioned souls"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conditioned living beings of Kali-yuga whom Caitanya Mahāprabhu and Nityānanda appeared to deliver.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 1"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Jīva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FallenSouls"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NarottamaDasaThakura",
+      "label": "Śrīla Narottama dāsa Ṭhākura",
+      "type": "person",
+      "aliases": [
+        "Narottama dāsa Ṭhākura"
+      ],
+      "sanskrit_labels": [],
+      "description": "A previous Gauḍīya Vaiṣṇava ācārya whose song about Caitanya and Nityānanda delivering sinners (jagāi and mādhāi) Prabhupāda quotes.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 1"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NarottamaDasaThakura"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as the author of the quoted song.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MiamiTemple",
+      "label": "Miami temple",
+      "type": "place",
+      "aliases": [
+        "this Miami temple"
+      ],
+      "sanskrit_labels": [],
+      "description": "The new ISKCON temple in Miami where Caitanya Mahāprabhu and Nityānanda Deities are worshiped, the site of this arrival address.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 1"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MiamiTemple"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Place named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RadhaKrishna",
+      "label": "Rādhā-Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Rādhā and Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "Rādhā-Kṛṣṇa"
+      ],
+      "description": "The combined divine couple; Caitanya Mahāprabhu is Their combination, and worship of Caitanya is worship of Rādhā-Kṛṣṇa in one place; shelter of Their lotus feet is the ultimate aim.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 6"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_012"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_016"
+      ],
+      "supported_by_evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Aesthetics and Divine Art",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RadhaKrishna"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Rasa/intimate tattva sensitive; directly stated via quoted line.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremePersonalityOfGodhead",
+      "label": "Supreme Personality of Godhead",
+      "type": "theological_entity",
+      "aliases": [
+        "SPG",
+        "Bhagavān"
+      ],
+      "sanskrit_labels": [],
+      "description": "The position of Caitanya Mahāprabhu as the Supreme Personality of Godhead, to be offered great respect despite His kindness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 5"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_013"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750225_AR_MIAMI_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremePersonalityOfGodhead",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated of Caitanya Mahāprabhu.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModernCivilization",
+      "label": "Modern civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "modern civilization",
+        "modern education"
+      ],
+      "sanskrit_labels": [],
+      "description": "Contemporary materialist society that equates success with wife, car and apartment and lacks any science for understanding the soul.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 2 para 2",
+        "S01 turn 2 para 4"
+      ],
+      "source_occurrence_refs": [
+        "750225_AR_MIAMI_S01_IC_004",
+        "750225_AR_MIAMI_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ModernCivilization"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced and critiqued.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa has appeared as the son of mother Śacī ... especially in this age, Kali-yuga.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Kṛṣṇa has appeared as Caitanya Mahāprabhu (son of mother Śacī) to deliver all fallen souls, especially in Kali-yuga.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 1",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated avatāra-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Balarāma has appeared as Nityānanda, and Their business is to deliver all fallen souls.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Balarāma has appeared as Nityānanda, and the business of Caitanya and Nityānanda is to deliver all fallen souls.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 1",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated avatāra-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Caitanya Mahāprabhu's mission was that He should be present by His name, by His form, by His pastime, in every town and village of the world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Caitanya Mahāprabhu's mission is that He be present by His name, form and pastime in every town and village of the world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 1",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "To understand Kṛṣṇa is not so easy thing. Out of many thousands, millions people, one is anxious to make his life successful.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_3"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "To understand Kṛṣṇa is very rare; out of many thousands/millions only one endeavors for perfection, and of those hardly one knows Kṛṣṇa in truth (BG 7.3).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 2, BG 7.3",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse-grounded (BG 7.3).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Real success is to get out of the clutches of *māyā,* means this material conditional life which comprehends birth, death, old age and disease.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Real success of life is to get out of the clutches of māyā — the material conditional life of birth, death, old age and disease; material success is temporary.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 2",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Ontology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This human form of life is a good chance to get out of this chain of changing body one after another.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "The human form of life is a good opportunity to get out of the chain of repeatedly changing bodies.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 3",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_005"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Anthropology of Life Forms",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The soul is eternal and blissful because part and parcel of Kṛṣṇa, God---*sac-cid-ānanda,* eternal, full of bliss, full of knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "The soul is eternal and blissful because it is part and parcel of Kṛṣṇa — sac-cid-ānanda, eternal, full of knowledge and bliss.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 4",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Jīva-tattva directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "due to this material body we are subjected to birth, death, old age and disease.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Due to the material body the eternal soul is subjected to birth, death, old age and disease, and this continues life after life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 4",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_006"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There is no science. ... So practically the whole world is in darkness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Modern science and education have no knowledge of the soul's constitutional position, so practically the whole world is in darkness.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 2 para 4",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_007"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa comes also, but Kṛṣṇa is not so liberal. Kṛṣṇa makes condition, that \"First of all you surrender. Then I take charge of you.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Kṛṣṇa also descends, but He sets a condition — first surrender, then He takes charge.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 5",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_008"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrase/allusion of BG 18.66 by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_011",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But Caitanya Mahāprabhu is more compassionate than Kṛṣṇa, although Kṛṣṇa and Caitanya Mahāprabhu, the same thing. So by Caitanya Mahāprabhu's mercy we are so easily understanding Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Caitanya Mahāprabhu, though non-different from Kṛṣṇa, is more compassionate, so that by His mercy one can easily understand Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 5",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_008"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Avatāra-tattva; the 'more compassionate' comparison needs careful qualification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_012",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You worship Him. It is not very difficult. ... He is very kind. He does not take offense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_11_5_32"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Worship of Caitanya Mahāprabhu by saṅkīrtana is easy; He is kind and does not take offense (SB 11.5.32).",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 2 para 5, SB 11.5.32",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_009"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse-grounded (SB 11.5.32).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_013",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is the Supreme Personality of Godhead, so we should offer Him very great respect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Caitanya Mahāprabhu is the Supreme Personality of Godhead, and despite His kindness one should not neglect but offer Him great respect.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 5",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_010"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_014",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He introduced this dancing and chanting, and this is the easiest process for God realization.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Caitanya Mahāprabhu introduced chanting and dancing, which is the easiest process for God realization and yields success in life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 5",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_011"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_015",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There is no need of installing Rādhā-Kṛṣṇa, at least at the present moment. ... Caitanya Mahāprabhu is sufficient.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "At the present stage there is no need to install Rādhā-Kṛṣṇa Deities; worship of Caitanya Mahāprabhu is sufficient.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 2 para 6",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_012"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Contextual instruction specific to this temple's present stage; must not be universalized.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750225_AR_MIAMI_S01_CL_016",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "*Śrī-kṛṣṇa-caitanya rādhā-kṛṣṇa nahe anya.* Caitanya Mahāprabhu is combination of Rādhā-Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "claim_text": "Caitanya Mahāprabhu is the combination of Rādhā and Kṛṣṇa, so worshiping Him is to worship Rādhā-Kṛṣṇa in one place.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 2 para 6, quoted CC line",
+      "basis_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_012"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love",
+        "Aesthetics and Divine Art"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse-grounded but rasa/intimate-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "concept_node",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_CaitanyaMahaprabhu",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S01 turn 2 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated: Kṛṣṇa appeared as son of mother Śacī.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "Concept_Nityananda",
+      "source_node_type": "concept_node",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_CaitanyaMahaprabhu",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S01 turn 2 para 1",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Nityānanda accompanies Caitanya in the mission; relationship is association/accompaniment rather than manifestation — flagged for review of exact direction/type.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: Nityānanda accompanies Caitanya Mahāprabhu in delivering fallen souls; may better be ACCOMPANIES. Flagged.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_002",
+      "applies_to_verse_ids": [
+        "BG_7_3"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "750225_AR_MIAMI_S01_CIT_002",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750225_AR_MIAMI_S01_CL_004",
+      "target_node_type": "claim_node",
+      "source_text_reference": "S01 turn 2 para 2, BG 7.3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted directly to support claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "750225_AR_MIAMI_S01_CL_005",
+      "source_node_type": "claim_node",
+      "relationship_type": "REFUTES",
+      "target_node_id": "750225_AR_MIAMI_S01_RV_001",
+      "target_node_type": "refuted_view",
+      "source_text_reference": "S01 turn 2 para 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's claim explicitly corrects the materialist conception of success.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "concept_node",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_RealSuccessOfLife",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S01 turn 2 para 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Human life is stated as the opportunity (chance) to get free from māyā, i.e. to attain real success.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "concept_node",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S01 turn 2 para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Soul is stated to be part and parcel of Kṛṣṇa (subordinate part-and-parcel relationship).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Part-and-parcel relationship; could be refined to PART_OF.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "Concept_FourfoldMaterialMiseries",
+      "source_node_type": "concept_node",
+      "relationship_type": "CAUSED_BY",
+      "target_node_id": "Concept_Maya",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S01 turn 2 para 2, para 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Birth, death, old age, disease are stated to arise from the material body/conditional life (māyā).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: the material conditional life (māyā) comprehends/causes the fourfold miseries.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhu",
+      "source_node_type": "concept_node",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S01 turn 2 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "By Caitanya Mahāprabhu's mercy one easily understands Kṛṣṇa (His mercy leads to understanding of Kṛṣṇa).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to the mercy relationship, not an identity claim.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_008",
+      "applies_to_verse_ids": [
+        "SB_11_5_32"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "750225_AR_MIAMI_S01_CIT_003",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750225_AR_MIAMI_S01_CL_012",
+      "target_node_type": "claim_node",
+      "source_text_reference": "S01 turn 2 para 5, SB 11.5.32",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted directly to support worship-by-saṅkīrtana claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhu",
+      "source_node_type": "concept_node",
+      "relationship_type": "INTRODUCED",
+      "target_node_id": "Concept_Sankirtana",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S01 turn 2 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "'He introduced this dancing and chanting' stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "750225_AR_MIAMI_S01_ST_001",
+      "source_node_type": "story_or_event",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "750225_AR_MIAMI_S01_CL_009",
+      "target_node_type": "claim_node",
+      "source_text_reference": "S01 turn 2 para 4",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Psychiatrist anecdote used to illustrate absence of soul-science in modern education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "750225_AR_MIAMI_S01_INS_001",
+      "source_node_type": "instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_Sankirtana",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S01 turn 2 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction to worship Caitanya by chanting prescribes saṅkīrtana.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "Concept_Sankirtana",
+      "source_node_type": "concept_node",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_RealSuccessOfLife",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S01 turn 2 para 5",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting is said to be the easiest process for God realization and to bring success in life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "750225_AR_MIAMI_S01_CIT_004",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750225_AR_MIAMI_S01_CL_016",
+      "target_node_type": "claim_node",
+      "source_text_reference": "S01 turn 2 para 6, CC line",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted CC line supports the claim that Caitanya is the combination of Rādhā-Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "LECTURE_750225_AR_MIAMI_S01",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "750225_AR_MIAMI_S01_T002",
+      "target_node_type": "source_structure_node",
+      "source_text_reference": "S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment of the Prabhupāda turn within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_016",
+      "applies_to_verse_ids": [
+        "SB_11_5_32"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "750225_AR_MIAMI_S01_T002",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750225_AR_MIAMI_S01_CIT_003",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "S01 turn 2 para 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "SB 11.5.32 explicitly recited in the Prabhupāda turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "750225_AR_MIAMI_S01_T002",
+      "source_node_type": "source_structure_node",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750225_AR_MIAMI_S01_CIT_001",
+      "target_node_type": "scriptural_source_node",
+      "source_text_reference": "S01 turn 2 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Narottama dāsa Ṭhākura's song quoted in the Prabhupāda turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750225_AR_MIAMI_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "source_node_id": "750225_AR_MIAMI_S01_CIT_001",
+      "source_node_type": "scriptural_source_node",
+      "relationship_type": "AUTHORED_BY",
+      "target_node_id": "Concept_NarottamaDasaThakura",
+      "target_node_type": "concept_node",
+      "source_text_reference": "S01 turn 2 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750225_AR_MIAMI_S01_EV_001"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda names Narottama dāsa Ṭhākura as the singer of the quoted song.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "750225_AR_MIAMI_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turn 2 para 1",
+      "canonical_source_reference": "Arrival Lecture, Miami, 1975, Segment 1, para 1",
+      "raw_text_pointer": "Kṛṣṇa has appeared as the son of mother Śacī, and Balarāma has appeared as Nityānanda, and Their business is to deliver all fallen souls, especially in this age, Kali-yuga.",
+      "short_evidence_phrase": "Kṛṣṇa appeared as son of mother Śacī; Balarāma as Nityānanda",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750225_AR_MIAMI_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turn 2 para 5",
+      "canonical_source_reference": "Arrival Lecture, Miami, 1975, Segment 1, para 5",
+      "raw_text_pointer": "Kṛṣṇa makes condition, that \"First of all you surrender. Then I take charge of you.\"",
+      "short_evidence_phrase": "First surrender, then I take charge",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Paraphrase/allusion of BG 18.66 stated by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750225_AR_MIAMI_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 turn 2 para 4",
+      "canonical_source_reference": "Arrival Lecture, Miami, 1975, Segment 1, para 4",
+      "raw_text_pointer": "The soul is eternal and blissful because part and parcel of Kṛṣṇa, God---sac-cid-ānanda, eternal, full of bliss, full of knowledge.",
+      "short_evidence_phrase": "soul is part and parcel of Kṛṣṇa, sac-cid-ānanda",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750225_AR_MIAMI_S01_EV_004",
+      "applies_to_verse_ids": [
+        "SB_11_5_32"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 2 para 5",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 11.5.32 (quoted in Arrival Lecture, Miami, 1975)",
+      "raw_text_pointer": "Kṛṣṇa-varṇaṁ tviṣākṛṣṇaṁ sāṅgopāṅgāstra-pārṣadam, yajñaiḥ saṅkīrtanam ... Yajñaiḥ saṅkīrtanaiḥ prāyair yajanti hi su-medhasaḥ.",
+      "short_evidence_phrase": "yajñaiḥ saṅkīrtanaiḥ prāyair yajanti hi su-medhasaḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited in the segment; reference stated as SB 11.5.32.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750225_AR_MIAMI_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 2 para 6",
+      "canonical_source_reference": "Caitanya-caritāmṛta (Ādi 1.5, śrī-kṛṣṇa-caitanya rādhā-kṛṣṇa nahe anya), quoted in lecture",
+      "raw_text_pointer": "Śrī-kṛṣṇa-caitanya rādhā-kṛṣṇa nahe anya.",
+      "short_evidence_phrase": "śrī-kṛṣṇa-caitanya rādhā-kṛṣṇa nahe anya",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Line recited; exact canonical reference (CC) inferred, needs verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750225_AR_MIAMI_S01_EV_006",
+      "applies_to_verse_ids": [
+        "BG_7_3"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 turn 2 para 2",
+      "canonical_source_reference": "Bhagavad-gītā 7.3 (quoted in Arrival Lecture, Miami, 1975)",
+      "raw_text_pointer": "manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye; yatatām api siddhānāṁ kaścid vetti māṁ tattvataḥ",
+      "short_evidence_phrase": "manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with reference Bg. 7.3.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "750225_AR_MIAMI_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Song of Śrīla Narottama dāsa Ṭhākura (Śrī Śrī Gaura-Nitāi / Nitāi-pada-kamala tradition)",
+      "source_reference": "Narottama dāsa Ṭhākura bhajana (quoted)",
+      "citation_text_or_pointer": "pāpī-tāpī yāta chilo, hari-nāme uddhārilo, tāra sākṣī jagāi and mādhāi; brajendra-nandana yei, śacī-suta hoilo sei, balarāma hoilo nitāi",
+      "quoted_text_as_appears": "pāpī-tāpī yāta chilo, hari-nāme uddhārilo, tāra sākṣī jagāi and mādhāi. ... brajendra-nandana yei, śacī-suta hoilo sei, balarāma hoilo nitāi.",
+      "quoted_text_iast": "pāpī-tāpī yata chilo, hari-nāme uddhārilo, tāra sākṣī jagāi mādhāi; brajendra-nandana yei, śacī-suta hoilo sei, balarāma hoilo nitāi",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Śrīla Narottama dāsa Ṭhākura sings",
+      "appears_in_paragraph_id": "750225_AR_MIAMI_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750225_AR_MIAMI_S01_T002"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_001",
+        "750225_AR_MIAMI_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_Nityananda",
+        "Concept_NarottamaDasaThakura"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "acarya_song",
+      "quoted_source_category": "acarya_song",
+      "quoted_source_author_name": "Śrīla Narottama dāsa Ṭhākura",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Gauḍīya bhajana / padāvalī",
+      "quoted_source_opening_words": "pāpī-tāpī yāta chilo",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 2 para 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S2",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Song attributed to Narottama dāsa Ṭhākura and quoted partially; exact work/source needs verification for S2 vs S3 classification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S2",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "750225_AR_MIAMI_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_7_3"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 7.3",
+      "citation_text_or_pointer": "manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye / yatatām api siddhānāṁ kaścid vetti māṁ tattvataḥ",
+      "quoted_text_as_appears": "manuṣyāṇāṁ sahasreṣu\nkaścid yatati siddhaye\nyatatām api siddhānāṁ\nkaścid vetti māṁ tattvataḥ\n\nBg. 7.3",
+      "quoted_text_iast": "manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye yatatām api siddhānāṁ kaścid vetti māṁ tattvataḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 7.3",
+      "appears_in_paragraph_id": "750225_AR_MIAMI_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750225_AR_MIAMI_S01_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_7_3",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śrīla Prabhupāda (translation and purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "manuṣyāṇāṁ sahasreṣu",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_3",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_3_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_3_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_3"
+      ],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 2 para 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim with explicit Bg. 7.3 reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "750225_AR_MIAMI_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_11_5_32"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 11.5.32",
+      "citation_text_or_pointer": "kṛṣṇa-varṇaṁ tviṣākṛṣṇaṁ sāṅgopāṅgāstra-pārṣadam / yajñaiḥ saṅkīrtana-prāyair yajanti hi su-medhasaḥ",
+      "quoted_text_as_appears": "Yajñaiḥ saṅkīrtanaiḥ prāyair yajanti hi su-medhasaḥ. Kṛṣṇa-varṇaṁ tviṣākṛṣṇaṁ sāṅgopāṅgāstra-pārṣadam, yajñaiḥ saṅkīrtanam SB 11.5.32.",
+      "quoted_text_iast": "kṛṣṇa-varṇaṁ tviṣākṛṣṇaṁ sāṅgopāṅgāstra-pārṣadam yajñaiḥ saṅkīrtana-prāyair yajanti hi su-medhasaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 11.5.32",
+      "appears_in_paragraph_id": "750225_AR_MIAMI_S01_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750225_AR_MIAMI_S01_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_Sankirtana",
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "normalized_reference_candidate": "SB_11_5_32",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Śrīla Prabhupāda (translation and purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh śloka",
+      "quoted_source_opening_words": "kṛṣṇa-varṇaṁ tviṣākṛṣṇaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_11_5_32",
+      "linked_prabhupada_translation_node_candidate_id": "SB_11_5_32_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_11_5_32_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_11_5_32"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 2 para 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted (partially, with transcription variants) and explicitly referenced SB 11.5.32.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "750225_AR_MIAMI_S01_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "CC Ādi 1.5 (candidate)",
+      "citation_text_or_pointer": "śrī-kṛṣṇa-caitanya rādhā-kṛṣṇa nahe anya",
+      "quoted_text_as_appears": "*Śrī-kṛṣṇa-caitanya rādhā-kṛṣṇa nahe anya.*",
+      "quoted_text_iast": "śrī-kṛṣṇa-caitanya rādhā-kṛṣṇa nahe anya",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Śrī Kṛṣṇa Caitanya is none other than Rādhā and Kṛṣṇa (combined).",
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "750225_AR_MIAMI_S01_P005",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750225_AR_MIAMI_S01_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_016"
+      ],
+      "related_concept_ids": [
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_RadhaKrishna"
+      ],
+      "normalized_reference_candidate": "CC_ADI_1_5",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī / Śrīla Prabhupāda (translation and purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "payāra",
+      "quoted_source_opening_words": "śrī-kṛṣṇa-caitanya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_ADI_1_5",
+      "linked_prabhupada_translation_node_candidate_id": "CC_ADI_1_5_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "CC_ADI_1_5_PURPORT",
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [
+        "CC_ADI_1_5"
+      ],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 2 para 6",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Line recited; exact canonical reference (CC Ādi 1.5) inferred and needs verification; rasa-sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "750225_AR_MIAMI_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Chain of changing bodies",
+      "source_domain": "bondage / chain of successive links",
+      "target_domain": "repeated transmigration of the soul through different bodies",
+      "analogy_summary": "The soul's passage through one body after another is compared to a chain of links, from which the human form of life is the chance to get free.",
+      "illustrates_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanFormOfLife",
+        "Concept_IndividualSoul"
+      ],
+      "source_text_reference": "S01 turn 2 para 3",
+      "limitations": "A light figurative comparison; it illustrates continuity of transmigration but does not detail the mechanism of karma or body selection.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "The 'chain' is a brief metaphor; counts as a light analogy rather than a developed one.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "750225_AR_MIAMI_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Materialist conception of success",
+      "view_summary": "The idea that success of life means obtaining a good wife, a nice motorcar and a nice apartment.",
+      "who_or_what_holds_view": "Modern civilization / materialist people",
+      "refuted_by_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_005"
+      ],
+      "source_text_reference": "S01 turn 2 para 2",
+      "refutation_reason": "Such success is temporary; real success is to get free from the clutches of māyā (birth, death, old age, disease).",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Soteriology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly labels the materialist view 'not success' and 'temporary'.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "750225_AR_MIAMI_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Transmigration through varieties of bodies",
+      "process_type": "ontological_temporal_sequence",
+      "source_text_reference": "S01 turn 2 para 3-4",
+      "central_claim_id": "750225_AR_MIAMI_S01_CL_006",
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_HumanFormOfLife",
+        "Concept_Maya"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology",
+        "Jīva-tattva"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "750225_AR_MIAMI_S01_PC_001_STEP_001",
+          "step_label": "passing through varieties of life",
+          "step_description": "The soul passes through many varieties of species and bodies.",
+          "source_text_reference": "S01 turn 2 para 3",
+          "related_concept_ids": [
+            "Concept_IndividualSoul"
+          ],
+          "leads_to_step_id": "750225_AR_MIAMI_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "750225_AR_MIAMI_S01_PC_001_STEP_002",
+          "step_label": "human form of life",
+          "step_description": "The soul reaches the human form, which is a good chance to get free.",
+          "source_text_reference": "S01 turn 2 para 3",
+          "related_concept_ids": [
+            "Concept_HumanFormOfLife"
+          ],
+          "leads_to_step_id": "750225_AR_MIAMI_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "750225_AR_MIAMI_S01_PC_001_STEP_003",
+          "step_label": "opportunity to get out of the chain",
+          "step_description": "In human life one can get out of the chain of changing bodies one after another, or else continue transmigrating.",
+          "source_text_reference": "S01 turn 2 para 3-4",
+          "related_concept_ids": [
+            "Concept_Maya",
+            "Concept_RealSuccessOfLife"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence is stated but compactly; steps inferred from the narrative order.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "750225_AR_MIAMI_S01_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Kṛṣṇa's condition: surrender then He takes charge",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 turn 2 para 5",
+      "central_claim_id": "750225_AR_MIAMI_S01_CL_010",
+      "related_concept_ids": [
+        "Concept_Surrender",
+        "Concept_Krishna"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "750225_AR_MIAMI_S01_PC_002_STEP_001",
+          "step_label": "surrender",
+          "step_description": "First the living being surrenders to Kṛṣṇa.",
+          "source_text_reference": "S01 turn 2 para 5",
+          "related_concept_ids": [
+            "Concept_Surrender"
+          ],
+          "leads_to_step_id": "750225_AR_MIAMI_S01_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "750225_AR_MIAMI_S01_PC_002_STEP_002",
+          "step_label": "Kṛṣṇa takes charge",
+          "step_description": "Then Kṛṣṇa takes charge of the surrendered soul.",
+          "source_text_reference": "S01 turn 2 para 5",
+          "related_concept_ids": [
+            "Concept_Krishna"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as Kṛṣṇa's paraphrased condition (allusion to BG 18.66).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "750225_AR_MIAMI_S01_PC_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Chanting before Caitanya Mahāprabhu leading to success in life",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 turn 2 para 5",
+      "central_claim_id": "750225_AR_MIAMI_S01_CL_014",
+      "related_concept_ids": [
+        "Concept_Sankirtana",
+        "Concept_HareKrishnaMantra",
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_RealSuccessOfLife"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "750225_AR_MIAMI_S01_PC_003_STEP_001",
+          "step_label": "chant and dance",
+          "step_description": "One chants the Hare Kṛṣṇa mahā-mantra and dances before Caitanya Mahāprabhu.",
+          "source_text_reference": "S01 turn 2 para 5",
+          "related_concept_ids": [
+            "Concept_HareKrishnaMantra",
+            "Concept_Sankirtana"
+          ],
+          "leads_to_step_id": "750225_AR_MIAMI_S01_PC_003_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "750225_AR_MIAMI_S01_PC_003_STEP_002",
+          "step_label": "Caitanya Mahāprabhu is pleased",
+          "step_description": "Caitanya Mahāprabhu becomes very pleased.",
+          "source_text_reference": "S01 turn 2 para 5",
+          "related_concept_ids": [
+            "Concept_CaitanyaMahaprabhu"
+          ],
+          "leads_to_step_id": "750225_AR_MIAMI_S01_PC_003_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "750225_AR_MIAMI_S01_PC_003_STEP_003",
+          "step_label": "success in life / shelter of Rādhā-Kṛṣṇa",
+          "step_description": "One attains success in life and His blessing of shelter at the lotus feet of Rādhā and Kṛṣṇa.",
+          "source_text_reference": "S01 turn 2 para 5-6",
+          "related_concept_ids": [
+            "Concept_RealSuccessOfLife",
+            "Concept_RadhaKrishna"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence directly stated across the closing paragraphs.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "750225_AR_MIAMI_S01_INS_001",
+      "applies_to_verse_ids": [
+        "SB_11_5_32"
+      ],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Worship Caitanya Mahāprabhu by chanting the Hare Kṛṣṇa mantra and offering whatever one can; He does not take offense.",
+      "basis_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_Sankirtana",
+        "Concept_HareKrishnaMantra",
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "source_text_reference": "S01 turn 2 para 5",
+      "application_domains": [
+        "devotee_training",
+        "temple_worship",
+        "preaching_content"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly prescribed and verse-grounded.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "750225_AR_MIAMI_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not neglect Caitanya Mahāprabhu's position; because He is the Supreme Personality of Godhead, offer Him very great respect despite His kindness.",
+      "basis_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_013"
+      ],
+      "related_concept_ids": [
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "source_text_reference": "S01 turn 2 para 5",
+      "application_domains": [
+        "devotee_training",
+        "temple_worship",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; touches Caitanya-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "750225_AR_MIAMI_S01_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant the Hare Kṛṣṇa mahā-mantra and dance — twenty-four hours if possible, at least four to six times — before Caitanya Mahāprabhu.",
+      "basis_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_014"
+      ],
+      "related_concept_ids": [
+        "Concept_HareKrishnaMantra",
+        "Concept_Sankirtana"
+      ],
+      "source_text_reference": "S01 turn 2 para 5",
+      "application_domains": [
+        "devotee_training",
+        "sadhana",
+        "temple_worship"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly prescribed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "750225_AR_MIAMI_S01_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "At the present stage there is no need to install Rādhā-Kṛṣṇa Deities; worship of Caitanya Mahāprabhu is sufficient, and Rādhā-Kṛṣṇa may be established when more advanced in spiritual consciousness.",
+      "basis_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_015",
+        "750225_AR_MIAMI_S01_CL_016"
+      ],
+      "related_concept_ids": [
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_RadhaKrishna"
+      ],
+      "source_text_reference": "S01 turn 2 para 6",
+      "application_domains": [
+        "temple_worship",
+        "devotee_training"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Contextual instruction specific to this Miami temple's present stage; must not be universalized.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "750225_AR_MIAMI_S01_INS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Take advantage of the human form of life to get out of the clutches of māyā (birth, death, old age, disease) rather than pursuing temporary material success.",
+      "basis_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_005",
+        "750225_AR_MIAMI_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanFormOfLife",
+        "Concept_RealSuccessOfLife",
+        "Concept_Maya"
+      ],
+      "source_text_reference": "S01 turn 2 para 2-3",
+      "application_domains": [
+        "spiritual_counseling",
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear practical implication of the teaching on real success and human life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "750225_AR_MIAMI_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750225_AR_MIAMI_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "A psychiatrist's visit and the question of soul-education",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts that recently a psychiatrist came to see him, and raises the point that modern education has no provision for understanding the soul and its constitutional position, showing that the world is in darkness.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "a psychiatrist"
+      ],
+      "places": [],
+      "time_context": "'The other day' (shortly before February 25, 1975)",
+      "source_text_reference": "S01 turn 2 para 4",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "750225_AR_MIAMI_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_ModernCivilization",
+        "Concept_IndividualSoul"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "750225_AR_MIAMI_S01_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Anecdote is briefly and partially narrated in the transcript.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": true,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "An illustrative recollection; supports the critique of modern education but does not by itself establish doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Jīva-tattva",
+    "Ontology",
+    "Soteriology",
+    "Eschatology",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Epistemology",
+    "Modern Commentary Layer",
+    "Preaching and Mission Layer",
+    "Anthropology of Life Forms",
+    "Spiritual Psychology of Love",
+    "Aesthetics and Divine Art",
+    "History / Sacred History",
+    "Consciousness Studies"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "750225_AR_MIAMI_S01_SF_001",
+      "topic": "avatara_tattva",
+      "description": "Identity statements: Kṛṣṇa appeared as Caitanya Mahāprabhu, Balarāma as Nityānanda; Caitanya more compassionate than Kṛṣṇa.",
+      "related_node_ids": [
+        "750225_AR_MIAMI_S01_CL_001",
+        "750225_AR_MIAMI_S01_CL_002",
+        "750225_AR_MIAMI_S01_CL_011"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "750225_AR_MIAMI_S01_SF_002",
+      "topic": "rasa_and_radha_krishna_tattva",
+      "description": "Caitanya Mahāprabhu as the combination of Rādhā and Kṛṣṇa (CC line), and shelter at the lotus feet of Rādhā-Kṛṣṇa.",
+      "related_node_ids": [
+        "750225_AR_MIAMI_S01_CL_016",
+        "Concept_RadhaKrishna"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "750225_AR_MIAMI_S01_SF_003",
+      "topic": "jiva_tattva",
+      "description": "The soul as eternal, blissful, full of knowledge, part and parcel of Kṛṣṇa (sac-cid-ānanda).",
+      "related_node_ids": [
+        "750225_AR_MIAMI_S01_CL_007",
+        "Concept_IndividualSoul"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "750225_AR_MIAMI_S01_SF_004",
+      "topic": "contextual_instruction_universalization_risk",
+      "description": "Instruction not to install Rādhā-Kṛṣṇa Deities is context-bound to this temple's present stage; must not be universalized.",
+      "related_node_ids": [
+        "750225_AR_MIAMI_S01_CL_015",
+        "750225_AR_MIAMI_S01_INS_004"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes",
+      "description": "The manifest flagged has_audience_qa=true, but the target segment contains no actual audience question — only invocatory 'Jaya Śrīla Prabhupāda' exclamations. No Q&A was extractable.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "cross_segment_link_candidates",
+      "layer_or_field": "cross_segment_link_candidates",
+      "description": "This is a single-segment lecture (total_segments=1, no previous/next). No cross-segment links apply.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT. Transcript offsets not provided in input, so char offsets left null; segment ids preserve alignment.",
+      "impact": "low",
+      "action_required": "later timestamp/char-offset alignment pass"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes[CIT_004] canonical reference",
+      "description": "The line 'śrī-kṛṣṇa-caitanya rādhā-kṛṣṇa nahe anya' is recited without an explicit citation marker; canonical reference (CC Ādi 1.5) is a candidate inferred from corpus knowledge and must be verified rather than treated as sourced from this segment.",
+      "impact": "medium",
+      "action_required": "source verification of canonical reference"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment contains avatāra-tattva, jīva-tattva, and Rādhā-Kṛṣṇa/rasa-sensitive statements; all flagged senior_review_required.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "Relationship 750225_AR_MIAMI_S01_REL_010 (Nityānanda→Caitanya) models accompaniment in the delivering mission; exact type/direction (MANIFESTS_AS vs ACCOMPANIES) flagged for review.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPTURAL_CITATION",
+      "detail": "CIT_004 (CC line) and CIT_001 (Narottama dāsa Ṭhākura song) recited without explicit reference markers; canonical references and S2/S3 classification need verification.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Verbs INTRODUCED, CAUSED_BY, AUTHORED_BY used; may need mapping to the canonical relationship vocabulary during normalization.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "question_nodes, answer_nodes, and cross_segment_link_candidates are empty; reasons recorded in source_gap_report (no actual Q&A; single-segment lecture).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 12,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 11,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verbs (INTRODUCED, CAUSED_BY, AUTHORED_BY) pending vocabulary normalization; quoted ācārya song (Narottama dāsa Ṭhākura) and CC line need source verification."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this target segment required a new domain, node type, relationship type, or chunk/claim type; all content mapped onto the existing schema (arrival-address occasion handled by existing occasion fields).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750225_AR_MIAMI_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node IDs use the 750225_AR_MIAMI_S01 segment prefix; canonical global concept IDs (Concept_*) intentionally use registry-style canonical IDs per P0.5, and verse-candidate IDs (BG_7_3, SB_11_5_32, CC_ADI_1_5) refer to quoted-source canonical references."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [
+      "REL_010 Nityānanda→Caitanya direction/type ambiguous (manifestation vs accompaniment)"
+    ],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "750225_AR_MIAMI_S01_REL_010"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Caitanya Mahāprabhu is more compassionate than Kṛṣṇa",
+      "Caitanya Mahāprabhu is combination of Rādhā-Kṛṣṇa",
+      "Kṛṣṇa makes condition: first surrender, then I take charge"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Preserve Prabhupāda's wording verbatim; in downstream use, qualify the 'more compassionate' statement in its devotional/preaching context and keep the Rādhā-Kṛṣṇa/rasa statement under senior review, since these are authentic P0B statements but context-sensitive.",
+    "notes": "Statements are genuine Prabhupāda P0B utterances; no authority escalation. Flagged for careful contextual handling, not correction."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-07T14:46:56"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify canonical references for the Narottama dāsa Ṭhākura song (S2 vs S3) and the CC line 'śrī-kṛṣṇa-caitanya rādhā-kṛṣṇa nahe anya'.",
+      "Normalize non-standard relationship verbs (INTRODUCED, CAUSED_BY, AUTHORED_BY) and resolve REL_010 direction/type."
+    ],
+    "minor_improvements": [
+      "Add char offsets / input-file trace details when the raw transcript file is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
