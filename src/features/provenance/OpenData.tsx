@@ -23,7 +23,7 @@ function Code({ title, code }: { title: string; code: string }) {
   return (
     <figure className="min-w-0 overflow-hidden rounded-2xl border border-line bg-surface">
       <figcaption className="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
-        <h2 className="font-display text-lg font-semibold">{title}</h2>
+        <h2 className="h-card">{title}</h2>
         <CopyBtn text={code} />
       </figcaption>
       <pre className="scrollbar-thin overflow-x-auto bg-raised/40 p-4 font-mono text-[13px] leading-6 text-ink">{code}</pre>
@@ -54,7 +54,7 @@ function TryIt({ url, blocked }: { url: string; blocked?: string }) {
   };
   return (
     <div>
-      <button type="button" onClick={run} disabled={busy || !!blocked} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-sm font-medium text-accent-ink hover:opacity-90 disabled:opacity-50">
+      <button type="button" onClick={run} disabled={busy || !!blocked} className="btn btn-sm">
         {busy ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}Try it
       </button>
       {blocked && <span className="ml-3 text-xs text-muted">{blocked}</span>}
@@ -171,7 +171,7 @@ print(len(letters), "letters;", letters[0]["id"], letters[0]["d"], letters[0]["t
       </section>
 
       <section className="mt-8 card p-5 text-sm leading-relaxed text-muted sm:p-6">
-        <h2 className="font-display text-xl font-semibold text-ink">Conventions</h2>
+        <h2 className="h-card">Conventions</h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5">
           <li><span className="text-ink">Verse ids are canonical</span> — the verse file’s stem (for example <code className="font-mono text-ink">{v}</code>). A file may cover a range of verses; references to any verse of the range resolve to that file’s id.</li>
           <li>Dates are ISO <code className="font-mono text-ink">YYYY-MM-DD</code>, or <code className="font-mono text-ink">null</code> when unknown.</li>
@@ -182,7 +182,7 @@ print(len(letters), "letters;", letters[0]["id"], letters[0]["d"], letters[0]["t
       </section>
 
       <section className="mt-10" aria-labelledby="idx">
-        <h2 id="idx" className="font-display text-2xl font-semibold tracking-tight">Generated indexes <span className="font-mono text-base font-normal text-muted">{INDEX_BASE}/**</span></h2>
+        <h2 id="idx" className="h-section">Generated indexes <span className="font-mono text-base font-normal text-muted">{INDEX_BASE}/**</span></h2>
         <p className="mt-1 text-sm text-muted">Edit the path in any box and press “Try it” to fetch it live from this site.</p>
         <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">{index.map((e) => <EndpointCard key={e.path} e={e} base={INDEX_BASE} />)}</ul>
         <p className="mt-4 text-sm text-muted">
@@ -191,7 +191,7 @@ print(len(letters), "letters;", letters[0]["id"], letters[0]["d"], letters[0]["t
       </section>
 
       <section className="mt-10" aria-labelledby="raw">
-        <h2 id="raw" className="font-display text-2xl font-semibold tracking-tight">Source mirror <span className="font-mono text-base font-normal text-muted">{CORPUS_BASE}/**</span></h2>
+        <h2 id="raw" className="h-section">Source mirror <span className="font-mono text-base font-normal text-muted">{CORPUS_BASE}/**</span></h2>
         <p className="mt-1 text-sm text-muted">The original stage-3 files, byte for byte. Browse them in the <Link to={to.source()} className="text-accent underline">source browser</Link>, which also shows each file’s SHA-256.</p>
         <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">{raw.map((e) => <EndpointCard key={e.path} e={e} base={CORPUS_BASE} />)}</ul>
       </section>

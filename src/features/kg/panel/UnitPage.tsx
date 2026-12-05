@@ -178,16 +178,16 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
 function Overview({ v, parts, noun, full }: { v: KgView; parts: number; noun: string; full: string }) {
   const cells = SECTIONS.filter((s) => s.key !== "brief").map((s) => ({ ...s, n: sectionCount(v, s.key) })).filter((s) => s.n > 0);
   return (
-    <section aria-label="At a glance" className="rounded-2xl border border-dashed border-line-strong bg-raised/45 p-4 sm:p-5">
+    <section aria-label="At a glance" className="card p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className={LABEL}>At a glance</div>
         {parts > 1 && <div className="text-xs tabular-nums text-faint">{nf(parts)} {noun.toLowerCase()}s</div>}
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
+      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-5 xl:flex xl:flex-wrap xl:gap-x-12">
         {cells.map((c) => (
           <div key={c.key}>
             <dd className="font-display text-2xl font-semibold tabular-nums leading-none text-ink">{nf(c.n)}</dd>
-            <dt className="mt-1 text-xs text-muted">{c.label}</dt>
+            <dt className="mt-1 text-xs text-muted">{c.n === 1 ? c.one : c.label}</dt>
           </div>
         ))}
       </dl>
@@ -195,8 +195,8 @@ function Overview({ v, parts, noun, full }: { v: KgView; parts: number; noun: st
         A condensed selection: the counts are of what this page shows, not of everything the extraction recorded — the complete extraction is in the{" "}
         <Link to={full} className="font-medium text-accent hover:underline">source JSON</Link>.
       </p>
-      <DomainTags tags={v.tags} max={14} className="mt-4 border-t border-dashed border-line pt-3" />
-      <ReviewLine v={v} max={8} className="mt-3 border-t border-dashed border-line pt-3" />
+      <DomainTags tags={v.tags} max={14} className="mt-4 border-t border-line pt-3" />
+      <ReviewLine v={v} max={8} className="mt-3 border-t border-line pt-3" />
     </section>
   );
 }
@@ -205,7 +205,7 @@ function Block({ title, n, children }: { title: string; n?: number; children: Re
   return (
     <section className="mb-6 break-inside-avoid-column">
       <h3 className={cn(LABEL, "mb-2.5 flex items-center gap-2 text-accent")}>
-        {title}{n ? <span className="tabular-nums text-faint">{nf(n)}</span> : null}
+        {title}{n && n > 1 ? <span className="tabular-nums text-faint">{nf(n)}</span> : null}
         <span aria-hidden className="h-px flex-1 bg-line" />
       </h3>
       {children}
@@ -225,7 +225,7 @@ function PartNotes({ part, kind, id, multi, bookCode }: { part: KgPart; kind: Kg
     <article id={part.seg != null ? `part-${part.seg}` : undefined} className={cn("scroll-mt-32", multi && "[contain-intrinsic-size:auto_900px] [content-visibility:auto]")}>
       {multi && (
         <header className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-2">
-          <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">{noun} {part.seg}</h2>
+          <h2 className="h-section">{noun} {part.seg}</h2>
           <span className="text-xs text-muted">{headline(v).join(" · ")}</span>
           <Link to={sourceHref(kind, id, part.seg, bookCode)} className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline">
             {kind === "l" ? `Read this segment in the talk` : "Read the original"}<ArrowUpRight aria-hidden className="size-3.5" />
@@ -233,10 +233,10 @@ function PartNotes({ part, kind, id, multi, bookCode }: { part: KgPart; kind: Kg
         </header>
       )}
       {secs.length === 0 && <p className="text-sm text-muted">Nothing was extracted from this {noun.toLowerCase()}.</p>}
-      {brief && <Block title={brief.label}><SectionBody k="brief" v={v} c={ctx} /></Block>}
+      {brief && <Block title={brief.label}><div className="max-w-4xl"><SectionBody k="brief" v={v} c={ctx} /></div></Block>}
       {rest.length > 0 && (
         <div className={cn(rest.length > 1 && "lg:columns-2 lg:gap-8")}>
-          {rest.map((s) => <Block key={s.key} title={s.label} n={sectionCount(v, s.key)}><SectionBody k={s.key} v={v} c={ctx} /></Block>)}
+          {rest.map((s) => { const n = sectionCount(v, s.key); return <Block key={s.key} title={n === 1 ? s.one : s.label} n={n}><SectionBody k={s.key} v={v} c={ctx} /></Block>; })}
         </div>
       )}
       <ReviewLine v={v} className={cn(!multi && "hidden")} />

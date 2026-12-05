@@ -1,13 +1,15 @@
 /* Shared building blocks for the explore section: theme palette read from CSS variables, responsive box,
    portal tooltip, segmented toggle, legend, sub-navigation and a few data helpers. */
-import { useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Activity, Compass, Grid3x3, LayoutGrid, Orbit, Type, Waypoints, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { to } from "@/lib/refs";
-import { useTimeLens } from "@/lib/store";
+import { catLabel, to } from "@/lib/refs";
+import { useLetters } from "@/lib/data";
 import type { Stats } from "@/lib/types";
+import { CAT_GROUPS, catGroup, type CatGroup } from "@/features/lectures/lib";
+import { useRecordings, yearOfRecord } from "@/features/timeplace/shared";
 
 /* ------------------------------------------------------------------ palette */
 export interface Palette {
@@ -136,11 +138,11 @@ export function Seg<T extends string>({ value, onChange, options, label, classNa
 
 export function VizCard({ title, sub, actions, children, className, footer }: { title?: ReactNode; sub?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; footer?: ReactNode }) {
   return (
-    <section className={cn("card p-4 sm:p-5", className)}>
+    <section className={cn("card p-5 sm:p-6", className)}>
       {(title || actions) && (
         <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div className="min-w-0">
-            {title && <h2 className="font-display text-lg font-semibold tracking-tight text-ink">{title}</h2>}
+            {title && <h2 className="h-card">{title}</h2>}
             {sub && <p className="mt-0.5 text-sm text-muted">{sub}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -181,7 +183,7 @@ export interface ExploreEntry { path: string; title: string; blurb: string; icon
 export const EXPLORE: ExploreEntry[] = [
   { path: "/explore/atlas", title: "Corpus atlas", blurb: "Every scripture, talk, letter and book as one zoomable map, sized by words.", icon: LayoutGrid },
   { path: "/explore/heat", title: "Verse heat grids", blurb: "Each verse a cell, glowing by how often it is cited elsewhere in the teachings.", icon: Grid3x3 },
-  { path: "/explore/trends", title: "Trends", blurb: "Thirty years of speaking and writing, year by year, with pipeline health.", icon: Activity },
+  { path: "/explore/trends", title: "Trends", blurb: "Thirty years of speaking and writing, year by year, and what the sources leave open.", icon: Activity },
   { path: "/explore/flows", title: "Citation flows", blurb: "Which kinds of talks, letters and books draw on which scriptures.", icon: Waypoints },
   { path: "/explore/constellation", title: "Constellation", blurb: "Wander from a verse to the talks that cite it, and on to their other verses.", icon: Orbit },
   { path: "/explore/words", title: "Sanskrit words", blurb: "The most frequent words of the word-for-word synonyms, sized by use.", icon: Type },
@@ -203,29 +205,79 @@ export function ExploreNav() {
 }
 
 /* ------------------------------------------------------------------ data helpers */
-export interface YearRow { year: number; lectures: number; letters: number; words: number; byCat: Record<string, number> }
-/** Dense year rows (zero-filled) between two years, from stats.byYear. */
-export function yearRows(stats: Stats | undefined, from: number, until: number): YearRow[] {
-  if (!stats) return [];
-  const out: YearRow[] = [];
-  for (let y = from; y <= until; y++) {
-    const r = stats.byYear[String(y)];
-    out.push({ year: y, lectures: r?.lectures ?? 0, letters: r?.letters ?? 0, words: r?.words ?? 0, byCat: r?.byCat ?? {} });
-  }
-  return out;
+/** One year of the record, counted from the talk and letter indexes: one recording is one talk (a second file of the same
+    recording is not counted again), and a record dated to a month or a year only is counted in its year. */
+export interface YearPoint { year: number; talks: number; letters: number; wTalks: number; wLetters: number; kinds: Record<CatGroup, number> }
+export interface YearSeries {
+  rows: YearPoint[];                          // dense, `from`…`until`
+  talks: number; letters: number;             // what the rows hold
+  undatedTalks: number; undatedLetters: number;      // records with no year at all: on no year axis
+  partial: number;                            // records dated to a month or a year only (counted in their year)
+  other: [cat: string, n: number][];          // the occasions folded into "other talks", most frequent first
 }
+const blankYear = (year: number): YearPoint => ({ year, talks: 0, letters: 0, wTalks: 0, wLetters: 0, kinds: Object.fromEntries(CAT_GROUPS.map((g) => [g, 0])) as Record<CatGroup, number> });
+export function useYearSeries(from = 1947, until = 1977) {
+  const rec = useRecordings(); const letters = useLetters();
+  const data = useMemo<YearSeries | null>(() => {
+    if (!rec.talks || !letters.data) return null;
+    const rows = Array.from({ length: until - from + 1 }, (_, i) => blankYear(from + i));
+    const out: YearSeries = { rows, talks: 0, letters: 0, undatedTalks: 0, undatedLetters: 0, partial: 0, other: [] };
+    const other = new Map<string, number>();
+    for (const l of rec.talks) {
+      const y = yearOfRecord(l);
+      if (y == null || y < from || y > until) { out.undatedTalks++; continue; }
+      const r = rows[y - from], g = catGroup(l.cat); r.talks++; r.wTalks += l.wc || 0; r.kinds[g]++; out.talks++;
+      if (!l.d) out.partial++;
+      if (g === "other") other.set(l.cat, (other.get(l.cat) ?? 0) + 1);
+    }
+    for (const l of letters.data) {
+      const y = yearOfRecord(l);
+      if (y == null || y < from || y > until) { out.undatedLetters++; continue; }
+      const r = rows[y - from]; r.letters++; r.wLetters += l.wc || 0; out.letters++;
+      if (!l.d) out.partial++;
+    }
+    out.other = [...other].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    return out;
+  }, [rec.talks, letters.data, from, until]);
+  return { data, isLoading: rec.isLoading || letters.isLoading, error: rec.error ?? letters.error };
+}
+/** "Arrival address (59), Festival (33), …": what "other talks" gathers. */
+export const otherKinds = (s: YearSeries) => s.other.map(([c, n]) => `${catLabel(c)} (${n.toLocaleString("en-GB")})`).join(", ");
+
+/** The year axes of these pages start here; the eighteen sparse years before are gathered into one column. */
+export const AXIS_FROM = 1965;
+export const EARLY_LABEL = `1947–${String(AXIS_FROM - 1).slice(2)}`;
+/** Split dense year rows into the sum of everything before `AXIS_FROM` and the years from there on. */
+export function foldEarly(rows: YearPoint[]): { early: YearPoint; years: YearPoint[] } {
+  const early = blankYear(rows[0]?.year ?? 1947);
+  for (const r of rows) {
+    if (r.year >= AXIS_FROM) continue;
+    early.talks += r.talks; early.letters += r.letters; early.wTalks += r.wTalks; early.wLetters += r.wLetters;
+    for (const g of CAT_GROUPS) early.kinds[g] += r.kinds[g];
+  }
+  return { early, years: rows.filter((r) => r.year >= AXIS_FROM) };
+}
+/** Geometry of such an axis between x0 and x1: one column for the early years, half a column of air, then one column per year.
+    `x(year)` and `stubX` are left edges of a bar `bw` wide; `slot` is the full width of a column with its air. */
+export function earlyAxis(x0: number, x1: number, until = 1977, pad = 0.24) {
+  const n = until - AXIS_FROM + 1, slot = (x1 - x0) / (n + 1.5), bw = slot * (1 - pad), inset = (slot - bw) / 2;
+  return { slot, bw, stubX: x0 + inset, breakX: x0 + slot * 1.25, x: (year: number) => x0 + slot * (1.5 + year - AXIS_FROM) + inset };
+}
+/** Does a year overlap the time lens? (Charts keep every year and dim the ones outside.) */
+export const yearInLens = (y: number, lens: { active: boolean; from: string | null; to: string | null }) =>
+  !lens.active || ((!lens.from || `${y}-12-31` >= lens.from) && (!lens.to || `${y}-01-01` <= lens.to));
+
 /** Deep link to a year in one of the list pages: /lectures, /letters and /timeline all read ?year=YYYY (and /lectures also ?cat=). */
 export const yearHref = (y: number | string, kind: "lectures" | "letters" | "timeline" = "timeline", cat?: string) =>
   `${kind === "lectures" ? to.lectures() : kind === "letters" ? to.letters() : to.timeline()}?year=${y}${cat ? `&cat=${encodeURIComponent(cat)}` : ""}`;
+/** The years before the axis starts, on the timeline. */
+export const earlyHref = () => `${to.timeline()}?from=1947-01-01&to=${AXIS_FROM - 1}-12-31`;
 
-/** Click handler for year marks: focuses the site-wide time lens on that year, then opens the matching list. */
+/** Click handler for year marks: opens the matching list for that year. The link itself carries the year; the site-wide
+    time lens is the reader's own setting and is left alone. */
 export function useYearJump() {
   const nav = useNavigate();
-  const setLens = useTimeLens((s) => s.setLens);
-  return useCallback((y: number, kind: "lectures" | "letters" | "timeline" = "timeline", cat?: string) => {
-    setLens(`${y}-01-01`, `${y}-12-31`);
-    nav(yearHref(y, kind, cat));
-  }, [nav, setLens]);
+  return useCallback((y: number, kind: "lectures" | "letters" | "timeline" = "timeline", cat?: string) => nav(yearHref(y, kind, cat)), [nav]);
 }
 
 /** Moments worth marking on any year axis. */

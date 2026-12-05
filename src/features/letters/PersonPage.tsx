@@ -1,7 +1,7 @@
 import { memo, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import * as d3 from "d3";
-import { ArrowLeft, BookOpenText, FileJson, Mic, ScrollText } from "lucide-react";
+import { ArrowLeft, FileJson, MapPin, Mic } from "lucide-react";
 import { indexUrl, useLectureMap, useLectures, useLetterMap, useLetters, usePerson } from "@/lib/data";
 import { catLabel, to, verseLabel } from "@/lib/refs";
 import type { LectureStub, LetterStub } from "@/lib/types";
@@ -11,12 +11,14 @@ import { VerseRef } from "@/components/RichText";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { s4To } from "@/lib/stage4";
-import { ChartTip, SectionTitle, Segmented, VirtualGrid } from "./parts";
+import { talkKindColor } from "@/features/lectures/lib";
+import { CITED_VERSE, ChartTip, SectionTitle, Segmented, VirtualGrid } from "./parts";
+import { LetterCard } from "./LetterCard";
 import {
   MONTHS, activeYears, addressParts, byDate, dateParts, inLensLoose, isFullDate, isJointAddress, letterDate, monthKey, nameKeyStrict, niceDate, plural,
-  snippet, talkLooseDate, tint, useFilters, useWidth,
+  talkLooseDate, tint, useFilters, useWidth,
 } from "./lib";
-import { NoLayerMark, useLettersWithoutLayer } from "./layer";
+import { layerOf, useLettersWithoutLayer, type LayerState } from "./layer";
 
 /* =====================================================================================
    One person: the letters written to them and the talks in which they are heard.
@@ -114,10 +116,10 @@ export default function PersonPage() {
   }, [p, letters.data]);
   const bare = useMemo(() => (p && layer.none ? (p.letterIds ?? []).filter((id) => layer.none!.has(id)).length : 0), [p, layer.none]);
 
-  if (person.isLoading) return <Page><Loading label="Finding this person…" /></Page>;
+  if (person.isLoading) return <Page wide><Loading label="Finding this person…" /></Page>;
   if (person.error || !p) {
     return (
-      <Page>
+      <Page wide>
         <PageHeader crumbs={[{ label: "People", to: to.people() }, { label: slug }]} title="Person not found" />
         <ErrorState error={person.error ?? new Error("No record for this person")} />
         <Link to={to.people()} className="mt-6 inline-flex items-center gap-2 text-accent hover:underline"><ArrowLeft className="size-4" />Back to people</Link>
@@ -147,9 +149,9 @@ export default function PersonPage() {
 
       <LensBanner className="mb-4" />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Letters received" value={nf(lens.active && ready ? inLens.T : nLetters)}
+        <Stat tone="letters" label="Letters received" value={nf(lens.active && ready ? inLens.T : nLetters)}
           sub={ofAll(nLetters) ?? (nLetters > 0 ? <Link to={`${to.letters()}?to=${encodeURIComponent(p.slug)}`} className="hover:text-accent">Open in the letter explorer →</Link> : undefined)} />
-        <Stat label="Talks with their voice" value={nf(lens.active && ready ? inLens.L : nTalks)}
+        <Stat tone="lectures" label="Talks with their voice" value={nf(lens.active && ready ? inLens.L : nTalks)}
           sub={ofAll(nTalks) ?? (twice > 0 ? `${nf(nFiles)} transcript files; each recording counted once` : nTalks > 0 ? "Recorded talks & conversations" : undefined)} />
         <Stat label={lens.active ? "In the record · all years" : "In the record"} value={years ?? "—"} sub={p.first && p.last ? `${niceDate(p.first, true)} → ${niceDate(p.last, true)}` : undefined} />
         {nLetters > 0
@@ -163,7 +165,7 @@ export default function PersonPage() {
           <ActivityTimeline items={items} lens={lens} month={month} onMonth={(m) => setParams({ m })} />
 
           {(showFiling || bare > 0) && (
-            <section aria-label="How these letters are filed" className="mt-3 space-y-2 rounded-2xl border border-line bg-surface/60 px-4 py-3 text-sm leading-relaxed text-muted">
+            <section aria-label="How these letters are filed" className="card mt-3 space-y-2 p-4 text-sm leading-relaxed text-muted">
               {filing && filing.shared > 0 && (
                 <p>
                   <b className="font-semibold text-ink">Shared letters.</b>{" "}
@@ -185,16 +187,16 @@ export default function PersonPage() {
               {bare > 0 && (
                 <p>
                   <b className="font-semibold text-ink">Knowledge layer.</b>{" "}
-                  {nLetters === 1 ? "This letter has" : bare === nLetters ? `All ${nf(nLetters)} letters are still without` : `${nf(bare)} of the ${nf(nLetters)} letters ${bare === 1 ? "has" : "have"}`}{bare === nLetters && nLetters > 1 ? " a knowledge layer" : " no knowledge layer yet"} (stage 4 not extracted).
+                  {nLetters === 1 ? "This letter has" : bare === nLetters ? `All ${nf(nLetters)} letters are still without` : `${nf(bare)} of the ${nf(nLetters)} letters ${bare === 1 ? "has" : "have"}`}{bare === nLetters && nLetters > 1 ? " a knowledge layer" : " no knowledge layer yet"}.
                   {" "}In the list {bare === 1 ? "it carries" : "they carry"} the mark <span aria-hidden className="mx-0.5 inline-block size-2.5 rounded-full border border-danger align-[-1px]" /><span className="sr-only">“Knowledge layer not extracted yet”</span>.{" "}
-                  <Link to={s4To.collection("letters")} className="text-accent hover:underline">Stage 4 status of the letters →</Link>
+                  <Link to={s4To.collection("letters")} className="text-accent hover:underline">Extraction coverage of the letters →</Link>
                 </p>
               )}
             </section>
           )}
 
           <div className="mb-4 mt-8 flex flex-wrap items-center gap-2">
-            <h2 className="mr-auto font-display text-xl font-semibold text-ink sm:text-2xl">In date order</h2>
+            <h2 className="h-section mr-auto">In date order</h2>
             <MonthPicker items={seen} month={month} onMonth={(m) => setParams({ m })} />
             <Segmented label="Show" value={type} onChange={(v) => setParams({ type: v === "all" ? null : v })}
               options={[{ value: "all", label: <>All <span className="tabular-nums text-faint">{nf(tab.T + tab.L)}</span></> }, { value: "letters", label: <>Letters <span className="tabular-nums text-faint">{nf(tab.T)}</span></> }, { value: "talks", label: <>Talks <span className="tabular-nums text-faint">{nf(tab.L)}</span></> }]} />
@@ -209,7 +211,7 @@ export default function PersonPage() {
           )}
           {feed.length === 0
             ? <Empty>Nothing of this kind{month ? ` in ${monthLabel}` : ""}{lens.active ? " within the time lens" : ""}.</Empty>
-            : <VirtualGrid label={`Letters and talks: ${p.name}`} items={feed} rowHeight={124} minCol={360} maxCols={2} render={(it) => <FeedCard key={it.kind + it.id} it={it} bare={it.kind === "T" && !!layer.none?.has(it.id)} />} />}
+            : <VirtualGrid label={`Letters and talks: ${p.name}`} items={feed} rowHeight={150} minCol={330} maxCols={3} render={(it) => <FeedCard key={it.kind + it.id} it={it} layer={it.kind === "T" ? layerOf(it.id, layer) : undefined} />} />}
         </>
       )}
       <p className="mt-8 text-xs text-faint">
@@ -219,34 +221,35 @@ export default function PersonPage() {
   );
 }
 
-const FeedCard = memo(function FeedCard({ it, bare }: { it: Item; bare?: boolean }) {
-  const isLetter = it.kind === "T";
-  const stub = isLetter ? it.letter : it.talk;
-  const href = isLetter ? to.letter(it.id) : to.lecture(it.id);
-  const loc = stub?.loc ?? null; const place = stub?.place ?? null;
+/** One entry of the feed. A letter is the same envelope as in the letters explorer (addressed as the letter itself is, so a
+ *  shared letter or another spelling of the name shows); a talk is a card of the same size. */
+const FeedCard = memo(function FeedCard({ it, layer }: { it: Item; layer?: LayerState }) {
+  if (it.kind === "T") {
+    if (it.letter) return <LetterCard l={it.letter} layer={layer} />;
+    return (
+      <article role="listitem" className="card flex h-full min-w-0 flex-col justify-center p-4">
+        <Link to={to.letter(it.id)} className="truncate font-sans text-base font-semibold text-ink hover:text-accent">Letter {it.id}</Link>
+        <p className="mt-1 text-sm text-faint">This letter is not in the letter index.</p>
+      </article>
+    );
+  }
+  const t = it.talk;
   return (
-    <article role="listitem" className={cn("group relative flex h-full min-w-0 gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-4 transition-[transform,border-color,box-shadow] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/10", isLetter ? "hover:border-letters/50" : "hover:border-lectures/50")}>
-      <div aria-hidden className={cn("grid size-9 shrink-0 place-items-center rounded-full", isLetter ? "bg-letters/12 text-letters" : "bg-lectures/12 text-lectures")}>
-        {isLetter ? <ScrollText className="size-4" /> : <Mic className="size-4" />}
-      </div>
+    <article role="listitem" className="group relative flex h-full min-w-0 gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-4 transition-[transform,border-color,box-shadow] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:border-lectures/50 hover:shadow-e2">
+      <div aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-lectures/12 text-lectures"><Mic className="size-4" /></div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
+        <h3 className="line-clamp-2 font-sans text-base font-semibold leading-snug text-ink">
+          <Link to={to.lecture(it.id)} className="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-accent">{t?.t || it.id}</Link>
+        </h3>
+        <div className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted">
           {isFullDate(it.d) ? <Link to={to.day(it.d)} className="relative z-10 shrink-0 font-medium tabular-nums hover:text-accent">{niceDate(it.d, true)}</Link> : <span className="shrink-0 font-medium">{niceDate(it.d, true)}</span>}
-          {loc && <span aria-hidden className="text-faint">·</span>}
-          {loc && (place ? <Link to={to.place(place)} className="relative z-10 truncate hover:text-accent">{loc}</Link> : <span className="truncate">{loc}</span>)}
-          <span className="ml-auto shrink-0 pl-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">{isLetter ? "Letter" : it.talk ? catLabel(it.talk.cat) : "Talk"}</span>
+          {t?.loc && <MapPin className="ml-1 size-3 shrink-0 text-faint" aria-hidden />}
+          {t?.loc && (t.place ? <Link to={to.place(t.place)} className="relative z-10 truncate hover:text-accent">{t.loc}</Link> : <span className="truncate">{t.loc}</span>)}
         </div>
-        <Link to={href} className="mt-1 outline-none after:absolute after:inset-0 after:content-['']">
-          {isLetter
-            ? <p className="line-clamp-2 font-serif text-[15px] leading-snug text-ink/90 group-hover:text-ink">{it.letter ? snippet(it.letter.sn) : it.id}</p>
-            : <p className="line-clamp-2 font-display text-[17px] font-semibold leading-snug text-ink group-hover:text-accent">{it.talk?.t || it.id}</p>}
-        </Link>
         <div className="mt-auto flex min-w-0 items-center gap-3 pt-1.5 text-xs text-faint">
-          {stub && <span className="shrink-0 tabular-nums">{nf(stub.wc)} words</span>}
-          {stub && stub.refs.length > 0 && <span className="shrink-0 tabular-nums">{plural(stub.refs.length, "verse")} cited</span>}
-          {!isLetter && it.talk?.qa && <span className="shrink-0">Q&amp;A</span>}
-          {isLetter && it.letter && isJointAddress(it.letter.to) && <span className="min-w-0 truncate">To {it.letter.to}</span>}
-          {bare && <NoLayerMark id={it.id} />}
+          {t && <span className="chip shrink-0 !px-2 !py-0"><span className="size-1.5 rounded-full" style={{ background: talkKindColor(t.cat) }} aria-hidden />{catLabel(t.cat)}</span>}
+          {t && <span className="shrink-0 tabular-nums">{nf(t.wc)} words</span>}
+          {t && t.refs.length > 0 && <span className="min-w-0 truncate tabular-nums">{plural(t.refs.length, "verse")} cited</span>}
         </div>
       </div>
     </article>
@@ -259,7 +262,6 @@ interface PortraitData {
   words: number; first?: Dated; last?: Dated; longest?: Dated;
   from: TallyRow[]; verses: [string, number][]; citing: number; occasions: TallyRow[]; heardAt: TallyRow[];
 }
-const VERSE = "inline-flex items-center gap-1.5 rounded-full border border-verses/40 bg-verses/10 px-2.5 py-1 font-sans text-xs font-medium text-ink no-underline hover:border-verses";
 
 /** The correspondence and the voice at a glance: first and last letter, where the letters were written, the verses they cite, the occasions of the talks. */
 function Portrait({ p, lensOn, letters, talks }: { p: PortraitData; lensOn: boolean; letters: number; talks: number }) {
@@ -295,8 +297,8 @@ function Portrait({ p, lensOn, letters, talks }: { p: PortraitData; lensOn: bool
         <ul className="flex flex-wrap gap-1.5">
           {p.verses.slice(0, 12).map(([v, n]) => (
             <li key={v}>
-              <VerseRef id={v} className={VERSE}>
-                <BookOpenText className="size-3 text-verses" aria-hidden />{verseLabel(v)}
+              <VerseRef id={v} className={CITED_VERSE}>
+                {verseLabel(v)}
                 {ranked && <span className="tabular-nums text-muted" title={`Cited in ${plural(n, "letter")}`}>{n}<span className="sr-only"> {n === 1 ? "letter" : "letters"}</span></span>}
               </VerseRef>
             </li>
@@ -321,7 +323,7 @@ function Portrait({ p, lensOn, letters, talks }: { p: PortraitData; lensOn: bool
     n % 2 === 1 && n > 1 && i === n - 1 && "md:max-xl:col-span-2",
   );
   return (
-    <section aria-label={lensOn ? "Portrait, within the time lens" : "Portrait"} className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-6">
+    <section aria-label={lensOn ? "Portrait, within the time lens" : "Portrait"} className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-6">
       {cards.map((c, i) => <div key={i} className={cn("min-w-0 [&>section]:h-full", span(i))}>{c}</div>)}
     </section>
   );
@@ -356,7 +358,7 @@ function MonthPicker({ items, month, onMonth }: { items: Item[]; month: string |
   if (months.length < 2 && !month) return null;
   const label = (k: string) => `${MONTHS[+k.slice(5) - 1] ?? ""} ${k.slice(0, 4)}`;
   return (
-    <label className={cn("flex h-9 items-center gap-2 rounded-full border bg-surface pl-3.5 pr-2 text-sm", month ? "border-accent/60 text-ink" : "border-line text-muted")}>
+    <label className={cn("flex h-9 items-center gap-2 rounded-full border bg-surface pl-3.5 pr-2 text-sm max-sm:h-11", month ? "border-accent/60 text-ink" : "border-line text-muted")}>
       <span className="text-faint">Month</span>
       <select value={month ?? ""} onChange={(e) => onMonth(e.target.value || null)} className="h-full max-w-[9.5rem] cursor-pointer rounded-full bg-transparent pr-1 font-medium text-ink focus:outline-none">
         <option value="" className="bg-surface text-ink">Every month</option>
@@ -407,7 +409,7 @@ function ActivityTimeline({ items, lens, month, onMonth }: { items: Item[]; lens
   const base = M.t + (maxL > 0 ? maxL * unit : 0);              // the baseline between letters (above) and talks (below)
   const bw = Math.max(1, x.bandwidth());
   const ticks = (max: number) => d3.ticks(0, max, Math.max(1, Math.min(4, Math.floor((max * unit) / 22)))).filter((t) => t > 0 && Number.isInteger(t));
-  const yearStep = Math.max(1, Math.ceil(((model.y1 - model.y0 + 1) * 34) / innerW));
+  const yearStep = Math.max(1, Math.ceil(((model.y1 - model.y0 + 1) * 36) / innerW));
   const h = hover !== null ? months[hover] : undefined;
   const pick = (clientX: number, el: SVGSVGElement) => {
     const px = clientX - el.getBoundingClientRect().left - M.l;
@@ -420,7 +422,7 @@ function ActivityTimeline({ items, lens, month, onMonth }: { items: Item[]; lens
     <section aria-label="Activity over time" className="card mt-3 overflow-hidden p-4 sm:p-6">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">Month by month</h2>
+          <h2 className="h-card">Month by month</h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
             Every year from {model.y0}{model.y1 > model.y0 ? ` to ${model.y1}` : ""}. Select a month to see only what happened then.
             {lens.active && <> The time lens ({lens.label}) narrows the rest of this page; here the months outside it are dimmed.</>}
@@ -439,10 +441,10 @@ function ActivityTimeline({ items, lens, month, onMonth }: { items: Item[]; lens
             onClick={(e) => { const i = pick(e.clientX, e.currentTarget); if (i === null) return; const d = months[i]; if (d.letters + d.talks > 0 && !outside(d.key)) onMonth(month === d.key ? null : d.key); }}>
             {/* count axis: one scale, read up for letters and down for talks */}
             {maxL > 0 && ticks(maxL).map((t) => (
-              <g key={`u${t}`}><line x1={M.l} x2={width - M.r} y1={base - t * unit} y2={base - t * unit} style={{ stroke: "var(--line)" }} strokeDasharray="2 4" /><text x={M.l - 6} y={base - t * unit} textAnchor="end" dominantBaseline="central" fontSize={10} style={{ fill: "var(--faint)", fontVariantNumeric: "tabular-nums" }}>{t}</text></g>
+              <g key={`u${t}`}><line x1={M.l} x2={width - M.r} y1={base - t * unit} y2={base - t * unit} style={{ stroke: "var(--line)" }} strokeDasharray="2 4" /><text x={M.l - 6} y={base - t * unit} textAnchor="end" dominantBaseline="central" fontSize={11} style={{ fill: "var(--faint)", fontVariantNumeric: "tabular-nums" }}>{t}</text></g>
             ))}
             {maxT > 0 && ticks(maxT).map((t) => (
-              <g key={`d${t}`}><line x1={M.l} x2={width - M.r} y1={base + t * unit} y2={base + t * unit} style={{ stroke: "var(--line)" }} strokeDasharray="2 4" /><text x={M.l - 6} y={base + t * unit} textAnchor="end" dominantBaseline="central" fontSize={10} style={{ fill: "var(--faint)", fontVariantNumeric: "tabular-nums" }}>{t}</text></g>
+              <g key={`d${t}`}><line x1={M.l} x2={width - M.r} y1={base + t * unit} y2={base + t * unit} style={{ stroke: "var(--line)" }} strokeDasharray="2 4" /><text x={M.l - 6} y={base + t * unit} textAnchor="end" dominantBaseline="central" fontSize={11} style={{ fill: "var(--faint)", fontVariantNumeric: "tabular-nums" }}>{t}</text></g>
             ))}
             {h && <rect x={M.l + (x(h.key) ?? 0) - 1} y={M.t} width={bw + 2} height={innerH} rx={2} style={{ fill: tint("var(--ink)", 9, "transparent") }} />}
             <g transform={`translate(${M.l},0)`}>
@@ -464,7 +466,7 @@ function ActivityTimeline({ items, lens, month, onMonth }: { items: Item[]; lens
               return (
                 <g key={y}>
                   <line x1={xx} x2={xx} y1={H - M.b} y2={H - M.b + 4} style={{ stroke: "var(--faint)" }} />
-                  {i % yearStep === 0 && <text x={xx + 3} y={H - 6} fontSize={10.5} style={{ fill: "var(--muted)", fontVariantNumeric: "tabular-nums" }}>{y}</text>}
+                  {i % yearStep === 0 && <text x={xx + 3} y={H - 6} fontSize={11} style={{ fill: "var(--muted)", fontVariantNumeric: "tabular-nums" }}>{y}</text>}
                 </g>
               );
             })}

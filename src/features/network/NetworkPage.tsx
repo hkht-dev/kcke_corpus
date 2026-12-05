@@ -146,7 +146,7 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
             {q && <button type="button" aria-label="Clear search" onClick={() => setQ("")} className="text-faint hover:text-ink"><X className="size-4" /></button>}
           </div>
           {q.trim().length >= 2 && (
-            <ul className="absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-auto rounded-xl border border-line bg-raised p-1 shadow-xl">
+            <ul className="absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-auto rounded-xl border border-line bg-raised p-1 shadow-e3">
               {matches.length === 0 && <li className="px-3 py-2 text-sm text-muted">No one by that name in the network.</li>}
               {matches.map((n) => (
                 <li key={n.id}>
@@ -343,7 +343,7 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
         </p>
       </div>
       {tip && (
-        <div role="presentation" className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-raised px-2.5 py-1.5 text-xs shadow-lg" style={{ left: tip.x, top: tip.y - 6 }}>
+        <div role="presentation" className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-raised px-2.5 py-1.5 text-xs shadow-e2" style={{ left: tip.x, top: tip.y - 6 }}>
           <div className="font-medium text-ink">{tip.name} · {tip.year}</div>
           <div className="tabular-nums text-muted">{tip.n === 0 ? "No letters" : `${tip.n} letter${tip.n === 1 ? "" : "s"}`}</div>
         </div>

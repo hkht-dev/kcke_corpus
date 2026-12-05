@@ -111,14 +111,14 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
         if (narrowed || !plan.primary.trim()) { await filteredSearch(await kindIndexSoon()); return; }
         // 1) the result list, from the instance that never counts facets (fast even for "krsna"); the kind tabs are
         //    served from the same list, split by kind on the page
-        const fast = await loadPagefind("fast");
-        const searching = firstWithHits((text) => fast.search(text, sortOpt));
         // The list never waits for the kind index beyond a short grace: without it, it is shown in Pagefind's order.
         // Only a kind tab has to wait (a first visit that opens on a link with ?kind=): its list cannot be drawn up
         // without the kind of each record, and working the index out beside the search is the quickest way to know.
-        const [{ res, used }, index] = selected.kind.length
-          ? await Promise.all([searching, kindIndexSoon().then((ix) => ix ?? loadKindIndex().catch(() => null))])
-          : [await searching, await kindIndexSoon()] as const;
+        const needed = selected.kind.length ? loadKindIndex().catch(() => null) : null;
+        const fast = await loadPagefind("fast");
+        const { res, used } = await firstWithHits((text) => fast.search(text, sortOpt));
+        if (stale()) return;
+        const index = await (needed ?? kindIndexSoon());
         if (stale()) return;
         if (!index && selected.kind.length) { await filteredSearch(null); return; }     // no kind index to be had: let Pagefind filter
         const kindCounts = index ? countKinds(res.results, index) : null;
@@ -279,14 +279,14 @@ export default function SearchPage() {
         lede="Every verse and purport, every talk, letter, book chapter and song — searched in your browser. Diacritics are optional: krsna finds Kṛṣṇa, and देवनागरी is read as well." />
 
       <div className="sticky top-14 z-30 -mx-4 bg-bg/90 px-4 pb-3 pt-1 backdrop-blur-md sm:-mx-6 sm:px-6">
-        <div role="search" className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 shadow-sm transition-colors focus-within:border-accent">
+        <div role="search" className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 shadow-e1 transition-colors focus-within:border-accent">
           {s.status === "loading" ? <Loader2 className="size-5 shrink-0 animate-spin text-accent" /> : <Search className="size-5 shrink-0 text-faint" />}
           <input ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onBoxKey}
             type="search" inputMode="search" enterKeyHint="search" autoComplete="off" spellCheck={false}
             aria-label="Search the corpus" placeholder="Search words, a phrase in “quotes”, a song line, or a reference like bg 2.13"
             className="h-14 w-full min-w-0 bg-transparent text-lg text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden" />
           {text && <button aria-label="Clear search" onClick={() => { setText(""); inputRef.current?.focus(); }} className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink"><X className="size-4" /></button>}
-          <kbd className="hidden shrink-0 rounded border border-line px-1.5 py-0.5 text-[10px] text-faint sm:block">/</kbd>
+          <kbd className="kbd hidden shrink-0 sm:inline-flex">/</kbd>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
           <span className="tabular-nums" aria-live="polite">
@@ -406,7 +406,7 @@ function ResultCard({ doc }: { doc: PagefindDoc }) {
     if (m.seg && m.segs && m.segs !== "1") bits.push(`Part ${m.seg} of ${m.segs}`);
   }
   return (
-    <Link to={hitHref(doc)} data-hit className={cn("card group block border-l-4 p-4 outline-none transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent sm:p-5", KIND_META[kind].ring)}>
+    <Link to={hitHref(doc)} data-hit className="card group block p-4 outline-none transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-e2 focus-visible:ring-2 focus-visible:ring-accent sm:p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <KindBadge kind={kind} />
         <h2 className="min-w-0 flex-1 basis-40 font-display text-lg font-semibold leading-snug text-ink group-hover:text-accent">{m.title || hitHref(doc)}</h2>
@@ -430,15 +430,15 @@ function ResultCard({ doc }: { doc: PagefindDoc }) {
 export function GoTo({ target }: { target: RefTarget }) {
   const verse = useVerse(target.type === "verse" ? target.verseId : undefined);
   return (
-    <Link to={target.href} data-hit className="card group mb-4 block border-accent/50 bg-accent-soft/40 p-4 outline-none transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent sm:p-5">
+    <Link to={target.href} data-hit className="card group mb-4 block border-accent/50 bg-accent-soft/40 p-4 outline-none transition-shadow hover:shadow-e2 focus-visible:ring-2 focus-visible:ring-accent sm:p-5">
       <div className="flex items-center gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-ink"><CornerDownLeft className="size-5" aria-hidden /></span>
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Go to</div>
+          <div className="eyebrow">Go to</div>
           <div className="font-display text-xl font-semibold text-ink">{target.label}</div>
           <div className="truncate text-sm text-muted">{target.sub}</div>
         </div>
-        <kbd className="hidden rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] text-faint sm:block">Enter ↵</kbd>
+        <kbd className="kbd hidden sm:inline-flex">Enter ↵</kbd>
       </div>
       {verse.data?.translation && <p className="mt-3 line-clamp-3 font-serif text-[1.02rem] leading-relaxed text-ink/90">{plainText(verse.data.translation).replace(/\*+/g, "")}</p>}
     </Link>
@@ -471,7 +471,7 @@ function Welcome({ onPick, counts }: { onPick: (q: string) => void; counts: Filt
         <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {KINDS.filter((k) => kinds[k]).map((k) => (
             <div key={k} className="rounded-xl border border-line bg-bg/50 p-3">
-              <dt className={cn("text-xs font-semibold uppercase tracking-wider", KIND_META[k].text)}>{k === "Talk" ? "Talk segments" : k === "Book" ? "Book chapters" : KIND_META[k].plural}</dt>
+              <dt className="label flex items-center gap-1.5"><span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", KIND_META[k].dot)} />{k === "Talk" ? "Talk segments" : k === "Book" ? "Book chapters" : KIND_META[k].plural}</dt>
               <dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-ink">{nf(kinds[k])}</dd>
             </div>
           ))}
@@ -523,7 +523,7 @@ function FacetList({ facet, counts, values, selected, toggle, proseBooks }: { fa
   const shown = all ? sorted : sorted.slice(0, 8);
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-faint">{FACET_TITLE[facet]}</legend>
+      <legend className="label mb-2">{FACET_TITLE[facet]}</legend>
       <ul className="space-y-0.5">
         {shown.map((v) => {
           const on = selected.includes(v); const n = counts[v] ?? 0;
@@ -562,7 +562,7 @@ function YearFacet({ counts, selected, toggle }: { counts: Record<string, number
   if (!years.length && !undated) return null;
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-2 flex w-full items-baseline justify-between text-xs font-semibold uppercase tracking-[0.16em] text-faint">
+      <legend className="label mb-2 flex w-full items-baseline justify-between">
         <span>{FACET_TITLE.year}</span>
         <span className="font-normal normal-case tracking-normal tabular-nums text-muted">{shown ? `${shown} · ${nf(counts[shown] ?? 0)}` : "talks & letters per year"}</span>
       </legend>

@@ -128,7 +128,7 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
           <line x1={M.l} x2={w - M.r} y1={y(0)} y2={y(0)} stroke="var(--faint)" strokeWidth={1} />
         </svg>
         {hv && (
-          <div role="status" className="pointer-events-none absolute z-10 rounded-xl border border-line bg-raised p-2.5 text-xs shadow-lg" style={{ left: tipLeft, top: 0, width: TIP_W }}>
+          <div role="status" className="pointer-events-none absolute z-10 rounded-xl border border-line bg-raised p-2.5 text-xs shadow-e2" style={{ left: tipLeft, top: 0, width: TIP_W }}>
             <div className="flex items-baseline justify-between gap-2"><span className="font-display text-base font-semibold text-ink">{hv.year}</span><span className="tabular-nums text-muted">{nf(hv.total)} talks</span></div>
             <ul className="mt-1 space-y-0.5">
               {CAT_GROUPS.filter((g) => hv[g] > 0).map((g) => (

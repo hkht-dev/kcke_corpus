@@ -1,272 +1,269 @@
+/* Trends: the record year by year — the kinds of talk, the letters, the words, and what the sources leave open.
+   Every number is counted from the talk and letter indexes (one recording is one talk), so each mark opens a list of the same size. */
 import { useMemo, useState, type PointerEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import * as d3 from "d3";
 import { useManifest, useStats } from "@/lib/data";
-import { catLabel, to } from "@/lib/refs";
+import { to } from "@/lib/refs";
 import { ErrorState, Loading, Page, PageHeader, compact, nf } from "@/components/ui";
+import { cn } from "@/lib/cn";
 import type { Manifest, Stats } from "@/lib/types";
+import { CAT_GROUPS, TALK_KIND_COLOR, type CatGroup } from "@/features/lectures/lib";
+import { LensBanner, useLensFilter, type LensFilter } from "@/features/shell/TimeLens";
+import { TALK_KIND_PLURAL } from "@/features/timeplace/shared";
 import { topRound } from "./CorpusPulse";
-import { ExploreNav, Legend, MILESTONES, Seg, Tip, TipHint, TipRow, TipTitle, VizCard, useBox, usePalette, useTip, useYearJump, yearHref, yearRows, type Palette, type YearRow } from "./viz";
+import { AXIS_FROM, EARLY_LABEL, ExploreNav, Legend, MILESTONES, Tip, TipHint, TipRow, TipTitle, VizCard, earlyAxis, earlyHref, foldEarly, otherKinds, useBox, useTip, useYearSeries, yearHref, yearInLens, type YearPoint, type YearSeries } from "./viz";
 
-const OTHER = "__other";
-const human = (k: string) => (k === OTHER ? "Other" : catLabel(k));
+const TALKS = "var(--c-lectures)", LETTERS = "var(--c-letters)";
+const tnum = { fontVariantNumeric: "tabular-nums" } as const;
 
-/* ------------------------------------------------------------------ streamgraph: talks by category */
-function Stream({ rows, pal }: { rows: YearRow[]; pal: Palette }) {
+/* ------------------------------------------------------------------ talks by kind: stacked columns */
+function KindsChart({ series, lens }: { series: YearSeries; lens: LensFilter }) {
   const [ref, width] = useBox();
-  const jump = useYearJump();
-  const { tip, show, hide } = useTip();
-  const [off, setOff] = useState<Set<string>>(() => new Set());
-  const [mode, setMode] = useState<"stream" | "stacked">("stream");
-  const [hot, setHot] = useState<{ year: number; key: string | null } | null>(null);
-
-  const cats = useMemo(() => {
-    const tot = new Map<string, number>();
-    for (const r of rows) for (const [k, v] of Object.entries(r.byCat)) tot.set(k, (tot.get(k) ?? 0) + v);
-    const ranked = [...tot.entries()].sort((a, b) => b[1] - a[1]);
-    const head = ranked.length <= 8 ? ranked : ranked.slice(0, 7);
-    const tail = ranked.slice(head.length);
-    const keys = head.map((d) => d[0]);
-    const color: Record<string, string> = {};
-    keys.forEach((k, i) => { color[k] = pal.cat[i]; });
-    const totals: Record<string, number> = Object.fromEntries(head);
-    if (tail.length) { keys.push(OTHER); color[OTHER] = pal.other; totals[OTHER] = d3.sum(tail, (d) => d[1]); }
-    return { keys, color, totals, tailKeys: new Set(tail.map((d) => d[0])), tailNames: tail.map((d) => catLabel(d[0])) };
-  }, [rows, pal]);
-
-  const data = useMemo(() => {
-    const yrs = rows.filter((r) => Object.values(r.byCat).some((v) => v > 0)).map((r) => r.year);
-    if (!yrs.length) return [] as YearRow[];
-    const a = Math.min(...yrs), b = Math.max(...yrs);
-    return rows.filter((r) => r.year >= a && r.year <= b);
-  }, [rows]);
-  const first = data[0]?.year ?? 1966, last = data[data.length - 1]?.year ?? 1977;
-
-  const active = useMemo(() => cats.keys.filter((k) => !off.has(k)), [cats, off]);
-  const series = useMemo(() => {
-    const val = (r: YearRow, k: string) => (k === OTHER ? d3.sum(Object.entries(r.byCat), ([c, v]) => (cats.tailKeys.has(c) ? v : 0)) : (r.byCat[k] ?? 0));
-    return d3.stack<YearRow, string>().keys(active).value((d, k) => val(d, k))
-      .offset(mode === "stream" ? d3.stackOffsetWiggle : d3.stackOffsetNone)
-      .order(mode === "stream" ? d3.stackOrderInsideOut : d3.stackOrderNone)(data);
-  }, [data, active, mode, cats]);
-
-  const W = Math.max(width, 280), H = W < 520 ? 280 : 360;
-  const m = { t: 30, r: 14, b: 26, l: mode === "stacked" ? 40 : 14 };
-  const x = d3.scaleLinear().domain([first, Math.max(last, first + 1)]).range([m.l, W - m.r]);
-  const lo = d3.min(series, (s) => d3.min(s, (p) => p[0])) ?? 0, hi = d3.max(series, (s) => d3.max(s, (p) => p[1])) ?? 1;
-  const y = d3.scaleLinear().domain([lo, hi > lo ? hi : lo + 1]).range([H - m.b, m.t]);
-  if (mode === "stacked") y.nice(4);
-  const area = d3.area<d3.SeriesPoint<YearRow>>().x((p) => x(p.data.year)).y0((p) => y(p[0])).y1((p) => y(p[1])).curve(d3.curveMonotoneX);
-  const step = d3.tickStep(0, hi - lo, 3) || 1;
-  const everyOther = (W - m.l - m.r) / Math.max(1, last - first) < 36;
-
-  const valueOf = (i: number, k: string) => { const s = series.find((q) => q.key === k); return s && s[i] ? s[i][1] - s[i][0] : 0; };
-  const onMove = (e: PointerEvent<SVGRectElement>) => {
-    const box = e.currentTarget.ownerSVGElement?.getBoundingClientRect();
-    if (!box || !data.length) return;
-    const px = e.clientX - box.left, py = e.clientY - box.top;
-    const yr = Math.max(first, Math.min(last, Math.round(x.invert(px))));
-    const i = yr - first;
-    const hit = series.find((s) => { const p = s[i]; return !!p && p[1] > p[0] && py <= y(p[0]) && py >= y(p[1]); });
-    setHot({ year: yr, key: hit?.key ?? null });
-    const ms = MILESTONES.find((q) => q.year === yr);
-    show(e, <>
-      <TipTitle>{yr}{ms ? <span className="font-normal text-muted"> · {ms.label}</span> : null}</TipTitle>
-      {active.map((k) => <TipRow key={k} color={cats.color[k]} label={<span className={hit?.key === k ? "text-ink" : undefined}>{human(k)}</span>} value={nf(valueOf(i, k))} />)}
-      <div className="mt-1 border-t border-line pt-1"><TipRow label="All talks shown" value={nf(d3.sum(active, (k) => valueOf(i, k)))} /></div>
-      <TipHint>Click to browse {hit && hit.key !== OTHER ? human(hit.key).toLowerCase() + " talks" : "talks"} from {yr}</TipHint>
-    </>);
-  };
-
-  return (
-    <VizCard title="Talks by kind, year by year" sub="Each band is one kind of recorded talk; its thickness is the number of recordings that year."
-      actions={<Seg label="Chart layout" value={mode} onChange={setMode} options={[{ value: "stream", label: "Stream" }, { value: "stacked", label: "Stacked" }]} />}
-      footer={cats.tailNames.length ? <>“Other” folds together: {cats.tailNames.join(", ")}.</> : undefined}>
-      <Legend className="mb-2" items={cats.keys.map((k) => ({ key: k, label: human(k), color: cats.color[k], off: off.has(k), value: nf(cats.totals[k]) }))}
-        onToggle={(k) => setOff((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else if (n.size < cats.keys.length - 1) n.add(k); return n; })} />
-      <div ref={ref} className="w-full">
-        {width > 0 && data.length > 0 && (
-          <svg width={W} height={H} role="img" aria-label={`Recorded talks per year by kind, ${first} to ${last}`} className="block">
-            {mode === "stacked" && y.ticks(4).map((t) => (
-              <g key={t}><line x1={m.l} x2={W - m.r} y1={y(t) + 0.5} y2={y(t) + 0.5} stroke={pal.line} /><text x={m.l - 6} y={y(t) + 3.5} textAnchor="end" fontSize={10.5} fill={pal.faint} style={{ fontVariantNumeric: "tabular-nums" }}>{nf(t)}</text></g>
-            ))}
-            {series.map((s) => (
-              <path key={s.key} d={area(s) ?? ""} fill={cats.color[s.key]} stroke={pal.surface} strokeWidth={1.5} strokeLinejoin="round"
-                opacity={hot?.key && hot.key !== s.key ? 0.45 : 0.92} style={{ transition: "d 500ms ease, opacity 200ms" }} />
-            ))}
-            {MILESTONES.filter((q) => q.year >= first && q.year <= last).map((q) => (
-              <g key={q.year} className="pointer-events-none">
-                <line x1={x(q.year) + 0.5} x2={x(q.year) + 0.5} y1={m.t - 8} y2={H - m.b} stroke={pal.faint} strokeOpacity={0.7} />
-                <text x={x(q.year) + (q.year - first < (last - first) / 2 ? 5 : -5)} y={m.t - 12} textAnchor={q.year - first < (last - first) / 2 ? "start" : "end"} fontSize={11} fill={pal.muted}>{q.year} · {q.short}</text>
-              </g>
-            ))}
-            {mode === "stream" && (
-              <g className="pointer-events-none" transform={`translate(${m.l + 12},${H - m.b - 8})`}>
-                <line x1={0.5} x2={0.5} y1={0} y2={-Math.abs(y(lo) - y(lo + step))} stroke={pal.muted} strokeWidth={1.5} />
-                <text x={7} y={-2} fontSize={10.5} fill={pal.muted}>{nf(step)} talks</text>
-              </g>
-            )}
-            {hot && <line className="pointer-events-none" x1={x(hot.year) + 0.5} x2={x(hot.year) + 0.5} y1={m.t} y2={H - m.b} stroke={pal.ink} strokeOpacity={0.55} />}
-            <line x1={m.l} x2={W - m.r} y1={H - m.b + 0.5} y2={H - m.b + 0.5} stroke={pal.line} />
-            {data.filter((r, i) => !everyOther || i % 2 === 0).map((r) => (
-              <text key={r.year} x={x(r.year)} y={H - 8} textAnchor={r.year === first ? "start" : r.year === last ? "end" : "middle"} fontSize={10.5} fill={pal.faint} style={{ fontVariantNumeric: "tabular-nums" }}>{r.year}</text>
-            ))}
-            <rect x={m.l} y={m.t} width={W - m.l - m.r} height={H - m.t - m.b} fill="transparent" className="cursor-pointer" onPointerMove={onMove} onPointerLeave={() => { setHot(null); hide(); }}
-              onClick={() => hot && jump(hot.year, "lectures", hot.key && hot.key !== OTHER ? hot.key : undefined)} />
-          </svg>
-        )}
-      </div>
-      <Tip tip={tip} />
-    </VizCard>
-  );
-}
-
-/* ------------------------------------------------------------------ small multiples on a shared 1947–1977 axis */
-interface Pt { year: number; v: number }
-function YearMini({ title, sub, pts, pal, color, mode, unit, kind }: { title: string; sub: string; pts: Pt[]; pal: Palette; color: string; mode: "columns" | "line"; unit: string; kind: "lectures" | "letters" | "timeline" }) {
-  const [ref, width] = useBox();
-  const jump = useYearJump();
-  const { tip, show, hide } = useTip();
-  const [hot, setHot] = useState<number | null>(null);
-  const W = Math.max(width, 220), H = 200;
-  const m = { t: 24, r: 12, b: 22, l: 40 };
-  const x = d3.scaleBand<number>().domain(pts.map((p) => p.year)).range([m.l, W - m.r]).paddingInner(0.24);
-  const maxV = d3.max(pts, (p) => p.v) ?? 0;
-  const y = d3.scaleLinear().domain([0, maxV || 1]).nice(3).range([H - m.b, m.t]);
-  const cx = (yr: number) => (x(yr) ?? 0) + x.bandwidth() / 2;
-  const bw = Math.min(x.bandwidth(), 24);
-  const base = y(0);
-  const peak = pts.find((p) => p.v === maxV && maxV > 0);
-  const lastPt = pts[pts.length - 1];
-  const line = d3.line<Pt>().x((p) => cx(p.year)).y((p) => y(p.v)).curve(d3.curveMonotoneX);
-  const area = d3.area<Pt>().x((p) => cx(p.year)).y0(base).y1((p) => y(p.v)).curve(d3.curveMonotoneX);
-  const hotPt = hot != null ? pts.find((p) => p.year === hot) : undefined;
-  return (
-    <VizCard title={title} sub={sub}>
-      <div ref={ref} className="w-full">
-        {width > 0 && (
-          <svg width={W} height={H} role="img" aria-label={`${title}, 1947 to 1977`} className="block">
-            {y.ticks(3).map((t) => (
-              <g key={t}><line x1={m.l} x2={W - m.r} y1={y(t) + 0.5} y2={y(t) + 0.5} stroke={pal.line} /><text x={m.l - 6} y={y(t) + 3.5} textAnchor="end" fontSize={10.5} fill={pal.faint} style={{ fontVariantNumeric: "tabular-nums" }}>{compact(t)}</text></g>
-            ))}
-            <g className="pointer-events-none">
-              <line x1={cx(1966) + 0.5} x2={cx(1966) + 0.5} y1={m.t - 6} y2={base} stroke={pal.faint} strokeOpacity={0.7} />
-              <text x={cx(1966) - 4} y={m.t - 9} textAnchor="end" fontSize={10} fill={pal.muted}>1966 · ISKCON founded</text>
-            </g>
-            {mode === "columns" ? pts.map((p) => {
-              const h = p.v ? Math.max(1.5, base - y(p.v)) : 0;
-              return h > 0 ? <path key={p.year} d={topRound(cx(p.year) - bw / 2, base - h, bw, h, 3)} fill={color} opacity={hot != null && hot !== p.year ? 0.45 : 1} style={{ transition: "opacity 160ms" }} /> : null;
-            }) : (
-              <g className="pointer-events-none">
-                <path d={area(pts) ?? ""} fill={color} fillOpacity={0.12} />
-                <path d={line(pts) ?? ""} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-                {lastPt && <circle cx={cx(lastPt.year)} cy={y(lastPt.v)} r={4} fill={color} stroke={pal.surface} strokeWidth={2} />}
-                {hotPt && <circle cx={cx(hotPt.year)} cy={y(hotPt.v)} r={4} fill={color} stroke={pal.surface} strokeWidth={2} />}
-              </g>
-            )}
-            {mode === "columns" && peak && <text className="pointer-events-none" x={cx(peak.year)} y={y(peak.v) - 5} textAnchor={peak.year >= 1975 ? "end" : "middle"} fontSize={10.5} fontWeight={600} fill={pal.ink}>{compact(peak.v)}</text>}
-            {mode === "line" && lastPt && <text className="pointer-events-none" x={cx(lastPt.year) - 8} y={y(lastPt.v) - 8} textAnchor="end" fontSize={10.5} fontWeight={600} fill={pal.ink}>{compact(lastPt.v)}</text>}
-            {hot != null && mode === "line" && <line className="pointer-events-none" x1={cx(hot) + 0.5} x2={cx(hot) + 0.5} y1={m.t} y2={base} stroke={pal.ink} strokeOpacity={0.5} />}
-            <line x1={m.l} x2={W - m.r} y1={base + 0.5} y2={base + 0.5} stroke={pal.faint} strokeOpacity={0.6} />
-            {[1950, 1960, 1970, 1977].map((t) => <text key={t} x={cx(t)} y={H - 6} textAnchor={t === 1977 ? "end" : "middle"} fontSize={10.5} fill={pal.faint} style={{ fontVariantNumeric: "tabular-nums" }}>{t}</text>)}
-            {pts.map((p) => (
-              <rect key={p.year} x={(x(p.year) ?? 0) - x.step() * 0.12} y={m.t} width={x.step()} height={base - m.t} fill="transparent" className="cursor-pointer"
-                onPointerMove={(e) => { setHot(p.year); const ms = MILESTONES.find((q) => q.year === p.year); show(e, <><TipTitle>{p.year}</TipTitle><TipRow color={color} label={unit} value={nf(p.v)} />{ms && <TipHint>{ms.label}</TipHint>}</>); }}
-                onPointerLeave={() => { setHot(null); hide(); }} onClick={() => jump(p.year, kind)} />
-            ))}
-          </svg>
-        )}
-      </div>
-      <Tip tip={tip} />
-    </VizCard>
-  );
-}
-
-/* ------------------------------------------------------------------ donut with a readable legend */
-function Donut({ title, sub, entries, pal }: { title: string; sub: string; entries: [string, number][]; pal: Palette }) {
   const nav = useNavigate();
   const { tip, show, hide } = useTip();
-  const [hot, setHot] = useState<string | null>(null);
-  const segs = useMemo(() => {
-    const ranked = [...entries].filter((d) => d[1] > 0).sort((a, b) => b[1] - a[1]);
-    const keep = ranked.slice(0, ranked.length <= 6 ? 6 : 5);
-    const rest = ranked.slice(keep.length);
-    const order = keep.map((d) => d[0]).sort(); // colour follows the entity (alphabetical slot), not its rank
-    const out = keep.map(([k, n]) => ({ key: k, label: k.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase()), n, color: pal.cat[order.indexOf(k)] }));
-    if (rest.length) out.push({ key: OTHER, label: `Other (${rest.length})`, n: d3.sum(rest, (d) => d[1]), color: pal.other });
-    return out;
-  }, [entries, pal]);
-  const total = d3.sum(segs, (s) => s.n);
-  const R = 74;
-  const arcs = d3.pie<(typeof segs)[number]>().value((s) => s.n).sort(null).padAngle(0.03)(segs);
-  const arc = d3.arc<d3.PieArcDatum<(typeof segs)[number]>>().innerRadius(R * 0.66).outerRadius(R).cornerRadius(3);
-  const pct = (n: number) => (total ? `${((100 * n) / total).toFixed(n / total < 0.1 ? 1 : 0)}%` : "–");
+  const [off, setOff] = useState<Set<CatGroup>>(() => new Set());
+  const [hot, setHot] = useState<{ year: number; key: CatGroup | null } | null>(null);
+
+  const data = useMemo(() => {
+    const ys = series.rows.filter((r) => r.talks > 0);
+    return ys.length ? series.rows.filter((r) => r.year >= ys[0].year && r.year <= ys[ys.length - 1].year) : [];
+  }, [series]);
+  const totals = useMemo(() => Object.fromEntries(CAT_GROUPS.map((g) => [g, d3.sum(data, (r) => r.kinds[g])])) as Record<CatGroup, number>, [data]);
+  const present = CAT_GROUPS.filter((g) => totals[g] > 0);      // fixed order: classes at the base
+  const active = present.filter((g) => !off.has(g));
+  const first = data[0]?.year ?? 1966, last = data[data.length - 1]?.year ?? 1977;
+
+  const W = Math.max(width, 280), H = W < 520 ? 290 : 360;
+  const m = { t: 22, r: 8, b: 26, l: 44 };
+  const x = d3.scaleBand<number>().domain(data.map((r) => r.year)).range([m.l, W - m.r]).paddingInner(0.26).paddingOuter(0.12);
+  const colTotal = (r: YearPoint) => d3.sum(active, (g) => r.kinds[g]);
+  const maxV = d3.max(data, colTotal) ?? 0;
+  const y = d3.scaleLinear().domain([0, maxV || 1]).nice(4).range([H - m.b, m.t]);
+  const base = y(0), bw = Math.min(x.bandwidth(), 76);
+  const peak = data.find((r) => colTotal(r) === maxV && maxV > 0);
+
+  const over = (e: PointerEvent, r: YearPoint, g: CatGroup | null) => {
+    setHot({ year: r.year, key: g });
+    const ms = MILESTONES.find((q) => q.year === r.year);
+    show(e, <>
+      <TipTitle>{r.year}{ms ? <span className="font-normal text-muted"> · {ms.label}</span> : null}</TipTitle>
+      {active.map((k) => <TipRow key={k} color={TALK_KIND_COLOR[k]} label={<span className={g === k ? "font-medium text-ink" : undefined}>{TALK_KIND_PLURAL[k]}</span>} value={nf(r.kinds[k])} />)}
+      <div className="mt-1 border-t border-line pt-1"><TipRow label={active.length === present.length ? "All talks" : "Talks shown"} value={nf(colTotal(r))} /></div>
+      <TipHint>Select to open the {g ? TALK_KIND_PLURAL[g].toLowerCase() : "talks"} of {r.year}</TipHint>
+    </>);
+  };
+  const out = () => { setHot(null); hide(); };
+
   return (
-    <VizCard title={title} sub={sub}>
-      {total === 0 ? <p className="py-8 text-center text-sm text-muted">No data in the index yet.</p> : (
-        <div className="flex flex-wrap items-center gap-5">
-          <svg width={R * 2 + 8} height={R * 2 + 8} viewBox={`${-R - 4} ${-R - 4} ${R * 2 + 8} ${R * 2 + 8}`} role="img" aria-label={`${title}: ${segs.map((s) => `${s.label} ${pct(s.n)}`).join(", ")}`} className="shrink-0">
-            {arcs.map((a) => (
-              <path key={a.data.key} d={arc(a) ?? ""} fill={a.data.color} className="cursor-pointer" opacity={hot && hot !== a.data.key ? 0.4 : 1} style={{ transition: "opacity 160ms" }}
-                onPointerMove={(e) => { setHot(a.data.key); show(e, <><TipTitle>{a.data.label}</TipTitle><TipRow color={a.data.color} label="Files" value={nf(a.data.n)} /><TipRow label="Share" value={pct(a.data.n)} /><TipHint>How this is assessed → About</TipHint></>); }}
-                onPointerLeave={() => { setHot(null); hide(); }} onClick={() => nav(to.about())} />
+    <VizCard title="Talks by kind, year by year" sub="Recordings per year. Each column is one year; its coloured parts are the kinds of talk, classes at the base."
+      footer={<>{series.other.length > 0 && <>“Other talks” gathers: {otherKinds(series)}. </>}A recording that the source holds in two files is counted once{series.partial > 0 ? "; a talk dated to a month or a year only is counted in its year" : ""}.</>}>
+      <Legend className="mb-3" items={present.map((g) => ({ key: g, label: TALK_KIND_PLURAL[g], color: TALK_KIND_COLOR[g], off: off.has(g), value: nf(totals[g]) }))}
+        onToggle={(k) => setOff((s) => { const n = new Set(s); const g = k as CatGroup; if (n.has(g)) n.delete(g); else if (n.size < present.length - 1) n.add(g); return n; })} />
+      <div ref={ref} className="w-full">
+        {width > 0 && data.length > 0 && (
+          <svg width={W} height={H} role="img" className="block"
+            aria-label={`Recorded talks per year by kind, ${first} to ${last}: ${data.map((r) => `${r.year} ${nf(r.talks)}`).join(", ")}. The table at the end of the page gives every number as a link.`}>
+            {y.ticks(4).map((t) => (
+              <g key={t}><line x1={m.l} x2={W - m.r} y1={y(t) + 0.5} y2={y(t) + 0.5} stroke="var(--line)" strokeDasharray={t ? "2 4" : undefined} />
+                <text x={m.l - 6} y={y(t) + 3.5} textAnchor="end" fontSize={11} fill="var(--faint)" style={tnum}>{nf(t)}</text></g>
             ))}
-            <text textAnchor="middle" y={-2} fontSize={22} fontWeight={600} fill={pal.ink} className="font-sans">{compact(total)}</text>
-            <text textAnchor="middle" y={15} fontSize={10.5} fill={pal.faint}>files</text>
+            {data.map((r) => {
+              const cx = (x(r.year) ?? 0) + (x.bandwidth() - bw) / 2;
+              let acc = 0;
+              const segs = active.filter((g) => r.kinds[g] > 0).map((g) => { const v0 = acc; acc += r.kinds[g]; return { g, y0: y(v0), y1: y(acc) }; });
+              return (
+                <g key={r.year} opacity={!yearInLens(r.year, lens) ? 0.3 : hot && hot.year !== r.year ? 0.6 : 1} style={{ transition: "opacity 160ms" }}>
+                  <rect x={(x(r.year) ?? 0) - (x.step() - x.bandwidth()) / 2} y={m.t} width={x.step()} height={base - m.t} fill={hot?.year === r.year ? "var(--raised)" : "transparent"} className="cursor-pointer"
+                    onPointerMove={(e) => over(e, r, null)} onPointerLeave={out} onClick={() => nav(yearHref(r.year, "lectures"))} />
+                  {segs.map((s, i) => {
+                    const gap = i > 0 && s.y0 - s.y1 > 3.5 ? 2 : 0, h = Math.max(1, s.y0 - s.y1 - gap);
+                    return <path key={s.g} d={topRound(cx, s.y1, bw, h, i === segs.length - 1 ? 4 : 0)} fill={TALK_KIND_COLOR[s.g]} className="cursor-pointer"
+                      opacity={hot?.year === r.year && hot.key && hot.key !== s.g ? 0.55 : 1}
+                      onPointerMove={(e) => over(e, r, s.g)} onPointerLeave={out} onClick={() => nav(yearHref(r.year, "lectures", s.g))} />;
+                  })}
+                </g>
+              );
+            })}
+            {peak && <text className="pointer-events-none" x={(x(peak.year) ?? 0) + x.bandwidth() / 2} y={y(maxV) - 6} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--ink)" style={tnum}>{nf(maxV)}</text>}
+            {data.map((r) => (
+              <text key={r.year} x={(x(r.year) ?? 0) + x.bandwidth() / 2} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--muted)" style={tnum}>{x.step() >= 40 ? r.year : `’${String(r.year).slice(2)}`}</text>
+            ))}
           </svg>
-          <table className="min-w-[180px] flex-1 text-sm">
-            <tbody>
-              {segs.map((s) => (
-                <tr key={s.key} onPointerEnter={() => setHot(s.key)} onPointerLeave={() => setHot(null)} className={hot === s.key ? "text-ink" : "text-muted"}>
-                  <td className="py-1 pr-2"><span className="flex items-center gap-2"><span className="size-2.5 shrink-0 rounded-[3px]" style={{ background: s.color }} /><span className="break-words">{s.label}</span></span></td>
-                  <td className="py-1 pl-2 text-right tabular-nums text-ink">{nf(s.n)}</td>
-                  <td className="w-12 py-1 pl-2 text-right tabular-nums text-faint">{pct(s.n)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+        )}
+      </div>
       <Tip tip={tip} />
     </VizCard>
   );
 }
 
-/* ------------------------------------------------------------------ pipeline health */
-const QUALITY: { key: keyof Stats["quality"]; label: string; hint: string; of?: (m: Manifest) => number; ofLabel?: string }[] = [
-  { key: "undatedLetters", label: "Undated letters", hint: "Letters with no usable date in the source", of: (m) => m.counts.letters, ofLabel: "of all letters" },
-  { key: "unresolvedReplies", label: "Unresolved replies", hint: "Replies whose earlier letter has not been matched", of: (m) => m.counts.letters, ofLabel: "of all letters" },
-  { key: "unknownLocations", label: "Unknown locations", hint: "Talks and letters with no recorded place", of: (m) => m.counts.lectures + m.counts.letters, ofLabel: "of talks and letters" },
-  { key: "ungeocodedPlaces", label: "Places not yet mapped", hint: "Named places still without coordinates", of: (m) => m.counts.places, ofLabel: "of all places" },
-  { key: "segmentsWithoutTimestamps", label: "Segments without timestamps", hint: "Talk segments not yet aligned to a time code" },
-];
-function Health({ stats, manifest }: { stats: Stats; manifest?: Manifest }) {
+/* ------------------------------------------------------------------ small multiples on one year axis (1947–64 gathered, then 1965–1977) */
+interface MiniSeries { label: string; color: string }
+interface MiniPt { year: number | null; v: number[] }      // year null: the column that gathers 1947–1964
+function YearMini({ title, sub, series, pts, mode, kind, lens, unit }: {
+  title: string; sub: string; series: MiniSeries[]; pts: MiniPt[]; mode: "columns" | "area"; kind: "lectures" | "letters" | "timeline"; lens?: LensFilter; unit: string;
+}) {
+  const [ref, width] = useBox();
+  const nav = useNavigate();
+  const { tip, show, hide } = useTip();
+  const [hot, setHot] = useState<number | null>(null);      // index into pts
+  const W = Math.max(width, 220), H = 214;
+  const m = { t: 26, r: 10, b: 24, l: 40 };
+  const ax = earlyAxis(m.l, W - m.r);
+  const total = (p: MiniPt) => d3.sum(p.v);
+  const maxV = d3.max(pts, total) ?? 0;
+  const y = d3.scaleLinear().domain([0, maxV || 1]).nice(3).range([H - m.b, m.t]);
+  const base = y(0), bw = Math.min(ax.bw, 26);
+  const slotX = (p: MiniPt) => (p.year == null ? m.l : ax.x(p.year) - (ax.slot - ax.bw) / 2);
+  const mid = (p: MiniPt) => (p.year == null ? ax.stubX : ax.x(p.year)) + ax.bw / 2;
+  const peakI = pts.findIndex((p) => total(p) === maxV && maxV > 0);
+  const lastPt = pts[pts.length - 1];
+  const x66 = ax.x(1966) + ax.bw / 2;
+  const ticks = [1970, 1975].concat(ax.slot >= 30 ? [AXIS_FROM] : [], ax.slot >= 15 ? [1977] : []);
+  const name = (p: MiniPt) => (p.year == null ? `1947–${AXIS_FROM - 1}` : String(p.year));
+  // stacked areas for the running total: one band per series, the first at the base
+  const bands = series.map((_, k) => d3.area<MiniPt>().x(mid).y0((p) => y(d3.sum(p.v.slice(0, k)))).y1((p) => y(d3.sum(p.v.slice(0, k + 1)))).curve(d3.curveMonotoneX)(pts) ?? "");
   return (
-    <VizCard title="Pipeline health" sub="What the source files still leave open. Nothing is hidden or patched: these gaps are counted straight from the corpus."
-      footer={<>Method and provenance are described on the <Link to={to.about()} className="text-accent hover:underline">About</Link> and <Link to={to.openData()} className="text-accent hover:underline">Open data</Link> pages.</>}>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {QUALITY.map((q) => {
-          const n = stats.quality?.[q.key] ?? 0;
-          const denom = manifest && q.of ? q.of(manifest) : 0;
-          const share = denom > 0 ? Math.min(1, n / denom) : null;
-          return (
-            <div key={q.key} className="rounded-xl border border-line bg-bg/40 p-3">
-              <div className="text-xs text-muted">{q.label}</div>
-              <div className="mt-1 font-sans text-2xl font-semibold text-ink">{nf(n)}</div>
-              {share != null ? (
-                <>
-                  <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-raised" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(share * 100)} aria-label={`${q.label} ${q.ofLabel}`}>
-                    <div className="h-full rounded-full bg-accent" style={{ width: `${Math.max(share * 100, n > 0 ? 1.5 : 0)}%` }} />
-                  </div>
-                  <div className="mt-1 text-[11px] tabular-nums text-faint">{(share * 100).toFixed(share < 0.1 ? 1 : 0)}% {q.ofLabel}</div>
-                </>
-              ) : <div className="mt-2 h-1" />}
-              <div className="mt-1.5 text-[11px] leading-snug text-faint">{q.hint}</div>
-            </div>
-          );
-        })}
+    <VizCard title={title} sub={sub}>
+      {series.length > 1 && <Legend className="mb-2" items={series.map((s) => ({ key: s.label, label: s.label, color: s.color }))} />}
+      <div ref={ref} className="w-full">
+        {width > 0 && pts.length > 0 && (
+          <svg width={W} height={H} role="img" className="block"
+            aria-label={`${title}. ${pts.map((p) => `${name(p)}: ${series.map((s, k) => `${nf(p.v[k])} ${s.label.toLowerCase()}`).join(", ")}`).join("; ")}. ${unit}. The table at the end of the page repeats these numbers.`}>
+            {y.ticks(3).map((t) => (
+              <g key={t}><line x1={m.l} x2={W - m.r} y1={y(t) + 0.5} y2={y(t) + 0.5} stroke="var(--line)" strokeDasharray={t ? "2 4" : undefined} />
+                <text x={m.l - 6} y={y(t) + 3.5} textAnchor="end" fontSize={11} fill="var(--faint)" style={tnum}>{compact(t)}</text></g>
+            ))}
+            <g className="pointer-events-none">
+              <line x1={x66 + 0.5} x2={x66 + 0.5} y1={m.t - 8} y2={base} stroke="var(--faint)" strokeOpacity={0.7} />
+              <text x={x66 + 5} y={m.t - 11} fontSize={11} fill="var(--muted)">1966 · ISKCON founded</text>
+            </g>
+            {mode === "columns" ? pts.map((p, i) => {
+              let acc = 0; const left = mid(p) - bw / 2; const n = p.v.filter((v) => v > 0).length; let drawn = 0;
+              const dim = (hot != null && hot !== i) || (p.year != null && !!lens && !yearInLens(p.year, lens));
+              return (
+                <g key={i} opacity={dim ? 0.4 : 1} style={{ transition: "opacity 160ms" }}>
+                  {p.v.map((v, k) => {
+                    if (!(v > 0)) return null;
+                    const y0 = y(acc); acc += v; const y1 = Math.min(y(acc), y0 - 1.5); const gap = drawn > 0 && y0 - y1 > 3.5 ? 2 : 0; drawn++;
+                    return <path key={k} d={topRound(left, y1, bw, y0 - y1 - gap, drawn === n ? 3 : 0)} fill={series[k].color} />;
+                  })}
+                </g>
+              );
+            }) : (
+              <g className="pointer-events-none">
+                {bands.map((d, k) => <path key={k} d={d} fill={series[k].color} stroke="var(--surface)" strokeWidth={1} />)}
+                {hot != null && <line x1={mid(pts[hot]) + 0.5} x2={mid(pts[hot]) + 0.5} y1={m.t} y2={base} stroke="var(--ink)" strokeOpacity={0.5} />}
+              </g>
+            )}
+            {mode === "columns" && peakI >= 0 && <text className="pointer-events-none" x={mid(pts[peakI])} y={y(maxV) - 5} textAnchor={(pts[peakI].year ?? 0) >= 1976 ? "end" : "middle"} fontSize={11} fontWeight={600} fill="var(--ink)" style={tnum}>{compact(maxV)}</text>}
+            {mode === "area" && lastPt && <text className="pointer-events-none" x={mid(lastPt) - 6} y={y(total(lastPt)) - 7} textAnchor="end" fontSize={11} fontWeight={600} fill="var(--ink)" style={tnum}>{compact(total(lastPt))} by the end of 1977</text>}
+            <line x1={m.l} x2={ax.breakX - ax.slot * 0.14} y1={base + 0.5} y2={base + 0.5} stroke="var(--faint)" strokeOpacity={0.6} />
+            <line x1={ax.breakX + ax.slot * 0.14} x2={W - m.r} y1={base + 0.5} y2={base + 0.5} stroke="var(--faint)" strokeOpacity={0.6} />
+            <text x={m.l} y={H - 7} fontSize={11} fill="var(--faint)" style={tnum}>{EARLY_LABEL}</text>
+            {ticks.map((t) => <text key={t} x={ax.x(t) + ax.bw / 2} y={H - 7} textAnchor={t === 1977 ? "end" : "middle"} fontSize={11} fill="var(--faint)" style={tnum}>{t}</text>)}
+            {pts.map((p, i) => (
+              <rect key={i} x={slotX(p)} y={m.t} width={p.year == null ? ax.slot * 1.25 : ax.slot} height={base - m.t} fill="transparent" className="cursor-pointer"
+                onPointerMove={(e) => { setHot(i); const ms = MILESTONES.find((q) => q.year === p.year); show(e, <>
+                  <TipTitle>{name(p)}{ms ? <span className="font-normal text-muted"> · {ms.label}</span> : null}</TipTitle>
+                  {series.map((s, k) => <TipRow key={s.label} color={s.color} label={s.label} value={nf(p.v[k])} />)}
+                  {series.length > 1 && <div className="mt-1 border-t border-line pt-1"><TipRow label="Together" value={nf(total(p))} /></div>}
+                  <TipHint>{unit}{p.year == null ? " · eighteen years in one column" : ""} · select to open {p.year == null ? "these years" : p.year} {kind === "letters" && p.year != null ? "in the letters" : "on the timeline"}</TipHint>
+                </>); }}
+                onPointerLeave={() => { setHot(null); hide(); }} onClick={() => nav(p.year == null ? earlyHref() : yearHref(p.year, kind))} />
+            ))}
+          </svg>
+        )}
+      </div>
+      <Tip tip={tip} />
+    </VizCard>
+  );
+}
+
+/* ------------------------------------------------------------------ what the sources leave open */
+const QUALITY: { key: keyof Stats["quality"]; label: string; hint: string; of?: (m: Manifest) => number; ofLabel?: string }[] = [
+  { key: "unknownLocations", label: "No place recorded", hint: "Talks and letters whose source file names no place", of: (m) => m.counts.lectures + m.counts.letters, ofLabel: "of talks and letters" },
+  { key: "unresolvedReplies", label: "Replies not yet matched", hint: "Replies whose earlier letter has not been matched", of: (m) => m.counts.letters, ofLabel: "of all letters" },
+  { key: "segmentsWithoutTimestamps", label: "Segments without a time code", hint: "Segments of talks not yet aligned to the recording" },
+  { key: "duplicateRecordings", label: "Recordings held in two files", hint: "The second file is listed with the first and counted once on these pages" },
+  { key: "ungeocodedPlaces", label: "Places not on the map", hint: "Named places still without coordinates", of: (m) => m.counts.places, ofLabel: "of all places" },
+];
+function Open({ stats, manifest, series }: { stats: Stats; manifest?: Manifest; series: YearSeries }) {
+  const tiles: { label: string; n: number; hint: string; share: number | null; ofLabel?: string }[] = [
+    { label: "Letters without a date", n: series.undatedLetters, hint: "On no year axis; listed under “undated” in the letters", share: manifest ? series.undatedLetters / Math.max(1, manifest.counts.letters) : null, ofLabel: "of all letters" },
+    { label: "Dates known only in part", n: series.partial, hint: "Talks and letters dated to a month or a year only; counted in that year", share: null },
+    ...QUALITY.map((q) => { const n = stats.quality?.[q.key] ?? 0; const denom = manifest && q.of ? q.of(manifest) : 0; return { label: q.label, n, hint: q.hint, share: denom > 0 ? Math.min(1, n / denom) : null, ofLabel: q.ofLabel }; }),
+  ];
+  return (
+    <VizCard title="What the sources leave open" sub="Nothing is hidden or patched: these gaps are counted straight from the source files."
+      footer={<>How the files are weighed and checked is described on the <Link to={to.about()} className="text-accent hover:underline">About</Link> page; the files themselves are on the <Link to={to.openData()} className="text-accent hover:underline">Open data</Link> page.</>}>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {tiles.map((q) => (
+          <div key={q.label} className="rounded-xl border border-line bg-bg/40 p-4">
+            <div className="label">{q.label}</div>
+            <div className="mt-1.5 font-display text-2xl font-semibold tabular-nums text-ink">{nf(q.n)}</div>
+            {q.share != null && (
+              <>
+                <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-raised" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(q.share * 100)} aria-label={`${q.label} ${q.ofLabel}`}>
+                  <div className="h-full rounded-full bg-faint" style={{ width: `${Math.max(q.share * 100, q.n > 0 ? 1.5 : 0)}%` }} />
+                </div>
+                <div className="mt-1 text-xs tabular-nums text-faint">{(q.share * 100).toFixed(q.share < 0.1 ? 1 : 0)}% {q.ofLabel}</div>
+              </>
+            )}
+            <div className="mt-1.5 text-xs leading-snug text-muted">{q.hint}</div>
+          </div>
+        ))}
       </div>
     </VizCard>
+  );
+}
+
+/* ------------------------------------------------------------------ the same numbers as a table, every count a link */
+function FiguresTable({ series }: { series: YearSeries }) {
+  const rows = series.rows.filter((r) => r.talks || r.letters);
+  const kinds = CAT_GROUPS.filter((g) => rows.some((r) => r.kinds[g] > 0));
+  const a = "text-ink hover:text-accent hover:underline";
+  const sum = (f: (r: YearPoint) => number) => d3.sum(rows, f);
+  const th = "label px-2.5 py-2";
+  return (
+    <details className="card p-5 text-sm sm:p-6">
+      <summary className="cursor-pointer font-medium text-accent hover:underline">Show the yearly figures as a table</summary>
+      <div className="scrollbar-thin mt-3 max-h-[32rem] overflow-auto rounded-lg border border-line">
+        <table className="w-full min-w-[820px] text-right tabular-nums">
+          <caption className="sr-only">Talks by kind, letters and words for each year</caption>
+          <thead className="sticky top-0 bg-raised">
+            <tr><th scope="col" className={cn(th, "text-left")}>Year</th>{kinds.map((g) => <th key={g} scope="col" className={th}>{TALK_KIND_PLURAL[g]}</th>)}<th scope="col" className={th}>All talks</th><th scope="col" className={th}>Letters</th><th scope="col" className={th}>Words</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.year} className="border-t border-line/60 text-muted">
+                <th scope="row" className="px-2.5 py-1.5 text-left font-medium"><Link to={yearHref(r.year)} className={a} title={`${r.year} on the timeline`}>{r.year}</Link></th>
+                {kinds.map((g) => <td key={g} className="px-2.5 py-1.5">{r.kinds[g] ? <Link to={yearHref(r.year, "lectures", g)} className={a}>{nf(r.kinds[g])}</Link> : <span className="text-faint">—</span>}</td>)}
+                <td className="px-2.5 py-1.5">{r.talks ? <Link to={yearHref(r.year, "lectures")} className={a}>{nf(r.talks)}</Link> : <span className="text-faint">—</span>}</td>
+                <td className="px-2.5 py-1.5">{r.letters ? <Link to={yearHref(r.year, "letters")} className={a}>{nf(r.letters)}</Link> : <span className="text-faint">—</span>}</td>
+                <td className="px-2.5 py-1.5">{nf(r.wTalks + r.wLetters)}</td>
+              </tr>
+            ))}
+            {series.undatedLetters + series.undatedTalks > 0 && (
+              <tr className="border-t border-line/60 text-muted">
+                <th scope="row" className="px-2.5 py-1.5 text-left font-medium text-ink">No date</th>
+                {kinds.map((g) => <td key={g} className="px-2.5 py-1.5 text-faint">—</td>)}
+                <td className="px-2.5 py-1.5">{series.undatedTalks ? nf(series.undatedTalks) : <span className="text-faint">—</span>}</td>
+                <td className="px-2.5 py-1.5">{series.undatedLetters ? <Link to={yearHref("undated", "letters")} className={a}>{nf(series.undatedLetters)}</Link> : <span className="text-faint">—</span>}</td>
+                <td className="px-2.5 py-1.5 text-faint">—</td>
+              </tr>
+            )}
+          </tbody>
+          <tfoot>
+            <tr className="border-t border-line font-medium text-ink">
+              <th scope="row" className="px-2.5 py-2 text-left">With a date</th>
+              {kinds.map((g) => <td key={g} className="px-2.5 py-2">{nf(sum((r) => r.kinds[g]))}</td>)}
+              <td className="px-2.5 py-2">{nf(series.talks)}</td><td className="px-2.5 py-2">{nf(series.letters)}</td><td className="px-2.5 py-2">{nf(sum((r) => r.wTalks + r.wLetters))}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </details>
   );
 }
 
@@ -274,45 +271,37 @@ function Health({ stats, manifest }: { stats: Stats; manifest?: Manifest }) {
 export default function TrendsPage() {
   const stats = useStats();
   const manifest = useManifest();
-  const pal = usePalette();
-  const rows = useMemo(() => yearRows(stats.data, 1947, 1977), [stats.data]);
-  const cum = useMemo(() => { let s = 0; return rows.map((r) => ({ year: r.year, v: (s += r.words) })); }, [rows]);
+  const lens = useLensFilter();
+  const { data: series, isLoading, error } = useYearSeries();
+  const minis = useMemo(() => {
+    if (!series) return null;
+    const { early, years } = foldEarly(series.rows);
+    const cols = [{ r: early, year: null as number | null }, ...years.map((r) => ({ r, year: r.year as number | null }))];
+    let cT = 0, cL = 0;
+    return {
+      letters: cols.map((c) => ({ year: c.year, v: [c.r.letters] })),
+      words: cols.map((c) => ({ year: c.year, v: [c.r.wTalks, c.r.wLetters] })),
+      grown: cols.map((c) => ({ year: c.year, v: [(cT += c.r.wTalks), (cL += c.r.wLetters)] })),
+    };
+  }, [series]);
+  const both: MiniSeries[] = [{ label: "Talks", color: TALKS }, { label: "Letters", color: LETTERS }];
   return (
     <Page wide>
       <PageHeader crumbs={[{ label: "Explore", to: to.explore() }, { label: "Trends" }]} eyebrow="The corpus in pictures" title="Trends"
         lede="Three decades of teaching, counted year by year: what was spoken, what was written, and how the record grew." />
       <ExploreNav />
-      {stats.isLoading ? <Loading label="Loading corpus statistics…" /> : stats.error || !stats.data ? <ErrorState error={stats.error ?? "stats.json is not available yet"} /> : (
+      {error ? <ErrorState error={error} /> : isLoading || !series || !minis ? <Loading label="Counting talks and letters…" /> : (
         <div className="space-y-5">
-          <Stream rows={rows} pal={pal} />
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            <YearMini title="Letters per year" sub="Dated letters written each year" pts={rows.map((r) => ({ year: r.year, v: r.letters }))} pal={pal} color={pal.letters} mode="columns" unit="Letters" kind="letters" />
-            <YearMini title="Words per year" sub="Words spoken and written each year" pts={rows.map((r) => ({ year: r.year, v: r.words }))} pal={pal} color={pal.lectures} mode="columns" unit="Words" kind="timeline" />
-            <YearMini title="The record grows" sub="Cumulative words of dated talks and letters" pts={cum} pal={pal} color={pal.accent} mode="line" unit="Words so far" kind="timeline" />
+          {lens.active && <div><LensBanner /><p className="mt-1.5 text-xs text-faint">These charts keep every year; the years outside the time lens are dimmed.</p></div>}
+          <KindsChart series={series} lens={lens} />
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <YearMini title="Letters per year" sub="Letters written in each year" unit="Letters" series={[{ label: "Letters", color: LETTERS }]} pts={minis.letters} mode="columns" kind="letters" lens={lens} />
+            <YearMini title="Words per year" sub="Words of the talks and letters of each year" unit="Words" series={both} pts={minis.words} mode="columns" kind="timeline" lens={lens} />
+            <YearMini title="The record grows" sub="Words of the dated talks and letters, added up year by year" unit="Words so far" series={both} pts={minis.grown} mode="area" kind="timeline" />
           </div>
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <Donut title="Authority" sub="Files by authority code" entries={Object.entries(stats.data.authority ?? {})} pal={pal} />
-            <Donut title="Verification" sub="Files by verification status" entries={Object.entries(stats.data.verification ?? {})} pal={pal} />
-          </div>
-          <Health stats={stats.data} manifest={manifest.data} />
-          <details className="card p-4 text-sm">
-            <summary className="cursor-pointer text-muted hover:text-ink">View the yearly figures as a table</summary>
-            <div className="scrollbar-thin mt-3 max-h-96 overflow-auto">
-              <table className="w-full min-w-[360px] text-right tabular-nums">
-                <thead className="sticky top-0 bg-surface text-xs uppercase tracking-wider text-faint"><tr><th className="py-1.5 text-left font-medium">Year</th><th className="font-medium">Talks</th><th className="font-medium">Letters</th><th className="font-medium">Words</th></tr></thead>
-                <tbody>
-                  {rows.filter((r) => r.lectures || r.letters || r.words).map((r) => (
-                    <tr key={r.year} className="border-t border-line text-muted">
-                      <td className="py-1.5 text-left"><Link to={yearHref(r.year)} className="text-ink hover:text-accent">{r.year}</Link></td>
-                      <td><Link to={yearHref(r.year, "lectures")} className="hover:text-accent">{nf(r.lectures)}</Link></td>
-                      <td><Link to={yearHref(r.year, "letters")} className="hover:text-accent">{nf(r.letters)}</Link></td>
-                      <td>{nf(r.words)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </details>
+          <p className="-mt-2 text-xs text-faint">On the three small charts the first column gathers the eighteen years 1947–{AXIS_FROM - 1}, when only a few letters survive; from {AXIS_FROM} on, each column is one year.{series.undatedLetters > 0 ? ` ${nf(series.undatedLetters)} letters without a date are on no chart.` : ""}</p>
+          {stats.data && <Open stats={stats.data} manifest={manifest.data} series={series} />}
+          <FiguresTable series={series} />
         </div>
       )}
     </Page>

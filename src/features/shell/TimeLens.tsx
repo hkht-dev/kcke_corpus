@@ -150,19 +150,19 @@ export function TimeLensChip() {
   useEffect(() => { mount(1); return () => { mount(-1); useLensUi.getState().setOpen(false); }; }, [mount]);
   const close = useCallback((refocus: boolean) => { setOpen(false); if (refocus) btn.current?.focus({ preventScroll: true }); }, [setOpen]);
   return (
-    <div ref={wrap} className={cn("flex h-9 shrink-0 items-center rounded-full border text-sm shadow-e1 transition-colors",
+    <div ref={wrap} className={cn("flex h-11 shrink-0 items-center rounded-full border text-sm shadow-e1 transition-colors lg:h-9",
       active ? "border-accent/50 bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink")}>
       <button ref={btn} type="button" onClick={() => setOpen(!open)} aria-haspopup="dialog" aria-expanded={open}
         aria-label={active ? `Time lens: ${label}. Change the period` : "Time lens: all years. Limit the site to a period"}
         title="Time lens — limit the whole site to a period"
-        className={cn("flex h-full items-center gap-1.5 rounded-full pl-2.5", active ? "pr-1.5" : "pr-2.5 sm:pr-3")}>
+        className={cn("flex h-full min-w-11 items-center justify-center gap-1.5 rounded-full pl-2.5 lg:min-w-0", active ? "pr-1.5" : "pr-2.5 sm:pr-3")}>
         <CalendarRange aria-hidden className="size-4 shrink-0" />
         <span className="hidden whitespace-nowrap tabular-nums md:inline">{label}</span>
         <span className="whitespace-nowrap tabular-nums md:hidden">{lensShort(from, to)}</span>
       </button>
       {active && (
         <button type="button" onClick={clearLens} aria-label="Clear the time lens" title="Clear — show all years"
-          className="mr-1 grid size-6 shrink-0 place-items-center rounded-full transition-colors hover:bg-accent/15">
+          className="relative mr-1 grid size-6 shrink-0 place-items-center rounded-full transition-colors after:absolute after:-inset-2.5 after:content-[''] hover:bg-accent/15 lg:after:-inset-1.5">
           <X aria-hidden className="size-3.5" />
         </button>
       )}

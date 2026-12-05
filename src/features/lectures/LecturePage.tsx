@@ -1,18 +1,20 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigationType, useParams } from "react-router-dom";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { ArrowLeft, ArrowRight, BookOpenText, Braces, CalendarDays, ChevronDown, ChevronUp, Clock, Copy, History, Mail, MapPin, Minus, Plus, Search, ShieldCheck, Users, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenText, Braces, CalendarDays, ChevronDown, ChevronUp, Clock, Copy, History, Mail, MapPin, Minus, Plus, Search, X } from "lucide-react";
 import { useDays, useLecture, useLectureMap, useLectures, useLetterMap, usePeople } from "@/lib/data";
 import { catLabel, fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
 import type { LectureCol, LectureStub, RawLecture } from "@/lib/types";
 import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { AuthorityBadge } from "@/components/AuthorityBadge";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { continuesChord, isWidgetTarget } from "@/features/shell/dom";
-import { NameChip, RefContext, SegmentView } from "./Transcript";
+import { CHIP_ON, CITED_VERSE, RAIL, RailCard } from "@/features/letters/parts";
+import { NameChip, RefContext, SegmentView, voiceName } from "./Transcript";
 import {
   COL_LABEL, VERSE_CHIP, byDate, talkKindColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, partialNote, readTime, refKey, resolveRefs, segAnchor, speakerKeys,
   splitDate, stemRef, talkDateLabel, voicesOf, type Voice,
@@ -28,22 +30,12 @@ const guessCol = (id: string): LectureCol => {
   return (m?.[1] as LectureCol | undefined) ?? "CONV";
 };
 
-function Card({ title, icon, children, count }: { title: string; icon: ReactNode; children: ReactNode; count?: number }) {
-  return (
-    <section className="card p-4">
-      <h2 className="mb-3 flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-        <span className="text-accent">{icon}</span>{title}
-        {count != null && <span className="ml-auto rounded-full bg-raised px-2 py-0.5 text-[10px] tabular-nums tracking-normal text-muted">{nf(count)}</span>}
-      </h2>
-      {children}
-    </section>
-  );
-}
+const count = (n: number) => <span className="tabular-nums">{nf(n)}</span>;
 
 function TalkLink({ l, label, seg }: { l: LectureStub; label?: string; seg?: number }) {
   return (
     <Link to={to.lecture(l.id, seg)} className="group -mx-2 block rounded-xl px-2 py-1.5 hover:bg-raised">
-      {label && <div className="font-sans text-[10px] font-semibold uppercase tracking-widest text-faint">{label}</div>}
+      {label && <div className="label">{label}</div>}
       <div className="flex items-start gap-2">
         <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: talkKindColor(l.cat) }} />
         <div className="min-w-0">
@@ -93,19 +85,19 @@ function OtherTalks({ verses, all, selfId, twinId }: { verses: string[]; all: Le
   const limit = more ? 40 : 6;
   const onShown = on.slice(0, limit), citingShown = citing.slice(0, Math.max(0, limit - onShown.length));
   return (
-    <Card title="Other talks on this verse" icon={<BookOpenText className="size-3.5" />} count={total}>
+    <RailCard title="Other talks on this verse" aside={count(total)}>
       {verses.length > 1 && (
         <div className="mb-2 flex flex-wrap gap-1.5" role="group" aria-label="Verse">
           {verses.map((v) => (
             <button key={v} type="button" aria-pressed={v === cur} onClick={() => { setSel(v); setMore(false); }}
-              className={cn("chip transition-colors", v === cur ? "!border-accent !bg-accent-soft !text-accent" : "hover:text-ink")}>{verseLabel(v)}</button>
+              className={cn("chip transition-colors max-sm:min-h-9 max-sm:!px-3", v === cur ? CHIP_ON : "hover:text-ink")}>{verseLabel(v)}</button>
           ))}
         </div>
       )}
       {total === 0 && <p className="text-sm text-muted">No other talk in the corpus cites {verseLabel(cur)}.</p>}
-      {onShown.length > 0 && <div className="mt-1 font-sans text-[10px] font-semibold uppercase tracking-widest text-faint">Classes on {verseLabel(cur)} · {nf(on.length)}</div>}
+      {onShown.length > 0 && <div className="label mt-1">Classes on {verseLabel(cur)} · {nf(on.length)}</div>}
       {onShown.map((l) => <TalkLink key={l.id} l={l} />)}
-      {citingShown.length > 0 && <div className="mt-2 font-sans text-[10px] font-semibold uppercase tracking-widest text-faint">{on.length ? "Also cited in" : "Cited in"} · {nf(citing.length)} {citing.length === 1 ? "talk" : "talks"}</div>}
+      {citingShown.length > 0 && <div className="label mt-2">{on.length ? "Also cited in" : "Cited in"} · {nf(citing.length)} {citing.length === 1 ? "talk" : "talks"}</div>}
       {citingShown.map((l) => <TalkLink key={l.id} l={l} />)}
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         {total > 6 && <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="text-accent hover:underline">{more ? "Show fewer" : `Show ${Math.min(40, total) - 6} more`}</button>}
@@ -113,7 +105,7 @@ function OtherTalks({ verses, all, selfId, twinId }: { verses: string[]; all: Le
         {on.length > 0 && <Link to={`${to.lectures()}?tv=${refKey(cur)}`} className="text-muted hover:text-accent">All classes on it →</Link>}
         <Link to={to.verse(cur)} className="text-muted hover:text-accent">Everything on this verse →</Link>
       </div>
-    </Card>
+    </RailCard>
   );
 }
 
@@ -147,19 +139,19 @@ function Rail({ segs, active, onJump, onFind }: { segs: { n: number; wc: number;
             <button type="button" onClick={() => onJump(s.n)} aria-current={s.n === active ? "step" : undefined}
               aria-label={`Segment ${s.n} of ${total}, ${readTime(s.wc)}`} title={`S${pad2(s.n)} · ${nf(s.wc)} words${s.refs ? ` · ${s.refs} verse${s.refs > 1 ? "s" : ""}` : ""}${s.qa ? " · Q&A" : ""}`}
               className="group flex w-full items-stretch justify-end gap-1.5 focus-visible:outline-2 focus-visible:outline-accent">
-              <span className={cn("self-center font-sans text-[9px] tabular-nums leading-none", s.n === active ? "text-accent" : "text-transparent group-hover:text-muted")}>{pad2(s.n)}</span>
+              <span className={cn("self-center font-sans text-[10px] tabular-nums leading-none", s.n === active ? "text-accent" : "text-transparent group-hover:text-muted")}>{pad2(s.n)}</span>
               <span className="flex w-1.5 flex-col justify-center gap-0.5">
                 {s.refs > 0 && <span className="size-1.5 rounded-full bg-verses" />}
-                {s.qa && <span className="size-1.5 rounded-full bg-convo" />}
+                {s.qa && <span className="size-1.5 rounded-full border border-muted" />}
               </span>
               <span className={cn("w-1.5 rounded-full transition-all duration-300", s.n < active ? "bg-accent/45" : s.n === active ? "w-2 bg-accent" : "bg-line group-hover:bg-faint")} />
             </button>
           </li>
         ))}
       </ol>
-      <div className="mt-2 space-y-0.5 text-right font-sans text-[9px] text-faint">
+      <div className="mt-2 space-y-0.5 text-right font-sans text-[11px] leading-tight text-faint">
         <div><span className="mr-1 inline-block size-1.5 rounded-full bg-verses" />verse</div>
-        <div><span className="mr-1 inline-block size-1.5 rounded-full bg-convo" />Q&amp;A</div>
+        <div><span className="mr-1 inline-block size-1.5 rounded-full border border-muted" />Q&amp;A</div>
       </div>
     </nav>
   );
@@ -423,9 +415,6 @@ export default function LecturePage() {
   }
   if (!raw) return <Page><Loading label="Loading transcript…" /></Page>;
 
-  const auth = raw.authority_profile ?? {};
-  const authCode = typeof auth.authority_code === "string" ? auth.authority_code : null;
-  const authTitle = [auth.authority_family, auth.siddhanta_weight, auth.verification_status].filter((x) => typeof x === "string").join(" · ").replace(/_/g, " ");
   const occasion = raw.lecture_occasion_name && raw.lecture_occasion_name !== meta.title ? raw.lecture_occasion_name : null;
   const dialogue = others.length > 0;
   const shownRefs = allRefs ? meta.refs : meta.refs.slice(0, 18);
@@ -433,7 +422,8 @@ export default function LecturePage() {
   const pShare = Math.round(((voices.find((v) => v.isP)?.words ?? 0) / totalWords) * 100);
   const year = (meta.d ?? meta.dp)?.slice(0, 4);
   const findStatus = !found ? "" : found.count === 0 ? "No match" : `${findAt + 1} of ${nf(found.count)}${found.count >= FIND_MAX ? "+" : ""}`;
-  const iconBtn = "grid size-7 shrink-0 place-items-center rounded-full border border-line text-muted hover:text-ink disabled:opacity-40";
+  const iconBtn = "grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted hover:text-ink disabled:opacity-40 max-sm:size-11";
+  const toggle = "btn btn-sm max-sm:h-11";
 
   return (
     <Page wide>
@@ -462,7 +452,7 @@ export default function LecturePage() {
           <Link to={`${to.lectures()}?cat=${meta.cat}`} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent">{catLabel(meta.cat)}</Link>
           <span className="chip !py-1 !text-sm tabular-nums"><Clock className="size-3.5" />{nf(meta.wc)} words · {readTime(meta.wc)} read</span>
           <span className="chip !py-1 !text-sm tabular-nums">{segments.length} {segments.length === 1 ? "segment" : "segments"}</span>
-          {authCode && <span className="chip !border-accent/40 !py-1 !text-sm !text-ink" title={`Authority profile: ${authTitle}`}><ShieldCheck className="size-3.5 text-accent" />Authority {authCode}</span>}
+          <AuthorityBadge profile={raw.authority_profile} className="!py-1 !text-sm" />
           <Link to={to.source(rawPath.lecture(id, col))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent"><Braces className="size-3.5" />View source JSON</Link>
         </div>
         {tv.length > 0 && (
@@ -481,18 +471,18 @@ export default function LecturePage() {
 
         <div className="min-w-0">
           {/* one sticky bar: segment steps where the rail does not fit — and, while it is open, the find box on every width */}
-          <div className={cn("sticky top-[4.1rem] z-20 mb-2 flex items-center gap-2 rounded-full border border-line bg-surface/95 px-2 py-1.5 shadow-sm backdrop-blur focus-within:border-accent", !findOpen && "xl:hidden")}>
+          <div className={cn("sticky top-[4.1rem] z-20 mb-2 flex items-center gap-2 rounded-full border border-line bg-surface/95 px-2 py-1.5 shadow-e1 backdrop-blur focus-within:border-accent", !findOpen && "xl:hidden")}>
             {findOpen ? (
               <form role="search" aria-label="Find in this talk" className="flex min-w-0 flex-1 items-center gap-1.5" onSubmit={(e) => { e.preventDefault(); findStep(1); }}>
-                <Search className="ml-1.5 size-4 shrink-0 text-faint" aria-hidden />
-                <input ref={findInput} type="search" value={findQ} onChange={(e) => setFindQ(e.target.value)} aria-label="Find in this talk" placeholder="Find in this talk — “krsna” also finds Kṛṣṇa"
+                <Search className="ml-1.5 size-4 shrink-0 text-faint max-sm:hidden" aria-hidden />
+                <input ref={findInput} type="search" value={findQ} onChange={(e) => setFindQ(e.target.value)} aria-label="Find in this talk. Diacritics are optional: krsna also finds Kṛṣṇa" placeholder="Find in this talk"
                   autoComplete="off" spellCheck={false} enterKeyHint="search"
                   onKeyDown={(e) => {
                     if (e.key === "Enter") { e.preventDefault(); findStep(e.shiftKey ? -1 : 1); }
                     else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeFind(); }
                   }}
-                  className="min-w-0 flex-1 bg-transparent py-1 font-sans text-sm text-ink placeholder:text-faint focus:outline-none [&::-webkit-search-cancel-button]:hidden" />
-                <span role="status" aria-live="polite" className="shrink-0 px-1 font-sans text-xs tabular-nums text-muted">{findStatus}{findStatus && onlyP ? " · his words only" : ""}</span>
+                  className="min-w-0 flex-1 bg-transparent py-1 font-sans text-sm text-ink placeholder:text-faint focus:outline-none max-sm:pl-2 [&::-webkit-search-cancel-button]:hidden" />
+                <span role="status" aria-live="polite" className="shrink-0 px-1 font-sans text-xs tabular-nums text-muted">{findStatus}{findStatus && onlyP ? <span className="max-sm:sr-only"> · his words only</span> : null}</span>
                 <button type="button" aria-label="Previous match" onClick={() => findStep(-1)} disabled={!found?.count} className={iconBtn}><ChevronUp className="size-4" /></button>
                 <button type="button" aria-label="Next match" onClick={() => findStep(1)} disabled={!found?.count} className={iconBtn}><ChevronDown className="size-4" /></button>
                 <button type="button" aria-label="Close find" onClick={closeFind} className={iconBtn}><X className="size-4" /></button>
@@ -501,7 +491,7 @@ export default function LecturePage() {
               <>
                 <label htmlFor="seg-jump" className="sr-only">Jump to segment</label>
                 <select id="seg-jump" value={active} onChange={(e) => go(Number(e.target.value))}
-                  className="rounded-full border border-line bg-bg px-2.5 py-1 font-sans text-xs font-medium tabular-nums text-ink">
+                  className="h-8 rounded-full border border-line bg-bg px-2.5 font-sans text-xs font-medium tabular-nums text-ink max-sm:h-11">
                   {railSegs.map((s) => <option key={s.n} value={s.n}>S{pad2(s.n)} of {railSegs.length}{s.refs ? " · verse" : ""}{s.qa ? " · Q&A" : ""}</option>)}
                 </select>
                 <div className="h-1 flex-1 overflow-hidden rounded-full bg-line" aria-hidden><div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${(active / Math.max(1, railSegs.length)) * 100}%` }} /></div>
@@ -522,25 +512,25 @@ export default function LecturePage() {
               </div>
             )}
             <div className="flex flex-wrap items-center gap-2 font-sans text-xs text-muted">
-              <div className="flex items-center rounded-full border border-line bg-surface">
-                <button type="button" aria-label="Smaller text" onClick={() => setReadingScale(readingScale - 0.1)} className="grid size-8 place-items-center rounded-full hover:text-ink"><Minus className="size-3.5" /></button>
+              <div className="flex items-center rounded-full border border-line bg-surface shadow-e1">
+                <button type="button" aria-label="Smaller text" onClick={() => setReadingScale(readingScale - 0.1)} className="grid size-8 place-items-center rounded-full hover:text-ink max-sm:size-11"><Minus className="size-3.5" /></button>
                 <span className="w-10 text-center tabular-nums" aria-live="polite">{Math.round(readingScale * 100)}%</span>
-                <button type="button" aria-label="Larger text" onClick={() => setReadingScale(readingScale + 0.1)} className="grid size-8 place-items-center rounded-full hover:text-ink"><Plus className="size-3.5" /></button>
+                <button type="button" aria-label="Larger text" onClick={() => setReadingScale(readingScale + 0.1)} className="grid size-8 place-items-center rounded-full hover:text-ink max-sm:size-11"><Plus className="size-3.5" /></button>
               </div>
               {dialogue && (
-                <button type="button" aria-pressed={onlyP} onClick={() => setOnlyP(!onlyP)}
-                  className={cn("rounded-full border px-3 py-1.5 transition-colors", onlyP ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface hover:text-ink")}>
-                  Prabhupāda only
+                <button type="button" aria-pressed={onlyP} onClick={() => setOnlyP(!onlyP)} title="Hide what the others say" className={cn(toggle, onlyP && CHIP_ON)}>
+                  Śrīla Prabhupāda only
                 </button>
               )}
-              <button type="button" aria-pressed={findOpen} onClick={() => (findOpen ? closeFind() : openFind())}
-                className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 transition-colors", findOpen ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface hover:text-ink")}>
+              {/* below xl the sticky bar above carries the find button; on a phone that one is enough */}
+              <button type="button" aria-pressed={findOpen} onClick={() => (findOpen ? closeFind() : openFind())} className={cn(toggle, "max-sm:hidden", findOpen && CHIP_ON)}>
                 <Search className="size-3.5" aria-hidden />Find in this talk
               </button>
-              <span className="ml-auto hidden text-faint sm:inline">
-                <kbd className="rounded border border-line px-1">j</kbd> / <kbd className="rounded border border-line px-1">k</kbd> next or previous segment · <kbd className="rounded border border-line px-1">f</kbd> find
+              <span className="ml-auto hidden text-faint lg:inline">
+                <kbd className="kbd">j</kbd> / <kbd className="kbd">k</kbd> next or previous segment · <kbd className="kbd">f</kbd> find
               </span>
             </div>
+            {findOpen && !findQ && <p className="mt-2 font-sans text-xs text-faint">Diacritics are optional: “krsna” also finds Kṛṣṇa.</p>}
             {findOpen && !canHighlight() && <p className="mt-2 font-sans text-xs text-faint">This browser cannot tint every match; the current match is shown as selected text.</p>}
 
             <article ref={articleRef} className="mt-2">
@@ -557,18 +547,18 @@ export default function LecturePage() {
                 The second file of a recording has no extraction of its own — it shows the one made from the first file — so the
                 panel waits for the index, which says whether this is such a file (and never asks for a file that does not exist). */}
             {(map.data || map.isError) && <KnowledgePanel kind="l" id={stub?.dupOf ?? id} className="mt-8" />}
-            <nav aria-label="Previous and next talk" className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <nav aria-label="Earlier and later talk" className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {before ? (
                 <Link to={to.lecture(before.id)} className="card group p-4 transition-colors hover:border-accent">
-                  <div className="flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-widest text-faint"><ArrowLeft className="size-3.5" />Earlier talk</div>
-                  <div className="mt-1 line-clamp-2 font-display text-lg text-ink group-hover:text-accent">{before.t}</div>
+                  <div className="label flex items-center gap-1.5"><ArrowLeft className="size-3.5" aria-hidden />Earlier talk</div>
+                  <div className="h-card mt-1 line-clamp-2 group-hover:text-accent">{before.t}</div>
                   <div className="mt-0.5 text-xs text-muted">{talkDateLabel(before)}{before.loc ? ` · ${before.loc}` : ""}</div>
                 </Link>
               ) : <span />}
               {after && (
                 <Link to={to.lecture(after.id)} className="card group p-4 text-right transition-colors hover:border-accent">
-                  <div className="flex items-center justify-end gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-widest text-faint">Next talk<ArrowRight className="size-3.5" /></div>
-                  <div className="mt-1 line-clamp-2 font-display text-lg text-ink group-hover:text-accent">{after.t}</div>
+                  <div className="label flex items-center justify-end gap-1.5">Later talk<ArrowRight className="size-3.5" aria-hidden /></div>
+                  <div className="h-card mt-1 line-clamp-2 group-hover:text-accent">{after.t}</div>
                   <div className="mt-0.5 text-xs text-muted">{talkDateLabel(after)}{after.loc ? ` · ${after.loc}` : ""}</div>
                 </Link>
               )}
@@ -576,53 +566,53 @@ export default function LecturePage() {
           </div>
         </div>
 
-        <aside className="scrollbar-thin space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-1" aria-label="About this talk">
+        <aside className={RAIL} aria-label="About this talk">
           {dialogue && (
-            <Card title="Voices in this talk" icon={<Users className="size-3.5" />} count={voices.length}>
+            <RailCard title="Voices in this talk" aside={count(voices.length)}>
               <div className="mb-3">
                 <div className="flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden>
                   {voices.filter((v) => v.words / totalWords > 0.004).map((v) => <span key={v.key} style={{ flexGrow: v.words, background: v.hue }} />)}
                 </div>
-                <div className="mt-1.5 text-xs text-muted">Prabhupāda speaks <span className="font-semibold tabular-nums text-ink">{pShare}%</span> of the words.</div>
+                <div className="mt-1.5 text-xs text-muted">Śrīla Prabhupāda speaks <span className="font-semibold tabular-nums text-ink">{pShare}%</span> of the words.</div>
               </div>
               <ul className="space-y-1">
                 {voices.map((v: Voice) => (
                   <li key={v.key} className="flex items-center gap-2">
-                    <button type="button" aria-pressed={focus === v.key} onClick={() => setFocus(focus === v.key ? null : v.key)} title={focus === v.key ? "Show everyone" : `Highlight ${v.name}`}
-                      className={cn("flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-raised", focus === v.key && "bg-raised ring-1 ring-accent/50")}>
+                    <button type="button" aria-pressed={focus === v.key} onClick={() => setFocus(focus === v.key ? null : v.key)} title={focus === v.key ? "Show everyone" : `Highlight what ${voiceName(v)} says`}
+                      className={cn("flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-raised max-sm:min-h-10", focus === v.key && "bg-accent-soft")}>
                       <NameChip voice={v} />
-                      <span className="ml-auto shrink-0 text-[11px] tabular-nums text-faint">{nf(v.turns)} turn{v.turns === 1 ? "" : "s"}</span>
+                      <span className="ml-auto shrink-0 text-xs tabular-nums text-faint">{nf(v.turns)} turn{v.turns === 1 ? "" : "s"}</span>
                     </button>
-                    {links.get(v.key) && <Link to={links.get(v.key)!} aria-label={`${v.name}: person page`} className="shrink-0 text-xs text-muted hover:text-accent">→</Link>}
+                    {links.get(v.key) && <Link to={links.get(v.key)!} aria-label={`${v.name}: letters and talks`} title={`${v.name}: letters and talks`} className="grid size-7 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-accent max-sm:size-10"><ArrowRight className="size-3.5" aria-hidden /></Link>}
                   </li>
                 ))}
               </ul>
               {focus && <button type="button" onClick={() => setFocus(null)} className="mt-2 text-xs text-accent hover:underline">Clear highlight</button>}
-            </Card>
+            </RailCard>
           )}
 
           {meta.refs.length > 0 && (
-            <Card title="Verses in this talk" icon={<BookOpenText className="size-3.5" />} count={meta.refs.length}>
+            <RailCard title="Verses cited" aside={count(meta.refs.length)}>
               <div className="flex flex-wrap gap-1.5">
-                {shownRefs.map((r) => <VerseRef key={r} id={r} className={VERSE_CHIP}>{verseLabel(r)}</VerseRef>)}
+                {shownRefs.map((r) => <VerseRef key={r} id={r} className={CITED_VERSE}>{verseLabel(r)}</VerseRef>)}
               </div>
               {meta.refs.length > 18 && <button type="button" aria-expanded={allRefs} onClick={() => setAllRefs(!allRefs)} className="mt-2 text-xs text-accent hover:underline">{allRefs ? "Show fewer" : `Show all ${meta.refs.length}`}</button>}
-            </Card>
+            </RailCard>
           )}
 
           {meta.d && (sameDayTalks.length > 0 || sameDayLetters.length > 0) && (
-            <Card title="Same day" icon={<CalendarDays className="size-3.5" />} count={sameDayTalks.length + sameDayLetters.length}>
+            <RailCard title="Same day" aside={count(sameDayTalks.length + sameDayLetters.length)}>
               {sameDayTalks.map((l) => <TalkLink key={l.id} l={l} />)}
               {sameDayLetters.length > 0 && <SameDayLetters ids={sameDayLetters.slice(0, 12)} />}
-              <Link to={to.day(meta.d)} className="mt-2 inline-block text-xs text-accent hover:underline">Open {fmtDate(meta.d, { day: "numeric", month: "long", year: "numeric" })} →</Link>
-            </Card>
+              <Link to={to.day(meta.d)} className="mt-2 inline-flex items-center gap-1 text-sm text-accent hover:underline">Open {fmtDate(meta.d, { day: "numeric", month: "long", year: "numeric" })}<ArrowRight className="size-3.5" aria-hidden /></Link>
+            </RailCard>
           )}
 
           {(before || after) && (
-            <Card title="Before / after" icon={<Clock className="size-3.5" />}>
-              {before && <TalkLink l={before} label="Before" />}
-              {after && <TalkLink l={after} label="After" />}
-            </Card>
+            <RailCard title="Earlier / later talk">
+              {before && <TalkLink l={before} label="Earlier" />}
+              {after && <TalkLink l={after} label="Later" />}
+            </RailCard>
           )}
 
           {topicRefs.length > 0 && lectures.data && <OtherTalks key={id} verses={topicRefs} all={lectures.data} selfId={id} twinId={twin?.id} />}

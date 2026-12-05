@@ -98,8 +98,8 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
       <header className="flex items-start gap-3 border-b border-line px-5 pb-4 pt-5">
         {canBack && <button type="button" onClick={onBack} aria-label="Back to the previous verse" className={icon}><ArrowLeft className="size-4" /></button>}
         <div className="min-w-0 flex-1">
-          <div className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-accent">{BOOK_TITLES[book] ?? book}</div>
-          <h2 className="mt-0.5 font-display text-2xl font-semibold tracking-tight text-ink">{label}</h2>
+          <div className="eyebrow">{BOOK_TITLES[book] ?? book}</div>
+          <h2 className="h-section mt-0.5">{label}</h2>
           {v?.chapter_title ? <div className="mt-0.5 truncate text-sm text-muted">{String(v.chapter_title)}</div> : null}
         </div>
         <button type="button" onClick={onClose} aria-label="Close verse panel" className={icon}><X className="size-4" /></button>
@@ -129,7 +129,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
             <p className="text-pretty font-serif text-[1.15rem] font-semibold leading-[1.6] text-ink"><Inline text={v.translation} /></p>
             {lead.length > 0 && (
               <section className="mt-7">
-                <div className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-faint">Purport</div>
+                <div className="label mb-3">Purport</div>
                 <div className="[--reading-scale:0.92]">{lead.map((t, i) => <RichText key={i} text={t} className="text-ink/90" />)}</div>
                 {paras.length > lead.length && (
                   <Link onClick={onClose} to={`${to.verse(rid)}#p${lead.length + 1}`} className="inline-flex items-center gap-1 text-sm text-accent hover:underline">Continue the purport · {paras.length - lead.length} more {paras.length - lead.length === 1 ? "paragraph" : "paragraphs"}<ArrowRight className="size-3.5" /></Link>
@@ -142,7 +142,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
 
       {v && (
         <footer className="flex flex-wrap items-center gap-2 border-t border-line bg-surface px-5 py-3.5">
-          <Link onClick={onClose} to={to.verse(rid)} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Open full verse<ArrowRight className="size-4" /></Link>
+          <Link onClick={onClose} to={to.verse(rid)} className="btn btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Open full verse<ArrowRight className="size-4" /></Link>
           <Link onClick={onClose} to={`${to.chapter(key)}#v-${rid}`} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-sm text-muted hover:text-ink"><BookOpen className="size-4" />In chapter</Link>
           <span className="ml-auto text-right text-xs leading-tight text-muted">{n > 0 ? <>Cited <span className="font-semibold tabular-nums text-ink">{nf(n)}×</span><br />across the corpus</> : cites.data ? "Not cited elsewhere" : null}</span>
         </footer>

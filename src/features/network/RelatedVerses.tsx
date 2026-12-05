@@ -34,7 +34,7 @@ function RelatedCard({ row, top, index }: { row: RelatedRow; top: number; index:
       </div>
       <div className="mt-1.5 text-xs tabular-nums text-muted">Together in {shared} places</div>
       {peek && (
-        <div className="pointer-events-none absolute inset-x-0 top-full z-20 mt-1 hidden rounded-xl border border-line bg-raised p-3 text-sm shadow-xl group-focus-within:block group-hover:block">
+        <div className="pointer-events-none absolute inset-x-0 top-full z-20 mt-1 hidden rounded-xl border border-line bg-raised p-3 text-sm shadow-e3 group-focus-within:block group-hover:block">
           <div className="font-serif leading-snug text-ink">{tr ? clip(tr, 220) : ch.isError ? "Translation unavailable." : "Loading translation…"}</div>
         </div>
       )}

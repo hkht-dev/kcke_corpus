@@ -97,11 +97,11 @@ export default function ConceptPage() {
         </div>
         <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="card p-4 sm:p-5">
-            <h3 className="mb-2 text-sm font-semibold text-ink">Mentions over time <span className="font-normal text-muted">· dated talks and letters, per year</span></h3>
-            <YearChart data={c.byYear ?? {}} label={`Mentions of ${c.label} per year`} height={bookRows.length > 9 ? 320 : 220} />
+            <h3 className="h-card mb-2">Mentions over time <span className="font-sans text-sm font-normal text-muted">· dated talks and letters, per year</span></h3>
+            <YearChart data={c.byYear ?? {}} label={`Mentions of ${c.label} per year`} height={Math.max(220, Math.min(420, 70 + bookRows.length * 26))} />
           </div>
           <div className="card p-4 sm:p-5">
-            <h3 className="text-sm font-semibold text-ink">By collection</h3>
+            <h3 className="h-card">By collection</h3>
             <p className="mb-3 mt-1 text-xs text-muted">A scripture’s bar counts its verses and purports together with the talks given on it; every other talk is under “Conversations &amp; other talks”. Letters are not included.</p>
             {bookRows.length ? <HBars rows={bookRows} unit="mentions" /> : <p className="py-8 text-center text-sm text-muted">Not mentioned in the books or talks so far.</p>}
           </div>
@@ -195,7 +195,7 @@ function SourceLink({ info }: { info: SrcInfo }) {
 }
 function SourceGroup({ kind, list, info }: { kind: KgKind; list: KgSrc[]; info: (s: KgSrc) => SrcInfo }) {
   const [all, setAll] = useState(false);
-  const cap = kind === "v" ? 36 : 8;
+  const cap = kind === "v" ? 36 : 9;   // three rows of three on a wide screen; the ninth is held back where there are two columns
   const shown = all ? list : list.slice(0, cap);
   const K = KIND[kind];
   return (
@@ -204,9 +204,9 @@ function SourceGroup({ kind, list, info }: { kind: KgKind; list: KgSrc[]; info: 
       {kind === "v" ? (
         <div className="flex flex-wrap gap-1.5">{shown.map((s, i) => <VerseRef key={`${s[1]}-${i}`} id={s[1]} className={VERSE_CHIP}>{verseLabel(s[1])}</VerseRef>)}</div>
       ) : (
-        <ul className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map((s, i) => { const x = info(s); return (
-            <li key={`${s[1]}-${s[2]}-${i}`} className="min-w-0">
+            <li key={`${s[1]}-${s[2]}-${i}`} className={cn("min-w-0", !all && i === 8 && list.length > cap && "hidden xl:block")}>
               <Link to={x.href} className="group block rounded-lg px-2 py-1.5 hover:bg-raised">
                 <span className="block truncate text-sm font-medium text-ink group-hover:text-accent">{x.label}</span>
                 {x.sub && <span className="block truncate text-xs text-muted">{x.sub}{kind === "l" && s[2] ? ` · part ${s[2]}` : ""}</span>}

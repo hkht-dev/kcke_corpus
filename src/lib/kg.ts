@@ -103,7 +103,7 @@ export interface CatalogItem {
 /** kg/domains/{slug}.json — a domain tag's overview */
 export interface DomainDetail { tag: string; slug: string; n: number; byKind: Record<KgKind, number>; byYear: Record<string, number>; topConcepts: [string, string, number][]; topSources: KgSrc[] }
 
-/** kg/review.json — pipeline health for the team */
+/** kg/review.json — the figures behind the "Review status" page (/knowledge/review) */
 export interface KgReview { status: Record<string, number>; confidence: [bucket: string, n: number][]; flagsByTopic: [string, number][]; byCollection: Record<string, { units: number; claims: number; flagged: number; avgConf: number }>; warnings: [string, number][] }
 
 /* ---------- asked: the questions people put to Śrīla Prabhupāda in his talks and conversations ----------

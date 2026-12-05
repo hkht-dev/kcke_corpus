@@ -31,6 +31,9 @@ interface Props {
   notes?: FGNote[];
   /** nodes at least this big on screen (px radius) are always labelled */
   labelMinR?: number;
+  /** when set: at rest only the N largest nodes carry a label (plus the hovered, selected and centre nodes and the
+      neighbours of the hovered one); the others get theirs once zooming has made them `labelMinR` big */
+  labelTop?: number;
   onNodeClick?: (id: string) => void; onHover?: (id: string | null) => void;
   ariaLabel: string; className?: string;
 }
@@ -51,8 +54,9 @@ function shapePath(ctx: CanvasRenderingContext2D, shape: Shape, x: number, y: nu
   }
 }
 
-function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: CanvasRenderingContext2D, tip: HTMLDivElement, getProps: () => Props): Engine {
+function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: CanvasRenderingContext2D, tip: HTMLDivElement, hint: HTMLDivElement, getProps: () => Props): Engine {
   let w = 0, h = 0, dpr = 1, raf = 0, animRaf = 0, fitStage = 0, touched = false, mode: "force" | "target" = "force";
+  let topIds = new Set<string>(), hintTimer = 0;
   let t: ZoomTransform = zoomIdentity;
   let snodes: SNode[] = [], slinks: SLink[] = [];
   let byId = new Map<string, SNode>();
@@ -78,9 +82,39 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
     }
   });
 
+  /* The graph never takes the page's own gestures away: the wheel and one finger scroll the page as everywhere else.
+     Zooming is Ctrl (or ⌘) + wheel, a trackpad pinch, two fingers on a touch screen, or the buttons; a mouse drags the
+     picture. When a plain wheel or a sideways one-finger swipe shows that the reader meant the graph, a line says how. */
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const showHint = (text: string) => {
+    hint.textContent = text; hint.style.opacity = "1";
+    window.clearTimeout(hintTimer); hintTimer = window.setTimeout(() => { hint.style.opacity = "0"; }, 1500);
+  };
   const sel = select<HTMLCanvasElement, unknown>(canvas);
   const zoomB = d3zoom<HTMLCanvasElement, unknown>().scaleExtent([0.12, 8])
+    .filter((e: Event) => {
+      if (e.type === "wheel") {
+        const we = e as WheelEvent;
+        if (we.ctrlKey || we.metaKey) return true;
+        showHint(`Hold ${mac ? "⌘" : "Ctrl"} and scroll to zoom the graph`);
+        return false;
+      }
+      const touches = (e as TouchEvent).touches;
+      if (touches) return touches.length > 1;
+      return !(e as MouseEvent).button;
+    })
+    // a pinch on a trackpad arrives as small Ctrl+wheel steps and is amplified; the notches of a real wheel are not
+    .wheelDelta((e: WheelEvent) => -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.002) * (e.ctrlKey && Math.abs(e.deltaY) < 40 ? 10 : 1))
     .on("zoom", (e: D3ZoomEvent<HTMLCanvasElement, unknown>) => { if (e.sourceEvent) { touched = true; cancelAnimationFrame(animRaf); } t = e.transform; requestDraw(); });
+  let swipe: { x: number; y: number } | null = null;
+  const onTouchStart = (e: TouchEvent) => { swipe = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; };
+  const onTouchMove = (e: TouchEvent) => {
+    if (!swipe || e.touches.length !== 1) return;
+    const dx = Math.abs(e.touches[0].clientX - swipe.x), dy = Math.abs(e.touches[0].clientY - swipe.y);
+    if (dx > 24 && dx > dy * 1.5) { showHint("Use two fingers to move and zoom the graph"); swipe = null; }
+  };
+  canvas.addEventListener("touchstart", onTouchStart, { passive: true });
+  canvas.addEventListener("touchmove", onTouchMove, { passive: true });
 
   const pick = (px: number, py: number): SNode | null => {
     const [x, y] = t.invert([px, py]);
@@ -93,7 +127,9 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
   };
 
   type DragEv = D3DragEvent<HTMLCanvasElement, unknown, Subj | undefined>;
-  const dragB = d3drag<HTMLCanvasElement, unknown, Subj | undefined>().container(canvas)
+  // nodes are dragged with a mouse or pen only (a finger scrolls the page); a press that moves less than 4 px is a click
+  const dragB = d3drag<HTMLCanvasElement, unknown, Subj | undefined>().container(canvas).clickDistance(4)
+    .filter((e: Event) => !("touches" in e) && !(e as MouseEvent).ctrlKey && !(e as MouseEvent).button)
     .subject((e: DragEv) => { const n = pick(e.x, e.y); return n ? { x: e.x, y: e.y, node: n, sx: e.x, sy: e.y, dragging: false } : undefined; })
     .on("drag", (e: DragEv) => {
       const s = e.subject!;
@@ -105,9 +141,15 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
     .on("end", (e: DragEv) => {
       const s = e.subject!;
       if (s.dragging) { s.node.fx = null; s.node.fy = null; sim.alphaTarget(0); if (mode === "target") sim.alpha(0.4).restart(); }
-      else getProps().onNodeClick?.(s.node.id);
     });
   sel.call(dragB).call(zoomB).on("dblclick.zoom", null);
+  // one place for choosing a node, whatever the pointer: the click (a mouse click, a pen or finger tap)
+  const onClick = (e: MouseEvent) => {
+    const rect = canvas.getBoundingClientRect();
+    const n = pick(e.clientX - rect.left, e.clientY - rect.top);
+    if (n) getProps().onNodeClick?.(n.id);
+  };
+  canvas.addEventListener("click", onClick);
 
   const hideTip = () => { tip.style.display = "none"; };
   const onMove = (e: PointerEvent) => {
@@ -177,6 +219,8 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
       return n;
     });
     byId = new Map(snodes.map((n) => [n.id, n]));
+    const top = getProps().labelTop;
+    topIds = new Set(top ? [...snodes].filter((n) => !n.d.more).sort((a, b) => b.d.r - a.d.r).slice(0, top).map((n) => n.id) : []);
     slinks = [];
     adj = new Map();
     for (const l of links) {
@@ -272,10 +316,10 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
     ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.lineJoin = "round";
     const sans = '"Inter Variable", ui-sans-serif, system-ui, sans-serif';
     if (p.notes?.length) {
-      const font = `600 10px ${sans}`; ctx.font = font;
+      const font = `600 11px ${sans}`; ctx.font = font;
       for (const a of p.notes) {
         const [sx, sy] = t.apply([a.x, a.y]); const text = a.text.toUpperCase(); const tw = measure(font, text) + 8;
-        ctx.globalAlpha = 0.9; ctx.lineWidth = 3; ctx.strokeStyle = surface; ctx.strokeText(text, sx, sy);
+        ctx.globalAlpha = 0.9; ctx.lineWidth = 6; ctx.strokeStyle = surface; ctx.strokeText(text, sx, sy);
         ctx.fillStyle = faint; ctx.fillText(text, sx, sy);
         boxes.push([sx - tw / 2, sy - 8, sx + tw / 2, sy + 8]);
       }
@@ -286,8 +330,9 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
       const alpha = alphaOf.get(n.id) ?? 1;
       if (n.d.more) { cands.push({ n, pr: 3 }); continue; }
       const special = n.id === hover ? 6 : n.id === p.centerId ? 5 : n.id === p.selectedId ? 4 : hot && near?.has(n.id) ? 2 : 0;
-      if (!special && (alpha < 0.5 || n.d.r * t.k < minR)) continue;
-      cands.push({ n, pr: special });
+      const top = !hot && topIds.has(n.id);
+      if (!special && (alpha < 0.5 || (!top && n.d.r * t.k < minR))) continue;
+      cands.push({ n, pr: special || (top ? 1 : 0) });
     }
     cands.sort((a, b) => b.pr - a.pr || b.n.d.r - a.n.d.r);
     let drawn = 0;
@@ -303,13 +348,19 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
       const big = pr >= 5;
       const font = `${big ? 600 : 500} ${big ? 12.5 : 11}px ${sans}`; ctx.font = font;
       const text = n.d.label.length > 30 ? `${n.d.label.slice(0, 29)}…` : n.d.label;
-      const tw = measure(font, text), ty = sy + n.d.r * t.k * (n.d.shape === "diamond" || n.d.shape === "triangle" ? 1.25 : 1) + 10;
-      const box: [number, number, number, number] = [sx - tw / 2 - 3, ty - 7, sx + tw / 2 + 3, ty + 7];
-      if (pr < 4 && !free(box)) continue;
+      // under the mark; a label that would run into one already placed tries above, then right, then left of it
+      const tw = measure(font, text), rr = n.d.r * t.k * (n.d.shape === "diamond" || n.d.shape === "triangle" ? 1.25 : 1);
+      const spots: [number, number][] = [[sx, sy + rr + 10], [sx, sy - rr - 10], [sx + rr + 6 + tw / 2, sy], [sx - rr - 6 - tw / 2, sy]];
+      let at: [number, number] | null = null, box: [number, number, number, number] = [0, 0, 0, 0];
+      for (const [lx, ly] of pr >= 1 ? spots : spots.slice(0, 1)) {
+        box = [lx - tw / 2 - 4, ly - 8, lx + tw / 2 + 4, ly + 8];
+        if (free(box)) { at = [lx, ly]; break; }
+      }
+      if (!at) { if (pr < 4) continue; at = spots[0]; box = [sx - tw / 2 - 4, at[1] - 8, sx + tw / 2 + 4, at[1] + 8]; }
       boxes.push(box); drawn++;
-      ctx.globalAlpha = pr >= 2 ? 1 : 0.92;
-      ctx.lineWidth = 3.5; ctx.strokeStyle = surface; ctx.strokeText(text, sx, ty);
-      ctx.fillStyle = pr >= 4 ? ink : muted; ctx.fillText(text, sx, ty);
+      ctx.globalAlpha = pr >= 1 ? 1 : 0.92;
+      ctx.lineWidth = 6; ctx.strokeStyle = surface; ctx.strokeText(text, at[0], at[1]);      // a 3 px halo in the surface colour
+      ctx.fillStyle = pr >= 1 ? ink : muted; ctx.fillText(text, at[0], at[1]);
     }
     ctx.globalAlpha = 1;
   }
@@ -338,14 +389,17 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
       sim.stop(); sim.on("tick", null); ro.disconnect(); mo.disconnect();
       cancelAnimationFrame(raf); cancelAnimationFrame(animRaf);
       canvas.removeEventListener("pointermove", onMove); canvas.removeEventListener("pointerleave", onLeave);
+      canvas.removeEventListener("click", onClick); canvas.removeEventListener("touchstart", onTouchStart); canvas.removeEventListener("touchmove", onTouchMove);
+      window.clearTimeout(hintTimer);
       sel.on(".zoom", null).on(".drag", null);
     },
   };
 }
 
 /**
- * Canvas graph shared by the people network and the constellation: d3-force layout, d3-zoom (wheel / pinch / pan),
- * draggable nodes, hover highlighting of neighbours, theme-aware colours, DPR-aware, honours prefers-reduced-motion.
+ * Canvas graph shared by the people network and the constellation: d3-force layout, d3-zoom (Ctrl/⌘ + wheel, pinch,
+ * two fingers, buttons; the plain wheel and one finger are left to the page), nodes draggable with a mouse, hover
+ * highlighting of neighbours, theme-aware colours, DPR-aware, honours prefers-reduced-motion.
  * The canvas is presented to assistive technology as an image; pages put an equivalent keyboard-accessible list next to it.
  */
 export const ForceGraph = forwardRef<FGHandle, Props>(function ForceGraph(props, ref) {
@@ -353,15 +407,16 @@ export const ForceGraph = forwardRef<FGHandle, Props>(function ForceGraph(props,
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
   latest.current = props;
   const engine = useRef<Engine | null>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current, wrap = wrapRef.current, tip = tipRef.current;
+    const canvas = canvasRef.current, wrap = wrapRef.current, tip = tipRef.current, hint = hintRef.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !wrap || !tip || !ctx) return;
-    const e = createEngine(canvas, wrap, ctx, tip, () => latest.current);
+    if (!canvas || !wrap || !tip || !hint || !ctx) return;
+    const e = createEngine(canvas, wrap, ctx, tip, hint, () => latest.current);
     engine.current = e;
     return () => { e.destroy(); engine.current = null; };
   }, []);
@@ -371,11 +426,12 @@ export const ForceGraph = forwardRef<FGHandle, Props>(function ForceGraph(props,
     focus: (id, k) => engine.current?.focus(id, k), fit: () => engine.current?.fit(true), zoomBy: (f) => engine.current?.zoomBy(f),
   }), []);
 
-  const btn = "grid size-8 place-items-center rounded-full border border-line bg-surface/90 text-muted backdrop-blur hover:text-ink focus-visible:outline-2 focus-visible:outline-accent";
+  const btn = "grid size-8 place-items-center rounded-full border border-line bg-surface/90 text-muted backdrop-blur hover:text-ink focus-visible:outline-2 focus-visible:outline-accent max-sm:size-11";
   return (
     <div ref={wrapRef} className={cn("relative overflow-hidden", className)}>
-      <canvas ref={canvasRef} role="img" aria-label={ariaLabel} className="absolute inset-0 block size-full touch-none select-none" />
-      <div ref={tipRef} aria-hidden className="pointer-events-none absolute left-0 top-0 z-10 hidden max-w-64 rounded-lg border border-line bg-raised px-2.5 py-1.5 text-xs shadow-lg">
+      <canvas ref={canvasRef} role="img" aria-label={ariaLabel} className="absolute inset-0 block size-full touch-pan-y select-none" />
+      <div ref={hintRef} aria-hidden className="pointer-events-none absolute inset-x-0 bottom-4 z-10 mx-auto w-fit max-w-[calc(100%-7rem)] rounded-full bg-ink px-3.5 py-1.5 text-center text-xs font-medium text-bg opacity-0 shadow-e2 transition-opacity duration-200" />
+      <div ref={tipRef} aria-hidden className="pointer-events-none absolute left-0 top-0 z-10 hidden max-w-64 rounded-lg border border-line bg-raised px-2.5 py-1.5 text-xs shadow-e2">
         <div className="font-medium text-ink" /><div className="text-muted" />
       </div>
       <div className="absolute bottom-3 right-3 z-10 flex flex-col gap-1.5">

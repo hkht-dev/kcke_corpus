@@ -80,7 +80,7 @@ export default function WordPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="card p-5 sm:p-6" aria-labelledby="meanings">
-          <h2 id="meanings" className="font-display text-xl font-semibold">Meanings</h2>
+          <h2 id="meanings" className="h-section">Meanings</h2>
           <p className="mt-1 text-sm text-muted">How this word is translated in the synonyms, by frequency.</p>
           {e.m.length === 0 ? <p className="mt-4 text-sm text-muted">No meanings recorded.</p> : (
             <ol className="mt-5 space-y-3">
@@ -100,7 +100,7 @@ export default function WordPage() {
         </section>
 
         <section className="card p-5 sm:p-6" aria-labelledby="dist">
-          <h2 id="dist" className="font-display text-xl font-semibold">Where it appears</h2>
+          <h2 id="dist" className="h-section">Where it appears</h2>
           <p className="mt-1 text-sm text-muted">
             Distribution across the verse books{sampled ? <>, based on the {nf(e.v.length)} verses listed for this word</> : null}.
           </p>
@@ -125,7 +125,7 @@ export default function WordPage() {
       </div>
 
       <section className="mt-8" aria-labelledby="verses">
-        <h2 id="verses" className="font-display text-xl font-semibold">Verses with this word</h2>
+        <h2 id="verses" className="h-section">Verses with this word</h2>
         <p className="mt-1 text-sm text-muted">Select a reference to preview the verse in the side panel, or the arrow to open its page.</p>
         {e.v.length === 0 ? <p className="mt-4 text-sm text-muted">No verses listed.</p> : (
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -141,7 +141,7 @@ export default function WordPage() {
 
       {related.length > 0 && (
         <section className="mt-10" aria-labelledby="related">
-          <h2 id="related" className="font-display text-xl font-semibold">Related words</h2>
+          <h2 id="related" className="h-section">Related words</h2>
           <p className="mt-1 text-sm text-muted">Other entries built on the same stem — inflections and compounds.</p>
           <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (

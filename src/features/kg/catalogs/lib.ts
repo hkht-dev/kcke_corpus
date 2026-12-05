@@ -296,22 +296,33 @@ export const conceptFallback = (id: string) => id.replace(/^[A-Za-z]+_/, "").rep
 export const itemHref = (name: CatalogName, r: Row) => `${kgTo.catalog(name, r.shard)}?pick=${r.id}`;
 export const pickRandom = <T,>(a: T[]): T | undefined => (a.length ? a[Math.floor(Math.random() * a.length)] : undefined);
 
+/* One person, several spellings: the extraction wrote "Śrīla Prabhupāda" (702 stories), "A.C. Bhaktivedanta Swami
+   Prabhupada" (489) and "Prabhupāda" (206) as three characters. They are one filter and one name here — the site
+   always says "Śrīla Prabhupāda". Only the bare name is folded; "Prabhupāda's father" stays what it is. */
+const SP = "srila prabhupada";
+const NAME_ALIAS = new Set(["prabhupada", "a.c. bhaktivedanta swami prabhupada", "a. c. bhaktivedanta swami prabhupada", "a.c. bhaktivedanta swami prabhupada…",
+  "ac bhaktivedanta swami prabhupada", "his divine grace a.c. bhaktivedanta swami prabhupada", "bhaktivedanta swami prabhupada"]);
+/** Folded key of one `extra` value (an application area, a character). */
+export const xkey = (label: string) => { const k = ffold(label.trim()); return NAME_ALIAS.has(k) ? SP : k; };
+/** The label to show for an `extra` value: as extracted, except for the spellings folded above. */
+export const xlabel = (label: string) => (xkey(label) === SP ? "Śrīla Prabhupāda" : label);
 /** Folded keys of a row's `extra` values (application domains, characters), cached per row. */
 const extraKeys = new WeakMap<Row, string[]>();
 export function xkeys(r: Row): string[] {
   let k = extraKeys.get(r);
-  if (!k) { k = (r.it.extra ?? []).map((e) => ffold(String(e ?? "").trim())).filter(Boolean); extraKeys.set(r, k); }
+  if (!k) { k = (r.it.extra ?? []).map((e) => xkey(String(e ?? ""))).filter(Boolean); extraKeys.set(r, k); }
   return k;
 }
 /** Tally of `extra` values across rows: [key, label, count], most frequent first. */
 export function tallyExtra(rows: Row[]): [string, string, number][] {
   const m = new Map<string, [string, string, number]>();
   for (const r of rows) {
-    const ks = xkeys(r); const ex = r.it.extra ?? [];
+    const ks = xkeys(r); const ex = r.it.extra ?? []; const once = new Set<string>();   // a row counts once per key
     for (let i = 0, j = 0; i < ex.length; i++) {
       const label = String(ex[i] ?? "").trim(); if (!label) continue;
-      const k = ks[j++]; if (!k) continue;
-      const e = m.get(k); if (e) e[2]++; else m.set(k, [k, label, 1]);
+      const k = ks[j++]; if (!k || once.has(k)) continue;
+      once.add(k);
+      const e = m.get(k); if (e) e[2]++; else m.set(k, [k, xlabel(label), 1]);
     }
   }
   return [...m.values()].sort((a, b) => b[2] - a[2]);

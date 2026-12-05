@@ -12,6 +12,10 @@ import { conceptFamily, familiesOf, humanize, markPath, partNoun } from "./kgvie
 import { LABEL } from "./sections";
 
 const MAX_NODES = 40;
+/* The map is drawn only where it can say something the list of concepts does not (R11): the text has several parts
+   — within ONE part every concept meets every other, so the lines would be a complete graph by construction — and
+   at least five concepts. */
+const MIN_NODES = 5;
 interface Node extends SimulationNodeDatum { id: string; label: string; short: string; type: string; n: number; r: number; named: boolean; x: number; y: number; lx: number }   // lx: label centre (kept inside the frame)
 interface Edge extends SimulationLinkDatum<Node> { a: string; b: string; w: number }
 interface Graph { nodes: Omit<Node, "x" | "y" | "lx" | "r" | "named">[]; edges: { a: string; b: string; w: number }[]; total: number; maxN: number; maxW: number }
@@ -112,7 +116,8 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
   }, []);
 
   const graph = useMemo(() => buildGraph(parts), [parts]);
-  const H = W < 520 ? (graph.nodes.length > 16 ? 400 : 330) : Math.round(Math.min(460, Math.max(330, W * 0.46)));
+  const count = graph.nodes.length;
+  const H = Math.min(W < 520 ? (count > 16 ? 400 : 330) : 460, 140 + 36 * count);   // a few dots do not get a tall frame
   const lay = useMemo(() => (W > 0 ? layout(graph, W, H) : null), [graph, W, H]);
   const near = useMemo(() => {
     const m = new Map<string, Set<string>>();
@@ -120,8 +125,8 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
     return m;
   }, [graph]);
 
-  if (graph.nodes.length < 2) return null;
   const multi = parts.length > 1;
+  if (!multi || count < MIN_NODES) return null;
   const noun = partNoun(kind).toLowerCase();
   const fams = familiesOf(graph.nodes);
   const hov = hot && lay ? lay.nodes.find((n) => n.id === hot) : undefined;
@@ -132,9 +137,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
       <figcaption className="px-4 pt-4 sm:px-5">
         <div className={LABEL}>Concept map</div>
         <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted">
-          {multi
-            ? <>Lines join concepts that occur in the same {noun}; a heavier line means they meet in more {noun}s, a larger dot that the concept returns in more {noun}s.</>
-            : <>The concepts extracted from this text, gathered by kind; faint lines join concepts that occur together.</>}
+          Lines join concepts that occur in the same {noun}; a heavier line means they meet in more {noun}s, a larger dot that the concept returns in more {noun}s.
           {graph.total > graph.nodes.length && <> Showing the {graph.nodes.length} most frequent of {graph.total} concepts.</>}
         </p>
       </figcaption>
@@ -175,7 +178,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
             <div className="font-semibold text-ink">{hov.label}</div>
             <div className="mt-0.5 flex items-center gap-1.5 text-muted">
               <FamilyMark fam={conceptFamily(hov.type)} size={10} />
-              {humanize(hov.type) || "Concept"}{multi && <span className="tabular-nums text-faint">· in {hov.n} of {parts.length} {noun}s</span>}
+              {humanize(hov.type) || "Concept"}<span className="tabular-nums text-faint">· in {hov.n} of {parts.length} {noun}s</span>
             </div>
           </div>
         )}

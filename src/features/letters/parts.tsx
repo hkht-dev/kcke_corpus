@@ -56,7 +56,7 @@ export function Segmented<V extends string>({ value, options, onChange, label, c
     <div role="group" aria-label={label} className={cn("inline-flex rounded-full border border-line bg-surface p-0.5", className)}>
       {options.map((o) => (
         <button key={o.value} type="button" title={o.title} aria-pressed={o.value === value} onClick={() => onChange(o.value)}
-          className={cn("rounded-full px-3 py-1.5 text-sm transition-colors", o.value === value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>
+          className={cn("rounded-full px-3 py-1.5 text-sm transition-colors max-sm:min-h-10", o.value === value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>
           {o.label}
         </button>
       ))}
@@ -105,7 +105,7 @@ export function FacetPicker({ label, icon, value, options, onChange, align = "le
         )}
       </div>
       {open && (
-        <div className={cn("absolute top-full z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/25", align === "right" ? "right-0" : "left-0")}>
+        <div className={cn("absolute top-full z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-line bg-surface shadow-e3", align === "right" ? "right-0" : "left-0")}>
           {options.length > 8 && (
             <div className="border-b border-line p-2">
               <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Find a ${label.toLowerCase()}…`} aria-label={`Find a ${label.toLowerCase()}`}
@@ -160,7 +160,7 @@ export function ChartTip({ x, y, width, children }: { x: number; y: number; widt
   const W = 232;
   const left = Math.max(4, Math.min(width - W - 4, x - W / 2));
   return (
-    <div role="status" className="pointer-events-none absolute z-20 rounded-xl border border-line bg-raised px-3 py-2 text-xs text-muted shadow-xl shadow-black/25"
+    <div role="status" className="pointer-events-none absolute z-20 rounded-xl border border-line bg-raised px-3 py-2 text-xs text-muted shadow-e3"
       style={{ left, top: y, width: W, transform: "translateY(calc(-100% - 10px))" }}>
       {children}
     </div>
@@ -190,10 +190,10 @@ export const RAIL = "scrollbar-thin space-y-4 lg:sticky lg:top-20 lg:max-h-[calc
 export const CITED_VERSE = "inline-flex items-center gap-1.5 rounded-full border border-verses/40 bg-verses/10 px-2.5 py-1 font-sans text-xs font-medium text-ink no-underline transition-colors hover:border-verses";
 
 /* ---------- the count line of a list: sans, the number in ink, exact (never "3.2M") ---------- */
-export function Tally({ n, noun, of, children, className }: { n: number; noun: string; of?: number | null; children?: ReactNode; className?: string }) {
+export function Tally({ n, noun, plural, of, children, className }: { n: number; noun: string; plural?: string; of?: number | null; children?: ReactNode; className?: string }) {
   return (
     <p className={cn("min-w-0 text-sm text-muted", className)} aria-live="polite">
-      <span className="font-semibold tabular-nums text-ink">{nf(n)}</span> {n === 1 ? noun : `${noun}s`}{of != null && <> of <span className="tabular-nums">{nf(of)}</span></>}{children}
+      <span className="font-semibold tabular-nums text-ink">{nf(n)}</span> {n === 1 ? noun : plural ?? `${noun}s`}{of != null && <> of <span className="tabular-nums">{nf(of)}</span></>}{children}
     </p>
   );
 }

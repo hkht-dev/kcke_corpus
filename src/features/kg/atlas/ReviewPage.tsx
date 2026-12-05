@@ -18,7 +18,9 @@ const STATUS_TOP = 7;
 /** A status / warning code in plain words: PASS_WITH_WARNINGS -> "Pass with warnings", OK -> "OK". */
 const codeWords = (code: string) => human(code).replace(/\bok\b/gi, "OK");
 /** The by-collection keys are display labels already ("Verses · SB", "Books · KRSNA", "Lectures · CONV", "Letters"):
-    they are shown verbatim; this only adds what the code stands for, and puts the groups in reading order. */
+    they are shown as they are — except that the site calls every kind of talk "Talks" — with what the code stands for
+    underneath, and the groups in reading order. */
+const collectionName = (key: string) => key.replace(/^Lectures\b/, "Talks");
 const GROUP_ORDER = ["Verses", "Lectures", "Letters", "Books"];
 function collectionNote(key: string, prose: Map<string, string>): string | null {
   const [group, code] = key.split(" · ");
@@ -154,7 +156,7 @@ export default function ReviewPage() {
                         {collections.map(([name, c]) => (
                           <tr key={name} className="border-b border-line/60 last:border-0">
                             <th scope="row" className="px-4 py-2.5 text-left font-medium text-ink">
-                              {name}
+                              {collectionName(name)}
                               {collectionNote(name, prose) && <span className="block text-xs font-normal text-muted">{collectionNote(name, prose)}</span>}
                             </th>
                             <td className="px-4 py-3 text-right tabular-nums text-ink">{nf(c.units)}</td>
@@ -203,7 +205,7 @@ export default function ReviewPage() {
           <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
             {m && <span>Digest generated {fmtDate(m.generatedAt?.slice(0, 10))}{m.source?.commit ? <> from <code className="text-xs">{m.source.repo}@{m.source.commit.slice(0, 8)}</code></> : null}</span>}
             <a href={kgUrl("review.json")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent"><Braces className="size-4" />Knowledge digest file (JSON)</a>
-            <Link to={to.pipeline()} className="inline-flex items-center gap-1.5 hover:text-accent">Stage 3 → stage 4 coverage, file by file <ArrowRight className="size-4" /></Link>
+            <Link to={to.pipeline()} className="inline-flex items-center gap-1.5 hover:text-accent">Extraction coverage, file by file <ArrowRight className="size-4" aria-hidden /></Link>
           </p>
         </>
       )}

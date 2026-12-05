@@ -33,11 +33,18 @@ const t = (name, ok, extra = '') => { if (ok) { pass++; console.log('ok   ' + na
   const probe = await page.evaluate(async () => { const f = document.createElement('iframe'); document.body.appendChild(f); const r = await f.contentWindow.fetch('/index/manifest.json'); f.remove(); return r.status; });
   t('no cookie: a request without the header is refused (the cookie really is gone)', probe === 401, String(probe));
   net.length = 0;
-  await page.goto(BASE + '/search?q=surrender', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(3500);
-  const body = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
+  // As in e2e_lock.cjs: wait for the result list instead of a fixed pause — a reader's first search also builds a
+  // per-kind index, and without a worker it runs on the page, so it can take a few seconds. The time is reported.
+  await page.goto(BASE + '/search?q=surrender', { waitUntil: 'domcontentloaded' });
+  const readBody = async () => (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
+  const st0 = Date.now();
+  for (;;) { const now = await readBody(); if ((/results/i.test(now) && /surrender/i.test(now)) || Date.now() - st0 > 20000) break; await page.waitForTimeout(250); }
+  const searchMs = Date.now() - st0;
+  await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(800);
+  const body = await readBody();
   await page.screenshot({ path: OUT + '/nocookie-search.png' });
   const pf = net.filter((n) => n.p.startsWith('/pagefind/') && !/^\/pagefind\/[^/]+\.(js|css)$/.test(n.p));
-  t('no cookie: search returns results', /results/i.test(body) && /surrender/i.test(body) && !/not available|failed/i.test(body), body.slice(0, 200));
+  t('no cookie: search returns results', /results/i.test(body) && /surrender/i.test(body) && !/not available|failed/i.test(body), `${searchMs} ms to the first results${searchMs > 4000 ? ' (SLOW)' : ''} — ` + body.slice(0, 160));
   t('no cookie: every index request carries the header and succeeds', pf.length > 0 && pf.every((n) => n.pass && (n.s === 200 || n.s === 304)), JSON.stringify(pf.filter((n) => !n.pass || (n.s !== 200 && n.s !== 304)).slice(0, 4)) + ` of ${pf.length}`);
   t('no cookie: Pagefind did not start a worker', !workers.some((u) => /pagefind-worker/.test(u)), workers.join(', '));
   t('no cookie: no page errors', errs.length === 0, errs.join(' | '));

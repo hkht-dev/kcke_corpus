@@ -185,8 +185,8 @@ export default function Dictionary() {
 
       {cloud.length > 0 && (
         <section className="mt-12" aria-labelledby="cloud-title">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">At a glance</div>
-          <h2 id="cloud-title" className="mt-1 font-display text-2xl font-semibold tracking-tight">The most frequent words</h2>
+          <div className="eyebrow">At a glance</div>
+          <h2 id="cloud-title" className="h-section mt-1">The most frequent words</h2>
           <p className="mt-1 text-sm text-muted">Sized by how often each word occurs in the synonyms. Select a word to see its meanings and verses.</p>
           <div className="card mt-4 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 p-5 sm:p-8">
             {cloud.map((c) => (

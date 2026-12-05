@@ -63,14 +63,14 @@ export function BookmarkButton({ kind, id, title, href, className }: BookmarkTar
           <motion.div role="dialog" aria-label={`Note on ${title}`}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }} transition={{ duration: 0.16 }}
             className={cn("absolute top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-line bg-surface p-3 text-left shadow-xl", alignLeft ? "left-0" : "right-0")}>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-faint" htmlFor={`note-${kind}-${id}`}>Your note</label>
+            <label className="label block" htmlFor={`note-${kind}-${id}`}>Your note</label>
             <p className="mt-0.5 truncate text-sm text-muted">{title}</p>
             <textarea ref={area} id={`note-${kind}-${id}`} rows={4} maxLength={4000} value={saved?.note ?? ""} onChange={(e) => setNote(kind, id, e.target.value)}
               placeholder="What struck you here?"
               className="mt-2 w-full resize-y rounded-xl border border-line bg-bg p-2.5 font-serif text-[15px] leading-relaxed text-ink outline-none placeholder:text-faint focus:border-accent" />
             <div className="mt-2 flex items-center justify-between gap-2 text-xs text-faint">
               <span>Saved as you type · private to you</span>
-              <button type="button" onClick={() => setOpen(false)} className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-ink">Done</button>
+              <button type="button" onClick={() => setOpen(false)} className="btn btn-primary btn-sm">Done</button>
             </div>
           </motion.div>
         )}

@@ -30,7 +30,7 @@ function Tier({ code, title, Icon, tone, files, profile, sample, children }: {
         <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl bg-raised", tone)}><Icon className="size-5" /></span>
         <div className="min-w-0">
           <div className={cn("font-mono text-sm font-semibold", tone)}>{code}</div>
-          <h3 className="font-display text-xl font-semibold leading-tight">{title}</h3>
+          <h3 className="h-card">{title}</h3>
         </div>
         {files != null && <div className="ml-auto shrink-0 pl-2 text-right"><div className="font-display text-2xl font-semibold tabular-nums">{nf(files)}</div><div className="text-xs text-faint">files</div></div>}
       </div>
@@ -56,7 +56,7 @@ function Step({ n, Icon, title, children }: { n: number; Icon: typeof BookOpen; 
     <li className="card relative p-5">
       <div className="flex items-center gap-3">
         <span className="grid size-9 place-items-center rounded-full bg-accent font-display text-sm font-semibold text-accent-ink">{n}</span>
-        <Icon className="size-5 text-accent" /><h3 className="font-display text-lg font-semibold">{title}</h3>
+        <Icon className="size-5 text-accent" /><h3 className="h-card">{title}</h3>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-muted">{children}</p>
     </li>
@@ -96,10 +96,10 @@ export default function About() {
       </div>
 
       <section className="mt-12" aria-labelledby="collections">
-        <h2 id="collections" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">The collections</h2>
+        <h2 id="collections" className="h-section">The collections</h2>
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="card p-5 sm:p-6">
-            <h3 className="flex items-center gap-2 font-display text-xl font-semibold"><BookOpen className="size-5 text-verses" />Verse books</h3>
+            <h3 className="h-card flex items-center gap-2"><BookOpen className="size-5 text-verses" />Verse books</h3>
             <p className="mt-2 text-sm text-muted">Each verse is one file with Devanagari, transliteration, word-for-word synonyms, translation and purport.</p>
             <ul className="mt-4 divide-y divide-line text-sm">
               {(manifest?.verseBooks ?? []).map((b) => (
@@ -112,7 +112,7 @@ export default function About() {
             </ul>
           </div>
           <div className="card p-5 sm:p-6">
-            <h3 className="flex items-center gap-2 font-display text-xl font-semibold"><Library className="size-5 text-books" />Prose books</h3>
+            <h3 className="h-card flex items-center gap-2"><Library className="size-5 text-books" />Prose books</h3>
             <p className="mt-2 text-sm text-muted">Chapter-by-chapter texts, with every scripture citation linked to its verse.</p>
             <ul className="mt-4 grid grid-cols-1 gap-x-6 text-sm sm:grid-cols-2">
               {(manifest?.proseBooks ?? []).map((b) => (
@@ -125,7 +125,7 @@ export default function About() {
             </ul>
           </div>
           <div className="card p-5 sm:p-6">
-            <h3 className="flex items-center gap-2 font-display text-xl font-semibold"><Mic className="size-5 text-lectures" />Lectures &amp; conversations</h3>
+            <h3 className="h-card flex items-center gap-2"><Mic className="size-5 text-lectures" />Talks</h3>
             <p className="mt-2 text-sm text-muted">
               <span className="tabular-nums text-ink">{n(c?.lectures)}</span> transcripts{words?.lectures ? <> ({compact(words.lectures)} words)</> : null}, divided into segments with speaker turns preserved — classes, morning walks, room conversations, interviews.
               {c?.qa ? <> <span className="tabular-nums text-ink">{nf(c.qa)}</span> audience questions are indexed with their answers.</> : null}
@@ -133,7 +133,7 @@ export default function About() {
             <Link to={to.lectures()} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">Browse the talks <ArrowRight className="size-4" /></Link>
           </div>
           <div className="card p-5 sm:p-6">
-            <h3 className="flex items-center gap-2 font-display text-xl font-semibold"><Mail className="size-5 text-letters" />Letters</h3>
+            <h3 className="h-card flex items-center gap-2"><Mail className="size-5 text-letters" />Letters</h3>
             <p className="mt-2 text-sm text-muted">
               <span className="tabular-nums text-ink">{n(c?.letters)}</span> letters{words?.letters ? <> ({compact(words.letters)} words)</> : null} to <span className="tabular-nums text-ink">{n(c?.people)}</span> people, written from <span className="tabular-nums text-ink">{n(c?.places)}</span> places.
               {stats?.quality ? <> {nf(stats.quality.undatedLetters)} are undated, and the letter being answered is not yet identified for {nf(stats.quality.unresolvedReplies)}.</> : null}
@@ -144,7 +144,7 @@ export default function About() {
       </section>
 
       <section className="mt-12" aria-labelledby="authority">
-        <h2 id="authority" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Authority tiers</h2>
+        <h2 id="authority" className="h-section">Authority tiers</h2>
         <p className="mt-2 max-w-3xl text-muted">
           Not every kind of text is meant to be read in the same way. Each source file carries an <code className="font-mono text-sm text-ink">authority_profile</code> saying how it should be weighed. The counts come from the index; the properties under each tier are read live from a real file of that tier.
         </p>
@@ -168,7 +168,7 @@ export default function About() {
         </div>
         {(a?.D1 || a?.A1) ? (
           <>
-            <h3 className="mt-8 font-display text-xl font-semibold">Not Śrīla Prabhupāda’s own words</h3>
+            <h3 className="h-card mt-8">Not Śrīla Prabhupāda’s own words</h3>
             <p className="mt-1 max-w-3xl text-sm text-muted">A small number of files in the mirror are by other authors. They are marked as such in the data and are never presented as his teaching.</p>
             <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
               {a?.D1 ? (
@@ -195,7 +195,7 @@ export default function About() {
       </section>
 
       <section className="mt-12" aria-labelledby="sync">
-        <h2 id="sync" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">How syncing works</h2>
+        <h2 id="sync" className="h-section">How syncing works</h2>
         <p className="mt-2 max-w-3xl text-muted">The site never edits a text. It keeps an exact copy of the source files and builds everything else from that copy.</p>
         <ol className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
           <Step n={1} Icon={GitCommitHorizontal} title="Mirror">

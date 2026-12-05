@@ -26,7 +26,7 @@ export function Footer({ onSearch }: { onSearch: () => void }) {
               <div key={g.id}>
                 <h2 className="eyebrow flex items-center gap-1.5">
                   {g.label}
-                  {g.note && <span aria-hidden className="rounded-[5px] border border-line-strong px-1 text-[0.5625rem] leading-[0.9375rem] tracking-[0.06em] text-muted">{g.note.tag}</span>}
+                  {g.note && <span aria-hidden className="rounded-[5px] border border-line-strong px-1 text-[0.625rem] leading-[0.9375rem] tracking-[0.06em] text-muted">{g.note.tag}</span>}
                 </h2>
                 <ul className="mt-3.5 space-y-2.5">
                   {g.items.map((it) => (

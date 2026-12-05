@@ -31,7 +31,7 @@ export function renderedRoute(path: string): string | null {
 }
 
 const DIR_LABEL: Record<string, string> = {
-  verses: "Verse books — one file per verse (or verse range)", lectures: "Lectures and conversations — one file per talk", letters: "Letters — one file per letter",
+  verses: "Verse books — one file per verse (or verse range)", lectures: "Talks (lectures, walks and conversations) — one file per talk", letters: "Letters — one file per letter",
   other_texts: "Prose books — one file per chapter", BG: "Bhagavad-gītā As It Is", SB: "Śrīmad-Bhāgavatam", CC: "Śrī Caitanya-caritāmṛta", ISO: "Śrī Īśopaniṣad", NOI: "The Nectar of Instruction",
   BG_v2: "Bhagavad-gītā classes", SB_v2: "Śrīmad-Bhāgavatam classes", CC_v2: "Caitanya-caritāmṛta classes", CONV_v2: "Conversations, walks, interviews and other talks",
 };
@@ -243,7 +243,7 @@ function FileView({ path }: { path: string }) {
   return (
     <Page>
       <PageHeader crumbs={crumbsFor(path)} eyebrow="Source file · shown unaltered" title={<span className="break-all font-mono text-2xl sm:text-3xl">{name}</span>}
-        actions={page ? <Link to={page} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink hover:opacity-90"><ExternalLink className="size-4" />Open rendered page</Link> : undefined} />
+        actions={page ? <Link to={page} className="btn btn-primary"><ExternalLink className="size-4" />Open rendered page</Link> : undefined} />
 
       <div className="flex flex-wrap gap-2">
         <a href={url} download={name} className={btn}><Download className="size-4" />Download original</a>
@@ -257,10 +257,10 @@ function FileView({ path }: { path: string }) {
         : (
           <>
             <dl className="card mt-5 grid grid-cols-1 gap-x-6 gap-y-4 p-5 sm:grid-cols-[auto_auto_minmax(0,1fr)]">
-              <div><dt className="text-xs uppercase tracking-wider text-faint">Size</dt><dd className="mt-1 font-display text-xl tabular-nums">{fmtBytes(d.bytes)}<span className="ml-2 font-sans text-xs text-faint">{nf(d.bytes)} bytes</span></dd></div>
-              <div><dt className="text-xs uppercase tracking-wider text-faint">{Array.isArray(d.json) ? "Items" : "Top-level keys"}</dt><dd className="mt-1 font-display text-xl tabular-nums">{topKeys != null ? nf(topKeys) : "—"}</dd></div>
+              <div><dt className="label">Size</dt><dd className="mt-1 font-display text-xl tabular-nums">{fmtBytes(d.bytes)}<span className="ml-2 font-sans text-xs text-faint">{nf(d.bytes)} bytes</span></dd></div>
+              <div><dt className="label">{Array.isArray(d.json) ? "Items" : "Top-level keys"}</dt><dd className="mt-1 font-display text-xl tabular-nums">{topKeys != null ? nf(topKeys) : "—"}</dd></div>
               <div className="min-w-0">
-                <dt className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint"><ShieldCheck className="size-3.5 text-lectures" />SHA-256 · computed in your browser</dt>
+                <dt className="label flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-lectures" />SHA-256 · computed in your browser</dt>
                 <dd className="mt-1 flex flex-wrap items-center gap-2">
                   {d.sha
                     ? <><code className="break-all font-mono text-xs text-ink sm:text-sm">{d.sha}</code><CopyButton text={d.sha} label="Copy SHA-256" className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 text-xs text-muted hover:text-accent">Copy</CopyButton></>

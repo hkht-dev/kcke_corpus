@@ -32,7 +32,7 @@ function Samples({ entry, kind }: { entry: SyncEntry; kind: (typeof KINDS)[numbe
   const shown = all ? list : list.slice(0, 6);
   return (
     <div className="mt-4">
-      <div className={cn("text-xs font-semibold uppercase tracking-wider", kind.text)}>{kind.label} — {total > list.length ? `sample of ${nf(list.length)} from ${nf(total)}` : nf(total)}</div>
+      <div className={cn("label", kind.text)}>{kind.label} — {total > list.length ? `sample of ${nf(list.length)} from ${nf(total)}` : nf(total)}</div>
       <ul className="mt-2 space-y-1">
         {shown.map((p) => {
           const rel = relPath(p); const page = kind.k === "removed" ? null : renderedRoute(rel);
@@ -92,7 +92,7 @@ export default function WhatsNew() {
                   <span aria-hidden className={cn("absolute -left-[9px] top-1.5 grid size-[18px] place-items-center rounded-full border-2 border-bg", i === 0 ? "bg-accent" : "bg-line")} />
                   <article className="card p-5 sm:p-6">
                     <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h2 className="font-display text-xl font-semibold">{fmtDate(day(e.syncedAt))}{i === 0 && <span className="ml-3 rounded-full bg-accent-soft px-2.5 py-0.5 align-middle font-sans text-xs font-medium text-accent">Latest</span>}</h2>
+                      <h2 className="h-card">{fmtDate(day(e.syncedAt))}{i === 0 && <span className="ml-3 rounded-full bg-accent-soft px-2.5 py-0.5 align-middle font-sans text-xs font-medium text-accent">Latest</span>}</h2>
                       <span className="text-xs tabular-nums text-faint">{time(e.syncedAt)}</span>
                     </header>
                     <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted">

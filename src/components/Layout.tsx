@@ -61,9 +61,9 @@ export function Layout() {
         <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-1.5 px-4 sm:gap-3 sm:px-6">
           <Brand compact />
           <MegaNav pathname={loc.pathname} className="ml-3 hidden lg:flex xl:ml-5" />
-          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <button type="button" onClick={search} aria-label="Search or jump to anything" aria-keyshortcuts="Meta+K Control+K"
-              className="group flex h-9 shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-[0.5625rem] text-sm text-muted shadow-e1 transition-colors hover:border-line-strong hover:text-ink sm:px-3 lg:px-[0.5625rem] xl:px-3 min-[87.5rem]:w-60">
+              className="group flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-surface px-[0.5625rem] text-sm text-muted shadow-e1 transition-colors hover:border-line-strong hover:text-ink sm:px-3 lg:h-9 lg:min-w-0 lg:px-[0.5625rem] xl:px-3 min-[87.5rem]:w-60">
               {/* five menu groups share this row: the search control is a wide pill from 1400px, a short one from xl, an icon between lg and xl */}
               <Search aria-hidden className="size-4 shrink-0 transition-colors group-hover:text-accent" />
               <span className="hidden xl:max-[87.5rem]:inline">Search</span>
@@ -71,10 +71,11 @@ export function Layout() {
               <kbd className="kbd hidden sm:inline-flex lg:hidden xl:inline-flex">⌘K</kbd>
             </button>
             <TimeLensChip />
-            <HeaderMe />
+            {/* the account widgets belong to features/me; below lg every header control is a 44 px target */}
+            <div className="contents max-lg:[&>a]:h-11 max-lg:[&>a]:min-w-11 max-lg:[&>a]:justify-center"><HeaderMe /></div>
             <DisplayMenu className="hidden sm:block" />
             <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}
-              className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink lg:hidden">
+              className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink lg:hidden">
               <Menu aria-hidden className="size-4" />
             </button>
           </div>

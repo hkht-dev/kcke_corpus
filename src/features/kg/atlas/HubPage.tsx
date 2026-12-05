@@ -49,8 +49,8 @@ export default function HubPage() {
   const held = (name: CatalogName, fallback: string) => { const n = m?.catalogued?.[name]; return n != null ? `${nf(n)} in the catalogue` : fallback; };
   const numbers: { label: string; value: number; to?: string; sub: string }[] = m ? [
     { label: "Concepts", value: m.counts.concepts, to: kgTo.atlas(), sub: `${nf(m.counts.conceptMentions)} mentions` },
-    { label: "Claims", value: m.counts.claims, sub: "statements traced to a source" },
-    { label: "Questions answered", value: m.counts.questions, to: kgTo.catalog("questions"), sub: held("questions", "what each passage answers") },
+    { label: "Claims", value: m.counts.claims, sub: "each traced to a source" },
+    { label: "Questions", value: m.counts.questions, to: kgTo.catalog("questions"), sub: held("questions", "what each passage answers") },
     { label: "Analogies", value: m.counts.analogies, to: kgTo.catalog("analogies"), sub: held("analogies", "pictures that explain") },
     { label: "Processes", value: m.counts.chains, to: kgTo.catalog("chains"), sub: held("chains", "how one thing leads to another") },
     { label: "Views answered", value: m.counts.refuted, to: kgTo.catalog("refuted"), sub: held("refuted", "positions answered") },

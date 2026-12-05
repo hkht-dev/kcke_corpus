@@ -58,15 +58,10 @@ export default function DomainPage() {
         {kinds.map(({ k, n }) => <Stat key={k} label={KIND[k].many} value={nf(n)} sub={`${Math.round((n / sum) * 100)}%`} tone={KIND[k].tone} />)}
       </div>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
-        <div className="card p-4 sm:p-5">
-          <h2 className="mb-3 text-sm font-semibold text-ink">Where it is discussed <span className="font-normal text-muted">· tagged passages by kind of source</span></h2>
-          <HBars unit="tagged passages" rows={kinds.map(({ k, n }) => ({ key: k, label: KIND[k as KgKind].many, value: n, color: KIND[k as KgKind].css }))} />
-        </div>
-        <div className="card p-4 sm:p-5">
-          <h2 className="mb-2 text-sm font-semibold text-ink">When it is discussed <span className="font-normal text-muted">· dated talks and letters, per year</span></h2>
-          <YearChart data={d.byYear ?? {}} unit="tagged passages" label={`Passages tagged ${labelOf(d.tag)} per year`} height={200} />
-        </div>
+      {/* the four tiles above already say where it is discussed; a four-bar chart of the same numbers would only repeat them (R11) */}
+      <div className="card mt-3 p-5">
+        <h2 className="h-card mb-2">When it is discussed <span className="font-sans text-sm font-normal text-muted">· dated talks and letters, per year</span></h2>
+        <YearChart data={d.byYear ?? {}} unit="tagged passages" label={`Passages tagged ${labelOf(d.tag)} per year`} height={200} />
       </div>
 
       {leading.length > 0 && (
@@ -100,7 +95,7 @@ export default function DomainPage() {
             </div>
           )}
           {others.length > 0 && (
-            <ul className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
               {others.map((s, i) => { const x = info(s); return (
                 <li key={`${s[1]}-${s[2]}-${i}`} className="min-w-0">
                   <Link to={x.href} className="group flex items-baseline gap-2.5 rounded-lg px-2 py-1.5 hover:bg-raised">

@@ -1,4 +1,4 @@
-import { memo, useDeferredValue, useMemo } from "react";
+import { useDeferredValue, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, MapPin, UserRound, Users } from "lucide-react";
 import { useLetters, usePeople, usePerson } from "@/lib/data";
@@ -7,12 +7,13 @@ import type { LetterStub } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
-import { KnowledgeBadge } from "@/components/Guarded";
 import { s4To, useIdle, useStage4Summary } from "@/lib/stage4";
 import CalendarHeatmap from "./CalendarHeatmap";
-import { NoLayerMark, layerOf, useLettersWithoutLayer, type LayerState } from "./layer";
-import { AzStrip, FacetPicker, SearchBox, VirtualGrid, type FacetOption } from "./parts";
-import { FIRST_YEAR, LAST_YEAR, MONTHS, azOf, byDate, dateParts, inLensLoose, isFullDate, matcher, nameKey, niceDate, plural, snippet, useFilters, useQueryParam, withDates, yearOf } from "./lib";
+import { layerOf, useLettersWithoutLayer } from "./layer";
+import { LetterCard } from "./LetterCard";
+import { KgNotice } from "@/features/kg/KgNotice";
+import { AzStrip, CHIP_ON, FacetPicker, SearchBox, Tally, VirtualGrid, type FacetOption } from "./parts";
+import { FIRST_YEAR, LAST_YEAR, azOf, byDate, inLensLoose, matcher, nameKey, niceDate, useFilters, useQueryParam, withDates, yearOf } from "./lib";
 
 type SortKey = "old" | "new" | "long" | "short" | "name";
 const SORTS: { value: SortKey; label: string }[] = [
@@ -110,8 +111,8 @@ export default function LettersExplorer() {
       <PageHeader
         eyebrow={`Correspondence · ${FIRST_YEAR}–${LAST_YEAR}`}
         title="Letters"
-        lede={<>{nf(all.length)} letters{recipients ? <> to {nf(recipients)} recipients</> : null}, written from {nf([...names.place.keys()].filter((k) => k !== NO_PLACE).length)} places — instructions, encouragement and management, one envelope at a time.</>}
-        actions={<Link to={to.people()} className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted hover:border-accent/60 hover:text-ink"><Users className="size-4" />People</Link>}
+        lede={<>{nf(all.length)} letters{recipients ? <> to {nf(recipients)} recipients</> : null}, written from {nf([...names.place.keys()].filter((k) => k !== NO_PLACE).length)} places: instructions, encouragement and management, one envelope at a time.</>}
+        actions={<Link to={to.people()} className="btn max-sm:h-11"><Users className="size-4" aria-hidden />People</Link>}
       />
 
       <LensBanner className="mb-4" />
@@ -123,7 +124,7 @@ export default function LettersExplorer() {
           <FacetPicker label="Year" icon={<CalendarDays className="size-4 text-letters" aria-hidden />} value={year} options={view.years} onChange={(v) => setParams({ year: v })} />
           <FacetPicker label="Place" icon={<MapPin className="size-4 text-letters" aria-hidden />} value={place} options={view.places} onChange={(v) => setParams({ place: v })} />
           <FacetPicker label="Recipient" icon={<UserRound className="size-4 text-letters" aria-hidden />} value={person} options={view.people} onChange={(v) => setParams({ to: v })} align="right" />
-          <label className="flex h-10 items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-2 text-sm text-muted">
+          <label className="flex h-10 items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-2 text-sm text-muted max-sm:h-11">
             <span className="text-faint">Sort</span>
             <select value={sort} onChange={(e) => setParams({ sort: e.target.value === "old" ? null : e.target.value })} className="h-full cursor-pointer rounded-full bg-transparent pr-1 font-medium text-ink focus:outline-none">
               {SORTS.map((s) => <option key={s.value} value={s.value} className="bg-surface text-ink">{s.label}</option>)}
@@ -131,8 +132,8 @@ export default function LettersExplorer() {
           </label>
           {/* the one stage 4 filter: the letters whose knowledge layer has not been extracted (the count follows the other filters) */}
           <button type="button" role="switch" aria-checked={onlyNone} disabled={!onlyNone && (!layer.none || view.noneC === 0)} onClick={() => setParams({ kl: onlyNone ? null : "none" })}
-            title={layer.failed ? "The stage 4 index could not be loaded" : "Show only the letters whose knowledge layer has not been extracted yet"}
-            className={cn("flex h-10 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors disabled:cursor-default disabled:opacity-60", onlyNone ? "border-accent/60 bg-accent-soft text-ink" : "border-line bg-surface text-muted enabled:hover:text-ink")}>
+            title={layer.failed ? "The extraction coverage could not be loaded" : "Show only the letters whose knowledge layer has not been extracted yet"}
+            className={cn("flex h-10 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors disabled:cursor-default disabled:opacity-60 max-sm:h-11", onlyNone ? CHIP_ON : "border-line bg-surface text-muted enabled:hover:text-ink")}>
             <span aria-hidden className="inline-block size-2.5 shrink-0 rounded-full border border-danger" />
             Without knowledge layer{layer.none ? <span className="tabular-nums"> ({nf(view.noneC)})</span> : null}
           </button>
@@ -142,30 +143,29 @@ export default function LettersExplorer() {
         </div>
       </div>
 
-      <div className="mb-3 mt-5 flex flex-wrap items-baseline justify-between gap-2 text-sm text-muted" aria-live="polite">
-        <div>
-          <span className="font-display text-lg font-semibold tabular-nums text-ink">{nf(view.list.length)}</span> {view.list.length === 1 ? "letter" : "letters"}
-          {(filtered || lens.active) && <> of {nf(all.length)}</>} · <span className="tabular-nums">{nf(view.words)}</span> words
+      <div className="mb-2 mt-5 flex flex-wrap items-baseline justify-between gap-2 text-sm">
+        <Tally n={view.list.length} noun="letter" of={filtered || lens.active ? all.length : null}>
+          <span className="tabular-nums"> · {nf(view.words)} words</span>
           {person && names.person.get(person) && <> · <Link to={to.person(person)} className="text-accent hover:underline">About {names.person.get(person)}</Link></>}
           {person && view.jointC > 0 && <span className="text-faint"> · {nf(view.jointC)} of them {view.jointC === 1 ? "is" : "are"} addressed to several people, with another name first</span>}
-        </div>
+        </Tally>
         {filtered && <button type="button" onClick={() => { setQ(""); setParams({ q: null, year: null, place: null, to: null, az: null, kl: null }); }} className="text-accent hover:underline">Clear all filters</button>}
       </div>
-      {/* stage 3 → stage 4: one line for the whole collection; its place is kept so the list does not move when the numbers arrive */}
-      <p className="-mt-1 mb-3 min-h-[1.25rem] text-xs text-muted">
+      {/* the knowledge layer of the whole collection in one line; its place is kept so the list does not move when the numbers arrive */}
+      <div className="mb-3 flex min-h-7 flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted">
         {s4c && s4c.stage3Files > 0 && (
           <>
-            <Link to={s4To.collection("letters")} className="hover:text-accent">
+            <Link to={s4To.collection("letters")} className="underline-offset-4 hover:text-accent hover:underline">
               {s4c.complete === s4c.stage3Files ? <>All {nf(s4c.stage3Files)} letters have a knowledge layer</> : <>{nf(s4c.complete)} of {nf(s4c.stage3Files)} letters have a knowledge layer</>}
             </Link>
-            <span className="text-faint"> · AI-extracted, pending review</span>
-            {s4c.none > 0 && <> · <span aria-hidden className="mx-0.5 inline-block size-2.5 rounded-full border border-danger align-[-1px]" /> marks the {nf(s4c.none)} whose layer has not been extracted yet</>}
+            <KgNotice compact className="!px-2.5 !py-1" />
+            {s4c.none > 0 && <span><span aria-hidden className="mr-1 inline-block size-2.5 rounded-full border border-danger align-[-1px]" />marks the {nf(s4c.none)} whose layer has not been extracted yet</span>}
           </>
         )}
-      </p>
+      </div>
 
       {onlyNone && !layer.none
-        ? (layer.failed ? <Empty>The stage 4 index could not be loaded, so the letters without a knowledge layer cannot be told apart.</Empty> : <Loading label="Checking the knowledge layer…" />)
+        ? (layer.failed ? <Empty>The extraction coverage could not be loaded, so the letters without a knowledge layer cannot be told apart.</Empty> : <Loading label="Checking the knowledge layer…" />)
         : view.list.length === 0
           ? <Empty>No letters match these filters{lens.active ? " within the time lens" : ""}.</Empty>
           : <VirtualGrid label="Letters" items={view.list} rowHeight={150} minCol={330} maxCols={3} render={(r) => <LetterCard key={r.l.id} l={r.l} layer={layerOf(r.l.id, layer)} />} />}
@@ -173,47 +173,4 @@ export default function LettersExplorer() {
   );
 }
 
-const AIRMAIL = "repeating-linear-gradient(135deg, var(--c-letters) 0 10px, transparent 10px 20px, var(--c-books) 20px 30px, transparent 30px 40px)";
-
-/** One letter as a small envelope: stamp-style date, addressee, opening words. The whole card opens the letter. */
-export const LetterCard = memo(function LetterCard({ l, hideRecipient, layer }: { l: LetterStub; hideRecipient?: boolean; layer?: LayerState }) {
-  const p = dateParts(l.d);
-  return (
-    <article role="listitem" className="group relative flex h-full min-w-0 overflow-hidden rounded-2xl border border-line bg-surface transition-[transform,box-shadow,border-color] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:border-letters/50 hover:shadow-lg hover:shadow-black/10">
-      <div className="flex min-w-0 flex-1 flex-col p-4 pb-5">
-        <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
-          {isFullDate(l.d)
-            ? <Link to={to.day(l.d)} className="relative z-10 shrink-0 font-medium tabular-nums hover:text-accent">{niceDate(l.d, true)}</Link>
-            : <span className="shrink-0 font-medium">{niceDate(l.d)}</span>}
-          {l.loc && <span aria-hidden className="text-faint">·</span>}
-          {l.loc && (l.place
-            ? <Link to={to.place(l.place)} className="relative z-10 truncate hover:text-accent">{l.loc}</Link>
-            : <span className="truncate">{l.loc}</span>)}
-        </div>
-        <h3 className="mt-1 truncate font-display text-lg font-semibold leading-snug text-ink">
-          <Link to={to.letter(l.id)} className="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-accent">
-            {hideRecipient ? niceDate(l.d) : <>To {l.to}</>}
-          </Link>
-        </h3>
-        <p className="mt-1 line-clamp-2 font-serif text-[15px] leading-snug text-muted">{snippet(l.sn)}</p>
-        <div className="mt-auto flex items-center gap-3 pt-2 text-xs text-faint">
-          <span className="tabular-nums">{nf(l.wc)} words</span>
-          {l.refs.length > 0 && <span className="tabular-nums">{plural(l.refs.length, "verse")} cited</span>}
-          {/* sparkle + number of key points when the letter has a knowledge layer (kg feature); asks only once the card rests in view.
-              The few letters without a stage 4 file carry the hollow mark instead, and are never asked for. */}
-          {layer === "none" ? <NoLayerMark id={l.id} /> : layer === "wait" ? null : <KnowledgeBadge kind="t" id={l.id} />}
-        </div>
-      </div>
-      <div aria-hidden className="m-3 ml-0 flex h-[4.25rem] w-14 shrink-0 flex-col items-center justify-center rounded-md border border-dashed border-letters/50 bg-letters/10 text-letters">
-        {p ? (
-          <>
-            {p.d !== null && <span className="font-display text-xl font-semibold leading-none tabular-nums">{p.d}</span>}
-            {p.m !== null && <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-widest">{MONTHS[p.m - 1]}</span>}
-            <span className={p.m === null ? "font-display text-base font-semibold tabular-nums" : "text-[10px] tabular-nums opacity-80"}>{p.y}</span>
-          </>
-        ) : <span className="text-center text-[10px] font-semibold uppercase leading-tight tracking-widest">No<br />date</span>}
-      </div>
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 opacity-50" style={{ background: AIRMAIL }} />
-    </article>
-  );
-});
+export { LetterCard };

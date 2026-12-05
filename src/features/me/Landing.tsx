@@ -15,7 +15,7 @@ import { googleSignIn, sendSignInLink, signInLinkError, signInWithGoogle } from 
 /** Headline figures of the corpus (index manifest of 5 Dec 2026). Fixed on purpose: see the note above. */
 export const LANDING_FIGURES: { value: string; label: string; dot: string }[] = [
   { value: "20,301", label: "Verses", dot: "bg-verses" },
-  { value: "3,854", label: "Talks & conversations", dot: "bg-lectures" },
+  { value: "3,854", label: "Talks", dot: "bg-lectures" },
   { value: "6,582", label: "Letters", dot: "bg-letters" },
   { value: "402", label: "Book chapters", dot: "bg-books" },
   { value: "19.3M", label: "Words", dot: "bg-convo" },

@@ -122,7 +122,7 @@ export default function HighlightsPage() {
 
   return (
     <Page>
-      <PageHeader crumbs={[{ label: "You", to: to.me() }, { label: "Highlights & notes" }]} eyebrow="Your reading" title="Highlights & notes"
+      <PageHeader crumbs={[{ label: "My Atlas", to: to.me() }, { label: "Highlights & notes" }]} eyebrow="Your reading" title="Highlights & notes"
         lede={items.length
           ? <>{nf(items.length)} {items.length === 1 ? "passage" : "passages"} marked on {nf(nPages)} {nPages === 1 ? "page" : "pages"}{nNotes ? <>, {nf(nNotes)} with a note</> : null}. Each one opens at its exact place.</>
           : "Select any passage while you read to highlight it, add a private note, copy it with its citation or turn it into a share card."} />
@@ -175,7 +175,7 @@ export default function HighlightsPage() {
               {shown.map((g) => (
                 <section key={g.path} aria-label={g.title} className="[contain-intrinsic-size:auto_320px] [content-visibility:auto]">
                   <header className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-2">
-                    <h2 className="min-w-0 font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl"><Link to={g.path} className="hover:text-accent">{g.title}</Link></h2>
+                    <h2 className="h-section min-w-0"><Link to={g.path} className="hover:text-accent">{g.title}</Link></h2>
                     <span className="truncate text-xs text-faint">{g.path}</span>
                     <span className="ml-auto text-xs tabular-nums text-muted">{nf(g.items.length)} {g.items.length === 1 ? "highlight" : "highlights"}</span>
                   </header>

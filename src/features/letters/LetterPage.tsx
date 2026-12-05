@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useId, useMemo, type CSSProperties, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, BookOpenText, CalendarDays, CornerUpLeft, FileJson, Info, MapPin, Mic, ScrollText } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, CornerUpLeft, FileJson, Info, MapPin, Mic, ScrollText } from "lucide-react";
 import { useStage4For } from "@/lib/stage4";
 import { useDays, useLectureMap, useLetter, useLetters } from "@/lib/data";
 import { catLabel, rawPath, to, verseLabel } from "@/lib/refs";
@@ -9,10 +9,11 @@ import type { LetterStub, RawLetter } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { Inline, VerseRef } from "@/components/RichText";
+import { AuthorityBadge } from "@/components/AuthorityBadge";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { isWidgetTarget } from "@/features/shell/dom";
-import { SectionTitle } from "./parts";
+import { CITED_VERSE, RAIL, RailCard } from "./parts";
 import { addressParts, byDate, dateParts, isFullDate, niceDate, parseLetter, plural, reflow, snippet, titleCase, withDates, yearOf, MONTHS } from "./lib";
 import { useRecipients, type Recipients } from "./recipients";
 
@@ -77,7 +78,6 @@ export default function LetterPage() {
   const recipient = meta.recipient_name ?? stub?.to ?? "an unnamed recipient";
   const year = yearOf(date);
   const auth = (raw?.authority_profile ?? {}) as Record<string, unknown>;
-  const authCode = typeof auth.authority_code === "string" ? auth.authority_code : null;
   const sensitivity = typeof auth.default_context_sensitivity === "string" ? auth.default_context_sensitivity : null;
   const replyTo = meta.is_reply_to ?? null;
   const replyStub = replyTo ? sorted.find((l) => l.id === replyTo) : undefined;
@@ -113,7 +113,7 @@ export default function LetterPage() {
         {replyTo && (replyStub
           ? <Pill icon={<CornerUpLeft className="size-3.5" />} to={to.letter(replyStub.id)}>In reply to an earlier letter</Pill>
           : <Pill icon={<CornerUpLeft className="size-3.5" />} title="The letter being answered is not part of the corpus">Written in reply</Pill>)}
-        {authCode && <Pill title="Authority code of this source in the corpus" className="border-letters/40 bg-letters/10 font-mono text-[12px] text-ink">{authCode}</Pill>}
+        <AuthorityBadge profile={raw?.authority_profile as Record<string, unknown> | undefined} className="!py-1 !text-sm" />
         <Link to={to.source(rawPath.letter(id))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-faint hover:text-accent"><FileJson className="size-3.5" />View source JSON</Link>
       </div>
 
@@ -130,7 +130,7 @@ export default function LetterPage() {
           )}
 
           <motion.article initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: "easeOut" }} key={id}
-            aria-label={title} className="relative mx-auto w-full max-w-[46rem] overflow-hidden rounded-md border border-line px-6 pb-12 pt-10 shadow-2xl shadow-black/20 sm:px-14 sm:pb-16 sm:pt-14" style={PAPER}>
+            aria-label={title} className="relative mx-auto w-full max-w-[46rem] overflow-hidden rounded-md border border-line px-6 pb-12 pt-10 shadow-e3 sm:px-14 sm:pb-16 sm:pt-14" style={PAPER}>
             {/* the two folds of a letter that has lived in an envelope */}
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/3 h-px bg-gradient-to-r from-transparent via-line/70 to-transparent" />
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-2/3 h-px bg-gradient-to-r from-transparent via-line/70 to-transparent" />
@@ -149,7 +149,7 @@ export default function LetterPage() {
             {raw && parsed && (
               <div className="relative text-ink">
                 {(parsed.address.length > 0 || meta.recipient_address) && (
-                  <address className="mb-8 max-w-[75%] font-sans text-[13px] not-italic leading-relaxed text-muted">
+                  <address className="mb-8 max-w-[75%] font-sans text-sm not-italic leading-relaxed text-muted">
                     {parsed.address.length > 0
                       ? parsed.address.map((l, i) => <div key={i}>{l}</div>)
                       : <><div className="font-medium text-ink/80">{recipient}</div><div>{meta.recipient_address!.replace(/,(?=\S)/g, ", ")}</div></>}
@@ -165,7 +165,7 @@ export default function LetterPage() {
                       {parsed.signature.map((s, i) => (
                         <p key={i} className={cn(i === parsed.signature.length - 1 ? "mt-4 text-[1.4rem] italic leading-tight tracking-tight text-ink sm:text-[1.65rem]" : "mt-3 text-sm text-muted")}>{s}</p>
                       ))}
-                      {parsed.typist && <p className="mt-2 font-sans text-[11px] uppercase tracking-[0.16em] text-faint" title="Typist's reference">{parsed.typist}</p>}
+                      {parsed.typist && <p className="mt-2 font-sans text-xs uppercase tracking-[0.12em] text-faint" title="Typist's reference">{parsed.typist}</p>}
                     </div>
                   </div>
                 )}
@@ -173,7 +173,7 @@ export default function LetterPage() {
 
                 {parsed.postscript && (
                   <section aria-label="Postscript" className="mt-10 border-t border-dashed border-line pt-6">
-                    <div className="mb-2 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-faint">Postscript</div>
+                    <div className="label mb-2">Postscript</div>
                     <LetterBody text={parsed.postscript} lead={parsed.psLabel} />
                   </section>
                 )}
@@ -191,23 +191,17 @@ export default function LetterPage() {
           {pos >= 0 && <p className="mx-auto mt-3 max-w-[46rem] text-center text-xs text-faint">Letter <span className="tabular-nums">{nf(pos + 1)}</span> of <span className="tabular-nums">{nf(sorted.length)}</span> in date order<span className="hidden lg:inline"> · use ← → to turn the page</span></p>}
         </div>
 
-        <aside className="space-y-8 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-1 scrollbar-thin" aria-label="Connections">
+        <aside className={RAIL} aria-label="Connections">
           {stub && stub.refs.length > 0 && (
-            <section>
-              <SectionTitle aside={<span className="tabular-nums">{stub.refs.length}</span>}>Verses cited</SectionTitle>
+            <RailCard title="Verses cited" aside={<span className="tabular-nums">{stub.refs.length}</span>}>
               <div className="flex flex-wrap gap-1.5">
-                {stub.refs.map((v) => (
-                  <VerseRef key={v} id={v} className="inline-flex items-center gap-1.5 rounded-full border border-verses/40 bg-verses/10 px-2.5 py-1 font-sans text-xs font-medium text-ink no-underline hover:border-verses">
-                    <BookOpenText className="size-3 text-verses" aria-hidden />{verseLabel(v)}
-                  </VerseRef>
-                ))}
+                {stub.refs.map((v) => <VerseRef key={v} id={v} className={CITED_VERSE}>{verseLabel(v)}</VerseRef>)}
               </div>
-            </section>
+            </RailCard>
           )}
 
           {stub && recipients.list.length > 1 && (
-            <section>
-              <SectionTitle aside={<span className="tabular-nums">{recipients.list.length}</span>}>Recipients</SectionTitle>
+            <RailCard title="Recipients" aside={<span className="tabular-nums">{recipients.list.length}</span>}>
               <ul className="space-y-1.5">
                 {recipients.list.map((r) => (
                   <li key={r.slug} className="flex items-baseline justify-between gap-3 text-sm">
@@ -217,12 +211,11 @@ export default function LetterPage() {
                 ))}
               </ul>
               <p className="mt-2 text-xs leading-relaxed text-faint">One letter, addressed to {recipients.list.length} people. It is listed on each of their pages; the letter index files it under the first name.</p>
-            </section>
+            </RailCard>
           )}
 
           {stub && thread.length > 1 && (
-            <section>
-              <SectionTitle aside={<><span className="tabular-nums">{tpos + 1}</span> of <span className="tabular-nums">{nf(thread.length)}</span></>}>More to {firstName}</SectionTitle>
+            <RailCard title={<>More to {firstName}</>} aside={<><span className="tabular-nums">{tpos + 1}</span> of <span className="tabular-nums">{nf(thread.length)}</span></>}>
               <ol className="relative ml-1.5 border-l border-line">
                 {thread.slice(Math.max(0, tpos - 2), tpos + 3).map((l) => {
                   const here = l.id === id;
@@ -234,26 +227,24 @@ export default function LetterPage() {
                         : (
                           <Link to={to.letter(l.id)} className="group block">
                             <div className="text-sm text-muted group-hover:text-accent">{niceDate(l.d, true)}{l.loc ? <span className="text-faint"> · {l.loc}</span> : null}</div>
-                            <div className="line-clamp-1 font-serif text-[13px] text-faint">{snippet(l.sn)}</div>
+                            <div className="line-clamp-1 font-serif text-sm text-faint">{snippet(l.sn)}</div>
                           </Link>
                         )}
                     </li>
                   );
                 })}
               </ol>
-              <Link to={to.person(stub.toSlug)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">All {nf(thread.length)} letters to {firstName}<ArrowRight className="size-3.5" /></Link>
-            </section>
+              <Link to={to.person(stub.toSlug)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">All {nf(thread.length)} letters to {firstName}<ArrowRight className="size-3.5" aria-hidden /></Link>
+            </RailCard>
           )}
           {stub && thread.length === 1 && (
-            <section>
-              <SectionTitle>Recipient</SectionTitle>
+            <RailCard title="Recipient">
               <p className="text-sm text-muted">The only letter to <Link to={to.person(stub.toSlug)} className="text-accent hover:underline">{firstName}</Link> in the corpus.</p>
-            </section>
+            </RailCard>
           )}
 
           {isFullDate(date) && (
-            <section>
-              <SectionTitle>Same day</SectionTitle>
+            <RailCard title="Same day" aside={days.data ? <span className="tabular-nums">{sameDayTalks.length + sameDayLetters.length}</span> : undefined}>
               {days.isLoading ? <p className="text-sm text-faint">Looking through the day…</p> : (
                 <ul className="space-y-2">
                   {sameDayTalks.map((lid) => {
@@ -262,7 +253,7 @@ export default function LetterPage() {
                       <li key={lid}>
                         <Link to={to.lecture(lid)} className="group flex items-start gap-2 text-sm">
                           <Mic className="mt-0.5 size-3.5 shrink-0 text-lectures" aria-hidden />
-                          <span className="min-w-0"><span className="line-clamp-2 text-muted group-hover:text-accent">{lec?.t || lid}</span>{lec && <span className="block text-xs text-faint">{catLabel(lec.cat)}{lec.loc ? ` · ${lec.loc}` : ""}</span>}</span>
+                          <span className="min-w-0"><span className="line-clamp-2 font-medium text-ink group-hover:text-accent">{lec?.t || lid}</span>{lec && <span className="block text-xs text-muted">{catLabel(lec.cat)}{lec.loc ? ` · ${lec.loc}` : ""}</span>}</span>
                         </Link>
                       </li>
                     );
@@ -273,7 +264,7 @@ export default function LetterPage() {
                       <li key={lid}>
                         <Link to={to.letter(lid)} className="group flex items-start gap-2 text-sm">
                           <ScrollText className="mt-0.5 size-3.5 shrink-0 text-letters" aria-hidden />
-                          <span className="min-w-0"><span className="line-clamp-1 text-muted group-hover:text-accent">{l ? `To ${l.to}` : lid}</span>{l && <span className="block text-xs tabular-nums text-faint">{nf(l.wc)} words</span>}</span>
+                          <span className="min-w-0"><span className="line-clamp-1 font-medium text-ink group-hover:text-accent">{l ? `Letter to ${l.to}` : lid}</span>{l && <span className="block text-xs tabular-nums text-muted">{nf(l.wc)} words</span>}</span>
                         </Link>
                       </li>
                     );
@@ -281,18 +272,15 @@ export default function LetterPage() {
                   {sameDayTalks.length + sameDayLetters.length === 0 && <li className="text-sm text-faint">Nothing else is recorded for this day.</li>}
                 </ul>
               )}
-              <Link to={to.day(date)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">Open {niceDate(date, true)}<ArrowRight className="size-3.5" /></Link>
-            </section>
+              <Link to={to.day(date)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">Open {niceDate(date, true)}<ArrowRight className="size-3.5" aria-hidden /></Link>
+            </RailCard>
           )}
 
           {(prev || next) && (
-            <section>
-              <SectionTitle>Previous / next letter</SectionTitle>
-              <div className="space-y-2">
-                <Neighbour dir="prev" l={prev} compact />
-                <Neighbour dir="next" l={next} compact />
-              </div>
-            </section>
+            <RailCard title="Earlier / later letter">
+              <Neighbour dir="prev" l={prev} compact />
+              <Neighbour dir="next" l={next} compact />
+            </RailCard>
           )}
           {/* stage 3 → stage 4 status of this file (pipeline feature); renders nothing until that feature exists */}
           <Stage4Card kind="t" id={id} />
@@ -321,21 +309,31 @@ function Addressee({ text, slug, recipients }: { text: string; slug?: string; re
 }
 
 function Pill({ children, icon, to: href, title, className }: { children: ReactNode; icon?: ReactNode; to?: string; title?: string; className?: string }) {
-  const cls = cn("inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-[13px] text-muted", href && "transition-colors hover:border-accent/60 hover:text-accent", className);
-  const inner = <>{icon && <span className="text-faint" aria-hidden>{icon}</span>}{children}</>;
+  const cls = cn("chip !py-1 !text-sm", href && "hover:!border-accent hover:!text-accent", className);
+  const inner = <>{icon && <span aria-hidden>{icon}</span>}{children}</>;
   return href ? <Link to={href} title={title} className={cls}>{inner}</Link> : <span title={title} className={cls}>{inner}</span>;
 }
 
 function Neighbour({ dir, l, compact }: { dir: "prev" | "next"; l?: LetterStub; compact?: boolean }) {
   if (!l) return compact ? null : <div aria-hidden className="hidden sm:block" />;
   const isPrev = dir === "prev";
+  if (compact) {
+    // inside the rail: a plain row, like the talk page's "Earlier / later talk"
+    return (
+      <Link to={to.letter(l.id)} className="group -mx-2 block rounded-xl px-2 py-1.5 hover:bg-raised">
+        <span className="label block">{isPrev ? "Earlier" : "Later"}</span>
+        <span className="block truncate text-sm font-medium text-ink group-hover:text-accent">To {l.to}</span>
+        <span className="block truncate text-xs text-muted">{niceDate(l.d, true)}{l.loc ? ` · ${l.loc}` : ""}</span>
+      </Link>
+    );
+  }
   return (
-    <Link to={to.letter(l.id)} rel={dir} className={cn("group flex items-center gap-3 rounded-2xl border border-line bg-surface transition-colors hover:border-accent/60", compact ? "px-3 py-2" : "px-4 py-3", !isPrev && !compact && "sm:flex-row-reverse sm:text-right")}>
-      {isPrev ? <ArrowLeft className="size-4 shrink-0 text-faint group-hover:text-accent" aria-hidden /> : <ArrowRight className="size-4 shrink-0 text-faint group-hover:text-accent" aria-hidden />}
-      <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">{isPrev ? "Earlier" : "Later"} · {niceDate(l.d, true)}</span>
-        <span className="block truncate font-display text-[15px] text-ink group-hover:text-accent">To {l.to}</span>
+    <Link to={to.letter(l.id)} rel={dir} className={cn("card group block p-4 transition-colors hover:border-accent", !isPrev && "sm:text-right")}>
+      <span className={cn("label flex items-center gap-1.5", !isPrev && "sm:justify-end")}>
+        {isPrev && <ArrowLeft className="size-3.5" aria-hidden />}{isPrev ? "Earlier letter" : "Later letter"}{!isPrev && <ArrowRight className="size-3.5" aria-hidden />}
       </span>
+      <span className="h-card mt-1 block truncate group-hover:text-accent">To {l.to}</span>
+      <span className="mt-0.5 block text-xs text-muted">{niceDate(l.d, true)}{l.loc ? ` · ${l.loc}` : ""}</span>
     </Link>
   );
 }

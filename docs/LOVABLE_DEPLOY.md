@@ -116,6 +116,7 @@ Safety rules built into the script:
 ## 4. Changing things later
 
 - **Normal flow:** edit in `kcke_corpus` → `lovable/apply_overlay.sh ../v-atlas` → build → commit → push.
+- **That flow as one tested command, with the tests of the lock:** `npm run release` — see `docs/RELEASING.md`.
 - **Edited in Lovable instead?** Port the change back here (same relative path under `src/`), otherwise the next sync
   overwrites it. `src/index.css` in the Lovable repo differs from ours by one line (the Tailwind import).
 - **Lovable changed its template files / package.json?** `git pull --ff-only` in the clone first, then run the script;

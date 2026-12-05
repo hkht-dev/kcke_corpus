@@ -40,7 +40,7 @@ export default function Library() {
 
       {recent.length > 0 && (
         <div className="mb-8 flex flex-wrap items-center gap-2">
-          <span className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint"><History className="size-3.5" />Continue reading</span>
+          <span className="label flex items-center gap-1.5"><History className="size-3.5" />Continue reading</span>
           {recent.map(([key, p]) => (
             <Link key={key} to={`${to.chapter(key)}#v-${p.id}`} className="chip max-w-full py-1 hover:border-accent/60 hover:text-ink">
               <span className="shrink-0 font-medium tabular-nums text-accent">{verseLabel(p.id)}</span>
@@ -65,13 +65,13 @@ export default function Library() {
                     <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"><ArrowRight className="size-4" /></span>
                   </div>
                   <div className="relative mt-auto pt-6">
-                    <div className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{b.book}</div>
+                    <div className="eyebrow">{b.book}</div>
                     <h2 className="mt-1.5 font-display text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">{b.title || BOOK_TITLES[b.book]}</h2>
                     <p className="mt-2 max-w-md font-serif text-[0.98rem] leading-relaxed text-muted">{art?.blurb}</p>
                     <dl className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-2 border-t border-line pt-4">
-                      {b.verses > 0 && <div><dd className="font-display text-2xl font-semibold tabular-nums text-ink">{nf(b.verses)}</dd><dt className="text-[11px] uppercase tracking-wider text-faint">verses</dt></div>}
-                      {b.divisions > 1 && <div><dd className="font-display text-2xl font-semibold tabular-nums text-ink">{nf(b.divisions)}</dd><dt className="text-[11px] uppercase tracking-wider text-faint">{art?.unit ?? "chapters"}</dt></div>}
-                      {b.words > 0 && <div><dd className="font-display text-2xl font-semibold tabular-nums text-ink">{compact(b.words)}</dd><dt className="text-[11px] uppercase tracking-wider text-faint">words</dt></div>}
+                      {b.verses > 0 && <div><dd className="font-display text-2xl font-semibold tabular-nums text-ink">{nf(b.verses)}</dd><dt className="label">verses</dt></div>}
+                      {b.divisions > 1 && <div><dd className="font-display text-2xl font-semibold tabular-nums text-ink">{nf(b.divisions)}</dd><dt className="label">{art?.unit ?? "chapters"}</dt></div>}
+                      {b.words > 0 && <div><dd className="font-display text-2xl font-semibold tabular-nums text-ink">{compact(b.words)}</dd><dt className="label">words</dt></div>}
                     </dl>
                   </div>
                 </Link>

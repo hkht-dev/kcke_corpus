@@ -75,7 +75,7 @@ function AppFilter({ ex, app, apps }: { ex: Explorer; app: string; apps: [string
       {apps.slice(0, 9).map((a) => <Facet key={a[0]} active={app === a[0]} onClick={() => pick(app === a[0] ? null : a[0])} count={a[2]}>{pretty(a[1])}</Facet>)}
       {apps.length > 9 && (
         <select aria-label="More areas of application" value={apps.slice(9).some((a) => a[0] === app) ? app : ""} onChange={(e) => pick(e.target.value || null)}
-          className="h-7 max-w-[11rem] shrink-0 rounded-full border border-line bg-surface px-2 text-xs text-ink outline-none focus-visible:border-accent">
+          className="h-11 max-w-[11rem] shrink-0 rounded-full border border-line bg-surface px-2 text-xs text-ink outline-none focus-visible:border-accent sm:h-7">
           <option value="">More areas…</option>
           {apps.slice(9, 300).map((a) => <option key={a[0]} value={a[0]}>{pretty(a[1])} ({nf(a[2])})</option>)}
         </select>

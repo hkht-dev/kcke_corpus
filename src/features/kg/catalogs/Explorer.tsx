@@ -74,7 +74,7 @@ function DomainRail({ ex }: { ex: Explorer }) {
   const qs = keep.toString() ? `?${keep}` : "";
   const LIMIT = 10;
   const shown = open ? shards : shards.filter((s, i) => i < LIMIT || s.key === ex.shard);
-  const chip = (active: boolean) => cn("chip shrink-0 !py-1 transition-colors", active ? "!border-accent !bg-accent-soft !text-ink" : "hover:border-faint hover:text-ink");
+  const chip = (active: boolean) => cn("chip shrink-0 !py-1 transition-colors max-sm:min-h-11 max-sm:!px-3.5", active ? "!border-accent/50 !bg-accent-soft !text-accent" : "hover:border-faint hover:text-ink");
   return (
     <nav aria-label="Domains" className="mb-4">
       <div className={cn("flex gap-1.5 pb-1", open ? "flex-wrap" : "overflow-x-auto scrollbar-thin sm:flex-wrap sm:overflow-visible")}>
@@ -85,7 +85,7 @@ function DomainRail({ ex }: { ex: Explorer }) {
           </Link>
         ))}
         {shards.length > shown.length || open ? (
-          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="chip shrink-0 !border-dashed !py-1 hover:text-ink">
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="chip shrink-0 !border-dashed !py-1 hover:text-ink max-sm:min-h-11 max-sm:!px-3.5">
             {open ? "Show fewer" : `+${shards.length - shown.length} more`}
           </button>
         ) : null}
@@ -114,7 +114,7 @@ function YearBars({ years, y1, y2, onPick }: { years: Map<number, number>; y1: n
   );
 }
 
-const selectCls = "h-8 rounded-full border border-line bg-surface px-2.5 text-xs text-ink outline-none focus-visible:border-accent";
+const selectCls = "h-11 rounded-full border border-line bg-surface px-2.5 text-xs text-ink outline-none focus-visible:border-accent sm:h-8";   // 44 px on a phone (R12)
 /** A row of filter chips: wraps on wide screens; on a phone it stays one line that scrolls sideways, out to the screen
     edges, so the list below starts on the first screen. Children must not shrink. */
 export const ROW = "-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 scrollbar-thin sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0";
@@ -133,7 +133,7 @@ function Toolbar({ ex, slot, search = true, placeholder }: { ex: Explorer; slot?
             <span className="sr-only">Filter the loaded {ex.meta.many}</span>
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
             <input type="search" value={ex.text} onChange={(e) => ex.setText(e.target.value)} placeholder={placeholder ?? `Filter ${ex.meta.many}… (diacritics optional)`}
-              className="h-10 w-full rounded-full border border-line bg-surface pl-9 pr-9 text-sm text-ink outline-none placeholder:text-faint focus:border-accent [&::-webkit-search-cancel-button]:hidden" />
+              className="h-11 w-full rounded-full border border-line bg-surface pl-9 pr-9 text-sm text-ink outline-none placeholder:text-faint focus:border-accent sm:h-10 [&::-webkit-search-cancel-button]:hidden" />
             {ex.text && <button type="button" aria-label="Clear the text filter" onClick={() => ex.setText("")} className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-4" /></button>}
           </label>
         )}

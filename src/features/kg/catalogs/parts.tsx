@@ -151,7 +151,7 @@ export const Eyebrow = ({ children, className }: { children: ReactNode; classNam
 export function Facet({ active, onClick, children, count, dot, title }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; title?: string }) {
   return (
     <button type="button" aria-pressed={active} onClick={onClick} title={title}
-      className={cn("chip shrink-0 !py-1 transition-colors", active ? "!border-accent !bg-accent-soft !text-ink" : "hover:border-faint hover:text-ink", count === 0 && !active && "opacity-50")}>
+      className={cn("chip shrink-0 !py-1 transition-colors max-sm:min-h-11 max-sm:!px-3.5", active ? "!border-accent/50 !bg-accent-soft !text-accent" : "hover:border-faint hover:text-ink", count === 0 && !active && "opacity-50")}>
       {dot && <span className="size-2 rounded-full" style={{ background: dot }} aria-hidden />}
       {children}
       {count != null && <span className="tabular-nums text-faint">{nf(count)}</span>}

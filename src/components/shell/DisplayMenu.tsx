@@ -89,7 +89,7 @@ export function DisplayMenu({ className }: { className?: string }) {
   return (
     <div ref={root} className={cn("relative", className)} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
       <button ref={btn} type="button" aria-label={`Display settings — theme: ${theme}`} title="Theme and reading size" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}
-        className={cn("grid size-9 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink", open && "border-line-strong text-ink")}>
+        className={cn("grid size-11 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink lg:size-9", open && "border-line-strong text-ink")}>
         <Icon aria-hidden className="size-4" />
       </button>
       <AnimatePresence>

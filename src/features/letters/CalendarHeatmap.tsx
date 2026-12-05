@@ -13,7 +13,7 @@ const DAY = 86_400_000;
 const MONTH_START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]; // day-of-year of each month's first day
 const YEARS = d3.range(FIRST_YEAR, LAST_YEAR + 1);
 /** Sequential, one hue (the letters colour): more letters = further from the surface, in every theme. */
-const STEPS = [36, 50, 65, 82, 100];
+const STEPS = [40, 54, 68, 84, 100];
 const THRESHOLDS: Record<Mode, number[]> = { week: [4, 8, 15, 25], day: [2, 3, 5, 8] };
 const classLabels = (t: number[]) => [t[0] - 1 === 1 ? "1" : `1–${t[0] - 1}`, ...t.slice(0, -1).map((a, i) => (t[i + 1] - 1 === a ? `${a}` : `${a}–${t[i + 1] - 1}`)), `${t[t.length - 1]}+`];
 
@@ -50,12 +50,12 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
 
   const cols = mode === "week" ? 53 : 366;
   const compact = width < 560;
-  const labelW = compact ? 34 : 44;
-  const totalW = compact ? 30 : 44;
+  const labelW = compact ? 36 : 44;
+  const totalW = compact ? 32 : 44;
   const svgW = Math.max(width, mode === "day" ? labelW + totalW + cols * 2 : 300);
   const step = (svgW - labelW - totalW) / cols;
   const gap = mode === "week" ? Math.min(2, step * 0.14) : 0;
-  const rowH = compact ? 11 : 15;
+  const rowH = compact ? 12 : 15;
   const rowStep = rowH + (compact ? 2 : 3);
   const top = 20;
   const height = top + YEARS.length * rowStep + 2;
@@ -82,9 +82,9 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
     <section aria-label="Calendar of letters" className="card overflow-hidden p-4 sm:p-6">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">Thirty-one years, letter by letter</h2>
+          <h2 className="h-card">Thirty-one years, letter by letter</h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
-            Each row is a year, each cell a {mode} — the stronger the colour, the more letters were written.
+            Each row is a year, each cell a {mode}: the stronger the colour, the more letters were written.
             {peak && <> The fullest year is <button type="button" onClick={() => onYear(String(peak[0]))} className="font-medium text-ink underline decoration-accent/50 decoration-dotted underline-offset-4 hover:text-accent">{peak[0]}</button> with {nf(peak[1])}.</>}
             {" "}Select a cell to open that day; select a year to filter.
           </p>
@@ -102,7 +102,7 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
               onClick={(e) => { const c = cellAt(e); const bin = c && model.rows.get(c.y)?.get(c.b); if (bin) navigate(to.day(busiest(bin).date)); }}>
               {/* month axis */}
               {MONTH_START.map((doy, i) => (
-                <text key={i} x={labelW + (mode === "week" ? doy / 7 : doy) * step} y={12} fontSize={10} style={{ fill: "var(--faint)" }}>
+                <text key={i} x={labelW + (mode === "week" ? doy / 7 : doy) * step} y={12} fontSize={11} style={{ fill: "var(--faint)" }}>
                   {step * (mode === "week" ? 4.3 : 30) > 26 ? MONTHS[i] : MONTHS[i][0]}
                 </text>
               ))}
@@ -114,7 +114,7 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
                       onClick={(e) => { e.stopPropagation(); onYear(on ? null : String(y)); }} onKeyDown={(e) => yearKey(e, y)}
                       className="cursor-pointer outline-none [&:focus-visible>rect]:stroke-[var(--accent)] [&:hover>text]:fill-[var(--accent)]">
                       <rect x={0} y={yy - 1} width={labelW - 4} height={rowH + 2} rx={4} fill="transparent" stroke="transparent" strokeWidth={1.5} />
-                      <text x={labelW - 8} y={yy + rowH / 2} textAnchor="end" dominantBaseline="central" fontSize={compact ? 9.5 : 11} fontWeight={on ? 700 : 500}
+                      <text x={labelW - 8} y={yy + rowH / 2} textAnchor="end" dominantBaseline="central" fontSize={11} fontWeight={on ? 700 : 500}
                         style={{ fill: on ? "var(--accent)" : "var(--muted)", fontVariantNumeric: "tabular-nums" }}>{y}</text>
                     </g>
                     <rect x={labelW} y={yy} width={svgW - labelW - totalW} height={rowH} rx={3} style={{ fill: "color-mix(in oklab, var(--line) 42%, transparent)" }} />
@@ -122,7 +122,7 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
                       <rect key={b} data-y={y} data-b={b} x={labelW + b * step + gap / 2} y={yy} width={Math.max(1, step - gap)} height={rowH} rx={mode === "week" ? 2 : 0}
                         className="cursor-pointer" style={{ fill: color(bin.n) }} />
                     ))}
-                    <text x={svgW - 2} y={yy + rowH / 2} textAnchor="end" dominantBaseline="central" fontSize={compact ? 9 : 10.5} style={{ fill: "var(--faint)", fontVariantNumeric: "tabular-nums" }}>
+                    <text x={svgW - 2} y={yy + rowH / 2} textAnchor="end" dominantBaseline="central" fontSize={11} style={{ fill: "var(--faint)", fontVariantNumeric: "tabular-nums" }}>
                       {model.totals.get(y) ? nf(model.totals.get(y)) : ""}
                     </text>
                   </g>
@@ -168,7 +168,7 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1" aria-label={`Colour scale: letters per ${mode}`}>
-          <span className="text-faint">Letters per {mode}</span>
+          <span className="label">Letters per {mode}</span>
           {labels.map((lab, i) => (
             <span key={lab} className="flex items-center gap-1.5">
               <span className="inline-block size-3 rounded-[3px]" style={{ background: tint("var(--c-letters)", STEPS[i]) }} />

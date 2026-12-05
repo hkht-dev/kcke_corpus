@@ -10,8 +10,10 @@ export const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
 export const shardOf = (s: string): string => { const c = fold(s.trim())[0]; return c && c >= "a" && c <= "z" ? c : "_"; };
 /** Search key: diacritics folded, punctuation and spaces removed — so "dharmaksetre" finds "dharma-kṣetre". */
 export const squash = (s: string) => fold(s).replace(/[^a-z0-9]+/g, "");
-export const BOOK_TEXT: Record<string, string> = { BG: "text-verses", SB: "text-lectures", CC: "text-letters", ISO: "text-books", NOI: "text-convo" };
-export const BOOK_BG: Record<string, string> = { BG: "bg-verses", SB: "bg-lectures", CC: "bg-letters", ISO: "bg-books", NOI: "bg-convo" };
+/* Every book of scripture is of the one collection "verses" and takes its colour. (The other collection colours mean
+   talks, letters, prose books and songs — and nothing else — so the books are told apart by their names, not by hue.) */
+export const BOOK_TEXT: Record<string, string> = { BG: "text-verses", SB: "text-verses", CC: "text-verses", ISO: "text-verses", NOI: "text-verses" };
+export const BOOK_BG: Record<string, string> = { BG: "bg-verses", SB: "bg-verses", CC: "bg-verses", ISO: "bg-verses", NOI: "bg-verses" };
 
 /** A–Z tab strip (plus "#" for everything that does not start with a Latin letter). Scrolls sideways on phones. */
 export function LetterTabs({ value, onChange, counts, label }: { value: string; onChange: (l: string) => void; counts?: Record<string, number>; label: string }) {

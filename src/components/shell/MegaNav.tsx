@@ -67,7 +67,7 @@ export function MegaNav({ pathname, className }: { pathname: string; className?:
                   isOpen ? "bg-[var(--hover)] text-ink" : here ? "text-ink" : "text-muted hover:text-ink")}>
                 {/* between lg and xl the header is tight: short label, no chevron */}
                 {g.short === g.label ? g.label : <><span className="xl:hidden">{g.short}</span><span className="hidden xl:inline">{g.label}</span></>}
-                {g.note && <span aria-hidden className="ml-0.5 rounded-[5px] border border-line-strong px-1 text-[0.5625rem] font-semibold leading-[0.9375rem] tracking-[0.06em] text-muted">{g.note.tag}</span>}
+                {g.note && <span aria-hidden className="ml-0.5 rounded-[5px] border border-line-strong px-1 text-[0.625rem] font-semibold leading-[0.9375rem] tracking-[0.06em] text-muted">{g.note.tag}</span>}
                 {g.note && <span className="sr-only"> ({noteText(g.note)})</span>}
                 <ChevronDown aria-hidden className={cn("hidden size-3.5 opacity-60 transition-transform duration-200 xl:block", isOpen && "rotate-180")} />
                 {here && <motion.span layoutId="nav-here" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 38 }}

@@ -245,16 +245,16 @@ export default function QuoteCard({ quote, title, url, onClose }: { quote: strin
         <div className="flex w-full shrink-0 flex-col gap-3.5 overflow-y-auto border-t border-line p-5 md:w-72 md:border-l md:border-t-0">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl font-semibold text-ink">Share card</h2>
+              <h2 className="h-card">Share card</h2>
               <p className="mt-0.5 text-sm text-muted">Your passage as a 2× PNG, in the theme you are reading in.</p>
             </div>
             <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close share card" className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"><X className="size-4" /></button>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 md:flex-col md:items-start">
-            <div className="grid gap-1.5"><span className="text-xs uppercase tracking-wider text-faint">Style</span>
+            <div className="grid gap-1.5"><span className="label">Style</span>
               <Pills label="Card style" value={style} onChange={setStyle} options={(Object.keys(STYLES) as Style[]).map((s) => ({ value: s, label: STYLES[s] }))} />
             </div>
-            <div className="grid gap-1.5"><span className="text-xs uppercase tracking-wider text-faint">Shape</span>
+            <div className="grid gap-1.5"><span className="label">Shape</span>
               <Pills label="Card shape" value={shape} onChange={setShape} options={(Object.keys(SHAPES) as Shape[]).map((s) => ({ value: s, label: SHAPES[s].label }))} />
             </div>
           </div>

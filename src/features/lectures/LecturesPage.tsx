@@ -9,15 +9,18 @@ import { useTimeLens } from "@/lib/store";
 import { s4To, useIdle, useStage4Summary } from "@/lib/stage4";
 import { LensBanner } from "@/features/shell/TimeLens";
 import type { LectureStub } from "@/lib/types";
-import { Empty, ErrorState, Loading, Page, PageHeader, compact, nf } from "@/components/ui";
+import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { KgNotice } from "@/features/kg/KgNotice";
+import { CHIP_ON, FacetRow, Tally } from "@/features/letters/parts";
 import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { YearCategoryChart } from "./YearCategoryChart";
 import {
-  COLS, COL_SHORT, VERSE_CHIP, byDate, talkKindColor, colColor, matchesCat, matchesTopic, partialNote, readMins, readTime, refKey, stemRef,
+  COLS, COL_SHORT, VERSE_CHIP, byDate, talkKindColor, matchesCat, matchesTopic, partialNote, readMins, readTime, refKey, stemRef,
   talkDate, talkDateLabel, talkInLens, talkYear, topicDepth, topicKey, topicLabel, topicParent, topicSortKey, topicStep,
 } from "./lib";
 
+const EYEBROW = "Lectures, walks and conversations · 1966–1977";
 interface Prep { l: LectureStub; hay: string; y: string }
 type Skip = "col" | "cat" | "y" | "place" | "qa" | "tv";
 const firstTopic = (l: LectureStub) => (l.tv?.length ? topicSortKey(refKey(l.tv[0])) : "~");
@@ -32,10 +35,10 @@ const SORTS: Record<string, { label: string; cmp: (a: LectureStub, b: LectureStu
 function Facet({ active, onClick, children, count, dot, disabled, title }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; disabled?: boolean; title?: string }) {
   return (
     <button type="button" aria-pressed={active} onClick={onClick} disabled={disabled && !active} title={title}
-      className={cn("chip shrink-0 !py-1 transition-colors", active ? "!border-accent !bg-accent-soft !text-ink" : "hover:border-faint hover:text-ink", disabled && !active && "opacity-40")}>
-      {dot && <span className="size-2 rounded-full" style={{ background: dot }} />}
+      className={cn("chip shrink-0 !py-1 transition-colors max-sm:min-h-9 max-sm:!px-3", active ? CHIP_ON : "hover:border-faint hover:text-ink", disabled && !active && "opacity-40")}>
+      {dot && <span className="size-2 rounded-full" style={{ background: dot }} aria-hidden />}
       {children}
-      {count != null && <span className="tabular-nums text-faint">{nf(count)}</span>}
+      {count != null && <span className={cn("tabular-nums", !active && "text-faint")}>{nf(count)}</span>}
     </button>
   );
 }
@@ -55,29 +58,29 @@ function Row({ l, maxWc, canon }: { l: LectureStub; maxWc: number; canon?: Lectu
         ) : l.dp ? (
           <>
             <div className="text-sm font-semibold tabular-nums text-ink">{talkDateLabel(l, "short")}</div>
-            <div className="text-[10px] leading-tight text-faint">{l.dp.length > 4 ? "day not recorded" : "year only"}</div>
+            <div className="text-xs leading-tight text-faint sm:text-[11px]">{l.dp.length > 4 ? "day not recorded" : "year only"}</div>
           </>
         ) : <div className="text-xs text-faint">Undated</div>}
       </div>
       <span className="w-1 shrink-0 rounded-full" style={{ background: talkKindColor(l.cat) }} aria-hidden />
       <div className="min-w-0 flex-1">
-        <Link to={to.lecture(l.id)} className="line-clamp-2 font-display text-[1.05rem] font-medium leading-snug text-ink outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-accent sm:line-clamp-1 sm:text-lg">{l.t}</Link>
+        <Link to={to.lecture(l.id)} className="line-clamp-2 font-sans text-base font-semibold leading-snug text-ink outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-accent sm:line-clamp-1">{l.t}</Link>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
           {tv.length > 0 && (
             <span className="inline-flex flex-wrap items-center gap-1">
               <span className="sr-only">On </span>
-              {tv.slice(0, 3).map((v) => <VerseRef key={v} id={v} className={cn(VERSE_CHIP, "relative z-10 !px-2 !py-0 !text-[11px]")}>{verseLabel(v)}</VerseRef>)}
+              {tv.slice(0, 3).map((v) => <VerseRef key={v} id={v} className={cn(VERSE_CHIP, "relative z-10 !px-2 !py-0 !text-xs")}>{verseLabel(v)}</VerseRef>)}
               {tv.length > 3 && <span className="text-faint">+{tv.length - 3}</span>}
             </span>
           )}
           {l.loc && <span className="inline-flex items-center gap-1"><MapPin className="size-3 text-faint" aria-hidden />{l.loc}</span>}
-          <span className="chip !px-2 !py-0 !text-[11px]"><span className="size-1.5 rounded-full" style={{ background: talkKindColor(l.cat) }} />{catLabel(l.cat)}</span>
-          {l.qa && <span className="inline-flex items-center gap-1 text-ink"><MessageCircleQuestion className="size-3 text-convo" aria-hidden />Q&amp;A</span>}
+          <span className="chip !px-2 !py-0"><span className="size-1.5 rounded-full" style={{ background: talkKindColor(l.cat) }} aria-hidden />{catLabel(l.cat)}</span>
+          {l.qa && <span className="inline-flex items-center gap-1"><MessageCircleQuestion className="size-3 text-faint" aria-hidden />Q&amp;A</span>}
           {l.sp.length > 0 && <span className="inline-flex items-center gap-1"><Users className="size-3 text-faint" aria-hidden />{l.sp.length} other {l.sp.length === 1 ? "voice" : "voices"}</span>}
           <span className="inline-flex items-center gap-1 sm:hidden"><Clock className="size-3 text-faint" aria-hidden />{readTime(l.wc)}</span>
           {l.refs.length > 0 && <span className="inline-flex items-center gap-1 sm:hidden"><BookOpenText className="size-3 text-faint" aria-hidden />{l.refs.length}<span className="sr-only"> verses cited</span></span>}
           {l.dupOf && (
-            <Link to={to.lecture(l.dupOf)} className="relative z-10 inline-flex min-w-0 items-center gap-1 rounded-full border border-dashed border-line px-2 text-[11px] text-muted hover:border-accent hover:text-accent">
+            <Link to={to.lecture(l.dupOf)} className="relative z-10 inline-flex min-w-0 items-center gap-1 rounded-full border border-dashed border-line px-2 text-xs text-muted hover:border-accent hover:text-accent">
               <Copy className="size-3 shrink-0" aria-hidden /><span className="truncate">Second file of the same recording{canon ? ` · first: ${canon.t}` : ""}</span>
             </Link>
           )}
@@ -197,19 +200,19 @@ export default function LecturesPage() {
   });
   const virt = useWindowVirtualizer({ count: rows.length, estimateSize: () => 78, overscan: 10, scrollMargin: margin });
 
-  if (lectures.isLoading) return <Page><Loading label="Loading the talks…" /></Page>;
+  if (lectures.isLoading) return <Page wide><Loading label="Loading the talks…" /></Page>;
   if (lectures.isError || !lectures.data) {
-    return <Page><PageHeader eyebrow="Talks" title="Lectures & conversations" /><ErrorState error={lectures.error ?? "The talk index is not available yet."} /></Page>;
+    return <Page wide><PageHeader eyebrow={EYEBROW} title="Talks" /><ErrorState error={lectures.error ?? "The talk index is not available yet."} /></Page>;
   }
   const s4c = s4.data?.collections.lectures;
 
   return (
     <Page wide>
       <PageHeader
-        eyebrow="Talks · 1966–1977"
-        title="Lectures & conversations"
-        lede={<>Every recorded class, morning walk, room conversation, interview and address — {nf(files - dupTotal)} talks you can filter by year, occasion, place and verse, then read as dialogue.</>}
-        actions={<Link to={to.qa()} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted hover:border-accent hover:text-accent"><MessageCircleQuestion className="size-4" />Questions people asked</Link>}
+        eyebrow={EYEBROW}
+        title="Talks"
+        lede={<>Every recorded class, morning walk, room conversation, interview and address: {nf(files - dupTotal)} talks you can filter by year, occasion, place and verse, then read as dialogue.</>}
+        actions={<Link to={to.qa()} className="btn max-sm:h-11"><MessageCircleQuestion className="size-4" aria-hidden />Questions people asked</Link>}
       />
 
       {/* the site-wide time lens (already applied in `view`: charts, facets and list) is announced once, above them all */}
@@ -217,7 +220,7 @@ export default function LecturesPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="card min-w-0 p-4 sm:p-5 lg:col-span-2" aria-label="Talks per year">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-xl font-semibold text-ink">When he spoke</h2>
+            <h2 className="h-card">When he spoke</h2>
             <p className="text-xs text-muted">Talks per year by occasion{col || place || qa || tv || q ? " · within your other filters" : ""}</p>
           </div>
           <YearCategoryChart rows={view.chartRows} year={year} cat={cat} onPick={(y, c) => set({ y, cat: c })} />
@@ -225,7 +228,7 @@ export default function LecturesPage() {
 
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.06 }} className="card flex min-w-0 flex-col p-4 sm:p-5" aria-label="Places with the most talks">
           <div className="mb-3 flex items-baseline justify-between gap-2">
-            <h2 className="font-display text-xl font-semibold text-ink">Where he spoke</h2>
+            <h2 className="h-card">Where he spoke</h2>
             <Link to={to.globe()} className="text-xs text-muted hover:text-accent">Globe →</Link>
           </div>
           {topPlaces.length === 0 && <p className="text-sm text-muted">No located talks match these filters.</p>}
@@ -235,7 +238,7 @@ export default function LecturesPage() {
                 <button type="button" aria-pressed={place === slug} onClick={() => set({ place: place === slug ? null : slug })}
                   title={`Show talks given in ${view.placeNames.get(slug) ?? slug}`}
                   className={cn("group grid w-full grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-x-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-raised", place === slug && "bg-accent-soft")}>
-                  <span className="text-[11px] tabular-nums text-faint">{i + 1}</span>
+                  <span className="text-xs tabular-nums text-faint">{i + 1}</span>
                   <span className="truncate text-sm text-ink group-hover:text-accent">{view.placeNames.get(slug) ?? slug}</span>
                   <span className="text-xs tabular-nums text-muted">{nf(n)}</span>
                   <span className="col-start-2 col-end-4 h-1 overflow-hidden rounded-full bg-line" aria-hidden><span className="block h-full rounded-full bg-lectures" style={{ width: `${(n / placeMax) * 100}%` }} /></span>
@@ -250,60 +253,61 @@ export default function LecturesPage() {
       {/* search + sort stay within reach while scrolling */}
       <div className="sticky top-14 z-20 -mx-4 mt-6 border-b border-line bg-bg/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
-          <label className="relative min-w-0 flex-1 basis-64">
+          <label className="relative min-w-0 flex-1 basis-44">
             <span className="sr-only">Filter talks by title, place or verse</span>
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
-            <input type="search" value={text} onChange={(e) => { setText(e.target.value); set({ q: e.target.value }); }} placeholder="Filter by title, place or verse — try “vrndavana” or “bg 2.13”"
-              className="w-full rounded-full border border-line bg-surface py-2 pl-10 pr-9 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:hidden" />
-            {text && <button type="button" aria-label="Clear text filter" onClick={() => { setText(""); set({ q: null }); }} className="absolute right-2.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-3.5" /></button>}
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" aria-hidden />
+            <input type="search" value={text} onChange={(e) => { setText(e.target.value); set({ q: e.target.value }); }} placeholder="Filter by title, place or verse: try “vrndavana” or “bg 2.13”"
+              className="h-10 w-full rounded-full border border-line bg-surface pl-10 pr-9 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none max-sm:h-11 [&::-webkit-search-cancel-button]:hidden" />
+            {text && <button type="button" aria-label="Clear text filter" onClick={() => { setText(""); set({ q: null }); }} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-3.5" /></button>}
           </label>
-          <label className="flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-sm text-muted">
-            <ArrowDownWideNarrow className="size-4" /><span className="sr-only">Sort</span>
-            <select value={sort} onChange={(e) => set({ sort: e.target.value === "date" ? null : e.target.value })} className="rounded-full bg-transparent py-1 pr-1 text-sm text-ink focus:outline-none">
+          <label className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface pl-3 pr-1 text-sm text-muted max-sm:h-11">
+            <ArrowDownWideNarrow className="size-4" aria-hidden /><span className="sr-only">Sort</span>
+            <select value={sort} onChange={(e) => set({ sort: e.target.value === "date" ? null : e.target.value })} className="h-full rounded-full bg-transparent pr-1 text-sm text-ink focus:outline-none">
               {Object.entries(SORTS).map(([k, s]) => <option key={k} value={k} className="bg-surface text-ink">{s.label}</option>)}
             </select>
           </label>
-          <div className="ml-auto text-sm tabular-nums text-muted" aria-live="polite">
-            <span className="font-semibold text-ink">{nf(view.count)}</span> {view.count === 1 ? "talk" : "talks"}
+          <Tally n={view.count} noun="talk" className="max-sm:basis-full sm:ml-auto">
             {dups && view.dupHere > 0 && <> + {nf(view.dupHere)} duplicate {view.dupHere === 1 ? "file" : "files"}</>}
-            <span className="hidden sm:inline"> · {compact(view.words)} words · ≈ {nf(Math.round(readMins(view.words) / 60))} h of reading</span>
-          </div>
+            <span className="tabular-nums"> · {nf(view.words)} words</span><span className="hidden tabular-nums md:inline"> · about {nf(Math.round(readMins(view.words) / 60))} hours of reading</span>
+          </Tally>
         </div>
       </div>
 
       <div className="mt-3 space-y-2">
-        <div className="scrollbar-thin -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Collection and Q&A">
-          {COLS.map((c) => <Facet key={c} active={col === c} onClick={() => set({ col: col === c ? null : c })} count={view.cols.get(c) ?? 0} dot={colColor(c)} disabled={!view.cols.get(c)}>{COL_SHORT[c]}</Facet>)}
-          <span className="mx-1 w-px shrink-0 self-stretch bg-line" />
-          <Facet active={qa} onClick={() => set({ qa: qa ? null : "1" })} count={view.qaCount} disabled={!view.qaCount}><MessageCircleQuestion className="size-3.5 text-convo" />Has Q&amp;A</Facet>
-          <span className="mx-1 w-px shrink-0 self-stretch bg-line" />
-          <label className="chip shrink-0 !py-0.5 !pr-1">
-            <MapPin className="size-3.5" /><span className="sr-only">Place</span>
-            <select value={place ?? ""} onChange={(e) => set({ place: e.target.value || null })} className="max-w-44 bg-transparent py-0.5 text-xs text-ink focus:outline-none">
-              <option value="" className="bg-surface text-ink">Any place</option>
+        <FacetRow label="Collection">
+          {COLS.map((c) => <Facet key={c} active={col === c} onClick={() => set({ col: col === c ? null : c })} count={view.cols.get(c) ?? 0} disabled={!view.cols.get(c)}>{COL_SHORT[c]}</Facet>)}
+          <span className="mx-1 h-5 w-px shrink-0 bg-line" aria-hidden />
+          <Facet active={qa} onClick={() => set({ qa: qa ? null : "1" })} count={view.qaCount} disabled={!view.qaCount} title="Talks in which questions were asked"><MessageCircleQuestion className="size-3.5" aria-hidden />With questions</Facet>
+        </FacetRow>
+        <FacetRow label="Year">
+          {allYears.map((y) => <Facet key={y} active={year === y} onClick={() => set({ y: year === y ? null : y })} count={view.years.get(y) ?? 0} disabled={!view.years.get(y)}>{y === "undated" ? "Undated" : y}</Facet>)}
+        </FacetRow>
+        <FacetRow label="Occasion">
+          {cat === "other" && <Facet active onClick={() => set({ cat: null })} dot={talkKindColor("other")}>Other occasions</Facet>}
+          {view.cats.map(([c, n]) => <Facet key={c} active={cat === c} onClick={() => set({ cat: cat === c ? null : c })} count={n} dot={talkKindColor(c)}>{catLabel(c)}</Facet>)}
+        </FacetRow>
+        <FacetRow label="Place">
+          <label className={cn("chip shrink-0 !py-0 !pr-1 max-sm:min-h-9", place && CHIP_ON)}>
+            <MapPin className="size-3.5" aria-hidden /><span className="sr-only">Place</span>
+            <select value={place ?? ""} onChange={(e) => set({ place: e.target.value || null })} className={cn("max-w-56 bg-transparent py-1 text-xs focus:outline-none", place ? "text-accent" : "text-ink")}>
+              <option value="" className="bg-surface text-ink">Any of {nf(view.places.length)} places</option>
+              {place && !view.places.some(([slug]) => slug === place) && <option value={place} className="bg-surface text-ink">{view.placeNames.get(place) ?? place} (0)</option>}
               {view.places.map(([slug, n]) => <option key={slug} value={slug} className="bg-surface text-ink">{view.placeNames.get(slug) ?? slug} ({n})</option>)}
             </select>
           </label>
-        </div>
-        <div className="scrollbar-thin -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Year">
-          {allYears.map((y) => <Facet key={y} active={year === y} onClick={() => set({ y: year === y ? null : y })} count={view.years.get(y) ?? 0} disabled={!view.years.get(y)}>{y === "undated" ? "Undated" : y}</Facet>)}
-        </div>
-        <div className="scrollbar-thin -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Category">
-          {cat === "other" && <Facet active onClick={() => set({ cat: null })} dot={talkKindColor("other")}>Other occasions</Facet>}
-          {view.cats.map(([c, n]) => <Facet key={c} active={cat === c} onClick={() => set({ cat: cat === c ? null : c })} count={n} dot={talkKindColor(c)}>{catLabel(c)}</Facet>)}
-        </div>
+          {place && <button type="button" onClick={() => set({ place: null })} className="chip shrink-0 !py-1 hover:border-faint hover:text-ink max-sm:min-h-9"><X className="size-3" aria-hidden />Any place</button>}
+        </FacetRow>
         {/* the verse a class is about: book › canto or līlā › chapter › verse */}
         {(tv || view.topics.length > 0) && (
-          <div className="scrollbar-thin -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Verse the class is about">
-            <span className="inline-flex shrink-0 items-center gap-1 pr-1 text-xs text-faint"><BookOpenText className="size-3.5" aria-hidden />Classes on</span>
+          <FacetRow label="Class on">
             {trail.map((k, i) => (
               <span key={k} className="inline-flex shrink-0 items-center gap-1">
                 {i > 0 && <ChevronRight className="size-3 text-faint" aria-hidden />}
                 {i < trail.length - 1
-                  ? <button type="button" onClick={() => set({ tv: k })} title={`Widen to ${topicLabel(k)}`} className="chip !py-1 hover:border-faint hover:text-ink">{topicStep(k)}</button>
+                  ? <button type="button" onClick={() => set({ tv: k })} title={`Widen to ${topicLabel(k)}`} className="chip !py-1 hover:border-faint hover:text-ink max-sm:min-h-9 max-sm:!px-3">{topicStep(k)}</button>
                   : (
-                    <button type="button" aria-pressed onClick={() => set({ tv: topicParent(k) })} title={`Remove the filter “${topicLabel(k)}”`} className="chip !border-accent !bg-accent-soft !py-1 !text-ink">
-                      {topicStep(k)}<X className="size-3 text-muted" aria-hidden /><span className="sr-only">(remove)</span>
+                    <button type="button" aria-pressed onClick={() => set({ tv: topicParent(k) })} title={`Remove the filter “${topicLabel(k)}”`} className={cn("chip !py-1 max-sm:min-h-9 max-sm:!px-3", CHIP_ON)}>
+                      {topicStep(k)}<X className="size-3" aria-hidden /><span className="sr-only">(remove)</span>
                     </button>
                   )}
               </span>
@@ -311,7 +315,7 @@ export default function LecturesPage() {
             {tv && view.topics.length > 0 && <ChevronRight className="size-3 shrink-0 text-faint" aria-hidden />}
             {view.topics.map(([k, n]) => <Facet key={k} active={false} onClick={() => set({ tv: k })} count={n} title={`Talks on ${topicLabel(k)}`}>{topicStep(k)}</Facet>)}
             {tv && topicDepth(tv) === "verse" && <VerseRef id={stemRef(tv)} className={cn(VERSE_CHIP, "shrink-0 !py-1")}>Read {verseLabel(stemRef(tv))}</VerseRef>}
-          </div>
+          </FacetRow>
         )}
         {activeCount > 0 && (
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted">
@@ -330,13 +334,19 @@ export default function LecturesPage() {
               </button>
             </>
           )}
+        </div>
+        {/* the knowledge layer of the whole collection in one line; its place is kept, so the list does not move when the numbers arrive */}
+        <div className="flex min-h-9 flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted">
           {s4c && s4c.stage3Files > 0 && (
-            <Link to={s4To.collection("lectures")} className="inline-flex items-center gap-1 hover:text-accent">
-              {s4c.complete === s4c.stage3Files
-                ? <>All {nf(s4c.stage3Files)} transcript files have a knowledge layer</>
-                : <>{nf(s4c.complete)} of {nf(s4c.stage3Files)} transcript files have a knowledge layer{s4c.partial > 0 ? `, ${nf(s4c.partial)} in part` : ""}{s4c.none > 0 ? `, ${nf(s4c.none)} not yet` : ""}</>}
-              <span className="text-faint">· AI-extracted, pending review</span><ArrowRight className="size-3" aria-hidden />
-            </Link>
+            <>
+              <Link to={s4To.collection("lectures")} className="inline-flex items-center gap-1 underline-offset-4 hover:text-accent hover:underline">
+                {s4c.complete === s4c.stage3Files
+                  ? <>All {nf(s4c.stage3Files)} transcript files have a knowledge layer</>
+                  : <>{nf(s4c.complete)} of {nf(s4c.stage3Files)} transcript files have a knowledge layer{s4c.partial > 0 ? `, ${nf(s4c.partial)} in part` : ""}{s4c.none > 0 ? `, ${nf(s4c.none)} not yet` : ""}</>}
+                <ArrowRight className="size-3" aria-hidden />
+              </Link>
+              <KgNotice compact className="!px-2.5 !py-1" />
+            </>
           )}
         </div>
       </div>

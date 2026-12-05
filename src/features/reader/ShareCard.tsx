@@ -129,16 +129,16 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
         <div className="flex w-full shrink-0 flex-col gap-4 overflow-y-auto border-t border-line p-5 md:w-72 md:border-l md:border-t-0">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl font-semibold text-ink">Share card</h2>
+              <h2 className="h-card">Share card</h2>
               <p className="mt-0.5 text-sm text-muted">Export this verse as a 2× PNG.</p>
             </div>
             <button ref={closeBtn} type="button" onClick={onClose} aria-label="Close share card" className={iconBtn}><X className="size-4" /></button>
           </div>
           {/* plain captions, not <label>s: a label would rename (and forward clicks to) the first radio */}
-          <div className="grid gap-1.5 text-xs uppercase tracking-wider text-faint"><span aria-hidden>Palette</span>
+          <div className="grid gap-1.5"><span aria-hidden className="label">Palette</span>
             <Segmented label="Palette" value={palette} onChange={setPalette} options={(Object.keys(PALETTES) as Palette[]).map((p) => ({ value: p, label: PALETTES[p].label }))} className="w-fit normal-case tracking-normal" />
           </div>
-          <div className="grid gap-1.5 text-xs uppercase tracking-wider text-faint"><span aria-hidden>Shape</span>
+          <div className="grid gap-1.5"><span aria-hidden className="label">Shape</span>
             <Segmented label="Shape" value={shape} onChange={setShape} options={(Object.keys(SHAPES) as Shape[]).map((s) => ({ value: s, label: SHAPES[s].label }))} className="w-fit normal-case tracking-normal" />
           </div>
           {dev && !long && (
@@ -148,7 +148,7 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
             </label>
           )}
           <div className="mt-auto grid gap-2 pt-2">
-            <button type="button" onClick={() => void render("png")} disabled={!!busy} className={cn(btn, "justify-center border-accent bg-accent py-2.5 font-medium text-accent-ink hover:text-accent-ink")}>
+            <button type="button" onClick={() => void render("png")} disabled={!!busy} className="btn btn-primary">
               {busy === "png" ? <Loader2 className="size-4 animate-spin" /> : done === "png" ? <Check className="size-4" /> : <Download className="size-4" />}
               {busy === "png" ? "Rendering…" : done === "png" ? "Saved" : "Download PNG"}
             </button>

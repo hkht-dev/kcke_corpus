@@ -249,12 +249,13 @@ export const bestOfEachKind = (hits: PagefindHit[], index: KindIndex, kinds: Kin
   const by = splitByKind(hits, index);
   return inTurn(KINDS.filter((k) => kinds.includes(k)).map((k) => by[k]));
 };
-export const KIND_META: Record<Kind, { label: string; plural: string; text: string; badge: string; dot: string; ring: string }> = {
-  Verse: { label: "Verse", plural: "Verses", text: "text-verses", badge: "bg-verses/15 text-verses border-verses/30", dot: "bg-verses", ring: "border-verses/50" },
-  Talk: { label: "Talk", plural: "Talks", text: "text-lectures", badge: "bg-lectures/15 text-lectures border-lectures/30", dot: "bg-lectures", ring: "border-lectures/50" },
-  Letter: { label: "Letter", plural: "Letters", text: "text-letters", badge: "bg-letters/15 text-letters border-letters/30", dot: "bg-letters", ring: "border-letters/50" },
-  Book: { label: "Book", plural: "Books", text: "text-books", badge: "bg-books/15 text-books border-books/30", dot: "bg-books", ring: "border-books/50" },
-  Song: { label: "Song", plural: "Songs", text: "text-convo", badge: "bg-convo/15 text-convo border-convo/30", dot: "bg-convo", ring: "border-convo/50" },
+/** One colour per collection (verses, talks, letters, books, songs): the badge and the dot carry it, nothing else on a card. */
+export const KIND_META: Record<Kind, { label: string; plural: string; text: string; badge: string; dot: string }> = {
+  Verse: { label: "Verse", plural: "Verses", text: "text-verses", badge: "bg-verses/15 text-verses border-verses/30", dot: "bg-verses" },
+  Talk: { label: "Talk", plural: "Talks", text: "text-lectures", badge: "bg-lectures/15 text-lectures border-lectures/30", dot: "bg-lectures" },
+  Letter: { label: "Letter", plural: "Letters", text: "text-letters", badge: "bg-letters/15 text-letters border-letters/30", dot: "bg-letters" },
+  Book: { label: "Book", plural: "Books", text: "text-books", badge: "bg-books/15 text-books border-books/30", dot: "bg-books" },
+  Song: { label: "Song", plural: "Songs", text: "text-songs", badge: "bg-songs/15 text-songs border-songs/30", dot: "bg-songs" },
 };
 /** "song", "SONG", "Songs" → "Song" (URL parameters are forgiving); null for anything that is not a kind. */
 export const asKind = (v: string): Kind | null => KINDS.find((k) => k.toLowerCase() === v.trim().toLowerCase().replace(/s$/, "")) ?? null;

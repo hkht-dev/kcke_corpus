@@ -5,7 +5,7 @@ import { useSlokaShard } from "@/lib/data";
 import { BOOK_TITLES, to, verseBook, verseLabel } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { BOOK_BG, BOOK_TEXT, Hit, LetterTabs, SearchBox, shardOf, squash, VirtualList } from "./shared";
+import { BOOK_TEXT, Hit, LetterTabs, SearchBox, shardOf, squash, VirtualList } from "./shared";
 
 interface Row { line: string; id: string; key: string }
 const BOOKS = ["BG", "SB", "CC", "ISO", "NOI"];
@@ -58,7 +58,7 @@ export default function Slokas() {
         {BOOKS.filter((b) => counts[b]).map((b) => (
           <button key={b} type="button" aria-pressed={book === b} onClick={() => setBook(book === b ? null : b)} title={BOOK_TITLES[b]}
             className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 transition-colors", book === b ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface hover:text-ink")}>
-            <span className={cn("size-2 rounded-full", BOOK_BG[b])} />{b}<span className="tabular-nums text-faint">{nf(counts[b])}</span>
+            {b}<span className="tabular-nums text-faint">{nf(counts[b])}</span>
           </button>
         ))}
       </div>

@@ -30,7 +30,9 @@
 #   typecheck          tsc on the export
 #   build              production build of the export
 #   smoke              every address of the app in a real browser (scripts/qa/smoke.mjs)
-#   sync               git pull --ff-only in the Lovable clone, then lovable/apply_overlay.sh pinned to the data commit
+#   sync               git pull --ff-only in the Lovable clone (also done once before the export, so that a clone
+#                      that cannot be fast-forwarded stops the release at once), then lovable/apply_overlay.sh
+#                      pinned to the data commit
 #   lovable build      bunx vite build in the clone
 #   lovable typecheck  bunx tsc --noEmit in the clone
 #   server lock        test_server_lock.sh on the clone's server bundle
@@ -81,6 +83,27 @@ if [ "$AHEAD" != 0 ]; then say "note: the working folder is $AHEAD commit(s) ahe
 if ! git -C "$REPO" diff --quiet "$DATA" -- "${DATA_PATHS[@]}" 2>/dev/null; then
   say "note: the data files in the working folder differ from data commit ${DATA:0:12}. The tests read the working folder; the release will read the commit."
 fi
+
+# ---- the Lovable clone: its branch, and Lovable's own commits ---------------------------------------------------
+L_BRANCH=$(git -C "$LOVABLE_DIR" symbolic-ref --quiet --short HEAD || true)
+[ -n "$L_BRANCH" ] || die "$LOVABLE_DIR is not on a branch (detached HEAD) — check out the branch Lovable publishes from"
+L_REMOTE=$(git -C "$LOVABLE_DIR" config --get "branch.$L_BRANCH.remote" || true)
+L_MERGE=$(git -C "$LOVABLE_DIR" config --get "branch.$L_BRANCH.merge" || true)
+L_UPSTREAM=$(git -C "$LOVABLE_DIR" rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)
+if [ -z "$L_UPSTREAM" ]; then
+  if [ "$PUSH" = 1 ]; then die "branch $L_BRANCH of $LOVABLE_DIR has no upstream branch to push to"; fi
+  say "note: branch $L_BRANCH of the Lovable clone has no upstream branch — nothing to pull"
+fi
+pull_lovable() {   # Lovable's own commits first; only ever a fast-forward (never rebase or force-push in that repository)
+  [ -n "$L_UPSTREAM" ] || return 0
+  if LC_ALL=C git -C "$LOVABLE_DIR" pull -q --ff-only >"$LOGS/pull.log" 2>&1; then return 0; fi
+  show_tail "$LOGS/pull.log" 8
+  if grep -q 'would be overwritten' "$LOGS/pull.log"; then
+    die "could not fast-forward $LOVABLE_DIR to $L_UPSTREAM: the clone holds uncommitted files — left by a rehearsal (PUSH=0) or by a run that stopped — and new commits of $L_UPSTREAM change the same files. Put them aside with 'git -C $LOVABLE_DIR stash --include-untracked' and run again (log: $LOGS/pull.log)"
+  fi
+  die "could not fast-forward $LOVABLE_DIR to $L_UPSTREAM — the clone has commits that are not there, or the remote cannot be reached. Look at 'git status' and 'git log' in the clone (log: $LOGS/pull.log)"
+}
+pull_lovable      # now, so that a clone that cannot take them stops the release here and not after the tests
 
 need_browser
 need_free_ports "$PORT_QA" "$PORT_MOCK" "$PORT_HARNESS" "$PORT_NOCOOKIE"
@@ -148,22 +171,7 @@ export DATA_ORIGIN
 
 # ---- sync ---------------------------------------------------------------------------------------------------------
 stage "sync" "the export → $LOVABLE_DIR, pinned to data commit ${DATA:0:12}"
-L_BRANCH=$(git -C "$LOVABLE_DIR" symbolic-ref --quiet --short HEAD || true)
-[ -n "$L_BRANCH" ] || die "$LOVABLE_DIR is not on a branch (detached HEAD) — check out the branch Lovable publishes from"
-L_REMOTE=$(git -C "$LOVABLE_DIR" config --get "branch.$L_BRANCH.remote" || true)
-L_MERGE=$(git -C "$LOVABLE_DIR" config --get "branch.$L_BRANCH.merge" || true)
-L_UPSTREAM=$(git -C "$LOVABLE_DIR" rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)
-if [ -n "$L_UPSTREAM" ]; then
-  # Lovable's own commits first; only ever a fast-forward (never rebase or force-push in that repository)
-  if ! git -C "$LOVABLE_DIR" pull -q --ff-only >"$LOGS/pull.log" 2>&1; then
-    show_tail "$LOGS/pull.log" 6
-    die "could not fast-forward $LOVABLE_DIR to $L_UPSTREAM — look at 'git status' there and resolve it by hand (log: $LOGS/pull.log)"
-  fi
-elif [ "$PUSH" = 1 ]; then
-  die "branch $L_BRANCH of $LOVABLE_DIR has no upstream branch to push to"
-else
-  say "note: branch $L_BRANCH of the Lovable clone has no upstream branch — nothing to pull"
-fi
+pull_lovable      # once more: whatever reached the Lovable repository while the tests ran
 if ! run_fg "$LOGS/sync.log" bash "$REL/lovable/apply_overlay.sh" "$LOVABLE_DIR" --data-ref "$DATA"; then
   show_tail "$LOGS/sync.log"
   die "lovable/apply_overlay.sh stopped (log: $LOGS/sync.log)"

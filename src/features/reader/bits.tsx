@@ -53,14 +53,14 @@ export function PrevNext({ prev, next, pending, className }: { prev?: Step | nul
     <nav aria-label="Previous and next" className={cn("mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2", className)}>
       {prev ? (
         <Link to={prev.href} rel="prev" className={cell}>
-          <span className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint"><ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />Previous</span>
+          <span className="label flex items-center gap-1.5"><ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />Previous</span>
           <span className="max-w-full truncate font-display text-lg text-ink">{prev.label}</span>
           {prev.sub && <span className={sub}>{prev.sub}</span>}
         </Link>
       ) : <span className="hidden sm:block" />}
       {next && (
         <Link to={next.href} rel="next" className={cn(cell, "sm:items-end sm:text-right")}>
-          <span className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint">Next<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" /></span>
+          <span className="label flex items-center gap-1.5">Next<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" /></span>
           <span className="max-w-full truncate font-display text-lg text-ink">{next.label}</span>
           {next.sub && <span className={sub}>{next.sub}</span>}
         </Link>

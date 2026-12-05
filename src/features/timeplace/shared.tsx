@@ -175,6 +175,10 @@ export const LANES: { key: LaneKey; label: string; one: string; cssVar: string; 
   { key: "other", label: "Other talks", one: "Talk", cssVar: "--c-lectures", color: "lectures" },
 ];
 export const LANE_INDEX: Record<LaneKey, number> = { letters: 0, classes: 1, walks: 2, convo: 3, other: 4 };
+/** The six kinds of talk of the shared map (`CAT_GROUPS` in features/lectures/lib), named in the plural for lists and legends. */
+export const TALK_KIND_PLURAL: Record<string, string> = {
+  regular_class: "Classes", room_conversation: "Room conversations", morning_walk: "Morning walks", initiation: "Initiations", interview: "Interviews", other: "Other talks",
+};
 const CONVO = new Set(["room_conversation", "interview", "general_conversation", "discussion", "press_conference"]);
 export function laneOfCat(cat: string | null | undefined): number {
   if (cat === "regular_class") return 1;
