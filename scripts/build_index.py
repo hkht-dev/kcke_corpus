@@ -1,0 +1,1579 @@
+#!/usr/bin/env python3
+"""Build every file of the INDEX CONTRACT (src/lib/types.ts) into public/index/
+from the untouched stage-3 mirror in public/corpus/stage3/.
+
+    python3 scripts/build_index.py
+
+Pure standard library. The mirror is only ever READ. Files this script does not own inside
+public/index/ (changelog.json, anything written by build_search.mjs) are left alone.
+"""
+import datetime
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+import time
+import unicodedata
+from collections import Counter, defaultdict
+from multiprocessing import Pool
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+MIRROR = os.environ.get("MIRROR_DIR") or os.path.join(ROOT, "public", "corpus", "stage3")
+OUT = os.environ.get("INDEX_DIR") or os.path.join(ROOT, "public", "index")
+SOURCE_JSON = os.environ.get("SOURCE_JSON") or os.path.join(os.path.dirname(MIRROR), "SOURCE.json")
+DEFAULT_REPO = "zelarhq/kkce-kg-poc"
+DEFAULT_PATH = "data/stage3"
+OWNED_DIRS = ["verses", "xref", "people", "qa", "dict", "slokas", "files"]
+
+BOOK_ORDER = ["BG", "SB", "CC", "ISO", "NOI"]
+BOOK_TITLES = {
+    "BG": "Bhagavad-gītā As It Is", "SB": "Śrīmad-Bhāgavatam", "CC": "Śrī Caitanya-caritāmṛta",
+    "ISO": "Śrī Īśopaniṣad", "NOI": "The Nectar of Instruction",
+}
+BOOK_PLAIN = {"BG": "Bhagavad-gītā", "SB": "Śrīmad-Bhāgavatam", "CC": "Śrī Caitanya-caritāmṛta",
+              "ISO": "Śrī Īśopaniṣad", "NOI": "The Nectar of Instruction"}
+LILAS = ["ADI", "MADHYA", "ANTYA"]
+LILA_LABEL = {"ADI": "Ādi", "MADHYA": "Madhya", "ANTYA": "Antya"}
+LECTURE_COLS = ["BG", "SB", "CC", "CONV"]
+COL_LABEL = {"BG": "Bhagavad-gītā lectures", "SB": "Śrīmad-Bhāgavatam lectures",
+             "CC": "Caitanya-caritāmṛta lectures", "CONV": "Conversations & other talks"}
+
+Q_MAX, A_MAX, SNIPPET_MAX = 500, 700, 160
+Q_MIN = 12          # questions shorter than this ("What?", "Hmm?") are noise
+RANGE_CAP = 30      # a cited range wider than this only counts its first verse
+
+# --------------------------------------------------------------------------- text helpers
+_COMB = re.compile("[̀-ͯ]")
+_WS = re.compile(r"\s+")
+
+
+def fold(s):
+    """Same as fold() in src/lib/refs.ts: NFD, strip combining marks, lowercase."""
+    return _COMB.sub("", unicodedata.normalize("NFD", s)).lower()
+
+
+def dict_letter(w):
+    """Same as dictLetter() in src/lib/data.ts."""
+    c = fold(w)[:1]
+    return c if "a" <= c <= "z" else "_"
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", fold(s)).strip("-")
+
+
+def compact(s):
+    return re.sub(r"[^a-z0-9]+", "", fold(s))
+
+
+def wc(s):
+    return len(s.split()) if s else 0
+
+
+def squash(s):
+    return _WS.sub(" ", s or "").strip()
+
+
+def trim(s, n):
+    s = squash(s)
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    sp = cut.rfind(" ")
+    if sp > n * 0.6:
+        cut = cut[:sp]
+    return cut.rstrip(" ,;:—-") + "…"
+
+
+def valid_date(d):
+    if not isinstance(d, str) or not re.match(r"^\d{4}-\d{2}-\d{2}$", d):
+        return None
+    try:
+        datetime.date.fromisoformat(d)
+    except ValueError:
+        return None
+    return d
+
+
+def to_int(*vals):
+    for v in vals:
+        if isinstance(v, bool):
+            continue
+        if isinstance(v, int):
+            return v
+        if isinstance(v, str):
+            m = re.match(r"\s*(\d+)", v)
+            if m:
+                return int(m.group(1))
+    return None
+
+
+# --------------------------------------------------------------------------- ids (mirror of refs.ts)
+def division_key(vid):
+    p = vid.split("_")
+    if p[0] in ("ISO", "NOI"):
+        return p[0]
+    return "_".join(p[:-1])
+
+
+def xref_shard(vid):
+    p = vid.split("_")
+    if p[0] in ("SB", "CC"):
+        return p[0] + "_" + p[1]
+    return p[0]
+
+
+def num(s):
+    m = re.match(r"\d+", s)
+    return int(m.group()) if m else 0
+
+
+def order_key(vid):
+    """Sort key for verse ids and division keys (book order, then numerically)."""
+    p = vid.split("_")
+    b = BOOK_ORDER.index(p[0]) if p[0] in BOOK_ORDER else 9
+    if p[0] == "CC" and len(p) > 1:
+        return (b, LILAS.index(p[1]) if p[1] in LILAS else 9) + tuple(num(x) for x in p[2:])
+    return (b,) + tuple(num(x) for x in p[1:])
+
+
+def div_tuple(vid):
+    """Resolver key of the division a verse id (or a parsed reference) belongs to."""
+    p = vid.split("_")
+    if p[0] in ("ISO", "NOI"):
+        return (p[0],)
+    if p[0] == "CC":
+        return ("CC", p[1], num(p[2]))
+    return (p[0],) + tuple(num(x) for x in p[1:-1])
+
+
+# --------------------------------------------------------------------------- citation detection in prose
+_ORD_WORDS = ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth "
+              "fourteenth fifteenth sixteenth seventeenth eighteenth").split()
+ORD = {w: i + 1 for i, w in enumerate(_ORD_WORDS)}
+_O = r"(%s|\d{1,2}(?:st|nd|rd|th))" % "|".join(_ORD_WORDS)
+_CH = r"(?:(\d{1,2})(?:st|nd|rd|th)\s+chapter|chapter\s+(\d{1,2}))"
+_VS = r"(?:(\d{1,3})(?:st|nd|rd|th)\s+(?:verse|text)|(?:verses?|texts?)\s+(\d{1,3}))"
+_SBN = r"(?:srimad[- ]?)?bhag(?:ava|wa)tam"
+
+RE_LINK = re.compile(r"\[\[\s*(bg|sb|bhag\.?|cc|iso|noi)/(?:(adi|madhya|antya)/)?(\d{1,3})(?:/(\d{1,3}))?(?:/(\d{1,3}))?")
+RE_BG = re.compile(r"\b(?:bg\.?|bhagavad[- ]?gita(?: as it is)?|gita)[,:]?\s*[\[(]?\s*(\d{1,2})[.:](\d{1,2})"
+                   r"(?:\s*[-–]\s*(\d{1,2}))?(?![.:]?\d)")
+RE_SB = re.compile(r"\b(?:sb|s\.b\.|bhag\.|" + _SBN + r"|bhagavata)[,:]?\s*[\[(]?\s*(\d{1,2})[./](\d{1,2})[./](\d{1,3})"
+                   r"(?:\s*[-–]\s*(\d{1,3}))?(?!\d)")
+RE_CC = re.compile(r"(?<![a-z])(adi|madhya|antya)(?:[- ]?lila)?[,:]?\s*[\[(]?\s*(\d{1,2})[.:](\d{1,3})"
+                   r"(?:\s*[-–]\s*(\d{1,3}))?(?![.:]?\d)")
+RE_ISO = re.compile(r"\biso(?:panisad)?[,.]?\s*[\[(]?\s*(?:mantras?\s*)?(\d{1,2})\b(?!\s*[./:,]?\d)")
+RE_NOI = re.compile(r"\b(?:noi|nectar of instruction|upadesamrta)[,.]?\s*[\[(]?\s*(?:text|verse)?\s*(\d{1,2})\b(?!\s*[./:,]?\d)")
+RE_SB_L1 = re.compile(_SBN + r",?\s+" + _O + r"\s+canto,?\s+" + _CH + r",?\s+" + _VS)
+RE_SB_L2 = re.compile(_O + r"\s+canto\s+of\s+(?:the\s+)?" + _SBN + r",?\s+" + _CH + r",?\s+" + _VS)
+RE_SB_L3 = re.compile(_SBN + r",?\s+canto\s+(\d{1,2}),?\s+chapter\s+(\d{1,2}),?\s+(?:verse|text)\s+(\d{1,3})")
+RE_BG_L = re.compile(r"(?:bhagavad[- ]?gita|gita),?\s+" + _O + r"\s+chapter,?\s+" + _VS)
+
+
+def _ordv(s):
+    return ORD.get(s) or int(re.match(r"\d+", s).group())
+
+
+def find_cites(text, cc_ctx=False):
+    """Scripture citations in free text -> list of [divisionTuple, v1, v2|None] (not yet resolved)."""
+    if not text or not re.search(r"\d", text):
+        return []
+    t = fold(text).replace("*", "")
+    out = set()
+
+    def add(key, v1, v2=None):
+        v1 = int(v1)
+        v2 = int(v2) if v2 else None
+        if v2 is not None and v2 <= v1:
+            v2 = None
+        out.add((key, v1, v2))
+
+    for m in RE_LINK.finditer(t):
+        b, lila, a, c, d = m.groups()
+        if b == "bg" and c and not d:
+            add(("BG", int(a)), c)
+        elif b in ("sb", "bhag", "bhag.") and c and d:
+            add(("SB", int(a), int(c)), d)
+        elif b == "cc" and lila and c:
+            add(("CC", lila.upper(), int(a)), c)
+        elif b in ("iso", "noi") and not c:
+            add((b.upper(),), a)
+    for m in RE_BG.finditer(t):
+        add(("BG", int(m.group(1))), m.group(2), m.group(3))
+    for m in RE_SB.finditer(t):
+        add(("SB", int(m.group(1)), int(m.group(2))), m.group(3), m.group(4))
+    for m in RE_CC.finditer(t):
+        ctx = t[max(0, m.start() - 48):m.start()]
+        if "bhagavata" in ctx or "mahabharata" in ctx or "ramayana" in ctx:
+            continue
+        near = ctx[-28:]
+        if not (cc_ctx or "cc" in near or "caritamrta" in ctx or near.rstrip()[-1:] in ("(", "[")):
+            continue
+        add(("CC", m.group(1).upper(), int(m.group(2))), m.group(3), m.group(4))
+    for m in RE_ISO.finditer(t):
+        add(("ISO",), m.group(1))
+    for m in RE_NOI.finditer(t):
+        add(("NOI",), m.group(1))
+    for rx in (RE_SB_L1, RE_SB_L2):
+        for m in rx.finditer(t):
+            g = m.groups()
+            add(("SB", _ordv(g[0]), int(g[1] or g[2])), g[3] or g[4])
+    for m in RE_SB_L3.finditer(t):
+        add(("SB", int(m.group(1)), int(m.group(2))), m.group(3))
+    for m in RE_BG_L.finditer(t):
+        g = m.groups()
+        add(("BG", _ordv(g[0])), g[1] or g[2])
+    return [[k, a, b] for (k, a, b) in sorted(out, key=lambda x: (x[0], x[1], x[2] or 0))]
+
+
+def parse_ref(r):
+    """Structured lecture reference ("BG_3_21", "SB_1_2_6", "CC_MADHYA_20_108", "ISO_7") ->
+    (divisionTuple, v1, v2|None), "other" for scriptures outside the five books, None when malformed."""
+    if not isinstance(r, str):
+        return None
+    p = r.strip().upper().split("_")
+    b = p[0]
+    if b not in BOOK_ORDER:
+        return "other"
+    last = re.match(r"^(\d+)(?:[-–](\d+))?$", p[-1]) if len(p) > 1 else None
+    if not last:
+        return None
+    v1 = int(last.group(1))
+    v2 = int(last.group(2)) if last.group(2) else None
+    mid = p[1:-1]
+    try:
+        if b == "BG" and len(mid) == 1:
+            return (("BG", int(mid[0])), v1, v2)
+        if b == "SB" and len(mid) == 2:
+            return (("SB", int(mid[0]), int(mid[1])), v1, v2)
+        if b == "CC" and len(mid) == 2 and mid[0] in LILAS:
+            return (("CC", mid[0], int(mid[1])), v1, v2)
+        if b in ("ISO", "NOI") and not mid:
+            return ((b,), v1, v2)
+    except ValueError:
+        return None
+    return None
+
+
+# --------------------------------------------------------------------------- per-file parsers (run in workers)
+_PREFIX1 = re.compile(r"^\s*\*\*[^*\n]{1,60}:\*\*\s*")
+_PREFIX2 = re.compile(r"^\s*\*\*[^*\n]{1,60}\*\*\s*:\s*")
+_PAREN_N = re.compile(r"\s*\(\d+\)\s*$")
+
+
+def clean_turn(text):
+    t = text or ""
+    t = _PREFIX1.sub("", t)
+    t = _PREFIX2.sub("", t)
+    return squash(t.replace("*", ""))
+
+
+def is_prabhupada(turn):
+    if turn.get("speaker_role") == "primary_lecturer":
+        return True
+    f = compact(turn.get("speaker") or "")
+    return f in ("prabhupada", "srilaprabhupada")
+
+
+def authority(d):
+    ap = d.get("authority_profile") or {}
+    return ap.get("authority_code") or "unknown", ap.get("verification_status") or "unknown"
+
+
+def parse_verse(d, parts):
+    stem = parts[-1][:-5]
+    book = parts[1]
+    vr = d.get("verse_range") or {}
+    tail = num(stem.split("_")[-1])
+    v1 = to_int(vr.get("start_verse_num"), d.get("verse_num_start"), d.get("verse_num"), tail)
+    v2 = to_int(vr.get("end_verse_num"), d.get("verse_num_end"), v1)
+    if v1 is None:
+        v1 = tail
+    if v2 is None or v2 < v1:
+        v2 = v1
+    iast = (d.get("verse_text_iast") or d.get("verse_text") or "").strip()
+    tr = (d.get("translation") or "").strip()
+    purport = d.get("purport_full") or "\n\n".join((p.get("text") or "") for p in (d.get("purport_paragraphs") or []))
+    syn = d.get("synonyms")
+    pairs = []
+    if isinstance(syn, dict):
+        for k, v in syn.items():
+            k = squash(str(k)).strip("*")
+            if k:
+                pairs.append([k, squash(str(v)) if v is not None else ""])
+    # first line of every stanza (range files hold several verses separated by blank lines)
+    firsts = []
+    stanzas = re.split(r"\n\s*\n", iast) if v2 > v1 else [iast]
+    for st in stanzas:
+        line = st.strip().split("\n")[0].strip().lstrip("*\"'“‘([ ").rstrip("* ")
+        if line and line not in firsts:
+            firsts.append(line[:140])
+    au, ve = authority(d)
+    return {
+        "k": "V", "id": stem, "book": book, "v1": v1, "v2": v2, "ct": squash(d.get("chapter_title") or ""),
+        "iast": iast, "tr": tr, "w": wc(iast) + wc(d.get("synonyms_text") or "") + wc(tr) + wc(purport),
+        "syn": pairs, "cites": find_cites(purport, cc_ctx=(book == "CC")), "first": firsts, "au": au, "ve": ve,
+    }
+
+
+def parse_lecture(d, parts):
+    stem = parts[-1][:-5]
+    m = re.match(r"^(BG|SB|CC|CONV)_v2$", parts[1])
+    if not m:
+        return None
+    segs = d.get("segments") or []
+    words = 0
+    seg_refs = []
+    flat = []
+    speakers = Counter()
+    qa_flag = False
+    no_ts = 0
+    for i, s in enumerate(segs):
+        idx = s.get("segment_index") if isinstance(s.get("segment_index"), int) else i + 1
+        w = s.get("word_count")
+        words += w if isinstance(w, int) else wc(s.get("text") or "")
+        refs = []
+        for fld in ("verse_refs", "segment_discussed_refs"):
+            for r in s.get(fld) or []:
+                if isinstance(r, str) and r not in refs:
+                    refs.append(r)
+        if refs:
+            seg_refs.append([idx, refs])
+        if s.get("has_audience_qa"):
+            qa_flag = True
+        if s.get("timestamp_start") is None:
+            no_ts += 1
+        for t in s.get("speaker_turns") or []:
+            flat.append((idx, t))
+    qa = []
+    for i, (idx, t) in enumerate(flat):
+        if is_prabhupada(t):
+            continue
+        name = squash(t.get("speaker") or "").strip("*: ")
+        if name:
+            speakers[name] += 1
+        if i + 1 >= len(flat):
+            continue
+        q = clean_turn(t.get("text"))
+        if "?" not in q or len(q) < Q_MIN:
+            continue
+        nxt = flat[i + 1][1]
+        if not is_prabhupada(nxt):
+            continue
+        a = clean_turn(nxt.get("text"))
+        if not a:
+            continue
+        qa.append([t.get("turn_id") or "%s_S%02d_T%03d" % (stem, idx, i + 1), idx, name or "Unknown", trim(q, Q_MAX), trim(a, A_MAX)])
+    llr = d.get("lecture_level_refs") or {}
+    ll = []
+    for fld in ("lecture_topic_refs", "detected_cited_refs"):
+        for r in llr.get(fld) or []:
+            if isinstance(r, str) and r not in ll:
+                ll.append(r)
+    au, ve = authority(d)
+    return {
+        "k": "L", "id": stem, "col": m.group(1), "t": squash(d.get("lecture_title") or d.get("raw_title") or stem),
+        "d": d.get("date_iso"), "loc": d.get("location"), "cat": d.get("lecture_category_type") or "unknown",
+        "wc": words, "ns": len(segs), "seg_refs": seg_refs, "ll": ll, "qa": qa_flag, "speakers": dict(speakers),
+        "qa_items": qa, "no_ts": no_ts, "au": au, "ve": ve,
+    }
+
+
+_SALUT = re.compile(r"^(?:my\s+)?(?:dear|dearest|respected|beloved|to\s+whom)\b[^\n]{0,80}$", re.I)
+
+
+def parse_letter(d, parts):
+    stem = parts[-1][:-5]
+    md = d.get("metadata") or {}
+    body = d.get("body_text") or ""
+    ps = d.get("postscript") or ""
+    rest = body.lstrip()
+    sal = (md.get("salutation") or "").strip()
+    if sal and rest.startswith(sal):
+        rest = rest[len(sal):]
+    else:
+        first, _, tail = rest.partition("\n")
+        if _SALUT.match(first.strip()) and tail.strip():
+            rest = tail
+    w = d.get("word_count")
+    au, ve = authority(d)
+    return {
+        "k": "T", "id": stem, "d": md.get("date_written"), "loc": md.get("place_written"),
+        "to": md.get("recipient_name"), "wc": w if isinstance(w, int) else wc(body) + wc(ps),
+        "sn": trim(rest.replace("*", ""), SNIPPET_MAX), "cites": find_cites(body + "\n" + ps),
+        "unres": md.get("is_reply_to") == "UNRESOLVED_REPLY", "au": au, "ve": ve,
+    }
+
+
+def parse_prose(d, parts):
+    stem = parts[-1][:-5]
+    code = parts[1]
+    text = d.get("full_chapter_text") or d.get("full_text") or "\n\n".join((c.get("text") or "") for c in (d.get("chunks") or []))
+    n = d.get("chapter_number")
+    if not isinstance(n, int) or isinstance(n, bool) or n <= 0:
+        m = re.search(r"_(?:CH|TEXT_?|CHAPTER_?)(\d+)", stem)
+        n = int(m.group(1)) if m else None
+    title = squash(d.get("chapter_title") or d.get("section") or "")
+    if title.islower():
+        title = title.capitalize()
+    if not title:
+        title = stem[len(code) + 1:].replace("_", " ").title() if stem.startswith(code + "_") else stem.replace("_", " ").title()
+    w = d.get("word_count")
+    au, ve = authority(d)
+    return {
+        "k": "B", "id": stem, "code": code, "bt": squash(d.get("book_title") or code), "n": n, "title": title,
+        "wc": w if isinstance(w, int) else wc(text), "cites": find_cites(text), "au": au, "ve": ve,
+    }
+
+
+def parse_file(rel):
+    with open(os.path.join(MIRROR, rel), "rb") as f:
+        raw = f.read()
+    sha = hashlib.sha256(raw).hexdigest()
+    rec = None
+    parts = rel.split("/")
+    if rel.endswith(".json") and len(parts) >= 2:
+        try:
+            d = json.loads(raw)
+            if not isinstance(d, dict):
+                raise ValueError("top level is not an object")
+            top = parts[0]
+            if top == "verses" and len(parts) == 3 and parts[1] in BOOK_ORDER:
+                rec = parse_verse(d, parts)
+            elif top == "lectures" and len(parts) == 3:
+                rec = parse_lecture(d, parts)
+            elif top == "letters" and len(parts) == 2:
+                rec = parse_letter(d, parts)
+            elif top == "other_texts" and len(parts) == 3:
+                rec = parse_prose(d, parts)
+        except Exception as e:  # noqa: BLE001 - a broken file must not stop the build
+            rec = {"k": "ERR", "id": rel, "err": "%s: %s" % (type(e).__name__, e)}
+    return rel, sha, len(raw), rec
+
+
+# --------------------------------------------------------------------------- places
+# name, country, lat, lng, aliases
+PLACES = [
+    ("Los Angeles", "USA", 34.0522, -118.2437, ["LA", "L.A.", "Los Angeles, California"]),
+    ("Vṛndāvana", "India", 27.5650, 77.6593, ["Vrindaban", "Vrindavan", "Vrndavana", "Vrndavan", "Vrindavana", "Brindaban", "Brindavan", "Krishna Balaram Mandir", "Krsna Balarama Mandir", "Raman Reti"]),
+    ("Bombay", "India", 19.0760, 72.8777, ["Mumbai", "Juhu", "Juhu Beach", "Hare Krsna Land", "Hare Krishna Land"]),
+    ("New York", "USA", 40.7128, -74.0060, ["New York City", "NYC", "N.Y.", "Brooklyn"]),
+    ("Māyāpur", "India", 23.4232, 88.3883, ["Mayapur", "Mayapura", "Sridhama Mayapur", "Sridham Mayapur", "Sri Mayapur", "Sri Mayapura"]),
+    ("London", "UK", 51.5074, -0.1278, []),
+    ("Bhaktivedanta Manor", "UK", 51.6686, -0.3306, ["Letchmore Heath", "Herts", "Hertfordshire", "The Manor"]),
+    ("Tittenhurst", "UK", 51.3936, -0.6481, ["Tittenhurst Park", "Tittenhurst House", "Ascot", "Ascott"]),
+    ("Calcutta", "India", 22.5726, 88.3639, ["Kolkata"]),
+    ("Honolulu", "USA", 21.3069, -157.8583, ["Hawaii"]),
+    ("Hyderabad", "India", 17.3850, 78.4867, []),
+    ("San Francisco", "USA", 37.7749, -122.4194, ["San Francisco Calif."]),
+    ("New Vrindaban", "USA", 39.9653, -80.6078, ["New Vrindavan", "New Vrndavana", "New Vrindavana", "New Vrndavan", "Moundsville", "West Virginia"]),
+    ("Montreal", "Canada", 45.5017, -73.5673, []),
+    ("Delhi", "India", 28.6139, 77.2090, ["New Delhi"]),
+    ("Tokyo", "Japan", 35.6762, 139.6503, []),
+    ("Seattle", "USA", 47.6062, -122.3321, []),
+    ("Boston", "USA", 42.3601, -71.0589, ["Allston"]),
+    ("Nairobi", "Kenya", -1.2921, 36.8219, []),
+    ("Melbourne", "Australia", -37.8136, 144.9631, []),
+    ("Allahabad", "India", 25.4358, 81.8463, ["Prayaga", "Prayag", "Kumbha Mela", "Kumbha-mela"]),
+    ("Paris", "France", 48.8566, 2.3522, []),
+    ("Sydney", "Australia", -33.8688, 151.2093, []),
+    ("Dallas", "USA", 32.7767, -96.7970, []),
+    ("Ahmedabad", "India", 23.0225, 72.5714, []),
+    ("Hamburg", "Germany", 53.5511, 9.9937, []),
+    ("Perth", "Australia", -31.9505, 115.8605, []),
+    ("Johannesburg", "South Africa", -26.2041, 28.0473, []),
+    ("Surat", "India", 21.1702, 72.8311, []),
+    ("Columbus", "USA", 39.9612, -82.9988, ["Colombus"]),
+    ("Gorakhpur", "India", 26.7606, 83.3732, ["Gorakphur"]),
+    ("Tehran", "Iran", 35.6892, 51.3890, ["Teheran"]),
+    ("Denver", "USA", 39.7392, -104.9903, []),
+    ("India", "India", 22.0, 79.0, []),
+    ("Mexico City", "Mexico", 19.4326, -99.1332, ["Mexico"]),
+    ("Chicago", "USA", 41.8781, -87.6298, ["Evanston"]),
+    ("Nellore", "India", 14.4426, 79.9865, []),
+    ("Bhubaneswar", "India", 20.2961, 85.8245, ["Bhuvane", "Bhuvanesvara", "Bhavanesvara", "Bhubaneshwar", "Bhuvaneswar", "Bhuvaneshwar"]),
+    ("Detroit", "USA", 42.3314, -83.0458, []),
+    ("Philadelphia", "USA", 39.9526, -75.1652, []),
+    ("Chandigarh", "India", 30.7333, 76.7794, []),
+    ("Navadvīpa", "India", 23.4070, 88.3650, ["Navadvipa", "Nabadwip", "Navadwip"]),
+    ("Auckland", "New Zealand", -36.8485, 174.7633, []),
+    ("Amritsar", "India", 31.6340, 74.8723, []),
+    ("Mombasa", "Kenya", -4.0435, 39.6682, ["Mombassa"]),
+    ("Jaipur", "India", 26.9124, 75.7873, []),
+    ("Amsterdam", "Netherlands", 52.3676, 4.9041, []),
+    ("Geneva", "Switzerland", 46.2044, 6.1432, []),
+    ("Rome", "Italy", 41.9028, 12.4964, []),
+    ("Toronto", "Canada", 43.6532, -79.3832, []),
+    ("Mauritius", "Mauritius", -20.2000, 57.5000, []),
+    ("Buffalo", "USA", 42.8864, -78.8784, []),
+    ("Indore", "India", 22.7196, 75.8577, []),
+    ("Berkeley", "USA", 37.8715, -122.2730, []),
+    ("Madras", "India", 13.0827, 80.2707, ["Chennai"]),
+    ("West Bengal", "India", 22.9868, 87.8550, []),
+    ("Frankfurt", "Germany", 50.1109, 8.6821, []),
+    ("Hong Kong", "Hong Kong", 22.3193, 114.1694, []),
+    ("Tirupati", "India", 13.6288, 79.4192, []),
+    ("Washington, D.C.", "USA", 38.9072, -77.0369, ["Washington D.C.", "Washington DC", "Washington"]),
+    ("Malaysia", "Malaysia", 4.2105, 101.9758, []),
+    ("Kuala Lumpur", "Malaysia", 3.1390, 101.6869, []),
+    ("Caracas", "Venezuela", 10.4806, -66.9036, []),
+    ("New Māyāpur", "France", 47.1300, 1.4400, ["New Mayapur", "New Mayapura", "Indre", "Valencay"]),
+    ("Durban", "South Africa", -29.8587, 31.0218, []),
+    ("England", "UK", 52.3555, -1.1743, ["U.K.", "UK", "United Kingdom"]),
+    ("Moscow", "Russia", 55.7558, 37.6173, []),
+    ("Mathura", "India", 27.4924, 77.6737, []),
+    ("Kanpur", "India", 26.4499, 80.3319, ["Cawnpore"]),
+    ("Stinson Beach", "USA", 37.9005, -122.6444, []),
+    ("Kenya", "Kenya", -0.0236, 37.9062, []),
+    ("Manila", "Philippines", 14.5995, 120.9842, []),
+    ("Miami", "USA", 25.7617, -80.1918, []),
+    ("Orissa", "India", 20.9517, 85.0985, []),
+    ("Jhansi", "India", 25.4484, 78.5685, []),
+    ("Cuttack", "India", 20.4625, 85.8830, []),
+    ("Long Branch", "USA", 40.3043, -73.9924, []),
+    ("Santa Fe", "USA", 35.6870, -105.9378, []),
+    ("Nasik", "India", 19.9975, 73.7898, []),
+    ("Japan", "Japan", 36.2048, 138.2529, []),
+    ("Australia", "Australia", -25.2744, 133.7751, []),
+    ("Jakarta", "Indonesia", -6.2088, 106.8456, []),
+    ("Zurich", "Switzerland", 47.3769, 8.5417, []),
+    ("Stockholm", "Sweden", 59.3293, 18.0686, []),
+    ("Uppsala", "Sweden", 59.8586, 17.6389, ["Uppsala University", "Uppsala University, Stockholm"]),
+    ("Laguna Beach", "USA", 33.5427, -117.7854, []),
+    ("France", "France", 46.2276, 2.2137, []),
+    ("Nadia", "India", 23.4700, 88.5500, []),
+    ("Rishikesh", "India", 30.0869, 78.2676, ["Hrsikesa", "Hrishikesh", "Hrsikesh"]),
+    ("Germany", "Germany", 51.1657, 10.4515, []),
+    ("Sanand", "India", 22.9922, 72.3817, []),
+    ("Visakhapatnam", "India", 17.6868, 83.2185, ["Vizag", "Vishakhapatnam"]),
+    ("Fiji", "Fiji", -17.7134, 178.0650, []),
+    ("Lautoka", "Fiji", -17.6169, 177.4505, []),
+    ("Jagannātha Purī", "India", 19.8135, 85.8312, ["Jagannatha Puri", "Puri"]),
+    ("Aligarh", "India", 27.8974, 78.0880, []),
+    ("Gainesville", "USA", 29.6516, -82.3248, []),
+    ("Pittsburgh", "USA", 40.4406, -79.9959, []),
+    ("Glasgow", "UK", 55.8642, -4.2518, []),
+    ("Baltimore", "USA", 39.2904, -76.6122, []),
+    ("New Orleans", "USA", 29.9511, -90.0715, []),
+    ("Wheeling", "USA", 40.0640, -80.7209, []),
+    ("Wardha", "India", 20.7453, 78.6022, []),
+    ("Poona", "India", 18.5204, 73.8567, ["Pune"]),
+    ("Bad Homburg", "Germany", 50.2268, 8.6182, []),
+    ("Birnagar", "India", 23.2410, 88.5590, []),
+    ("Kyoto", "Japan", 35.0116, 135.7681, []),
+    ("Haridaspur", "India", 23.0400, 88.8800, []),
+    ("Port Royal", "USA", 40.5334, -77.3886, []),
+    ("San Diego", "USA", 32.7157, -117.1611, []),
+    ("Atlanta", "USA", 33.7490, -84.3880, []),
+    ("Hamilton", "Canada", 43.2557, -79.8711, []),
+    ("Vancouver", "Canada", 49.2827, -123.1207, []),
+    ("Ottawa", "Canada", 45.4215, -75.6972, []),
+    ("Portland", "USA", 45.5152, -122.6784, []),
+    ("Houston", "USA", 29.7604, -95.3698, []),
+    ("St. Louis", "USA", 38.6270, -90.1994, ["Saint Louis", "St Louis"]),
+    ("Santa Cruz", "USA", 36.9741, -122.0308, []),
+    ("Lusaka", "Zambia", -15.3875, 28.3228, []),
+    ("Singapore", "Singapore", 1.3521, 103.8198, []),
+    ("Bangkok", "Thailand", 13.7563, 100.5018, []),
+    ("Colombo", "Sri Lanka", 6.9271, 79.8612, []),
+    ("Kathmandu", "Nepal", 27.7172, 85.3240, []),
+    ("Dacca", "Bangladesh", 23.8103, 90.4125, ["Dhaka"]),
+    ("Lucknow", "India", 26.8467, 80.9462, []),
+    ("Benares", "India", 25.3176, 82.9739, ["Varanasi", "Banaras", "Kasi"]),
+    ("Agra", "India", 27.1767, 78.0081, []),
+    ("Bangalore", "India", 12.9716, 77.5946, []),
+    ("Baroda", "India", 22.3072, 73.1812, ["Vadodara"]),
+    ("Hardwar", "India", 29.9457, 78.1642, ["Haridwar", "Hardwar"]),
+    ("Kurukṣetra", "India", 29.9695, 76.8783, ["Kuruksetra", "Kurukshetra"]),
+    ("Dvārakā", "India", 22.2442, 68.9685, ["Dvaraka", "Dwarka"]),
+    ("Berlin", "Germany", 52.5200, 13.4050, []),
+    ("Heidelberg", "Germany", 49.3988, 8.6724, []),
+    ("Copenhagen", "Denmark", 55.6761, 12.5683, []),
+    ("Edinburgh", "UK", 55.9533, -3.1883, []),
+    ("Oxford", "UK", 51.7520, -1.2577, []),
+    ("Birmingham", "UK", 52.4862, -1.8904, []),
+    ("Manchester", "UK", 53.4808, -2.2426, []),
+    ("Brisbane", "Australia", -27.4698, 153.0251, []),
+    ("Christchurch", "New Zealand", -43.5321, 172.6362, []),
+    ("Suva", "Fiji", -18.1248, 178.4501, []),
+    ("Dar es Salaam", "Tanzania", -6.7924, 39.2083, []),
+    ("Cape Town", "South Africa", -33.9249, 18.4241, []),
+    ("Buenos Aires", "Argentina", -34.6037, -58.3816, []),
+    ("Rio de Janeiro", "Brazil", -22.9068, -43.1729, []),
+    ("Sao Paulo", "Brazil", -23.5505, -46.6333, []),
+]
+JUNK_PLACES = {"", "unknown", "unknownplace", "unknownlocation", "na", "none", "null", "from", "camp", "newsletter", "iskcon",
+               "iskconinc", "themacmillancompany", "railwaycircularroad", "iskconfort", "tbd", "undated"}
+
+_PLACE_BY_ALIAS = {}
+_PREFIX_ALIASES = []
+for _row in PLACES:
+    for _a in [_row[0]] + _row[4]:
+        _PLACE_BY_ALIAS[compact(_a)] = _row
+        _f = squash(re.sub(r"[^a-z0-9 ]+", " ", fold(_a)))
+        if len(_f) >= 5:
+            _PREFIX_ALIASES.append((_f, _row))
+_PREFIX_ALIASES.sort(key=lambda x: -len(x[0]))
+
+
+def _match_place(s):
+    row = _PLACE_BY_ALIAS.get(compact(s))
+    if row:
+        return row
+    f = fold(s)
+    f_sp = re.sub(r"[^a-z0-9 ]", " ", f)
+    for alias, row in _PREFIX_ALIASES:
+        if f_sp.startswith(alias):
+            nxt = s[len(alias):len(alias) + 1]
+            if len(alias) >= 6 or not nxt or not nxt.islower():
+                return row
+    return None
+
+
+def norm_place(raw):
+    """raw location string -> (slug, name, country, lat, lng) or None when unknown."""
+    if not isinstance(raw, str):
+        return None
+    s = squash(raw).strip(" ,.;:-—")
+    if compact(s) in JUNK_PLACES or fold(s).startswith("unknown"):
+        return None
+    s2 = re.sub(r"^iskcon\s+", "", s, flags=re.I).strip()
+    if compact(s2) in JUNK_PLACES:
+        return None
+    row = _match_place(s2)
+    if not row and "," in s2:
+        head, tail = s2.split(",", 1)[0].strip(), s2.rsplit(",", 1)[1].strip()
+        row = _PLACE_BY_ALIAS.get(compact(head)) or _PLACE_BY_ALIAS.get(compact(tail))
+    if row:
+        return (slugify(row[0]), row[0], row[1], row[2], row[3])
+    name = s2.title() if s2.isupper() else s2
+    slug = slugify(name)
+    if not slug:
+        return None
+    return (slug, name, "", None, None)
+
+
+def haversine(a, b):
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 6371.0 * 2 * math.asin(min(1.0, math.sqrt(h)))
+
+
+# --------------------------------------------------------------------------- people
+_HONORIFIC = re.compile(r"^(?:mr|mrs|ms|miss|sriman|srimati|shriman|shrimati|sm)\b\.?\s+")
+_SUFFIX = re.compile(r"\s+(?:dasa|das|dasadhikari|dasa adhikari|das adhikari|adhikari|adhikary|das adhikary|brahmacari|brahmachari|brahmachary|das brahmachary|dasa brahmacari|prabhu)$")
+PERSON_ALIAS = {"hansadutta": "hamsaduta", "hansadutt": "hamsaduta", "hamsadutta": "hamsaduta"}
+_ORG_WORDS = set("manager bank agent company corporation president presidents secretary ministry sons daughters boys girls others "
+                 "devotees party trustees associates of unknown date place mr mrs dr sir messrs the all whom concern editor "
+                 "director office officer department temple iskcon society members students friends prabhus library".split())
+GENERIC_WORDS = set("""a an the another other others young old elderly american english british indian german french italian japanese
+african australian swedish dutch spanish mexican russian chinese iranian persian canadian black white hindi bengali first second
+third woman women lady ladies male female man men gentleman gentlemen boy boys girl girls child children kid kids student students
+devotee devotees guest guests reporter reporters interviewer interviewers journalist journalists press pressman professor professors
+doctor doctors dr scholar scholars ambassador mother father priest priests jesuit monk nun visitor visitors audience all everyone
+crowd people person someone somebody unknown unidentified voice voices speaker questioner passerby policeman police officer driver
+pilot stewardess waiter secretary translator interpreter host hostess announcer narrator moderator chairman president principal
+teacher lawyer judge mayor minister governor engineer scientist psychologist psychiatrist philosopher poet author editor
+photographer cameraman pandit pujari brahmana sannyasi swami yogi sadhu hippie tourist neighbor neighbour farmer worker servant
+cook nurse dentist chemist artist musician singer member members life disciple disciples brahmacari brahmacaris couple husband
+wife son daughter brother sister friend friends uncle aunt tv radio news newspaper television tape background off camera mic in of
+and mr mrs sir madam christian muslim hindu catholic cardinal bishop reverend rev public school gurukula temple commander general
+captain colonel major inspector commissioner official clerk manager director advocate landlord devotees' lady's man's with
+translating translation hindi kid passers by onlooker onlookers shopkeeper customer airport immigration customs tourist-guide guide
+several many some two three group everybody together chorus congregation lecturer karmi mayavadi indians americans
+question questions translated translator translating""".split())
+
+
+_PARENS = re.compile(r"\s*\([^)]*\)?")
+_FILLER = {"others", "other", "etc", "all others", "other trustees", "friends", "boys", "girls", "all", "company", "associates"}
+
+
+def _name_like(p):
+    return (1 <= len(p.split()) <= 3 and len(p) >= 3 and not re.search(r"\d|\.\.\.", p)
+            and not (set(re.findall(r"[a-z]+", fold(p))) & _ORG_WORDS))
+
+
+def person_parts(raw):
+    """Split a recipient string into individual names when it is clearly a list of people."""
+    s = squash(raw or "")
+    s = re.split(r"\s+[—–]\s+", s)[0].strip(" ,;")
+    if not s:
+        return ["Unknown"]
+    plain = squash(_PARENS.sub(" ", s)).strip(" ,;")
+    if plain and re.search(r",|\band\b|&", plain):
+        parts = [p.strip() for p in re.split(r"\s*(?:,|\band\b|&)\s*", plain) if p.strip()]
+        names = [p for p in parts if fold(p).strip(". ") not in _FILLER]
+        if names and len(parts) >= 2 and all(_name_like(p) for p in names):
+            return names
+    return [s]
+
+
+def person_base(name):
+    """Normalised (folded) form used to build the identity key and the slug."""
+    f = fold(_PARENS.sub(" ", name))
+    f = squash(re.sub(r"[^a-z0-9.' -]+", " ", f))
+    f = re.sub(r"\s+\d+$", "", f)
+    if " and " not in f:
+        for _ in range(2):
+            f = _HONORIFIC.sub("", f)
+    return f.strip(" .,-")
+
+
+_STARTERS = set("""just that this the there and but so it he she we you they then now here because or if in as only one another
+simply whatever somebody exactly therefore text next these those his her their our my your i is are was were what when where why
+how who which not no yes any some every everything similarly also even still such at by for from on to with without after before
+again always never sometimes suppose try let do don't does can cannot should would will may must have has had either neither both
+each many much more most same actually generally unfortunately however although though unless until while since thus hence
+otherwise anyway anyone anything nobody nothing something whether like real begin clear inquiring mind sleeping initiate take
+see come give make say says said tell ask chant hear read know think understand example question answer verse purport
+translation synonyms note point first second third fourth fifth sixth seventh last finally everywhere nowhere whoever whenever
+wherever everyone someone somehow instead indeed certainly naturally practically especially similarly originally formerly later
+today tomorrow yesterday nowadays once twice thrice kindly please thank thanks sorry well okay ok oh ah hmm""".split())
+_NUMBER_WORDS = set("""zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen
+eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand""".split())
+_LOWER_OK = set("""dasa dasi devi das de van von der la le di da del bin al mataji prabhu maharaja maharaj swami gosvami goswami or
+and of the""".split())
+CONV_CATS = {"room_conversation", "morning_walk", "interview", "press_conference", "general_conversation", "discussion"}
+
+
+def speaker_class(name):
+    """'generic' (Devotee, Indian man, Reporter (2)…), 'cand' (looks like a person's name) or 'junk'
+    (a sentence fragment that the upstream parser mistook for a speaker label, e.g. "Just like this body")."""
+    n = _PAREN_N.sub("", name).strip()
+    words = re.findall(r"[a-z']+", fold(n))
+    if not words:
+        return "junk"
+    if all(w in GENERIC_WORDS for w in words) and len(n.split()) <= 5:
+        return "generic"
+    if len(n) > 40 or len(n.split()) > 4 or re.search(r"[,;:!?\"“”()\[\]0-9]|\.\.\.", n):
+        return "junk"
+    toks = n.split()
+    if fold(toks[0]).strip(".'") in _STARTERS or not toks[0][:1].isupper():
+        return "junk"
+    for w in toks[1:]:
+        if w[:1].islower() and fold(w).strip(".'") not in _LOWER_OK and fold(w).strip(".'") not in GENERIC_WORDS:
+            return "junk"
+    if all(w in _NUMBER_WORDS for w in re.split(r"[\s-]+", fold(n))):
+        return "junk"
+    return "cand"
+
+
+# --------------------------------------------------------------------------- output
+WRITTEN = set()
+
+
+def write_json(rel, obj):
+    path = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp%d" % os.getpid()
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, path)
+    WRITTEN.add(rel)
+
+
+def write_text(rel, text):
+    path = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp%d" % os.getpid()
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    os.replace(tmp, path)
+    WRITTEN.add(rel)
+
+
+def list_mirror():
+    files = []
+    for base, dirs, names in os.walk(MIRROR):
+        dirs.sort()
+        for n in names:
+            rel = os.path.relpath(os.path.join(base, n), MIRROR).replace(os.sep, "/")
+            files.append(rel)
+    files.sort()
+    return files
+
+
+def main():
+    t0 = time.time()
+    if not os.path.isdir(MIRROR):
+        sys.exit("mirror not found: %s" % MIRROR)
+    files = list_mirror()
+    procs = int(os.environ.get("INDEX_JOBS") or 0) or min(8, os.cpu_count() or 2)
+    with Pool(procs) as pool:
+        results = pool.map(parse_file, files, chunksize=96)
+    print("parsed %d files in %.1fs (%d procs)" % (len(files), time.time() - t0, procs), flush=True)
+
+    verses, lectures, letters, prose, errors = [], [], [], [], []
+    sums, sizes = [], {}
+    for rel, sha, size, rec in results:
+        sums.append((sha, rel))
+        sizes[rel] = size
+        if not rec:
+            continue
+        k = rec["k"]
+        if k == "V":
+            verses.append(rec)
+        elif k == "L":
+            lectures.append(rec)
+        elif k == "T":
+            letters.append(rec)
+        elif k == "B":
+            prose.append(rec)
+        else:
+            errors.append(rec)
+    del results
+    verses.sort(key=lambda v: order_key(v["id"]))
+    lectures.sort(key=lambda r: (r["id"]))
+    letters.sort(key=lambda r: (r["id"]))
+    notes = {"parseErrors": errors[:50]}
+
+    # ------------------------------------------------------------------ verse resolver
+    vmap = {}
+    verse_by_id = {}
+    for v in verses:
+        verse_by_id[v["id"]] = v
+        m = vmap.setdefault(div_tuple(v["id"]), {})
+        for n in range(v["v1"], v["v2"] + 1):
+            m.setdefault(n, v["id"])
+
+    def resolve(key, v1, v2=None):
+        m = vmap.get(tuple(key))
+        if not m:
+            return []
+        if v2 is None or v2 <= v1 or v2 - v1 > RANGE_CAP:
+            r = m.get(v1)
+            return [r] if r else []
+        out = []
+        for n in range(v1, v2 + 1):
+            r = m.get(n)
+            if r and r not in out:
+                out.append(r)
+        return out
+
+    # ------------------------------------------------------------------ dates / places
+    places = {}
+
+    def place_of(raw, kind, d):
+        p = norm_place(raw)
+        if not p:
+            return None, None
+        slug, name, country, lat, lng = p
+        pl = places.get(slug)
+        if not pl:
+            pl = places[slug] = {"slug": slug, "name": name, "country": country, "lat": lat, "lng": lng, "lectures": 0,
+                                 "letters": 0, "first": None, "last": None, "byYear": {}, "_raw": Counter()}
+        pl["_raw"][squash(raw)] += 1
+        pl["lectures" if kind == "L" else "letters"] += 1
+        if d:
+            if not pl["first"] or d < pl["first"]:
+                pl["first"] = d
+            if not pl["last"] or d > pl["last"]:
+                pl["last"] = d
+            by = pl["byYear"].setdefault(d[:4], [0, 0])
+            by[0 if kind == "L" else 1] += 1
+        return slug, name
+
+    # ------------------------------------------------------------------ xref
+    xref = defaultdict(set)
+    flows = Counter()
+    unresolved = {"L": Counter(), "T": Counter(), "B": Counter(), "V": Counter()}
+    other_scripture = Counter()
+    malformed = Counter()
+    resolved_n = Counter()
+
+    def label_of(key, v1):
+        return "_".join(str(x) for x in key) + "_" + str(v1)
+
+    def add_xref(vid, kind, src, seg, flow_from):
+        e = (kind, src, seg)
+        s = xref[vid]
+        if e in s:
+            return
+        s.add(e)
+        book = vid.split("_")[0]
+        flows[(flow_from, book)] += 1
+        if book in ("SB", "CC"):
+            flows[(flow_from, xref_shard(vid))] += 1
+
+    # lectures -------------------------------------------------------------
+    lecture_rows = []
+    people = {}
+
+    def person(name):
+        base = person_base(name)
+        m = _SUFFIX.search(base)
+        return base, (base[:m.start()] if m else None)
+
+    # first pass over names so that "X dasa" merges into "X" only when "X" exists on its own
+    raw_names = Counter()
+    for r in letters:
+        for nm in person_parts(r["to"] if isinstance(r["to"], str) else ""):
+            raw_names[compact(person_base(nm))] += 1
+    # A speaker label becomes a person only when it looks like a name AND is corroborated: it speaks in a
+    # conversation-type recording, or in 2+ recordings, or 3+ times in one, or is also a letter recipient. In classes the upstream
+    # parser often mistook "Just like this body: ..." for a speaker label; those are dropped (also from Q&A).
+    sp_class = {}
+    sp_lectures, sp_conv = Counter(), set()
+    for r in lectures:
+        for nm in r["speakers"]:
+            c = sp_class.get(nm)
+            if c is None:
+                c = sp_class[nm] = speaker_class(nm)
+            if c == "cand":
+                k = compact(person_base(_PAREN_N.sub("", nm).strip()))
+                sp_lectures[k] += 1
+                if r["cat"] in CONV_CATS or r["speakers"][nm] >= 3:
+                    sp_conv.add(k)
+    sp_ok = {k for k in sp_lectures if k and (k in sp_conv or sp_lectures[k] >= 2 or k in raw_names)}
+    junk_speakers = Counter()
+    for k in sp_ok:
+        raw_names[k] += sp_lectures[k]
+
+    def speaker_kind(nm):
+        c = sp_class.get(nm) or speaker_class(nm)
+        if c == "cand" and compact(person_base(_PAREN_N.sub("", nm).strip())) not in sp_ok:
+            return "junk"
+        return c
+
+    def person_key(name):
+        base, stripped = person(name)
+        key = compact(base)
+        if stripped:
+            sk = compact(stripped)
+            if (len(stripped.split()) >= 2 or len(sk) >= 7) and sk in raw_names:
+                key, base = sk, stripped
+        return PERSON_ALIAS.get(key, key), base
+
+    def person_add(name, kind, item_id, d):
+        key, base = person_key(name)
+        if not key:
+            key, base = "unknown", "unknown"
+        p = people.get(key)
+        if not p:
+            p = people[key] = {"names": Counter(), "bases": {}, "L": [], "T": [], "first": None, "last": None}
+        disp = squash(name)
+        p["names"][disp] += 1
+        p["bases"].setdefault(disp, base)
+        if item_id not in p[kind]:
+            p[kind].append(item_id)
+        if d:
+            if not p["first"] or d < p["first"]:
+                p["first"] = d
+            if not p["last"] or d > p["last"]:
+                p["last"] = d
+        return key
+
+    qa_all = []
+    bad_dates = {"lectures": 0, "letters": 0}
+    seg_no_ts = 0
+    unknown_loc = 0
+    by_year = {}
+    categories = Counter()
+    authority_c, verification_c = Counter(), Counter()
+    words_col = Counter()
+    days = {}
+
+    def year_row(y):
+        return by_year.setdefault(y, {"lectures": 0, "letters": 0, "words": 0, "byCat": {}})
+
+    def day_add(d, kind, item_id, slug):
+        if not d:
+            return
+        e = days.setdefault(d, {"L": [], "T": [], "_p": Counter(), "_pl": Counter()})
+        e[kind].append(item_id)
+        if slug:
+            e["_p"][slug] += 1
+            if kind == "L":
+                e["_pl"][slug] += 1
+
+    for r in lectures:
+        d = valid_date(r["d"])
+        if r["d"] and not d:
+            bad_dates["lectures"] += 1
+        slug, name = place_of(r["loc"], "L", d)
+        if not slug:
+            unknown_loc += 1
+        cat = r["cat"]
+        categories[cat] += 1
+        seg_no_ts += r["no_ts"]
+        words_col["lectures"] += r["wc"]
+        authority_c[r["au"]] += 1
+        verification_c[r["ve"]] += 1
+        if d:
+            yr = year_row(d[:4])
+            yr["lectures"] += 1
+            yr["words"] += r["wc"]
+            yr["byCat"][cat] = yr["byCat"].get(cat, 0) + 1
+        day_add(d, "L", r["id"], slug)
+        refs = []
+        seen_in_seg = set()
+        for idx, rr in r["seg_refs"]:
+            for ref in rr:
+                pr = parse_ref(ref)
+                if pr == "other":
+                    other_scripture[ref] += 1
+                    continue
+                if pr is None:
+                    malformed[ref] += 1
+                    continue
+                ids = resolve(*pr)
+                if not ids:
+                    unresolved["L"][ref] += 1
+                    continue
+                resolved_n["L"] += 1
+                for vid in ids:
+                    add_xref(vid, "L", r["id"], idx, cat)
+                    seen_in_seg.add(vid)
+                    if vid not in refs:
+                        refs.append(vid)
+        for ref in r["ll"]:
+            pr = parse_ref(ref)
+            if pr == "other":
+                other_scripture[ref] += 1
+                continue
+            if pr is None:
+                malformed[ref] += 1
+                continue
+            ids = resolve(*pr)
+            if not ids:
+                unresolved["L"][ref] += 1
+                continue
+            resolved_n["L"] += 1
+            for vid in ids:
+                if vid not in seen_in_seg:
+                    add_xref(vid, "L", r["id"], None, cat)
+                if vid not in refs:
+                    refs.append(vid)
+        refs.sort(key=order_key)
+        sp_keys = []
+        sp_slug_by_name = {}
+        kinds = {}
+        for nm in r["speakers"]:
+            kind = kinds[nm] = speaker_kind(nm)
+            if kind == "junk":
+                junk_speakers[nm] += r["speakers"][nm]
+            if kind != "cand":
+                continue
+            key = person_add(_PAREN_N.sub("", nm).strip(), "L", r["id"], d)
+            sp_slug_by_name[nm] = key
+            if key not in sp_keys:
+                sp_keys.append(key)
+        for q in r["qa_items"]:
+            if kinds.get(q[2], "generic") == "junk":
+                continue
+            qa_all.append({"id": q[0], "lec": r["id"], "seg": q[1], "d": d, "loc": name, "cat": cat, "who": q[2],
+                           "_k": sp_slug_by_name.get(q[2]), "q": q[3], "a": q[4]})
+        lecture_rows.append({"id": r["id"], "col": r["col"], "t": r["t"], "d": d, "loc": name, "place": slug, "cat": cat,
+                             "wc": r["wc"], "ns": r["ns"], "refs": refs, "qa": bool(r["qa"]), "sp": sp_keys})
+
+    # letters --------------------------------------------------------------
+    letter_rows = []
+    undated_letters = 0
+    unresolved_replies = 0
+    for r in letters:
+        d = valid_date(r["d"])
+        if r["d"] and not d:
+            bad_dates["letters"] += 1
+        if not d:
+            undated_letters += 1
+        if r["unres"]:
+            unresolved_replies += 1
+        slug, name = place_of(r["loc"], "T", d)
+        if not slug:
+            unknown_loc += 1
+        words_col["letters"] += r["wc"]
+        authority_c[r["au"]] += 1
+        verification_c[r["ve"]] += 1
+        if d:
+            yr = year_row(d[:4])
+            yr["letters"] += 1
+            yr["words"] += r["wc"]
+        day_add(d, "T", r["id"], slug)
+        refs = []
+        for key, v1, v2 in r["cites"]:
+            ids = resolve(key, v1, v2)
+            if not ids:
+                unresolved["T"][label_of(key, v1)] += 1
+                continue
+            resolved_n["T"] += 1
+            for vid in ids:
+                add_xref(vid, "T", r["id"], None, "letter")
+                if vid not in refs:
+                    refs.append(vid)
+        refs.sort(key=order_key)
+        raw_to = r["to"] if isinstance(r["to"], str) else ""
+        parts = person_parts(raw_to)
+        keys = [person_add(nm, "T", r["id"], d) for nm in parts]
+        to_disp = squash(re.split(r"\s+[—–]\s+", raw_to)[0]) or "Unknown"
+        letter_rows.append({"id": r["id"], "d": d, "loc": name, "place": slug, "to": to_disp, "_k": keys[0], "wc": r["wc"],
+                            "sn": r["sn"], "refs": refs})
+
+    # prose books ----------------------------------------------------------
+    books = {}
+    for r in prose:
+        b = books.setdefault(r["code"], {"code": r["code"], "titles": Counter(), "chapters": []})
+        b["titles"][r["bt"]] += 1
+        b["chapters"].append(r)
+        words_col["books"] += r["wc"]
+        authority_c[r["au"]] += 1
+        verification_c[r["ve"]] += 1
+        for key, v1, v2 in r["cites"]:
+            ids = resolve(key, v1, v2)
+            if not ids:
+                unresolved["B"][label_of(key, v1)] += 1
+                continue
+            resolved_n["B"] += 1
+            for vid in ids:
+                add_xref(vid, "B", r["id"], None, "book")
+
+    _FRONT = ["TITLE", "DEDICATION", "FOREWORD", "PREFACE", "INTRO", "WORDS_FROM"]
+
+    def chapter_sort(r):
+        tail = r["id"][len(r["code"]) + 1:] if r["id"].startswith(r["code"] + "_") else r["id"]
+        for i, f in enumerate(_FRONT):
+            if tail.startswith(f) or ("_" + f) in ("_" + tail):
+                return (0, i, 0, tail)
+        if r["n"] is not None:
+            pm = re.search(r"_P(\d+)$", tail)
+            return (1, r["n"], int(pm.group(1)) if pm else 0, tail)
+        return (2, 0, 0, tail)
+
+    book_rows = []
+    for code in sorted(books):
+        b = books[code]
+        chs = sorted(b["chapters"], key=chapter_sort)
+        title = b["titles"].most_common(1)[0][0]
+        if code.endswith("_FRONT_MATTER"):
+            title += " — Front Matter"
+        book_rows.append({"code": code, "title": title, "words": sum(c["wc"] for c in chs),
+                          "chapters": [{"id": c["id"], "n": c["n"], "title": c["title"], "wc": c["wc"]} for c in chs]})
+
+    # verse purports -------------------------------------------------------
+    for v in verses:
+        words_col["verses"] += v["w"]
+        authority_c[v["au"]] += 1
+        verification_c[v["ve"]] += 1
+        for key, v1, v2 in v["cites"]:
+            ids = resolve(key, v1, v2)
+            if not ids:
+                unresolved["V"][label_of(key, v1)] += 1
+                continue
+            resolved_n["V"] += 1
+            for vid in ids:
+                if vid != v["id"]:
+                    add_xref(vid, "V", v["id"], None, "purport")
+
+    cites = {vid: len(es) for vid, es in xref.items() if es}
+
+    # ------------------------------------------------------------------ people -> slugs
+    used = {}
+    for key in sorted(people, key=lambda k: (-(len(people[k]["L"]) + len(people[k]["T"])), k)):
+        p = people[key]
+
+        def weight(item):
+            nm, c = item
+            return (c * (3 if any(ord(ch) > 127 for ch in nm) else 1), c, nm)
+        name = max(p["names"].items(), key=weight)[0]
+        slug = slugify(p["bases"].get(name, name)) or slugify(name) or key or "unknown"
+        base_slug, i = slug, 2
+        while slug in used:
+            slug = "%s-%d" % (base_slug, i)
+            i += 1
+        used[slug] = key
+        p["slug"], p["name"] = slug, name
+    key_slug = {k: p["slug"] for k, p in people.items()}
+    for row in lecture_rows:
+        row["sp"] = [key_slug[k] for k in row["sp"]]
+    for row in letter_rows:
+        row["toSlug"] = key_slug[row.pop("_k")]
+    for q in qa_all:
+        k = q.pop("_k")
+        q["whoSlug"] = key_slug.get(k) if k else None
+    lecture_date = {r["id"]: r["d"] for r in lecture_rows}
+    letter_date = {r["id"]: r["d"] for r in letter_rows}
+    people_rows = []
+    for key, p in people.items():
+        p["T"].sort(key=lambda i: (letter_date.get(i) or "9999", i))
+        p["L"].sort(key=lambda i: (lecture_date.get(i) or "9999", i))
+        stub = {"slug": p["slug"], "name": p["name"], "letters": len(p["T"]), "talks": len(p["L"]), "first": p["first"], "last": p["last"]}
+        people_rows.append(stub)
+        detail = dict(stub)
+        detail.update({"letterIds": p["T"], "lectureIds": p["L"],
+                       "aliases": [n for n, _ in p["names"].most_common() if n != p["name"]]})
+        write_json("people/%s.json" % p["slug"], detail)
+    people_rows.sort(key=lambda r: (-(r["letters"] + r["talks"]), r["slug"]))
+    write_json("people.json", people_rows)
+
+    # ------------------------------------------------------------------ verses: toc, chapters, slokas, dictionary
+    divisions = {}
+    for v in verses:
+        dk = division_key(v["id"])
+        dv = divisions.get(dk)
+        if not dv:
+            dv = divisions[dk] = {"key": dk, "book": v["book"], "title": "", "verses": [], "words": 0, "cites": 0}
+        if not dv["title"] and v["ct"]:
+            dv["title"] = v["ct"]
+        dv["verses"].append(v)
+        dv["words"] += v["w"]
+        dv["cites"] += cites.get(v["id"], 0)
+    div_keys = sorted(divisions, key=order_key)
+
+    def div_label(dk):
+        p = dk.split("_")
+        if p[0] == "BG":
+            return "Chapter %d" % num(p[1])
+        if p[0] == "SB":
+            return "Canto %d · Chapter %d" % (num(p[1]), num(p[2]))
+        if p[0] == "CC":
+            return "%s-līlā · Chapter %d" % (LILA_LABEL.get(p[1], p[1].title()), num(p[2]))
+        return BOOK_TITLES.get(p[0], dk)
+
+    def div_chapter(dk):
+        p = dk.split("_")
+        return num(p[-1]) if len(p) > 1 else 1
+
+    def verse_label(v):
+        p = v["id"].split("_")
+        b = p[0]
+        rng = "%d–%d" % (v["v1"], v["v2"]) if v["v2"] > v["v1"] else str(v["v1"])
+        if b == "BG":
+            return "%d.%s" % (num(p[1]), rng)
+        if b == "SB":
+            return "%d.%d.%s" % (num(p[1]), num(p[2]), rng)
+        if b == "CC":
+            return "%d.%s" % (num(p[2]), rng)
+        if b == "ISO" and v["v1"] == 0:
+            return "Invocation"
+        return rng
+
+    toc = {}
+    for i, dk in enumerate(div_keys):
+        dv = divisions[dk]
+        book = dv["book"]
+        if not dv["title"] and book in ("ISO", "NOI"):
+            dv["title"] = BOOK_TITLES[book]
+        prev = div_keys[i - 1] if i > 0 and divisions[div_keys[i - 1]]["book"] == book else None
+        nxt = div_keys[i + 1] if i + 1 < len(div_keys) and divisions[div_keys[i + 1]]["book"] == book else None
+        label = BOOK_PLAIN[book] if book in ("ISO", "NOI") else "%s · %s" % (BOOK_PLAIN[book], div_label(dk))
+        write_json("verses/ch/%s.json" % dk, {
+            "key": dk, "book": book, "title": dv["title"], "label": label, "prev": prev, "next": nxt,
+            "verses": [{"id": v["id"], "label": verse_label(v), "iast": v["iast"], "tr": v["tr"], "cites": cites.get(v["id"], 0)}
+                       for v in dv["verses"]]})
+        p = dk.split("_")
+        if book == "SB":
+            gkey, glabel = "SB_" + p[1], "Canto %d" % num(p[1])
+        elif book == "CC":
+            gkey, glabel = "CC_" + p[1], "%s-līlā" % LILA_LABEL.get(p[1], p[1].title())
+        else:
+            gkey, glabel = book, BOOK_TITLES[book]
+        t = toc.setdefault(book, {"book": book, "title": BOOK_TITLES[book], "groups": []})
+        if not t["groups"] or t["groups"][-1]["key"] != gkey:
+            t["groups"].append({"key": gkey, "label": glabel, "divisions": []})
+        t["groups"][-1]["divisions"].append({"key": dk, "chapter": div_chapter(dk), "title": dv["title"],
+                                             "count": len(dv["verses"]), "words": dv["words"], "cites": dv["cites"]})
+    for book in BOOK_ORDER:
+        write_json("verses/toc/%s.json" % book, toc.get(book) or {"book": book, "title": BOOK_TITLES[book], "groups": []})
+
+    slokas = defaultdict(list)
+    for v in verses:
+        for line in v["first"]:
+            slokas[dict_letter(line)].append([line, v["id"]])
+    for letter, rows in slokas.items():
+        rows.sort(key=lambda r: (fold(r[0]), order_key(r[1])))
+        write_json("slokas/%s.json" % letter, rows)
+    sloka_total = sum(len(r) for r in slokas.values())
+
+    dic = {}
+    for v in verses:
+        for w, meaning in v["syn"]:
+            e = dic.get(w)
+            if not e:
+                e = dic[w] = [0, Counter(), []]
+            e[0] += 1
+            if meaning:
+                e[1][meaning] += 1
+            if len(e[2]) < 60:
+                e[2].append(v["id"])
+    dict_shards = defaultdict(dict)
+    for w in sorted(dic, key=lambda x: (fold(x), x)):
+        n, meanings, vids = dic[w]
+        dict_shards[dict_letter(w)][w] = {"n": n, "m": [[m, c] for m, c in meanings.most_common(12)], "v": vids}
+    for letter, shard in dict_shards.items():
+        write_json("dict/%s.json" % letter, shard)
+    write_json("dict/index.json", {
+        "total": len(dic), "letters": {k: len(dict_shards[k]) for k in sorted(dict_shards)},
+        "top": [[w, e[0]] for w, e in sorted(dic.items(), key=lambda kv: (-kv[1][0], kv[0]))[:300]]})
+
+    # ------------------------------------------------------------------ xref shards, citecounts
+    kind_order = {"L": 0, "T": 1, "B": 2, "V": 3}
+    shards = defaultdict(dict)
+    for vid in sorted(xref, key=order_key):
+        es = sorted(xref[vid], key=lambda e: (kind_order[e[0]], e[1], e[2] or 0))
+        shards[xref_shard(vid)][vid] = [[e[0], e[1], e[2]] for e in es]
+    for name in sorted({xref_shard(v["id"]) for v in verses} | set(shards)):
+        write_json("xref/%s.json" % name, shards.get(name, {}))
+    write_json("citecounts.json", {vid: cites[vid] for vid in sorted(cites, key=order_key)})
+
+    # ------------------------------------------------------------------ lists
+    lecture_rows.sort(key=lambda r: (r["d"] or "9999", r["id"]))
+    letter_rows.sort(key=lambda r: (r["d"] or "9999", r["id"]))
+    write_json("lectures.json", lecture_rows)
+    write_json("letters.json", letter_rows)
+    write_json("books.json", book_rows)
+
+    # ------------------------------------------------------------------ places, days, journey
+    place_rows = []
+    for pl in places.values():
+        row = {k: pl[k] for k in ("slug", "name", "country", "lat", "lng", "lectures", "letters", "first", "last")}
+        row["byYear"] = {y: pl["byYear"][y] for y in sorted(pl["byYear"])}
+        place_rows.append(row)
+    place_rows.sort(key=lambda r: (-(r["lectures"] + r["letters"]), r["slug"]))
+    write_json("places.json", place_rows)
+    geo = {r["slug"]: (r["lat"], r["lng"]) for r in place_rows if r["lat"] is not None}
+
+    days_out = {}
+    seq = []
+    for d in sorted(days):
+        e = days[d]
+        o = {}
+        if e["L"]:
+            o["L"] = sorted(e["L"])
+        if e["T"]:
+            o["T"] = sorted(e["T"])
+        pick = None
+        if e["_p"]:
+            top = max(e["_p"].values())
+            cands = sorted(s for s, c in e["_p"].items() if c == top)
+            pick = max(cands, key=lambda s: (e["_pl"].get(s, 0), s)) if len(cands) > 1 else cands[0]
+            o["place"] = pick
+        days_out[d] = o
+        if pick:
+            seq.append((d, pick, e["_p"][pick]))
+    write_json("days.json", days_out)
+
+    stays = []
+    for d, slug, n in seq:
+        if stays and stays[-1]["place"] == slug:
+            stays[-1]["to"] = d
+            stays[-1]["n"] += n
+        else:
+            stays.append({"from": d, "to": d, "place": slug, "n": n})
+    # absorb single-item outliers: A, X(1 item), A within 4 days where X is > 1000 km from A (a mis-dated item)
+    smoothed = 0
+    changed = True
+    while changed:
+        changed = False
+        for i in range(1, len(stays) - 1):
+            a, x, b = stays[i - 1], stays[i], stays[i + 1]
+            if x["n"] != 1 or a["place"] != b["place"] or a["place"] not in geo or x["place"] not in geo:
+                continue
+            gap = (datetime.date.fromisoformat(b["from"]) - datetime.date.fromisoformat(a["to"])).days
+            if gap <= 4 and haversine(geo[a["place"]], geo[x["place"]]) > 1000:
+                a["to"] = b["to"]
+                a["n"] += b["n"]
+                del stays[i:i + 2]
+                smoothed += 1
+                changed = True
+                break
+    write_json("journey.json", stays)
+
+    # ------------------------------------------------------------------ Q&A
+    qa_by_year = defaultdict(list)
+    for q in qa_all:
+        qa_by_year[q["d"][:4] if q["d"] else "unknown"].append(
+            {"id": q["id"], "lec": q["lec"], "seg": q["seg"], "d": q["d"], "loc": q["loc"], "cat": q["cat"], "who": q["who"],
+             "whoSlug": q["whoSlug"], "q": q["q"], "a": q["a"]})
+    for y, rows in qa_by_year.items():
+        rows.sort(key=lambda r: (r["d"] or "9999", r["lec"], r["seg"], r["id"]))
+        write_json("qa/%s.json" % y, rows)
+    write_json("qa/index.json", {"total": len(qa_all), "years": {y: len(qa_by_year[y]) for y in sorted(qa_by_year)}})
+
+    # ------------------------------------------------------------------ SHA256SUMS + raw file browser
+    write_text("SHA256SUMS.txt", "".join("%s  %s\n" % (sha, rel) for sha, rel in sums))
+    tree = defaultdict(lambda: {"dirs": set(), "files": []})
+    tree[""]
+    for rel in files:
+        parts = rel.split("/")
+        for i in range(len(parts) - 1):
+            tree["/".join(parts[:i])]["dirs"].add(parts[i])
+        tree["/".join(parts[:-1])]["files"].append([parts[-1], sizes[rel]])
+    dir_rows = []
+    for dpath in sorted(tree):
+        node = tree[dpath]
+        shard = "files/%s.json" % (dpath.replace("/", "__") if dpath else "_root")
+        below = [r for r in files if not dpath or r.startswith(dpath + "/")]
+        write_json(shard, {"path": dpath, "dirs": sorted(node["dirs"]), "files": sorted(node["files"])})
+        dir_rows.append({"path": dpath, "dirs": sorted(node["dirs"]), "files": len(node["files"]),
+                         "bytes": sum(s for _, s in node["files"]), "totalFiles": len(below),
+                         "totalBytes": sum(sizes[r] for r in below), "shard": shard})
+    write_json("files.json", {"base": "corpus/stage3", "files": len(files), "bytes": sum(sizes.values()), "dirs": dir_rows})
+
+    # ------------------------------------------------------------------ stats (+ atlas)
+    def node(name, key, href, words, items, children=None):
+        n = {"name": name, "key": key, "href": href, "words": words, "items": items}
+        if children is not None:
+            n["children"] = children
+        return n
+
+    verse_children = []
+    verse_books = []
+    for book in BOOK_ORDER:
+        t = toc.get(book)
+        if not t:
+            continue
+        groups = []
+        for g in t["groups"]:
+            chs = [node(("Chapter %d" % dv["chapter"]) + (" · " + dv["title"] if dv["title"] and book not in ("ISO", "NOI") else "")
+                        if book not in ("ISO", "NOI") else BOOK_TITLES[book],
+                        dv["key"], "/read/%s/%s" % (book, dv["key"]), dv["words"], dv["count"]) for dv in g["divisions"]]
+            groups.append(node(g["label"], g["key"], "/read/%s" % book, sum(c["words"] for c in chs), sum(c["items"] for c in chs), chs))
+        kids = groups if book in ("SB", "CC") else groups[0]["children"]
+        bw, bi = sum(g["words"] for g in groups), sum(g["items"] for g in groups)
+        verse_children.append(node(BOOK_TITLES[book], book, "/read/%s" % book, bw, bi, kids))
+        verse_books.append({"book": book, "title": BOOK_TITLES[book], "verses": bi,
+                            "divisions": sum(len(g["divisions"]) for g in t["groups"]), "words": bw})
+    lec_children = []
+    for col in LECTURE_COLS:
+        rows = [r for r in lecture_rows if r["col"] == col]
+        if not rows:
+            continue
+        yrs = defaultdict(lambda: [0, 0])
+        for r in rows:
+            y = r["d"][:4] if r["d"] else "Undated"
+            yrs[y][0] += r["wc"]
+            yrs[y][1] += 1
+        kids = [node(y, "lectures/%s/%s" % (col, y), "/lectures?col=%s&year=%s" % (col, y), yrs[y][0], yrs[y][1]) for y in sorted(yrs)]
+        lec_children.append(node(COL_LABEL[col], "lectures/" + col, "/lectures?col=" + col,
+                                 sum(k["words"] for k in kids), sum(k["items"] for k in kids), kids))
+    yrs = defaultdict(lambda: [0, 0])
+    for r in letter_rows:
+        y = r["d"][:4] if r["d"] else "Undated"
+        yrs[y][0] += r["wc"]
+        yrs[y][1] += 1
+    let_children = [node(y, "letters/" + y, "/letters?year=" + y, yrs[y][0], yrs[y][1]) for y in sorted(yrs)]
+    book_children = [node(b["title"], "books/" + b["code"], "/books/" + b["code"], b["words"], len(b["chapters"]),
+                          [node(c["title"], c["id"], "/books/%s/%s" % (b["code"], c["id"]), c["wc"], 1) for c in b["chapters"]])
+                     for b in book_rows]
+    tops = [
+        node("Verses", "verses", "/read", sum(c["words"] for c in verse_children), sum(c["items"] for c in verse_children), verse_children),
+        node("Lectures & conversations", "lectures", "/lectures", sum(c["words"] for c in lec_children), sum(c["items"] for c in lec_children), lec_children),
+        node("Letters", "letters", "/letters", sum(c["words"] for c in let_children), sum(c["items"] for c in let_children), let_children),
+        node("Books", "books", "/books", sum(c["words"] for c in book_children), sum(c["items"] for c in book_children), book_children),
+    ]
+    atlas = node("Vāṇī Atlas", "root", "/", sum(c["words"] for c in tops), sum(c["items"] for c in tops), tops)
+
+    top_cited = sorted(cites.items(), key=lambda kv: (-kv[1], order_key(kv[0])))[:200]
+    ungeocoded = [r for r in place_rows if r["lat"] is None]
+    stats = {
+        "byYear": {y: by_year[y] for y in sorted(by_year)},
+        "wordsByCollection": {k: words_col.get(k, 0) for k in ("verses", "lectures", "letters", "books")},
+        "topCited": [[k, n] for k, n in top_cited],
+        "flows": [{"from": f, "to": t, "n": n} for (f, t), n in sorted(flows.items(), key=lambda kv: (-kv[1], kv[0]))],
+        "authority": dict(authority_c.most_common()),
+        "verification": dict(verification_c.most_common()),
+        "categories": dict(categories.most_common()),
+        "quality": {"undatedLetters": undated_letters, "unresolvedReplies": unresolved_replies,
+                    "segmentsWithoutTimestamps": seg_no_ts, "unknownLocations": unknown_loc, "ungeocodedPlaces": len(ungeocoded)},
+        "atlas": atlas,
+    }
+    write_json("stats.json", stats)
+
+    # ------------------------------------------------------------------ manifest
+    src = {}
+    try:
+        with open(SOURCE_JSON, encoding="utf-8") as f:
+            src = json.load(f)
+    except (OSError, ValueError):
+        src = {}
+    all_dates = [r["d"] for r in lecture_rows if r["d"]] + [r["d"] for r in letter_rows if r["d"]]
+    total_words = sum(words_col.values())
+    manifest = {
+        "generatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": {"repo": src.get("repo") or DEFAULT_REPO, "commit": src.get("commit") or "", "commitDate": src.get("commitDate") or "",
+                   "path": src.get("path") or DEFAULT_PATH},
+        "counts": {"verses": len(verses), "lectures": len(lecture_rows), "letters": len(letter_rows), "bookChapters": len(prose),
+                   "files": len(files), "words": total_words, "qa": len(qa_all), "dictWords": len(dic), "places": len(place_rows),
+                   "people": len(people_rows)},
+        "verseBooks": verse_books,
+        "proseBooks": [{"code": b["code"], "title": b["title"], "chapters": len(b["chapters"]), "words": b["words"]} for b in book_rows],
+        "years": [int(min(all_dates)[:4]), int(max(all_dates)[:4])] if all_dates else [0, 0],
+    }
+    write_json("manifest.json", manifest)
+
+    # ------------------------------------------------------------------ build report (numbers quoted in docs/INDEX_NOTES.md)
+    geo_items = sum(r["lectures"] + r["letters"] for r in place_rows if r["lat"] is not None)
+    all_items = sum(r["lectures"] + r["letters"] for r in place_rows)
+    multi = [r for r in place_rows if r["lectures"] + r["letters"] >= 2]
+    notes.update({
+        "refs": {
+            "resolved": dict(resolved_n),
+            "unresolved": {k: {"distinct": len(c), "occurrences": sum(c.values()), "top": c.most_common(25)} for k, c in unresolved.items()},
+            "malformedLectureRefs": {"distinct": len(malformed), "occurrences": sum(malformed.values()), "top": malformed.most_common(25)},
+            "otherScriptureLectureRefs": {"distinct": len(other_scripture), "occurrences": sum(other_scripture.values()), "top": other_scripture.most_common(25)},
+        },
+        "xref": {"versesCited": len(cites), "entries": sum(cites.values()),
+                 "byKind": dict(Counter(e[0] for es in xref.values() for e in es))},
+        "dates": {"invalidLectureDatesSetToNull": bad_dates["lectures"], "invalidLetterDatesSetToNull": bad_dates["letters"],
+                  "undatedLetters": undated_letters},
+        "places": {"total": len(place_rows), "geocoded": len(place_rows) - len(ungeocoded), "itemsWithPlace": all_items,
+                   "itemsGeocoded": geo_items, "placesWith2PlusItems": len(multi),
+                   "placesWith2PlusItemsGeocoded": sum(1 for r in multi if r["lat"] is not None),
+                   "ungeocoded": [[r["name"], r["lectures"] + r["letters"]] for r in ungeocoded],
+                   "itemsWithoutPlace": unknown_loc,
+                   "rawVariants": {pl["name"]: sorted(pl["_raw"]) for pl in places.values() if len(pl["_raw"]) > 1}},
+        "journey": {"stays": len(stays), "smoothedOutliers": smoothed},
+        "people": {"total": len(people_rows), "recipients": sum(1 for r in people_rows if r["letters"]),
+                   "speakers": sum(1 for r in people_rows if r["talks"]), "both": sum(1 for r in people_rows if r["letters"] and r["talks"])},
+        "qa": {"total": len(qa_all), "withPersonPage": sum(1 for q in qa_all if q["whoSlug"])},
+        "speakers": {"distinctLabels": len(sp_class), "generic": sum(1 for c in sp_class.values() if c == "generic"),
+                     "droppedAsParserArtefacts": {"distinct": len(junk_speakers), "turns": sum(junk_speakers.values()),
+                                                  "top": junk_speakers.most_common(25)}},
+        "slokas": sloka_total, "dictWords": len(dic),
+    })
+
+    # ------------------------------------------------------------------ prune stale files in owned directories
+    removed = 0
+    for d in OWNED_DIRS:
+        base = os.path.join(OUT, d)
+        for b, _, names in os.walk(base):
+            for n in names:
+                rel = os.path.relpath(os.path.join(b, n), OUT).replace(os.sep, "/")
+                if rel not in WRITTEN:
+                    os.remove(os.path.join(b, n))
+                    removed += 1
+    sizes_out = {}
+    total_out, biggest = 0, []
+    for b, _, names in os.walk(OUT):
+        for n in names:
+            p = os.path.join(b, n)
+            rel = os.path.relpath(p, OUT).replace(os.sep, "/")
+            s = os.path.getsize(p)
+            if rel in WRITTEN:
+                total_out += s
+                top = rel.split("/")[0]
+                sizes_out[top] = sizes_out.get(top, 0) + s
+                biggest.append((s, rel))
+    biggest.sort(reverse=True)
+    notes["output"] = {"files": len(WRITTEN) + 1, "bytes": total_out, "byTopLevel": dict(sorted(sizes_out.items(), key=lambda kv: -kv[1])),
+                       "largest": [[rel, s] for s, rel in biggest[:15]], "staleFilesRemoved": removed,
+                       "seconds": round(time.time() - t0, 1)}
+    write_json("build_report.json", notes)
+
+    print("verses %d · lectures %d · letters %d · book chapters %d · files %d · words %d" % (
+        len(verses), len(lecture_rows), len(letter_rows), len(prose), len(files), total_words))
+    print("xref: %d verses cited, %d entries · qa %d · dict %d · slokas %d · places %d (%d geocoded) · people %d · stays %d" % (
+        len(cites), sum(cites.values()), len(qa_all), len(dic), sloka_total, len(place_rows), len(place_rows) - len(ungeocoded),
+        len(people_rows), len(stays)))
+    print("unresolved refs: " + ", ".join("%s %d" % (k, sum(c.values())) for k, c in unresolved.items()) +
+          " · other-scripture lecture refs %d · malformed %d" % (sum(other_scripture.values()), sum(malformed.values())))
+    if errors:
+        print("WARNING: %d files could not be parsed, e.g. %s" % (len(errors), errors[0]), file=sys.stderr)
+    print("wrote %d files, %.1f MB to %s in %.1fs (largest: %s %.2f MB)" % (
+        len(WRITTEN), total_out / 1e6, os.path.relpath(OUT, ROOT), time.time() - t0, biggest[0][1], biggest[0][0] / 1e6))
+
+
+if __name__ == "__main__":
+    main()

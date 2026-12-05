@@ -1,0 +1,423 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { ArrowLeft, ArrowRight, BookOpenText, Braces, CalendarDays, ChevronDown, ChevronUp, Clock, Mail, MapPin, Minus, Plus, ShieldCheck, Users } from "lucide-react";
+import { useDays, useLecture, useLectureMap, useLectures, useLetterMap, usePeople } from "@/lib/data";
+import { catLabel, fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
+import { usePrefs } from "@/lib/store";
+import type { LectureCol, LectureStub, RawLecture } from "@/lib/types";
+import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { BookmarkButton } from "@/components/BookmarkButton";
+import { VerseRef } from "@/components/RichText";
+import { cn } from "@/lib/cn";
+import { NameChip, RefContext, SegmentView } from "./Transcript";
+import { COL_LABEL, byDate, catColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, readTime, resolveRefs, segAnchor, speakerKeys, stemRef, voicesOf, type Voice } from "./lib";
+
+const guessCol = (id: string): LectureCol => {
+  const m = id.match(/^[0-9A-Za-z]+_(BG|SB|CC)(?:_|$)/);
+  return (m?.[1] as LectureCol | undefined) ?? "CONV";
+};
+
+function Card({ title, icon, children, count }: { title: string; icon: ReactNode; children: ReactNode; count?: number }) {
+  return (
+    <section className="card p-4">
+      <h2 className="mb-3 flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+        <span className="text-accent">{icon}</span>{title}
+        {count != null && <span className="ml-auto rounded-full bg-raised px-2 py-0.5 text-[10px] tabular-nums tracking-normal text-muted">{nf(count)}</span>}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function TalkLink({ l, label, seg }: { l: LectureStub; label?: string; seg?: number }) {
+  return (
+    <Link to={to.lecture(l.id, seg)} className="group -mx-2 block rounded-xl px-2 py-1.5 hover:bg-raised">
+      {label && <div className="font-sans text-[10px] font-semibold uppercase tracking-widest text-faint">{label}</div>}
+      <div className="flex items-start gap-2">
+        <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: catColor(l.cat) }} />
+        <div className="min-w-0">
+          <div className="truncate text-sm font-medium text-ink group-hover:text-accent">{l.t}</div>
+          <div className="truncate text-xs text-muted">{fmtDate(l.d, { year: "numeric", month: "short", day: "numeric" })}{l.loc ? ` · ${l.loc}` : ""} · {catLabel(l.cat)}</div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+function SameDayLetters({ ids }: { ids: string[] }) {
+  const map = useLetterMap();
+  return (
+    <>
+      {ids.map((id) => {
+        const l = map.data?.get(id);
+        return (
+          <Link key={id} to={to.letter(id)} className="group -mx-2 block rounded-xl px-2 py-1.5 hover:bg-raised">
+            <div className="flex items-start gap-2">
+              <Mail className="mt-0.5 size-3.5 shrink-0 text-letters" />
+              <div className="min-w-0">
+                <div className="truncate text-sm font-medium text-ink group-hover:text-accent">Letter to {l?.to ?? id.replace(/^LTR_\d+_/, "").replace(/_\d+$/, "").replace(/_/g, " ")}</div>
+                {l?.sn && <div className="line-clamp-2 text-xs text-muted">{l.sn}</div>}
+              </div>
+            </div>
+          </Link>
+        );
+      })}
+    </>
+  );
+}
+
+function OtherTalks({ verses, all, selfId }: { verses: string[]; all: LectureStub[]; selfId: string }) {
+  const [sel, setSel] = useState(verses[0]);
+  const cur = verses.includes(sel) ? sel : verses[0];
+  const [more, setMore] = useState(false);
+  const hits = useMemo(() => all.filter((l) => l.id !== selfId && l.refs.includes(cur)).sort(byDate), [all, cur, selfId]);
+  const shown = more ? hits.slice(0, 40) : hits.slice(0, 6);
+  return (
+    <Card title="Other talks on this verse" icon={<BookOpenText className="size-3.5" />} count={hits.length}>
+      {verses.length > 1 && (
+        <div className="mb-2 flex flex-wrap gap-1.5" role="tablist" aria-label="Verse">
+          {verses.map((v) => (
+            <button key={v} type="button" role="tab" aria-selected={v === cur} onClick={() => { setSel(v); setMore(false); }}
+              className={cn("chip transition-colors", v === cur ? "!border-accent !bg-accent-soft !text-accent" : "hover:text-ink")}>{verseLabel(v)}</button>
+          ))}
+        </div>
+      )}
+      {hits.length === 0 && <p className="text-sm text-muted">No other talk in the corpus cites {verseLabel(cur)}.</p>}
+      {shown.map((l) => <TalkLink key={l.id} l={l} />)}
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+        {hits.length > 6 && <button type="button" onClick={() => setMore(!more)} className="text-accent hover:underline">{more ? "Show fewer" : `Show ${Math.min(40, hits.length) - 6} more`}</button>}
+        <VerseRef id={cur} className="text-xs">Read {verseLabel(cur)}</VerseRef>
+        <Link to={to.verse(cur)} className="text-muted hover:text-accent">Everything on this verse →</Link>
+      </div>
+    </Card>
+  );
+}
+
+function Rail({ segs, active, onJump }: { segs: { n: number; wc: number; qa: boolean; refs: number }[]; active: number; onJump: (n: number) => void }) {
+  const total = segs.length;
+  return (
+    <nav aria-label="Segments of this talk" className="sticky top-24 hidden w-14 flex-col xl:flex" style={{ height: `min(calc(100dvh - 8rem), ${Math.max(180, total * 56)}px)` }}>
+      <div className="mb-2 text-right font-sans text-[11px] font-semibold tabular-nums text-ink">S{pad2(active)}<span className="font-normal text-faint"> / {total}</span></div>
+      <ol className="flex min-h-0 flex-1 flex-col gap-[3px]">
+        {segs.map((s) => (
+          <li key={s.n} className="flex min-h-[5px]" style={{ flexGrow: Math.max(40, s.wc) }}>
+            <button type="button" onClick={() => onJump(s.n)} aria-current={s.n === active ? "step" : undefined}
+              aria-label={`Segment ${s.n} of ${total}, ${readTime(s.wc)}`} title={`S${pad2(s.n)} · ${nf(s.wc)} words${s.refs ? ` · ${s.refs} verse${s.refs > 1 ? "s" : ""}` : ""}${s.qa ? " · Q&A" : ""}`}
+              className="group flex w-full items-stretch justify-end gap-1.5 focus-visible:outline-2 focus-visible:outline-accent">
+              <span className={cn("self-center font-sans text-[9px] tabular-nums leading-none", s.n === active ? "text-accent" : "text-transparent group-hover:text-muted")}>{pad2(s.n)}</span>
+              <span className="flex w-1.5 flex-col justify-center gap-0.5">
+                {s.refs > 0 && <span className="size-1.5 rounded-full bg-verses" />}
+                {s.qa && <span className="size-1.5 rounded-full bg-convo" />}
+              </span>
+              <span className={cn("w-1.5 rounded-full transition-all duration-300", s.n < active ? "bg-accent/45" : s.n === active ? "w-2 bg-accent" : "bg-line group-hover:bg-faint")} />
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-2 space-y-0.5 text-right font-sans text-[9px] text-faint">
+        <div><span className="mr-1 inline-block size-1.5 rounded-full bg-verses" />verse</div>
+        <div><span className="mr-1 inline-block size-1.5 rounded-full bg-convo" />Q&amp;A</div>
+      </div>
+    </nav>
+  );
+}
+
+export default function LecturePage() {
+  const { id = "" } = useParams();
+  const location = useLocation();
+  const reduce = useReducedMotion();
+  const lectures = useLectures();
+  const map = useLectureMap();
+  const stub = map.data?.get(id);
+  // Without the index (still generating, or an id it does not know) the folder is inferred from the id.
+  const col: LectureCol | undefined = stub?.col ?? (lectures.isError || (map.data && !stub) ? guessCol(id) : undefined);
+  const lec = useLecture(col ? id : undefined, col);
+  const days = useDays();
+  const people = usePeople();
+  const { readingScale, setReadingScale } = usePrefs();
+
+  const raw: RawLecture | undefined = lec.data;
+  const segments = raw?.segments ?? EMPTY;
+  const parsed = useMemo(() => parseTalk(segments), [segments]);
+  const voices = useMemo(() => voicesOf(parsed), [parsed]);
+  const voiceMap = useMemo(() => new Map(voices.map((v) => [v.key, v])), [voices]);
+  const others = voices.filter((v) => !v.isP);
+  const totalWords = voices.reduce((a, v) => a + v.words, 0) || 1;
+
+  const meta = useMemo(() => {
+    const rawRefs = [...new Set((raw?.lecture_level_refs?.detected_cited_refs ?? []).filter(isVerseId).map(stemRef))];
+    return {
+      title: stub?.t ?? raw?.lecture_title ?? id.replace(/_/g, " "),
+      date: stub?.d ?? raw?.date_iso ?? null,
+      loc: stub?.loc ?? raw?.location ?? null,
+      place: stub?.place ?? null,
+      cat: stub?.cat ?? raw?.lecture_category_type ?? "",
+      wc: stub?.wc ?? segments.reduce((a, s) => a + (s.word_count || 0), 0),
+      refs: stub?.refs ?? rawRefs,
+      sp: stub?.sp ?? [],
+    };
+  }, [stub, raw, id, segments]);
+  const resolve = useMemo(() => makeResolver(meta.refs), [meta.refs]);
+  const segRefs = useMemo(() => segments.map((s) => resolveRefs(s.segment_discussed_refs?.length ? s.segment_discussed_refs : s.verse_refs, resolve)), [segments, resolve]);
+  const topicRefs = useMemo(() => {
+    const t = resolveRefs(raw?.lecture_level_refs?.lecture_topic_refs, resolve);
+    return (t.length ? t : meta.refs).slice(0, 6);
+  }, [raw, resolve, meta.refs]);
+
+  /** transcript speaker -> person page, only for speakers the index lists for this talk */
+  const links = useMemo(() => {
+    const bySlug = new Map(meta.sp.map((s) => [s.replace(/[^a-z0-9]/g, ""), s]));
+    const byName = new Map<string, string>();
+    if (people.data && meta.sp.length) { const want = new Set(meta.sp); for (const p of people.data) if (want.has(p.slug)) byName.set(nameKey(p.name), p.slug); }
+    const out = new Map<string, string>();
+    for (const v of voices) {
+      if (v.isP) continue;
+      const keys = speakerKeys(v.name);
+      const slug = keys.map((k) => bySlug.get(k) ?? byName.get(k)).find(Boolean);
+      if (slug) out.set(v.key, to.person(slug));
+    }
+    return out;
+  }, [meta.sp, people.data, voices]);
+
+  const sorted = useMemo(() => (lectures.data ? [...lectures.data].sort(byDate) : []), [lectures.data]);
+  const pos = useMemo(() => sorted.findIndex((l) => l.id === id), [sorted, id]);
+  const before = pos > 0 ? sorted[pos - 1] : undefined;
+  const after = pos >= 0 && pos < sorted.length - 1 ? sorted[pos + 1] : undefined;
+  const day = meta.date ? days.data?.[meta.date] : undefined;
+  const sameDayTalks = (day?.L ?? []).filter((x) => x !== id).map((x) => map.data?.get(x)).filter((x): x is LectureStub => !!x);
+  const sameDayLetters = day?.T ?? [];
+
+  /* ----- reading state ----- */
+  const [focus, setFocus] = useState<string | null>(null);
+  const [onlyP, setOnlyP] = useState(false);
+  const [allRefs, setAllRefs] = useState(false);
+  const [active, setActive] = useState(1);
+  const [flash, setFlash] = useState<number | null>(null);
+  const articleRef = useRef<HTMLDivElement>(null);
+  const timer = useRef(0);
+  useEffect(() => { setFocus(null); setOnlyP(false); setAllRefs(false); setActive(1); }, [id]);
+
+  const progress = useMotionValue(0);
+  const spring = useSpring(progress, { stiffness: 140, damping: 28, mass: 0.4 });
+
+  useEffect(() => {
+    if (!parsed.length) return;
+    let raf = 0;
+    const calc = () => {
+      raf = 0;
+      const art = articleRef.current;
+      const els = art?.querySelectorAll<HTMLElement>("section[data-seg]");
+      if (!art || !els) return;
+      const box = art.getBoundingClientRect(), vh = window.innerHeight;
+      // 0 when the transcript's first line reaches the reading line, 1 when its last line leaves the lower third
+      progress.set(Math.min(1, Math.max(0, (vh * 0.3 - box.top) / Math.max(1, box.height - vh * 0.4))));
+      let cur = 1;
+      for (const el of els) { if (el.getBoundingClientRect().top <= 170) cur = Number(el.dataset.seg); else break; }
+      setActive(cur);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    calc();
+    window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
+  }, [parsed, progress]);
+
+  const jump = useCallback((n: number, smooth = true) => {
+    const el = document.getElementById(segAnchor(n));
+    if (!el) return;
+    el.scrollIntoView({ behavior: smooth && !reduce ? "smooth" : "instant", block: "start" });
+    setFlash(n);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setFlash(null), 2400);
+  }, [reduce]);
+  const go = useCallback((n: number) => {
+    const t = Math.min(Math.max(1, n), segments.length);
+    window.history.replaceState(window.history.state, "", `#${segAnchor(t)}`);
+    jump(t);
+  }, [jump, segments.length]);
+
+  // #S07 on load / in-app navigation: wait for the transcript, then scroll and highlight briefly.
+  useEffect(() => {
+    if (!parsed.length) return;
+    const m = location.hash.match(/^#S0*(\d+)$/i);
+    if (!m) return;
+    const t = window.setTimeout(() => jump(Number(m[1]), false), 80);
+    return () => window.clearTimeout(t);
+  }, [parsed, location.hash, location.key, jump]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.key === "j" || e.key === "]") go(active + 1);
+      else if (e.key === "k" || e.key === "[") go(active - 1);
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [active, go]);
+
+  const railSegs = useMemo(() => segments.map((s, i) => ({ n: s.segment_index, wc: s.word_count, qa: !!s.has_audience_qa, refs: segRefs[i]?.length ?? 0 })), [segments, segRefs]);
+
+  if (!col && !lectures.isError) return <Page><Loading label="Finding this talk…" /></Page>;
+  if (lec.isError) {
+    return (
+      <Page>
+        <PageHeader crumbs={[{ label: "Talks", to: to.lectures() }, { label: id }]} title="Talk not found" lede="This talk is not in the corpus, or its file could not be loaded." />
+        <ErrorState error={lec.error} />
+        <Link to={to.lectures()} className="mt-6 inline-block text-accent underline">Browse all talks</Link>
+      </Page>
+    );
+  }
+  if (!raw || !col) return <Page><Loading label="Loading transcript…" /></Page>;
+
+  const auth = raw.authority_profile ?? {};
+  const authCode = typeof auth.authority_code === "string" ? auth.authority_code : null;
+  const authTitle = [auth.authority_family, auth.siddhanta_weight, auth.verification_status].filter((x) => typeof x === "string").join(" · ").replace(/_/g, " ");
+  const occasion = raw.lecture_occasion_name && raw.lecture_occasion_name !== meta.title ? raw.lecture_occasion_name : null;
+  const dialogue = others.length > 0;
+  const shownRefs = allRefs ? meta.refs : meta.refs.slice(0, 18);
+  const pShare = Math.round(((voices.find((v) => v.isP)?.words ?? 0) / totalWords) * 100);
+
+  return (
+    <Page wide>
+      <motion.div aria-hidden className="fixed inset-x-0 top-14 z-30 h-[3px] origin-left bg-accent" style={{ scaleX: reduce ? progress : spring }} />
+      <PageHeader
+        crumbs={[{ label: "Talks", to: to.lectures() }, { label: COL_LABEL[col], to: `${to.lectures()}?col=${col}` }, { label: meta.date ? meta.date.slice(0, 4) : "Undated", to: meta.date ? `${to.lectures()}?y=${meta.date.slice(0, 4)}` : undefined }]}
+        eyebrow={<span className="inline-flex items-center gap-2"><span className="size-2 rounded-full" style={{ background: catColor(meta.cat) }} />{catLabel(meta.cat)}</span>}
+        title={meta.title}
+        lede={occasion}
+        actions={<BookmarkButton kind="lecture" id={id} title={meta.title} href={to.lecture(id)} />}
+      />
+      <div className="-mt-3 mb-8 flex flex-wrap items-center gap-2 font-sans text-sm">
+        {meta.date
+          ? <Link to={to.day(meta.date)} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent" title="Everything from this day"><CalendarDays className="size-3.5" />{fmtDate(meta.date)}</Link>
+          : <span className="chip !py-1 !text-sm"><CalendarDays className="size-3.5" />Undated{raw.date_str_verbatim ? ` (${raw.date_str_verbatim})` : ""}</span>}
+        {meta.loc && (meta.place
+          ? <Link to={to.place(meta.place)} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent" title="Everything from this place"><MapPin className="size-3.5" />{meta.loc}</Link>
+          : <span className="chip !py-1 !text-sm"><MapPin className="size-3.5" />{meta.loc}</span>)}
+        <Link to={`${to.lectures()}?cat=${meta.cat}`} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent">{catLabel(meta.cat)}</Link>
+        <span className="chip !py-1 !text-sm tabular-nums"><Clock className="size-3.5" />{nf(meta.wc)} words · {readTime(meta.wc)} read</span>
+        <span className="chip !py-1 !text-sm tabular-nums">{segments.length} segments</span>
+        {authCode && <span className="chip !border-accent/40 !py-1 !text-sm !text-ink" title={`Authority profile: ${authTitle}`}><ShieldCheck className="size-3.5 text-accent" />Authority {authCode}</span>}
+        <Link to={to.source(rawPath.lecture(id, col))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent"><Braces className="size-3.5" />View source JSON</Link>
+      </div>
+
+      <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_19rem] xl:grid-cols-[3.5rem_minmax(0,1fr)_20rem]">
+        <div className="hidden xl:block"><Rail segs={railSegs} active={active} onJump={go} /></div>
+
+        <div className="min-w-0">
+          {/* compact jump bar where the rail does not fit */}
+          <div className="sticky top-[4.1rem] z-20 mb-2 flex items-center gap-2 rounded-full border border-line bg-surface/95 px-2 py-1.5 shadow-sm backdrop-blur xl:hidden">
+            <label htmlFor="seg-jump" className="sr-only">Jump to segment</label>
+            <select id="seg-jump" value={active} onChange={(e) => go(Number(e.target.value))}
+              className="rounded-full border border-line bg-bg px-2.5 py-1 font-sans text-xs font-medium tabular-nums text-ink">
+              {railSegs.map((s) => <option key={s.n} value={s.n}>S{pad2(s.n)} of {railSegs.length}{s.refs ? " · verse" : ""}{s.qa ? " · Q&A" : ""}</option>)}
+            </select>
+            <div className="h-1 flex-1 overflow-hidden rounded-full bg-line" aria-hidden><div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${(active / Math.max(1, railSegs.length)) * 100}%` }} /></div>
+            <button type="button" aria-label="Previous segment" onClick={() => go(active - 1)} disabled={active <= 1} className="grid size-7 place-items-center rounded-full border border-line text-muted hover:text-ink disabled:opacity-40"><ChevronUp className="size-4" /></button>
+            <button type="button" aria-label="Next segment" onClick={() => go(active + 1)} disabled={active >= railSegs.length} className="grid size-7 place-items-center rounded-full border border-line text-muted hover:text-ink disabled:opacity-40"><ChevronDown className="size-4" /></button>
+          </div>
+
+          <div className="mx-auto max-w-[44rem]">
+            <div className="flex flex-wrap items-center gap-2 font-sans text-xs text-muted">
+              <div className="flex items-center rounded-full border border-line bg-surface">
+                <button type="button" aria-label="Smaller text" onClick={() => setReadingScale(readingScale - 0.1)} className="grid size-8 place-items-center rounded-full hover:text-ink"><Minus className="size-3.5" /></button>
+                <span className="w-10 text-center tabular-nums" aria-live="polite">{Math.round(readingScale * 100)}%</span>
+                <button type="button" aria-label="Larger text" onClick={() => setReadingScale(readingScale + 0.1)} className="grid size-8 place-items-center rounded-full hover:text-ink"><Plus className="size-3.5" /></button>
+              </div>
+              {dialogue && (
+                <button type="button" aria-pressed={onlyP} onClick={() => setOnlyP(!onlyP)}
+                  className={cn("rounded-full border px-3 py-1.5 transition-colors", onlyP ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface hover:text-ink")}>
+                  Prabhupāda only
+                </button>
+              )}
+              <span className="ml-auto hidden text-faint sm:inline">Press <kbd className="rounded border border-line px-1">j</kbd> / <kbd className="rounded border border-line px-1">k</kbd> to move between segments</span>
+            </div>
+
+            <article ref={articleRef} className="mt-2">
+              <RefContext.Provider value={resolve}>
+              {segments.map((seg, i) => (
+                <SegmentView key={seg.segment_id ?? i} seg={seg} turns={parsed[i] ?? []} refs={segRefs[i] ?? []} voices={voiceMap} links={links}
+                  dialogue={dialogue} focus={focus} onlyP={onlyP} flash={flash === seg.segment_index} />
+              ))}
+              </RefContext.Provider>
+            </article>
+
+            <div className="mt-10 flex items-center gap-3 font-sans text-xs text-faint"><span className="h-px flex-1 bg-line" />End of transcript<span className="h-px flex-1 bg-line" /></div>
+            <nav aria-label="Previous and next talk" className="mt-6 grid gap-3 sm:grid-cols-2">
+              {before ? (
+                <Link to={to.lecture(before.id)} className="card group p-4 transition-colors hover:border-accent">
+                  <div className="flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-widest text-faint"><ArrowLeft className="size-3.5" />Earlier talk</div>
+                  <div className="mt-1 line-clamp-2 font-display text-lg text-ink group-hover:text-accent">{before.t}</div>
+                  <div className="mt-0.5 text-xs text-muted">{fmtDate(before.d)}{before.loc ? ` · ${before.loc}` : ""}</div>
+                </Link>
+              ) : <span />}
+              {after && (
+                <Link to={to.lecture(after.id)} className="card group p-4 text-right transition-colors hover:border-accent">
+                  <div className="flex items-center justify-end gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-widest text-faint">Next talk<ArrowRight className="size-3.5" /></div>
+                  <div className="mt-1 line-clamp-2 font-display text-lg text-ink group-hover:text-accent">{after.t}</div>
+                  <div className="mt-0.5 text-xs text-muted">{fmtDate(after.d)}{after.loc ? ` · ${after.loc}` : ""}</div>
+                </Link>
+              )}
+            </nav>
+          </div>
+        </div>
+
+        <aside className="scrollbar-thin space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-1" aria-label="About this talk">
+          {dialogue && (
+            <Card title="Voices in this talk" icon={<Users className="size-3.5" />} count={voices.length}>
+              <div className="mb-3">
+                <div className="flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden>
+                  {voices.filter((v) => v.words / totalWords > 0.004).map((v) => <span key={v.key} style={{ flexGrow: v.words, background: v.hue }} />)}
+                </div>
+                <div className="mt-1.5 text-xs text-muted">Prabhupāda speaks <span className="font-semibold tabular-nums text-ink">{pShare}%</span> of the words.</div>
+              </div>
+              <ul className="space-y-1">
+                {voices.map((v: Voice) => (
+                  <li key={v.key} className="flex items-center gap-2">
+                    <button type="button" aria-pressed={focus === v.key} onClick={() => setFocus(focus === v.key ? null : v.key)} title={focus === v.key ? "Show everyone" : `Highlight ${v.name}`}
+                      className={cn("flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-raised", focus === v.key && "bg-raised ring-1 ring-accent/50")}>
+                      <NameChip voice={v} />
+                      <span className="ml-auto shrink-0 text-[11px] tabular-nums text-faint">{nf(v.turns)} turn{v.turns === 1 ? "" : "s"}</span>
+                    </button>
+                    {links.get(v.key) && <Link to={links.get(v.key)!} aria-label={`${v.name}: person page`} className="shrink-0 text-xs text-muted hover:text-accent">→</Link>}
+                  </li>
+                ))}
+              </ul>
+              {focus && <button type="button" onClick={() => setFocus(null)} className="mt-2 text-xs text-accent hover:underline">Clear highlight</button>}
+            </Card>
+          )}
+
+          {meta.refs.length > 0 && (
+            <Card title="Verses in this talk" icon={<BookOpenText className="size-3.5" />} count={meta.refs.length}>
+              <div className="flex flex-wrap gap-1.5">
+                {shownRefs.map((r) => <VerseRef key={r} id={r} className="chip !text-accent no-underline hover:border-accent">{verseLabel(r)}</VerseRef>)}
+              </div>
+              {meta.refs.length > 18 && <button type="button" onClick={() => setAllRefs(!allRefs)} className="mt-2 text-xs text-accent hover:underline">{allRefs ? "Show fewer" : `Show all ${meta.refs.length}`}</button>}
+            </Card>
+          )}
+
+          {meta.date && (sameDayTalks.length > 0 || sameDayLetters.length > 0) && (
+            <Card title="Same day" icon={<CalendarDays className="size-3.5" />} count={sameDayTalks.length + sameDayLetters.length}>
+              {sameDayTalks.map((l) => <TalkLink key={l.id} l={l} />)}
+              {sameDayLetters.length > 0 && <SameDayLetters ids={sameDayLetters.slice(0, 12)} />}
+              <Link to={to.day(meta.date)} className="mt-2 inline-block text-xs text-accent hover:underline">Open {fmtDate(meta.date, { day: "numeric", month: "long", year: "numeric" })} →</Link>
+            </Card>
+          )}
+
+          {(before || after) && (
+            <Card title="Before / after" icon={<Clock className="size-3.5" />}>
+              {before && <TalkLink l={before} label="Before" />}
+              {after && <TalkLink l={after} label="After" />}
+            </Card>
+          )}
+
+          {topicRefs.length > 0 && lectures.data && <OtherTalks key={id} verses={topicRefs} all={lectures.data} selfId={id} />}
+        </aside>
+      </div>
+    </Page>
+  );
+}
+const EMPTY: RawLecture["segments"] = [];

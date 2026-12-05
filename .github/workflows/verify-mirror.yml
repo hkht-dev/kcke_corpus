@@ -1,0 +1,48 @@
+name: Verify stage-3 mirror
+
+# Guarantees that nobody (human or bot) edited a mirrored stage-3 file: every file under public/corpus/stage3
+# must match the SHA-256 recorded in public/index/SHA256SUMS.txt, with no missing or extra files.
+
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-mirror-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mirror files match SHA256SUMS.txt
+        run: python3 scripts/verify_mirror.py
+      - name: Index contract smoke test
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          base = "public/index"
+          need = ["manifest.json", "citecounts.json", "lectures.json", "letters.json", "books.json", "places.json", "days.json",
+                  "journey.json", "people.json", "qa/index.json", "dict/index.json", "stats.json", "files.json", "changelog.json"]
+          need += ["verses/toc/%s.json" % b for b in ("BG", "SB", "CC", "ISO", "NOI")]
+          missing = [p for p in need if not os.path.isfile(os.path.join(base, p))]
+          if missing:
+              sys.exit("missing index files: %s" % missing)
+          m = json.load(open(os.path.join(base, "manifest.json"), encoding="utf-8"))
+          src = json.load(open("public/corpus/SOURCE.json", encoding="utf-8"))
+          if m["source"]["commit"] != src["commit"]:
+              sys.exit("manifest.json was built from %s but SOURCE.json says %s — run scripts/build_index.py" % (m["source"]["commit"], src["commit"]))
+          n = sum(1 for _ in open(os.path.join(base, "SHA256SUMS.txt"), encoding="utf-8"))
+          if n != m["counts"]["files"]:
+              sys.exit("manifest counts %d files, SHA256SUMS lists %d" % (m["counts"]["files"], n))
+          print("index OK:", m["counts"])
+          PY

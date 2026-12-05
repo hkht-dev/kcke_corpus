@@ -1,0 +1,199 @@
+/* Shared helpers for the time-and-place feature (dates, lanes, theme colours, world geometry, list rows). */
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import { feature } from "topojson-client";
+import type { Topology } from "topojson-specification";
+import type { FeatureCollection, Geometry } from "geojson";
+import { Mail, MessageCircle, Footprints, BookOpen, Sparkles } from "lucide-react";
+import type { LectureStub, LetterStub } from "@/lib/types";
+import { catLabel, fmtDate, to } from "@/lib/refs";
+import { nf } from "@/components/ui";
+import { cn } from "@/lib/cn";
+
+/* ------------------------------------------------------------------ dates */
+export const DAY = 86_400_000;
+export const isIso = (d: unknown): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(isoToMs(d));
+export function isoToMs(d: string) { return Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10) || 1); }
+export const msToIso = (t: number) => new Date(t).toISOString().slice(0, 10);
+export const addDays = (d: string, n: number) => msToIso(isoToMs(d) + n * DAY);
+export const dayNum = (d: string) => Math.round(isoToMs(d) / DAY);
+export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const pad2 = (n: number) => String(n).padStart(2, "0");
+/** "12–18 March 1972", "28 Feb – 3 Mar 1972", "30 Dec 1971 – 4 Jan 1972" */
+export function fmtRange(a: string, b: string) {
+  if (a === b) return fmtDate(a);
+  const [ya, ma] = a.split("-"); const [yb, mb] = b.split("-");
+  if (ya === yb && ma === mb) return `${+a.slice(8)}–${fmtDate(b)}`;
+  if (ya === yb) return `${fmtDate(a, { day: "numeric", month: "short" })} – ${fmtDate(b, { day: "numeric", month: "short", year: "numeric" })}`;
+  return `${fmtDate(a, { day: "numeric", month: "short", year: "numeric" })} – ${fmtDate(b, { day: "numeric", month: "short", year: "numeric" })}`;
+}
+
+/* ------------------------------------------------------------------ lanes */
+export type LaneKey = "letters" | "classes" | "walks" | "convo" | "other";
+export const LANES: { key: LaneKey; label: string; one: string; cssVar: string; color: keyof ThemeColors }[] = [
+  { key: "letters", label: "Letters", one: "Letter", cssVar: "--c-letters", color: "letters" },
+  { key: "classes", label: "Classes", one: "Class", cssVar: "--c-lectures", color: "lectures" },
+  { key: "walks", label: "Morning walks", one: "Morning walk", cssVar: "--c-verses", color: "verses" },
+  { key: "convo", label: "Conversations", one: "Conversation", cssVar: "--c-convo", color: "convo" },
+  { key: "other", label: "Other talks", one: "Talk", cssVar: "--c-books", color: "books" },
+];
+export const LANE_INDEX: Record<LaneKey, number> = { letters: 0, classes: 1, walks: 2, convo: 3, other: 4 };
+const CONVO = new Set(["room_conversation", "interview", "general_conversation", "discussion", "press_conference"]);
+export function laneOfCat(cat: string | null | undefined): number {
+  if (cat === "regular_class") return 1;
+  if (cat === "morning_walk") return 2;
+  if (cat && CONVO.has(cat)) return 3;
+  return 4;
+}
+/** Sensible order of a day's talks: morning walk, class, conversations, the rest. */
+export const DAY_ORDER = [2, 1, 3, 4];
+export function sortTalksForDay(ls: LectureStub[]) {
+  return [...ls].sort((a, b) => DAY_ORDER.indexOf(laneOfCat(a.cat)) - DAY_ORDER.indexOf(laneOfCat(b.cat)) || a.id.localeCompare(b.id));
+}
+export function LaneIcon({ lane, className }: { lane: number; className?: string }) {
+  const I = [Mail, BookOpen, Footprints, MessageCircle, Sparkles][lane] ?? Sparkles;
+  return <I className={className} aria-hidden />;
+}
+
+/* ------------------------------------------------------------------ theme colours for canvas / WebGL */
+export interface ThemeColors { bg: string; surface: string; raised: string; ink: string; muted: string; faint: string; line: string; accent: string; accentSoft: string; accentInk: string; verses: string; lectures: string; letters: string; books: string; convo: string; dark: boolean }
+const VARS: [keyof ThemeColors, string][] = [["bg", "--bg"], ["surface", "--surface"], ["raised", "--raised"], ["ink", "--ink"], ["muted", "--muted"], ["faint", "--faint"], ["line", "--line"], ["accent", "--accent"], ["accentSoft", "--accent-soft"], ["accentInk", "--accent-ink"], ["verses", "--c-verses"], ["lectures", "--c-lectures"], ["letters", "--c-letters"], ["books", "--c-books"], ["convo", "--c-convo"]];
+function readColors(): ThemeColors {
+  const cs = getComputedStyle(document.documentElement);
+  const o = { dark: document.documentElement.classList.contains("dark") } as ThemeColors;
+  for (const [k, v] of VARS) (o as unknown as Record<string, string>)[k] = cs.getPropertyValue(v).trim() || "#888888";
+  return o;
+}
+/** Live theme tokens as concrete colour strings (re-read whenever the theme class on <html> changes). */
+export function useThemeColors(): ThemeColors {
+  const [c, setC] = useState(readColors);
+  useEffect(() => {
+    const update = () => setC((prev) => { const n = readColors(); return JSON.stringify(n) === JSON.stringify(prev) ? prev : n; });
+    update();
+    const mo = new MutationObserver(update);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] });
+    return () => mo.disconnect();
+  }, []);
+  return c;
+}
+/** "#rrggbb" + alpha -> rgba() */
+export function alpha(hex: string, a: number) {
+  const h = hex.replace("#", "");
+  if (h.length !== 6 && h.length !== 3) return hex;
+  const f = h.length === 3 ? h.split("").map((x) => x + x).join("") : h;
+  return `rgba(${parseInt(f.slice(0, 2), 16)},${parseInt(f.slice(2, 4), 16)},${parseInt(f.slice(4, 6), 16)},${a})`;
+}
+const PLACE_KEYS: (keyof ThemeColors)[] = ["lectures", "verses", "letters", "books", "convo", "accent"];
+/** Stable categorical colour for a place (drawn from the collection tokens, so it follows the theme). */
+export function placeColor(slug: string, c: ThemeColors): string {
+  let h = 0; for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return c[PLACE_KEYS[h % PLACE_KEYS.length]] as string;
+}
+export function placeVar(slug: string): string {
+  let h = 0; for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return ["var(--c-lectures)", "var(--c-verses)", "var(--c-letters)", "var(--c-books)", "var(--c-convo)", "var(--accent)"][h % 6];
+}
+
+/* ------------------------------------------------------------------ element size */
+export function useSize<T extends HTMLElement = HTMLDivElement>() {
+  const [el, setEl] = useState<T | null>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useLayoutEffect(() => {
+    if (!el) return;
+    const apply = (w: number, h: number) => setSize((s) => (Math.abs(s.w - w) < 0.5 && Math.abs(s.h - h) < 0.5 ? s : { w, h }));
+    const r = el.getBoundingClientRect(); apply(r.width, r.height);
+    const ro = new ResizeObserver((es) => { const b = es[0].contentRect; apply(b.width, b.height); });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [el]);
+  return [setEl, size, el] as const;
+}
+
+/* ------------------------------------------------------------------ world geometry (bundled, no CDN) */
+export type World = FeatureCollection<Geometry, { name: string }>;
+export function useWorld() {
+  return useQuery({
+    queryKey: ["world-atlas-110m"], staleTime: Infinity, gcTime: Infinity, retry: 1,
+    queryFn: async (): Promise<World> => {
+      const topo = (await import("world-atlas/countries-110m.json")).default as unknown as Topology;
+      return feature(topo, topo.objects.countries) as unknown as World;
+    },
+  });
+}
+
+/* ------------------------------------------------------------------ virtualised list */
+export function VirtualList<T>({ items, render, getKey, estimate = 72, height = 560, className, resetKey }: {
+  items: T[]; render: (item: T, index: number) => ReactNode; getKey: (item: T, index: number) => string | number;
+  estimate?: number; height?: number | string; className?: string; resetKey?: unknown;
+}) {
+  const parentRef = useRef<HTMLDivElement>(null);
+  const v = useVirtualizer({ count: items.length, getScrollElement: () => parentRef.current, estimateSize: () => estimate, overscan: 8, getItemKey: (i) => getKey(items[i], i) });
+  useEffect(() => { if (parentRef.current) parentRef.current.scrollTop = 0; }, [resetKey]);
+  return (
+    <div ref={parentRef} className={cn("scrollbar-thin overflow-auto overscroll-contain", className)} style={{ maxHeight: height }} tabIndex={0}>
+      <div style={{ height: v.getTotalSize(), position: "relative" }}>
+        {v.getVirtualItems().map((vi) => (
+          <div key={vi.key} data-index={vi.index} ref={v.measureElement} style={{ position: "absolute", top: 0, left: 0, right: 0, transform: `translateY(${vi.start}px)` }}>
+            {render(items[vi.index], vi.index)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ list rows */
+const rowCls = "group flex gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-line hover:bg-raised/60 focus-visible:border-accent focus-visible:outline-none";
+export function TalkRow({ l, showDate = true, showPlace = true }: { l: LectureStub; showDate?: boolean; showPlace?: boolean }) {
+  const lane = laneOfCat(l.cat);
+  return (
+    <Link to={to.lecture(l.id)} className={rowCls}>
+      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in srgb, var(${LANES[lane].cssVar}) 16%, transparent)`, color: `var(${LANES[lane].cssVar})` }}>
+        <LaneIcon lane={lane} className="size-3.5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-medium text-ink group-hover:text-accent">{l.t || l.id}</span>
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+          <span style={{ color: `var(${LANES[lane].cssVar})` }}>{catLabel(l.cat || "talk")}</span>
+          {showDate && <span className="tabular-nums">{fmtDate(l.d, { day: "numeric", month: "short", year: "numeric" })}</span>}
+          {showPlace && l.loc && <span>{l.loc}</span>}
+          {l.wc > 0 && <span className="tabular-nums text-faint">{nf(l.wc)} words</span>}
+          {l.qa && <span className="text-faint">Q&amp;A</span>}
+        </span>
+      </span>
+    </Link>
+  );
+}
+export function LetterRow({ l, showDate = true, showPlace = true }: { l: LetterStub; showDate?: boolean; showPlace?: boolean }) {
+  return (
+    <Link to={to.letter(l.id)} className={rowCls}>
+      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-letters/15 text-letters"><Mail className="size-3.5" aria-hidden /></span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-medium text-ink group-hover:text-accent">Letter to {l.to || "unknown recipient"}</span>
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+          <span className="text-letters">Letter</span>
+          {showDate && <span className="tabular-nums">{fmtDate(l.d, { day: "numeric", month: "short", year: "numeric" })}</span>}
+          {showPlace && l.loc && <span>{l.loc}</span>}
+          {l.wc > 0 && <span className="tabular-nums text-faint">{nf(l.wc)} words</span>}
+        </span>
+        {l.sn && <span className="mt-1 line-clamp-1 block font-serif text-sm text-muted">{l.sn}</span>}
+      </span>
+    </Link>
+  );
+}
+
+/** Small pill toggle used for type filters. */
+export function Toggle({ on, onClick, children, color, title }: { on: boolean; onClick: () => void; children: ReactNode; color?: string; title?: string }) {
+  return (
+    <button type="button" aria-pressed={on} title={title} onClick={onClick}
+      className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent",
+        on ? "border-line bg-raised text-ink" : "border-line/60 bg-transparent text-faint line-through decoration-faint/50")}>
+      {color && <span className="size-2 rounded-full" style={{ background: color, opacity: on ? 1 : 0.35 }} />}
+      {children}
+    </button>
+  );
+}
+export const btn = "inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:text-ink hover:border-accent/50 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-accent";
+export const iconBtn = "grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:text-ink hover:border-accent/50 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-accent";

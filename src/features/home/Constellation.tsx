@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 interface Star { x: number; y: number; vx: number; vy: number; r: number; c: number; tw: number }
 
 const VARS = ["--c-verses", "--c-lectures", "--c-letters", "--c-books", "--c-convo"] as const;
-/** Share of stars per collection ≈ their share of the corpus (verses, talks, letters, books, conversations). */
+/** Decorative mix of the five collection colours (verses, talks, letters, books, conversations). */
 const WEIGHTS = [0.42, 0.14, 0.22, 0.08, 0.14];
 
 function pickColour(): number {

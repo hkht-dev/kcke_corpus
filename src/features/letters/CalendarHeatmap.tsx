@@ -1,0 +1,168 @@
+import { useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useNavigate } from "react-router-dom";
+import * as d3 from "d3";
+import type { LetterStub } from "@/lib/types";
+import { to } from "@/lib/refs";
+import { nf } from "@/components/ui";
+import { ChartTip, Segmented } from "./parts";
+import { FIRST_YEAR, LAST_YEAR, MONTHS, dateParts, isoOf, niceDate, plural, tint, useWidth, weekday } from "./lib";
+
+type Mode = "week" | "day";
+interface Bin { n: number; days: { date: string; items: LetterStub[] }[] }
+const DAY = 86_400_000;
+const MONTH_START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]; // day-of-year of each month's first day
+const YEARS = d3.range(FIRST_YEAR, LAST_YEAR + 1);
+/** Sequential, one hue (the letters colour): more letters = further from the surface, in every theme. */
+const STEPS = [30, 46, 62, 80, 100];
+const THRESHOLDS: Record<Mode, number[]> = { week: [4, 8, 15, 25], day: [2, 3, 5, 8] };
+const classLabels = (t: number[]) => [t[0] - 1 === 1 ? "1" : `1–${t[0] - 1}`, ...t.slice(0, -1).map((a, i) => (t[i + 1] - 1 === a ? `${a}` : `${a}–${t[i + 1] - 1}`)), `${t[t.length - 1]}+`];
+
+/** Hero calendar: one row per year 1947–1977, one cell per week (or day), coloured by the number of letters. */
+export default function CalendarHeatmap({ letters, year, onYear }: { letters: LetterStub[]; year: string | null; onYear: (y: string | null) => void }) {
+  const navigate = useNavigate();
+  const [ref, width] = useWidth<HTMLDivElement>();
+  const [mode, setMode] = useState<Mode>("week");
+  const [hover, setHover] = useState<{ y: number; b: number } | null>(null);
+
+  const model = useMemo(() => {
+    const rows = new Map<number, Map<number, Bin>>();
+    const totals = new Map<number, number>();
+    let offCalendar = 0; let max = 0;
+    for (const l of letters) {
+      const p = dateParts(l.d);
+      if (!p || p.y < FIRST_YEAR || p.y > LAST_YEAR) { offCalendar++; continue; }
+      totals.set(p.y, (totals.get(p.y) ?? 0) + 1);
+      if (p.m === null || p.d === null) { offCalendar++; continue; }
+      const doy = Math.round((Date.UTC(p.y, p.m - 1, p.d) - Date.UTC(p.y, 0, 1)) / DAY);
+      const b = mode === "week" ? Math.floor(doy / 7) : doy;
+      let row = rows.get(p.y); if (!row) rows.set(p.y, (row = new Map()));
+      let bin = row.get(b); if (!bin) row.set(b, (bin = { n: 0, days: [] }));
+      const date = isoOf(p.y, p.m, p.d);
+      let day = bin.days.find((d) => d.date === date); if (!day) bin.days.push((day = { date, items: [] }));
+      day.items.push(l); bin.n++;
+      if (bin.n > max) max = bin.n;
+    }
+    return { rows, totals, offCalendar, max };
+  }, [letters, mode]);
+
+  const cols = mode === "week" ? 53 : 366;
+  const compact = width < 560;
+  const labelW = compact ? 34 : 44;
+  const totalW = compact ? 30 : 44;
+  const svgW = Math.max(width, mode === "day" ? labelW + totalW + cols * 2 : 300);
+  const step = (svgW - labelW - totalW) / cols;
+  const gap = mode === "week" ? Math.min(2, step * 0.14) : 0;
+  const rowH = compact ? 11 : 15;
+  const rowStep = rowH + (compact ? 2 : 3);
+  const top = 20;
+  const height = top + YEARS.length * rowStep + 2;
+  const color = useMemo(() => d3.scaleThreshold<number, string>().domain(THRESHOLDS[mode]).range(STEPS.map((s) => tint("var(--c-letters)", s))), [mode]);
+  const selected = year && /^\d{4}$/.test(year) ? +year : null;
+
+  const cellAt = (e: MouseEvent<SVGSVGElement>) => {
+    const t = (e.target as Element).closest<SVGElement>("[data-b]");
+    return t ? { y: +t.dataset.y!, b: +t.dataset.b! } : null;
+  };
+  const busiest = (bin: Bin) => bin.days.reduce((a, d) => (d.items.length > a.items.length || (d.items.length === a.items.length && d.date < a.date) ? d : a));
+  const hovered = hover ? model.rows.get(hover.y)?.get(hover.b) : undefined;
+  const span = (y: number, b: number) => {
+    if (mode === "day") return niceDate(new Date(Date.UTC(y, 0, 1 + b)).toISOString().slice(0, 10));
+    const a = new Date(Date.UTC(y, 0, 1 + b * 7)); const last = new Date(Math.min(Date.UTC(y, 0, 7 + b * 7), Date.UTC(y, 11, 31)));
+    const f = (d: Date, withMonth: boolean) => `${d.getUTCDate()}${withMonth ? ` ${MONTHS[d.getUTCMonth()]}` : ""}`;
+    return `${f(a, a.getUTCMonth() !== last.getUTCMonth())}–${f(last, true)} ${y}`;
+  };
+  const yearKey = (e: KeyboardEvent, y: number) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onYear(selected === y ? null : String(y)); } };
+  const peak = [...model.totals].sort((a, b) => b[1] - a[1])[0];
+  const labels = classLabels(THRESHOLDS[mode]);
+
+  return (
+    <section aria-label="Calendar of letters" className="card overflow-hidden p-4 sm:p-6">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">Thirty-one years, letter by letter</h2>
+          <p className="mt-1 max-w-2xl text-sm text-muted">
+            Each row is a year, each cell a {mode} — the deeper the colour, the more letters were written.
+            {peak && <> The fullest year is <button type="button" onClick={() => onYear(String(peak[0]))} className="font-medium text-ink underline decoration-accent/50 decoration-dotted underline-offset-4 hover:text-accent">{peak[0]}</button> with {nf(peak[1])}.</>}
+            {" "}Select a cell to open that day; select a year to filter.
+          </p>
+        </div>
+        <Segmented label="Cell size" value={mode} onChange={(m) => { setMode(m); setHover(null); }} options={[{ value: "week", label: "Weeks" }, { value: "day", label: "Days" }]} />
+      </div>
+
+      <div ref={ref} className="scrollbar-thin overflow-x-auto">
+        <div className="relative" style={{ width: svgW }}>
+          {width > 0 && (
+            <svg width={svgW} height={height} role="img" className="block select-none"
+              aria-label={`Calendar heatmap of ${nf(letters.length)} letters per ${mode}, ${FIRST_YEAR} to ${LAST_YEAR}${peak ? `. Most letters in ${peak[0]}: ${peak[1]}` : ""}.`}
+              onMouseMove={(e) => { const c = cellAt(e); setHover((h) => (c ? (h && h.y === c.y && h.b === c.b ? h : c) : null)); }}
+              onMouseLeave={() => setHover(null)}
+              onClick={(e) => { const c = cellAt(e); const bin = c && model.rows.get(c.y)?.get(c.b); if (bin) navigate(to.day(busiest(bin).date)); }}>
+              {/* month axis */}
+              {MONTH_START.map((doy, i) => (
+                <text key={i} x={labelW + (mode === "week" ? doy / 7 : doy) * step} y={12} fontSize={10} style={{ fill: "var(--faint)" }}>
+                  {step * (mode === "week" ? 4.3 : 30) > 26 ? MONTHS[i] : MONTHS[i][0]}
+                </text>
+              ))}
+              {YEARS.map((y, i) => {
+                const row = model.rows.get(y); const yy = top + i * rowStep; const on = selected === y; const dim = selected !== null && !on;
+                return (
+                  <g key={y} opacity={dim ? 0.35 : 1}>
+                    <g role="button" tabIndex={0} aria-pressed={on} aria-label={`${y}: ${model.totals.get(y) ?? 0} letters. ${on ? "Clear year filter" : "Filter to this year"}`}
+                      onClick={(e) => { e.stopPropagation(); onYear(on ? null : String(y)); }} onKeyDown={(e) => yearKey(e, y)}
+                      className="cursor-pointer outline-none [&:focus-visible>rect]:stroke-[var(--accent)] [&:hover>text]:fill-[var(--accent)]">
+                      <rect x={0} y={yy - 1} width={labelW - 4} height={rowH + 2} rx={4} fill="transparent" stroke="transparent" strokeWidth={1.5} />
+                      <text x={labelW - 8} y={yy + rowH / 2} textAnchor="end" dominantBaseline="central" fontSize={compact ? 9.5 : 11} fontWeight={on ? 700 : 500}
+                        style={{ fill: on ? "var(--accent)" : "var(--muted)", fontVariantNumeric: "tabular-nums" }}>{y}</text>
+                    </g>
+                    <rect x={labelW} y={yy} width={svgW - labelW - totalW} height={rowH} rx={3} style={{ fill: "color-mix(in oklab, var(--line) 42%, transparent)" }} />
+                    {row && [...row].map(([b, bin]) => (
+                      <rect key={b} data-y={y} data-b={b} x={labelW + b * step + gap / 2} y={yy} width={Math.max(1, step - gap)} height={rowH} rx={mode === "week" ? 2 : 0}
+                        className="cursor-pointer" style={{ fill: color(bin.n) }} />
+                    ))}
+                    <text x={svgW - 2} y={yy + rowH / 2} textAnchor="end" dominantBaseline="central" fontSize={compact ? 9 : 10.5} style={{ fill: "var(--faint)", fontVariantNumeric: "tabular-nums" }}>
+                      {model.totals.get(y) ? nf(model.totals.get(y)) : ""}
+                    </text>
+                  </g>
+                );
+              })}
+              {hover && hovered && (
+                <rect pointerEvents="none" x={labelW + hover.b * step + gap / 2 - 1} y={top + (hover.y - FIRST_YEAR) * rowStep - 1} width={Math.max(1, step - gap) + 2} height={rowH + 2} rx={3}
+                  fill="none" strokeWidth={1.5} style={{ stroke: "var(--ink)" }} />
+              )}
+            </svg>
+          )}
+          {hover && hovered && (
+            <ChartTip x={labelW + (hover.b + 0.5) * step} y={top + (hover.y - FIRST_YEAR) * rowStep} width={svgW}>
+              <div className="font-medium text-ink">{mode === "day" ? `${weekday(hovered.days[0].date)}, ` : ""}{span(hover.y, hover.b)}</div>
+              <div className="mt-0.5 flex items-center gap-1.5">
+                <span className="inline-block size-2.5 rounded-sm" style={{ background: color(hovered.n) }} />
+                <span className="tabular-nums text-ink">{plural(hovered.n, "letter")}</span>
+                {mode === "week" && hovered.days.length > 1 && <span>· busiest {niceDate(busiest(hovered).date, true).replace(/ \d{4}$/, "")} ({busiest(hovered).items.length})</span>}
+              </div>
+              <div className="mt-1 line-clamp-2 text-faint">
+                To {[...new Set(hovered.days.flatMap((d) => d.items.map((l) => l.to)))].slice(0, 4).join(", ")}
+                {new Set(hovered.days.flatMap((d) => d.items.map((l) => l.to))).size > 4 ? " and others" : ""}
+              </div>
+            </ChartTip>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-muted">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1" aria-label={`Colour scale: letters per ${mode}`}>
+          <span className="text-faint">Letters per {mode}</span>
+          {labels.map((lab, i) => (
+            <span key={lab} className="flex items-center gap-1.5">
+              <span className="inline-block size-3 rounded-[3px]" style={{ background: tint("var(--c-letters)", STEPS[i]) }} />
+              <span className="tabular-nums">{lab}</span>
+            </span>
+          ))}
+        </div>
+        <div className="text-faint">
+          Year totals at right.
+          {model.offCalendar > 0 && <> {plural(model.offCalendar, "letter")} without a full date {model.offCalendar === 1 ? "is" : "are"} not on the calendar.</>}
+        </div>
+      </div>
+    </section>
+  );
+}

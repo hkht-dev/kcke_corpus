@@ -1,3 +1,14 @@
+import { lazy, Suspense, type ReactNode } from "react";
 import type { RouteObject } from "react-router-dom";
-import { ComingUp } from "@/components/NotFound";
-export const routes: RouteObject[] = [{ path: "/dictionary", element: <ComingUp name="language" /> }];
+import { Loading } from "@/components/ui";
+
+const Dictionary = lazy(() => import("./Dictionary"));
+const WordPage = lazy(() => import("./WordPage"));
+const Slokas = lazy(() => import("./Slokas"));
+const s = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>;
+
+export const routes: RouteObject[] = [
+  { path: "/dictionary", element: s(<Dictionary />) },
+  { path: "/dictionary/:word", element: s(<WordPage />) },
+  { path: "/slokas", element: s(<Slokas />) },
+];

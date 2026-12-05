@@ -1,0 +1,170 @@
+import { memo, useDeferredValue, useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import * as d3 from "d3";
+import { Mic, ScrollText } from "lucide-react";
+import { usePeople } from "@/lib/data";
+import { fold, to } from "@/lib/refs";
+import type { PersonStub } from "@/lib/types";
+import { cn } from "@/lib/cn";
+import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { AzStrip, ChartTip, SearchBox, Segmented, VirtualGrid } from "./parts";
+import { azOf, dateParts, initials, matcher, nameKey, plural, tint, useFilters, useQueryParam, useWidth } from "./lib";
+
+type SortKey = "letters" | "talks" | "name";
+const SORTS: { value: SortKey; label: string }[] = [{ value: "letters", label: "Most letters" }, { value: "talks", label: "Most talks" }, { value: "name", label: "A–Z" }];
+export const activeYears = (p: { first: string | null; last: string | null }) => {
+  const a = dateParts(p.first)?.y, b = dateParts(p.last)?.y;
+  return a && b ? (a === b ? String(a) : `${a}–${b}`) : a || b ? String(a ?? b) : null;
+};
+
+export default function PeoplePage() {
+  const people = usePeople();
+  const [sp, setParams] = useFilters();
+  const [q, setQ] = useQueryParam("q");
+  const dq = useDeferredValue(q);
+  const az = sp.get("az");
+  const sort = (SORTS.some((s) => s.value === sp.get("sort")) ? sp.get("sort") : "letters") as SortKey;
+
+  const rows = useMemo(() => (people.data ?? []).map((p) => ({ p, key: nameKey(p.name), az: azOf(p.name), hay: fold(p.name) })), [people.data]);
+  const view = useMemo(() => {
+    const match = matcher(dq); const azC = new Map<string, number>();
+    const list: typeof rows = [];
+    for (const r of rows) {
+      if (!match(r.hay)) continue;
+      azC.set(r.az, (azC.get(r.az) ?? 0) + 1);
+      if (!az || r.az === az) list.push(r);
+    }
+    list.sort(sort === "name" ? (a, b) => a.key.localeCompare(b.key)
+      : sort === "talks" ? (a, b) => b.p.talks - a.p.talks || b.p.letters - a.p.letters || a.key.localeCompare(b.key)
+        : (a, b) => b.p.letters - a.p.letters || b.p.talks - a.p.talks || a.key.localeCompare(b.key));
+    return { list, azC };
+  }, [rows, dq, az, sort]);
+  const totals = useMemo(() => {
+    const d = people.data ?? [];
+    return { recipients: d.filter((p) => p.letters > 0).length, speakers: d.filter((p) => p.talks > 0).length };
+  }, [people.data]);
+
+  if (people.isLoading) return <Page wide><Loading label="Gathering the people…" /></Page>;
+  if (people.error) return <Page wide><PageHeader title="People" /><ErrorState error={people.error} /></Page>;
+  const all = people.data ?? [];
+
+  return (
+    <Page wide>
+      <PageHeader
+        crumbs={[{ label: "Letters", to: to.letters() }, { label: "People" }]}
+        eyebrow="Correspondents & voices"
+        title="People"
+        lede={<>{nf(all.length)} people appear in the archive — {nf(totals.recipients)} received letters and {nf(totals.speakers)} are heard speaking in the recorded talks and conversations.</>}
+      />
+      <PeopleBubbles people={all} />
+
+      <div className="mt-8 flex flex-wrap items-center gap-2">
+        <SearchBox className="min-w-[14rem] flex-1" value={q} onChange={setQ} label="Search people" placeholder="Search a name…" />
+        <Segmented label="Sort people" value={sort} options={SORTS} onChange={(v) => setParams({ sort: v === "letters" ? null : v })} />
+      </div>
+      <div className="mt-3"><AzStrip label="People A to Z" value={az} counts={view.azC} onChange={(l) => setParams({ az: l })} /></div>
+      <div className="mb-3 mt-5 text-sm text-muted" aria-live="polite">
+        <span className="font-display text-lg font-semibold tabular-nums text-ink">{nf(view.list.length)}</span> {view.list.length === 1 ? "person" : "people"}{(q || az) && <> of {nf(all.length)}</>}
+      </div>
+      {view.list.length === 0
+        ? <Empty>No one by that name in the archive.</Empty>
+        : <VirtualGrid label="People" items={view.list} rowHeight={92} minCol={260} maxCols={4} render={(r) => <PersonCard key={r.p.slug} p={r.p} />} />}
+    </Page>
+  );
+}
+
+const PersonCard = memo(function PersonCard({ p }: { p: PersonStub }) {
+  const years = activeYears(p);
+  return (
+    <article role="listitem" className="group relative flex h-full min-w-0 items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 transition-[transform,border-color,box-shadow] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg hover:shadow-black/10">
+      <div aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full border border-line bg-raised font-display text-base font-semibold text-muted">{initials(p.name)}</div>
+      <div className="min-w-0 flex-1">
+        <h3 className="truncate font-display text-[17px] font-semibold leading-tight text-ink">
+          <Link to={to.person(p.slug)} className="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-accent">{p.name}</Link>
+        </h3>
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted">
+          {p.letters > 0 && <span className="flex items-center gap-1"><ScrollText className="size-3.5 text-letters" aria-hidden /><span className="tabular-nums">{plural(p.letters, "letter")}</span></span>}
+          {p.talks > 0 && <span className="flex items-center gap-1"><Mic className="size-3.5 text-lectures" aria-hidden /><span className="tabular-nums">{plural(p.talks, "talk")}</span></span>}
+          {years && <span className="tabular-nums text-faint">{years}</span>}
+        </div>
+      </div>
+    </article>
+  );
+});
+
+/** Packed bubbles: the ~150 people who received the most letters; area = letters received. */
+function PeopleBubbles({ people }: { people: PersonStub[] }) {
+  const navigate = useNavigate();
+  const [ref, width] = useWidth<HTMLDivElement>();
+  const [hover, setHover] = useState<string | null>(null);
+  const top = useMemo(() => people.filter((p) => p.letters > 0).sort((a, b) => b.letters - a.letters || a.name.localeCompare(b.name)).slice(0, 150), [people]);
+  const size = Math.min(width, 620);
+  const nodes = useMemo(() => {
+    if (!size || !top.length) return [];
+    type N = { children: PersonStub[] } | PersonStub;
+    const root = d3.hierarchy<N>({ children: top }, (d) => ("children" in d ? d.children : undefined)).sum((d) => ("letters" in d ? d.letters : 0));
+    return d3.pack<N>().size([size, size]).padding(size < 420 ? 2 : 3)(root).leaves().map((n) => ({ x: n.x, y: n.y, r: n.r, p: n.data as PersonStub }));
+  }, [top, size]);
+  if (!top.length) return null;
+  const h = hover ? nodes.find((n) => n.p.slug === hover) : undefined;
+  const max = top[0].letters;
+
+  return (
+    <section aria-label="Most frequent correspondents" className="card overflow-hidden p-4 sm:p-6">
+      <div className="mb-2">
+        <h2 className="font-display text-xl font-semibold text-ink sm:text-2xl">The circle of correspondents</h2>
+        <p className="mt-1 max-w-2xl text-sm text-muted">The {top.length} people who received the most letters. Each bubble's area is the number of letters; select one to meet the person.</p>
+      </div>
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,620px)_minmax(0,1fr)]">
+        <div ref={ref} className="relative mx-auto w-full max-w-[620px]">
+          {size > 0 && (
+            <svg width={size} height={size} role="group" aria-label={`Bubble chart of the ${top.length} most frequent recipients of letters`} className="block select-none" onMouseLeave={() => setHover(null)}>
+              {nodes.map((n, i) => {
+                const fs = Math.max(9, Math.min(15, n.r / 3.1));
+                const chars = Math.floor((n.r * 1.8) / (fs * 0.56));
+                const label = n.r > 21 ? (n.p.name.length > chars ? `${n.p.name.slice(0, Math.max(1, chars - 1))}…` : n.p.name) : "";
+                const on = hover === n.p.slug;
+                return (
+                  <g key={n.p.slug} role="link" tabIndex={i < 12 ? 0 : -1} aria-label={`${n.p.name}: ${plural(n.p.letters, "letter")}`} transform={`translate(${n.x},${n.y})`}
+                    className="cursor-pointer outline-none [&:focus-visible>circle]:stroke-[var(--ink)]"
+                    onMouseEnter={() => setHover(n.p.slug)} onFocus={() => setHover(n.p.slug)} onBlur={() => setHover(null)}
+                    onClick={() => navigate(to.person(n.p.slug))} onKeyDown={(e) => { if (e.key === "Enter") navigate(to.person(n.p.slug)); }}>
+                    <circle r={n.r} strokeWidth={on ? 2 : n.p.talks > 0 ? 1.6 : 1} style={{ fill: tint("var(--c-letters)", on ? 46 : 24), stroke: n.p.talks > 0 ? "var(--c-lectures)" : tint("var(--c-letters)", 62), transition: "fill .15s" }} />
+                    {label && <text textAnchor="middle" dy={n.r > 34 ? "-0.15em" : "0.35em"} fontSize={fs} fontWeight={600} pointerEvents="none" style={{ fill: "var(--ink)", fontFamily: "var(--font-display)" }}>{label}</text>}
+                    {label && n.r > 34 && <text textAnchor="middle" dy="1.25em" fontSize={Math.max(9, fs - 2.5)} pointerEvents="none" style={{ fill: "var(--muted)", fontVariantNumeric: "tabular-nums" }}>{nf(n.p.letters)}</text>}
+                  </g>
+                );
+              })}
+            </svg>
+          )}
+          {h && (
+            <ChartTip x={h.x} y={h.y - h.r} width={size}>
+              <div className="font-display text-sm font-semibold text-ink">{h.p.name}</div>
+              <div className="mt-0.5 tabular-nums">{plural(h.p.letters, "letter")} received{h.p.talks > 0 ? ` · speaks in ${plural(h.p.talks, "talk")}` : ""}</div>
+              {activeYears(h.p) && <div className="tabular-nums text-faint">{activeYears(h.p)}</div>}
+            </ChartTip>
+          )}
+        </div>
+        <div className="min-w-0">
+          <div className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-faint">Most letters received</div>
+          <ol className="space-y-1.5">
+            {top.slice(0, 12).map((p, i) => (
+              <li key={p.slug}>
+                <Link to={to.person(p.slug)} onMouseEnter={() => setHover(p.slug)} onMouseLeave={() => setHover(null)} className={cn("group grid grid-cols-[1.5rem_minmax(0,9rem)_minmax(0,1fr)_2.5rem] items-center gap-2 rounded-lg px-1 py-0.5 text-sm", hover === p.slug && "bg-raised")}>
+                  <span className="text-right text-xs tabular-nums text-faint">{i + 1}</span>
+                  <span className="truncate text-ink group-hover:text-accent">{p.name}</span>
+                  <span aria-hidden className="h-2 rounded-r-[4px]" style={{ width: `${Math.max(2, (p.letters / max) * 100)}%`, background: "var(--c-letters)" }} />
+                  <span className="text-right tabular-nums text-muted">{nf(p.letters)}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted">
+            <span className="flex items-center gap-1.5"><span className="inline-block size-3 rounded-full border" style={{ background: tint("var(--c-letters)", 24), borderColor: tint("var(--c-letters)", 62) }} />Area = letters received</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block size-3 rounded-full border-2" style={{ borderColor: "var(--c-lectures)" }} />Ring = also heard in recorded talks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,147 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import * as d3 from "d3";
+import { catLabel } from "@/lib/refs";
+import type { LectureStub } from "@/lib/types";
+import { nf } from "@/components/ui";
+import { cn } from "@/lib/cn";
+import { CAT_GROUPS, catColor, catGroup, type CatGroup } from "./lib";
+
+type Row = { year: string; total: number } & Record<CatGroup, number>;
+const groupLabel = (g: CatGroup) => (g === "other" ? "Other occasions" : catLabel(g));
+const M = { t: 18, r: 6, b: 24, l: 36 };
+
+/** Rounded data-end (top), square at the baseline. */
+function topRounded(x: number, y: number, w: number, h: number, r: number) {
+  const k = Math.min(r, h, w / 2);
+  return `M${x},${y + h}V${y + k}Q${x},${y} ${x + k},${y}H${x + w - k}Q${x + w},${y} ${x + w},${y + k}V${y + h}Z`;
+}
+
+/** Year × category stacked columns. Clicking a segment filters by year + category; the column or its label filters by year. */
+export function YearCategoryChart({ rows, year, cat, onPick }: {
+  rows: LectureStub[]; year: string | null; cat: string | null; onPick: (year: string | null, cat: string | null) => void;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(() => (typeof window === "undefined" ? 640 : Math.max(260, Math.min(640, window.innerWidth - 80))));
+  const [hover, setHover] = useState<string | null>(null);
+  const h = w < 480 ? 190 : 230;
+
+  const { data, undated, totals } = useMemo(() => {
+    const by = new Map<string, Row>();
+    const totals = Object.fromEntries(CAT_GROUPS.map((g) => [g, 0])) as Record<CatGroup, number>;
+    let undated = 0;
+    for (const l of rows) {
+      const g = catGroup(l.cat);
+      totals[g]++;
+      if (!l.d) { undated++; continue; }
+      const y = l.d.slice(0, 4);
+      let r = by.get(y);
+      if (!r) { r = { year: y, total: 0, regular_class: 0, room_conversation: 0, morning_walk: 0, initiation: 0, interview: 0, other: 0 }; by.set(y, r); }
+      r[g]++; r.total++;
+    }
+    const ys = [...by.keys()].map(Number);
+    const data: Row[] = ys.length
+      ? d3.range(Math.min(...ys), Math.max(...ys) + 1).map((y) => by.get(String(y)) ?? { year: String(y), total: 0, regular_class: 0, room_conversation: 0, morning_walk: 0, initiation: 0, interview: 0, other: 0 })
+      : [];
+    return { data, undated, totals };
+  }, [rows]);
+
+  const empty = data.length === 0;
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    setW(Math.max(260, Math.floor(el.clientWidth)));
+    const ro = new ResizeObserver(([e]) => setW(Math.max(260, Math.floor(e.contentRect.width))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [empty]);
+
+  const x = useMemo(() => d3.scaleBand<string>().domain(data.map((d) => d.year)).range([M.l, w - M.r]).paddingInner(0.2).paddingOuter(0.1), [data, w]);
+  const y = useMemo(() => d3.scaleLinear().domain([0, Math.max(1, d3.max(data, (d) => d.total) ?? 1)]).nice(4).range([h - M.b, M.t]), [data, h]);
+  const series = useMemo(() => d3.stack<Row, CatGroup>().keys([...CAT_GROUPS])(data), [data]);
+  const bw = Math.min(24, x.bandwidth());
+  const selGroup = cat ? catGroup(cat) : null;
+  const peak = data.reduce<Row | null>((a, d) => (!a || d.total > a.total ? d : a), null);
+  const hv = hover ? data.find((d) => d.year === hover) : undefined;
+  const topOf = (d: Row) => [...CAT_GROUPS].reverse().find((g) => d[g] > 0);
+  const tipLeft = hv ? Math.min(Math.max((x(hv.year) ?? 0) + x.bandwidth() / 2, 96), w - 96) : 0;
+
+  if (!data.length) return <div ref={box} className="grid h-40 place-items-center text-sm text-muted">No dated talks match these filters.</div>;
+
+  return (
+    <div>
+      <div ref={box} className="relative w-full min-w-0" onMouseLeave={() => setHover(null)}>
+        <svg width={w} height={h} role="group" aria-label="Talks per year, stacked by category" className="block overflow-visible">
+          {y.ticks(4).map((t) => (
+            <g key={t} transform={`translate(0,${y(t)})`}>
+              <line x1={M.l} x2={w - M.r} stroke="var(--line)" strokeWidth={1} />
+              <text x={M.l - 8} dy="0.32em" textAnchor="end" fontSize={10} fill="var(--faint)" style={{ fontVariantNumeric: "tabular-nums" }}>{nf(t)}</text>
+            </g>
+          ))}
+          <text x={M.l - 8} y={8} textAnchor="end" fontSize={9} fill="var(--faint)">talks</text>
+          {data.map((d) => {
+            const bx = (x(d.year) ?? 0) + (x.bandwidth() - bw) / 2;
+            const dimYear = !!year && year !== d.year;
+            const top = topOf(d);
+            return (
+              <g key={d.year} tabIndex={0} role="button" aria-pressed={year === d.year}
+                aria-label={`${d.year}: ${nf(d.total)} talks. ${CAT_GROUPS.filter((g) => d[g]).map((g) => `${groupLabel(g)} ${d[g]}`).join(", ")}`}
+                className="cursor-pointer outline-none [&:focus-visible>rect:first-child]:stroke-[var(--accent)]"
+                onMouseEnter={() => setHover(d.year)} onFocus={() => setHover(d.year)} onBlur={() => setHover(null)}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(year === d.year ? null : d.year, cat); } }}>
+                <rect x={x(d.year)} y={M.t - 6} width={x.bandwidth()} height={h - M.t + 6} rx={6} fill={hover === d.year ? "var(--raised)" : "transparent"} strokeWidth={1.5} stroke="transparent"
+                  onClick={() => onPick(year === d.year ? null : d.year, cat)} />
+                {series.map((s) => {
+                  const pt = s[data.indexOf(d)];
+                  const v = pt[1] - pt[0];
+                  if (!v) return null;
+                  const y1 = y(pt[1]), full = y(pt[0]) - y1;
+                  const hh = Math.max(full - 2, Math.min(full, 1)); // 2px surface gap between segments
+                  const dim = dimYear || (!!selGroup && selGroup !== s.key);
+                  const common = {
+                    fill: catColor(s.key), opacity: dim ? 0.25 : 1, className: "transition-opacity duration-200 hover:opacity-80",
+                    onClick: () => (year === d.year && selGroup === s.key ? onPick(null, null) : onPick(d.year, s.key)),
+                  };
+                  return s.key === top
+                    ? <path key={s.key} d={topRounded(bx, y1, bw, hh, 4)} {...common} />
+                    : <rect key={s.key} x={bx} y={y1} width={bw} height={hh} {...common} />;
+                })}
+                {peak?.year === d.year && d.total > 0 && <text x={bx + bw / 2} y={y(d.total) - 5} textAnchor="middle" fontSize={10} fontWeight={600} fill="var(--ink)" style={{ fontVariantNumeric: "tabular-nums" }}>{nf(d.total)}</text>}
+                <text x={(x(d.year) ?? 0) + x.bandwidth() / 2} y={h - 7} textAnchor="middle" fontSize={11} fontWeight={year === d.year ? 700 : 400}
+                  fill={year === d.year ? "var(--accent)" : "var(--muted)"} style={{ fontVariantNumeric: "tabular-nums" }}
+                  onClick={() => onPick(year === d.year ? null : d.year, cat)}>
+                  {x.bandwidth() >= 34 ? d.year : `’${d.year.slice(2)}`}
+                </text>
+              </g>
+            );
+          })}
+          <line x1={M.l} x2={w - M.r} y1={y(0)} y2={y(0)} stroke="var(--faint)" strokeWidth={1} />
+        </svg>
+        {hv && (
+          <div role="status" className="pointer-events-none absolute z-10 w-44 -translate-x-1/2 rounded-xl border border-line bg-raised p-2.5 text-xs shadow-lg" style={{ left: tipLeft, top: 0 }}>
+            <div className="flex items-baseline justify-between gap-2"><span className="font-display text-base font-semibold text-ink">{hv.year}</span><span className="tabular-nums text-muted">{nf(hv.total)} talks</span></div>
+            <ul className="mt-1 space-y-0.5">
+              {CAT_GROUPS.filter((g) => hv[g] > 0).map((g) => (
+                <li key={g} className="flex items-center gap-1.5 text-muted"><span className="size-2 rounded-sm" style={{ background: catColor(g) }} /><span className="truncate">{groupLabel(g)}</span><span className="ml-auto tabular-nums text-ink">{nf(hv[g])}</span></li>
+              ))}
+            </ul>
+            <div className="mt-1.5 text-[10px] text-faint">Click a colour to filter</div>
+          </div>
+        )}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Categories">
+        {CAT_GROUPS.filter((g) => totals[g] > 0).map((g) => (
+          <button key={g} type="button" aria-pressed={selGroup === g} onClick={() => onPick(year, selGroup === g ? null : g)}
+            className={cn("chip transition-colors hover:text-ink", selGroup === g && "!border-accent !bg-accent-soft !text-ink", !!selGroup && selGroup !== g && "opacity-60")}>
+            <span className="size-2 rounded-sm" style={{ background: catColor(g) }} />{groupLabel(g)}<span className="tabular-nums text-faint">{nf(totals[g])}</span>
+          </button>
+        ))}
+        {undated > 0 && <span className="chip border-dashed">{nf(undated)} undated not plotted</span>}
+      </div>
+      <table className="sr-only">
+        <caption>Talks per year by category</caption>
+        <thead><tr><th scope="col">Year</th>{CAT_GROUPS.map((g) => <th key={g} scope="col">{groupLabel(g)}</th>)}<th scope="col">Total</th></tr></thead>
+        <tbody>{data.map((d) => <tr key={d.year}><th scope="row">{d.year}</th>{CAT_GROUPS.map((g) => <td key={g}>{d[g]}</td>)}<td>{d.total}</td></tr>)}</tbody>
+      </table>
+    </div>
+  );
+}

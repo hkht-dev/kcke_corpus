@@ -1,0 +1,194 @@
+import { useMemo, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import * as d3 from "d3";
+import { sankey as d3Sankey, sankeyLinkHorizontal, type SankeyLink, type SankeyNode } from "d3-sankey";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useCiteCounts, useDictIndex, useManifest, useStats, useVerseToc } from "@/lib/data";
+import { divisionKey, to, verseLabel } from "@/lib/refs";
+import type { AtlasNode, Stats } from "@/lib/types";
+import { Page, PageHeader, Stat, compact, nf } from "@/components/ui";
+import { CorpusPulse } from "./CorpusPulse";
+import { heatRamp, heatT } from "./HeatPage";
+import { EXPLORE, collectionOf, useBox, usePalette, type Palette } from "./viz";
+
+const PH = 150; // preview height
+
+/* ------------------------------------------------------------------ live previews (non-interactive: the whole card is the link) */
+function AtlasPreview({ stats, pal }: { stats?: Stats; pal: Palette }) {
+  const [ref, width] = useBox();
+  const tiles = useMemo(() => {
+    if (!stats?.atlas || !width) return [];
+    const root = d3.hierarchy<AtlasNode>(stats.atlas, (d) => (d.children?.length ? d.children : undefined)).sum((d) => (d.children?.length ? 0 : (d.words ?? 0))).sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
+    return d3.treemap<AtlasNode>().size([width, PH]).paddingInner(1.5).round(true)(root).descendants().filter((n) => n.depth === Math.min(2, root.height));
+  }, [stats, width]);
+  return (
+    <div ref={ref} className="relative w-full" style={{ height: PH }}>
+      {tiles.map((n, i) => {
+        const top = n.ancestors().find((a) => a.depth === 1) ?? n, c = collectionOf(top.data.key) ?? collectionOf(top.data.name), w = n.x1 - n.x0, h = n.y1 - n.y0;
+        return (
+          <div key={i} className="absolute overflow-hidden rounded-[3px]" style={{ left: n.x0, top: n.y0, width: w, height: h, background: `color-mix(in oklab, ${c ? pal[c] : pal.accent} 34%, ${pal.surface})` }}>
+            {w > 60 && h > 22 && <span className="block truncate px-1.5 pt-1 text-[10px] leading-none text-ink/80">{n.data.name}</span>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function HeatPreview({ pal }: { pal: Palette }) {
+  const [ref, width] = useBox();
+  const toc = useVerseToc("BG");
+  const counts = useCiteCounts();
+  const rows = useMemo(() => {
+    const divs = toc.data?.groups[0]?.divisions ?? [];
+    const by = new Map<string, Map<number, number>>();
+    let max = 0;
+    for (const [id, n] of Object.entries(counts.data ?? {})) {
+      if (!id.startsWith("BG_")) continue;
+      const k = divisionKey(id), num = parseInt(id.slice(id.lastIndexOf("_") + 1), 10);
+      if (!by.has(k)) by.set(k, new Map());
+      by.get(k)!.set(num, n);
+      if (n > max) max = n;
+    }
+    return { max, rows: divs.map((d) => { const m = by.get(d.key); const len = Math.max(d.count, m ? Math.max(...m.keys()) : 0); return Array.from({ length: len }, (_, i) => m?.get(i + 1) ?? 0); }) };
+  }, [toc.data, counts.data]);
+  const longest = Math.max(1, ...rows.rows.map((r) => r.length));
+  const s = Math.max(2, Math.min(PH / Math.max(1, rows.rows.length), width / longest));
+  const ramp = heatRamp(pal);
+  return (
+    <div ref={ref} className="flex w-full items-center" style={{ height: PH }}>
+      {width > 0 && rows.rows.length > 0 && (
+        <svg width={width} height={rows.rows.length * s} aria-hidden>
+          {rows.rows.map((r, ri) => r.map((n, i) => <rect key={`${ri}-${i}`} x={i * s} y={ri * s} width={Math.max(1, s - 1)} height={Math.max(1, s - 1)} rx={s > 5 ? 1.5 : 0} fill={n > 0 ? ramp(heatT(n, rows.max)) : pal.raised} />))}
+        </svg>
+      )}
+    </div>
+  );
+}
+
+interface PN { id: string; color: string }
+interface PL { source: string; target: string; value: number }
+function FlowsPreview({ stats, pal }: { stats?: Stats; pal: Palette }) {
+  const [ref, width] = useBox();
+  const g = useMemo(() => {
+    if (!stats?.flows?.length || !width) return null;
+    const agg = new Map<string, { d: number; s: number }>();
+    for (const f of stats.flows) {
+      if (!(f.n > 0)) continue;
+      const k = `${f.from}|${f.to.split("_")[0]}`, e = agg.get(k) ?? { d: 0, s: 0 };
+      if (f.to.includes("_")) e.s += f.n; else e.d += f.n;
+      agg.set(k, e);
+    }
+    const nodes = new Map<string, PN>(), links: PL[] = [];
+    for (const [k, e] of agg) {
+      const [from, book] = k.split("|"), value = e.d && e.s ? Math.max(e.d, e.s) : e.d + e.s;
+      if (!value) continue;
+      nodes.set(`s:${from}`, { id: `s:${from}`, color: from === "letter" ? pal.letters : from === "book" ? pal.books : collectionOf(from) === "convo" ? pal.convo : pal.lectures });
+      nodes.set(`b:${book}`, { id: `b:${book}`, color: pal.verses });
+      links.push({ source: `s:${from}`, target: `b:${book}`, value });
+    }
+    if (!links.length) return null;
+    return d3Sankey<PN, PL>().nodeId((d) => d.id).nodeWidth(6).nodePadding(4).extent([[0, 2], [width, PH - 2]])({ nodes: [...nodes.values()], links });
+  }, [stats, width, pal]);
+  const path = sankeyLinkHorizontal<PN, PL>();
+  return (
+    <div ref={ref} className="w-full" style={{ height: PH }}>
+      {g && (
+        <svg width={width} height={PH} aria-hidden>
+          <g fill="none">{g.links.map((l: SankeyLink<PN, PL>, i) => <path key={i} d={path(l) ?? ""} stroke={(l.source as SankeyNode<PN, PL>).color} strokeOpacity={0.34} strokeWidth={Math.max(1, l.width ?? 1)} />)}</g>
+          {g.nodes.map((n) => <rect key={n.id} x={n.x0} y={n.y0} width={(n.x1 ?? 0) - (n.x0 ?? 0)} height={Math.max(1, (n.y1 ?? 0) - (n.y0 ?? 0))} rx={1.5} fill={n.color} />)}
+        </svg>
+      )}
+    </div>
+  );
+}
+
+function ConstellationPreview({ stats, pal }: { stats?: Stats; pal: Palette }) {
+  const [ref, width] = useBox();
+  const top = (stats?.topCited ?? []).slice(0, 42);
+  const max = top[0]?.[1] ?? 1, cx = width / 2, cy = PH / 2;
+  const pts = top.map(([id, n], i) => {
+    const a = i * 2.39996, rr = i === 0 ? 0 : 14 + Math.sqrt(i) * (Math.min(width, 520) / 2 - 20) / Math.sqrt(42);
+    return { id, n, x: cx + Math.cos(a) * rr * 1.5, y: cy + Math.sin(a) * rr * 0.62, r: 2 + 7 * Math.sqrt(n / max) };
+  });
+  return (
+    <div ref={ref} className="w-full" style={{ height: PH }}>
+      {width > 0 && pts.length > 0 && (
+        <svg width={width} height={PH} aria-hidden>
+          {pts.slice(1).map((p) => <line key={p.id} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke={pal.faint} strokeOpacity={0.3} />)}
+          {pts.map((p, i) => <circle key={p.id} cx={p.x} cy={p.y} r={p.r} fill={i % 5 === 3 ? pal.lectures : i % 7 === 5 ? pal.letters : pal.verses} fillOpacity={i === 0 ? 1 : 0.85} stroke={pal.surface} strokeWidth={1.5} />)}
+          <text x={cx} y={cy + pts[0].r + 13} textAnchor="middle" fontSize={11} fontWeight={600} fill={pal.ink} stroke={pal.surface} strokeWidth={3} paintOrder="stroke">{verseLabel(pts[0].id)}</text>
+        </svg>
+      )}
+    </div>
+  );
+}
+
+function WordsPreview() {
+  const dict = useDictIndex();
+  const top = (dict.data?.top ?? []).slice(0, 16);
+  const max = top[0]?.[1] ?? 1;
+  return (
+    <div className="flex w-full flex-wrap content-center items-baseline justify-center gap-x-3 gap-y-1 overflow-hidden px-2" style={{ height: PH }} aria-hidden>
+      {top.map(([w, n], i) => <span key={w} className="font-serif italic leading-tight" style={{ fontSize: 12 + 20 * Math.sqrt(n / max), color: i < 3 ? "var(--ink)" : i < 9 ? "var(--muted)" : "var(--faint)" }}>{w}</span>)}
+    </div>
+  );
+}
+
+export default function ExploreHub() {
+  const stats = useStats();
+  const manifest = useManifest();
+  const pal = usePalette();
+  const c = manifest.data?.counts;
+  const previews: Record<string, ReactNode> = {
+    "/explore/atlas": <AtlasPreview stats={stats.data} pal={pal} />,
+    "/explore/heat": <HeatPreview pal={pal} />,
+    "/explore/trends": <CorpusPulse height={PH} />,
+    "/explore/flows": <FlowsPreview stats={stats.data} pal={pal} />,
+    "/explore/constellation": <ConstellationPreview stats={stats.data} pal={pal} />,
+    "/explore/words": <WordsPreview />,
+  };
+  const facts: Record<string, string | undefined> = {
+    "/explore/atlas": c ? `${compact(c.words)} words in ${nf(c.files)} files` : undefined,
+    "/explore/heat": c ? `${nf(c.verses)} verses` : undefined,
+    "/explore/trends": manifest.data ? `${manifest.data.years[0]}–${manifest.data.years[1]}` : undefined,
+    "/explore/flows": stats.data ? `${nf(stats.data.flows.reduce((a, f) => a + (f.to.includes("_") ? 0 : f.n), 0) || stats.data.flows.reduce((a, f) => a + f.n, 0))} citations` : undefined,
+    "/explore/constellation": stats.data?.topCited?.[0] ? `${verseLabel(stats.data.topCited[0][0])} · cited ${nf(stats.data.topCited[0][1])}×` : undefined,
+    "/explore/words": c ? `${nf(c.dictWords)} words` : undefined,
+  };
+  return (
+    <Page wide>
+      <PageHeader eyebrow="Explore" title="The corpus in pictures"
+        lede="Six ways of seeing the teachings whole: their size, their heat, their rhythm in time, and the threads of citation that bind every talk and letter back to the verses. Every mark opens the text behind it." />
+      {c && (
+        <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <Stat label="Verses" value={nf(c.verses)} sub="in five scriptures" />
+          <Stat label="Talks" value={nf(c.lectures)} sub="lectures and conversations" />
+          <Stat label="Letters" value={nf(c.letters)} />
+          <Stat label="Book chapters" value={nf(c.bookChapters)} />
+          <Stat label="Words" value={compact(c.words)} sub="in the whole corpus" className="col-span-2 sm:col-span-1" />
+        </div>
+      )}
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {EXPLORE.map((e, i) => (
+          <motion.div key={e.path} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.05, ease: "easeOut" }} whileHover={{ y: -3 }}>
+            <Link to={e.path === "/explore/constellation" ? e.path : e.path} className="card group block h-full overflow-hidden transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
+              <div className="pointer-events-none border-b border-line bg-bg/40 p-4">{previews[e.path]}</div>
+              <div className="p-5">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-8 place-items-center rounded-xl bg-accent-soft text-accent"><e.icon className="size-4" /></span>
+                  <h2 className="font-display text-xl font-semibold tracking-tight text-ink">{e.title}</h2>
+                  <ArrowRight className="ml-auto size-4 text-faint transition-transform group-hover:translate-x-1 group-hover:text-accent" />
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{e.blurb}</p>
+                {facts[e.path] && <p className="mt-3 text-xs tabular-nums text-faint">{facts[e.path]}</p>}
+              </div>
+            </Link>
+          </motion.div>
+        ))}
+      </div>
+      {stats.error ? <p className="mt-6 text-sm text-muted">The statistics index could not be loaded yet, so previews may be empty. <Link to={to.home()} className="text-accent hover:underline">Back home</Link></p> : null}
+    </Page>
+  );
+}

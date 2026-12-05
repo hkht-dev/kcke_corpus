@@ -7,11 +7,15 @@ import { VerseDrawer } from "./VerseDrawer";
 import { Loading } from "./ui";
 import { CommandPalette } from "./CommandPalette";
 import { Tracker, HeaderMe } from "@/features/me/Tracker";
+import { SelectionToolbar } from "@/features/highlights/SelectionToolbar";
+import { Shortcuts } from "@/features/shell/Shortcuts";
+import { TimeLensChip } from "@/features/shell/TimeLens";
+import { JourneyBar } from "@/features/journeys/JourneyBar";
 
 const NAV: { to: string; label: string }[] = [
   { to: "/read", label: "Scriptures" }, { to: "/books", label: "Books" }, { to: "/lectures", label: "Talks" }, { to: "/qa", label: "Q&A" },
   { to: "/letters", label: "Letters" }, { to: "/timeline", label: "Timeline" }, { to: "/globe", label: "Globe" },
-  { to: "/dictionary", label: "Sanskrit" }, { to: "/explore", label: "Explore" },
+  { to: "/dictionary", label: "Sanskrit" }, { to: "/journeys", label: "Journeys" }, { to: "/explore", label: "Explore" },
 ];
 const FOOT: { to: string; label: string }[] = [
   { to: "/today", label: "On this day" }, { to: "/people", label: "People" }, { to: "/slokas", label: "Śloka index" },
@@ -58,6 +62,7 @@ export function Layout() {
             <button onClick={() => setPalette(true)} className="flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted hover:text-ink">
               <Search className="size-4" /><span className="hidden sm:inline">Search or jump… </span><kbd className="hidden rounded border border-line px-1.5 text-[10px] sm:inline">⌘K</kbd>
             </button>
+            <TimeLensChip />
             <HeaderMe />
             <button aria-label="Change theme" onClick={() => setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length])} className="grid size-9 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink">
               {theme === "dark" ? <Moon className="size-4" /> : <Sun className="size-4" />}
@@ -75,7 +80,7 @@ export function Layout() {
           <span className="ml-auto text-xs text-faint">Texts © The Bhaktivedanta Book Trust International, Inc. Source files are shown unaltered.</span>
         </div>
       </footer>
-      <VerseDrawer /><CommandPalette /><Tracker /><ScrollRestoration />
+      <VerseDrawer /><CommandPalette /><Tracker /><SelectionToolbar /><Shortcuts /><JourneyBar /><ScrollRestoration />
     </div>
   );
 }

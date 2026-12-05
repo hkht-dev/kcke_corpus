@@ -1,0 +1,120 @@
+/* Small presentational atoms shared by the reader pages. */
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Check, Copy, FileJson, Minus, Plus, ShieldCheck } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { to } from "@/lib/refs";
+import { usePrefs } from "@/lib/store";
+import { authorityOf, humanize, useCopied } from "./lib";
+
+/** Hairline — diamond — hairline. */
+export function Ornament({ className }: { className?: string }) {
+  return (
+    <div aria-hidden className={cn("flex items-center justify-center gap-3 text-accent/70", className)}>
+      <span className="h-px w-16 bg-gradient-to-r from-transparent to-line" />
+      <svg viewBox="0 0 24 12" className="h-3 w-6" fill="currentColor"><path d="M12 0l4 6-4 6-4-6z" /><circle cx="2.5" cy="6" r="1.3" /><circle cx="21.5" cy="6" r="1.3" /></svg>
+      <span className="h-px w-16 bg-gradient-to-l from-transparent to-line" />
+    </div>
+  );
+}
+
+export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
+  <div className={cn("text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-faint", className)}>{children}</div>
+);
+
+export const btn = "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40";
+export const iconBtn = "grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-accent/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+export function NavArrow({ dir, href, label, className }: { dir: "prev" | "next"; href?: string | null; label: string; className?: string }) {
+  const Icon = dir === "prev" ? ArrowLeft : ArrowRight;
+  if (!href) return <span aria-hidden className={cn(iconBtn, "opacity-30", className)}><Icon className="size-4" /></span>;
+  return <Link to={href} aria-label={label} title={label} rel={dir} className={cn(iconBtn, className)}><Icon className="size-4" /></Link>;
+}
+
+/** Big previous / next cards at the foot of a reading page. */
+export function PrevNext({ prev, next }: { prev?: { href: string; label: string; sub?: string } | null; next?: { href: string; label: string; sub?: string } | null }) {
+  const cell = "card group flex min-h-20 flex-1 flex-col justify-center gap-0.5 p-4 transition-colors hover:border-accent/60";
+  return (
+    <nav aria-label="Previous and next" className="mt-12 grid gap-3 sm:grid-cols-2">
+      {prev ? (
+        <Link to={prev.href} rel="prev" className={cell}>
+          <span className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint"><ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />Previous</span>
+          <span className="font-display text-lg text-ink">{prev.label}</span>
+          {prev.sub && <span className="line-clamp-1 text-sm text-muted">{prev.sub}</span>}
+        </Link>
+      ) : <span className="hidden sm:block" />}
+      {next && (
+        <Link to={next.href} rel="next" className={cn(cell, "sm:items-end sm:text-right")}>
+          <span className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint">Next<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" /></span>
+          <span className="font-display text-lg text-ink">{next.label}</span>
+          {next.sub && <span className="line-clamp-1 text-sm text-muted">{next.sub}</span>}
+        </Link>
+      )}
+    </nav>
+  );
+}
+
+export function CopyButton({ text, label, done = "Copied", className, icon }: { text: string | (() => string); label: string; done?: string; className?: string; icon?: ReactNode }) {
+  const [copied, copy] = useCopied();
+  return (
+    <button type="button" onClick={() => copy(typeof text === "function" ? text() : text)} className={cn(btn, className)}>
+      {copied ? <Check className="size-4 text-accent" /> : (icon ?? <Copy className="size-4" />)}
+      <span aria-live="polite">{copied ? done : label}</span>
+    </button>
+  );
+}
+
+export const SourceLink = ({ path, className }: { path: string; className?: string }) => (
+  <Link to={to.source(path)} className={cn("inline-flex items-center gap-1.5 text-xs text-faint underline-offset-4 hover:text-accent hover:underline", className)}>
+    <FileJson className="size-3.5" />View source JSON
+  </Link>
+);
+
+export function AuthorityBadge({ profile, className }: { profile: Record<string, unknown> | undefined | null; className?: string }) {
+  const a = authorityOf(profile);
+  if (!a.code && !a.status) return null;
+  const tip = [a.family && humanize(a.family), a.weight && `Weight: ${humanize(a.weight)}`, a.author, a.edition].filter(Boolean).join(" · ");
+  return (
+    <span title={tip || undefined} className={cn("chip border-accent/30 bg-accent-soft/60 text-ink", className)}>
+      <ShieldCheck className="size-3.5 text-accent" />
+      {a.code && <span className="font-semibold tabular-nums tracking-wide">{a.code}</span>}
+      {a.status && <span className="text-muted">{humanize(a.status)}</span>}
+    </span>
+  );
+}
+
+/** Reading-size stepper bound to usePrefs().readingScale. */
+export function SizeControl({ className }: { className?: string }) {
+  const scale = usePrefs((s) => s.readingScale);
+  const set = usePrefs((s) => s.setReadingScale);
+  const step = (d: number) => set(Math.round((scale + d) * 100) / 100);
+  return (
+    <div className={cn("inline-flex items-center rounded-full border border-line bg-surface text-muted", className)} role="group" aria-label="Reading size">
+      <button type="button" aria-label="Smaller text" onClick={() => step(-0.1)} disabled={scale <= 0.8} className="grid size-9 place-items-center rounded-full hover:text-ink disabled:opacity-30"><Minus className="size-3.5" /></button>
+      <button type="button" onClick={() => set(1)} title="Reset reading size" className="min-w-11 text-center text-xs tabular-nums hover:text-ink">{Math.round(scale * 100)}%</button>
+      <button type="button" aria-label="Larger text" onClick={() => step(0.1)} disabled={scale >= 1.5} className="grid size-9 place-items-center rounded-full hover:text-ink disabled:opacity-30"><Plus className="size-3.5" /></button>
+    </div>
+  );
+}
+
+export function Segmented<T extends string>({ value, onChange, options, label, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode; title?: string }[]; label: string; className?: string }) {
+  return (
+    <div role="radiogroup" aria-label={label} className={cn("inline-flex rounded-full border border-line bg-surface p-0.5", className)}>
+      {options.map((o) => (
+        <button key={o.value} type="button" role="radio" aria-checked={value === o.value} title={o.title} onClick={() => onChange(o.value)}
+          className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm transition-colors", value === o.value ? "bg-accent text-accent-ink" : "text-muted hover:text-ink")}>
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Thin bar showing how often something is cited, relative to a maximum. */
+export function HeatBar({ value, className, color = "var(--c-verses)" }: { value: number; className?: string; color?: string }) {
+  return (
+    <span aria-hidden className={cn("block h-1.5 overflow-hidden rounded-full bg-raised", className)}>
+      <span className="block h-full rounded-full" style={{ width: `${Math.max(value > 0 ? 3 : 0, Math.round(value * 100))}%`, background: `linear-gradient(90deg, color-mix(in oklab, ${color} 45%, transparent), ${color})` }} />
+    </span>
+  );
+}

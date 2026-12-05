@@ -1,0 +1,197 @@
+import { Fragment, createContext, memo, useContext, useState, type CSSProperties, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { Check, Link2, MessageCircle } from "lucide-react";
+import { VerseRef } from "@/components/RichText";
+import { CITE_RE, citeToId, verseLabel } from "@/lib/refs";
+import { cn } from "@/lib/cn";
+import { nf } from "@/components/ui";
+import type { RawSegment } from "@/lib/types";
+import { nameKey, readTime, segAnchor, stemRef, type Block, type RefResolver, type Turn, type Voice } from "./lib";
+
+/** Maps any spelling of a cited verse to the id the drawer can open (the talk page provides its own ref list). */
+export const RefContext = createContext<RefResolver>(stemRef);
+
+const BRACKET = /(\[[^[\]\n]{1,140}\])/g;
+const TIME = /^\d{1,2}:\d{2}(?::\d{2})?$/;
+const firstCite = (plain: string) => [...plain.matchAll(CITE_RE)][0];
+
+function linkCites(s: string, key: string, resolve: RefResolver): ReactNode[] {
+  const out: ReactNode[] = [];
+  let last = 0, i = 0;
+  for (const m of s.matchAll(CITE_RE)) {
+    const at = m.index ?? 0;
+    if (at > last) out.push(s.slice(last, at));
+    out.push(<VerseRef key={`${key}c${i++}`} id={resolve(citeToId(m))}>{m[0]}</VerseRef>);
+    last = at + m[0].length;
+  }
+  if (last < s.length) out.push(s.slice(last));
+  return out;
+}
+/** `**bold**`, `*italic*` and auto-linked citations — like the shared <Inline>, but resolving verse ids for this talk
+ *  and dropping the orphaned asterisks that the transcripts contain. */
+function Md({ text }: { text: string }) {
+  const resolve = useContext(RefContext);
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
+  return (
+    <>
+      {parts.map((p, i) => {
+        if (p.startsWith("**") && p.endsWith("**") && p.length > 4) return <strong key={i}>{linkCites(p.slice(2, -2), `b${i}`, resolve)}</strong>;
+        if (p.startsWith("*") && p.endsWith("*") && p.length > 2) return <em key={i}>{linkCites(p.slice(1, -1), `i${i}`, resolve)}</em>;
+        return <Fragment key={i}>{linkCites(p.replace(/\*/g, ""), `t${i}`, resolve)}</Fragment>;
+      })}
+    </>
+  );
+}
+
+/** Inline corpus text for transcripts: markdown + citations, plus [stage directions], [12:30] time marks and bracketed
+ *  citations such as `[*Bg*. *2.13*]` that a plain citation matcher cannot see through the asterisks. */
+export function TalkInline({ text }: { text: string }) {
+  const resolve = useContext(RefContext);
+  const parts = text.split(BRACKET);
+  let open = false; // an *italic* run interrupted by a bracket
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (i % 2 === 1) {
+          const inner = part.slice(1, -1).trim();
+          const plain = inner.replace(/\*/g, "").replace(/\s+/g, " ");
+          const m = firstCite(plain);
+          if (m) return <VerseRef key={i} id={resolve(citeToId(m))} className="mx-0.5 whitespace-nowrap rounded-md bg-accent-soft px-1.5 py-px font-sans text-[0.72em] font-medium not-italic text-accent no-underline hover:underline">{plain}</VerseRef>;
+          if (TIME.test(plain)) return <span key={i} className="mx-1 rounded bg-raised px-1.5 py-px font-sans text-[0.68em] not-italic tabular-nums text-faint" title="Position in the recording">{plain}</span>;
+          return <span key={i} className="font-sans text-[0.78em] italic text-faint">[<Md text={inner} />]</span>;
+        }
+        if (!part) return null;
+        let s = part;
+        if (open) { if (s.startsWith("*") && !s.startsWith("**")) { s = s.slice(1); open = false; } else s = `*${s}`; }
+        const singles = s.replace(/\*\*/g, "").split("*").length - 1;
+        open = singles % 2 === 1;
+        if (open) s = `${s}*`;
+        return <Md key={i} text={s} />;
+      })}
+    </>
+  );
+}
+
+function CiteTag({ cite }: { cite: string }) {
+  const resolve = useContext(RefContext);
+  const plain = cite.replace(/\*/g, "").replace(/\s+/g, " ");
+  const m = firstCite(plain);
+  return m
+    ? <VerseRef id={resolve(citeToId(m))} className="font-sans text-xs font-medium not-italic text-accent">{plain}</VerseRef>
+    : <span className="font-sans text-xs not-italic text-muted"><Md text={cite} /></span>;
+}
+
+function BlockView({ b }: { b: Block }) {
+  switch (b.t) {
+    case "verse":
+      return (
+        <figure className="my-5 overflow-hidden rounded-2xl border border-verses/25 bg-verses/[0.07] px-5 py-4 sm:px-6">
+          <div className="font-serif text-[1.02em] italic leading-[1.7] text-ink">
+            {b.lines.map((l, i) => <div key={i} className="pl-5 -indent-5"><TalkInline text={l} /></div>)}
+          </div>
+          {b.cite && <figcaption className="mt-2.5 flex items-center gap-2"><span className="h-px w-6 bg-verses/50" /><CiteTag cite={b.cite} /></figcaption>}
+        </figure>
+      );
+    case "tr":
+      return (
+        <blockquote className="my-4 border-l-2 border-accent/50 pl-4 text-[0.94em] leading-[1.65] text-muted">
+          <div className="mb-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">Translation</div>
+          {b.text.split(/\n{2,}/).map((p, i) => <p key={i} className="!mb-2 last:!mb-0"><TalkInline text={p.replace(/\n/g, " ")} /></p>)}
+        </blockquote>
+      );
+    case "note":
+      return (
+        <div className="my-4 flex items-center gap-3 font-sans text-xs italic text-faint" role="note">
+          <span className="h-px flex-1 bg-line" />
+          {TIME.test(b.text) ? <span className="not-italic tabular-nums">{b.text}</span> : <span><Md text={b.text} /></span>}
+          <span className="h-px flex-1 bg-line" />
+        </div>
+      );
+    default:
+      return <p><TalkInline text={b.text} /></p>;
+  }
+}
+
+export function NameChip({ voice, href, className }: { voice: Voice; href?: string; className?: string }) {
+  const chip = (
+    <span className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full px-2 py-0.5 font-sans text-[11px] font-semibold text-ink", className)}
+      style={{ background: `color-mix(in oklab, ${voice.hue} 16%, transparent)` }}>
+      <span className="size-1.5 shrink-0 rounded-full" style={{ background: voice.hue }} />
+      <span className="truncate">{voice.name}</span>
+    </span>
+  );
+  return href ? <Link to={href} title={`${voice.name} — letters and talks`} className="inline-flex max-w-full rounded-full hover:underline focus-visible:outline-2 focus-visible:outline-accent">{chip}</Link> : chip;
+}
+
+const TurnView = memo(function TurnView({ turn, voice, showName, href, dim }: { turn: Turn; voice: Voice; showName: boolean; href?: string; dim: boolean }) {
+  const blocks = turn.blocks.map((b, i) => <BlockView key={i} b={b} />);
+  if (turn.isP) {
+    return (
+      <div className={cn("transition-opacity duration-300", dim && "opacity-30")}>
+        {showName && <div className="mb-1 mt-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Prabhupāda</div>}
+        <div className="prose-reading text-ink [&>p:last-child]:mb-3">{blocks}</div>
+      </div>
+    );
+  }
+  return (
+    <div className={cn("ml-4 transition-opacity duration-300 sm:ml-10", showName ? "mt-4" : "mt-1.5", "mb-3", dim && "opacity-30")} style={{ "--sp": voice.hue } as CSSProperties}>
+      {showName && <div className="mb-1 pl-1"><NameChip voice={voice} href={href} /></div>}
+      <div className="w-fit max-w-full rounded-2xl rounded-tl-md border px-4 py-2.5 font-serif leading-[1.6] text-ink/90 [&_p]:mb-2 [&_p:last-child]:mb-0"
+        style={{ fontSize: "calc(1rem * var(--reading-scale, 1))", borderColor: "color-mix(in oklab, var(--sp) 30%, var(--line))", background: "color-mix(in oklab, var(--sp) 7%, var(--surface))" }}>
+        {blocks}
+      </div>
+    </div>
+  );
+});
+
+export interface SegmentProps {
+  seg: RawSegment; turns: Turn[]; refs: string[]; voices: Map<string, Voice>; links: Map<string, string>;
+  dialogue: boolean; focus: string | null; onlyP: boolean; flash: boolean;
+}
+/** One transcript segment: anchor header (#S01), verse chips, then its turns as a dialogue. */
+export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices, links, dialogue, focus, onlyP, flash }: SegmentProps) {
+  const [copied, setCopied] = useState(false);
+  const n = seg.segment_index;
+  const anchor = segAnchor(n);
+  const copy = () => {
+    const url = `${window.location.origin}${window.location.pathname}#${anchor}`;
+    window.history.replaceState(window.history.state, "", `#${anchor}`);
+    void navigator.clipboard?.writeText(url).catch(() => undefined);
+    setCopied(true); window.setTimeout(() => setCopied(false), 1600);
+  };
+  let prev = "";
+  let hidden = 0;
+  const out: React.ReactNode[] = [];
+  const flushHidden = (key: string) => {
+    if (!hidden) return;
+    out.push(<div key={key} className="my-2 ml-4 flex items-center gap-2 font-sans text-[11px] text-faint sm:ml-10"><MessageCircle className="size-3" />{hidden} {hidden === 1 ? "reply" : "replies"} from others hidden</div>);
+    hidden = 0;
+  };
+  for (const t of turns) {
+    const key = nameKey(t.speaker);
+    if (onlyP && !t.isP) { hidden++; prev = key; continue; }
+    flushHidden(`h${t.key}`);
+    const voice = voices.get(key);
+    if (!voice) continue;
+    out.push(<TurnView key={t.key} turn={t} voice={voice} href={links.get(key)} showName={t.isP ? dialogue && prev !== key : prev !== key} dim={!!focus && focus !== key} />);
+    prev = key;
+  }
+  flushHidden("hend");
+  return (
+    <section id={anchor} data-seg={n} aria-label={`Segment ${n}`}
+      className={cn("-mx-3 scroll-mt-32 rounded-3xl px-3 pb-2 transition-[background-color,box-shadow] duration-700 sm:-mx-5 sm:px-5", flash ? "bg-accent-soft/70 shadow-[0_0_0_1px_var(--accent)]" : "bg-transparent")}>
+      <header className="group flex flex-wrap items-center gap-x-3 gap-y-1 pb-3 pt-7 font-sans">
+        <button type="button" onClick={copy} aria-label={`Copy link to segment ${n}`} title="Copy link to this segment"
+          className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-semibold tabular-nums tracking-wider text-muted hover:border-accent hover:text-accent">
+          {copied ? <Check className="size-3" /> : <Link2 className="size-3" />}{copied ? "Copied" : anchor}
+        </button>
+        <span className="h-px min-w-6 flex-1 bg-line" />
+        {refs.slice(0, 6).map((r) => <VerseRef key={r} id={r} className="chip !text-accent no-underline hover:border-accent">{verseLabel(r)}</VerseRef>)}
+        {refs.length > 6 && <span className="text-[11px] text-faint">+{refs.length - 6}</span>}
+        {seg.has_audience_qa && <span className="chip !border-convo/40 !text-ink"><span className="size-1.5 rounded-full bg-convo" />Q&amp;A</span>}
+        <span className="text-[11px] tabular-nums text-faint">{nf(seg.word_count)} words · {readTime(seg.word_count)}</span>
+      </header>
+      {out}
+    </section>
+  );
+});

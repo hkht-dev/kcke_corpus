@@ -1,0 +1,491 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, CalendarDays, CornerDownLeft, Loader2, MapPin, Search, SlidersHorizontal, X } from "lucide-react";
+import { Page, PageHeader, nf } from "@/components/ui";
+import { cn } from "@/lib/cn";
+import { catLabel, fmtDate } from "@/lib/refs";
+import { useVerse } from "@/lib/data";
+import {
+  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, SearchIndexMissing, facetLabel, hitHref, kindOf, loadPagefind,
+  type Facet, type FilterCounts, type Kind, type PagefindDoc, type PagefindHit, type PagefindSearchOptions,
+} from "./pagefind";
+import { parseRef, resolveRef, useRefsFile, type RefTarget } from "./refparse";
+
+const PAGE_SIZE = 12;
+const SORTS = { relevance: "Best match", oldest: "Oldest first", newest: "Newest first" } as const;
+type Sort = keyof typeof SORTS;
+type Selected = Record<Facet, string[]>;
+
+const readSelected = (sp: URLSearchParams): Selected =>
+  Object.fromEntries(FACETS.map((f) => [f, (sp.get(f) ?? "").split(",").map((s) => s.trim()).filter(Boolean)])) as Selected;
+const plainText = (html: string) => html.replace(/<[^>]+>/g, "");
+
+/** Search state for one (query, filters, sort) combination, with incremental loading of result fragments. */
+function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
+  const [state, setState] = useState<{
+    status: "idle" | "loading" | "ready" | "missing" | "error";
+    hits: PagefindHit[]; docs: PagefindDoc[]; filters: FilterCounts; total: number; unfiltered: number; ms: number; error?: unknown; loadingMore: boolean;
+    /** facet counts for the current query are still being computed */
+    counting: boolean;
+  }>({ status: "idle", hits: [], docs: [], filters: {}, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
+  const run = useRef(0);
+  const key = JSON.stringify([q, selected, sort]);
+  const active = !!q || FACETS.some((f) => selected[f].length);
+
+  useEffect(() => {
+    const id = ++run.current;
+    let cancelled = false;
+    (async () => {
+      try {
+        setState((s) => ({ ...s, status: s.status === "ready" ? "ready" : "loading", loadingMore: false }));
+        const stale = () => cancelled || id !== run.current;
+        const filters: PagefindSearchOptions["filters"] = {};
+        for (const f of FACETS) if (selected[f].length) filters[f] = { any: selected[f] };
+        const filtered = Object.keys(filters).length > 0;
+        const sortOpt: PagefindSearchOptions = sort !== "relevance" ? { sort: { date: sort === "oldest" ? "asc" : "desc" } } : {};
+        if (!active) {
+          // nothing typed yet: only fetch the global facet counts so the page can show what is searchable
+          const all = await (await loadPagefind("facets")).filters();
+          if (!stale()) setState({ status: "ready", hits: [], docs: [], filters: all, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
+          return;
+        }
+        setState((s) => ({ ...s, status: "loading" }));
+        const t = performance.now();
+        if (filtered) {
+          // filtered searches need the filter index: results and counts come back together
+          const pf = await loadPagefind("facets");
+          const res = await pf.search(q || null, { filters, ...sortOpt });
+          const first = await Promise.all(res.results.slice(0, PAGE_SIZE).map((h) => h.data()));
+          if (stale()) return;
+          setState({ status: "ready", hits: res.results, docs: first, filters: res.filters ?? {}, total: res.results.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false });
+          return;
+        }
+        // 1) the result list, from the instance that never counts facets (fast even for "krsna")
+        const fast = await loadPagefind("fast");
+        const res = await fast.search(q, sortOpt);
+        const first = await Promise.all(res.results.slice(0, PAGE_SIZE).map((h) => h.data()));
+        if (stale()) return;
+        setState((s) => ({ ...s, status: "ready", hits: res.results, docs: first, total: res.results.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: res.results.length > 0, filters: res.results.length > 0 ? s.filters : {} }));
+        if (!res.results.length) return;
+        // 2) facet counts, once typing has paused — in the second instance's worker, never blocking the list
+        await new Promise((r) => setTimeout(r, 350));
+        if (stale()) return;
+        const counted = await (await loadPagefind("facets")).search(q);
+        if (stale()) return;
+        setState((s) => ({ ...s, filters: counted.filters ?? {}, counting: false }));
+      } catch (e) {
+        if (cancelled || id !== run.current) return;
+        setState((s) => ({ ...s, status: e instanceof SearchIndexMissing ? "missing" : "error", error: e, loadingMore: false, counting: false }));
+      }
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+
+  const loadMore = useCallback(async () => {
+    const id = run.current;
+    let from = -1;
+    setState((s) => { if (s.loadingMore || s.docs.length >= s.hits.length) return s; from = s.docs.length; return { ...s, loadingMore: true }; });
+    await Promise.resolve();
+    if (from < 0) return;
+    try {
+      const snapshot = stateRef.current.hits.slice(from, from + PAGE_SIZE);
+      const more = await Promise.all(snapshot.map((h) => h.data()));
+      if (id !== run.current) return;
+      setState((s) => ({ ...s, docs: s.docs.length === from ? [...s.docs, ...more] : s.docs, loadingMore: false }));
+    } catch {
+      if (id === run.current) setState((s) => ({ ...s, loadingMore: false }));
+    }
+  }, []);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  return { ...state, active, loadMore };
+}
+
+export default function SearchPage() {
+  const [sp, setSp] = useSearchParams();
+  const navigate = useNavigate();
+  const reduce = useReducedMotion();
+  const urlQ = sp.get("q") ?? "";
+  const [text, setText] = useState(urlQ);
+  const selected = useMemo(() => readSelected(sp), [sp]);
+  const sort = (sp.get("sort") && sp.get("sort")! in SORTS ? sp.get("sort") : "relevance") as Sort;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const sentinel = useRef<HTMLDivElement>(null);
+  const [showFilters, setShowFilters] = useState(false);
+  const refs = useRefsFile();
+
+  // URL → box (back/forward, palette "see all results")
+  const lastPushed = useRef(urlQ);
+  useEffect(() => { if (urlQ !== lastPushed.current) { lastPushed.current = urlQ; setText(urlQ); } }, [urlQ]);
+  // box → URL, debounced
+  useEffect(() => {
+    const next = text.trim();
+    if (next === (sp.get("q") ?? "")) return;
+    const t = setTimeout(() => {
+      lastPushed.current = next;
+      setSp((prev) => { const n = new URLSearchParams(prev); if (next) n.set("q", next); else n.delete("q"); return n; }, { replace: true });
+    }, 220);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text]);
+
+  const setParam = useCallback((k: string, v: string | null) => {
+    setSp((prev) => { const n = new URLSearchParams(prev); if (v) n.set(k, v); else n.delete(k); return n; }, { replace: true });
+  }, [setSp]);
+  const toggle = useCallback((facet: Facet, value: string) => {
+    const cur = selected[facet];
+    const next = cur.includes(value) ? cur.filter((x) => x !== value) : [...cur, value];
+    setParam(facet, next.join(",") || null);
+  }, [selected, setParam]);
+  const clearFilters = () => setSp((prev) => { const n = new URLSearchParams(prev); FACETS.forEach((f) => n.delete(f)); return n; }, { replace: true });
+
+  const s = usePagefindSearch(urlQ, selected, sort);
+  const target = useMemo(() => resolveRef(parseRef(text), refs.data), [text, refs.data]);
+  const nSelected = FACETS.reduce((n, f) => n + selected[f].length, 0);
+
+  // preload the index as soon as the page opens; focus the box
+  useEffect(() => { loadPagefind().catch(() => {}); inputRef.current?.focus({ preventScroll: true }); }, []);
+  // "/" focuses the box from anywhere on the page
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !(el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable))) { e.preventDefault(); inputRef.current?.focus(); inputRef.current?.select(); }
+    };
+    window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
+  }, []);
+  // infinite scroll
+  const { loadMore } = s;
+  useEffect(() => {
+    const el = sentinel.current; if (!el) return;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) void loadMore(); }, { rootMargin: "600px 0px" });
+    io.observe(el); return () => io.disconnect();
+  }, [loadMore, s.docs.length, s.total]);
+
+  // keyboard: ↓/↑ (or j/k) walk the results, Enter in the box opens the top hit
+  const focusItem = (i: number) => {
+    const items = listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-hit]");
+    if (!items?.length) return;
+    if (i < 0) { inputRef.current?.focus(); return; }
+    items[Math.min(i, items.length - 1)].focus();
+  };
+  const onBoxKey = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); focusItem(0); }
+    else if (e.key === "Enter") {
+      e.preventDefault();
+      if (target) navigate(target.href);
+      else { lastPushed.current = text.trim(); setParam("q", text.trim() || null); }
+    } else if (e.key === "Escape" && text) { e.preventDefault(); setText(""); }
+  };
+  const onListKey = (e: ReactKeyboardEvent<HTMLOListElement>) => {
+    const items = Array.from(listRef.current?.querySelectorAll<HTMLAnchorElement>("a[data-hit]") ?? []);
+    const i = items.indexOf(document.activeElement as HTMLAnchorElement);
+    if (i < 0) return;
+    if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); if (i === items.length - 1) void loadMore(); focusItem(i + 1); }
+    else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); focusItem(i - 1); }
+    else if (e.key === "Home") { e.preventDefault(); focusItem(0); }
+    else if (e.key === "Escape") { e.preventDefault(); inputRef.current?.focus(); }
+  };
+
+  const facetsPanel = (
+    <Facets counts={s.filters} selected={selected} toggle={toggle} proseBooks={refs.data?.proseBooks} browsing={!s.active} counting={s.counting} />
+  );
+
+  return (
+    <Page wide>
+      <PageHeader eyebrow="Full-text search" title="Search the teachings"
+        lede="Every verse and purport, every talk, letter and book chapter — searched in your browser. Diacritics are optional: krsna finds Kṛṣṇa." />
+
+      <div className="sticky top-14 z-30 -mx-4 bg-bg/90 px-4 pb-3 pt-1 backdrop-blur-md sm:-mx-6 sm:px-6">
+        <div role="search" className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 shadow-sm transition-colors focus-within:border-accent">
+          {s.status === "loading" ? <Loader2 className="size-5 shrink-0 animate-spin text-accent" /> : <Search className="size-5 shrink-0 text-faint" />}
+          <input ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onBoxKey}
+            type="search" inputMode="search" enterKeyHint="search" autoComplete="off" spellCheck={false}
+            aria-label="Search the corpus" placeholder="Search words, a phrase in “quotes”, or a reference like bg 2.13"
+            className="h-14 w-full min-w-0 bg-transparent text-lg text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden" />
+          {text && <button aria-label="Clear search" onClick={() => { setText(""); inputRef.current?.focus(); }} className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink"><X className="size-4" /></button>}
+          <kbd className="hidden shrink-0 rounded border border-line px-1.5 py-0.5 text-[10px] text-faint sm:block">/</kbd>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span className="tabular-nums" aria-live="polite">
+            {s.status === "ready" && s.active && <><b className="font-semibold text-ink">{nf(s.total)}</b> {s.total === 1 ? "result" : "results"}{nSelected > 0 && s.unfiltered > s.total && <> of {nf(s.unfiltered)}</>} <span className="text-faint">· {s.ms} ms</span></>}
+            {s.status === "loading" && s.active && "Searching…"}
+          </span>
+          <div className="ml-auto flex items-center gap-2">
+            <label className="flex items-center gap-1.5 text-xs text-faint">
+              <span className="hidden sm:inline">Sort</span>
+              <select value={sort} onChange={(e) => setParam("sort", e.target.value === "relevance" ? null : e.target.value)} aria-label="Sort results"
+                className="rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-ink outline-none focus:border-accent">
+                {(Object.keys(SORTS) as Sort[]).map((k) => <option key={k} value={k}>{SORTS[k]}</option>)}
+              </select>
+            </label>
+            <button onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters} className={cn("flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs lg:hidden", nSelected ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-muted")}>
+              <SlidersHorizontal className="size-3.5" />Filters{nSelected > 0 && <span className="tabular-nums">· {nSelected}</span>}
+            </button>
+          </div>
+        </div>
+        {sort !== "relevance" && <p className="mt-1 text-xs text-faint">Sorted by date — only dated talks and letters are listed.</p>}
+        {nSelected > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {FACETS.flatMap((f) => selected[f].map((v) => (
+              <button key={f + v} onClick={() => toggle(f, v)} className="flex items-center gap-1 rounded-full border border-accent/40 bg-accent-soft px-2.5 py-0.5 text-xs text-accent hover:border-accent">
+                {facetLabel(f, v, refs.data?.proseBooks)}<X className="size-3" aria-hidden /><span className="sr-only">remove filter</span>
+              </button>
+            )))}
+            <button onClick={clearFilters} className="px-1 text-xs text-muted underline-offset-2 hover:text-ink hover:underline">Clear all</button>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-4 grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <aside className={cn("lg:block", showFilters ? "block" : "hidden")} aria-label="Filters">
+          <div className="scrollbar-thin lg:sticky lg:top-44 lg:max-h-[calc(100dvh-12rem)] lg:overflow-y-auto lg:pr-2">{facetsPanel}</div>
+        </aside>
+
+        <section aria-label="Results" className="min-w-0">
+          {target && <GoTo target={target} />}
+
+          {s.status === "missing" && <MissingIndex />}
+          {s.status === "error" && <div className="card p-6 text-sm text-muted">The search could not run. <span className="text-faint">{String((s.error as Error)?.message ?? s.error)}</span></div>}
+
+          {s.status !== "missing" && !s.active && <Welcome onPick={(q) => setText(q)} counts={s.filters} />}
+
+          {s.active && s.status === "ready" && s.total === 0 && (
+            <div className="card p-8 text-center">
+              <p className="font-display text-xl text-ink">Nothing found for “{urlQ}”</p>
+              <p className="mx-auto mt-2 max-w-md text-sm text-muted">Try fewer words, another spelling (diacritics are optional), or {nSelected ? <button className="text-accent underline" onClick={clearFilters}>remove the filters</button> : "a single distinctive word"}.</p>
+            </div>
+          )}
+
+          {s.active && s.status === "loading" && s.docs.length === 0 && <SkeletonList />}
+
+          {s.docs.length > 0 && s.active && (
+            <ol ref={listRef} onKeyDown={onListKey} className={cn("space-y-3 transition-opacity", s.status === "loading" && "opacity-60")}>
+              {s.docs.map((d, i) => (
+                <motion.li key={d.url + i} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: Math.min(i % PAGE_SIZE, 8) * 0.025 }}>
+                  <ResultCard doc={d} />
+                </motion.li>
+              ))}
+            </ol>
+          )}
+
+          {s.active && s.docs.length < s.total && s.docs.length > 0 && (
+            <div ref={sentinel} className="flex justify-center py-8">
+              <button onClick={() => void s.loadMore()} disabled={s.loadingMore} className="flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2 text-sm text-muted hover:border-accent hover:text-ink disabled:opacity-60">
+                {s.loadingMore && <Loader2 className="size-4 animate-spin" />}
+                {s.loadingMore ? "Loading…" : `Load more · ${nf(s.total - s.docs.length)} left`}
+              </button>
+            </div>
+          )}
+          {s.active && s.total > 0 && s.docs.length >= s.total && <p className="py-8 text-center text-xs text-faint">End of results</p>}
+        </section>
+      </div>
+    </Page>
+  );
+}
+
+/* ------------------------------------------------------------------ pieces */
+
+function KindBadge({ kind, className }: { kind: Kind; className?: string }) {
+  return <span className={cn("inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider", KIND_META[kind].badge, className)}>{KIND_META[kind].label}</span>;
+}
+
+function ResultCard({ doc }: { doc: PagefindDoc }) {
+  const kind = kindOf(doc);
+  const m = doc.meta;
+  const bits: React.ReactNode[] = [];
+  if (kind === "Verse" && m.sub) bits.push(m.sub);
+  if (kind === "Book" && m.sub) bits.push(m.sub);
+  if (kind === "Talk") {
+    if (m.category) bits.push(catLabel(m.category));
+    if (m.seg && m.segs && m.segs !== "1") bits.push(`Part ${m.seg} of ${m.segs}`);
+  }
+  return (
+    <Link to={hitHref(doc)} data-hit className={cn("card group block border-l-4 p-4 outline-none transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent sm:p-5", KIND_META[kind].ring)}>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <KindBadge kind={kind} />
+        <h2 className="min-w-0 flex-1 basis-40 font-display text-lg font-semibold leading-snug text-ink group-hover:text-accent">{m.title || hitHref(doc)}</h2>
+        <ArrowRight className="size-4 shrink-0 text-faint opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden />
+      </div>
+      {(m.date || m.place || bits.length > 0) && (
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted">
+          {m.date && <span className="flex items-center gap-1 tabular-nums"><CalendarDays className="size-3 text-faint" aria-hidden />{fmtDate(m.date, { year: "numeric", month: "short", day: "numeric" })}</span>}
+          {m.place && <span className="flex items-center gap-1"><MapPin className="size-3 text-faint" aria-hidden />{m.place}</span>}
+          {bits.map((b, i) => <span key={i} className="text-faint">{b}</span>)}
+          {kind === "Talk" && m.collection && <span className="text-faint">{COLLECTION_LABEL[m.collection] ?? m.collection}</span>}
+        </div>
+      )}
+      <p className="mt-2.5 font-serif text-[1.02rem] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
+        dangerouslySetInnerHTML={{ __html: `…${doc.excerpt}…` }} />
+    </Link>
+  );
+}
+
+/** "Go to Bg. 2.13" — shown when the box holds a direct reference or a date. */
+export function GoTo({ target }: { target: RefTarget }) {
+  const verse = useVerse(target.type === "verse" ? target.verseId : undefined);
+  return (
+    <Link to={target.href} data-hit className="card group mb-4 block border-accent/50 bg-accent-soft/40 p-4 outline-none transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent sm:p-5">
+      <div className="flex items-center gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-ink"><CornerDownLeft className="size-5" aria-hidden /></span>
+        <div className="min-w-0 flex-1">
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Go to</div>
+          <div className="font-display text-xl font-semibold text-ink">{target.label}</div>
+          <div className="truncate text-sm text-muted">{target.sub}</div>
+        </div>
+        <kbd className="hidden rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] text-faint sm:block">Enter ↵</kbd>
+      </div>
+      {verse.data?.translation && <p className="mt-3 line-clamp-3 font-serif text-[1.02rem] leading-relaxed text-ink/90">{plainText(verse.data.translation).replace(/\*+/g, "")}</p>}
+    </Link>
+  );
+}
+
+function MissingIndex() {
+  return (
+    <div className="card p-6 sm:p-8">
+      <p className="font-display text-xl text-ink">The search index is not built here</p>
+      <p className="mt-2 max-w-2xl text-sm text-muted">
+        Full-text search reads a static index from <code className="rounded bg-raised px-1">/pagefind/</code>, which was not found in this environment.
+        Generate it with <code className="rounded bg-raised px-1">npm run search-index</code> (about two minutes) and reload. Direct references such as <em>bg 2.13</em> and the ⌘K palette keep working without it.
+      </p>
+    </div>
+  );
+}
+
+const EXAMPLES = ["bg 2.13", "sb 1.2.6", "cc madhya 20.108", "chant Hare Kṛṣṇa and be happy", "“back to Godhead”", "dehino 'smin yatha dehe", "varnasrama", "spiritual master"];
+function Welcome({ onPick, counts }: { onPick: (q: string) => void; counts: FilterCounts }) {
+  const kinds = counts.kind ?? {};
+  return (
+    <div className="card p-6 sm:p-8">
+      <p className="font-display text-2xl text-ink">What are you looking for?</p>
+      <p className="mt-2 max-w-2xl text-muted">Type a few words, a Sanskrit line, an exact phrase in quotes, or a reference. Results update as you type; use ↓ ↑ to walk through them and Enter to open.</p>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {EXAMPLES.map((e) => <button key={e} onClick={() => onPick(e.replace(/[“”]/g, '"'))} className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-accent">{e}</button>)}
+      </div>
+      {Object.keys(kinds).length > 0 && (
+        <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {KINDS.filter((k) => kinds[k]).map((k) => (
+            <div key={k} className="rounded-xl border border-line bg-bg/50 p-3">
+              <dt className={cn("text-xs font-semibold uppercase tracking-wider", KIND_META[k].text)}>{k === "Talk" ? "Talk segments" : k === "Book" ? "Book chapters" : KIND_META[k].plural}</dt>
+              <dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-ink">{nf(kinds[k])}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  );
+}
+
+function SkeletonList() {
+  return (
+    <div className="space-y-3" aria-hidden>
+      {Array.from({ length: 5 }, (_, i) => (
+        <div key={i} className="card animate-pulse p-5">
+          <div className="h-4 w-1/3 rounded bg-raised" /><div className="mt-3 h-3 w-full rounded bg-raised" /><div className="mt-2 h-3 w-4/5 rounded bg-raised" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ facets */
+
+function Facets({ counts, selected, toggle, proseBooks, browsing, counting }: { counts: FilterCounts; selected: Selected; toggle: (f: Facet, v: string) => void; proseBooks?: Record<string, string>; browsing: boolean; counting: boolean }) {
+  const groups = FACETS.map((f) => {
+    const c = counts[f] ?? {};
+    const values = new Set([...Object.keys(c).filter((v) => c[v] > 0), ...selected[f]]);
+    return { facet: f, counts: c, values: [...values] };
+  }).filter((g) => g.values.length > 0);
+  if (!groups.length) return counting ? <p className="flex items-center gap-2 text-xs text-faint"><Loader2 className="size-3.5 animate-spin" />Counting matches per type, book and year…</p> : null;
+  return (
+    <div className={cn("space-y-6 transition-opacity", counting && "opacity-60")} aria-busy={counting}>
+      {browsing && <p className="text-xs text-faint">Pick a filter to browse, or type to search.</p>}
+      {counting && <p className="flex items-center gap-2 text-xs text-faint"><Loader2 className="size-3.5 animate-spin" />Updating counts…</p>}
+      {groups.map(({ facet, counts: c, values }) => facet === "year"
+        ? <YearFacet key={facet} counts={c} selected={selected.year} toggle={(v) => toggle("year", v)} />
+        : <FacetList key={facet} facet={facet} counts={c} values={values} selected={selected[facet]} toggle={(v) => toggle(facet, v)} proseBooks={proseBooks} />)}
+    </div>
+  );
+}
+
+function FacetList({ facet, counts, values, selected, toggle, proseBooks }: { facet: Facet; counts: Record<string, number>; values: string[]; selected: string[]; toggle: (v: string) => void; proseBooks?: Record<string, string> }) {
+  const [all, setAll] = useState(false);
+  const sorted = useMemo(() => {
+    const order = facet === "kind" ? (v: string) => KINDS.indexOf(v as Kind) : null;
+    return [...values].sort((a, b) => (order ? order(a) - order(b) : (counts[b] ?? 0) - (counts[a] ?? 0) || a.localeCompare(b)));
+  }, [values, counts, facet]);
+  const max = Math.max(1, ...sorted.map((v) => counts[v] ?? 0));
+  const shown = all ? sorted : sorted.slice(0, 8);
+  return (
+    <fieldset>
+      <legend className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-faint">{FACET_TITLE[facet]}</legend>
+      <ul className="space-y-0.5">
+        {shown.map((v) => {
+          const on = selected.includes(v); const n = counts[v] ?? 0;
+          const kind = facet === "kind" ? KIND_META[v as Kind] : undefined;
+          return (
+            <li key={v}>
+              <button role="checkbox" aria-checked={on} onClick={() => toggle(v)}
+                className={cn("relative flex w-full items-center gap-2 overflow-hidden rounded-lg px-2 py-1.5 text-left text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent", on ? "bg-accent-soft text-ink" : "text-muted hover:bg-raised hover:text-ink")}>
+                <span aria-hidden className="absolute inset-y-0 left-0 bg-ink/[0.04]" style={{ width: `${(n / max) * 100}%` }} />
+                <span aria-hidden className={cn("relative grid size-4 shrink-0 place-items-center rounded border text-[10px]", on ? "border-accent bg-accent text-accent-ink" : "border-line bg-surface")}>{on ? "✓" : ""}</span>
+                {kind && <span aria-hidden className={cn("relative size-2 shrink-0 rounded-full", kind.dot)} />}
+                <span className="relative min-w-0 flex-1 truncate">{facetLabel(facet, v, proseBooks)}</span>
+                <span className="relative shrink-0 text-xs tabular-nums text-faint">{nf(n)}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {sorted.length > 8 && <button onClick={() => setAll(!all)} className="mt-1 px-2 text-xs text-accent hover:underline">{all ? "Show fewer" : `Show all ${sorted.length}`}</button>}
+    </fieldset>
+  );
+}
+
+/** Year facet as a small clickable histogram (1947–1977). */
+function YearFacet({ counts, selected, toggle }: { counts: Record<string, number>; selected: string[]; toggle: (v: string) => void }) {
+  const years = useMemo(() => {
+    const ys = [...new Set([...Object.keys(counts), ...selected])].filter((y) => /^\d{4}$/.test(y)).map(Number);
+    if (!ys.length) return [] as number[];
+    const lo = Math.min(...ys), hi = Math.max(...ys);
+    return Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+  }, [counts, selected]);
+  const [hover, setHover] = useState<string | null>(null);
+  const max = Math.max(1, ...years.map((y) => counts[String(y)] ?? 0));
+  const undated = counts.Undated ?? 0;
+  const shown = hover ?? (selected.length === 1 ? selected[0] : null);
+  if (!years.length && !undated) return null;
+  return (
+    <fieldset>
+      <legend className="mb-2 flex w-full items-baseline justify-between text-xs font-semibold uppercase tracking-[0.16em] text-faint">
+        <span>{FACET_TITLE.year}</span>
+        <span className="font-normal normal-case tracking-normal tabular-nums text-muted">{shown ? `${shown} · ${nf(counts[shown] ?? 0)}` : "talks & letters per year"}</span>
+      </legend>
+      {years.length > 0 && (
+        <>
+          <div className="flex h-20 items-end gap-px" onMouseLeave={() => setHover(null)}>
+            {years.map((y) => {
+              const k = String(y); const n = counts[k] ?? 0; const on = selected.includes(k);
+              return (
+                <button key={y} role="checkbox" aria-checked={on} aria-label={`${y}: ${nf(n)} results`} title={`${y} · ${nf(n)}`} disabled={!n && !on}
+                  onClick={() => toggle(k)} onMouseEnter={() => setHover(k)} onFocus={() => setHover(k)} onBlur={() => setHover(null)}
+                  className="group flex h-full min-w-0 flex-1 items-end outline-none">
+                  <span className={cn("block w-full rounded-t-sm transition-colors group-focus-visible:ring-2 group-focus-visible:ring-accent", on ? "bg-accent" : n ? "bg-muted/40 group-hover:bg-accent/70" : "bg-line")}
+                    style={{ height: n ? `${Math.max(6, (n / max) * 100)}%` : "2px" }} />
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-1 flex justify-between text-[10px] tabular-nums text-faint"><span>{years[0]}</span>{years.length > 12 && <span>{years[Math.floor(years.length / 2)]}</span>}<span>{years[years.length - 1]}</span></div>
+        </>
+      )}
+      {(undated > 0 || selected.includes("Undated")) && (
+        <button role="checkbox" aria-checked={selected.includes("Undated")} onClick={() => toggle("Undated")} className={cn("mt-2 rounded-full border px-2.5 py-0.5 text-xs", selected.includes("Undated") ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink")}>
+          Undated · <span className="tabular-nums">{nf(undated)}</span>
+        </button>
+      )}
+    </fieldset>
+  );
+}

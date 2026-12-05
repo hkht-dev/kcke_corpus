@@ -12,10 +12,16 @@ import { routes as language } from "./features/language/routes";
 import { routes as search } from "./features/search/routes";
 import { routes as provenance } from "./features/provenance/routes";
 import { routes as me } from "./features/me/routes";
+import { routes as journeys } from "./features/journeys/routes";
+import { routes as network } from "./features/network/routes";
+import { routes as highlights } from "./features/highlights/routes";
+import { routes as embed, bareRoutes as embedBare } from "./features/embed/routes";
+import { routes as kg } from "./features/kg/routes";
+import { routes as songs } from "./features/songs/routes";
 
-export const routes: RouteObject[] = [{
+export const routes: RouteObject[] = [...embedBare.map((r) => ({ errorElement: <RouteError standalone />, ...r })), {
   element: <Layout />,
   errorElement: <RouteError standalone />,
   // The pathless wrapper keeps the header/footer on screen when a single page fails.
-  children: [{ errorElement: <RouteError />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, { path: "*", element: <NotFound /> }] }],
+  children: [{ errorElement: <RouteError />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, ...journeys, ...network, ...highlights, ...embed, ...kg, ...songs, { path: "*", element: <NotFound /> }] }],
 }];

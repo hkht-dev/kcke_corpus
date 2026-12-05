@@ -1,3 +1,9 @@
+import { lazy, Suspense } from "react";
 import type { RouteObject } from "react-router-dom";
-import { ComingUp } from "@/components/NotFound";
-export const routes: RouteObject[] = [{ path: "/search", element: <ComingUp name="search" /> }];
+import { Loading } from "@/components/ui";
+
+const SearchPage = lazy(() => import("./SearchPage"));
+
+export const routes: RouteObject[] = [
+  { path: "/search", element: <Suspense fallback={<Loading label="Opening search…" />}><SearchPage /></Suspense> },
+];

@@ -25,3 +25,19 @@ export const useUi = create<Ui>((set) => ({
   drawerVerse: null, openVerse: (id) => set({ drawerVerse: id }), closeVerse: () => set({ drawerVerse: null }),
   paletteOpen: false, setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
 }));
+
+/** The global "time lens": a period that every explorer (talks, letters, Q&A, people, timeline) honours when set. */
+interface TimeLens {
+  from: string | null; to: string | null;           // ISO dates (inclusive), null = open
+  setLens: (from: string | null, to: string | null) => void; clearLens: () => void;
+}
+export const useTimeLens = create<TimeLens>()(persist((set) => ({
+  from: null, to: null,
+  setLens: (from, to) => set({ from, to }), clearLens: () => set({ from: null, to: null }),
+}), { name: "vani-lens" }));
+/** True when a date falls inside the active lens (undated items pass only when no lens is set). */
+export function inLens(d: string | null | undefined, lens: { from: string | null; to: string | null }) {
+  if (!lens.from && !lens.to) return true;
+  if (!d) return false;
+  return (!lens.from || d >= lens.from) && (!lens.to || d <= lens.to);
+}

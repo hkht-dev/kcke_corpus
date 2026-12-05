@@ -1,0 +1,339 @@
+import { Fragment, useEffect, useId, useMemo, type CSSProperties, type ReactNode } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, BookOpenText, CalendarDays, CornerUpLeft, FileJson, Info, MapPin, Mic, ScrollText } from "lucide-react";
+import { useDays, useLectureMap, useLetter, useLetters } from "@/lib/data";
+import { catLabel, rawPath, to, verseLabel } from "@/lib/refs";
+import type { LetterStub, RawLetter } from "@/lib/types";
+import { cn } from "@/lib/cn";
+import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Inline, VerseRef } from "@/components/RichText";
+import { BookmarkButton } from "@/components/BookmarkButton";
+import { SectionTitle } from "./parts";
+import { byDate, dateParts, isFullDate, niceDate, parseLetter, reflow, snippet, titleCase, withDates, yearOf, MONTHS } from "./lib";
+
+/** Paper that still belongs to the theme: surface colour, a warm wash of the accent, faint laid lines in ink. */
+const PAPER: CSSProperties = {
+  backgroundColor: "var(--surface)",
+  backgroundImage: [
+    "radial-gradient(130% 90% at 50% 0%, transparent 55%, color-mix(in oklab, var(--accent) 8%, transparent) 100%)",
+    "repeating-linear-gradient(0deg, color-mix(in oklab, var(--ink) 2.4%, transparent) 0 1px, transparent 1px 5px)",
+    "linear-gradient(180deg, color-mix(in oklab, var(--accent) 6%, transparent), transparent 45%)",
+  ].join(", "),
+};
+
+export default function LetterPage() {
+  const { id = "" } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const reduce = useReducedMotion();
+  const letter = useLetter(id);
+  const index = useLetters();
+  const days = useDays();
+  const lectures = useLectureMap();
+
+  const sorted = useMemo(() => (index.data ? withDates(index.data).sort((a, b) => byDate(a.d, b.d) || a.id.localeCompare(b.id)) : []), [index.data]);
+  const pos = useMemo(() => sorted.findIndex((l) => l.id === id), [sorted, id]);
+  const stub = pos >= 0 ? sorted[pos] : undefined;
+  const prev = pos > 0 ? sorted[pos - 1] : undefined;
+  const next = pos >= 0 && pos < sorted.length - 1 ? sorted[pos + 1] : undefined;
+  const thread = useMemo(() => (stub ? sorted.filter((l) => l.toSlug === stub.toSlug) : []), [sorted, stub]);
+  const tpos = thread.findIndex((l) => l.id === id);
+  const parsed = useMemo(() => (letter.data ? parseLetter(letter.data) : null), [letter.data]);
+
+  // ← / → move through the archive chronologically
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.key === "ArrowLeft" && prev) navigate(to.letter(prev.id));
+      if (e.key === "ArrowRight" && next) navigate(to.letter(next.id));
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [prev, next, navigate]);
+
+  const raw: RawLetter | undefined = letter.data;
+  const meta = (raw?.metadata ?? {}) as Partial<RawLetter["metadata"]> & { recipient_role?: string | null };
+  const date = meta.date_written ?? stub?.d ?? null;
+  const place = meta.place_written ?? stub?.loc ?? null;
+  const recipient = meta.recipient_name ?? stub?.to ?? "an unnamed recipient";
+  const year = yearOf(date);
+  const auth = (raw?.authority_profile ?? {}) as Record<string, unknown>;
+  const authCode = typeof auth.authority_code === "string" ? auth.authority_code : null;
+  const sensitivity = typeof auth.default_context_sensitivity === "string" ? auth.default_context_sensitivity : null;
+  const replyTo = meta.is_reply_to ?? null;
+  const replyStub = replyTo ? sorted.find((l) => l.id === replyTo) : undefined;
+  const today = isFullDate(date) ? days.data?.[date] : undefined;
+  const sameDayLetters = (today?.T ?? []).filter((x) => x !== id);
+  const sameDayTalks = today?.L ?? [];
+  const title = `Letter to ${recipient}, ${niceDate(date)}`;
+
+  if (letter.error && !stub) {
+    return (
+      <Page>
+        <PageHeader crumbs={[{ label: "Letters", to: to.letters() }, { label: id }]} title="Letter not found" />
+        <ErrorState error={letter.error} />
+        <Link to={to.letters()} className="mt-6 inline-flex items-center gap-2 text-accent hover:underline"><ArrowLeft className="size-4" />Back to all letters</Link>
+      </Page>
+    );
+  }
+
+  return (
+    <Page wide>
+      <PageHeader
+        crumbs={[{ label: "Letters", to: to.letters() }, ...(year !== "undated" ? [{ label: year, to: `${to.letters()}?year=${year}` }] : []), { label: `To ${recipient}` }]}
+        eyebrow={<>Letter{place ? <> · {place}</> : null}</>}
+        title={<>To {stub?.toSlug ? <Link to={to.person(stub.toSlug)} className="underline decoration-accent/40 decoration-2 underline-offset-[6px] transition-colors hover:text-accent">{recipient}</Link> : recipient}</>}
+        actions={<BookmarkButton kind="letter" id={id} title={title} href={to.letter(id)} />}
+      />
+
+      <div className="-mt-3 mb-8 flex flex-wrap items-center gap-2 text-sm">
+        <Pill icon={<CalendarDays className="size-3.5" />} to={isFullDate(date) ? to.day(date) : undefined}>{niceDate(date)}</Pill>
+        {(stub?.loc ?? place) && <Pill icon={<MapPin className="size-3.5" />} to={stub?.place ? to.place(stub.place) : undefined}>{stub?.loc ?? place}</Pill>}
+        {(raw || stub) && <Pill icon={<ScrollText className="size-3.5" />}><span className="tabular-nums">{nf(raw?.word_count ?? stub?.wc)}</span> words</Pill>}
+        {meta.recipient_role && <Pill>{titleCase(meta.recipient_role)}</Pill>}
+        {replyTo && (replyStub
+          ? <Pill icon={<CornerUpLeft className="size-3.5" />} to={to.letter(replyStub.id)}>In reply to an earlier letter</Pill>
+          : <Pill icon={<CornerUpLeft className="size-3.5" />} title="The letter being answered is not part of the corpus">Written in reply</Pill>)}
+        {authCode && <Pill title="Authority code of this source in the corpus" className="border-letters/40 bg-letters/10 font-mono text-[12px] text-ink">{authCode}</Pill>}
+        <Link to={to.source(rawPath.letter(id))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-faint hover:text-accent"><FileJson className="size-3.5" />View source JSON</Link>
+      </div>
+
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-14">
+        <div className="min-w-0">
+          {raw && (
+            <p className="mx-auto mb-4 flex max-w-[46rem] items-start gap-2 text-sm text-muted">
+              <Info className="mt-0.5 size-4 shrink-0 text-letters" aria-hidden />
+              <span>
+                Personal correspondence — read in context.
+                {sensitivity && <span className="text-faint"> Written to one person at one moment; context sensitivity: {sensitivity.replace(/_/g, " ")}.</span>}
+              </span>
+            </p>
+          )}
+
+          <motion.article initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: "easeOut" }} key={id}
+            aria-label={title} className="relative mx-auto w-full max-w-[46rem] overflow-hidden rounded-md border border-line px-6 pb-12 pt-10 shadow-2xl shadow-black/20 sm:px-14 sm:pb-16 sm:pt-14" style={PAPER}>
+            {/* the two folds of a letter that has lived in an envelope */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/3 h-px bg-gradient-to-r from-transparent via-line/70 to-transparent" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-2/3 h-px bg-gradient-to-r from-transparent via-line/70 to-transparent" />
+            <Postmark place={place} date={date} />
+
+            <div className="relative flex min-h-[5.5rem] justify-end sm:min-h-[6.5rem]">
+              <div className="max-w-[60%] text-right font-serif text-[1.05rem] italic leading-snug text-muted">
+                {place && <div>{place}</div>}
+                <div>{niceDate(date)}</div>
+              </div>
+            </div>
+
+            {!raw && letter.isLoading && <Loading label="Unfolding the letter…" />}
+            {!raw && letter.error ? <div className="relative py-10 text-sm text-muted">The text of this letter could not be loaded.</div> : null}
+
+            {raw && parsed && (
+              <div className="relative text-ink">
+                {(parsed.address.length > 0 || meta.recipient_address) && (
+                  <address className="mb-8 max-w-[75%] font-sans text-[13px] not-italic leading-relaxed text-muted">
+                    {parsed.address.length > 0
+                      ? parsed.address.map((l, i) => <div key={i}>{l}</div>)
+                      : <><div className="font-medium text-ink/80">{recipient}</div><div>{meta.recipient_address!.replace(/,(?=\S)/g, ", ")}</div></>}
+                  </address>
+                )}
+                {parsed.salutation && <p className="mb-5 font-serif text-[1.3rem] leading-snug text-ink">{parsed.salutation}</p>}
+                <LetterBody text={parsed.body} />
+
+                {(parsed.closing || parsed.signature.length > 0) && (
+                  <div className="mt-10 flex justify-end">
+                    <div className="w-full max-w-[21rem] font-serif">
+                      {parsed.closing && <p className="italic leading-relaxed text-ink/90">{parsed.closing}</p>}
+                      {parsed.signature.map((s, i) => (
+                        <p key={i} className={cn(i === parsed.signature.length - 1 ? "mt-4 text-[1.65rem] italic leading-tight tracking-tight text-ink" : "mt-3 text-sm text-muted")}>{s}</p>
+                      ))}
+                      {parsed.typist && <p className="mt-2 font-sans text-[11px] uppercase tracking-[0.16em] text-faint" title="Typist's reference">{parsed.typist}</p>}
+                    </div>
+                  </div>
+                )}
+                {parsed.after && <p className="mt-8 whitespace-pre-line font-serif text-[0.95rem] leading-relaxed text-muted">{parsed.after}</p>}
+
+                {parsed.postscript && (
+                  <section aria-label="Postscript" className="mt-10 border-t border-dashed border-line pt-6">
+                    <div className="mb-2 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-faint">Postscript</div>
+                    <LetterBody text={parsed.postscript} lead={parsed.psLabel} />
+                  </section>
+                )}
+              </div>
+            )}
+          </motion.article>
+
+          <nav aria-label="Previous and next letter" className="mx-auto mt-8 grid max-w-[46rem] gap-3 sm:grid-cols-2">
+            <Neighbour dir="prev" l={prev} />
+            <Neighbour dir="next" l={next} />
+          </nav>
+          {pos >= 0 && <p className="mx-auto mt-3 max-w-[46rem] text-center text-xs text-faint">Letter <span className="tabular-nums">{nf(pos + 1)}</span> of <span className="tabular-nums">{nf(sorted.length)}</span> in date order · use ← → to turn the page</p>}
+        </div>
+
+        <aside className="space-y-8 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-1 scrollbar-thin" aria-label="Connections">
+          {stub && stub.refs.length > 0 && (
+            <section>
+              <SectionTitle aside={<span className="tabular-nums">{stub.refs.length}</span>}>Verses cited</SectionTitle>
+              <div className="flex flex-wrap gap-1.5">
+                {stub.refs.map((v) => (
+                  <VerseRef key={v} id={v} className="inline-flex items-center gap-1.5 rounded-full border border-verses/40 bg-verses/10 px-2.5 py-1 font-sans text-xs font-medium text-ink no-underline hover:border-verses">
+                    <BookOpenText className="size-3 text-verses" aria-hidden />{verseLabel(v)}
+                  </VerseRef>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {stub && thread.length > 1 && (
+            <section>
+              <SectionTitle aside={<><span className="tabular-nums">{tpos + 1}</span> of <span className="tabular-nums">{nf(thread.length)}</span></>}>More to {stub.to}</SectionTitle>
+              <ol className="relative ml-1.5 border-l border-line">
+                {thread.slice(Math.max(0, tpos - 2), tpos + 3).map((l) => {
+                  const here = l.id === id;
+                  return (
+                    <li key={l.id} className="relative pb-3 pl-5 last:pb-0">
+                      <span aria-hidden className={cn("absolute -left-[5px] top-1.5 size-[9px] rounded-full border", here ? "border-letters bg-letters" : "border-line bg-bg")} />
+                      {here
+                        ? <div aria-current="true"><div className="text-sm font-medium text-ink">{niceDate(l.d, true)}</div><div className="text-xs text-faint">This letter</div></div>
+                        : (
+                          <Link to={to.letter(l.id)} className="group block">
+                            <div className="text-sm text-muted group-hover:text-accent">{niceDate(l.d, true)}{l.loc ? <span className="text-faint"> · {l.loc}</span> : null}</div>
+                            <div className="line-clamp-1 font-serif text-[13px] text-faint">{snippet(l.sn)}</div>
+                          </Link>
+                        )}
+                    </li>
+                  );
+                })}
+              </ol>
+              <Link to={to.person(stub.toSlug)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">All {nf(thread.length)} letters to {stub.to}<ArrowRight className="size-3.5" /></Link>
+            </section>
+          )}
+          {stub && thread.length === 1 && (
+            <section>
+              <SectionTitle>Recipient</SectionTitle>
+              <p className="text-sm text-muted">The only letter to <Link to={to.person(stub.toSlug)} className="text-accent hover:underline">{stub.to}</Link> in the corpus.</p>
+            </section>
+          )}
+
+          {isFullDate(date) && (
+            <section>
+              <SectionTitle>Same day</SectionTitle>
+              {days.isLoading ? <p className="text-sm text-faint">Looking through the day…</p> : (
+                <ul className="space-y-2">
+                  {sameDayTalks.map((lid) => {
+                    const lec = lectures.data?.get(lid);
+                    return (
+                      <li key={lid}>
+                        <Link to={to.lecture(lid)} className="group flex items-start gap-2 text-sm">
+                          <Mic className="mt-0.5 size-3.5 shrink-0 text-lectures" aria-hidden />
+                          <span className="min-w-0"><span className="line-clamp-2 text-muted group-hover:text-accent">{lec?.t || lid}</span>{lec && <span className="block text-xs text-faint">{catLabel(lec.cat)}{lec.loc ? ` · ${lec.loc}` : ""}</span>}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                  {sameDayLetters.map((lid) => {
+                    const l = sorted.find((x) => x.id === lid);
+                    return (
+                      <li key={lid}>
+                        <Link to={to.letter(lid)} className="group flex items-start gap-2 text-sm">
+                          <ScrollText className="mt-0.5 size-3.5 shrink-0 text-letters" aria-hidden />
+                          <span className="min-w-0"><span className="line-clamp-1 text-muted group-hover:text-accent">{l ? `To ${l.to}` : lid}</span>{l && <span className="block text-xs tabular-nums text-faint">{nf(l.wc)} words</span>}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                  {sameDayTalks.length + sameDayLetters.length === 0 && <li className="text-sm text-faint">Nothing else is recorded for this day.</li>}
+                </ul>
+              )}
+              <Link to={to.day(date)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">Open {niceDate(date, true)}<ArrowRight className="size-3.5" /></Link>
+            </section>
+          )}
+
+          {(prev || next) && (
+            <section>
+              <SectionTitle>Previous / next letter</SectionTitle>
+              <div className="space-y-2">
+                <Neighbour dir="prev" l={prev} compact />
+                <Neighbour dir="next" l={next} compact />
+              </div>
+            </section>
+          )}
+        </aside>
+      </div>
+    </Page>
+  );
+}
+
+function Pill({ children, icon, to: href, title, className }: { children: ReactNode; icon?: ReactNode; to?: string; title?: string; className?: string }) {
+  const cls = cn("inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-[13px] text-muted", href && "transition-colors hover:border-accent/60 hover:text-accent", className);
+  const inner = <>{icon && <span className="text-faint" aria-hidden>{icon}</span>}{children}</>;
+  return href ? <Link to={href} title={title} className={cls}>{inner}</Link> : <span title={title} className={cls}>{inner}</span>;
+}
+
+function Neighbour({ dir, l, compact }: { dir: "prev" | "next"; l?: LetterStub; compact?: boolean }) {
+  if (!l) return compact ? null : <div aria-hidden className="hidden sm:block" />;
+  const isPrev = dir === "prev";
+  return (
+    <Link to={to.letter(l.id)} rel={dir} className={cn("group flex items-center gap-3 rounded-2xl border border-line bg-surface transition-colors hover:border-accent/60", compact ? "px-3 py-2" : "px-4 py-3", !isPrev && !compact && "sm:flex-row-reverse sm:text-right")}>
+      {isPrev ? <ArrowLeft className="size-4 shrink-0 text-faint group-hover:text-accent" aria-hidden /> : <ArrowRight className="size-4 shrink-0 text-faint group-hover:text-accent" aria-hidden />}
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">{isPrev ? "Earlier" : "Later"} · {niceDate(l.d, true)}</span>
+        <span className="block truncate font-display text-[15px] text-ink group-hover:text-accent">To {l.to}</span>
+      </span>
+    </Link>
+  );
+}
+
+/** A postmark drawn from the letter's own place and date. */
+function Postmark({ place, date }: { place: string | null; date: string | null }) {
+  const pid = `pm${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const p = dateParts(date);
+  const ring = (place ?? (p ? "" : "Undated")).toUpperCase().slice(0, 24);
+  return (
+    <svg aria-hidden viewBox="0 0 210 120" className="pointer-events-none absolute left-3 top-4 w-40 -rotate-[7deg] opacity-55 sm:left-8 sm:top-7 sm:w-52" style={{ color: "var(--c-letters)" }}>
+      <defs><path id={pid} d="M 19 60 a 41 41 0 1 1 82 0" /></defs>
+      <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" strokeWidth="1" />
+      <text fill="currentColor" fontSize="10.5" fontWeight="600" letterSpacing="1.6" style={{ fontFamily: "var(--font-sans)" }}>
+        <textPath href={`#${pid}`} startOffset="50%" textAnchor="middle">{ring}</textPath>
+      </text>
+      {p ? (
+        <g fill="currentColor" textAnchor="middle" style={{ fontFamily: "var(--font-sans)" }}>
+          {p.m !== null && <text x="60" y="56" fontSize="13" fontWeight="700" letterSpacing="1">{p.d !== null ? `${p.d} ` : ""}{MONTHS[p.m - 1].toUpperCase()}</text>}
+          <text x="60" y={p.m !== null ? 73 : 65} fontSize="13" fontWeight="600" letterSpacing="1.5">{p.y}</text>
+        </g>
+      ) : null}
+      <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+        {[36, 50, 64, 78].map((y) => <path key={y} d={`M 120 ${y} q 10 -8 20 0 t 20 0 t 20 0 t 20 0`} />)}
+      </g>
+    </svg>
+  );
+}
+
+/** Letter text: paragraphs rebuilt from the file's hard line breaks; quoted verses and address blocks keep their lines. */
+function LetterBody({ text, lead }: { text: string; lead?: string | null }) {
+  const blocks = useMemo(() => reflow(text), [text]);
+  return (
+    <div className="prose-reading text-ink">
+      {blocks.map((g, i) => {
+        const first = i === 0 && lead ? <strong className="mr-1.5 font-semibold">{lead}</strong> : null;
+        if (g.length === 1) return <p key={i}>{first}<Inline text={g[0]} /></p>;
+        const cite = /^[[(].*[\])]$/.test(g[g.length - 1]) ? g[g.length - 1] : null;
+        const lines = cite ? g.slice(0, -1) : g;
+        const verse = i > 0 && lines.length >= 2 && lines.length <= 12 && lines.every((l) => !/\d/.test(l)) && lines.slice(0, -1).every((l) => !/[.!?]$/.test(l));
+        if (verse) {
+          return (
+            <blockquote key={i} className="my-5 border-l-2 border-accent/60 pl-4 italic text-ink/90">
+              {lines.map((l, j) => <div key={j}><Inline text={l} /></div>)}
+              {cite && <div className="mt-1 text-sm not-italic text-muted"><Inline text={cite} /></div>}
+            </blockquote>
+          );
+        }
+        const addressLike = g.some((l) => /\d/.test(l)) || g.slice(0, -1).every((l) => /[,;:]$/.test(l));
+        if (addressLike) return <p key={i} className="text-[0.95em] leading-relaxed">{first}{g.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} /></Fragment>)}</p>;
+        return <Fragment key={i}>{g.map((l, j) => <p key={j}>{j === 0 && first}<Inline text={l} /></p>)}</Fragment>;
+      })}
+    </div>
+  );
+}

@@ -1,0 +1,86 @@
+name: Sync stage-3 corpus
+
+# Mirrors data/stage3 of the knowledge-graph POC repository into public/corpus/stage3 (byte for byte),
+# rebuilds public/index + the search index, and commits the result to the default branch.
+# Triggers: every 6 hours, manually, or instantly from the POC repo via repository_dispatch (see docs/DATA_PIPELINE.md).
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-sync and rebuild even when the source commit is unchanged"
+        type: boolean
+        default: false
+      ref:
+        description: "Source branch or tag"
+        type: string
+        default: "main"
+  repository_dispatch:
+    types: [stage3-updated]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-stage3
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Resolve default branch
+        id: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "default_branch=$(gh api "repos/${{ github.repository }}" --jq .default_branch)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.repo.outputs.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Mirror stage 3 and rebuild indexes
+        env:
+          SOURCE_REPO: ${{ vars.SOURCE_REPO || 'zelarhq/kkce-kg-poc' }}
+          SOURCE_REF: ${{ github.event.client_payload.ref || inputs.ref || vars.SOURCE_REF || 'main' }}
+          SOURCE_PATH: ${{ vars.SOURCE_PATH || 'data/stage3' }}
+          SOURCE_REPO_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
+          FORCE: ${{ inputs.force && '1' || '0' }}
+        run: bash scripts/sync_stage3.sh
+
+      - name: Verify mirror against SHA256SUMS
+        run: python3 scripts/verify_mirror.py
+
+      - name: Commit and push
+        env:
+          BRANCH: ${{ steps.repo.outputs.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public
+          if git diff --cached --quiet; then
+            echo "Nothing changed — no commit."
+            exit 0
+          fi
+          short="$(python3 scripts/changelog.py get --file public/corpus/SOURCE.json --key commit | cut -c1-7)"
+          git commit -q -m "data: sync stage-3 corpus @ ${short}" -m "Source: ${SOURCE_REPO:-zelarhq/kkce-kg-poc} (data/stage3). Mirror is byte-identical; indexes regenerated."
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${BRANCH}"; then exit 0; fi
+            git pull --rebase origin "${BRANCH}"
+          done
+          echo "push failed after 3 attempts" >&2
+          exit 1
