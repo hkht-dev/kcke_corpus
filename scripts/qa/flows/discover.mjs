@@ -31,7 +31,7 @@ export default [
       // the kind tabs share the results out by kind, so their numbers add up to the number of results — once they are
       // worked out, which happens after the results are on the screen
       const TABS = 'main [data-kind-tab]:not([data-kind-tab="all"])';
-      const tabTexts = () => page.locator(TABS).evaluateAll((ts) => ts.map((x) => x.textContent.replace(/\s+/g, " ").trim()));
+      const tabTexts = () => page.locator(TABS).evaluateAll((ts) => ts.map((x) => x.textContent.replace(/\s+/g, " ").trim().replace(/^(\D*?)\s*([\d,]+)$/, "$1 $2")));
       const tabSum = (xs) => xs.reduce((a, x) => a + num((x.match(/([\d,]+)\s*$/) ?? [])[1]), 0);
       const tabs0 = await tabTexts(), t0tabs = Date.now();
       const settled = await until(async () => { const c = await count(page); const xs = await tabTexts(); return tabSum(xs) === c.n ? { n: c.n, xs } : false; }, "kind tabs whose numbers add up to the number of results", { timeout: 10_000 })
@@ -63,7 +63,7 @@ export default [
         const sum = ls.reduce((a, l) => a + num(l.split(":")[1]), 0), key = ls.join("|");
         if (key !== prev) { prev = key; since = Date.now(); return false; }
         return sum <= letters.n && Date.now() - since > 600 ? ls : false;
-      }, `year counts that add up to no more than the ${nf(letters.n)} letters found`, { timeout: 15_000 });
+      }, `year counts that add up to no more than the ${nf(letters.n)} letters found`, { timeout: 25_000 });
       const lag = Date.now() - t1 - 600;
       t.metric("yearCountsLagMs", Math.max(0, lag));
       if (lag > 800) t.warn(`after choosing the Letters tab the year filters showed the counts of the previous search for about ${Math.round(lag / 100) / 10} s — src/features/search/SearchPage.tsx`);

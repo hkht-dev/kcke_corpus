@@ -1,8 +1,11 @@
 /* The knowledge layer of one item (verse, talk, letter, book chapter) — "study notes in the margin".
    Embedded on item pages by other features: <KnowledgePanel kind id seg? className? />.
-   · Nothing is fetched until the panel comes near the viewport; no data (404) → it renders nothing at all.
-   · Collapsed into a one-line summary bar by default; open/closed state and the last tab are remembered. */
-import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+   · Nothing is fetched until the panel comes within about two screens of the viewport; no data (404) → it renders nothing.
+   · Until the notes arrive, the closed bar's place is held at its final height (a quiet skeleton), so the text, the
+     links and the footer below it do not move when it arrives (layout shift). The bar has a fixed minimum height
+     (a summary of up to two lines on a phone, one line from 640 px) for the same reason.
+   · Collapsed into a short summary bar by default; open/closed state and the last tab are remembered. */
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -23,12 +26,15 @@ export function KnowledgePanel(props: KnowledgePanelProps) {
 }
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+/** The closed bar: shared by the bar and by the skeleton that holds its place, so both have the same height. */
+const BAR = "flex min-h-[4.5625rem] w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left sm:min-h-[3.625rem] sm:px-4";
+const BOX = "relative rounded-2xl border border-dashed bg-raised/45 font-sans";
 /** right-edge fade that hints a strip scrolls sideways */
 const FADE_R = "[mask-image:linear-gradient(to_right,#000_calc(100%-1.75rem),transparent)]";
 
 function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
   const host = useRef<HTMLDivElement>(null);
-  const near = useNear(host, "240px");
+  const near = useNear(host, "1600px");                           // well before it is reached, so it is usually there in time
   // a unit already found missing in this session is not asked for again by every panel / badge that mounts
   const missing = useQueryClient().getQueryState(["kg", `unit/${kind}/${id}.json`])?.status === "error";
   const go = near && !missing;
@@ -36,7 +42,14 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
   const reduce = useReducedMotion();
   const uid = useId();
 
-  const [open, setOpen] = useState(() => readPrefs().open);
+  const [keptOpen] = useState(() => readPrefs().open);           // the reader keeps the notes open (remembered)
+  const [opened, setOpened] = useState<boolean | null>(null);   // opened or closed here; null: as the reader keeps them
+  // Decided once, when the notes arrive: if the reader has scrolled to them and their place is on screen at that moment,
+  // they arrive closed even when the reader keeps them open, so the text below does not jump away under the reader's
+  // eyes (layout shift). A tap opens them. While the page is still loading, they open as usual.
+  const holdClosed = useRef<boolean | null>(null);
+  const startY = useRef<number | null>(null);
+  useEffect(() => { startY.current = window.scrollY; }, []);
   const [tab, setTab] = useState<SectionKey>(() => readPrefs().tab);
   const [pick, setPick] = useState<number | null>(null);         // part drilled into (aggregated mode only)
 
@@ -49,7 +62,13 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
   if (missing || q.isError) return null;                          // no knowledge layer for this item (yet)
   const ready = !!q.data && !isEmptyView(whole);
   if (q.data && !ready) return null;
-  if (!ready) return <div ref={host} aria-hidden className="h-px" />;   // sentinel: fetch when it nears the viewport
+  if (!ready) return <div ref={host} className={className}><BarSkeleton /></div>;   // holds the bar's place; fetches when near
+  if (holdClosed.current === null) {
+    const r = host.current?.getBoundingClientRect();
+    const scrolled = startY.current != null && Math.abs(window.scrollY - startY.current) > 8;
+    holdClosed.current = scrolled && !!r && r.top < window.innerHeight && r.bottom > 0;
+  }
+  const open = opened ?? (keptOpen && !holdClosed.current);
 
   const multi = !fixed && scope.length > 1;
   const noun = partNoun(kind);
@@ -59,7 +78,7 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
   const bodyId = `${uid}body`, tabId = (k: string) => `${uid}tab-${k}`, panelId = `${uid}panel`;
   const dur = reduce ? 0 : 0.3;
 
-  const toggle = () => { const next = !open; setOpen(next); writePrefs({ open: next }); };
+  const toggle = () => { const next = !open; setOpened(next); writePrefs({ open: next }); };
   const choose = (k: SectionKey) => { setTab(k); writePrefs({ tab: k }); };
   const onTabKeys = (e: KeyboardEvent<HTMLDivElement>) => {
     const at = tabs.findIndex((t) => tabId(t.key) === (e.target as HTMLElement).id);
@@ -76,18 +95,18 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
 
   return (
     <div ref={host} className={className}>
-      <motion.section aria-label="Knowledge layer — AI-extracted, pending review" data-kg-panel
-        initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: dur, ease: EASE }}
-        className={cn("relative rounded-2xl border border-dashed bg-raised/45 font-sans transition-colors", open ? "border-line-strong" : "border-line hover:border-line-strong")}>
+      {/* takes the skeleton's place at the same size: no entrance movement, only the summary fades in */}
+      <section aria-label="Knowledge layer — AI-extracted, pending review" data-kg-panel
+        className={cn(BOX, "transition-colors", open ? "border-line-strong" : "border-line hover:border-line-strong")}>
         {/* the margin rule that sets these notes apart from the text itself */}
         <span aria-hidden className="absolute inset-y-3 left-0 w-0.5 rounded-full bg-accent/60" />
 
-        <button type="button" onClick={toggle} aria-expanded={open} aria-controls={open ? bodyId : undefined}
-          className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left sm:px-4">
+        <button type="button" onClick={toggle} aria-expanded={open} aria-controls={open ? bodyId : undefined} className={BAR}>
           <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent"><Sparkles className="size-4" /></span>
           <span className="min-w-0 flex-1">
             <span className="eyebrow block">Knowledge layer{fixed ? <span className="text-faint"> · {noun.toLowerCase()} {seg}</span> : null}</span>
-            <span className="mt-0.5 block text-xs leading-snug text-muted sm:text-[13px]">{headline(whole).join(" · ")}</span>
+            <motion.span initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: dur, ease: EASE }}
+              className="mt-0.5 block text-xs leading-snug text-muted sm:text-[13px]">{headline(whole).join(" · ")}</motion.span>
           </span>
           <span className="hidden shrink-0 text-xs text-faint sm:inline">{open ? "Hide notes" : "Study notes"}</span>
           <ChevronDown aria-hidden className={cn("size-4 shrink-0 text-muted transition-transform duration-300", open && "rotate-180")} />
@@ -149,7 +168,23 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.section>
+      </section>
+    </div>
+  );
+}
+
+/** The closed bar's place while the notes load: the same box and height, a line in place of the counts. */
+function BarSkeleton() {
+  return (
+    <div aria-hidden className={cn(BOX, "border-line")}>
+      <span className="absolute inset-y-3 left-0 w-0.5 rounded-full bg-accent/25" />
+      <div className={BAR}>
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent/60"><Sparkles className="size-4" /></span>
+        <span className="min-w-0 flex-1">
+          <span className="eyebrow block opacity-60">Knowledge layer</span>
+          <span className="mt-1.5 block h-2.5 w-3/5 max-w-xs rounded-full bg-line motion-safe:animate-pulse" />
+        </span>
+      </div>
     </div>
   );
 }

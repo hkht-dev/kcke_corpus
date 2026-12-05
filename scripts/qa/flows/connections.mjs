@@ -92,6 +92,10 @@ export default [
       const taken = await cols.nth(0).locator("select").inputValue();
       const other = options.find((o) => o && o !== current && o !== taken);
       t.expect(!!other, "another talk to choose in the second column", options.length, "src/features/reader/Compare.tsx");
+      if (t.mobile) {                     // a phone shows one column at a time
+        t.step("Talk shown: the second talk");
+        await page.locator('main [aria-label="Talk shown"] button').nth(1).click();
+      }
       t.step(`choose another talk in the second column (${other})`);
       await select.selectOption(other);
       await until(async () => (await cols.nth(1).getAttribute("aria-label")) !== before, "the second column to show the other talk");

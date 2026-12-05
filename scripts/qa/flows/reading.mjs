@@ -271,14 +271,18 @@ export default [
       const scale = () => page.evaluate(() => Number(getComputedStyle(document.documentElement).getPropertyValue("--reading-scale").trim() || "1"));
       const size = () => page.locator('main section[aria-label="Translation"] p').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
       const s0 = await scale(), px0 = await size();
-      t.step("open Display settings; choose Sepia; Larger reading text twice");
-      await page.getByRole("button", { name: /^Display settings/ }).click();
-      const dlg = page.getByRole("dialog", { name: "Display settings" });
+      // the Display menu of the header; on a phone the same controls are in the site menu
+      const [opener, dlg] = t.mobile
+        ? [page.getByRole("button", { name: "Open menu" }), page.getByRole("dialog", { name: "Site menu" })]
+        : [page.getByRole("button", { name: /^Display settings/ }), page.getByRole("dialog", { name: "Display settings" })];
+      t.step(`open ${t.mobile ? "the site menu" : "Display settings"}; choose Sepia; Larger reading text twice`);
+      await opener.click();
       await dlg.waitFor();
       await dlg.locator('[data-theme-option="sepia"]').click();
       await dlg.getByRole("button", { name: "Larger reading text" }).click();
       await dlg.getByRole("button", { name: "Larger reading text" }).click();
-      await page.keyboard.press("Escape");
+      if (t.mobile) await dlg.getByRole("button", { name: "Close menu" }).click(); else await page.keyboard.press("Escape");
+      await dlg.waitFor({ state: "hidden" });
       await until(() => page.evaluate(() => document.documentElement.classList.contains("sepia")), "the sepia theme on the page");
       const s1 = await scale(), px1 = await size();
       t.expect(Math.abs(s1 - (s0 + 0.1)) < 0.011, `reading scale ${(s0 + 0.1).toFixed(2)}`, s1, "src/components/shell/DisplayMenu.tsx");
@@ -290,7 +294,7 @@ export default [
       const s2 = await scale();
       t.expect(Math.abs(s2 - s1) < 0.001, `reading scale ${s1} kept after a reload`, s2, "src/lib/store.ts");
       t.step("Reset reading text size");
-      await page.getByRole("button", { name: /^Display settings/ }).click();
+      await opener.click();
       await dlg.getByRole("button", { name: "Reset reading text size" }).click();
       await until(async () => Math.abs((await scale()) - 1) < 0.001, "the reading scale back to 100%");
     },

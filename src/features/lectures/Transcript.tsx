@@ -24,8 +24,25 @@ const dropOrphanStars = (s: string) => (s.includes("*") ? s.split(EMPH).map((p, 
 /** `**bold**`, `*italic*` and linked citations through the shared <Inline> of the reading pages, so a talk links every
  *  spelling they link ("*Bg* 2.13", "Śrīmad-Bhāgavatam (1.2.6)", "Caitanya-caritāmṛta (Antya-līlā 4.174)" …), after
  *  dropping the orphaned asterisks that the transcripts contain. */
+const EMPH_ALL = /\*\*[^*]+\*\*|\*[^*\n]+\*/g;
 function Md({ text }: { text: string }) {
-  return <Inline text={dropOrphanStars(text)} />;
+  const s = dropOrphanStars(text);
+  if (!s.includes("*")) return <Inline text={s} />;
+  // An emphasised run with a number in it ("*Bg 4.3*", "**SB 1.2.6**") is set apart, so the citation inside it is linked
+  // within the emphasis instead of leaving its stars on the page. Title-only runs ("*Bg* 2.13") stay in the text, where
+  // <Inline> reads them together with the number that follows.
+  const out: ReactNode[] = []; let last = 0, k = 0;
+  for (const m of s.matchAll(EMPH_ALL)) {
+    const run = m[0];
+    if (!/\d/.test(run)) continue;
+    const at = m.index ?? 0, bold = run.startsWith("**"), inner = run.slice(bold ? 2 : 1, bold ? -2 : -1);
+    if (at > last) out.push(<Inline key={k++} text={s.slice(last, at)} />);
+    out.push(bold ? <strong key={k++}><Inline text={inner} /></strong> : <em key={k++}><Inline text={inner} /></em>);
+    last = at + run.length;
+  }
+  if (!out.length) return <Inline text={s} />;
+  if (last < s.length) out.push(<Inline key={k++} text={s.slice(last)} />);
+  return <>{out}</>;
 }
 
 /** Inline corpus text for transcripts: markdown + citations, plus [stage directions], [12:30] time marks and bracketed

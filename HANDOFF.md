@@ -89,6 +89,11 @@ Repository layout (the README has the full table):
 5. **Working rules for agents**: `CLAUDE.md`; builders: `docs/BUILD_BRIEF.md` + `docs/DESIGN_RULES.md`.
 6. **Before changing anything**, look at the end of the session log (§11) and `git log -5` on both repositories: if
    another session is still working (commits in the last hour), coordinate instead of running a second coordinator.
+7. **Start the source watch** (stopped at 23:32 on 5 Dec at the owner's request, to be restarted by the next
+   session): `SOURCE_DIR=/home/user/kkce-kg-poc bash scripts/ops/watch_source.sh 420` as a background task; it ends
+   with `SOURCE MOVED` when `zelarhq/kkce-kg-poc` has new commits. Then compare `git -C ../kkce-kg-poc diff --stat
+   <old>..<new> -- data/stage3 data/stage4`: sync (§4) only if one of those two folders changed, then release. The
+   last commit seen is in §5 ("Source watched").
 
 ## 4. Day-to-day operations
 
@@ -164,7 +169,8 @@ flagged changes only.
 - Data: stage 3 32,705 files (source `b25a86038f61`); stage 4 50,933 files (source `4dae31fe7d87`); coverage: 31,095 of
   32,705 texts have their stage 4 file (95.1 %) — verses 20,301/20,301, talks 3,854/3,854, prose 402/402, letters
   6,538/6,582 (44 waiting upstream), songs 0/1,566 (no stage 4 exists for songs).
-- Source watched: last move `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
+- Source watched until 23:32 (watch stopped at the owner's request; the next session restarts it — §3 step 7): last
+  move `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
 - Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21,
   `170caf69`).
 
@@ -181,7 +187,7 @@ At 21:43–21:47 every builder of the third wave stopped together on a model usa
 | reader | `src/features/{reader,language,provenance,highlights}/**`, VerseDrawer, RichText, Guarded, BookmarkButton | **Finished 23:05** (review §E2 done; fonts awaited, ~1,090 more references open the drawer, `/source` fixed, print, 44 px targets — tracker rows 1.1–1.6, 2.3, 5.1–5.2, 8.5, 9.1–9.4, 11.3). Its open findings went to the builders who own them: transcripts' citations and RelatedVerses targets → talks-time-me; `.btn` 44 px, breadcrumbs, authority chip, ṁ/Ṁ/ṅ fonts → perf; kg panel growing late on phones → knowledge | — |
 | knowledge | `src/features/kg/{atlas,catalogs,panel}/**`, KgNotice, `src/features/pipeline/**` | Stage 4 marker as one quiet line; names ("Extraction coverage", "Review status"); review §E5; Maintainers/Gaps pages finished or unrouted | 4819 |
 | talks-time-me | `src/features/{lectures,letters,network,timeplace,journeys,explore,me}/**` (not the gate files) | Finish My Atlas, globe, constellation; review §E3, §E4, §E6 | 4820 |
-| flows | `scripts/qa/flows.mjs`, `scripts/qa/flows/**`, one `package.json` script, a section of `docs/RELEASING.md` | A click-through (behaviour) test suite, pass/fail per tracker row, fast enough for every release; reports defects, fixes nothing in `src/` | 4825 |
+| flows | `scripts/qa/flows.mjs`, `scripts/qa/flows/**`, one `package.json` script, a section of `docs/RELEASING.md` | **Finished 23:31**: 48 flows over 47 tracker rows; desktop 48/48 pass (1 min 16 s), phone 43 pass + 5 skipped (need keyboard or mouse). Since 23:4x a stage of every release (`release.sh`, after smoke). Defects found → perf (time lens jump on phones, search counts lag, lens counts duplicates); arrow keys right after a verse appears (very low) → backlog §7 | — |
 
 If this session ends before they report: their edits are in the working tree of the machine they ran on and in the
 last savepoint on GitHub; continue from the code (`git log -- <folder>`), the review sections and this table.

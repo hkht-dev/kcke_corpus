@@ -184,9 +184,11 @@ export const SORT_LABEL: Record<Sort, string> = { rel: "Relevance", date: "Oldes
 
 export function useUrlState() {
   const [sp, setSp] = useSearchParams();
+  // patches the address as it is NOW: the router hands an updater the parameters of its last render, so a delayed
+  // write (the text box's) would otherwise bring back filters that "Clear filters" had just removed
   const set = useCallback((patch: Record<string, string | null | undefined>) => {
-    setSp((prev) => {
-      const n = new URLSearchParams(prev);
+    setSp(() => {
+      const n = new URLSearchParams(window.location.search);
       for (const [k, v] of Object.entries(patch)) { if (v == null || v === "") n.delete(k); else n.set(k, v); }
       return n;
     }, { replace: true, preventScrollReset: true });

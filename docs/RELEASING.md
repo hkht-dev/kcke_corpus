@@ -31,7 +31,7 @@ Three things follow:
 The order of a release:
 
 ```
-pushed commit → export → type-check → build → smoke test
+pushed commit → export → type-check → build → smoke test → behaviour tests (flows)
               → sync onto the Lovable clone, pinned to the data commit → build and type-check there
               → the lock on that build: server checks, then a real browser
               → commit + push the Lovable clone → publish in Lovable → check from outside
@@ -137,6 +137,7 @@ The release stops at the first stage that fails.
 | typecheck | `tsc --noEmit` passes on the export | — |
 | build | the production build of the export succeeds (`vite build`, without prerendering) | this is the plain app of this repository, not the bundle Lovable serves |
 | smoke | every address in the list of `scripts/qa/smoke.mjs` (74 with today's data) opens in Chromium: no page error, no console error, no failed request, no error page, no "not found", text on the page, no sideways scroll | the lock and sign-in (the plain build has neither); other browsers, phones, the light and sepia themes; the look of a page |
+| flows | the behaviour tests of `scripts/qa/flows.mjs` (48 flows over 47 tracker rows) pass on the same server: switches, keys, deep links, Back, lists that narrow, a bookmark and a highlight that survive a reload, numbers that match the index files. A flow that fails is run once more; passing on the retry is reported as flaky and does not stop the release. `FLOWS=0` skips the stage (say why in the release notes); `FLOWS_MOBILE=1` adds a phone-sized run (≈ 1 min) | the lock and sign-in; WebGL and canvas pictures (globe, constellation, galaxy); offline reading; other browsers; the look of a page |
 | sync | Lovable's own new commits are in the clone (`git pull --ff-only`), and the overlay of the exported commit applies: the files it replaces are still the ones it knows, the dependencies merge, the data commit is recorded | — |
 | lovable build | the tree that will be pushed builds with `bunx vite build`, with the clone's own `.env` | Lovable's own build: Lovable builds the pushed commit again when you publish |
 | lovable typecheck | `bunx tsc --noEmit` passes in the clone (Lovable's build does not run it) | — |
@@ -273,8 +274,9 @@ worker, which the suite blocks); meaning search (being built); link previews and
 build). To add a flow: an entry `{ id, rows, title, run(t) }` in the file of its section under `scripts/qa/flows/`,
 the ids it needs in `scripts/qa/flows/ids.mjs`.
 
-To make it a release stage: in `release.sh`, right after the smoke test has passed and before its server is stopped,
-`node "$REPO/scripts/qa/flows.mjs" --base "http://127.0.0.1:$PORT_QA" --out "$WORK_DIR/flows"`, and stop on exit code 1.
+Since 5 Dec 2026 (23:4x) it is a release stage: `release.sh` runs it right after the smoke test, on the same server,
+and stops on exit code 1 (a flow failed twice) or 2 (the suite could not run). Report: `WORK_DIR/flows/report.json`,
+log: `WORK_DIR/logs/flows-desktop.log`.
 
 ## 7. Adding a check
 

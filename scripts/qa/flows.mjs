@@ -194,7 +194,12 @@ async function attempt(flow, n) {
       status = "fail";
       const msg = String(e?.message ?? e).split("\n")[0].slice(0, 400);
       error = { message: msg, url: page.url().replace(BASE, ""), ...(e instanceof FlowError && e.detail && typeof e.detail === "object" ? e.detail : e?.detail ? { detail: String(e.detail).slice(0, 300) } : {}) };
-      if (!(e instanceof FlowError)) error.kind = e?.name ?? "Error";
+      if (!(e instanceof FlowError)) {
+        error.kind = e?.name ?? "Error";
+        // Playwright's call log names the element it was waiting for: the most useful line of a timeout
+        const w = String(e?.message ?? "").match(/waiting for (.+)/);
+        if (w) error.waitingFor = w[1].replace(/\u001b\[[0-9;]*m/g, "").trim().slice(0, 300);
+      }
       const shot = path.join(OUT, "shots", `${flow.id}${n ? `.try${n + 1}` : ""}.png`);
       try { await page.screenshot({ path: shot, timeout: 5000 }); error.screenshot = shot; } catch { /* page gone */ }
     }
@@ -264,6 +269,7 @@ if (bad.length) {
   lines.push("", "Failures:");
   for (const r of bad) {
     lines.push(``, `${r.id} (${r.rows.join(", ")}) — ${r.title}`, `  ${r.error?.message}`, `  at ${r.error?.url ?? "?"}`);
+    if (r.error?.waitingFor) lines.push(`  waiting for: ${r.error.waitingFor}`);
     lines.push(`  steps: ${r.steps.join(" → ")}`);
     if (r.error?.file) lines.push(`  probable file: ${r.error.file}`);
     if (r.error?.screenshot) lines.push(`  screenshot: ${r.error.screenshot}`);

@@ -10,7 +10,7 @@
  * Stemming is not done here: the word table (words.txt) maps every word of the corpus to its stem, so a word the
  * corpus never uses is simply unknown, and the page says so.
  */
-const MARKS = /[̀-ͯ]/g;
+const MARKS = /[\u0300-\u036f]/g;
 const WORD = /[A-Za-z]+/g;
 
 export function fold(s: string): string {

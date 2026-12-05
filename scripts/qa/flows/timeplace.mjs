@@ -52,9 +52,20 @@ export default [
       await page.getByRole("button", { name: /^Time lens: all years/ }).click();
       const pop = page.getByRole("dialog").filter({ has: page.getByRole("group", { name: "Single years" }) });
       await pop.waitFor();
-      const yb = pop.getByRole("group", { name: "Single years" }).locator("button").filter({ hasText: new RegExp(`^\\s*${ly.year}`) }).first();
-      const ybLabel = await until(async () => { const l = await pop.locator(`button[aria-label^="${ly.year}:"]`).first().getAttribute("aria-label").catch(() => null); return l; }, "the year buttons to carry their counts", { timeout: 6000 }).catch(() => null);
-      await (ybLabel ? pop.locator(`button[aria-label^="${ly.year}:"]`).first() : yb).click();
+      // the year buttons read ’74 and are labelled "1974", then "1974: 455 talks, 723 letters" once the counts are in
+      const yb = pop.getByRole("group", { name: "Single years" }).locator(`button[aria-label^="${ly.year}"]`).first();
+      const ybLabel = await until(async () => { const l = await yb.getAttribute("aria-label").catch(() => null); return l?.startsWith(`${ly.year}:`) ? l : null; }, "the year buttons to carry their counts", { timeout: 10_000 }).catch(() => null);
+      const pressed = async () => (await yb.getAttribute("aria-pressed").catch(() => null)) === "true";
+      const how = t.mobile ? "tap" : "click", short = `’${ly.year.slice(2)}`;
+      const act = () => (t.mobile ? yb.tap({ timeout: 6000 }) : yb.click({ timeout: 6000 })).catch(() => {});
+      await act();
+      let chosen = await until(pressed, `${short} selected`, { timeout: 3000 }).catch(() => false);
+      if (!chosen) {
+        await act();
+        chosen = await until(pressed, `${short} selected`, { timeout: 3000 }).catch(() => false);
+        if (chosen) t.warn(`the first ${how} on ${short} in the time lens did not select the year; a second one did — ${LENS}`);
+      }
+      t.expect(chosen, `${ly.year} selected by a ${how} on ${short}`, `nothing selected after two ${how}s (readout under the chart: “${((await pop.innerText().catch(() => "")).match(/\b(19\d\d)\b[^\n]*talks[^\n]*/) ?? ["?"])[0]}”)`, LENS);
       await pop.getByRole("button", { name: "Apply" }).click();
       await pop.waitFor({ state: "detached" });
       const banner = page.locator("main").getByRole("status").filter({ hasText: /^\s*Showing/ });

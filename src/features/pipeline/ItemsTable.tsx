@@ -214,10 +214,11 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
                             <Link to={s4To.item(rows.kind, id)} className="block truncate font-medium text-ink underline-offset-4 hover:text-accent hover:underline max-md:after:absolute max-md:after:inset-0 max-md:after:content-['']" title={`${name} — its knowledge file and status`}>
                               {name}
                             </Link>
-                            <span className="block truncate text-xs text-faint">
-                              <span className="font-mono">{id}</span>
-                              <span className="md:hidden"> · {c.exp[i] > 1 ? `${partsWords} ${KIND_PART[rows.kind][1]} · ` : ""}{c.found[i] ? s4Bytes(c.bytes[i]) : STATUS[status].short.toLowerCase()}</span>
-                              {flags.length > 0 && <span className="text-muted"> · {flags.map((f) => FLAG_SHORT[f].toLowerCase()).join(", ")}</span>}
+                            {/* the id gives way first: on a phone the parts and the size stay readable, and nothing runs past the row */}
+                            <span className="flex min-w-0 whitespace-pre text-xs text-faint">
+                              <span className="min-w-0 truncate font-mono">{id}</span>
+                              <span className="shrink-0 md:hidden"> · {c.exp[i] > 1 ? `${partsWords} ${KIND_PART[rows.kind][1]} · ` : ""}{c.found[i] ? s4Bytes(c.bytes[i]) : STATUS[status].short.toLowerCase()}</span>
+                              {flags.length > 0 && <span className="min-w-0 truncate text-muted"> · {flags.map((f) => FLAG_SHORT[f].toLowerCase()).join(", ")}</span>}
                             </span>
                           </span>
                           {hasDate && <span role="cell" className="hidden truncate text-muted md:block">{dateWords(rows.date?.[i])}</span>}

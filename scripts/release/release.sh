@@ -30,6 +30,9 @@
 #   typecheck          tsc on the export
 #   build              production build of the export
 #   smoke              every address of the app in a real browser (scripts/qa/smoke.mjs)
+#   flows              behaviour tests: each feature used as a reader would (scripts/qa/flows.mjs, about 1–2.5 min),
+#                      on the same server; FLOWS=0 skips them (say why in the release notes), FLOWS_MOBILE=1 adds a
+#                      phone-sized run
 #   sync               git pull --ff-only in the Lovable clone (also done once before the export, so that a clone
 #                      that cannot be fast-forwarded stops the release at once), then lovable/apply_overlay.sh
 #                      pinned to the data commit
@@ -176,6 +179,28 @@ if [ "$SMOKE_OK" != 1 ]; then
   die "the smoke test failed: $SMOKE (log: $LOGS/smoke.log, report: $WORK_DIR/smoke/report.json)"
 fi
 say "smoke — $OKS/$ALL addresses passed"
+
+# ---- flows --------------------------------------------------------------------------------------------------------
+# Behaviour tests on the same server: a layer switches off and stays off, ⌘K jumps, the time lens narrows the lists, a
+# bookmark survives a reload … pass / fail per tracker row. Exit 1 = a flow failed (after one retry), 2 = cannot run.
+FLOWS_RES="not run (FLOWS=0)"
+if [ "${FLOWS:-1}" != 0 ]; then
+  for FL_MODE in desktop $( [ "${FLOWS_MOBILE:-0}" = 1 ] && echo mobile ); do
+    FL_ARGS=(); FL_OUT="$WORK_DIR/flows"
+    if [ "$FL_MODE" = mobile ]; then FL_ARGS=(--mobile); FL_OUT="$WORK_DIR/flows-mobile"; fi
+    stage "flows" "behaviour tests ($FL_MODE) against the same server"
+    rc=0
+    run_fg "$LOGS/flows-$FL_MODE.log" node "$REPO/scripts/qa/flows.mjs" --base "http://127.0.0.1:$PORT_QA" --out "$FL_OUT" "${FL_ARGS[@]}" || rc=$?
+    FL_LAST=$(grep -E '^[0-9]+/[0-9]+ flows passed' "$LOGS/flows-$FL_MODE.log" | tail -n 1 || true)   # "48/48 flows passed in 1m 16s → …"
+    if [ "$rc" != 0 ]; then
+      { grep -E '^(FAIL|FLAKY)|flows: ' "$LOGS/flows-$FL_MODE.log" | head -n 30 | sed 's/^/    /'; } || true
+      die "the behaviour tests failed ($FL_MODE, exit $rc): ${FL_LAST:-no summary} (log: $LOGS/flows-$FL_MODE.log, report: $FL_OUT/report.json)"
+    fi
+    FL_SUM="${FL_LAST%% →*}"
+    say "flows — $FL_MODE: ${FL_SUM:-passed}"
+    if [ "$FL_MODE" = desktop ]; then FLOWS_RES="${FL_SUM%% in *}"; else FLOWS_RES="$FLOWS_RES; phone ${FL_SUM%% in *}"; fi
+  done
+fi
 if [ -n "$USER_DATA_ORIGIN" ]; then
   stop_pid "$QA_PID"                              # the lock tests read their data elsewhere: this server is done
 else
@@ -239,7 +264,7 @@ if ! sub "$LOGS/locktest.log" "$HERE/locktest.sh"; then
 fi
 BROWSER_LOCK="${SUB%% (*}"
 say "browser lock — $BROWSER_LOCK"
-TESTED="app ${COMMIT:0:12}, data ${DATA:0:12}: smoke $OKS/$ALL, server lock $SERVER_LOCK, browser lock $BROWSER_LOCK"
+TESTED="app ${COMMIT:0:12}, data ${DATA:0:12}: smoke $OKS/$ALL, flows $FLOWS_RES, server lock $SERVER_LOCK, browser lock $BROWSER_LOCK"
 
 # ---- commit + push ------------------------------------------------------------------------------------------------
 CHANGED=$(git -C "$LOVABLE_DIR" status --porcelain | wc -l | tr -d ' ')

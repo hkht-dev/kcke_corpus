@@ -312,9 +312,11 @@ export function DataTable({ head, rows, caption, numeric, className, wrap }: { h
 /** Search params as page state: `set({ st: "waiting", q: null })` replaces the entry and keeps the scroll position. */
 export function useParams2() {
   const [sp, setSp] = useSearchParams();
+  // patches the address as it is NOW: the router hands an updater the parameters of its last render, so a delayed
+  // write (the search box's) would otherwise bring back what "Reset filters" had just removed
   const set = useCallback((patch: Record<string, string | null | undefined>) => {
-    setSp((prev) => {
-      const next = new URLSearchParams(prev);
+    setSp(() => {
+      const next = new URLSearchParams(window.location.search);
       for (const [k, v] of Object.entries(patch)) { if (v == null || v === "") next.delete(k); else next.set(k, v); }
       return next;
     }, { replace: true, preventScrollReset: true });

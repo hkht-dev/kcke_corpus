@@ -1,28 +1,38 @@
 #!/usr/bin/env python3
-"""Search by meaning — evaluation.  Which model, which size?  Decided by measurement (results: docs/SEM_NOTES.md).
+"""Search by meaning — evaluation.  Which ranking, which sizes?  Decided by measurement (results: docs/SEM_NOTES.md).
 
-    python3 scripts/sem/eval_sem.py --work DIR candidates          train + score every candidate (slow; caches in DIR)
-    python3 scripts/sem/eval_sem.py --work DIR shipped [--dir D]   score the files that ship (public/index/sem by default),
-                                                                   embedding the questions exactly as the browser does
-    python3 scripts/sem/eval_sem.py --work DIR read [--dir D]      print the top 10 for the plain-language queries (to be read)
-    python3 scripts/sem/eval_sem.py --work DIR twin                write 500 random passages + their tokens for the tokenizer
-                                                                   twin test (node scripts/sem/twin_test.mjs)
+    python3 scripts/sem/eval_sem.py --work DIR shipped [--dir D]   score the files that ship (public/index/sem by default)
+                                                                   exactly as the browser does (src/features/sem/core.ts)
+    python3 scripts/sem/eval_sem.py --work DIR candidates          the comparison that chose the ranking (float vectors,
+                                                                   no quantisation; needs the work folder of a build)
+    python3 scripts/sem/eval_sem.py --work DIR read [--dir D]      print the top 10 of every paraphrase query, to be read
+    python3 scripts/sem/eval_sem.py --work DIR twin [--out F]      write 500 random passages + their Python tokens for the
+                                                                   tokenizer twin test (node scripts/sem/twin_test.mjs F)
+    python3 scripts/sem/eval_sem.py --work DIR testset             show the question test
 
-The test set is not ours: the knowledge digest (public/kg/unit/**, AI-extracted, pending review) lists for every part of
-the corpus the questions that part answers. A question is a query; the part it was extracted from is the passage a good
-ranking should bring up. Scored: is that passage among the 1 / 10 / 50 nearest of all ~52,800 units?
-    verses   the verse                              talks    that segment of the talk
-    letters  the letter                             books    the chunk(s) of ours that overlap the stage 4 chunk
-It is a hard, slightly unfair test (many passages answer "What is the soul?" as well as the one the question was written
-from), so the numbers are for comparing candidates, not a promise to the reader. A word-search baseline (BM25 over the same
-units) is scored next to them for scale.
+DIR is the --work folder of scripts/sem/build_sem.py (units, tokens, word vectors; the test sets are cached there too).
 
-Second check, from public/index/xref: a talk segment or letter that cites a verse should lie nearer to that verse than to
-a random verse (AUC: 0.5 = no better than chance).
+Two tests, both scored over all ~52,800 units:
+
+1. Question test (not ours): the knowledge digest (public/kg/unit/**, AI-extracted, pending review) lists for every part
+   of the corpus the questions that part answers. A question is a query; the part it was extracted from is the passage a
+   good ranking should bring up: is it among the 1 / 10 / 50 best?  verses: the verse · talks: that segment · letters:
+   the letter · books: the chunk(s) of ours that overlap the stage 4 chunk. The questions were written from the passage
+   and reuse its words, so this test favours word matching; it is hard and slightly unfair (many passages answer "What
+   is the soul?"), so the numbers compare rankings, they promise nothing to the reader.
+2. Paraphrase test (ours, scripts/sem/paraphrase_test.json): 60 thoughts in plain modern English that avoid the key
+   words of the passages they are about; relevant passages found by rules and checked by reading. Scored: share of
+   relevant passages in the top 10 (P@10), and how often at least one is there (S@10).
+
+Next to the shipped ranking: "words" = BM25 over unstemmed words (k1 1.2, b 0.75; every query word optional) — the
+word-search baseline — and the two halves of the shipped ranking alone. Differences come with a paired bootstrap 95 %
+interval and the count of queries won / lost.
+
+Neighbours ("Close in meaning") are checked with public/index/xref: a talk segment, letter or purport that cites a verse
+should have that verse among its 12 neighbours more often than chance (12 / ~50,000).
 """
 import argparse
 import json
-import math
 import os
 import random
 import sys
@@ -34,6 +44,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_sem as B  # noqa: E402
 
 KG = B._loc("KG_DIR", B.OUT_ROOT, "public", "kg")
+PARA = os.path.join(B.HERE, "paraphrase_test.json")
 
 
 def log(msg):
@@ -41,7 +52,7 @@ def log(msg):
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# the test set
+# the test sets
 # --------------------------------------------------------------------------------------------------------------------
 def unit_lookup(U):
     """Maps from the ids of the corpus to unit indices."""
@@ -127,7 +138,7 @@ def build_testset(U, per_kind=1500, seed=7):
 
 
 def xref_pairs(U, n=6000, seed=11):
-    """[(unit index of a talk segment / letter / purport, unit index of the verse it cites)]."""
+    """[(kind, unit index of a talk segment (L) / letter (T) / purport (V), unit index of the verse it cites)]."""
     L = unit_lookup(U)
     rnd = random.Random(seed)
     pairs = []
@@ -157,284 +168,392 @@ def xref_pairs(U, n=6000, seed=11):
     return out
 
 
+def paraphrase_set(U):
+    """[(id, query, set of unit indices)] from scripts/sem/paraphrase_test.json."""
+    keys = {k: i for i, k in enumerate(B.unit_keys(U))}
+    P = B.read_json(PARA)
+    out, missing = [], 0
+    for q in P["queries"]:
+        rel = {keys[k] for k in q["relevant"] if k in keys}
+        missing += len(q["relevant"]) - len(rel)
+        out.append((q["id"], q["q"], rel))
+    if missing:
+        log("paraphrase test: %d relevant passages are not units of this build (the mirror changed?)" % missing)
+    return out
+
+
+def load(work, U=None):
+    U = U or B.cached(os.path.join(work, "units.pkl"), B.read_units)
+    tests = B.cached(os.path.join(work, "tests.pkl"), lambda: build_testset(U))
+    pairs = B.cached(os.path.join(work, "xref.pkl"), lambda: xref_pairs(U))
+    return U, tests, pairs, paraphrase_set(U)
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# the shipped files, read and scored the way the browser does (twin of src/features/sem/core.ts)
+# --------------------------------------------------------------------------------------------------------------------
+def read_varints(buf, p, n):
+    """n LEB128 numbers from buf[p:] → (values as int64, position after them). Values here are below 2**21."""
+    b = np.frombuffer(buf, np.uint8, min(len(buf) - p, 3 * n), offset=p)
+    ends = np.flatnonzero(b < 128)[:n]
+    if len(ends) < n:
+        raise ValueError("truncated varints")
+    starts = np.concatenate([[0], ends[:-1] + 1]).astype(np.int64)
+    ln = ends - starts + 1
+    if n and ln.max() > 3:
+        raise ValueError("varint longer than 3 bytes")
+    v = (b[starts] & 0x7F).astype(np.int64)
+    m = ln > 1
+    v[m] |= (b[starts[m] + 1] & 0x7F).astype(np.int64) << 7
+    m = ln > 2
+    v[m] |= (b[starts[m] + 2] & 0x7F).astype(np.int64) << 14
+    return v, (p + int(ends[-1]) + 1) if n else p
+
+
+class Shipped:
+    def __init__(self, d):
+        from scipy import sparse
+        self.d = d
+        man = B.read_json(os.path.join(d, "manifest.json"))
+        self.man = man
+        N, D = man["counts"]["units"], man["dims"]
+        self.N, self.D = N, D
+        self.word = {}                                       # word → (stem id, dense row or -1)
+        rows = 0
+        with open(os.path.join(d, "words.txt"), encoding="ascii") as f:
+            lines = f.read().split("\n")
+        for sid, line in enumerate(lines):
+            dense, _, rest = line.partition("|")
+            for w in dense.split(" ") if dense else []:
+                self.word[w] = (sid, rows)
+                rows += 1
+            for w in rest.split(" ") if rest else []:
+                self.word[w] = (sid, -1)
+        self.n_stems = len(lines)
+        with open(os.path.join(d, "wvec.bin"), "rb") as f:
+            raw = f.read()
+        sc = np.frombuffer(raw, "<f4", rows)
+        self.wv = np.frombuffer(raw, np.int8, rows * D, offset=4 * rows).reshape(rows, D).astype(np.float32) * sc[:, None]
+        with open(os.path.join(d, "uvec.bin"), "rb") as f:
+            raw = f.read()
+        if man["model"]["dense"]["unit_bits"] == 4:
+            b = np.frombuffer(raw, np.uint8).reshape(N, D // 2)
+            Q = np.empty((N, D), np.int8)
+            Q[:, 0::2] = (b >> 4).astype(np.int8) - 8
+            Q[:, 1::2] = (b & 15).astype(np.int8) - 8
+        else:
+            Q = np.frombuffer(raw, np.int8).reshape(N, D)
+        Uf = Q.astype(np.float32)
+        self.qnorm = np.linalg.norm(Uf, axis=1)
+        self.uv = Uf / np.maximum(self.qnorm, 1e-9)[:, None]
+        with open(os.path.join(d, "umeta.bin"), "rb") as f:
+            raw = f.read()
+        self.year = np.frombuffer(raw, np.uint8, N)
+        self.flags = np.frombuffer(raw, np.uint8, N, offset=N)
+        self.rankable = ((self.flags & 1) > 0) & ((self.flags & 2) == 0)
+        r_, c_, v_ = [], [], []
+        self.shard_bytes = []
+        for k in range(man["model"]["lexical"]["shards"]):
+            with open(os.path.join(d, "post", "%03d.bin" % k), "rb") as f:
+                buf = f.read()
+            self.shard_bytes.append(len(buf))
+            n = int(np.frombuffer(buf, "<u4", 1)[0])
+            head = np.frombuffer(buf, "<u4", 4 * n, offset=4).reshape(n, 4)
+            scales = head[:, 3].copy().view("<f4")
+            base = 4 + 16 * n
+            for (stem, off, cnt, _), s in zip(head.tolist(), scales.tolist()):
+                gaps, p = read_varints(buf, base + off, cnt)
+                imp = np.frombuffer(buf, np.uint8, cnt, offset=p)
+                r_.append(np.cumsum(gaps))
+                c_.append(np.full(cnt, stem, np.int64))
+                v_.append(imp.astype(np.float32) * np.float32(s))
+        self.L = sparse.csc_matrix((np.concatenate(v_), (np.concatenate(r_), np.concatenate(c_))), shape=(N, self.n_stems))
+        self.L.sum_duplicates()
+
+    def parse(self, q):
+        ws = B.words(q)
+        known = [w for w in ws if w in self.word]
+        unknown = [w for w in ws if w not in self.word]
+        stems = sorted({self.word[w][0] for w in known})
+        rows = [self.word[w][1] for w in known if self.word[w][1] >= 0]
+        return stems, rows, unknown
+
+    def halves(self, q):
+        stems, rows, _ = self.parse(q)
+        lex = np.asarray(self.L[:, stems].sum(1)).ravel() if stems else np.zeros(self.N, np.float32)
+        cos = np.zeros(self.N, np.float32)
+        if rows:
+            v = self.wv[rows].sum(0)
+            n = np.linalg.norm(v)
+            if n > 1e-12:
+                cos = self.uv @ (v / n)
+        return lex, cos
+
+    def fuse(self, lex, cos):
+        w = self.man["model"]["fusion"]["lexical"]
+        mx = lex.max()
+        return w * lex / (mx if mx > 0 else 1.0) + (1 - w) * cos
+
+    def scores(self, q):
+        lex, cos = self.halves(q)
+        s = self.fuse(lex, cos)
+        return np.where(self.rankable, s, -np.inf)
+
+    def neighbours(self, extra=False):
+        """N × 12 nearest (65535 = none) and their scores from the nb/*.bin files; extra=True: all slots (12 nearest,
+           then the best of each other collection)."""
+        M = self.man["model"]["neighbours"]
+        K, Wd = M["k"], M["width"]
+        nb = np.full((self.N, Wd), 65535, np.int64)
+        sc = np.zeros((self.N, Wd), np.uint8)
+        for s, (lo, hi) in enumerate(M["shards"]):
+            with open(os.path.join(self.d, "nb", "%02d.bin" % s), "rb") as f:
+                raw = f.read()
+            n = (hi - lo) * Wd
+            nb[lo:hi] = np.frombuffer(raw, "<u2", n).reshape(hi - lo, Wd)
+            sc[lo:hi] = np.frombuffer(raw, np.uint8, n, offset=2 * n).reshape(hi - lo, Wd)
+        return (nb, sc) if extra else (nb[:, :K], sc[:, :K])
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # scoring
 # --------------------------------------------------------------------------------------------------------------------
-def score(embed, E, tests, valid=None, block=400):
-    """embed(question) → unit-length vector or None.  E: unit-length unit vectors.  → recall table."""
-    ranks, kinds, novec = [], [], 0
-    Q, meta = [], []
-    for q, kind, targets in tests:
-        v = embed(q)
-        if v is None:
-            novec += 1
-            ranks.append(10 ** 9); kinds.append(kind)
-            continue
-        Q.append(v); meta.append((len(ranks), targets))
-        ranks.append(None); kinds.append(kind)
-    Q = np.asarray(Q, dtype=np.float32)
-    for s in range(0, len(Q), block):
-        S = Q[s:s + block] @ E.T
-        if valid is not None:
-            S[:, ~valid] = -2
-        for j, (slot, targets) in enumerate(meta[s:s + block]):
-            best = max(S[j, t] for t in targets)
-            ranks[slot] = int((S[j] > best).sum()) + 1
-    ranks, kinds = np.array(ranks), np.array(kinds)
-
-    def table(m):
-        r = ranks[m]
-        return dict(n=int(m.sum()), r1=round(float((r <= 1).mean()), 4), r10=round(float((r <= 10).mean()), 4),
-                    r50=round(float((r <= 50).mean()), 4), mrr=round(float((1.0 / r).mean()), 4),
-                    median=int(np.median(r)))
-    out = dict(all=table(np.ones(len(ranks), bool)), novec=novec)
-    for i, name in enumerate(B.KINDS):
-        if (kinds == i).any():
-            out[name] = table(kinds == i)
-    return out
-
-
-def score_xref(E, pairs, U, seed=3, n_rand=50):
-    """AUC: the cited verse is nearer than a random verse.  Also: how often it is among the 50 nearest verses."""
-    rnd = np.random.default_rng(seed)
-    verses = np.array([i for i, k in enumerate(U["kind"]) if k == 0])
-    EV = E[verses]
-    pos = {u: j for j, u in enumerate(verses)}
-    res = {}
-    for kind in ("L", "T", "V"):
-        ps = [(a, b) for k, a, b in pairs if k == kind]
-        if not ps:
-            continue
-        A = E[[a for a, _ in ps]]
-        S = A @ EV.T
-        hit = np.array([S[j, pos[b]] for j, (_, b) in enumerate(ps)])
-        R = S[np.arange(len(ps))[:, None], rnd.integers(0, len(verses), size=(len(ps), n_rand))]
-        auc = float((hit[:, None] > R).mean() + 0.5 * (hit[:, None] == R).mean())
-        rank = (S > hit[:, None]).sum(1) + 1
-        res[kind] = dict(n=len(ps), auc=round(auc, 4), top50=round(float((rank <= 50).mean()), 4), medianRank=int(np.median(rank)))
-    return res
-
-
-# --------------------------------------------------------------------------------------------------------------------
-# candidates.  All three end in the same shape — a table of weighted word vectors, a passage = the sum over its tokens,
-# common directions removed, unit length — so the browser needs one engine whichever wins.
-# --------------------------------------------------------------------------------------------------------------------
-def top_vocab(docs, size):
-    from collections import Counter
-    C = Counter()
-    for d in docs:
-        C.update(d)
-    words = [w for w, _ in sorted(C.items(), key=lambda x: (-x[1], x[0]))[:size]]
-    return words, C
-
-
-def count_matrix(docs, index):
-    """Sparse N × V matrix of token counts (tokens outside the vocabulary are ignored)."""
+def words_bm25(C, k1=1.2, b=0.75):
+    """BM25 over unstemmed words: the word-search baseline. C = units × words counts (csr)."""
     from scipy import sparse
-    rows, cols = [], []
-    for i, d in enumerate(docs):
-        ids = [index[w] for w in d if w in index]
-        rows.append(np.full(len(ids), i, dtype=np.int32)); cols.append(np.asarray(ids, dtype=np.int32))
-    rows, cols = np.concatenate(rows), np.concatenate(cols)
-    M = sparse.coo_matrix((np.ones(len(rows), dtype=np.float32), (rows, cols)), shape=(len(docs), len(index))).tocsr()
-    M.sum_duplicates()
-    return M
-
-
-def finish(Wv, C, npc):
-    """Weighted word vectors + count matrix → (unit vectors, common directions, valid mask)."""
-    n = np.asarray(C.sum(1)).ravel()
-    valid = n >= B.MIN_TOKENS
-    X = (C @ Wv) / np.maximum(n, 1)[:, None]
-    pcs = np.zeros((0, Wv.shape[1]), dtype=np.float32)
-    if npc:
-        _, _, vt = np.linalg.svd(X[valid] - 0, full_matrices=False) if False else randomized(X[valid], npc)
-        pcs = vt[:npc].astype(np.float32)
-        X = X - (X @ pcs.T) @ pcs
-    nrm = np.linalg.norm(X, axis=1)
-    valid &= nrm > 1e-9
-    X = X / np.maximum(nrm, 1e-9)[:, None]
-    return X.astype(np.float32), pcs, valid
-
-
-def randomized(X, k):
-    from sklearn.utils.extmath import randomized_svd
-    u, s, vt = randomized_svd(X, n_components=k, n_iter=7, random_state=0)
-    return u, s, vt
-
-
-def make_embed(vocab, Wv, pcs, phrases=None, sublinear=False):
-    index = {w: i for i, w in enumerate(vocab)}
-
-    def embed(text):
-        ids = [index[t] for t in B.tokenize(text, phrases) if t in index]
-        if not ids:
-            return None
-        if sublinear:
-            from collections import Counter
-            v = sum((1 + math.log(c)) * Wv[i] for i, c in Counter(ids).items())
-        else:
-            v = Wv[ids].sum(0)
-        if len(pcs):
-            v = v - (v @ pcs.T) @ pcs
-        n = np.linalg.norm(v)
-        return (v / n).astype(np.float32) if n > 1e-9 else None
-    return embed
-
-
-def sif_weights(vocab, C, a):
-    total = float(sum(C.values()))
-    return np.array([a / (a + C[w] / total) for w in vocab], dtype=np.float32)
-
-
-def cand_w2v(work, docs, name, dim, window, epochs, vocab_size, a=1e-3, npc=1, tokfile=None, sg=1, neg=10, threads=3):
-    from gensim.models import KeyedVectors, Word2Vec
-    path = os.path.join(work, "w2v_%s.kv" % name)
-    if os.path.isfile(path):
-        kv = KeyedVectors.load(path)
-    else:
-        m = Word2Vec(sentences=docs, vector_size=dim, window=window, sg=sg, negative=neg, min_count=5, sample=1e-4,
-                     epochs=epochs, workers=threads, seed=1)
-        kv = m.wv
-        kv.save(path)
-    vocab, C = top_vocab(docs, vocab_size)
-    vocab = [w for w in vocab if w in kv.key_to_index]
-    V = np.stack([kv[w] for w in vocab]).astype(np.float32)
-    return vocab, C, V
-
-
-def cand_lsa(docs, dim, vocab_size, drop_first=False):
-    """TF-IDF (sublinear tf) → truncated SVD.  Word table = idf · V; passage = Σ (1 + ln tf) · row."""
-    vocab, C = top_vocab(docs, vocab_size)
-    index = {w: i for i, w in enumerate(vocab)}
-    M = count_matrix(docs, index)
-    df = np.asarray((M > 0).sum(0)).ravel()
-    idf = np.log((1 + M.shape[0]) / (1 + df)) + 1
-    X = M.copy()
-    X.data = 1 + np.log(X.data)
-    X = X.multiply(idf).tocsr()
-    from sklearn.preprocessing import normalize
-    Xn = normalize(X)                                       # the SVD is fitted on unit-length rows
-    k = dim + (1 if drop_first else 0)
-    _, _, vt = randomized(Xn, k)
-    Vt = vt[1:] if drop_first else vt
-    Wv = (Vt.T * idf[:, None]).astype(np.float32)           # V × dim, idf folded in
-    E = X @ Wv
-    nrm = np.linalg.norm(E, axis=1)
-    valid = (np.asarray(M.sum(1)).ravel() >= B.MIN_TOKENS) & (nrm > 1e-9)
-    E = (E / np.maximum(nrm, 1e-9)[:, None]).astype(np.float32)
-    return vocab, Wv, E, valid
-
-
-def cand_ppmi(work, docs, dim, vocab_size, window=5, cds=0.75, name="ppmi"):
-    """Word–context counts in a window (weight 1/distance) → positive PMI with context smoothing → SVD → U·√Σ."""
-    from scipy import sparse
-    vocab, C = top_vocab(docs, vocab_size)
-    path = os.path.join(work, "%s_%d_w%d.npz" % (name, vocab_size, window))
-    index = {w: i for i, w in enumerate(vocab)}
-    if os.path.isfile(path):
-        P = sparse.load_npz(path)
-    else:
-        V = len(vocab)
-        ids = np.concatenate([np.array([index.get(w, -1) for w in d] + [-2] * window, dtype=np.int32) for d in docs])
-        # -1 = outside the vocabulary (keeps its place in the window), -2 = padding between passages
-        acc = sparse.csr_matrix((V, V), dtype=np.float32)
-        for d in range(1, window + 1):
-            a, b = ids[:-d], ids[d:]
-            m = (a >= 0) & (b >= 0)
-            # a pair never spans two passages: at least `window` paddings sit between them, and a padding is < 0 … but
-            # the pair (a, b) itself can straddle the padding, so cut on the running passage number instead
-            m &= _same_doc(ids, d)
-            key = a[m].astype(np.int64) * V + b[m]
-            uk, cnt = np.unique(key, return_counts=True)
-            w = cnt.astype(np.float32) / d
-            acc = acc + sparse.coo_matrix((w, (uk // V, uk % V)), shape=(V, V)).tocsr()
-        M = acc + acc.T                                     # symmetric window
-        row = np.asarray(M.sum(1)).ravel()
-        col = np.asarray(M.sum(0)).ravel() ** cds
-        tot_r, tot_c = row.sum(), col.sum()
-        M = M.tocoo()
-        pmi = np.log((M.data / tot_r) / ((row[M.row] / tot_r) * (col[M.col] / tot_c)))
-        keep = pmi > 0
-        P = sparse.coo_matrix((pmi[keep].astype(np.float32), (M.row[keep], M.col[keep])), shape=M.shape).tocsr()
-        sparse.save_npz(path, P)
-    u, s, _ = randomized(P, dim)
-    Vw = (u * np.sqrt(s)).astype(np.float32)
-    return vocab, C, Vw
-
-
-def _same_doc(ids, d):
-    doc = np.cumsum(ids == -2)
-    return doc[:-d] == doc[d:]
-
-
-def bm25_matrix(docs, k1=1.2, b=0.75):
-    from scipy import sparse
-    vocab, _ = top_vocab(docs, 10 ** 9)
-    index = {w: i for i, w in enumerate(vocab)}
-    M = count_matrix(docs, index)
-    dl = np.asarray(M.sum(1)).ravel()
-    df = np.asarray((M > 0).sum(0)).ravel()
-    idf = np.log(1 + (M.shape[0] - df + 0.5) / (df + 0.5))
-    M = M.tocoo()
+    N = C.shape[0]
+    dl = np.asarray(C.sum(1)).ravel()
+    df = np.diff(C.tocsc().indptr)
+    idf = np.log(1 + (N - df + 0.5) / (df + 0.5))
+    M = C.tocoo()
     w = M.data * (k1 + 1) / (M.data + k1 * (1 - b + b * dl[M.row] / dl.mean())) * idf[M.col]
-    return index, sparse.coo_matrix((w.astype(np.float32), (M.row, M.col)), shape=M.shape).tocsc()
+    return sparse.csc_matrix((w.astype(np.float32), (M.row, M.col)), shape=C.shape)
 
 
-def score_bm25(docs, tests, phrases=None, block=200):
-    index, Bm = bm25_matrix(docs)
-    ranks, kinds = [], []
-    for q, kind, targets in tests:
-        ids = sorted({index[t] for t in B.tokenize(q, phrases) if t in index})
-        kinds.append(kind)
-        if not ids:
-            ranks.append(10 ** 9)
-            continue
-        s = np.asarray(Bm[:, ids].sum(1)).ravel()
-        best = max(s[t] for t in targets)
-        ranks.append(int((s > best).sum()) + 1 if best > 0 else 10 ** 9)
-    ranks, kinds = np.array(ranks), np.array(kinds)
+def rank_of(s, targets, rankable):
+    best = max(s[t] if rankable[t] else -np.inf for t in targets)
+    if not np.isfinite(best):
+        return 10 ** 9
+    return int(((s > best) & rankable).sum()) + 1
 
-    def table(m):
+
+def table(ranks, kinds):
+    ranks, kinds = np.asarray(ranks), np.asarray(kinds)
+
+    def t(m):
         r = ranks[m]
         return dict(n=int(m.sum()), r1=round(float((r <= 1).mean()), 4), r10=round(float((r <= 10).mean()), 4),
-                    r50=round(float((r <= 50).mean()), 4), mrr=round(float((1.0 / r).mean()), 4), median=int(np.median(r)))
-    out = dict(all=table(np.ones(len(ranks), bool)))
+                    r50=round(float((r <= 50).mean()), 4), mrr=round(float((1.0 / r).mean()), 4))
+    out = dict(all=t(np.ones(len(ranks), bool)))
     for i, name in enumerate(B.KINDS):
         if (kinds == i).any():
-            out[name] = table(kinds == i)
+            out[name] = t(kinds == i)
     return out
 
 
-def fmt(name, r, x=None):
-    a = r["all"]
-    s = "%-34s all R@1 %5.1f  R@10 %5.1f  R@50 %5.1f  MRR %.3f |" % (name, 100 * a["r1"], 100 * a["r10"], 100 * a["r50"], a["mrr"])
-    for k in B.KINDS:
-        if k in r:
-            s += " %s %4.1f/%4.1f/%4.1f" % (k[0], 100 * r[k]["r1"], 100 * r[k]["r10"], 100 * r[k]["r50"])
-    if x:
-        s += " | xref AUC " + " ".join("%s %.3f" % (k, v["auc"]) for k, v in x.items())
-        s += " top50 " + " ".join("%s %.2f" % (k, v["top50"]) for k, v in x.items())
-    return s
+def top10(s):
+    top = np.argpartition(-s, 10)[:10]
+    return top[np.argsort(-s[top], kind="stable")]
 
 
-def load(work):
-    U = B.cached(os.path.join(work, "units.pkl"), B.read_units)
-    docs = B.cached(os.path.join(work, "words.pkl"), lambda: [B.words(x) for x in U["text"]])
-    tests = B.cached(os.path.join(work, "tests.pkl"), lambda: build_testset(U))
-    pairs = B.cached(os.path.join(work, "xref.pkl"), lambda: xref_pairs(U))
-    return U, docs, tests, pairs
+def bootstrap(a, b, n=2000, seed=0):
+    """Paired bootstrap of mean(a) − mean(b): the difference with its 95 % interval, and queries won / lost."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d = a - b
+    rng = np.random.default_rng(seed)
+    m = d[rng.integers(0, len(d), size=(n, len(d)))].mean(1)
+    return dict(diff=round(float(d.mean()), 4), lo=round(float(np.percentile(m, 2.5)), 4),
+                hi=round(float(np.percentile(m, 97.5)), 4), won=int((d > 0).sum()), lost=int((d < 0).sum()))
+
+
+def evaluate(d, U, work, C=None, log=log):
+    """Every number of the manifest's "eval": question test, paraphrase test, neighbours."""
+    U, tests, pairs, para = load(work, U)
+    S = Shipped(d)
+    T = B.cached(os.path.join(work, "tokens.pkl"), lambda: B.tokenize_all(U))
+    if C is None:
+        stems, w2s = B.stem_table(T["vocab"], T["cnt"])
+        C, _ = B.count_matrices(T, w2s, len(stems))
+    Wb = words_bm25(C)
+    windex = {w: i for i, w in enumerate(T["vocab"])}
+    rk = S.rankable
+
+    def rankers(q):
+        lex, cos = S.halves(q)
+        ids = sorted({windex[w] for w in B.words(q) if w in windex})
+        wb = np.asarray(Wb[:, ids].sum(1)).ravel() if ids else np.zeros(S.N, np.float32)
+        return dict(meaning=S.fuse(lex, cos), lexical=lex, dense=cos, words=wb)
+
+    names = ["meaning", "lexical", "dense", "words"]
+    ranks = {n: [] for n in names}
+    kinds = [k for _, k, _ in tests]
+    t = time.time()
+    for j, (q, k, targets) in enumerate(tests):
+        R = rankers(q)
+        for n in names:
+            ranks[n].append(rank_of(np.where(rk, R[n], -np.inf), targets, rk))
+        if j % 1000 == 999:
+            log("  question test %d / %d (%.0fs)" % (j + 1, len(tests), time.time() - t))
+    qt = {n: table(ranks[n], kinds) for n in names}
+    hit10 = {n: (np.array(ranks[n]) <= 10).astype(float) for n in names}
+    rr = {n: 1.0 / np.array(ranks[n]) for n in names}
+    question = dict(n=len(tests), by_ranker=qt,
+                    meaning_vs_words_r10=bootstrap(hit10["meaning"], hit10["words"]),
+                    meaning_vs_lexical_r10=bootstrap(hit10["meaning"], hit10["lexical"]),
+                    meaning_vs_words_mrr=bootstrap(rr["meaning"], rr["words"]))
+    prec = {n: [] for n in names}
+    for pid, q, rel in para:
+        R = rankers(q)
+        for n in names:
+            prec[n].append(float(np.mean([int(x) in rel for x in top10(np.where(rk, R[n], -np.inf))])))
+    P = {n: np.array(prec[n]) for n in names}
+    paraphrase = dict(n=len(para), by_ranker={n: dict(p10=round(float(P[n].mean()), 4), s10=round(float((P[n] > 0).mean()), 4)) for n in names},
+                      meaning_vs_words_p10=bootstrap(P["meaning"], P["words"]),
+                      meaning_vs_lexical_p10=bootstrap(P["meaning"], P["lexical"]),
+                      per_query={pid: dict(meaning=round(float(P["meaning"][i]), 2), words=round(float(P["words"][i]), 2))
+                                 for i, (pid, _, _) in enumerate(para)})
+    nb, _ = S.neighbours()
+    xr = {}
+    ok = (S.flags & 4) > 0
+    for kind, name in (("L", "talk segment → cited verse"), ("T", "letter → cited verse"), ("V", "purport → cited verse")):
+        ps = [(a, b) for k, a, b in pairs if k == kind]
+        if ps:
+            h = [b in set(nb[a].tolist()) for a, b in ps]
+            xr[kind] = dict(what=name, n=len(ps), hit12=round(float(np.mean(h)), 4))
+    xr["chance"] = round(12 / max(1, int(ok.sum())), 6)
+    out = dict(question=question, paraphrase=paraphrase, neighbours_xref=xr)
+    for n in names:
+        a = qt[n]["all"]
+        log("  %-8s question R@1 %5.1f R@10 %5.1f R@50 %5.1f MRR %.3f | paraphrase P@10 %5.1f S@10 %5.1f" % (
+            n, 100 * a["r1"], 100 * a["r10"], 100 * a["r50"], a["mrr"], 100 * P[n].mean(), 100 * (P[n] > 0).mean()))
+    for key in ("meaning_vs_words_r10", "meaning_vs_lexical_r10"):
+        v = question[key]
+        log("  question %s: %+.1f [%+.1f, %+.1f] won %d lost %d" % (key, 100 * v["diff"], 100 * v["lo"], 100 * v["hi"], v["won"], v["lost"]))
+    for key in ("meaning_vs_words_p10", "meaning_vs_lexical_p10"):
+        v = paraphrase[key]
+        log("  paraphrase %s: %+.1f [%+.1f, %+.1f] won %d lost %d" % (key, 100 * v["diff"], 100 * v["lo"], 100 * v["hi"], v["won"], v["lost"]))
+    log("  neighbours (xref, cited verse among the 12): " + "  ".join(
+        "%s %.1f%% (n %d)" % (k, 100 * v["hit12"], v["n"]) for k, v in xr.items() if k != "chance") + "  chance %.3f%%" % (100 * xr["chance"]))
+    return out
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# the comparison that chose the ranking (float vectors; the work folder of a build)
+# --------------------------------------------------------------------------------------------------------------------
+def candidates(work):
+    from gensim.models import KeyedVectors
+    from scipy import sparse
+    U, tests, pairs, para = load(work)
+    T = B.cached(os.path.join(work, "tokens.pkl"), lambda: B.tokenize_all(U))
+    kv = KeyedVectors.load(os.path.join(work, "w2v.kv"))
+    stems, w2s = B.stem_table(T["vocab"], T["cnt"])
+    C, CS = B.count_matrices(T, w2s, len(stems))
+    windex = {w: i for i, w in enumerate(T["vocab"])}
+    N = C.shape[0]
+    df = np.diff(CS.tocsc().indptr)
+    common = df > B.DROP_DF * N
+    plain = words_bm25(C)
+
+    def stemmed(b):
+        dl = np.asarray(CS.sum(1)).ravel()
+        idf = np.log(1 + (N - df + 0.5) / (df + 0.5))
+        M = CS.tocoo()
+        w = M.data * (B.BM25_K1 + 1) / (M.data + B.BM25_K1 * (1 - b + b * dl[M.row] / dl.mean())) * idf[M.col]
+        return sparse.csc_matrix((w.astype(np.float32), (M.row, M.col)), shape=CS.shape)
+    s75, s90 = stemmed(0.75), stemmed(0.9)
+    X, has, E, valid, _ = B.meaning_vectors(kv, T, C)
+    rk = valid
+
+    def comps(q):
+        ws = [windex[w] for w in B.words(q) if w in windex]
+        st = sorted({int(w2s[i]) for i in ws})
+        st2 = [s for s in st if not common[s]]
+        col = lambda M, c: np.asarray(M[:, c].sum(1)).ravel() if c else np.zeros(N, np.float32)
+        rows = [i for i in ws if has[i]]
+        cos = np.zeros(N, np.float32)
+        if rows:
+            v = X[rows].sum(0)
+            if np.linalg.norm(v) > 1e-12:
+                cos = E @ (v / np.linalg.norm(v))
+        out = {"BM25 words (b .75)": col(plain, sorted(set(ws))), "BM25 stems (b .75)": col(s75, st),
+               "BM25 stems (b .9)": col(s90, st), "BM25 stems (b .9), common dropped": col(s90, st2),
+               "SIF word vectors alone": cos}
+        lex = out["BM25 stems (b .9), common dropped"]
+        mx = lex.max() if lex.max() > 0 else 1.0
+        for a in (0.6, 0.7, 0.8, 0.9):
+            out["fused %.1f / %.1f" % (a, 1 - a)] = a * lex / mx + (1 - a) * cos
+        return out
+    ranks, prec = {}, {}
+    for j, (q, k, targets) in enumerate(tests):
+        for n, s in comps(q).items():
+            ranks.setdefault(n, []).append(rank_of(np.where(rk, s, -np.inf), targets, rk))
+        if j % 1000 == 999:
+            log("  %d / %d" % (j + 1, len(tests)))
+    for pid, q, rel in para:
+        for n, s in comps(q).items():
+            prec.setdefault(n, []).append(float(np.mean([int(x) in rel for x in top10(np.where(rk, s, -np.inf))])))
+    kinds = [k for _, k, _ in tests]
+    for n in ranks:
+        r = table(ranks[n], kinds)
+        a = r["all"]
+        p = np.array(prec[n])
+        print("%-36s question R@1 %5.1f R@10 %5.1f R@50 %5.1f MRR %.3f | R@10 v %4.1f t %4.1f l %4.1f b %4.1f | "
+              "paraphrase P@10 %5.1f S@10 %5.1f" % (n, 100 * a["r1"], 100 * a["r10"], 100 * a["r50"], a["mrr"],
+                                                     *[100 * r[k]["r10"] for k in B.KINDS], 100 * p.mean(), 100 * (p > 0).mean()), flush=True)
+    # neighbours: tf-idf against the passage vectors — rank of the cited verse among all verses
+    Xt, _ = B.tfidf(CS, df, common)
+    verses = np.flatnonzero(np.array(U["kind"]) == 0)
+    pos = {int(u): j for j, u in enumerate(verses)}
+    sims = (("tf-idf over stems", lambda A: (Xt[A] @ Xt[verses].T).toarray()), ("SIF passage vectors", lambda A: E[A] @ E[verses].T))
+    for name, sim in sims:
+        res = []
+        for kind in ("L", "T", "V"):
+            ps = [(a, b) for k, a, b in pairs if k == kind]
+            Sm = sim([a for a, _ in ps])
+            hit = Sm[np.arange(len(ps)), [pos[b] for _, b in ps]]
+            r = (Sm > hit[:, None]).sum(1) + 1
+            res.append("%s top10 %4.1f top50 %4.1f median %d" % (kind, 100 * (r <= 10).mean(), 100 * (r <= 50).mean(), int(np.median(r))))
+        print("xref %-22s %s" % (name, "  ".join(res)), flush=True)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["candidates", "shipped", "read", "twin", "testset"])
+    ap.add_argument("mode", choices=["shipped", "candidates", "read", "twin", "testset"])
     ap.add_argument("--work", required=True)
     ap.add_argument("--dir", default=os.path.join(B.INDEX, "sem"))
+    ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    U, docs, tests, pairs = load(a.work)
-    if a.mode == "testset":
+    if a.mode == "shipped":
+        r = evaluate(a.dir, None, a.work)
+    elif a.mode == "candidates":
+        candidates(a.work)
+    elif a.mode == "testset":
         from collections import Counter
-        print(len(tests), Counter(k for _, k, _ in tests), "xref pairs", Counter(k for k, _, _ in pairs))
+        U, tests, pairs, para = load(a.work)
+        print(len(tests), Counter(B.KINDS[k] for _, k, _ in tests), "xref pairs", Counter(k for k, _, _ in pairs),
+              "paraphrase", len(para), "queries,", sum(len(r) for _, _, r in para), "relevant")
         for q, k, t in tests[:5] + tests[1500:1505] + tests[3000:3005] + tests[-5:]:
             print(B.KINDS[k], t[:3], q)
+    elif a.mode == "read":
+        U, tests, pairs, para = load(a.work)
+        S = Shipped(a.dir)
+        keys = B.unit_keys(U)
+        for pid, q, rel in para:
+            top = top10(S.scores(q))
+            print("\n%s  %s   P@10 %.1f" % (pid, q, np.mean([int(x) in rel for x in top])))
+            for x in top:
+                t = " ".join(U["text"][x].split())
+                print("   %s %-44s %s" % ("+" if int(x) in rel else " ", keys[x][:44], t[:110]))
+    elif a.mode == "twin":
+        U = B.cached(os.path.join(a.work, "units.pkl"), B.read_units)
+        rnd = random.Random(5)
+        pick = rnd.sample(range(len(U["text"])), 500)
+        extra = ["Kṛṣṇa’s ātmā — Śrī Caitanya-caritāmṛta (Ādi 1.2), 1966–77!", "ﬁre ﬂow Æon ŒUVRE ß straße İstanbul",
+                 "धर्मक्षेत्रे कुरुक्षेत्रे dharma-kṣetre kuru-kṣetre", "a I x y Z 42nd 1st ok’s can't", "Ṛṣabhadeva ṝ ḹ Ḷ m̐ ṁ ḥ ñ ṅ",
+                 "é́ ȫ ẛ̣ Å ångström", "tab\tnew\nline\r\nend nbsp thin", ""]
+        rows = [dict(i=int(i), text=U["text"][i], tokens=B.words(U["text"][i])) for i in pick]
+        rows += [dict(i=-1, text=t, tokens=B.words(t)) for t in extra]
+        out = a.out or os.path.join(a.work, "twin.json")
+        with open(out, "w", encoding="utf-8") as f:
+            json.dump(rows, f, ensure_ascii=False)
+        print("wrote %d passages (%d tokens) to %s" % (len(rows), sum(len(r["tokens"]) for r in rows), out))

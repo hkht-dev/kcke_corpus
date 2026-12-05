@@ -6,7 +6,12 @@ export default [
     id: "7.1-atlas", rows: ["7.1"], title: "Corpus atlas: zoom into a block, back out by the breadcrumb, a leaf opens its item",
     async run(t) {
       const { page } = t;
-      await t.go("/explore/atlas", { wait: 'main button[aria-label$=", zoom in"]' });
+      await t.go("/explore/atlas", { wait: 'main [role="group"][aria-label="Shown as"]' });
+      if (t.mobile) {                     // a phone opens the atlas as a list: switch to the treemap
+        t.step("Shown as: Treemap");
+        await page.locator('main [role="group"][aria-label="Shown as"] button').filter({ hasText: /^Treemap$/ }).click();
+      }
+      await page.locator('main button[aria-label$=", zoom in"]').first().waitFor({ timeout: 20_000 });
       const zoomables = () => page.locator('main button[aria-label$=", zoom in"]');
       const top = await zoomables().evaluateAll((bs) => bs.map((b) => b.getAttribute("aria-label")));
       const first = top[0];

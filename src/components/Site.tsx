@@ -9,6 +9,8 @@
  * apply; `<RouteBoundary>` puts up the same error screen in its place.
  */
 import { Outlet, useRoutes, type RouteObject } from "react-router-dom";
+// the few IAST letters the bundled serif faces lack: comes with the site, not the sign-in page (see the file)
+import "./fonts/iast.css";
 import { Layout } from "./Layout";
 import { NotFound } from "./NotFound";
 import { RouteBoundary } from "./RouteError";

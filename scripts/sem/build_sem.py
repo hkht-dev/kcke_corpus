@@ -264,10 +264,24 @@ def unit_keys(U):
     return keys
 
 
+def verse_chapter(vid):
+    """BG_2_13 → BG_2; SB_1_02_006 → SB_1_02; CC_MADHYA_20_108 → CC_MADHYA_20; ISO_02 → ISO (src/lib/refs.ts divisionKey)."""
+    p = vid.split("_")
+    return p[0] if p[0] in ("ISO", "NOI") else "_".join(p[:-1])
+
+
 def unit_groups(U):
-    """Per unit: the work it belongs to (a verse, a talk, a letter, a prose chapter) as one integer."""
+    """Per unit: the work it belongs to as one integer — a talk, a letter, a prose chapter, or for a verse its chapter
+       (the verses around it are on the page the reader has open; they are not "other parts of the corpus")."""
+    chapters = {}
     base = [0, len(U["verse"]), len(U["verse"]) + len(U["talk"]), len(U["verse"]) + len(U["talk"]) + len(U["letter"])]
-    return [base[k] + row for k, (row, _) in zip(U["kind"], U["ref"])]
+    out = []
+    for k, (row, _) in zip(U["kind"], U["ref"]):
+        if k == 0:
+            out.append(chapters.setdefault(verse_chapter(U["verse"][row][0]), len(chapters)))
+        else:
+            out.append(base[k] + row)
+    return out
 
 
 def cached(path, make):
@@ -308,11 +322,15 @@ POST_SHARDS = 256          # postings files: stem id mod 256
 NB_K = 12                  # neighbours kept per unit
 NB_CAND = 64               # candidates looked at per unit before the rules below
 NB_TWIN = 0.95             # a candidate this close is the same text elsewhere (repeated verse, duplicate file): skipped
-NB_SAME_WORK = 1           # at most this many neighbours from the unit's own talk / chapter
-NB_SHARD_UNITS = 4000      # units per neighbour file (≈ 4000 × 36 bytes = 144 kB); a work never straddles two files
+NB_SAME_WORK = 1           # at most this many neighbours from the unit's own work (talk, prose chapter, verse chapter)
+NB_EXTRA = 2               # besides: the best NB_EXTRA of each other collection (verse / talk / letter / book) …
+NB_EXTRA_MIN = 0.10        # … when at least this close — so that a rail can show other collections
+NB_SHARD_UNITS = 2600      # units per neighbour file (≈ 2600 × 18 × 3 bytes = 140 kB); a work never straddles two files
 NB_DENSE_DF = 1000         # tf-idf products: stems in more units than this go through dense BLAS, the rest sparse
 MAP = dict(n_neighbors=15, min_dist=0.1, seed=42)
 CLUSTERS, CLUSTER_SEED, CLUSTER_TERMS = 100, 0, 6
+LABEL_SKIP = {"yes", "no", "hmm", "don", "indistinct", "inaudible", "break", "laughs", "laughter", "laughing", "end",
+              "transcription", "audio", "recording", "tape", "hindi", "bengali", "acha", "haan"}   # transcript notes, fillers
 NEEDS = ["numpy", "scipy", "gensim", "sklearn", "umap", "snowballstemmer"]
 
 
@@ -527,19 +545,23 @@ def tfidf(CS, df, dropped):
     return X, nr > 0
 
 
-def neighbours(X, ok, group, knn_k=15, block=1024):
+def neighbours(X, ok, group, kinds, knn_k=15, block=1024):
     """Exact cosine over the tf-idf rows. Per unit: NB_K neighbours after the rules (targets: `ok` units only; no
-       near-identical text; at most NB_SAME_WORK from its own work) and, for the map, the knn_k nearest ok units."""
+       near-identical text; at most NB_SAME_WORK from its own work), then the best NB_EXTRA of each other collection
+       (3 × NB_EXTRA slots), and, for the map, the knn_k nearest ok units."""
     import numpy as np
     N = X.shape[0]
     group = np.asarray(group)
+    kinds = np.asarray(kinds)
+    ranges = [(int(np.flatnonzero(kinds == k)[0]), int(np.flatnonzero(kinds == k)[-1]) + 1) for k in range(len(KINDS))]
+    W = NB_K + NB_EXTRA * (len(KINDS) - 1)
     df = np.diff(X.tocsc().indptr)
     f = df > NB_DENSE_DF
     Xf = X[:, f].toarray()
     Xr = X[:, ~f].tocsr()
     XrT = Xr.T.tocsr()
-    nb = np.full((N, NB_K), 65535, np.uint16)
-    sc = np.zeros((N, NB_K), np.uint8)
+    nb = np.full((N, W), 65535, np.uint16)
+    sc = np.zeros((N, W), np.uint8)
     knn_i = np.zeros((N, knn_k), np.int32)
     knn_d = np.zeros((N, knn_k), np.float32)
     bad = ~ok
@@ -576,6 +598,28 @@ def neighbours(X, ok, group, knn_k=15, block=1024):
                 n += 1
                 if n == NB_K:
                     break
+        for k, (lo, hi) in enumerate(ranges):            # the best of each other collection
+            if hi - lo <= 8:
+                continue
+            Sk = S[:, lo:hi]
+            tk = np.argpartition(-Sk, 8, axis=1)[:, :8]
+            vk = np.take_along_axis(Sk, tk, 1)
+            o = np.argsort(-vk, axis=1, kind="stable")
+            tk = np.take_along_axis(tk, o, 1) + lo
+            vk = np.take_along_axis(vk, o, 1)
+            for r, i in enumerate(b.tolist()):
+                if kinds[i] == k:
+                    continue
+                slot = NB_K + NB_EXTRA * (k - (k > kinds[i]))
+                n = 0
+                for j, s in zip(tk[r].tolist(), vk[r].tolist()):
+                    if s < NB_EXTRA_MIN or n == NB_EXTRA:
+                        break
+                    if s >= NB_TWIN:
+                        continue
+                    nb[i, slot + n] = j
+                    sc[i, slot + n] = int(round(s * 255))
+                    n += 1
         if start // block % 10 == 0:
             log("  neighbours %d / %d" % (min(N, start + block), N))
     return nb, sc, knn_i, knn_d, twins
@@ -584,11 +628,11 @@ def neighbours(X, ok, group, knn_k=15, block=1024):
 def nb_shards(group, n_units):
     """[(start, end)] unit ranges of the neighbour files: about NB_SHARD_UNITS each, cut only between works."""
     out, start = [], 0
-    for i in range(1, n_units + 1):
-        if i == n_units or (i - start >= NB_SHARD_UNITS and group[i] != group[i - 1]):
-            if i == n_units or i - start >= NB_SHARD_UNITS:
-                out.append((start, i))
-                start = i
+    for i in range(1, n_units):
+        if i - start >= NB_SHARD_UNITS and group[i] != group[i - 1]:
+            out.append((start, i))
+            start = i
+    out.append((start, n_units))
     return out
 
 
@@ -602,12 +646,23 @@ def make_map(knn_i, knn_d, onmap, E, threads):
     pos = np.full(len(onmap), -1, np.int64)
     pos[idx] = np.arange(len(idx))
     ki = pos[knn_i[idx]]
-    if (ki < 0).any():
-        raise SystemExit("map: a neighbour outside the map")
+    dd = knn_d[idx].copy()
+    lost = ki < 0                                  # a tiny unit with fewer than 14 overlapping ones: no edge there
+    ki[lost] = np.broadcast_to(np.arange(len(idx))[:, None], ki.shape)[lost]
+    dd[lost] = 0
     red = umap.UMAP(n_neighbors=MAP["n_neighbors"], min_dist=MAP["min_dist"], metric="cosine", random_state=MAP["seed"],
-                    precomputed_knn=(ki.astype(np.int32), knn_d[idx].astype(np.float32), None), n_jobs=1)
-    Y = red.fit_transform(E[idx])
+                    precomputed_knn=(ki.astype(np.int32), dd.astype(np.float32), None), n_jobs=1,
+                    **({"compatibility_layout": True} if "compatibility_layout" in _params(umap.UMAP) else {}))
+    import warnings
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message=".*knn_search_index.*")
+        Y = red.fit_transform(E[idx])
     return idx, Y.astype(np.float64)
+
+
+def _params(cls):
+    import inspect
+    return inspect.signature(cls).parameters
 
 
 def original_forms(texts, targets):
@@ -627,10 +682,10 @@ def original_forms(texts, targets):
         if not c:
             out[f] = f
             continue
-        lower = Counter()
-        for w, n in c.items():                   # prefer lower case unless the word is (nearly) always capitalised
-            lower[w.lower() if w[:1].isupper() and w[1:].islower() and c.get(w.lower(), 0) * 3 >= n else w] += n
-        out[f] = lower.most_common(1)[0][0]
+        best, n = c.most_common(1)[0]
+        if best != best.lower() and c.get(best.lower(), 0) * 3 >= n:   # capitals that only open sentences
+            best = best.lower()
+        out[f] = best
     return out
 
 
@@ -646,27 +701,42 @@ def make_clusters(Y, idx, CS, dropped, stems, w2s, T, kinds, texts):
     dfc = np.asarray((H @ Bm).todense())
     nc = np.bincount(lab, minlength=CLUSTERS).astype(np.float64)
     pc = dfc / nc[:, None]
-    p = dfc.sum(0) / n_map
+    kinds = np.asarray(kinds)
+    km_ = kinds[idx]
+    bg = np.stack([np.asarray(Bm[km_ == k].mean(0)).ravel() if (km_ == k).any() else np.zeros(Bm.shape[1])
+                   for k in range(len(KINDS))])           # each collection's own share of units with the stem
     vocab, cnt = T["vocab"], T["cnt"]
     best_word = {}
     for i in np.argsort(-cnt, kind="stable").tolist():  # the commonest word of each stem names it
         best_word.setdefault(int(w2s[i]), vocab[i])
-    usable = np.array([not dropped[s] and len(best_word.get(s, "")) >= 3 for s in range(len(stems))])
-    with np.errstate(divide="ignore", invalid="ignore"):
-        score = np.where((pc >= 0.05) & usable[None, :], pc * np.log(pc / np.maximum(p, 1e-12)[None, :]), 0)
+    usable = np.array([not dropped[s] and len(best_word.get(s, "")) >= 3 and best_word.get(s) not in LABEL_SKIP
+                       for s in range(len(stems))])
+    dom_k = [int(np.bincount(km_[lab == c], minlength=len(KINDS)).argmax()) for c in range(CLUSTERS)]
     terms = []
-    for c in range(CLUSTERS):
-        o = np.argsort(-score[c], kind="stable")[:CLUSTER_TERMS]
-        terms.append([int(s) for s in o if score[c, s] > 0])
+    for c in range(CLUSTERS):                              # distinctive against the region's own collection
+        p = np.maximum(bg[dom_k[c]], 1e-12)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            sc_ = np.where((pc[c] >= 0.05) & usable, pc[c] * np.log(pc[c] / p), 0)
+        o = np.argsort(-sc_, kind="stable")[:4 * CLUSTER_TERMS]
+        terms.append([int(s) for s in o if sc_[s] > 0])
     forms = original_forms(texts, {best_word[s] for t in terms for s in t})
-    kinds = np.asarray(kinds)
     out = []
     for c in range(CLUSTERS):
         m = lab == c
         kc = np.bincount(kinds[idx[m]], minlength=len(KINDS))
         dom = int(kc.argmax())
         names = [forms[best_word[s]] for s in terms[c]]
-        out.append(dict(id=c, label=" · ".join(names[:3]), terms=names, size=int(m.sum()),
+        label, quoted = [], 0                              # at most one Sanskrit word (small letter with diacritics)
+        for w in names:
+            sk = w[:1].islower() and w != fold(w)
+            if sk and quoted:
+                continue
+            quoted += sk
+            label.append(w)
+            if len(label) == 3:
+                break
+        names = names[:CLUSTER_TERMS]
+        out.append(dict(id=c, label=" · ".join(label), terms=names, size=int(m.sum()),
                         x=int(round(Y[m, 0].mean())), y=int(round(Y[m, 1].mean())),
                         kinds={KINDS[k]: int(kc[k]) for k in range(len(KINDS)) if kc[k]},
                         dominant=KINDS[dom], share=round(float(kc[dom]) / m.sum(), 3)))
@@ -689,7 +759,7 @@ def labels(U):
     talk = []
     for row, (tid, col, title, d, dp, loc, cat, dup) in enumerate(U["talk"]):
         s = segs.get(row, [])
-        talk.append([tid, col, title, d or dp, loc, cat, len(s) if s == list(range(len(s))) else s, dup])
+        talk.append([tid, col, title, d or dp, loc, cat, len(s) if s == list(range(1, len(s) + 1)) else s, dup])
     letter = [[lid, to, d or dp, loc] for lid, to, d, dp, loc in U["letter"]]
     chunks = {}
     for k, (row, part) in zip(U["kind"], U["ref"]):
@@ -790,13 +860,10 @@ def build(a):
     os.makedirs(tmp)
 
     # ---- words.txt + wvec.bin
-    dense_ok = has.copy()
     order = np.argsort(-cnt, kind="stable")
-    dense_ok[order[DENSE_WORDS:]] = False if DENSE_WORDS else dense_ok[order[DENSE_WORDS:]]
-    if DENSE_WORDS:
-        keep = np.zeros(len(vocab), bool)
-        keep[[i for i in order.tolist() if has[i]][:DENSE_WORDS]] = True
-        dense_ok = keep
+    dense_list = [i for i in order.tolist() if has[i]]
+    dense_ok = np.zeros(len(vocab), bool)
+    dense_ok[dense_list[:DENSE_WORDS] if DENSE_WORDS else dense_list] = True
     by_stem = [[] for _ in stems]
     for i in order.tolist():                       # within a stem: commonest word first
         by_stem[w2s[i]].append(i)
@@ -834,9 +901,9 @@ def build(a):
     ok = valid & ~dup & nonempty
     group = unit_groups(U)
     t = time.time()
-    nb, sc, knn_i, knn_d, twins = neighbours(Xt, ok, group)
+    nb, sc, knn_i, knn_d, twins = neighbours(Xt, ok, group, U["kind"])
     log("neighbours: %.0fs; %d candidates skipped as the same text elsewhere; units with fewer than %d: %d" % (
-        time.time() - t, twins, NB_K, int((nb[ok] == 65535).any(1).sum())))
+        time.time() - t, twins, NB_K, int((nb[ok][:, :NB_K] == 65535).any(1).sum())))
     shards = nb_shards(group, N)
     os.makedirs(os.path.join(tmp, "nb"))
     for s, (lo, hi) in enumerate(shards):
@@ -890,7 +957,8 @@ def build(a):
             tokenizer="NFD, combining marks U+0300–U+036F removed; runs of A–Z a–z, lower-cased; one-letter words dropped",
             stemmer="Snowball English (snowballstemmer %s)" % _version("snowballstemmer"),
             lexical=dict(kind="BM25 over stems", k1=BM25_K1, b=BM25_B, dropped_df_share=DROP_DF,
-                         dropped=[stems[j] for j in np.flatnonzero(dropped)], impacts="uint8 per stem (impact × scale)",
+                         dropped=[stems[j] for j in np.flatnonzero(dropped)], dropped_ids=np.flatnonzero(dropped).tolist(),
+                         impacts="uint8 per stem (impact × scale)",
                          shards=POST_SHARDS),
             dense=dict(kind="SIF-weighted mean of skip-gram word vectors, common direction removed",
                        word2vec=dict(W2V, library="gensim %s" % _version("gensim"), trained_words=len(kv)),
@@ -900,12 +968,18 @@ def build(a):
                         rule="score = 0.8 · word score / best word score of the query (1 when none) + 0.2 · cosine; "
                              "units without a meaning vector and units of duplicate talks are not ranked"),
             neighbours=dict(kind="tf-idf cosine over stems (1 + ln tf, smooth idf, dropped stems weigh 0)", k=NB_K,
+                            extra=NB_EXTRA, extra_min=NB_EXTRA_MIN, width=NB_K + NB_EXTRA * (len(KINDS) - 1),
+                            layout="per unit: k nearest, then extra per other collection in the order verse, talk, "
+                                   "letter, book (own collection skipped); u16 indices (65535 = none), then u8 scores",
+                            work="a talk, a letter, a prose chapter; for a verse its chapter",
                             candidates=NB_CAND, twin=NB_TWIN, same_work=NB_SAME_WORK, score="uint8 = cosine × 255",
                             shards=[[lo, hi] for lo, hi in shards]),
             map=dict(kind="UMAP (umap-learn %s) on the 15-nearest tf-idf graph" % _version("umap"), **MAP,
                      scale="both axes × the same factor, 0…65534; 65535 = not on the map"),
             clusters=dict(kind="k-means on the map coordinates (scikit-learn %s)" % _version("sklearn"), k=CLUSTERS,
-                          seed=CLUSTER_SEED, terms="largest p·ln(p/p0) over stems in ≥ 5 % of the region's units")),
+                          seed=CLUSTER_SEED, terms="largest p·ln(p/p0) over stems in ≥ 5 % of the region's units, "
+                                                   "p0 = the share in the units of the region's main collection; label: "
+                                                   "the first three, at most one of them a Sanskrit word")),
         chunking=dict(words=CHUNK_WORDS, hard=CHUNK_HARD),
     )
     write_json(os.path.join(tmp, "manifest.json"), man, pretty=True)

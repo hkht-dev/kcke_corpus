@@ -246,7 +246,7 @@ function EgoGraph({ concept }: { concept: Concept }) {
     const keep = new Set([...all].sort((a, b) => b.w - a.w).slice(0, 12).map((n) => n.id));
     return all.filter((n) => keep.has(n.id));
   }, [all, small]);
-  const L = small ? 84 : 128; const R = S / 2 - L - 12; const fs = small ? 10.5 : 12; const maxChars = Math.floor(L / (fs * 0.54));
+  const L = small ? 92 : 128; const R = S / 2 - L - 12; const fs = 12; const maxChars = Math.floor(L / (fs * 0.54));   // 12 px labels on a phone too (R12)
   const maxW = Math.max(1e-9, ...nodes.map((n) => n.w)); const N = nodes.length;
   const centre = concept.label.length > 26 ? `${concept.label.slice(0, 25)}…` : concept.label;
   const words = centre.split(" "); const half = Math.ceil(words.length / 2);

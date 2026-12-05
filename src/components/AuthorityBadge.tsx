@@ -48,7 +48,8 @@ export function AuthorityBadge({ profile, className, link = true }: {
       {verified && <span>· verified</span>}
     </>
   );
-  const cls = cn("chip text-muted", link && "hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent", className);
+  // as a link, a 44 px touch area on phones (index.css .touch-target, R12) around the small chip
+  const cls = cn("chip text-muted", link && "touch-target hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent", className);
   return link
     ? <Link to={AUTHORITY_HREF} title={tip || undefined} aria-label={`Authority ${a.code}${verified ? ", verified" : ""} — what the authority tiers mean`} className={cls}>{body}</Link>
     : <span title={tip || undefined} className={cls}>{body}</span>;
