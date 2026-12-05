@@ -60,13 +60,13 @@ export default function GalleryPage() {
               <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter journeys: a city, a year, a book…" type="search"
                 className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-10 text-sm text-ink outline-none placeholder:text-faint focus:border-accent [&::-webkit-search-cancel-button]:hidden" />
-              {q && <button type="button" aria-label="Clear filter" onClick={() => setQ("")} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink"><X className="size-4" /></button>}
+              {q && <button type="button" aria-label="Clear filter" onClick={() => setQ("")} className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink max-sm:right-0 max-sm:size-11"><X className="size-4" /></button>}
             </label>
             <nav aria-label="Groups of journeys" className="flex flex-wrap gap-1.5">
               {GROUPS.map((g) => {
                 const n = shown.filter((j) => j.group === g.key).length;
                 return n ? (
-                  <button key={g.key} type="button" onClick={() => jump(g.key)} className="chip h-8 hover:border-accent/50 hover:text-ink">
+                  <button key={g.key} type="button" onClick={() => jump(g.key)} className="chip h-8 hover:border-accent/50 hover:text-ink max-sm:h-11 max-sm:px-3">
                     <g.Icon aria-hidden className="size-3.5" />{g.label}<span className="tabular-nums text-faint">{n}</span>
                   </button>
                 ) : null;
@@ -76,7 +76,7 @@ export default function GalleryPage() {
 
           {active.length > 0 && !needle && (
             <section aria-labelledby="journeys-continue" className="mb-12">
-              <h2 id="journeys-continue" className="mb-4 font-display text-2xl font-semibold tracking-tight text-ink">Continue</h2>
+              <h2 id="journeys-continue" className="h-section mb-4">Continue</h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {active.slice(0, 6).map((j) => {
                   const p = prog.get(j.slug)!; const stop = j.stops[p.next];
@@ -88,7 +88,7 @@ export default function GalleryPage() {
                         <div className="truncate text-sm text-muted"><span className="tabular-nums">Stop {nf(p.next + 1)} of {nf(p.total)}</span> · {stop.title}</div>
                       </div>
                       <Link to={withJourney(stop.href, j.slug, p.next + 1)} aria-label={`Continue ${j.title} at stop ${p.next + 1}`} title="Continue"
-                        className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-ink transition-transform hover:scale-105"><Play className="size-4 translate-x-px" /></Link>
+                        className="btn btn-icon btn-lg text-accent"><Play className="size-4 translate-x-px" /></Link>
                     </div>
                   );
                 })}
@@ -105,7 +105,7 @@ export default function GalleryPage() {
                 <div className="mb-5 flex items-center gap-3 border-b border-line pb-4">
                   <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent"><g.Icon aria-hidden className="size-5" /></span>
                   <div className="min-w-0">
-                    <h2 id={`${g.key}-heading`} className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{g.label}</h2>
+                    <h2 id={`${g.key}-heading`} className="h-section">{g.label}</h2>
                     <p className="text-sm text-muted">{g.hint}</p>
                   </div>
                   <span className="ml-auto hidden shrink-0 text-sm tabular-nums text-faint sm:block">{pl(items.length, "journey")}</span>
@@ -114,7 +114,7 @@ export default function GalleryPage() {
                   const fam = items.filter((j) => j.family === f);
                   return (
                     <div key={f} className="mb-8 last:mb-0">
-                      {families.length > 1 && <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-faint">{f} <span className="tabular-nums">· {fam.length}</span></p>}
+                      {families.length > 1 && <p className="label mb-3">{f} <span className="tabular-nums">· {fam.length}</span></p>}
                       <div className={cn("grid grid-cols-1 gap-4 sm:grid-cols-2", fam.length > 6 ? "lg:grid-cols-3 2xl:grid-cols-4" : "xl:grid-cols-3")}>
                         {fam.map((j, i) => <Card key={j.slug} j={j} p={prog.get(j.slug)} i={i} />)}
                       </div>
@@ -143,7 +143,7 @@ function Card({ j, p, i }: { j: Journey; p?: Prog; i: number }) {
         className={cn("card group flex h-full flex-col p-5 outline-none transition-[border-color,box-shadow] hover:border-accent/60 hover:shadow-lg focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/40", complete && "border-accent/50")}>
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
-            <h3 className="font-display text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-accent">{j.title}</h3>
+            <h3 className="h-card leading-snug transition-colors group-hover:text-accent">{j.title}</h3>
             <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{j.blurb}</p>
           </div>
           {p

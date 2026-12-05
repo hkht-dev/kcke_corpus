@@ -155,7 +155,7 @@ export default function LettersExplorer() {
       <div className="mb-3 flex min-h-7 flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted">
         {s4c && s4c.stage3Files > 0 && (
           <>
-            <Link to={s4To.collection("letters")} className="underline-offset-4 hover:text-accent hover:underline">
+            <Link to={s4To.collection("letters")} className="underline-offset-4 hover:text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
               {s4c.complete === s4c.stage3Files ? <>All {nf(s4c.stage3Files)} letters have a knowledge layer</> : <>{nf(s4c.complete)} of {nf(s4c.stage3Files)} letters have a knowledge layer</>}
             </Link>
             <KgNotice compact className="!px-2.5 !py-1" />

@@ -3,4 +3,5 @@ import { routes as atlas } from "./atlas/routes";
 import { routes as catalogs } from "./catalogs/routes";
 import { routes as panel } from "./panel/routes";
 import { routes as asked } from "./asked/routes";
-export const routes: RouteObject[] = [...asked, ...atlas, ...catalogs, ...panel];
+import { routes as time } from "./time/routes";
+export const routes: RouteObject[] = [...asked, ...time, ...atlas, ...catalogs, ...panel];

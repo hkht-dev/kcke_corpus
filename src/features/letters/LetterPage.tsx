@@ -113,8 +113,8 @@ export default function LetterPage() {
         {replyTo && (replyStub
           ? <Pill icon={<CornerUpLeft className="size-3.5" />} to={to.letter(replyStub.id)}>In reply to an earlier letter</Pill>
           : <Pill icon={<CornerUpLeft className="size-3.5" />} title="The letter being answered is not part of the corpus">Written in reply</Pill>)}
-        <AuthorityBadge profile={raw?.authority_profile as Record<string, unknown> | undefined} className="!py-1 !text-sm" />
-        <Link to={to.source(rawPath.letter(id))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-faint hover:text-accent"><FileJson className="size-3.5" />View source JSON</Link>
+        <AuthorityBadge profile={raw?.authority_profile as Record<string, unknown> | undefined} className="!py-1 !text-sm max-sm:min-h-11 max-sm:!px-3" />
+        <Link to={to.source(rawPath.letter(id))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-faint hover:text-accent max-sm:min-h-11"><FileJson className="size-3.5" />View source JSON</Link>
       </div>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-14">
@@ -309,7 +309,7 @@ function Addressee({ text, slug, recipients }: { text: string; slug?: string; re
 }
 
 function Pill({ children, icon, to: href, title, className }: { children: ReactNode; icon?: ReactNode; to?: string; title?: string; className?: string }) {
-  const cls = cn("chip !py-1 !text-sm", href && "hover:!border-accent hover:!text-accent", className);
+  const cls = cn("chip !py-1 !text-sm max-sm:min-h-11 max-sm:!px-3", href && "hover:!border-accent hover:!text-accent", className);
   const inner = <>{icon && <span aria-hidden>{icon}</span>}{children}</>;
   return href ? <Link to={href} title={title} className={cls}>{inner}</Link> : <span title={title} className={cls}>{inner}</span>;
 }

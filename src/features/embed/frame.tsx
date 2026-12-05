@@ -15,23 +15,8 @@ export interface FrameOpts extends EmbedOpts {
   frameId: string | null;
 }
 
-/** Runs as soon as this feature's code is evaluated, before React renders: the site paints a dark page by default, so an
- *  embed frame must turn transparent (and take its own theme) as early as possible to avoid flashing on the host page. */
-export function primeEmbedDocument() {
-  if (typeof document === "undefined" || !/^\/embed\/./.test(window.location.pathname)) return;
-  const html = document.documentElement;
-  const o = parseOpts(new URLSearchParams(window.location.search));
-  html.classList.remove("light", "sepia", "dark");
-  html.classList.add(o.theme);
-  html.style.background = "transparent";
-  html.style.colorScheme = "light";
-  html.style.filter = "none";
-  if (document.body) document.body.style.background = "transparent";
-  // A frame is a thin copy of a page that already exists on the site: keep it out of search indexes.
-  let robots = document.querySelector('meta[name="robots"]');
-  if (!robots) { robots = document.createElement("meta"); robots.setAttribute("name", "robots"); document.head.appendChild(robots); }
-  robots.setAttribute("content", "noindex, follow");
-}
+/** Turns the frame transparent and themes it before React renders (in ./prime, so the app can call it at start-up). */
+export { primeEmbedDocument } from "./prime";
 
 export function useEmbedOpts(): FrameOpts {
   const [sp] = useSearchParams();

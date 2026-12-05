@@ -12,7 +12,7 @@ import { s4Pct, type S4Collection, type S4CollectionKey, type S4Kind, type S4Sta
 /* ───────────────────────────── vocabulary ─────────────────────────────
    One public word per thing. A "knowledge file" is the extraction file made from a text; a text either has it ("extracted"),
    is "waiting" for it, or no file is "planned" for it. The words of the people who run the extraction (stage 3, stage 4,
-   orphans, quarantine, alias twins…) appear only in the closed "For maintainers" sections, each with its explanation. */
+   orphans, quarantine, alias twins…) appear only in the closed "Technical details" sections, each with its explanation. */
 
 export const KIND_LABEL: Record<S4Kind, string> = { v: "Verse", l: "Talk", t: "Letter", b: "Book chapter", s: "Song" };
 /** the text itself, in a sentence: "this verse", "this talk" */

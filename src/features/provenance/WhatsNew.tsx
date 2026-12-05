@@ -19,9 +19,9 @@ const day = (iso: string | undefined | null) => (iso ? iso.slice(0, 10) : null);
 const time = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; };
 
 const KINDS = [
-  { k: "added", label: "Added", Icon: Plus, text: "text-lectures", bg: "bg-lectures/12" },
-  { k: "changed", label: "Changed", Icon: Pencil, text: "text-verses", bg: "bg-verses/12" },
-  { k: "removed", label: "Removed", Icon: Minus, text: "text-letters", bg: "bg-letters/12" },
+  { k: "added", label: "Added", Icon: Plus, text: "text-success", bg: "bg-success/12" },
+  { k: "changed", label: "Changed", Icon: Pencil, text: "text-warn", bg: "bg-warn/12" },
+  { k: "removed", label: "Removed", Icon: Minus, text: "text-danger", bg: "bg-danger/12" },
 ] as const;
 
 function Samples({ entry, kind }: { entry: SyncEntry; kind: (typeof KINDS)[number] }) {

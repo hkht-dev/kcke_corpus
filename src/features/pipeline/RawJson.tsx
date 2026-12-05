@@ -5,6 +5,7 @@ import { Check, ChevronRight, Copy, Download, FileX } from "lucide-react";
 import { Spinner } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { s4Bytes, type S4File } from "@/lib/stage4";
+import { SELECT } from "./parts";
 
 const PAGE = 100;   // children shown per step in a big array / object
 const LONG = 300;   // longer strings are clipped until asked for
@@ -20,14 +21,14 @@ async function fetchRaw(url: string): Promise<{ text: string; value: unknown }> 
 function Scalar({ v }: { v: unknown }) {
   const [all, setAll] = useState(false);
   if (v === null) return <span className="italic text-faint">null</span>;
-  if (typeof v === "number") return <span className="text-verses">{String(v)}</span>;
-  if (typeof v === "boolean") return <span className="text-convo">{String(v)}</span>;
+  if (typeof v === "number") return <span className="text-chart-1">{String(v)}</span>;
+  if (typeof v === "boolean") return <span className="text-chart-7">{String(v)}</span>;
   if (typeof v !== "string") return <span className="text-muted">{String(v)}</span>;
   const s = JSON.stringify(v);
-  if (s.length <= LONG) return <span className="text-lectures">{s}</span>;
+  if (s.length <= LONG) return <span className="text-chart-3">{s}</span>;
   return (
-    <span className="text-lectures">{all ? s : s.slice(0, LONG)}{!all && <span className="text-faint">…</span>}
-      <button type="button" onClick={() => setAll(!all)} className="ml-2 rounded border border-line px-1.5 font-sans text-[11px] text-muted hover:text-accent">
+    <span className="text-chart-3">{all ? s : s.slice(0, LONG)}{!all && <span className="text-faint">…</span>}
+      <button type="button" onClick={() => setAll(!all)} className="ml-2 rounded border border-line px-1.5 font-sans text-xs text-muted hover:text-accent">
         {all ? "collapse" : `show all ${s.length.toLocaleString("en-US")} characters`}
       </button>
     </span>
@@ -50,7 +51,7 @@ const Node = memo(function Node({ k, v, level, depth, comma }: { k?: string; v: 
         <ChevronRight aria-hidden className={cn("mt-1 size-4 shrink-0 text-faint transition-transform group-hover:text-accent", open && "rotate-90")} />
         <span className="ml-1 min-w-0 break-words">
           {key}<span className="text-faint">{l}</span>
-          {!open && <><span className="mx-1.5 rounded bg-raised px-1.5 font-sans text-[11px] text-muted">{size.toLocaleString("en-US")} {isArr ? (size === 1 ? "item" : "items") : size === 1 ? "key" : "keys"}</span><span className="text-faint">{r}{comma ? "," : ""}</span></>}
+          {!open && <><span className="mx-1.5 rounded bg-raised px-1.5 font-sans text-xs text-muted">{size.toLocaleString("en-US")} {isArr ? (size === 1 ? "item" : "items") : size === 1 ? "key" : "keys"}</span><span className="text-faint">{r}{comma ? "," : ""}</span></>}
         </span>
       </button>
       {open && (
@@ -79,7 +80,7 @@ function CopyButton({ text, label, done = "Copied" }: { text: string; label: str
     window.setTimeout(() => setState("idle"), 1800);
   };
   return (
-    <button type="button" onClick={copy} className="btn btn-sm">
+    <button type="button" onClick={copy} className="btn btn-sm max-sm:h-11">
       {state === "ok" ? <Check aria-hidden className="size-3.5 text-success" /> : <Copy aria-hidden className="size-3.5" />}
       <span aria-live="polite">{state === "ok" ? done : state === "fail" ? "Copy not allowed" : label}</span>
     </button>
@@ -98,15 +99,15 @@ export function RawJson({ file, defaultOpen = false, className }: { file: S4File
   return (
     <div className={cn("min-w-0", className)}>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" aria-expanded={open} aria-controls={panel} onClick={() => setOpen(!open)} className="btn btn-sm">
+        <button type="button" aria-expanded={open} aria-controls={panel} onClick={() => setOpen(!open)} className="btn btn-sm max-sm:h-11">
           <ChevronRight aria-hidden className={cn("size-3.5 transition-transform", open && "rotate-90")} /> {open ? "Hide raw JSON" : "View raw JSON"}
         </button>
         {open && q.data && (
           <>
             <CopyButton text={q.data.text} label="Copy JSON" />
-            <a href={file.url} download={file.name} className="btn btn-sm"><Download aria-hidden className="size-3.5" /> Download</a>
+            <a href={file.url} download={file.name} className="btn btn-sm max-sm:h-11"><Download aria-hidden className="size-3.5" /> Download</a>
             <label className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted">Expand
-              <select value={depth} onChange={(e) => setDepth(Number(e.target.value))} className="rounded-md border border-line bg-surface px-1.5 py-1 text-xs text-ink">
+              <select value={depth} onChange={(e) => setDepth(Number(e.target.value))} className={SELECT}>
                 <option value={1}>1 level</option><option value={2}>2 levels</option><option value={3}>3 levels</option>
               </select>
             </label>
@@ -120,7 +121,7 @@ export function RawJson({ file, defaultOpen = false, className }: { file: S4File
             <FileX aria-hidden className="mt-0.5 size-4 shrink-0 text-faint" />
             <div className="min-w-0">
               <p className="text-ink">The raw file is not served from this site.</p>
-              <p className="mt-0.5">The stage 4 tree is several gigabytes and is kept out of the build. This file is in the source repository at:</p>
+              <p className="mt-0.5">The knowledge files take several gigabytes and are kept out of the site. This one is in the source repository at:</p>
               <p className="mt-1.5 break-all font-mono text-[0.8125rem] text-ink">{file.repoPath}</p>
               <div className="mt-2"><CopyButton text={file.repoPath} label="Copy path" /></div>
             </div>

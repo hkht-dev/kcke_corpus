@@ -1,0 +1,132 @@
+/* Section 2 of the feature tracker — connections: the verse hub, talks side by side, the verse drawer. */
+import { inView, num, sleep, until } from "./lib.mjs";
+
+const HUB = "src/features/reader/VerseHub.tsx";
+const DRAWER = "src/components/VerseDrawer.tsx";
+/** The verse references of running text (RichText → VerseRef): buttons without a label whose text names a verse. */
+const REF_TEXT = /\d{1,2}\.\d{1,3}/;
+const verseRefs = (page, scope) => page.locator(`${scope} button:not([aria-label])`).filter({ hasText: REF_TEXT });
+
+/** Click the first verse reference in `scope`; the drawer must open over the page without leaving it, and Esc closes it. */
+async function drawerFrom(t, scope, what) {
+  const { page } = t;
+  const refs = verseRefs(page, scope);
+  if (!(await refs.count())) return false;
+  const ref = refs.first();
+  const text = (await ref.innerText()).trim();
+  const url = page.url();
+  t.step(`click the verse reference “${text}” in the ${what}`);
+  await ref.scrollIntoViewIfNeeded();
+  await ref.click();
+  const drawer = page.getByRole("dialog", { name: /^Verse / });
+  await drawer.waitFor({ timeout: 8000 });
+  await until(async () => (await drawer.innerText()).replace(/\s+/g, " ").length > 120, `the verse text inside the panel opened from the ${what}`, { timeout: 8000 });
+  t.expect(page.url() === url, "the page to stay where it is while the panel is open", page.url(), DRAWER);
+  t.step("Esc");
+  await page.keyboard.press("Escape");
+  await drawer.waitFor({ state: "detached", timeout: 5000 });
+  t.expect(page.url() === url, "the same page after closing the panel", page.url(), DRAWER);
+  return true;
+}
+
+export default [
+  {
+    id: "2.1-hub", rows: ["2.1", "9.3"], title: "Verse hub: a talk that quotes the verse opens at the right segment; the year bars filter the list",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      await t.go(`/verse/${v.id}`, { wait: 'main section[aria-labelledby="hub-title"]', state: "attached" });
+      const hub = page.locator('main section[aria-labelledby="hub-title"]');
+      await hub.scrollIntoViewIfNeeded();
+      const talksTab = hub.getByRole("tab", { name: /^Talks/ });
+      await talksTab.waitFor({ timeout: 15_000 });
+      const tabCount = num(await talksTab.locator("span").last().innerText());
+      t.expect(tabCount >= v.talks, `the Talks tab to count at least ${v.talks} talks (citation index)`, tabCount, HUB);
+      const chip = hub.locator('a[title^="Open at segment"]').first();
+      await chip.waitFor();
+      const href = await chip.getAttribute("href");
+      const m = href.match(/^\/lectures\/([^#]+)#S(\d+)$/);
+      t.expect(!!m, "a segment link /lectures/<id>#Snn", href, HUB);
+      t.step(`open the talk at its segment (${href})`);
+      await chip.click();
+      await page.waitForURL(`**${href}`);
+      const seg = `section#S${m[2]}`;
+      await page.locator(seg).waitFor({ timeout: 15_000 });
+      await until(() => inView(page, seg, { minTop: -60, maxFrac: 0.6 }), `segment ${Number(m[2])} at the top of the screen`, { timeout: 6000 });
+      t.step("back to the verse; choose the busiest year in the citation chart");
+      await page.goBack();
+      await page.waitForURL(`**/verse/${v.id}`);
+      await hub.scrollIntoViewIfNeeded();
+      const bars = hub.getByRole("group", { name: /^Talks and letters that cite this verse, by year/ }).locator("button:not([disabled])");
+      await bars.first().waitFor();
+      const labels = await bars.evaluateAll((bs) => bs.map((b) => b.getAttribute("aria-label")));
+      const total = (l) => [...l.matchAll(/(\d[\d,]*) (talk|letter)/g)].reduce((a, x) => a + Number(x[1].replace(/,/g, "")), 0);
+      const best = labels.reduce((a, l) => (total(l) > total(a) ? l : a), labels[0]);
+      const talksInYear = Number((best.match(/(\d[\d,]*) talks?/) ?? [0, "0"])[1].replace(/,/g, ""));
+      await hub.locator(`button[aria-label="${best}"]`).click();
+      await until(async () => (await hub.locator(`button[aria-label="${best}"]`).getAttribute("aria-pressed")) === "true", "the year bar pressed");
+      const shown = await until(async () => { const s = await hub.getByRole("tab", { name: /^Talks/ }).locator("span").last().innerText(); return / of /.test(s) ? s : null; }, "the Talks tab to say “x of y”");
+      const [x, y] = shown.split(" of ").map(num);
+      t.expect(y === tabCount && x < y, `fewer talks than ${tabCount} once a year is chosen`, shown, HUB);
+      if (talksInYear) t.expect(x === talksInYear, `${talksInYear} talks, the number on the year bar (“${best}”)`, x, HUB);
+    },
+  },
+  {
+    id: "2.2-compare", rows: ["2.2"], title: "Two talks on the same verse side by side; another talk can be chosen",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      await t.go(`/verse/${v.id}`, { wait: 'main section[aria-labelledby="hub-title"]', state: "attached" });
+      const link = page.getByRole("link", { name: "Compare talks side by side" });
+      await link.scrollIntoViewIfNeeded().catch(() => {});
+      await link.waitFor({ timeout: 15_000 });
+      t.step("Compare talks side by side");
+      await link.click();
+      await page.waitForURL(`**/compare/${v.id}*`);
+      const cols = page.locator('main section[aria-label^="Talk "]');
+      await until(async () => (await cols.count()) >= 2, "two talk columns");
+      await until(async () => (await cols.nth(0).locator("article").count()) > 0 && (await cols.nth(1).locator("article").count()) > 0, "the transcript in both columns", { timeout: 15_000 });
+      const before = await cols.nth(1).getAttribute("aria-label");
+      const select = cols.nth(1).locator("select");
+      const options = await select.locator("option").evaluateAll((os) => os.filter((o) => !o.disabled).map((o) => o.value));
+      const current = await select.inputValue();
+      const taken = await cols.nth(0).locator("select").inputValue();
+      const other = options.find((o) => o && o !== current && o !== taken);
+      t.expect(!!other, "another talk to choose in the second column", options.length, "src/features/reader/Compare.tsx");
+      t.step(`choose another talk in the second column (${other})`);
+      await select.selectOption(other);
+      await until(async () => (await cols.nth(1).getAttribute("aria-label")) !== before, "the second column to show the other talk");
+      await until(async () => (await cols.nth(1).locator("article").count()) > 0, "the transcript of the other talk", { timeout: 15_000 });
+    },
+  },
+  {
+    id: "2.3-drawer-purport", rows: ["2.3"], title: "A verse quoted in a purport opens in the side panel; the page stays put",
+    async run(t) {
+      const { page } = t; const p = t.need("purport");
+      await t.go(`/verse/${p.id}`, { wait: 'main section[aria-label="Purport"]' });
+      const ok = await drawerFrom(t, 'main section[aria-label="Purport"]', "purport");
+      t.expect(ok, "a verse reference button in the purport (the citation index says it cites " + p.cites + ")", "none", "src/components/RichText.tsx");
+    },
+  },
+  {
+    id: "2.3-drawer-elsewhere", rows: ["2.3"], title: "Verse references in a talk, a letter and a book chapter open the side panel",
+    async run(t) {
+      const { page } = t;
+      const sources = [
+        ["talk", (t.ids.citingTalks ?? []).map((id) => `/lectures/${id}`), "main section[data-seg]"],
+        ["letter", (t.ids.citingLetters ?? []).map((id) => `/letters/${id}`), "main"],
+        ["book chapter", (t.ids.citingProse ?? []).map((c) => `/books/${c.code}/${c.stem}`), "main"],
+      ];
+      for (const [what, routes, scope] of sources) {
+        if (!routes.length) { t.warn(`no ${what} that cites a verse in the index`); continue; }
+        let done = false;
+        for (const route of routes.slice(0, 4)) {
+          await t.go(route, { wait: "main h1" });
+          await page.locator(`${scope}`).first().waitFor({ timeout: 15_000 });
+          await sleep(300);
+          if (await drawerFrom(t, scope, what)) { done = true; break; }
+          t.step(`(no verse reference drawn in ${route})`);
+        }
+        t.expect(done, `a verse reference that opens the panel in one of ${Math.min(4, routes.length)} ${what}s whose index entry cites verses`, "none found", "src/components/RichText.tsx");
+      }
+    },
+  },
+];

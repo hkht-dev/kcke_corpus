@@ -14,7 +14,7 @@ import { GalaxyCanvas } from "./GalaxyCanvas";
 import { ConceptSearch, HBars, KIND, KIND_ORDER, KgPreparing, SHAPES, Section, Skeleton, familyMark, labelOf, pill, tile, usePal, useSize } from "./shared";
 
 const CATALOGS: { name: CatalogName; count: keyof KgManifest["counts"]; title: string; text: string; icon: LucideIcon }[] = [
-  { name: "questions", count: "questions", title: "Questions answered", text: "The questions each passage answers — start from what you want to know.", icon: MessageCircleQuestion },
+  { name: "questions", count: "questions", title: "Questions the teachings answer", text: "The questions each passage answers: start from what you want to know.", icon: MessageCircleQuestion },
   { name: "analogies", count: "analogies", title: "Analogies", text: "The everyday pictures used to make subtle points clear, and what each one illustrates.", icon: Lightbulb },
   { name: "chains", count: "chains", title: "Processes", text: "How one thing leads to another: the stages of a practice, a fall or an awakening.", icon: ListOrdered },
   { name: "refuted", count: "refuted", title: "Views answered", text: "Opposing positions as they are stated, who holds them and how they are answered.", icon: ShieldX },
@@ -59,9 +59,9 @@ export default function HubPage() {
 
   return (
     <Page wide className="pb-14">
-      <PageHeader eyebrow="Knowledge layer" title="The teachings as a map of ideas"
-        lede="Every verse, talk, letter and chapter has been read for the ideas it carries: the concepts it names, what it says about them, the questions it answers and the pictures it uses. Explore them as one connected map — and step from any point straight back to the original words."
-        actions={<Link to={kgTo.review()} className="btn"><Activity className="size-4" aria-hidden />Review status</Link>} />
+      <PageHeader eyebrow="Knowledge layer" title="Knowledge hub"
+        lede="The teachings as a map of ideas. Every verse, talk, letter and chapter has been read for the ideas it carries: the concepts it names, what it says about them, the questions it answers and the pictures it uses. Explore them as one connected map, and step from any point straight back to the original words."
+        actions={<Link to={kgTo.review()} className="btn max-sm:h-11"><Activity className="size-4" aria-hidden />Review status</Link>} />
       <KgNotice className="mb-6" />
       <ConceptSearch onPick={(r) => navigate(kgTo.concept(r[0]))} placeholder="Look up a concept — try “karma”, “guru”, “ātmā”…" className="mb-8 max-w-xl" limit={12} />
 
@@ -91,7 +91,7 @@ export default function HubPage() {
             </p>
           )}
 
-          <Section title="The concept galaxy" hint={<Link to={kgTo.atlas()} className="inline-flex items-center gap-1 text-accent hover:underline">Open the full map <ArrowRight className="size-3.5" /></Link>}>
+          <Section title="The concept galaxy" hint={<Link to={kgTo.atlas()} className="inline-flex min-h-11 items-center gap-1 text-accent hover:underline sm:min-h-0">Open the full map <ArrowRight className="size-3.5" /></Link>}>
             <GalaxyTeaser stubs={top.data} failed={top.isError} />
           </Section>
 
@@ -104,7 +104,7 @@ export default function HubPage() {
                   <HBars unit="tagged passages" rows={m.domains.slice(0, 12).map((d) => ({ key: d.slug, label: labelOf(d.tag), value: d.n, href: kgTo.domain(d.slug) }))} />
                   {m.domains.length > 12 && (
                     <details className="mt-4 text-sm">
-                      <summary className="cursor-pointer text-accent hover:underline">All {nf(m.domains.length)} domains</summary>
+                      <summary className="flex min-h-11 cursor-pointer items-center text-accent hover:underline sm:min-h-0">All {nf(m.domains.length)} domains</summary>
                       <div className="scrollbar-thin mt-3 flex max-h-64 flex-wrap gap-1.5 overflow-y-auto">
                         {m.domains.map((d, i) => <Link key={`${d.slug}-${i}`} to={kgTo.domain(d.slug)} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{labelOf(d.tag)} <span className="tabular-nums text-faint">{nf(d.n)}</span></Link>)}
                       </div>

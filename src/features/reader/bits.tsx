@@ -83,7 +83,7 @@ export function CopyButton({ text, label, done = "Copied", className, labelClass
 }
 
 export const SourceLink = ({ path, className }: { path: string; className?: string }) => (
-  <Link to={to.source(path)} className={cn("inline-flex items-center gap-1.5 text-xs text-faint underline-offset-4 hover:text-accent hover:underline", className)}>
+  <Link to={to.source(path)} className={cn("inline-flex items-center gap-1.5 text-xs text-faint underline-offset-4 hover:text-accent hover:underline max-sm:min-h-11", className)}>
     <FileJson className="size-3.5" />View source JSON
   </Link>
 );
@@ -122,7 +122,7 @@ export function Segmented<T extends string>({ value, onChange, options, label, c
     <div role="radiogroup" aria-label={label} onKeyDown={onKey} className={cn("inline-flex gap-0.5 rounded-full border border-line bg-surface p-0.5", className)}>
       {options.map((o) => (
         <button key={o.value} type="button" role="radio" aria-checked={value === o.value} tabIndex={value === o.value ? 0 : -1} title={o.title} onClick={() => onChange(o.value)}
-          className="tab px-3 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-sm:min-h-10">
+          className="tab px-3 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-sm:min-h-11">
           {o.label}
         </button>
       ))}

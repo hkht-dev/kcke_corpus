@@ -90,7 +90,7 @@ function OtherTalks({ verses, all, selfId, twinId }: { verses: string[]; all: Le
         <div className="mb-2 flex flex-wrap gap-1.5" role="group" aria-label="Verse">
           {verses.map((v) => (
             <button key={v} type="button" aria-pressed={v === cur} onClick={() => { setSel(v); setMore(false); }}
-              className={cn("chip transition-colors max-sm:min-h-9 max-sm:!px-3", v === cur ? CHIP_ON : "hover:text-ink")}>{verseLabel(v)}</button>
+              className={cn("chip transition-colors max-sm:min-h-11 max-sm:!px-3", v === cur ? CHIP_ON : "hover:text-ink")}>{verseLabel(v)}</button>
           ))}
         </div>
       )}
@@ -438,22 +438,22 @@ export default function LecturePage() {
       <div className="-mt-3 mb-8 space-y-3">
         <div className="flex flex-wrap items-center gap-2 font-sans text-sm">
           {meta.d
-            ? <Link to={to.day(meta.d)} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent" title="Everything from this day"><CalendarDays className="size-3.5" />{fmtDate(meta.d)}</Link>
+            ? <Link to={to.day(meta.d)} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent max-sm:min-h-11 max-sm:!px-3" title="Everything from this day"><CalendarDays className="size-3.5" />{fmtDate(meta.d)}</Link>
             : meta.dp
               ? (
-                <Link to={`${to.lectures()}?y=${meta.dp.slice(0, 4)}`} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent" title={`${partialNote(meta)}. It is listed with the talks of ${meta.dp.slice(0, 4)}.`}>
+                <Link to={`${to.lectures()}?y=${meta.dp.slice(0, 4)}`} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent max-sm:min-h-11 max-sm:!px-3" title={`${partialNote(meta)}. It is listed with the talks of ${meta.dp.slice(0, 4)}.`}>
                   <CalendarDays className="size-3.5" />{talkDateLabel(meta)}<span className="text-faint">· {meta.dp.length > 4 ? "day not recorded" : "month and day not recorded"}</span>
                 </Link>
               )
-              : <span className="chip !py-1 !text-sm"><CalendarDays className="size-3.5" />Undated{raw.date_str_verbatim ? ` (${raw.date_str_verbatim})` : ""}</span>}
+              : <span className="chip !py-1 !text-sm max-sm:min-h-11 max-sm:!px-3"><CalendarDays className="size-3.5" />Undated{raw.date_str_verbatim ? ` (${raw.date_str_verbatim})` : ""}</span>}
           {meta.loc && (meta.place
-            ? <Link to={to.place(meta.place)} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent" title="Everything from this place"><MapPin className="size-3.5" />{meta.loc}</Link>
-            : <span className="chip !py-1 !text-sm"><MapPin className="size-3.5" />{meta.loc}</span>)}
-          <Link to={`${to.lectures()}?cat=${meta.cat}`} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent">{catLabel(meta.cat)}</Link>
-          <span className="chip !py-1 !text-sm tabular-nums"><Clock className="size-3.5" />{nf(meta.wc)} words · {readTime(meta.wc)} read</span>
-          <span className="chip !py-1 !text-sm tabular-nums">{segments.length} {segments.length === 1 ? "segment" : "segments"}</span>
-          <AuthorityBadge profile={raw.authority_profile} className="!py-1 !text-sm" />
-          <Link to={to.source(rawPath.lecture(id, col))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent"><Braces className="size-3.5" />View source JSON</Link>
+            ? <Link to={to.place(meta.place)} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent max-sm:min-h-11 max-sm:!px-3" title="Everything from this place"><MapPin className="size-3.5" />{meta.loc}</Link>
+            : <span className="chip !py-1 !text-sm max-sm:min-h-11 max-sm:!px-3"><MapPin className="size-3.5" />{meta.loc}</span>)}
+          <Link to={`${to.lectures()}?cat=${meta.cat}`} className="chip !py-1 !text-sm hover:!border-accent hover:!text-accent max-sm:min-h-11 max-sm:!px-3">{catLabel(meta.cat)}</Link>
+          <span className="chip !py-1 !text-sm tabular-nums max-sm:min-h-11 max-sm:!px-3"><Clock className="size-3.5" />{nf(meta.wc)} words · {readTime(meta.wc)} read</span>
+          <span className="chip !py-1 !text-sm tabular-nums max-sm:min-h-11 max-sm:!px-3">{segments.length} {segments.length === 1 ? "segment" : "segments"}</span>
+          <AuthorityBadge profile={raw.authority_profile} className="!py-1 !text-sm max-sm:min-h-11 max-sm:!px-3" />
+          <Link to={to.source(rawPath.lecture(id, col))} className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent max-sm:min-h-11"><Braces className="size-3.5" />View source JSON</Link>
         </div>
         {tv.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 font-sans text-sm text-muted">
@@ -579,15 +579,15 @@ export default function LecturePage() {
                 {voices.map((v: Voice) => (
                   <li key={v.key} className="flex items-center gap-2">
                     <button type="button" aria-pressed={focus === v.key} onClick={() => setFocus(focus === v.key ? null : v.key)} title={focus === v.key ? "Show everyone" : `Highlight what ${voiceName(v)} says`}
-                      className={cn("flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-raised max-sm:min-h-10", focus === v.key && "bg-accent-soft")}>
+                      className={cn("flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-raised max-sm:min-h-11", focus === v.key && "bg-accent-soft")}>
                       <NameChip voice={v} />
                       <span className="ml-auto shrink-0 text-xs tabular-nums text-faint">{nf(v.turns)} turn{v.turns === 1 ? "" : "s"}</span>
                     </button>
-                    {links.get(v.key) && <Link to={links.get(v.key)!} aria-label={`${v.name}: letters and talks`} title={`${v.name}: letters and talks`} className="grid size-7 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-accent max-sm:size-10"><ArrowRight className="size-3.5" aria-hidden /></Link>}
+                    {links.get(v.key) && <Link to={links.get(v.key)!} aria-label={`${v.name}: letters and talks`} title={`${v.name}: letters and talks`} className="grid size-7 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-accent max-sm:size-11"><ArrowRight className="size-3.5" aria-hidden /></Link>}
                   </li>
                 ))}
               </ul>
-              {focus && <button type="button" onClick={() => setFocus(null)} className="mt-2 text-xs text-accent hover:underline">Clear highlight</button>}
+              {focus && <button type="button" onClick={() => setFocus(null)} className="mt-2 text-xs text-accent hover:underline max-sm:min-h-11">Clear highlight</button>}
             </RailCard>
           )}
 

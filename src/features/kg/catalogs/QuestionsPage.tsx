@@ -141,7 +141,7 @@ function Grouped({ ex, tokens }: { ex: Explorer; tokens: string[] }) {
           <section key={key} aria-label={domain(key)}>
             <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-line pb-2">
               <h2 className="h-section">{domain(key)}</h2>
-              <Link to={`${kgTo.catalog("questions", key)}${ex.text ? `?q=${encodeURIComponent(ex.text)}` : ""}`} className="inline-flex shrink-0 items-center gap-1 text-xs text-muted hover:text-accent">
+              <Link to={`${kgTo.catalog("questions", key)}${ex.text ? `?q=${encodeURIComponent(ex.text)}` : ""}`} className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs text-muted hover:text-accent sm:min-h-0">
                 {searching ? `${nf(rows.length)} here` : `Browse ${nf(rows.length)}`}<ArrowRight className="size-3.5" />
               </Link>
             </div>
@@ -150,7 +150,7 @@ function Grouped({ ex, tokens }: { ex: Explorer; tokens: string[] }) {
             </div>
             {searching && rows.length > shown.length && (
               <button type="button" onClick={() => setMore((m) => ({ ...m, [key]: (m[key] ?? 0) + 12 }))}
-                className="btn btn-sm mt-3">
+                className="btn btn-sm mt-3 max-sm:h-11">
                 Show more from {domain(key)} ({nf(rows.length - shown.length)} left)
               </button>
             )}

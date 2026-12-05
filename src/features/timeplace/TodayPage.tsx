@@ -38,10 +38,10 @@ export default function TodayPage() {
         lede={isLoading ? "Looking through thirty-one years…" : groups.length ? `${groups.length === 1 ? "1 year has" : `${groups.length} years have`} records for this day — ${nf(totals.L)} talk${totals.L === 1 ? "" : "s"} and ${nf(totals.T)} letter${totals.T === 1 ? "" : "s"}.` : hidden ? "Nothing dated for this day falls inside the time lens." : "Nothing dated survives for this day."}
         actions={<>
           <button type="button" className={iconBtn} aria-label="Previous day" onClick={() => go(shift(md, -1))}><ChevronLeft className="size-4" /></button>
-          <select aria-label="Month" value={month} onChange={(e) => { const m = +e.target.value; go(`${pad2(m)}-${pad2(Math.min(day, DIM[m - 1]))}`); }} className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-ink">
+          <select aria-label="Month" value={month} onChange={(e) => { const m = +e.target.value; go(`${pad2(m)}-${pad2(Math.min(day, DIM[m - 1]))}`); }} className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-ink max-sm:h-11">
             {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
           </select>
-          <select aria-label="Day" value={day} onChange={(e) => go(`${pad2(month)}-${pad2(+e.target.value)}`)} className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm tabular-nums text-ink">
+          <select aria-label="Day" value={day} onChange={(e) => go(`${pad2(month)}-${pad2(+e.target.value)}`)} className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm tabular-nums text-ink max-sm:h-11">
             {Array.from({ length: DIM[month - 1] }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
           </select>
           <button type="button" className={iconBtn} aria-label="Next day" onClick={() => go(shift(md, 1))}><ChevronRight className="size-4" /></button>
@@ -63,7 +63,7 @@ export default function TodayPage() {
                       <span className="bg-letters" style={{ flex: g.nT }} /><span className="bg-lectures" style={{ flex: g.nL }} />
                     </Link>
                   ) : <span className="h-px bg-line" />}
-                  <span className={cn("mt-1 text-center text-[9px] tabular-nums", g ? "text-muted" : "text-faint", y % 5 !== 0 && "max-sm:invisible")}>{String(y).slice(2)}</span>
+                  <span className={cn("mt-1 text-center text-[11px] tabular-nums", g ? "text-muted" : "text-faint", y % 5 !== 0 && "max-sm:invisible")}>{String(y).slice(2)}</span>
                 </div>
               ); })}
             </div>
@@ -78,25 +78,25 @@ export default function TodayPage() {
                     <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                       <Link to={to.day(g.date)} className="font-display text-3xl font-semibold tabular-nums text-ink hover:text-accent">{g.year}</Link>
                       <span className="text-sm text-muted">{fmtDate(g.date, { weekday: "long" })}</span>
-                      {g.placeName && (g.place ? <Link to={to.place(g.place)} className="flex items-center gap-1 text-sm text-muted hover:text-accent"><MapPin className="size-3.5" aria-hidden />{g.placeName}</Link> : <span className="flex items-center gap-1 text-sm text-muted"><MapPin className="size-3.5" aria-hidden />{g.placeName}</span>)}
+                      {g.placeName && (g.place ? <Link to={to.place(g.place)} className="flex items-center gap-1 text-sm text-muted hover:text-accent max-sm:min-h-11"><MapPin className="size-3.5" aria-hidden />{g.placeName}</Link> : <span className="flex items-center gap-1 text-sm text-muted"><MapPin className="size-3.5" aria-hidden />{g.placeName}</span>)}
                       <span className="ml-auto text-xs tabular-nums text-faint">{g.nL > 0 && `${g.nL} talk${g.nL === 1 ? "" : "s"}`}{g.nL > 0 && g.nT > 0 && " · "}{g.nT > 0 && `${g.nT} letter${g.nT === 1 ? "" : "s"}`}</span>
                     </header>
-                    <ul className="mt-3 space-y-1.5">
+                    <ul className="mt-3 space-y-1.5 max-sm:space-y-0">
                       {g.talks.slice(0, 5).map((t) => { const ln = laneOfCat(t.cat); return (
-                        <li key={t.id}><Link to={to.lecture(t.id)} className="group flex items-center gap-2 text-sm">
+                        <li key={t.id}><Link to={to.lecture(t.id)} className="group flex items-center gap-2 text-sm max-sm:min-h-11">
                           <span className="shrink-0" style={{ color: `var(${LANES[ln].cssVar})` }}><LaneIcon lane={ln} className="size-3.5" /></span><span className="shrink-0 text-xs" style={{ color: `var(${LANES[ln].cssVar})` }}>{catLabel(t.cat || "talk")}</span>
                           <span className="truncate text-ink group-hover:text-accent">{t.t || t.id}</span>
                         </Link></li>
                       ); })}
                       {g.letters.slice(0, 4).map((l) => (
-                        <li key={l.id}><Link to={to.letter(l.id)} className="group flex items-center gap-2 text-sm">
+                        <li key={l.id}><Link to={to.letter(l.id)} className="group flex items-center gap-2 text-sm max-sm:min-h-11">
                           <LaneIcon lane={0} className="size-3.5 shrink-0 text-letters" /><span className="shrink-0 text-xs text-letters">Letter</span>
                           <span className="truncate text-ink group-hover:text-accent">to {l.to || "unknown recipient"}</span>
                           {l.sn && <span className="hidden min-w-0 flex-1 truncate font-serif text-muted sm:inline">— {l.sn}</span>}
                         </Link></li>
                       ))}
                     </ul>
-                    <Link to={to.day(g.date)} className="mt-3 inline-block text-sm font-medium text-accent hover:underline">
+                    <Link to={to.day(g.date)} className="mt-3 inline-block text-sm font-medium text-accent hover:underline max-sm:mt-1 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                       {g.talks.length > 5 || g.letters.length > 4 ? `See all ${g.nL + g.nT} from this day →` : "Open the whole day →"}
                     </Link>
                   </article>

@@ -182,7 +182,7 @@ export default function About() {
             sample={{ label: SAMPLE_LECTURE, path: rawPath.lecture(SAMPLE_LECTURE, "BG") }}>
             Spoken teaching, transcribed. Addressed to a particular audience on a particular day, so it supports and illuminates the books and is to be read with its setting in view.
           </Tier>
-          <Tier code="P0C" title="Conversations" Icon={MessagesSquare} tone="text-convo" files={a?.P0C} profile={convo?.authority_profile}
+          <Tier code="P0C" title="Conversations" Icon={MessagesSquare} tone="text-lectures" files={a?.P0C} profile={convo?.authority_profile}
             sample={{ label: SAMPLE_CONVO, path: rawPath.lecture(SAMPLE_CONVO, "CONV") }}>
             Room conversations, morning walks and interviews. Several voices are present; every speaker turn is marked, and what guests and disciples say is context, not teaching.
           </Tier>
@@ -236,7 +236,7 @@ export default function About() {
       </section>
 
       <section className="card mt-12 flex flex-wrap items-center gap-4 p-5 sm:p-6">
-        <ShieldCheck className="size-6 shrink-0 text-lectures" />
+        <ShieldCheck className="size-6 shrink-0 text-success" />
         <p className="min-w-0 flex-1 text-sm leading-relaxed text-muted">
           <span className="font-medium text-ink">Texts © The Bhaktivedanta Book Trust International, Inc.</span> All rights reserved. The source files are shown unaltered; indexes, links and visualisations are generated from them and add nothing to the text.
         </p>

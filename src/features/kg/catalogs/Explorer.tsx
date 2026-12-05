@@ -60,7 +60,7 @@ export type Explorer = ReturnType<typeof useExplorer>;
 export function SurpriseButton({ ex, className }: { ex: Explorer; className?: string }) {
   return (
     <button type="button" onClick={ex.surprise} disabled={!ex.loaded.rows.length}
-      className={cn("btn", className)}>
+      className={cn("btn max-sm:h-11", className)}>
       <Dices className="size-4" aria-hidden />Surprise me
     </button>
   );
@@ -133,8 +133,8 @@ function Toolbar({ ex, slot, search = true, placeholder }: { ex: Explorer; slot?
             <span className="sr-only">Filter the loaded {ex.meta.many}</span>
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
             <input type="search" value={ex.text} onChange={(e) => ex.setText(e.target.value)} placeholder={placeholder ?? `Filter ${ex.meta.many}… (diacritics optional)`}
-              className="h-11 w-full rounded-full border border-line bg-surface pl-9 pr-9 text-sm text-ink outline-none placeholder:text-faint focus:border-accent sm:h-10 [&::-webkit-search-cancel-button]:hidden" />
-            {ex.text && <button type="button" aria-label="Clear the text filter" onClick={() => ex.setText("")} className="absolute right-2 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-4" /></button>}
+              className="h-11 w-full rounded-full border border-line bg-surface pl-9 pr-11 text-sm sm:pr-9 text-ink outline-none placeholder:text-faint focus:border-accent sm:h-10 [&::-webkit-search-cancel-button]:hidden" />
+            {ex.text && <button type="button" aria-label="Clear the text filter" onClick={() => ex.setText("")} className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink sm:right-2 sm:size-7"><X className="size-4" /></button>}
           </label>
         )}
         {/* on a phone: one row that scrolls sideways (to the screen edge), not two wrapped rows */}
@@ -174,7 +174,7 @@ function Toolbar({ ex, slot, search = true, placeholder }: { ex: Explorer; slot?
             <button type="button" onClick={ex.lens.clearLens} className="underline decoration-dotted underline-offset-2 hover:text-accent">clear</button>
           </span>
         )}
-        {ex.activeCount > 0 && <button type="button" onClick={ex.clear} className="inline-flex items-center gap-1 text-accent hover:underline"><X className="size-3" />Clear filters</button>}
+        {ex.activeCount > 0 && <button type="button" onClick={ex.clear} className="inline-flex min-h-11 items-center gap-1 text-accent hover:underline sm:min-h-0"><X className="size-3" />Clear filters</button>}
       </div>
     </div>
   );
@@ -193,7 +193,7 @@ function LoadProgress({ ex }: { ex: Explorer }) {
           {L.done} of {L.order.length} domains loaded · {nf(L.itemsLoaded)} {ex.meta.many}{L.failed ? ` · ${L.failed} could not be read` : ""}
         </span>
         {L.paused && (
-          <button type="button" onClick={L.more} className="btn btn-sm">
+          <button type="button" onClick={L.more} className="btn btn-sm max-sm:h-11">
             Load the other {L.order.length - L.wanted} domains ({nf(total - got)} more)
           </button>
         )}
@@ -215,8 +215,8 @@ function Spotlight({ ex, render }: { ex: Explorer; render: (r: Row) => ReactNode
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
               <span className="label inline-flex items-center gap-2"><Dices className="size-3.5 text-accent" />Drawn from the catalogue</span>
               <span className="flex items-center gap-1.5">
-                <button type="button" onClick={ex.surprise} className="btn btn-sm">Another</button>
-                <button type="button" onClick={() => ex.set({ pick: null })} aria-label="Close the selected item" className="btn btn-sm btn-icon"><X className="size-3.5" aria-hidden /></button>
+                <button type="button" onClick={ex.surprise} className="btn btn-sm max-sm:h-11">Another</button>
+                <button type="button" onClick={() => ex.set({ pick: null })} aria-label="Close the selected item" className="btn btn-sm btn-icon max-sm:size-11"><X className="size-3.5" aria-hidden /></button>
               </span>
             </div>
             <div className="mx-auto max-w-4xl">{render(r)}</div>

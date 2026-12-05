@@ -88,7 +88,7 @@ export default function ReviewPage() {
                 </ul>
                 {status.length > STATUS_TOP && (
                   <details className="mt-4 text-sm">
-                    <summary className="cursor-pointer text-accent hover:underline">All {nf(status.length)} wordings, as the extraction wrote them</summary>
+                    <summary className="flex min-h-11 cursor-pointer items-center text-accent hover:underline sm:min-h-0">All {nf(status.length)} wordings, as the extraction wrote them</summary>
                     <div className="scrollbar-thin mt-3 max-h-[26rem] overflow-auto rounded-xl border border-line">
                       <table className="w-full min-w-[30rem] text-sm">
                         <thead className="sticky top-0 bg-raised text-left label">
@@ -126,7 +126,7 @@ export default function ReviewPage() {
                         <p className="mt-3 text-xs text-muted">Topics as the extraction worded them — they are not yet normalised, so one topic can appear under several spellings.</p>
                         {r.flagsByTopic.length > 14 && (
                           <details className="mt-2 text-sm">
-                            <summary className="cursor-pointer text-accent hover:underline">All {nf(r.flagsByTopic.length)} topics</summary>
+                            <summary className="flex min-h-11 cursor-pointer items-center text-accent hover:underline sm:min-h-0">All {nf(r.flagsByTopic.length)} topics</summary>
                             <ul className="scrollbar-thin mt-3 flex max-h-64 flex-wrap gap-1.5 overflow-y-auto">
                               {r.flagsByTopic.map(([t, n]) => <li key={t} title={isCode(t) ? t : undefined} className="chip">{labelOf(t)} <span className="tabular-nums text-faint">{nf(n)}</span></li>)}
                             </ul>
@@ -204,8 +204,8 @@ export default function ReviewPage() {
 
           <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
             {m && <span>Digest generated {fmtDate(m.generatedAt?.slice(0, 10))}{m.source?.commit ? <> from <code className="text-xs">{m.source.repo}@{m.source.commit.slice(0, 8)}</code></> : null}</span>}
-            <a href={kgUrl("review.json")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent"><Braces className="size-4" />Knowledge digest file (JSON)</a>
-            <Link to={to.pipeline()} className="inline-flex items-center gap-1.5 hover:text-accent">Extraction coverage, file by file <ArrowRight className="size-4" aria-hidden /></Link>
+            <a href={kgUrl("review.json")} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 hover:text-accent sm:min-h-0"><Braces className="size-4" />Knowledge digest file (JSON)</a>
+            <Link to={to.pipeline()} className="inline-flex min-h-11 items-center gap-1.5 hover:text-accent sm:min-h-0">Extraction coverage, file by file <ArrowRight className="size-4" aria-hidden /></Link>
           </p>
         </>
       )}
@@ -232,7 +232,7 @@ function WarningList({ rows, cap }: { rows: [string, number][]; cap: number }) {
           </li>
         ))}
       </ol>
-      {rows.length > cap && <button type="button" onClick={() => setAll((a) => !a)} className="mt-2 text-sm text-accent hover:underline">{all ? "Show fewer" : `Show all ${nf(rows.length)}`}</button>}
+      {rows.length > cap && <button type="button" onClick={() => setAll((a) => !a)} className="mt-2 min-h-11 text-sm text-accent hover:underline sm:min-h-0">{all ? "Show fewer" : `Show all ${nf(rows.length)}`}</button>}
     </>
   );
 }
@@ -256,12 +256,12 @@ function Histogram({ bins }: { bins: [string, number][] }) {
             <g key={b}>
               {bh > 0 && <path d={`M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + bw - r}Q${x + bw},${y1} ${x + bw},${y1 + r}V${y0}Z`} fill="var(--accent)" opacity={hot == null || hot === i ? 0.92 : 0.45} />}
               {show && <text x={x + bw / 2} y={y1 - 6} textAnchor="middle" fontSize={11} fill="var(--ink)" className="tabular-nums">{nf(n)}{hot === i && total ? ` · ${pct(n, total)}` : ""}</text>}
-              <text x={x + bw / 2} y={H - 22} textAnchor="middle" fontSize={10} fill="var(--faint)" className="tabular-nums">{bins.length > 12 && i % 2 ? "" : b}</text>
+              <text x={x + bw / 2} y={H - 22} textAnchor="middle" fontSize={11} fill="var(--faint)" className="tabular-nums">{bins.length > 12 && i % 2 ? "" : b}</text>
               <rect x={m.l + i * step} y={m.t} width={step} height={ih + 16} fill="transparent" tabIndex={0} aria-label={`${b}: ${nf(n)} claims`} className="outline-none" onPointerEnter={() => setHot(i)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} />
             </g>
           );
         })}
-        <text x={m.l + iw / 2} y={H - 4} textAnchor="middle" fontSize={10.5} fill="var(--muted)">Confidence of the extraction (%)</text>
+        <text x={m.l + iw / 2} y={H - 4} textAnchor="middle" fontSize={12} fill="var(--muted)">Confidence of the extraction (%)</text>
       </svg>
     </div>
   );

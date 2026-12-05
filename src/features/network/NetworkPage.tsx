@@ -12,7 +12,7 @@ import { toConstellation, useCorrespondence, useRecordingNet, yearOf, type CorrR
 const key = (s: string, t: string) => `${s}|${t}`;
 const LETTERS = "--c-letters", TALKS = "--c-lectures";
 const THRESHOLDS = [2, 3, 4, 6, 10, 20];
-const dual = "pointer-events-none absolute inset-0 h-full w-full appearance-none bg-transparent focus-visible:outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-surface [&::-moz-range-thumb]:bg-accent [&::-moz-range-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-surface [&::-webkit-slider-thumb]:bg-accent [&:focus-visible::-webkit-slider-thumb]:ring-2 [&:focus-visible::-webkit-slider-thumb]:ring-ink [&:focus-visible::-moz-range-thumb]:ring-2 [&:focus-visible::-moz-range-thumb]:ring-ink";
+const dual = "pointer-events-none absolute inset-0 h-full w-full appearance-none bg-transparent focus-visible:outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-surface [&::-moz-range-thumb]:bg-accent [&::-moz-range-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-surface [&::-webkit-slider-thumb]:bg-accent max-sm:[&::-webkit-slider-thumb]:size-6 max-sm:[&::-moz-range-thumb]:size-6 [&:focus-visible::-webkit-slider-thumb]:ring-2 [&:focus-visible::-webkit-slider-thumb]:ring-ink [&:focus-visible::-moz-range-thumb]:ring-2 [&:focus-visible::-moz-range-thumb]:ring-ink";
 
 /** Two-thumb year scrubber with a little histogram of activity per year behind the track. */
 function YearRange({ min, max, value, onChange, hist }: { min: number; max: number; value: [number, number]; onChange: (v: [number, number]) => void; hist: Map<number, number> }) {
@@ -28,14 +28,15 @@ function YearRange({ min, max, value, onChange, hist }: { min: number; max: numb
           <div key={y} className={cn("flex-1 rounded-t-[3px]", y >= a && y <= b ? "bg-accent/50" : "bg-line")} style={{ height: `${Math.max(6, ((hist.get(y) ?? 0) / top) * 100)}%` }} />
         ))}
       </div>
-      <div className="relative mx-2 h-5">
+      <div className="relative mx-2 h-5 max-sm:h-11">
         <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-line" />
         <div className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-accent" style={{ left: `${pct(a)}%`, right: `${100 - pct(b)}%` }} />
         <input type="range" aria-label="From year" min={min} max={max} step={1} value={a} onChange={(e) => onChange([Math.min(Number(e.target.value), b), b])} className={dual} />
         <input type="range" aria-label="To year" min={min} max={max} step={1} value={b} onChange={(e) => onChange([a, Math.max(Number(e.target.value), a)])} className={dual} />
       </div>
       <div className="flex justify-between px-1 text-[11px] tabular-nums text-faint" aria-hidden>
-        {years.map((y) => <span key={y} className={cn((y - min) % 2 === 1 && "hidden sm:inline", y >= a && y <= b && "text-muted")}>{`’${String(y).slice(2)}`}</span>)}
+        {/* every year keeps its place, so each label stands under its own year; a phone writes every other one and the last */}
+        {years.map((y) => <span key={y} className={cn(y !== min && y !== max && ((y - min) % 2 === 1 || max - y < 2) && "max-sm:invisible", y >= a && y <= b && "text-muted")}>{`’${String(y).slice(2)}`}</span>)}
       </div>
     </div>
   );
@@ -143,7 +144,7 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
             <input id="net-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Tamāla Kṛṣṇa" autoComplete="off"
               onKeyDown={(e) => { if (e.key === "Enter" && matches[0]) choose(matches[0].id); if (e.key === "Escape") setQ(""); }}
               className="h-10 w-full min-w-0 bg-transparent text-sm text-ink outline-none placeholder:text-faint max-sm:h-11" />
-            {q && <button type="button" aria-label="Clear search" onClick={() => setQ("")} className="grid size-7 shrink-0 place-items-center rounded-full text-faint hover:text-ink max-sm:size-9"><X className="size-4" /></button>}
+            {q && <button type="button" aria-label="Clear search" onClick={() => setQ("")} className="grid size-7 shrink-0 place-items-center rounded-full text-faint hover:text-ink max-sm:size-11"><X className="size-4" /></button>}
           </div>
           {q.trim().length >= 2 && (
             <ul className="absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-auto rounded-xl border border-line bg-raised p-1 shadow-e3">
@@ -163,8 +164,8 @@ function NetworkView({ net, perFile }: { net: PeopleNet; perFile: boolean }) {
             <span className="flex items-baseline gap-2"><span className="label">Period</span><span className="text-sm font-semibold tabular-nums text-ink">{periodLabel}</span></span>
             <span className="flex items-center gap-2 text-muted">
               {lensOn && !local && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-accent">following the time lens</span>}
-              {((lensOn && local) || (!lensOn && !full)) && <button type="button" onClick={() => setLocal(null)} className="inline-flex items-center gap-1 hover:text-accent"><RotateCcw className="size-3" />{lensOn ? "Back to the lens" : "All years"}</button>}
-              {local && lensOn && !full && <button type="button" onClick={() => setLocal([yMin, yMax])} className="hover:text-accent">All years</button>}
+              {((lensOn && local) || (!lensOn && !full)) && <button type="button" onClick={() => setLocal(null)} className="inline-flex items-center gap-1 hover:text-accent max-sm:min-h-11"><RotateCcw className="size-3" />{lensOn ? "Back to the lens" : "All years"}</button>}
+              {local && lensOn && !full && <button type="button" onClick={() => setLocal([yMin, yMax])} className="hover:text-accent max-sm:min-h-11">All years</button>}
             </span>
           </div>
           <YearRange min={yMin} max={yMax} value={[a, b]} onChange={setLocal} hist={hist} />
@@ -257,10 +258,10 @@ const StripRow = memo(function StripRow({ row, rank, years, lo, hi, place, onTip
   return (
     <tr className="group cursor-pointer" onClick={() => onOpen(row.slug)}>
       <th scope="row" className="py-0.5 pr-2 text-left font-normal">
-        <div className="flex items-baseline gap-2">
+        <div className="flex items-baseline gap-2 max-sm:items-center">
           <span className="w-5 shrink-0 text-right text-xs tabular-nums text-faint">{rank}</span>
           <span className="min-w-0">
-            <Link to={to.person(row.slug)} onClick={(e) => e.stopPropagation()} className="block truncate text-sm text-ink hover:text-accent group-hover:text-accent">{row.name}</Link>
+            <Link to={to.person(row.slug)} onClick={(e) => e.stopPropagation()} className="block truncate text-sm text-ink hover:text-accent group-hover:text-accent max-sm:flex max-sm:min-h-11 max-sm:items-center">{row.name}</Link>
             {place && <span className="hidden truncate text-xs text-faint lg:block">mostly from {place}</span>}
           </span>
         </div>
@@ -273,7 +274,7 @@ const StripRow = memo(function StripRow({ row, rank, years, lo, hi, place, onTip
             <div
               onMouseEnter={(e) => { const r = e.currentTarget.getBoundingClientRect(); onTip({ x: r.left + r.width / 2, y: r.top, name: row.name, year: y, n }); }}
               onMouseLeave={() => onTip(null)}
-              className={cn("h-6 rounded-[4px] transition-opacity", !n && "bg-raised/50", !inside && "opacity-25")}
+              className={cn("h-6 rounded-[4px] transition-opacity max-sm:h-11", !n && "bg-raised/50", !inside && "opacity-25")}
               style={n ? { background: heatOf(n) } : undefined}
             />
             <span className="sr-only">{n} in {y}</span>
@@ -315,8 +316,8 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
           <p className="mt-2 max-w-3xl text-muted">The {rows.length} people who received the most letters. Each cell is one year; the deeper the colour, the more letters that year.</p>
         </div>
         <div className="flex items-center gap-1 rounded-full border border-line bg-surface p-1" role="group" aria-label="Sort recipients">
-          <button type="button" aria-pressed={sort === "total"} onClick={() => setSort("total")} className={cn("tab max-sm:min-h-10", sort === "total" && "is-active")}>Most letters</button>
-          <button type="button" aria-pressed={sort === "first"} onClick={() => setSort("first")} className={cn("tab max-sm:min-h-10", sort === "first" && "is-active")}>First letter</button>
+          <button type="button" aria-pressed={sort === "total"} onClick={() => setSort("total")} className={cn("tab max-sm:min-h-11", sort === "total" && "is-active")}>Most letters</button>
+          <button type="button" aria-pressed={sort === "first"} onClick={() => setSort("first")} className={cn("tab max-sm:min-h-11", sort === "first" && "is-active")}>First letter</button>
         </div>
       </div>
       <div className="card p-3 sm:p-5">
@@ -329,7 +330,7 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
         <table className="w-full table-fixed border-separate border-spacing-x-0.5 border-spacing-y-0.5">
           <caption className="sr-only">Letters per year to the {rows.length} most written-to people</caption>
           <thead>
-            <tr className="text-[11px] text-faint">
+            <tr className="text-xs text-faint">
               <th scope="col" className="w-[36%] pb-1 text-left font-normal sm:w-56">Recipient</th>
               {years.map((y) => <th key={y} scope="col" className="pb-1 text-center font-normal tabular-nums"><span className="sm:hidden">{String(y).slice(2)}</span><span className="hidden sm:inline">{y}</span></th>)}
               <th scope="col" className="w-11 pb-1 text-right font-normal">Total</th>

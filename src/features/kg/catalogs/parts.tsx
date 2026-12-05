@@ -95,11 +95,11 @@ export function SourceLine({ row, className }: { row: Row; className?: string })
   const s = resolve(row.it.src, row.it.d);
   const k = KIND_META[s.kind];
   return (
-    <Link to={s.href} className={cn("group/src inline-flex min-w-0 max-w-full items-start gap-1.5 text-xs text-muted hover:text-accent sm:items-center", className)}>
-      <span className="mt-[0.3rem] size-1.5 shrink-0 rounded-full sm:mt-0" style={{ background: k?.color ?? "var(--faint)" }} aria-hidden />
+    <Link to={s.href} className={cn("group/src inline-flex min-w-0 max-w-full items-center gap-1.5 text-xs text-muted hover:text-accent max-sm:min-h-11", className)}>
+      <span className="size-1.5 shrink-0 rounded-full" style={{ background: k?.color ?? "var(--faint)" }} aria-hidden />
       {/* wraps on a phone rather than hiding the date and place behind an ellipsis */}
       <span className="min-w-0 [overflow-wrap:anywhere] sm:truncate"><span className="text-faint">{k?.one ?? "Source"} · </span>{s.label}{s.sub ? ` · ${s.sub}` : ""}</span>
-      <ArrowUpRight className="mt-0.5 size-3 shrink-0 sm:mt-0" />
+      <ArrowUpRight className="size-3 shrink-0" />
     </Link>
   );
 }
@@ -109,8 +109,9 @@ export function ConceptChips({ ids, className, label }: { ids: string[] | undefi
   return (
     <div className={cn("flex flex-wrap items-center gap-1.5", className)}>
       {label && <span className="label">{label}</span>}
+      {/* 44 px tall on a phone, like the filter chips (R12) */}
       {ids.slice(0, 5).map((id) => (
-        <Link key={id} to={kgTo.concept(id)} title={`Concept: ${concept(id)}`} className="chip max-w-full !py-0.5 transition-colors hover:!border-accent/60 hover:!text-accent">
+        <Link key={id} to={kgTo.concept(id)} title={`Concept: ${concept(id)}`} className="chip max-w-full !py-0.5 transition-colors hover:!border-accent/60 hover:!text-accent max-sm:min-h-11 max-sm:!px-3">
           <span className="truncate">{concept(id)}</span>
         </Link>
       ))}
@@ -167,8 +168,8 @@ export function Preparing({ what, detail }: { what?: string; detail?: ReactNode 
       <h2 className="h-section mt-4">The knowledge layer is being prepared</h2>
       <p className="mx-auto mt-2 max-w-md text-muted">{detail ?? <>{what ?? "This catalogue"} is not available yet. The source texts are all here in the meantime — nothing in the library depends on it.</>}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
-        <Link to={BROWSE} className="btn">All catalogues</Link>
-        <Link to={to.library()} className="btn">Go to the library</Link>
+        <Link to={BROWSE} className="btn max-sm:h-11">All catalogues</Link>
+        <Link to={to.library()} className="btn max-sm:h-11">Go to the library</Link>
       </div>
       <KgNotice compact className="mx-auto mt-6 w-fit" />
     </div>

@@ -89,8 +89,8 @@ const PersonCard = memo(function PersonCard({ p }: { p: PersonStub }) {
     <article role="listitem" className="group relative flex h-full min-w-0 items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 transition-[transform,border-color,box-shadow] duration-200 focus-within:border-accent hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-e2">
       <div aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full border border-line bg-raised font-sans text-base font-semibold text-muted">{initials(p.name)}</div>
       <div className="min-w-0 flex-1">
-        <h3 className="truncate font-sans text-base font-semibold leading-tight text-ink">
-          <Link to={to.person(p.slug)} className="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-accent">{p.name}</Link>
+        <h3 className="font-sans text-base font-semibold leading-tight text-ink">
+          <Link to={to.person(p.slug)} className="block truncate outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-accent">{p.name}</Link>
         </h3>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted">
           {p.letters > 0 && <span className="flex items-center gap-1"><ScrollText className="size-3.5 text-letters" aria-hidden /><span className="tabular-nums">{plural(p.letters, "letter")}</span></span>}
@@ -164,7 +164,7 @@ function PeopleBubbles({ people, period }: { people: PersonStub[]; period: strin
           <ol className="space-y-1.5">
             {top.slice(0, 12).map((p, i) => (
               <li key={p.slug}>
-                <Link to={to.person(p.slug)} onMouseEnter={() => setHover(p.slug)} onMouseLeave={() => setHover(null)} className={cn("group grid grid-cols-[1.5rem_minmax(0,9rem)_minmax(0,1fr)_2.5rem] items-center gap-2 rounded-lg px-1 py-0.5 text-sm max-sm:py-2", hover === p.slug && "bg-raised")}>
+                <Link to={to.person(p.slug)} onMouseEnter={() => setHover(p.slug)} onMouseLeave={() => setHover(null)} className={cn("group grid grid-cols-[1.5rem_minmax(0,9rem)_minmax(0,1fr)_2.5rem] items-center gap-2 rounded-lg px-1 py-0.5 text-sm max-sm:min-h-11 max-sm:py-2", hover === p.slug && "bg-raised")}>
                   <span className="text-right text-xs tabular-nums text-faint">{i + 1}</span>
                   <span className="truncate text-ink group-hover:text-accent">{p.name}</span>
                   <span aria-hidden className="h-2 rounded-r-[4px]" style={{ width: `${Math.max(2, (p.letters / max) * 100)}%`, background: "var(--c-letters)" }} />

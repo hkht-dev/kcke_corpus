@@ -9,7 +9,9 @@ import { fold, to } from "@/lib/refs";
 export const domainSlug = (tag: string) => fold(tag).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 /** "theological_entity" / "PASS_WITH_WARNINGS" -> "Theological entity" / "Pass with warnings" */
 export function humanize(s: string | null | undefined): string {
-  const t = (s ?? "").replace(/[_\s]+/g, " ").trim().toLowerCase();
+  // closing statuses run two states together: READY_FOR_STAGING_NEEDS_SENIOR_REVIEW -> "Ready for staging, needs senior review"
+  const t = (s ?? "").replace(/_(NEEDS|PENDING|REQUIRES|AWAITING)_/g, ", $1 ").replace(/_(STAGING_ONLY)$/, ", $1")
+    .replace(/[_\s]+/g, " ").replace(/\s+,/g, ",").trim().toLowerCase();
   return t ? t[0].toUpperCase() + t.slice(1) : "";
 }
 export const KIND_LABEL: Record<KgKind, string> = { v: "Verse", l: "Talk", t: "Letter", b: "Book chapter" };
@@ -197,7 +199,9 @@ export const isEmptyView = (v: KgView) => SECTIONS.every((s) => sectionCount(v, 
 export function headline(v: KgView): string[] {
   const out: string[] = [];
   const add = (n: number, one: string, many: string) => { if (n > 0) out.push(`${n.toLocaleString("en-US")} ${n === 1 ? one : many}`); };
-  add(v.concepts.length, "concept", "concepts");
+  // the digest keeps the most central concepts of each part (at most 14), so this is a selection: the knowledge file holds
+  // them all, and the marker under the text counts the file's ("21 concepts" for Bg. 2.13, where these notes keep 7)
+  add(v.concepts.length, "main concept", "main concepts");
   add(v.claims.length, "key point", "key points");
   add(v.analogies.length, "analogy", "analogies");
   add(v.questions.length, "question answered", "questions answered");

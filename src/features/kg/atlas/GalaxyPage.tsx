@@ -148,7 +148,7 @@ export default function GalaxyPage() {
   );
   const viewBtn = (v: "map" | "list", icon: ReactNode, text: string) => (
     <button type="button" aria-pressed={view === v} aria-label={text} title={text} onClick={() => setParam("view", v === "map" ? null : "list")}
-      className={cn("flex h-full items-center gap-1.5 rounded-full px-3 transition-colors sm:px-3.5", view === v ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink")}>{icon}<span className="hidden sm:inline">{text}</span></button>
+      className={cn("relative flex h-full items-center gap-1.5 rounded-full px-3 transition-colors after:absolute after:-inset-1 after:content-[''] sm:px-3.5", view === v ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink")}>{icon}<span className="hidden sm:inline">{text}</span></button>
   );
   const legendItems = legend.map((l) => <li key={l.key} className="flex min-w-0 items-center gap-1.5"><FamilyMark fam={l.mark} size={12} /><span className="truncate text-ink">{l.label}</span></li>);
   const sizeKey = sizes.length > 0 && (
@@ -194,7 +194,7 @@ export default function GalaxyPage() {
           <Sheet open={sheet.isOpen} onClose={sheet.close} side="bottom" title="Filters" description={`Showing ${nf(visible.length)} of ${nf(stubs.length)} concepts`}
             footer={<>
               {active > 0 && <button type="button" onClick={clear} className="btn btn-ghost">Clear filters</button>}
-              <button type="button" onClick={sheet.close} className="btn btn-primary" data-autofocus>Show {nf(visible.length)} concepts</button>
+              <button type="button" onClick={sheet.close} className="btn btn-primary max-sm:h-11" data-autofocus>Show {nf(visible.length)} concepts</button>
             </>}>
             <div className="space-y-4">
               <div><div className="mb-1.5 label">Colour and shape show</div>{modeToggle}</div>
@@ -309,7 +309,7 @@ function ConceptTable({ rows, domName, onShow }: { rows: ConceptStub[]; domName:
   const cols = "grid grid-cols-[minmax(0,1fr)_5rem_2.75rem] items-center gap-3 px-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_6rem_2.75rem]";
   const Head = ({ k, children, className }: { k: SortKey; children: string; className?: string }) => (
     <div role="columnheader" aria-sort={sort.key === k ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className={className}>
-      <button type="button" onClick={() => setSort((s) => (s.key === k ? { key: k, dir: s.dir === 1 ? -1 : 1 } : { key: k, dir: k === "n" ? -1 : 1 }))} className={cn("inline-flex items-center gap-1 py-2.5 uppercase hover:text-ink", sort.key === k && "text-ink")}>
+      <button type="button" onClick={() => setSort((s) => (s.key === k ? { key: k, dir: s.dir === 1 ? -1 : 1 } : { key: k, dir: k === "n" ? -1 : 1 }))} className={cn("inline-flex items-center gap-1 py-2.5 uppercase hover:text-ink max-sm:min-h-11", sort.key === k && "text-ink")}>
         {children}{sort.key === k ? (sort.dir === 1 ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />) : null}
       </button>
     </div>
@@ -331,13 +331,13 @@ function ConceptTable({ rows, domName, onShow }: { rows: ConceptStub[]; domName:
             return (
               <div key={r.id} role="row" aria-rowindex={it.index + 2} className={cn(cols, "absolute inset-x-0 border-b border-line/60 hover:bg-raised/40")} style={{ height: it.size, transform: `translateY(${it.start}px)` }}>
                 <div role="cell" className="min-w-0">
-                  <Link to={kgTo.concept(r.id)} className="block truncate text-sm font-medium text-ink hover:text-accent">{r.label}</Link>
+                  <Link to={kgTo.concept(r.id)} className="block truncate text-sm font-medium text-ink hover:text-accent max-md:after:absolute max-md:after:inset-0 max-md:after:content-['']">{r.label}</Link>
                   <div className="truncate text-xs text-faint md:hidden">{human(r.type)}</div>
                 </div>
                 <div role="cell" className="hidden truncate text-sm text-muted md:block">{human(r.type)}</div>
                 <div role="cell" className="hidden min-w-0 md:block"><Link to={kgTo.domain(r.dom)} className="block truncate text-sm text-muted hover:text-accent">{domName(r.dom)}</Link></div>
                 <div role="cell" className="text-right text-sm tabular-nums text-ink">{nf(r.n)}</div>
-                <div role="cell"><button type="button" onClick={() => onShow(r.id)} aria-label={`Show ${r.label} on the map`} title="Show on the map" className="grid size-8 place-items-center rounded-full text-muted hover:bg-raised hover:text-accent"><LocateFixed className="size-4" /></button></div>
+                <div role="cell"><button type="button" onClick={() => onShow(r.id)} aria-label={`Show ${r.label} on the map`} title="Show on the map" className="relative z-[1] grid size-11 place-items-center rounded-full text-muted hover:bg-raised hover:text-accent md:size-8"><LocateFixed className="size-4" /></button></div>
               </div>
             );
           })}

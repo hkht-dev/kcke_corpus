@@ -316,7 +316,7 @@ function StartSearch({ className }: { className?: string }) {
           onKeyDown={(e) => { if (e.key === "Enter" && first) { e.preventDefault(); shut(); navigate(toConstellation(first.kind, first.id)); } }}
           placeholder="Find a starting point: Bg 2.13, a name, a place…"
           className="h-10 w-full min-w-0 bg-transparent text-sm text-ink outline-none placeholder:text-faint max-sm:h-11 [&::-webkit-search-cancel-button]:hidden" />
-        {q && <button type="button" aria-label="Clear" onClick={() => { shut(); input()?.focus(); }} className="grid size-7 shrink-0 place-items-center rounded-full text-faint hover:text-ink max-sm:size-9"><X className="size-4" /></button>}
+        {q && <button type="button" aria-label="Clear" onClick={() => { shut(); input()?.focus(); }} className="grid size-7 shrink-0 place-items-center rounded-full text-faint hover:text-ink max-sm:size-11"><X className="size-4" /></button>}
       </div>
       {active && open && (
         <div className="scrollbar-thin absolute inset-x-0 top-full z-30 mt-1.5 max-h-[min(28rem,60vh)] overflow-auto rounded-2xl border border-line bg-surface p-1.5 shadow-e3" aria-live="polite">
@@ -355,7 +355,7 @@ function Starts() {
     return places.data.map((p) => ({ p, n: n.get(p.slug) ?? 0 })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 8);
   }, [places.data, lectures, letters]);
   if (!verses.length && !people.length && !spots.length) return null;
-  const chip = "chip shrink-0 !py-1 !text-sm !text-ink no-underline hover:!border-accent/60 hover:!text-accent max-sm:min-h-10 max-sm:!px-3";
+  const chip = "chip shrink-0 !py-1 !text-sm !text-ink no-underline hover:!border-accent/60 hover:!text-accent max-sm:min-h-11 max-sm:!px-3";
   const count = (n: number) => <span className="tabular-nums text-faint">{nf(n)}</span>;
   return (
     <section className="mt-10" aria-labelledby="starts-h">
@@ -483,7 +483,7 @@ function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }
               <span key={`${e.kind}:${e.id}`} className="flex shrink-0 items-center gap-1.5">
                 {i > 0 && <ChevronRight className="size-3.5 text-faint" aria-hidden />}
                 <button type="button" disabled={last} aria-current={last ? "true" : undefined} onClick={() => go(e.kind, e.id)}
-                  className={cn("chip max-w-52 !py-1 !text-sm max-sm:min-h-10 max-sm:!px-3", last ? CHIP_ON : "hover:!border-line-strong hover:!text-ink")}>
+                  className={cn("chip max-w-52 !py-1 !text-sm max-sm:min-h-11 max-sm:!px-3", last ? CHIP_ON : "hover:!border-line-strong hover:!text-ink")}>
                   <Glyph kind={e.kind} /><span className="truncate">{e.label ?? labelOf(e.kind, e.id)}</span>
                 </button>
               </span>
@@ -520,7 +520,7 @@ function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }
                   </dl>
                   <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                     <Link to={ego.href} className="btn btn-primary btn-sm max-sm:h-11">Open page<ArrowUpRight className="size-4" /></Link>
-                    {kind === "verse" && <VerseRef id={id} className="text-sm">Peek at the verse</VerseRef>}
+                    {kind === "verse" && <VerseRef id={id} className="text-sm max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Peek at the verse</VerseRef>}
                   </div>
                   {leafItem && (
                     <div className="mt-3 flex items-start justify-between gap-2 rounded-xl bg-raised/50 p-3">
@@ -528,7 +528,7 @@ function Ego({ kind, id, landing }: { kind: Kind; id: string; landing: boolean }
                         <div className="flex items-center gap-1.5 text-xs text-muted"><Glyph kind={leafItem.kind} />{KIND_STYLE[leafItem.kind].label}</div>
                         <div className="truncate font-medium text-ink">{leafItem.label}</div>
                         {leafItem.sub && <div className="truncate text-xs text-muted">{leafItem.sub}</div>}
-                        {leafItem.href && <Link to={leafItem.href} className="mt-1 inline-flex items-center gap-1 text-sm text-accent hover:underline">Open page<ArrowUpRight className="size-3.5" /></Link>}
+                        {leafItem.href && <Link to={leafItem.href} className="mt-1 inline-flex items-center gap-1 text-sm text-accent hover:underline max-sm:min-h-11">Open page<ArrowUpRight className="size-3.5" /></Link>}
                       </div>
                       <button type="button" aria-label="Dismiss" onClick={() => setLeaf(null)} className="grid size-7 shrink-0 place-items-center rounded-full text-faint hover:text-ink max-sm:size-11"><X className="size-4" /></button>
                     </div>

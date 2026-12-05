@@ -63,7 +63,7 @@ export function KindBadge({ stop, className }: { stop: Stop; className?: string 
   const k = KIND[stop.kind];
   const label = stop.kind === "talk" && stop.cat && stop.cat !== "unknown" ? catLabel(stop.cat) : k.label;
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-ink", className)} style={{ background: tint(k.color) }}>
+    <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-ink max-sm:text-xs", className)} style={{ background: tint(k.color) }}>
       <k.Icon aria-hidden className="size-3" style={{ color: k.color }} />{label}
     </span>
   );
@@ -111,7 +111,7 @@ export function Spark({ data, height = 36, onPick, className }: { data: SparkDat
             : <div key={i} title={title} onMouseEnter={() => setHover(i)} className={cls}>{bars}</div>;
         })}
       </div>
-      <figcaption className="mt-1 flex justify-between gap-2 text-[11px] tabular-nums text-faint">
+      <figcaption className="mt-1 flex justify-between gap-2 text-[11px] tabular-nums text-faint max-sm:text-xs">
         <span className="min-w-0 truncate">{b ? b.label : first.label}</span>
         <span className={cn("min-w-0 truncate text-right", b ? "shrink-0 text-muted" : "max-w-[48%]")}>{b ? bucketValue(b, data.mode) : last.label}</span>
       </figcaption>

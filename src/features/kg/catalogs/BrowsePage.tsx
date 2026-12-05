@@ -20,7 +20,7 @@ function CatalogCard({ name, i }: { name: CatalogName; i: number }) {
       <div className="flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent" aria-hidden><Icon className="size-5" /></span>
         <div className="min-w-0 flex-1">
-          <h2 className="h-card"><Link to={kgTo.catalog(name)} className="hover:text-accent">{meta.title}</Link></h2>
+          <h2 className="h-card"><Link to={kgTo.catalog(name)} className="hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{meta.title}</Link></h2>
           <p className="mt-0.5 text-sm tabular-nums text-muted">
             {q.isLoading ? "Counting…" : idx ? <><span className="font-semibold text-ink">{nf(total)}</span> {total === 1 ? meta.one : meta.many} in {nf(shards.length)} {shards.length === 1 ? "domain" : "domains"}</>
               : <span className="inline-flex items-center gap-1.5"><Hourglass className="size-3.5" />The knowledge layer is being prepared</span>}
@@ -36,15 +36,15 @@ function CatalogCard({ name, i }: { name: CatalogName; i: number }) {
           </div>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {shards.slice(0, 8).map((s) => (
-              <Link key={s.key} to={kgTo.catalog(name, s.key)} className="chip !py-0.5 transition-colors hover:!border-accent/60 hover:!text-accent">{s.label} <span className="tabular-nums text-faint">{nf(s.n)}</span></Link>
+              <Link key={s.key} to={kgTo.catalog(name, s.key)} className="chip !py-0.5 transition-colors hover:!border-accent/60 hover:!text-accent max-sm:min-h-11 max-sm:!px-3">{s.label} <span className="tabular-nums text-faint">{nf(s.n)}</span></Link>
             ))}
-            {shards.length > 8 && <Link to={kgTo.catalog(name)} className="chip !border-dashed !py-0.5 hover:!text-accent">+{shards.length - 8} more</Link>}
+            {shards.length > 8 && <Link to={kgTo.catalog(name)} className="chip !border-dashed !py-0.5 hover:!text-accent max-sm:min-h-11 max-sm:!px-3">+{shards.length - 8} more</Link>}
           </div>
         </>
       )}
       <div className="mt-auto pt-5">
         {/* six equal doors: plain buttons — a page has one primary action at most (R6) */}
-        <Link to={kgTo.catalog(name)} className="btn">
+        <Link to={kgTo.catalog(name)} className="btn max-sm:h-11">
           {name === "questions" ? "Ask a question" : `Open ${meta.short.toLowerCase()}`}<ArrowRight className="size-4" aria-hidden />
         </Link>
       </div>
@@ -56,8 +56,8 @@ export default function BrowsePage() {
   return (
     <Page wide>
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Catalogues" }]} eyebrow="Knowledge layer"
-        title="Six catalogues of the teachings"
-        lede="Analogies, views answered, processes, practical instructions, stories and the questions the texts address — each entry gathered from a passage and linked straight back to it." />
+        title="Catalogues"
+        lede="Six catalogues of the teachings: the questions the texts answer, analogies, views answered, processes, practical instructions and stories. Each entry is gathered from a passage and linked straight back to it." />
       <KgNotice className="mb-8" />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         {CATALOG_ORDER.map((n, i) => <CatalogCard key={n} name={n} i={i} />)}

@@ -8,20 +8,20 @@ const LONG = 320;      // strings longer than this are clipped until expanded
 function Scalar({ v }: { v: unknown }) {
   const [all, setAll] = useState(false);
   if (v === null) return <span className="italic text-faint">null</span>;
-  if (typeof v === "number") return <span className="text-verses">{String(v)}</span>;
-  if (typeof v === "boolean") return <span className="text-convo">{String(v)}</span>;
+  if (typeof v === "number") return <span className="text-chart-7">{String(v)}</span>;
+  if (typeof v === "boolean") return <span className="text-chart-5">{String(v)}</span>;
   if (typeof v === "string") {
     const s = JSON.stringify(v);
     if (s.length <= LONG || all) {
       return (
-        <span className="text-lectures">{s}
-          {s.length > LONG && <button type="button" onClick={() => setAll(false)} className="ml-2 rounded border border-line px-1.5 font-sans text-[11px] text-muted hover:text-accent">collapse</button>}
+        <span className="text-chart-6">{s}
+          {s.length > LONG && <button type="button" onClick={() => setAll(false)} className="ml-2 rounded border border-line px-1.5 font-sans text-[11px] text-muted hover:text-accent max-sm:text-xs">collapse</button>}
         </span>
       );
     }
     return (
-      <span className="text-lectures">{s.slice(0, LONG)}<span className="text-faint">…</span>
-        <button type="button" onClick={() => setAll(true)} className="ml-2 rounded border border-line px-1.5 font-sans text-[11px] text-muted hover:text-accent">
+      <span className="text-chart-6">{s.slice(0, LONG)}<span className="text-faint">…</span>
+        <button type="button" onClick={() => setAll(true)} className="ml-2 rounded border border-line px-1.5 font-sans text-[11px] text-muted hover:text-accent max-sm:text-xs">
           show all {s.length.toLocaleString("en-US")} chars
         </button>
       </span>
@@ -35,7 +35,7 @@ const Node = memo(function Node({ k, v, level, depth, comma }: { k?: string; v: 
   const isObj = v !== null && typeof v === "object";
   const [open, setOpen] = useState(level < depth);
   const [limit, setLimit] = useState(PAGE);
-  const key = k != null ? <><span className="text-books">{JSON.stringify(k)}</span><span className="text-faint">: </span></> : null;
+  const key = k != null ? <><span className="text-chart-1">{JSON.stringify(k)}</span><span className="text-faint">: </span></> : null;
 
   if (!isObj) return <div className="whitespace-pre-wrap break-words pl-5">{key}<Scalar v={v} />{comma && <span className="text-faint">,</span>}</div>;
 
@@ -50,7 +50,7 @@ const Node = memo(function Node({ k, v, level, depth, comma }: { k?: string; v: 
         <ChevronRight className={cn("mt-1 size-4 shrink-0 text-faint transition-transform group-hover:text-accent", open && "rotate-90")} />
         <span className="ml-1 min-w-0 break-words">
           {key}<span className="text-faint">{l}</span>
-          {!open && <><span className="mx-1.5 rounded bg-raised px-1.5 font-sans text-[11px] text-muted">{size.toLocaleString("en-US")} {isArr ? (size === 1 ? "item" : "items") : (size === 1 ? "key" : "keys")}</span><span className="text-faint">{r}{comma ? "," : ""}</span></>}
+          {!open && <><span className="mx-1.5 rounded bg-raised px-1.5 font-sans text-[11px] text-muted max-sm:text-xs">{size.toLocaleString("en-US")} {isArr ? (size === 1 ? "item" : "items") : (size === 1 ? "key" : "keys")}</span><span className="text-faint">{r}{comma ? "," : ""}</span></>}
         </span>
       </button>
       {open && (

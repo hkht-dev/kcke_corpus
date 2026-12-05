@@ -99,6 +99,26 @@ export function loadPagefind(which: Instance = "fast"): Promise<PagefindApi> {
   return instances[which]!;
 }
 
+/* ------------------------------------------------------------------ searches, kept for a moment */
+const SEARCHES_KEPT = 12;
+const searches = new Map<string, Promise<PagefindResponse>>();
+/**
+ * `search` on one instance, the last few kept: the search page gets at once what the palette has just searched (its
+ * "all results" row opens the page on the same words), or what its own route started while the page's code was loading
+ * (features/search/routes.tsx). Pagefind would search again for every call.
+ */
+export function pagefindSearch(which: Instance, text: string | null, opts?: PagefindSearchOptions): Promise<PagefindResponse> {
+  const o = opts && Object.keys(opts).length ? opts : undefined;
+  const key = JSON.stringify([which, text, o ?? null]);
+  const had = searches.get(key);
+  if (had) { searches.delete(key); searches.set(key, had); return had; }      // most recently used last
+  const p = loadPagefind(which).then((pf) => pf.search(text, o));
+  searches.set(key, p);
+  p.catch(() => { if (searches.get(key) === p) searches.delete(key); });
+  while (searches.size > SEARCHES_KEPT) searches.delete(searches.keys().next().value as string);
+  return p;
+}
+
 /** The stanza a song hit should open at: the stanza anchor whose text holds the most matches. */
 function bestStanza(d: PagefindDoc): string | null {
   const anchors = (d.anchors ?? []).filter((a) => /^st\d+$/.test(a.id)).sort((a, b) => a.location - b.location);
@@ -192,6 +212,18 @@ export function keptKindIndex(): Promise<KindIndex | null> {
   kept ??= bundleStamp().then((st) => (st ? readKindCache(st) : null)).then((index) => { if (index) kindIndexNow ??= index; return kindIndexNow; });
   return kept;
 }
+const kindLists = new Map<Kind, Promise<string[]>>();
+/** Every record of one listed kind (a filter-only search in the "kinds" instance), once per visit. */
+function listKind(kind: Kind): Promise<string[]> {
+  let p = kindLists.get(kind);
+  if (!p) {
+    const q = loadPagefind("kinds").then((pf) => pf.search(null, { filters: { kind } })).then((res) => res.results.map((h) => h.id));
+    kindLists.set(kind, q);
+    q.catch(() => { if (kindLists.get(kind) === q) kindLists.delete(kind); });
+    p = q;
+  }
+  return p;
+}
 /**
  * Which kind every record is, worked out once from four filter-only searches (about a second, in a worker of its own)
  * and then kept between visits. Pagefind ranks a short song far above a verse or a talk that says the same word, and
@@ -205,12 +237,8 @@ export function loadKindIndex(): Promise<KindIndex> {
     const p = (async () => {
       const had = await keptKindIndex();
       if (had) return had;
-      const pf = await loadPagefind("kinds");
       const index: KindIndex = new Map();
-      for (const kind of LISTED) {
-        const res = await pf.search(null, { filters: { kind } });
-        for (const h of res.results) index.set(h.id, kind);
-      }
+      for (const kind of LISTED) for (const id of await listKind(kind)) index.set(id, kind);
       if (!index.size) throw new Error("the search index has no kind filter");
       kindIndexNow = index;
       const st = await bundleStamp();
@@ -229,6 +257,56 @@ export const KIND_GRACE_MS = 300;
 /** The kind index for a list that is ready to be shown: the kept or finished one, or null — never a wait of more than the grace. */
 export const kindIndexSoon = (): Promise<KindIndex | null> =>
   within((kindIndex ?? keptKindIndex()).catch(() => null), KIND_GRACE_MS);
+/** The kind index if it is in memory now (kept from an earlier visit and read, or worked out on this one). */
+export const kindIndexInMemory = (): KindIndex | null => kindIndexNow;
+
+/** The kind a record is filed under in the kind index: its "kind" filter when that is a listed kind, else a talk. */
+const filedKind = (d: PagefindDoc): Kind => {
+  const k = (d.filters?.kind?.[0] ?? d.meta.kind) as Kind;
+  return LISTED.includes(k) ? k : UNLISTED;
+};
+/** The hits of one kind found so far: every one of them (`complete`) or only the first; `docs`: the records of those read. */
+export interface KindList { hits: PagefindHit[]; docs?: PagefindDoc[]; complete: boolean }
+const SCAN = [24, 48, 72];                  // records read per round, at most 144 in all
+/** Kinds that fill most result lists (talks, then verses): their first hits are found quickest by reading the top records. */
+const SCANNED: Kind[] = ["Talk", "Verse"];
+/** The first `n` hits of `kind` by reading the hits' own records in turn (each names its kind); null when they are rare. */
+async function scanForKind(hits: PagefindHit[], kind: Kind, n: number, stop: () => boolean): Promise<KindList | null> {
+  const found: { hit: PagefindHit; doc: PagefindDoc }[] = [];
+  let at = 0;
+  for (const size of SCAN) {
+    if (at >= hits.length || found.length >= n || stop()) break;
+    const batch = hits.slice(at, at + size);
+    const docs = await Promise.all(batch.map((h) => h.data()));
+    docs.forEach((d, i) => { if (filedKind(d) === kind) found.push({ hit: batch[i], doc: d }); });
+    at += batch.length;
+  }
+  const complete = at >= hits.length;
+  return !stop() && (found.length >= n || complete) ? { hits: found.map((f) => f.hit), docs: found.map((f) => f.doc), complete } : null;
+}
+/** The first of the promises to give a value (not null); null when none does. */
+function firstValue<T>(ps: Promise<T | null>[]): Promise<T | null> {
+  return new Promise((resolve) => {
+    let left = ps.length;
+    if (!left) resolve(null);
+    const none = () => { if (--left === 0) resolve(null); };
+    for (const p of ps) p.then((v) => (v ? resolve(v) : none()), none);
+  });
+}
+/**
+ * The hits of one kind for a list that should not wait for the whole kind index (a first visit that opens on a link
+ * with ?kind=): that kind's own list (books, songs and letters are small and known within a few hundred milliseconds;
+ * verses take longer), or — for talks and verses, which fill most result lists — the first `n` of the hits whose
+ * records say they are of that kind. Whichever comes first (the other way then stops); null when neither does.
+ */
+export function firstOfKind(hits: PagefindHit[], kind: Kind, n: number): Promise<KindList | null> {
+  if (kindIndexNow) { const index = kindIndexNow; return Promise.resolve({ hits: hits.filter((h) => (index.get(h.id) ?? UNLISTED) === kind), complete: true }); }
+  let done = false;
+  const ways: Promise<KindList | null>[] = [];
+  if (SCANNED.includes(kind)) ways.push(scanForKind(hits, kind, n, () => done).catch(() => null));
+  if (kind !== UNLISTED) ways.push(listKind(kind).then((ids) => { const set = new Set(ids); return { hits: hits.filter((h) => set.has(h.id)), complete: true }; }).catch(() => null));
+  return firstValue(ways).finally(() => { done = true; });
+}
 /** Split a result list by kind, keeping Pagefind's order inside each kind. */
 export function splitByKind(hits: PagefindHit[], index: KindIndex): Record<Kind, PagefindHit[]> {
   const out: Record<Kind, PagefindHit[]> = { Verse: [], Talk: [], Letter: [], Book: [], Song: [] };

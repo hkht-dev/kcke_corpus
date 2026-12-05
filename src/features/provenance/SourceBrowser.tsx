@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Check, ChevronRight, Copy, Download, ExternalLink, FileJson, Folder, ShieldCheck } from "lucide-react";
 import { corpusUrl, getJSON, indexUrl } from "@/lib/data";
@@ -86,11 +86,11 @@ function CopyButton({ text, children, className, label }: { text: string; childr
   return (
     <button type="button" aria-label={label} className={className}
       onClick={async () => { try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1600); } catch { /* clipboard blocked */ } }}>
-      {done ? <Check className="size-4 text-lectures" /> : <Copy className="size-4" />}{done ? "Copied" : children}
+      {done ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}{done ? "Copied" : children}
     </button>
   );
 }
-const btn = "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2 text-sm text-muted transition-colors hover:border-accent/60 hover:text-ink";
+const btn = "btn max-sm:h-11";   // R6 shared button; R12 44 px on phones
 
 /* ------------------------------------------------------------------ directory */
 
@@ -160,10 +160,10 @@ function DirView({ dir }: { dir: string }) {
                     const p = join(x.name); const page = renderedRoute(p);
                     return (
                       <div className="flex h-full items-center gap-3 border-b border-line/60 px-4 hover:bg-raised/60">
-                        <FileJson className="size-4 shrink-0 text-books" />
+                        <FileJson className="size-4 shrink-0 text-faint" />
                         <Link to={to.source(p)} className="min-w-0 flex-1 truncate font-mono text-sm text-ink hover:text-accent">{x.name}</Link>
                         <span className="hidden shrink-0 text-xs tabular-nums text-faint sm:inline">{fmtBytes(x.size)}</span>
-                        {page && <Link to={page} className="shrink-0 rounded-full border border-line px-2.5 py-0.5 text-xs text-muted hover:border-accent/60 hover:text-accent">Read</Link>}
+                        {page && <Link to={page} className="btn btn-sm shrink-0">Read</Link>}
                       </div>
                     );
                   }} />
@@ -216,14 +216,14 @@ function Verify({ path, sha }: { path: string; sha: string }) {
   const [on, setOn] = useState(false);
   const sums = useQuery({ queryKey: ["sha256sums"], queryFn: loadSums, enabled: on, staleTime: Infinity, gcTime: 10 * 60_000, retry: false });
   useEffect(() => { setOn(false); }, [path]);
-  if (!on) return <button type="button" onClick={() => setOn(true)} className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-muted hover:border-accent/60 hover:text-accent"><ShieldCheck className="size-3.5 shrink-0" />Check against the published checksum list</button>;
+  if (!on) return <button type="button" onClick={() => setOn(true)} className="btn btn-sm mt-2 max-w-full whitespace-normal text-left max-sm:h-auto max-sm:min-h-11"><ShieldCheck className="size-3.5 shrink-0" />Check against the published checksum list</button>;
   if (sums.isLoading) return <p className="mt-2 text-xs text-muted" role="status">Fetching the published checksum list…</p>;
   if (sums.isError || !sums.data) return <p className="mt-2 text-xs text-muted" role="status">The published checksum list could not be loaded.</p>;
   const expected = sums.data.get(path);
   if (!expected) return <p className="mt-2 text-xs text-muted" role="status">This path is not listed in SHA256SUMS.txt.</p>;
   return expected === sha
-    ? <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-lectures/12 px-3 py-1 text-xs font-medium text-lectures" role="status"><Check className="size-3.5" />Matches the checksum published in SHA256SUMS.txt</p>
-    : <p className="mt-2 text-xs text-letters" role="status">Differs from the published checksum — expected <code className="break-all font-mono">{expected}</code>. The mirror may have been synced after the list was built.</p>;
+    ? <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-success/12 px-3 py-1 text-xs font-medium text-success" role="status"><Check className="size-3.5" />Matches the checksum published in SHA256SUMS.txt</p>
+    : <p className="mt-2 text-xs text-danger" role="status">Differs from the published checksum — expected <code className="break-all font-mono">{expected}</code>. The mirror may have been synced after the list was built.</p>;
 }
 
 function FileView({ path }: { path: string }) {
@@ -260,10 +260,10 @@ function FileView({ path }: { path: string }) {
               <div><dt className="label">Size</dt><dd className="mt-1 font-display text-xl tabular-nums">{fmtBytes(d.bytes)}<span className="ml-2 font-sans text-xs text-faint">{nf(d.bytes)} bytes</span></dd></div>
               <div><dt className="label">{Array.isArray(d.json) ? "Items" : "Top-level keys"}</dt><dd className="mt-1 font-display text-xl tabular-nums">{topKeys != null ? nf(topKeys) : "—"}</dd></div>
               <div className="min-w-0">
-                <dt className="label flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-lectures" />SHA-256 · computed in your browser</dt>
+                <dt className="label flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-success" />SHA-256 · computed in your browser</dt>
                 <dd className="mt-1 flex flex-wrap items-center gap-2">
                   {d.sha
-                    ? <><code className="break-all font-mono text-xs text-ink sm:text-sm">{d.sha}</code><CopyButton text={d.sha} label="Copy SHA-256" className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 text-xs text-muted hover:text-accent">Copy</CopyButton></>
+                    ? <><code className="break-all font-mono text-xs text-ink sm:text-sm">{d.sha}</code><CopyButton text={d.sha} label="Copy SHA-256" className="btn btn-sm max-sm:h-11">Copy</CopyButton></>
                     : <span className="text-sm text-muted">Unavailable — the Web Crypto API needs a secure (https) context.</span>}
                 </dd>
                 <dd className="mt-1.5 text-xs text-muted">Verify the download yourself: <code className="rounded bg-raised px-1.5 py-0.5 font-mono">sha256sum {name}</code></dd>
@@ -277,7 +277,7 @@ function FileView({ path }: { path: string }) {
             <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
               <div role="tablist" aria-label="View" className="flex rounded-full border border-line bg-surface p-1 text-sm">
                 {(["tree", "raw"] as const).map((v) => (
-                  <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)} className={cn("rounded-full px-4 py-1.5", view === v ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink")}>{v === "tree" ? "Tree" : "Raw text"}</button>
+                  <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)} className="tab px-4 py-1.5 max-sm:min-h-11">{v === "tree" ? "Tree" : "Raw text"}</button>
                 ))}
               </div>
               {view === "tree" && !d.parseError && (
@@ -293,7 +293,7 @@ function FileView({ path }: { path: string }) {
                 ? <JsonTree key={`${path}:${gen}`} value={d.json} depth={depth} />
                 : (
                   <>
-                    {d.parseError && <p className="mb-3 text-sm text-letters">This file is not valid JSON ({d.parseError}); showing the raw text.</p>}
+                    {d.parseError && <p className="mb-3 text-sm text-danger">This file is not valid JSON ({d.parseError}); showing the raw text.</p>}
                     <pre className="scrollbar-thin max-h-[75vh] overflow-auto whitespace-pre-wrap break-words font-mono text-[13px] leading-6 text-ink">{rawAll ? d.text : d.text.slice(0, RAW_CLIP)}</pre>
                     {!rawAll && d.text.length > RAW_CLIP && <button type="button" className={cn(btn, "mt-3")} onClick={() => setRawAll(true)}>Show the remaining {nf(d.text.length - RAW_CLIP)} characters</button>}
                   </>
@@ -307,7 +307,15 @@ function FileView({ path }: { path: string }) {
 
 /* ------------------------------------------------------------------ route */
 
+/** The mirror path after /source/. Read from the address itself: the site's routes are matched below the gate's catch-all
+ *  route, where the router's "*" parameter is the whole address ("source/verses/…"), not the part after /source/. */
+const pathOf = (pathname: string) => {
+  const rest = pathname.replace(/^\/source(?:\/|$)/, "");
+  let path = rest; try { path = decodeURIComponent(rest); } catch { /* keep it as typed */ }
+  return path.replace(/^\/+|\/+$/g, "");
+};
+
 export default function SourceBrowser() {
-  const path = (useParams()["*"] ?? "").replace(/^\/+|\/+$/g, "");
+  const path = pathOf(useLocation().pathname);
   return /\.json$/i.test(path) ? <FileView path={path} /> : <DirView dir={path} />;
 }

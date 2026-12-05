@@ -231,7 +231,7 @@ function FiguresTable({ series }: { series: YearSeries }) {
   const th = "label px-2.5 py-2";
   return (
     <details className="card p-5 text-sm sm:p-6">
-      <summary className="cursor-pointer font-medium text-accent hover:underline">Show the yearly figures as a table</summary>
+      <summary className="cursor-pointer font-medium text-accent hover:underline max-sm:flex max-sm:min-h-11 max-sm:items-center">Show the yearly figures as a table</summary>
       <div className="scrollbar-thin mt-3 max-h-[32rem] overflow-auto rounded-lg border border-line">
         <table className="w-full min-w-[820px] text-right tabular-nums">
           <caption className="sr-only">Talks by kind, letters and words for each year</caption>

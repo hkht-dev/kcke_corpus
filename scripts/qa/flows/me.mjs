@@ -1,0 +1,165 @@
+/* Section 8 of the feature tracker — the reader's own record: reading time (active time only), My Atlas, bookmarks and
+ * notes, continue reading, highlights. Reading time is tested with Playwright's clock: minutes pass in milliseconds. */
+import { storage, until, sleep } from "./lib.mjs";
+
+const TRACKER = "src/features/me/Tracker.tsx";
+const today = () => new Date().toISOString().slice(0, 10);      // the browser runs in UTC (timezoneId), like the tracker's day key
+const seconds = async (page) => { const s = await storage(page, "vani-time"); const d = s?.state?.days ?? {}; return Object.values(d).reduce((a, x) => a + (x.total ?? 0), 0); };
+const near = (x, want, slack = 6) => Math.abs(x - want) <= slack;
+
+/** Open a letter with the clock under the test's control; returns the letter. */
+async function openWithClock(t) {
+  const { page } = t; const letter = t.need("letter");
+  await page.clock.install();
+  await t.go(`/letters/${letter.id}`, { wait: "main h1" });
+  await page.clock.runFor(1600);      // the tracker notes the page as "last read" after 1.5 s
+  return letter;
+}
+const activity = async (page) => { await page.mouse.move(300, 420); await page.mouse.move(320, 440); };
+
+export default [
+  {
+    id: "8.1-time", rows: ["8.1"], title: "Reading time counts only while the reader is active and the tab is visible",
+    async run(t) {
+      const { page } = t; const letter = await openWithClock(t);
+      const s0 = await seconds(page);
+      t.step("move the mouse, let 30 s pass");
+      await activity(page);
+      await page.clock.runFor(30_000);
+      const s1 = await seconds(page);
+      t.expect(near(s1 - s0, 30), "about 30 s counted for 30 s of reading", `${s1 - s0} s`, TRACKER);
+      t.step("no activity for 3 minutes");
+      await page.clock.runFor(180_000);
+      const s2 = await seconds(page);
+      t.expect(near(s2 - s0, 60), "the count to stop 60 s after the last activity (about 60 s in all)", `${s2 - s0} s`, TRACKER);
+      t.step("hide the tab, move the mouse, let 30 s pass");
+      await page.evaluate(() => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" }); document.dispatchEvent(new Event("visibilitychange")); });
+      await activity(page);
+      await page.clock.runFor(30_000);
+      const s3 = await seconds(page);
+      t.expect(s3 === s2, "nothing counted while the tab is hidden", `${s3 - s2} s more`, TRACKER);
+      t.step("show the tab again, let 20 s pass");
+      await page.evaluate(() => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" }); document.dispatchEvent(new Event("visibilitychange")); });
+      await page.clock.runFor(20_000);
+      const s4 = await seconds(page);
+      t.expect(near(s4 - s3, 20), "about 20 s counted once the tab is visible again", `${s4 - s3} s`, TRACKER);
+      const st = await storage(page, "vani-time");
+      const item = st?.state?.items?.[`/letters/${letter.id}`];
+      t.expect(!!item && near(item.seconds, s4 - s0, 6), `the time filed under this letter (${s4 - s0} s)`, JSON.stringify(item), TRACKER);
+      t.expect((st?.state?.days?.[today()]?.bySection?.letters ?? 0) >= s4 - s0 - 1, "the time filed under the Letters section of today", JSON.stringify(st?.state?.days?.[today()]), TRACKER);
+    },
+  },
+  {
+    id: "8.2-dashboard", rows: ["8.2", "8.4"], title: "My Atlas shows today's minutes, the item just read and the daily goal",
+    async run(t) {
+      const { page } = t; const letter = await openWithClock(t);
+      t.step("read actively for 2½ minutes");
+      for (let i = 0; i < 3; i++) { await activity(page); await page.clock.runFor(50_000); }
+      const total = await seconds(page);
+      t.expect(total >= 140 && total <= 160, "about 150 s counted", `${total} s`, TRACKER);
+      const mins = Math.floor(total / 60);
+      const me = page.getByRole("link", { name: /^Today's reading: \d+ of \d+ minutes\. Open My Atlas$/ }).first();
+      const label = await me.getAttribute("aria-label");
+      t.expect(label.startsWith(`Today's reading: ${mins} of`), `the header to say ${mins} minutes today`, label, TRACKER);
+      t.step("open My Atlas from the header");
+      await me.click();
+      await page.waitForURL("**/me");
+      await page.locator("main h1").first().waitFor();
+      const ring = page.locator("main").getByText("min today").locator("..");
+      await ring.waitFor();
+      const n = Number((await ring.innerText()).match(/\d+/)?.[0]);
+      t.expect(n === mins, `${mins} “min today”`, n, "src/features/me/MePage.tsx");
+      await page.getByRole("heading", { name: "Recently read" }).waitFor();
+      await until(async () => (await page.locator(`main a[href="/letters/${letter.id}"]`).count()) > 0, "the letter under “Recently read”");
+      t.step("raise the daily goal by 5 minutes; reload");
+      const goal0 = Number((label.match(/of (\d+) minutes/) ?? [])[1]);
+      await page.getByRole("group", { name: "Daily goal" }).getByRole("button", { name: /^Raise/ }).click();
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.locator("main h1").first().waitFor();
+      const label2 = await page.getByRole("link", { name: /^Today's reading:/ }).first().getAttribute("aria-label");
+      t.expect(label2.includes(`of ${goal0 + 5} minutes`), `a goal of ${goal0 + 5} minutes kept after a reload`, label2, "src/features/me/store.ts");
+    },
+  },
+  {
+    id: "8.4-bookmark", rows: ["8.4"], title: "Bookmark with a note: kept after a reload, listed on My Atlas, removed there; continue reading on the home page",
+    async run(t) {
+      const { page } = t; const letter = t.need("letter");
+      await t.go(`/letters/${letter.id}`, { wait: "main h1" });
+      const title = await until(async () => { const b = page.locator('main button[aria-label^="Bookmark: "]').first(); return (await b.count()) ? (await b.getAttribute("aria-label")).slice("Bookmark: ".length) : null; }, "a Save (bookmark) button");
+      t.step("Save");
+      await page.getByRole("button", { name: `Bookmark: ${title}` }).click();
+      const saved = page.getByRole("button", { name: `Remove bookmark: ${title}` });
+      await saved.waitFor();
+      t.expect((await saved.getAttribute("aria-pressed")) === "true", "the button pressed", await saved.getAttribute("aria-pressed"), "src/components/BookmarkButton.tsx");
+      t.step("Add a note");
+      await page.getByRole("button", { name: "Add a note" }).click();
+      const note = page.getByRole("dialog", { name: `Note on ${title}` });
+      await note.locator("textarea").fill("flows: a private note");
+      await note.getByRole("button", { name: "Done" }).click();
+      t.step("reload");
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await saved.waitFor();
+      t.expect(await page.getByRole("button", { name: "Edit your note" }).count() > 0, "the note kept after a reload (“Edit your note”)", "no note", "src/features/me/store.ts");
+      await sleep(1700);      // long enough for “Continue reading” to note the letter
+      t.step("open My Atlas");
+      await t.go("/me", { wait: "main h1" });
+      const remove = page.getByRole("button", { name: `Remove bookmark: ${title}` });
+      await remove.first().waitFor({ timeout: 8000 });
+      t.expect((await page.locator("main").innerText()).includes("flows: a private note"), "the note shown with the bookmark", "not shown", "src/features/me/MePage.tsx");
+      t.step("remove the bookmark there");
+      await remove.first().click();
+      await until(async () => (await remove.count()) === 0, "the bookmark gone from My Atlas");
+      const left = await storage(page, "vani-saved");
+      t.expect(!(left?.state?.items ?? []).some((i) => i.id === letter.id), "the bookmark gone from the device", JSON.stringify(left?.state?.items).slice(0, 160), "src/features/me/store.ts");
+      t.step("home page: Continue reading");
+      await t.go("/", { wait: "main h1" });
+      const cont = page.locator(`main a[href="/letters/${letter.id}"]`).filter({ hasText: "Continue reading" });
+      await until(async () => (await cont.count()) > 0, "“Continue reading” leading back to the letter", { timeout: 8000 });
+      t.step("follow it");
+      await cont.first().click();
+      await page.waitForURL(`**/letters/${letter.id}`);
+      t.step("the letter is no longer saved");
+      await page.getByRole("button", { name: `Bookmark: ${title}` }).waitFor();
+    },
+  },
+  {
+    id: "8.5-highlight", rows: ["8.5"], title: "Highlight a passage: painted, kept after a reload, found and deleted on My highlights", desktop: true,
+    async run(t) {
+      const { page } = t; const letter = t.need("letter");
+      await t.go(`/letters/${letter.id}`, { wait: "main h1" });
+      const para = page.locator("main p").filter({ hasText: /\w{4,}(\s+\w+){12,}/ }).first();
+      await para.waitFor({ timeout: 10_000 });
+      t.step("select a paragraph (triple click)");
+      await para.click({ clickCount: 3 });
+      const bar = page.getByRole("toolbar", { name: "Selected text" });
+      await until(() => bar.evaluate((el) => getComputedStyle(el).visibility === "visible"), "the selection toolbar", { timeout: 5000 });
+      const chosen = (await page.evaluate(() => String(window.getSelection()))).trim();
+      t.step("Highlight in saffron");
+      await bar.getByRole("button", { name: "Highlight in saffron" }).click();
+      const stored = await until(async () => { const h = await storage(page, "vani-highlights"); const list = h?.state?.items ?? h?.state?.highlights ?? []; return Array.isArray(list) && list.length ? list : null; }, "the highlight saved (vani-highlights)");
+      const painted = () => page.evaluate(() => { let n = 0; if (globalThis.CSS?.highlights) for (const [k, v] of CSS.highlights) if (/^vani-hl-\d$/.test(k)) n += v.size; return n; });
+      await until(async () => (await painted()) > 0, "the passage painted (CSS highlight)");
+      t.step("reload");
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.locator("main h1").first().waitFor();
+      await until(async () => (await painted()) > 0, "the highlight painted again after a reload", { timeout: 8000 });
+      t.step("open My highlights; search for a word of the passage");
+      await t.go("/me/highlights", { wait: "main h1" });
+      const words = chosen.split(/\s+/).filter((w) => /^[A-Za-z]{6,}$/.test(w));
+      const word = words[0] ?? chosen.split(/\s+/)[0];
+      const box = page.getByPlaceholder("Search quotes, notes and sources…");
+      await box.fill(word);
+      const del = page.getByRole("button", { name: "Delete this highlight" });
+      await until(async () => (await del.count()) === 1, `the highlight found by “${word}”`);
+      await box.fill("zzqxj no such words");
+      await until(async () => (await del.count()) === 0, "nothing found for words that are not in it");
+      await box.fill("");
+      await until(async () => (await del.count()) === 1, "the highlight listed again");
+      t.step("Delete this highlight");
+      await del.click();
+      await until(async () => (await del.count()) === 0, "the highlight gone from the list");
+      await until(async () => { const h = await storage(page, "vani-highlights"); const list = h?.state?.items ?? h?.state?.highlights ?? []; return !list.some((x) => !x.deleted && !x.del); }, "the highlight gone from the device", { timeout: 6000 })
+        .catch(() => t.warn(`after Delete, vani-highlights still holds ${stored.length} item(s) (an undo window or a tombstone?)`));
+    },
+  },
+];

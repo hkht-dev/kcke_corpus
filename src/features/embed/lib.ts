@@ -1,17 +1,13 @@
 /** Shared helpers of the embed feature: option parsing, URL + snippet builders, reference parsing. No React in here. */
 import { fold, to, verseLabel } from "@/lib/refs";
 import type { LectureCol, VerseStub } from "@/lib/types";
+import { DEFAULT_LAYERS, type EmbedOpts } from "./opts";
+
+export { DEFAULT_LAYERS, DEFAULT_OPTS, LAYER_KEYS, THEMES, parseOpts, type EmbedOpts, type EmbedTheme, type VerseLayer } from "./opts";
 
 export type EmbedKind = "verse" | "letter" | "talk" | "today" | "daily-verse";
-export type EmbedTheme = "light" | "sepia" | "dark";
-export type VerseLayer = "deva" | "iast" | "tr" | "purport";
 export interface EmbedTarget { kind: EmbedKind; id?: string; seg?: number | null }
-export interface EmbedOpts { theme: EmbedTheme; layers: VerseLayer[]; accent: string | null; compact: boolean }
 
-export const THEMES: EmbedTheme[] = ["light", "sepia", "dark"];
-export const LAYER_KEYS: VerseLayer[] = ["deva", "iast", "tr", "purport"];
-export const DEFAULT_LAYERS: VerseLayer[] = ["deva", "iast", "tr"];
-export const DEFAULT_OPTS: EmbedOpts = { theme: "light", layers: DEFAULT_LAYERS, accent: null, compact: false };
 /** postMessage protocol: the embed tells its host how tall it is … */
 export const HEIGHT_MSG = "vani-embed-height";
 /** … and a same-origin host (the in-site live preview) may push new options without reloading the frame. */
@@ -22,27 +18,6 @@ export const isVerseKind = (k: EmbedKind) => k === "verse" || k === "daily-verse
 export const targetKey = (t: EmbedTarget) => `${t.kind}:${t.id ?? ""}:${t.seg ?? ""}`;
 
 /* ---------- options <-> query string ---------- */
-const LAYER_ALIAS: Record<string, VerseLayer> = {
-  deva: "deva", devanagari: "deva", sanskrit: "deva", script: "deva", iast: "iast", translit: "iast", transliteration: "iast",
-  tr: "tr", translation: "tr", purport: "purport",
-};
-export function parseOpts(sp: URLSearchParams): EmbedOpts {
-  const th = (sp.get("theme") ?? "").toLowerCase();
-  const theme: EmbedTheme = th === "auto"
-    ? (typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-    : (THEMES as string[]).includes(th) ? (th as EmbedTheme) : DEFAULT_OPTS.theme;
-  let layers = DEFAULT_LAYERS;
-  const lp = sp.get("layers");
-  if (lp != null) {
-    const want = new Set(lp.split(/[,\s|]+/).map((s) => LAYER_ALIAS[s.trim().toLowerCase()]).filter(Boolean));
-    const got = LAYER_KEYS.filter((k) => want.has(k));
-    if (got.length) layers = got;
-  }
-  const a = (sp.get("accent") ?? "").trim().replace(/^#/, "");
-  const accent = /^(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(a) ? a.toLowerCase() : null;
-  const c = (sp.get("compact") ?? "").toLowerCase();
-  return { theme, layers, accent, compact: c === "1" || c === "true" || c === "yes" };
-}
 /** `full` always spells out the layers (used for the live-preview message, where "absent" must not mean "default"). */
 export function optsQuery(o: EmbedOpts, kind: EmbedKind, extra: Record<string, string | number | null | undefined> = {}, full = false): string {
   const q: string[] = [`theme=${o.theme}`];

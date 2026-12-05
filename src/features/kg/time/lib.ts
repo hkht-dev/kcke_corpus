@@ -1,42 +1,120 @@
-/* Figures of "Themes over time", all computed from kg/timeline.json (nothing is hard-coded).
-   The measure is the SHARE: of the talk segments (or letters) of a year, the part that mentions a concept. A year with
-   fewer than MIN_PARTS segments or letters gets no share — it is shown as a gap, never as a figure. */
+/* Figures of "Themes over time", all computed from kg/timeline.json (nothing is hard-coded but the two opening sets).
+   The measure is the SHARE of a year's text: of the talk segments (or the letters) of that year, the part that mentions a
+   concept or carries a subject-area tag. Raw counts would mostly show that more was recorded in 1972–1977.
+   A year with fewer than MIN_PARTS segments or letters gets no share: it is drawn greyed and labelled, never as a figure. */
 import type { KgTimeline } from "@/lib/kg";
 import { fold } from "@/lib/refs";
 
 export type Kind = "l" | "t";
-export const KINDS: { k: Kind; label: string; one: string; many: string; color: string }[] = [
+export interface KindInfo { k: Kind; label: string; one: string; many: string; color: string }
+export const KINDS: KindInfo[] = [
   { k: "l", label: "Talks", one: "talk segment", many: "talk segments", color: "var(--c-lectures)" },
   { k: "t", label: "Letters", one: "letter", many: "letters", color: "var(--c-letters)" },
 ];
-export const KIND = Object.fromEntries(KINDS.map((k) => [k.k, k])) as Record<Kind, (typeof KINDS)[number]>;
-export const MIN_PARTS = 20;
-/** The talks begin in 1966; the letters go back further, but no earlier year has MIN_PARTS of them. */
+export const KIND = Object.fromEntries(KINDS.map((k) => [k.k, k])) as Record<Kind, KindInfo>;
+/** The least number of segments or letters a year needs for a share (below it one mention moves the share by a point or more). */
+export const MIN_PARTS = 100;
+/** The recorded talks begin in 1966; the axis starts there for both sources (no earlier year holds MIN_PARTS letters). */
 export const TALKS_BEGIN = 1966;
 export const MAX_LINES = 5;
+/** A subject area gets a chart of its own when this source has at least this many dated parts tagged with it (about 25 a year). */
+export const MIN_AREA_PARTS = 300;
+/** A concept enters the "rose / fell" lists with at least this many mentions in the two periods together. */
+export const MIN_MENTIONS = 30;
+/** A change smaller than this share of the earlier level counts as "held steady". */
+export const STEADY = 0.1;
 
 export type Concept = KgTimeline["concepts"][number];
-export type Theme = KgTimeline["domains"][number];
+export type Area = KgTimeline["domains"][number];
+type Series = { l: number[]; t: number[] };
 
-/** Index of a year in the file's `years` (every series is aligned to it); -1 if the file does not hold it. */
-export const yearAt = (tl: KgTimeline, year: number) => tl.years.indexOf(year);
-/** The first index to draw: 1966 by default, the first year of the file with `whole`. */
-export const firstIndex = (tl: KgTimeline, whole: boolean) => (whole ? 0 : Math.max(0, yearAt(tl, TALKS_BEGIN)));
+/* ------------------------------------------------------------------ the axis and the periods */
+export interface Axis {
+  /** indexes into the file's years (every series is aligned to them), from TALKS_BEGIN to the last year */ idx: number[];
+  years: number[];
+  /** the first three and the last three years of the axis, compared in the lists */ early: number[]; late: number[];
+}
+const axisCache = new WeakMap<KgTimeline, Axis>();
+export function axisOf(tl: KgTimeline): Axis {
+  let a = axisCache.get(tl);
+  if (a) return a;
+  const first = Math.max(0, tl.years.indexOf(TALKS_BEGIN));
+  const idx = tl.years.map((_, i) => i).filter((i) => i >= first);
+  a = { idx, years: idx.map((i) => tl.years[i]), early: idx.slice(0, 3), late: idx.slice(-3) };
+  axisCache.set(tl, a);
+  return a;
+}
+/** "1966–1968" for a run of year indexes. */
+export const spanLabel = (tl: KgTimeline, idx: number[]) => (idx.length ? (idx.length === 1 ? String(tl.years[idx[0]]) : `${tl.years[idx[0]]}–${tl.years[idx[idx.length - 1]]}`) : "");
+export const shortYear = (y: number) => `’${String(y).slice(2)}`;
 
 /** Share of a year's segments or letters, or null when that year has too few of them for a share to mean anything. */
 export const shareAt = (series: number[], parts: number[], i: number): number | null => (parts[i] >= MIN_PARTS ? series[i] / parts[i] : null);
+export const thin = (tl: KgTimeline, kind: Kind, i: number) => tl.parts[kind][i] < MIN_PARTS;
 
-/** Share over several years taken together (mentions summed over segments summed), or null without enough parts. */
-export function pooled(series: number[], parts: number[], idx: number[]): { n: number; of: number; share: number | null } {
+export interface Pool { n: number; of: number; share: number | null }
+/** Share over several years taken together (mentions summed over parts summed), or null without enough parts. */
+export function pooled(series: number[], parts: number[], idx: number[]): Pool {
   let n = 0, of = 0;
   for (const i of idx) { n += series[i] ?? 0; of += parts[i] ?? 0; }
   return { n, of, share: of >= MIN_PARTS ? n / of : null };
 }
 
+/* ------------------------------------------------------------------ one row of figures (an area or a concept) */
+export interface Row<T> {
+  item: T; early: Pool; late: Pool; delta: number;
+  /** yearly shares along the axis (null: too few parts that year) */ shares: (number | null)[];
+  /** the highest yearly share and its position on the axis */ peak: { at: number; share: number };
+}
+export type Trend = "rose" | "steady" | "fell";
+export const trendOf = (r: Pick<Row<unknown>, "early" | "late" | "delta">): Trend =>
+  Math.abs(r.delta) < STEADY * Math.max(r.early.share ?? 0, 1e-9) ? "steady" : r.delta > 0 ? "rose" : "fell";
+
+function rowOf<T extends Series>(tl: KgTimeline, kind: Kind, item: T): Row<T> | null {
+  const ax = axisOf(tl), parts = tl.parts[kind], s = item[kind];
+  const early = pooled(s, parts, ax.early), late = pooled(s, parts, ax.late);
+  if (early.share == null || late.share == null) return null;
+  const shares = ax.idx.map((i) => shareAt(s, parts, i));
+  let peak = { at: 0, share: -1 };
+  shares.forEach((v, at) => { if (v != null && v > peak.share) peak = { at, share: v }; });
+  return { item, early, late, delta: late.share - early.share, shares, peak: { at: peak.at, share: Math.max(0, peak.share) } };
+}
+
+/* ------------------------------------------------------------------ subject areas */
+export interface Areas { rose: Row<Area>[]; steady: Row<Area>[]; fell: Row<Area>[]; few: Area[] }
+const areaCache = new WeakMap<KgTimeline, Partial<Record<Kind, Areas>>>();
+/** The subject areas of one source in three groups: those whose share rose from the first three years to the last three,
+    those that held steady (a change under STEADY of the earlier level) and those that fell; each ranked by the size of
+    the change. Areas with fewer than MIN_AREA_PARTS tagged parts are listed apart (`few`), without a chart. */
+export function areasOf(tl: KgTimeline, kind: Kind): Areas {
+  const hit = areaCache.get(tl)?.[kind];
+  if (hit) return hit;
+  const out: Areas = { rose: [], steady: [], fell: [], few: [] };
+  for (const d of tl.domains) {
+    const n = d[kind].reduce((a, b) => a + b, 0);
+    const r = n >= MIN_AREA_PARTS ? rowOf(tl, kind, d) : null;
+    if (!r) { out.few.push(d); continue; }
+    out[trendOf(r)].push(r);
+  }
+  out.rose.sort((a, b) => b.delta - a.delta);
+  out.fell.sort((a, b) => a.delta - b.delta);
+  out.steady.sort((a, b) => (b.late.share ?? 0) - (a.late.share ?? 0));
+  out.few.sort((a, b) => b[kind].reduce((x, y) => x + y, 0) - a[kind].reduce((x, y) => x + y, 0));
+  areaCache.set(tl, { ...areaCache.get(tl), [kind]: out });
+  return out;
+}
+export const partsTagged = (a: Area, kind: Kind) => a[kind].reduce((x, y) => x + y, 0);
+
 /* ------------------------------------------------------------------ names recorded under several entries */
-const HONORIFICS = new Set(["the", "of", "a", "an", "and", "sri", "srila", "srimati", "lord", "supreme"]);
-/** A name without word order, case, diacritics and honorifics: "Śrī Caitanya Mahāprabhu" and "Caitanya Mahāprabhu" give the same key. */
-export const nameKey = (label: string) => [...new Set(fold(label).split(/[^a-z0-9]+/).filter((w) => w && !HONORIFICS.has(w)))].sort().join(" ");
+/** Words that do not tell one name from another: articles and the honorifics and titles the extraction adds or leaves out. */
+const HONORIFICS = new Set(["the", "of", "a", "an", "and", "sri", "srila", "srimati", "lord", "supreme", "mahaprabhu", "maharaja", "maharaj", "prabhu", "gosvami", "goswami", "thakura"]);
+/** A name without word order, case, diacritics and honorifics: "Śrī Caitanya Mahāprabhu" and "Lord Caitanya" give the same key.
+    A name made of honorifics only keeps its own folded form, so that it is never grouped with every other such name. */
+export function nameKey(label: string): string {
+  const words = fold(label).split(/[^a-z0-9]+/).filter(Boolean);
+  const kept = [...new Set(words.filter((w) => !HONORIFICS.has(w)))].sort();
+  return kept.length ? kept.join(" ") : words.join(" ");
+}
 const twinCache = new WeakMap<KgTimeline, Map<string, Concept[]>>();
 /** The entries of the list that carry the same name as `c` (itself included). The digest does not merge them. */
 export function sameName(tl: KgTimeline, c: Concept): Concept[] {
@@ -48,83 +126,81 @@ export function sameName(tl: KgTimeline, c: Concept): Concept[] {
   }
   return groups.get(nameKey(c.label)) ?? [c];
 }
+/** True when another entry with the same name is at least a quarter the size of `c`: its curve may then only show which
+    name the extraction chose in which years. */
+export const hasTwin = (tl: KgTimeline, c: Concept) => sameName(tl, c).some((o) => o !== c && o.n >= c.n * 0.25);
 
-/* ------------------------------------------------------------------ what changed */
-export const EARLY = [1968, 1969, 1970], LATE = [1975, 1976, 1977];
-export const MIN_MENTIONS = 30;
-export interface Change { c: Concept; early: number; late: number; delta: number; /** yearly shares from the first early year to the last late year */ spark: (number | null)[] }
-export interface Changes { rising: Change[]; falling: Change[]; steady: Change[]; considered: number; leftOutTwins: number; ok: boolean }
-
-/** Three ranked lists from the shares: the pooled share of 1968–1970 against that of 1975–1977.
+/* ------------------------------------------------------------------ concepts that rose and fell */
+export interface Movers { rose: Row<Concept>[]; fell: Row<Concept>[]; considered: number; twins: number; small: number }
+const moverCache = new WeakMap<KgTimeline, Partial<Record<Kind, Movers>>>();
+/** The concepts whose share moved most between the first three years and the last three, in percentage points.
     Left out: entries with fewer than MIN_MENTIONS mentions in the two periods together, and entries whose name is also
-    recorded under another entry at least a quarter their size (their curve may only show which name the extraction chose). */
-export function changesOf(tl: KgTimeline, kind: Kind, n = 6): Changes {
-  const e = EARLY.map((y) => yearAt(tl, y)), l = LATE.map((y) => yearAt(tl, y));
-  const parts = tl.parts[kind];
-  const empty: Changes = { rising: [], falling: [], steady: [], considered: 0, leftOutTwins: 0, ok: false };
-  if ([...e, ...l].some((i) => i < 0)) return empty;
-  const from = e[0], to = l[l.length - 1];
-  const rows: Change[] = [];
-  let twins = 0;
+    recorded under another entry of comparable size (hasTwin). */
+export function moversOf(tl: KgTimeline, kind: Kind, n = 8): Movers {
+  const hit = moverCache.get(tl)?.[kind];
+  if (hit) return { ...hit, rose: hit.rose.slice(0, n), fell: hit.fell.slice(0, n) };
+  const rows: Row<Concept>[] = [];
+  let twins = 0, small = 0;
   for (const c of tl.concepts) {
-    const a = pooled(c[kind], parts, e), b = pooled(c[kind], parts, l);
-    if (a.share == null || b.share == null || a.n + b.n < MIN_MENTIONS) continue;
-    if (sameName(tl, c).some((o) => o !== c && o.n >= c.n * 0.25)) { twins++; continue; }
-    const spark: (number | null)[] = [];
-    for (let i = from; i <= to; i++) spark.push(shareAt(c[kind], parts, i));
-    rows.push({ c, early: a.share, late: b.share, delta: b.share - a.share, spark });
+    const r = rowOf(tl, kind, c);
+    if (!r || r.early.n + r.late.n < MIN_MENTIONS) { small++; continue; }
+    if (hasTwin(tl, c)) { twins++; continue; }
+    rows.push(r);
   }
-  const byDelta = [...rows].sort((x, y) => y.delta - x.delta);
-  const moved = (r: Change) => (r.early > 0 ? Math.abs(r.delta) / r.early : Infinity);
-  return {
-    rising: byDelta.filter((r) => r.delta > 0).slice(0, n),
-    falling: byDelta.filter((r) => r.delta < 0).reverse().slice(0, n),
-    steady: rows.filter((r) => moved(r) < 0.1).sort((x, y) => y.early + y.late - (x.early + x.late)).slice(0, n),
-    considered: rows.length, leftOutTwins: twins, ok: true,
+  const all: Movers = {
+    rose: rows.filter((r) => r.delta > 0 && trendOf(r) === "rose").sort((a, b) => b.delta - a.delta),
+    fell: rows.filter((r) => r.delta < 0 && trendOf(r) === "fell").sort((a, b) => a.delta - b.delta),
+    considered: rows.length, twins, small,
   };
+  moverCache.set(tl, { ...moverCache.get(tl), [kind]: all });
+  return { ...all, rose: all.rose.slice(0, n), fell: all.fell.slice(0, n) };
 }
 
-/* ------------------------------------------------------------------ the comparison's opening set */
-/** Chosen after looking at the data, to show the two sources pulling apart: book distribution climbs in the letters and
-    then in the talks, saṅkīrtana recedes from the letters, Deity worship peaks in the letters of 1970, the gurukula
-    appears from 1972, and the transmigration of the soul fills the talks while the letters hardly mention it.
-    Each of the five is recorded under one entry only (no second entry carries the same name). */
-const OPENING = ["Concept_BookDistribution", "Concept_Sankirtana", "Concept_DeityWorship", "Concept_Gurukula", "Concept_Transmigration"];
-export function openingSet(tl: KgTimeline): string[] {
+/* ------------------------------------------------------------------ the comparison's opening sets */
+/** Chosen after looking at the data, one set per source, each with four curves of different shapes on one readable
+    scale (four, so that one slot is free for the reader's own choice).
+    Talks: the "Kṛṣṇa consciousness movement" climbs in 1968–1971 and stays; the transmigration of the soul swells to a
+    peak in 1973; book distribution surges at the very end; Brahman slowly recedes.
+    Letters: saṅkīrtana and Deity worship peak in 1970 and recede; book distribution climbs to 1973 and stays high; the
+    second initiation appears from 1972. */
+const OPENING: Record<Kind, string[]> = {
+  l: ["Concept_KrishnaConsciousnessMovement", "Concept_Transmigration", "Concept_BookDistribution", "Concept_Brahman"],
+  t: ["Concept_Sankirtana", "Concept_DeityWorship", "Concept_BookDistribution", "Concept_SecondInitiation"],
+};
+export function openingSet(tl: KgTimeline, kind: Kind): string[] {
   const have = new Set(tl.concepts.map((c) => c.id));
-  const set = OPENING.filter((id) => have.has(id));
+  const set = OPENING[kind].filter((id) => have.has(id));
   if (set.length >= 3) return set;
-  // a digest without those entries: the strongest movers of the letters and the talks instead
-  const t = changesOf(tl, "t", 2), l = changesOf(tl, "l", 2);
-  return [...new Set([...t.rising, ...t.falling, ...l.rising].map((r) => r.c.id))].slice(0, MAX_LINES);
+  // a digest without those entries: the strongest movers of this source instead
+  const m = moversOf(tl, kind, 3);
+  return [...new Set([...m.rose, ...m.fell].map((r) => r.item.id))].slice(0, MAX_LINES - 1);
 }
 
 /* ------------------------------------------------------------------ URL state */
-export type Measure = "share" | "count";
 export interface View {
+  kind: Kind;
   /** the lines of the comparison by slot (a slot keeps its colour and shape; null = freed) */ ids: (string | null)[];
-  measure: Measure; whole: boolean; table: boolean; changed: Kind; themesTable: boolean; themesKind: Kind; heat: Kind; heatFigures: boolean;
+  areasTable: boolean; cmpTable: boolean;
 }
-const kindOf = (v: string | null): Kind => (v === "t" ? "t" : "l");
+/** ?in=t letters (talks without it) · ?c=id,id,… the comparison (the opening set without it; empty: no line) ·
+    ?areas=table and ?cmp=table the table views. */
 export function readView(sp: URLSearchParams, tl: KgTimeline): View {
+  const kind: Kind = sp.get("in") === "t" ? "t" : "l";
   const have = new Set(tl.concepts.map((c) => c.id));
   const c = sp.get("c");
   const seen = new Set<string>();
-  const ids = c == null ? openingSet(tl) : c.split(",").slice(0, MAX_LINES).map((id) => (id && have.has(id) && !seen.has(id) ? (seen.add(id), id) : null));
+  const ids = c == null ? openingSet(tl, kind) : c.split(",").slice(0, MAX_LINES).map((id) => (id && have.has(id) && !seen.has(id) ? (seen.add(id), id) : null));
   while (ids.length && ids[ids.length - 1] == null) ids.pop();
-  return {
-    ids, measure: sp.get("m") === "count" ? "count" : "share", whole: sp.get("from") === String(tl.years[0]) && tl.years[0] < TALKS_BEGIN,
-    table: sp.get("view") === "table", changed: kindOf(sp.get("in")), themesTable: sp.get("themes") === "table", themesKind: kindOf(sp.get("tk")),
-    heat: kindOf(sp.get("heat")), heatFigures: sp.get("hv") === "figures",
-  };
+  return { kind, ids, areasTable: sp.get("areas") === "table", cmpTable: sp.get("cmp") === "table" };
 }
-/** The `c` parameter for a set of lines; null (no parameter) when it is the opening set. */
-export function writeIds(ids: (string | null)[], tl: KgTimeline): string | null {
+/** The `c` parameter for a set of lines; null (no parameter) when it is the opening set of the source. */
+export function writeIds(ids: (string | null)[], tl: KgTimeline, kind: Kind): string | null {
   const trimmed = [...ids];
   while (trimmed.length && trimmed[trimmed.length - 1] == null) trimmed.pop();
   const s = trimmed.map((x) => x ?? "").join(",");
-  return s === openingSet(tl).join(",") ? null : s;
+  return s === openingSet(tl, kind).join(",") ? null : s;
 }
+/** Adds a line in the first free slot; null when all MAX_LINES slots are taken. */
 export function addLine(ids: (string | null)[], id: string): (string | null)[] | null {
   if (ids.includes(id)) return ids;
   const free = ids.indexOf(null);
@@ -140,15 +216,12 @@ export function niceTop(v: number): number {
   const p = 10 ** Math.floor(Math.log10(v)), f = v / p;
   return (f <= 1 ? 1 : f <= 1.5 ? 1.5 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 3 ? 3 : f <= 4 ? 4 : f <= 5 ? 5 : f <= 6 ? 6 : f <= 8 ? 8 : 10) * p;
 }
-export const shortYear = (y: number) => `’${String(y).slice(2)}`;
-/** Runs of consecutive indexes (inclusive) where `test` holds. */
-export function runs(n: number, test: (i: number) => boolean): [number, number][] {
-  const out: [number, number][] = [];
-  let start = -1;
-  for (let i = 0; i <= n; i++) {
-    const ok = i < n && test(i);
-    if (ok && start < 0) start = i;
-    if (!ok && start >= 0) { out.push([start, i - 1]); start = -1; }
+/** Evenly spaced ticks from 0 to `top` (inclusive), 3–5 of them, at round values. */
+export function ticksTo(top: number, max = 4): number[] {
+  const p = 10 ** Math.floor(Math.log10(top));
+  for (const step of [p / 10, p / 5, p / 4, p / 2, p, p * 2]) {
+    const n = Math.round(top / step);
+    if (n <= max && Math.abs(n * step - top) < top * 1e-9) return Array.from({ length: n + 1 }, (_, i) => i * step);
   }
-  return out;
+  return [0, top];
 }

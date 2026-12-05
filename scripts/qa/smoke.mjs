@@ -63,7 +63,7 @@ const ROUTES = [
   concept && [`/knowledge/concept/${enc(concept.id || concept[0])}`, "kg-concept"], domain && [`/knowledge/domain/${enc(domain)}`, "kg-domain"],
   ["/knowledge/unit/v/BG_2_13", "kg-unit-verse"], lec && [`/knowledge/unit/l/${enc(lec.id)}`, "kg-unit-talk"],
   ["/knowledge/analogies", "kg-analogies"], ["/knowledge/refuted", "kg-refuted"], ["/knowledge/chains", "kg-chains"],
-  ["/knowledge/instructions", "kg-instructions"], ["/knowledge/stories", "kg-stories"], ["/knowledge/questions", "kg-questions"], ["/knowledge/asked", "kg-asked"],
+  ["/knowledge/instructions", "kg-instructions"], ["/knowledge/stories", "kg-stories"], ["/knowledge/questions", "kg-questions"], ["/knowledge/asked", "kg-asked"], ["/knowledge/time", "kg-time"],
   ["/pipeline", "pipeline"], ["/pipeline/lectures", "pipeline-lectures"], ["/stage4/v/BG_2_13", "stage4-verse"], lec && [`/stage4/l/${enc(lec.id)}`, "stage4-talk"],
   ["/source", "source"], ["/source/verses/BG/BG_2_13.json", "source-file"], ["/whats-new", "whats-new"], ["/open-data", "open-data"], ["/about", "about"],
   ["/me", "me"], ["/me/highlights", "highlights"], ["/login", "login"],

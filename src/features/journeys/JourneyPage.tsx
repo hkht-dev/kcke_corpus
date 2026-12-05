@@ -41,7 +41,7 @@ export default function JourneyPage() {
       <Page wide>
         <PageHeader crumbs={[{ label: "Journeys", to: to.journeys() }, { label: "Not found" }]} title="Journey not found" lede="No journey with this address can be built from the current indexes." />
         {error ? <ErrorState error={error} /> : null}
-        <Link to={to.journeys()} className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink"><ArrowLeft className="size-4" />All journeys</Link>
+        <Link to={to.journeys()} className="btn btn-primary mt-4 max-sm:h-11"><ArrowLeft className="size-4" />All journeys</Link>
       </Page>
     );
   }
@@ -137,7 +137,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
   const chart = spark ? (
     <div>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-faint">{spark.mode === "words" ? "Words" : "Stops"} per {spark.unit}</h2>
+        <h2 className="label">{spark.mode === "words" ? "Words" : "Stops"} per {spark.unit}</h2>
         <KindLegend j={j} />
       </div>
       <Spark data={spark} height={76} onPick={(b) => { if (b.first >= 0) scrollToRow(rowOfStop[b.first]); }} />
@@ -167,17 +167,17 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Link to={cta.href} className="inline-flex h-11 items-center gap-2 rounded-full bg-accent pl-4 pr-5 text-sm font-semibold text-accent-ink outline-none transition-transform hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <Link to={cta.href} className="btn btn-primary h-11 pl-4 pr-5">
               <Play aria-hidden className="size-4" />{cta.label}
             </Link>
             {!complete && next >= 0 && (
-              <button type="button" onClick={() => scrollToRow(rowOfStop[next])} className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-bg px-4 text-sm text-muted outline-none hover:border-accent/50 hover:text-ink focus-visible:border-accent">
+              <button type="button" onClick={() => scrollToRow(rowOfStop[next])} className="btn h-11">
                 <LocateFixed aria-hidden className="size-4" />Show in itinerary
               </button>
             )}
             {done > 0 && (
               <button type="button" onClick={() => { if (window.confirm(`Clear your progress on “${j.title}”?`)) reset(j.slug); }}
-                className="inline-flex h-11 items-center gap-2 rounded-full px-3 text-sm text-muted outline-none hover:text-ink focus-visible:text-ink focus-visible:underline">
+                className="btn btn-ghost h-11 px-3">
                 <RotateCcw aria-hidden className="size-4" />Reset
               </button>
             )}
@@ -206,7 +206,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
             <ul className="scrollbar-thin flex gap-1.5 overflow-x-auto border-t border-line p-3">
               {map.pts.slice(0, 14).map((p) => (
                 <li key={p.slug} className="shrink-0">
-                  <Link to={to.place(p.slug)} className="chip whitespace-nowrap hover:border-accent/50 hover:text-ink"><MapPin aria-hidden className="size-3" />{p.label}<span className="tabular-nums text-faint">{nf(p.weight)}</span></Link>
+                  <Link to={to.place(p.slug)} className="chip whitespace-nowrap hover:border-accent/50 hover:text-ink max-sm:min-h-11 max-sm:px-3"><MapPin aria-hidden className="size-3" />{p.label}<span className="tabular-nums text-faint">{nf(p.weight)}</span></Link>
                 </li>
               ))}
               {map.pts.length > 14 && <li className="chip shrink-0 whitespace-nowrap">+{nf(map.pts.length - 14)} more</li>}
@@ -220,7 +220,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
 
       {/* itinerary */}
       <div className="mb-4 mt-10 flex flex-wrap items-end justify-between gap-3">
-        <h2 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Itinerary</h2>
+        <h2 className="h-section">Itinerary</h2>
         <p className="text-sm text-muted">Tick a stop on the path to mark it as visited.</p>
       </div>
       {!headless && j.sections.length > 1 && (
@@ -229,7 +229,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
             const full = sectionStats[si].done >= sec.count;
             return (
               <button key={si} type="button" onClick={() => scrollToRow(rowOfSection[si])} title={sec.sub}
-                className={cn("chip h-8 shrink-0 whitespace-nowrap hover:border-accent/50 hover:text-ink", full && "border-accent/50 bg-accent-soft text-ink")}>
+                className={cn("chip h-8 shrink-0 whitespace-nowrap hover:border-accent/50 hover:text-ink max-sm:h-11 max-sm:px-3", full && "border-accent/50 bg-accent-soft text-ink")}>
                 {full && <Check aria-hidden className="size-3 text-accent" strokeWidth={3} />}{sec.label}<span className="tabular-nums text-faint">{nf(sec.count)}</span>
               </button>
             );
@@ -260,7 +260,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
             <div className="font-display text-xl font-semibold text-ink">You have walked this whole path</div>
             <p className="text-sm text-muted">{pl(total, "stop")}{j.words > 0 ? ` · ${fmtDuration(j.words)} of reading` : ""}{j.first && j.last ? ` · ${fmtRange(j.first, j.last)}` : ""}</p>
           </div>
-          <Link to={to.journeys()} className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink">Choose another journey<ArrowRight aria-hidden className="size-4" /></Link>
+          <Link to={to.journeys()} className="btn max-sm:h-11">Choose another journey<ArrowRight aria-hidden className="size-4" /></Link>
         </motion.section>
       )}
 
@@ -277,7 +277,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
 function Fact({ label, value, sub, wide }: { label: string; value: ReactNode; sub?: ReactNode; wide?: boolean }) {
   return (
     <div className={cn("min-w-0", wide && "col-span-2")}>
-      <dt className="text-[11px] font-semibold uppercase tracking-wider text-faint">{label}</dt>
+      <dt className="label">{label}</dt>
       <dd className="mt-0.5 font-display text-xl font-semibold tabular-nums text-ink">{value}</dd>
       {sub && <dd className="mt-1 text-xs text-muted">{sub}</dd>}
     </div>
@@ -289,7 +289,7 @@ function Neighbour({ j, dir }: { j: Journey; dir: "prev" | "next" }) {
     <Link to={to.journey(j.slug)} className={cn("card group flex items-center gap-3 p-4 outline-none transition-colors hover:border-accent/60 focus-visible:border-accent", dir === "next" && "sm:flex-row-reverse sm:text-right")}>
       {dir === "prev" ? <ArrowLeft aria-hidden className="size-4 shrink-0 text-faint group-hover:text-accent" /> : <ArrowRight aria-hidden className="size-4 shrink-0 text-faint group-hover:text-accent" />}
       <span className="min-w-0">
-        <span className="block text-[11px] font-semibold uppercase tracking-wider text-faint">{dir === "prev" ? "Previous" : "Next"} · {j.family}</span>
+        <span className="label block">{dir === "prev" ? "Previous" : "Next"} · {j.family}</span>
         <span className="block truncate font-display text-lg font-semibold text-ink group-hover:text-accent">{j.title}</span>
       </span>
     </Link>
@@ -341,7 +341,7 @@ const StopRow = memo(function StopRow({ stop, n, slug, label, visited, isNext, f
         <button type="button" role="checkbox" aria-checked={visited} onClick={() => onToggle(stop.id)}
           aria-label={`${visited ? "Visited" : "Not visited"}: stop ${n}, ${stop.title}`} title={visited ? "Visited — click to unmark" : "Mark as visited"}
           style={{ left: `${(x / 64) * 100}%` }}
-          className={cn("group/node absolute top-1/2 grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 outline-none transition-[transform,background-color,border-color] duration-200 hover:scale-110 focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:size-9",
+          className={cn("group/node absolute top-1/2 grid size-8 after:absolute after:-inset-1.5 after:rounded-full after:content-[''] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 outline-none transition-[transform,background-color,border-color] duration-200 hover:scale-110 focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:size-9",
             visited ? "border-accent bg-accent text-accent-ink" : isNext ? "border-accent bg-surface text-accent" : "border-line bg-surface text-faint hover:border-accent hover:text-accent")}>
           {isNext && !visited && <span aria-hidden className="absolute -inset-1.5 animate-ping rounded-full border border-accent/50 [animation-duration:2.4s]" />}
           {visited ? <Check className="size-4" strokeWidth={3} /> : <><k.Icon className="size-4 group-hover/node:hidden" /><Check className="hidden size-4 group-hover/node:block" strokeWidth={3} /></>}
@@ -352,9 +352,9 @@ const StopRow = memo(function StopRow({ stop, n, slug, label, visited, isNext, f
           visited && "bg-raised/50", isNext && !visited && "border-accent/60 ring-4 ring-accent-soft")}>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <KindBadge stop={stop} />
-            {label && <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">{label}</span>}
-            {isNext && !visited && <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-ink">Next stop</span>}
-            {visited && <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted"><Check aria-hidden className="size-3 text-accent" strokeWidth={3} />Visited</span>}
+            {label && <span className="label">{label}</span>}
+            {isNext && !visited && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">Next stop</span>}
+            {visited && <span className="inline-flex items-center gap-1 text-xs font-medium text-muted"><Check aria-hidden className="size-3 text-accent" strokeWidth={3} />Visited</span>}
             <span className="ml-auto text-xs tabular-nums text-faint" aria-hidden>{nf(n)}</span>
           </div>
           <h4 className="mt-1.5 font-display text-lg font-semibold leading-snug text-ink">

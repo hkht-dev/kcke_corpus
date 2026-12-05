@@ -11,7 +11,7 @@ import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { btn, NavArrow, PrevNext } from "./bits";
-import { PageSkeleton, scriptOfBook, warmReadingFonts } from "./skeleton";
+import { PageSkeleton, scriptOfBook, useReadingFonts, warmReadingFonts } from "./skeleton";
 import { clearPosition, heatBg, heatScale, isTyping, lastNum, loadPositions, savePosition, stubEnd, useDocTitle, verseQuery, type HeatScale } from "./lib";
 import { VerseLayers, type Layers } from "./VerseLayers";
 
@@ -41,7 +41,8 @@ export default function Chapter() {
   const scale = useMemo(() => heatScale(Math.max(0, ...verses.map((v) => v.cites))), [verses]);
   /* a file ("text") can hold several verses translated together — "Texts 16–18" — so the two counts differ */
   const verseCount = useMemo(() => verses.reduce((n, s) => n + Math.max(1, stubEnd(s) - lastNum(s.id) + 1), 0), [verses]);
-  useEffect(() => { void warmReadingFonts(scriptOfBook(book)); }, [book]);
+  useEffect(() => { void warmReadingFonts(scriptOfBook(book)); }, [book]);   // for the verses opened in full
+  const fontsReady = useReadingFonts();      // the rows (transliteration, translation) are drawn once, in their own faces
   const totalCites = useMemo(() => verses.reduce((s, v) => s + v.cites, 0), [verses]);
   const byId = useMemo(() => new Map(verses.map((v) => [v.id, v])), [verses]);
 
@@ -121,7 +122,7 @@ export default function Chapter() {
     return () => window.removeEventListener("keydown", h);
   }, [verses, active, jump, toggle]);
 
-  if (q.isLoading) return <PageSkeleton label="Opening the chapter…" reading />;
+  if (q.isLoading || !fontsReady) return <PageSkeleton label="Opening the chapter…" reading />;
   if (q.error || !ch) {
     return <Page><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: BOOK_TITLES[book] ?? book, to: to.book(book) }, { label: divisionLabel(divKey) }]} title={divisionLabel(divKey)} /><ErrorState error={q.error ?? "Chapter not found"} /></Page>;
   }
@@ -142,22 +143,22 @@ export default function Chapter() {
           {verseCount !== verses.length && <>, some translated together</>}
           {totalCites > 0 && <> · cited <span className="tabular-nums">{nf(totalCites)}</span> times elsewhere in the corpus</>}
         </>}
-        actions={<>
+        actions={<span className="no-print contents">
           <NavArrow dir="prev" href={ch.prev ? to.chapter(ch.prev) : null} label={ch.prev ? `Previous: ${divisionLabel(ch.prev)}` : "Previous chapter"} />
           <NavArrow dir="next" href={ch.next ? to.chapter(ch.next) : null} label={ch.next ? `Next: ${divisionLabel(ch.next)}` : "Next chapter"} />
           <BookmarkButton kind="chapter" id={ch.key} title={`${title} — ${ch.label}`} href={to.chapter(ch.key)} />
-        </>}
+        </span>}
       />
 
       {/* sticky strip: mobile minimap + chapter tools */}
-      <div className="sticky top-14 z-20 -mx-4 mb-2 border-b border-line bg-bg/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="no-print sticky top-14 z-20 -mx-4 mb-2 border-b border-line bg-bg/90 px-4 py-1 backdrop-blur sm:-mx-6 sm:px-6 sm:py-2">
         <div className="flex items-center gap-2">
           <Minimap verses={verses} active={active} scale={scale} onJump={jump} horizontal className="min-w-0 flex-1 lg:hidden" />
           <div className="hidden min-w-0 flex-1 items-baseline gap-2 lg:flex">
             <span className="truncate font-display text-sm font-medium text-ink">{title}</span>
             {active && byId.get(active) && <span className="shrink-0 text-xs tabular-nums text-accent">Text {byId.get(active)!.label}</span>}
           </div>
-          <button type="button" onClick={() => { if (anyOpen) { setAllOpen(false); setOpen(new Set()); } else setAllOpen(true); }} className={cn(btn, "shrink-0")} title={anyOpen ? "Collapse every verse" : "Show every layer of every verse (loads as you scroll)"}>
+          <button type="button" onClick={() => { if (anyOpen) { setAllOpen(false); setOpen(new Set()); } else setAllOpen(true); }} className={cn(btn, "shrink-0 justify-center max-sm:min-h-11 max-sm:min-w-11")} title={anyOpen ? "Collapse every verse" : "Show every layer of every verse (loads as you scroll)"}>
             {anyOpen ? <ChevronsDownUp className="size-4" /> : <ChevronsUpDown className="size-4" />}<span className="hidden sm:inline">{anyOpen ? "Collapse all" : "Expand all"}</span>
           </button>
         </div>
@@ -175,12 +176,12 @@ export default function Chapter() {
           {verses.map((s) => (
             <VerseRow key={s.id} stub={s} open={allOpen || open.has(s.id)} near={seen.has(s.id)} active={active === s.id} onToggle={toggle} layers={layers} />
           ))}
-          <PrevNext
+          <PrevNext className="no-print"
             prev={ch.prev ? { href: to.chapter(ch.prev), label: divisionLabel(ch.prev), sub: "Previous chapter" } : null}
             next={ch.next ? { href: to.chapter(ch.next), label: divisionLabel(ch.next), sub: "Next chapter" } : null}
           />
         </div>
-        <aside aria-label="Verse minimap" className="hidden lg:block">
+        <aside aria-label="Verse minimap" className="no-print hidden lg:block">
           <div className="sticky top-32">
             <div className="label mb-2">Verses of this chapter</div>
             <Minimap verses={verses} active={active} scale={scale} onJump={jump} />
@@ -232,7 +233,7 @@ function Minimap({ verses, active, scale, onJump, horizontal, className }: { ver
           <button key={v.id} type="button" data-cell={v.id} onClick={() => onJump(v.id)} aria-current={on ? "location" : undefined}
             title={`Text ${v.label}${v.cites ? ` · cited ${v.cites}×` : ""}`} aria-label={`Go to text ${v.label}`}
             className={cn("relative h-7 shrink-0 rounded-md border text-[11px] tabular-nums transition-all focus-visible:outline-2 focus-visible:outline-accent",
-              horizontal ? "min-w-8 px-1.5" : "min-w-0 px-0.5",
+              horizontal ? "min-w-8 px-1.5 max-sm:h-11 max-sm:min-w-11 max-sm:text-xs" : "min-w-0 px-0.5",
               on ? "z-10 scale-110 border-accent font-semibold text-ink shadow-md ring-2 ring-accent/40" : "border-line/70 text-muted hover:border-accent/60 hover:text-ink")}
             style={{ background: h > 0 ? heatBg(h * 0.7) : "var(--surface)" }}>
             {short(v.label)}
@@ -253,12 +254,12 @@ const VerseRow = memo(function VerseRow({ stub, open, near, active, onToggle, la
       <header className="measure mx-auto mb-5 flex items-center gap-2">
         <Link to={to.verse(stub.id)} className="eyebrow underline-offset-4 hover:underline">Text {stub.label}</Link>
         {stub.cites > 0 && <span className="chip tabular-nums" title={`Cited ${stub.cites} times elsewhere in the corpus`}>{nf(stub.cites)} cited</span>}
-        <span className="ml-auto flex items-center gap-1 opacity-70 transition-opacity focus-within:opacity-100 group-hover/verse:opacity-100">
+        <span className="no-print ml-auto flex items-center gap-1 opacity-70 transition-opacity focus-within:opacity-100 group-hover/verse:opacity-100">
           <button type="button" onClick={() => onToggle(stub.id)} aria-expanded={open} aria-label={open ? `Collapse text ${stub.label}` : `Expand text ${stub.label}: script, word-for-word and purport`}
-            className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-muted hover:border-accent/50 hover:text-ink">
+            className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-muted hover:border-accent/50 hover:text-ink max-sm:min-h-11 max-sm:px-3.5 max-sm:text-sm">
             {open && q.isLoading ? <Loader2 className="size-3.5 animate-spin" /> : <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} />}{open ? "Less" : "Full text"}
           </button>
-          <Link to={to.verse(stub.id)} aria-label={`Open text ${stub.label} on its own page`} title="Open verse page" className="grid size-7 place-items-center rounded-full border border-line bg-surface text-muted hover:border-accent/50 hover:text-ink"><ArrowUpRight className="size-3.5" /></Link>
+          <Link to={to.verse(stub.id)} aria-label={`Open text ${stub.label} on its own page`} title="Open verse page" className="grid size-7 place-items-center rounded-full border border-line bg-surface text-muted hover:border-accent/50 hover:text-ink max-sm:size-11"><ArrowUpRight className="size-3.5" /></Link>
         </span>
       </header>
       {full ? <VerseLayers verse={q.data!} id={stub.id} layers={layers} compact /> : (

@@ -29,11 +29,11 @@ export function LetterTabs({ value, onChange, counts, label }: { value: string; 
         return (
           <button key={l} ref={on ? active : undefined} role="tab" type="button" aria-selected={on} disabled={none} onClick={() => onChange(l)}
             aria-label={`${l === "_" ? "Other" : l.toUpperCase()}${n != null ? `, ${n} entries` : ""}`}
-            className={cn("flex min-w-11 shrink-0 flex-col items-center rounded-xl border px-2 py-1.5 transition-colors",
+            className={cn("flex min-w-11 shrink-0 flex-col items-center justify-center rounded-xl border px-2 py-1.5 transition-colors max-sm:min-h-11",
               on ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:border-accent/50 hover:text-ink",
               none && "cursor-not-allowed opacity-40 hover:border-line hover:text-muted")}>
             <span className="font-display text-lg font-semibold leading-none">{l === "_" ? "#" : l.toUpperCase()}</span>
-            {counts && <span className="mt-1 text-[10px] tabular-nums leading-none text-faint">{compact(n ?? 0)}</span>}
+            {counts && <span className="mt-1 text-xs tabular-nums leading-none text-faint">{compact(n ?? 0)}</span>}
           </button>
         );
       })}
@@ -50,7 +50,7 @@ export function SearchBox({ value, onChange, placeholder, label, autoFocus }: { 
         autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
         className="w-full rounded-2xl border border-line bg-surface py-3.5 pl-12 pr-11 font-serif text-lg text-ink outline-none transition placeholder:font-sans placeholder:text-base placeholder:text-faint focus:border-accent [&::-webkit-search-cancel-button]:hidden" />
       {value && (
-        <button type="button" aria-label="Clear search" onClick={() => onChange("")} className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink">
+        <button type="button" aria-label="Clear search" onClick={() => onChange("")} className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink max-sm:right-0.5 max-sm:size-11">
           <X className="size-4" />
         </button>
       )}

@@ -1,5 +1,5 @@
 /**
- * The maintainers' map of one collection (inside the closed "For maintainers" section): one cell per chapter / month /
+ * The maintainers' map of one collection (inside the closed "Technical details" section): one cell per chapter / month /
  * songbook (the fine "cell" group set) or one meter row per year / book / folder (the coarse sets). Coverage is a state
  * (complete · partial · none · not extracted yet) and is drawn with shape as well as the status colours; the magnitudes
  * (concepts, claims, size…) use one sequential hue. Every cell is a button: click (or Enter) opens the list of its texts.

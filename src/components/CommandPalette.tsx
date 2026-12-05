@@ -18,7 +18,7 @@ import { getJSON, indexUrl } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, fold, to } from "@/lib/refs";
 import type { PersonStub, Place, ProseBook } from "@/lib/types";
 import { cn } from "@/lib/cn";
-import { KIND_META, SearchIndexMissing, bestOfEachKind, exactTitleFirst, hitHref, keptKindIndex, kindIndexSoon, kindOf, loadKindIndex, loadPagefind, type Kind, type PagefindDoc } from "@/features/search/pagefind";
+import { KIND_META, SearchIndexMissing, bestOfEachKind, exactTitleFirst, hitHref, keptKindIndex, kindIndexSoon, kindOf, loadKindIndex, loadPagefind, pagefindSearch, type Kind, type PagefindDoc } from "@/features/search/pagefind";
 import { parseRef, resolveRef, useRefsFile, useSongsFile } from "@/features/search/refparse";
 import { planQuery } from "@/features/search/deva";
 import { kgTo } from "@/lib/kg";
@@ -146,9 +146,9 @@ function useLiveHits(q: string, fallback: string | null, enabled: boolean, n = 6
     setState((s) => (s.status === "missing" ? s : { ...s, status: "loading" }));
     const t = setTimeout(async () => {
       try {
-        const pf = await loadPagefind();
-        let res = await pf.search(q);
-        if (!res.results.length && fallback) res = await pf.search(fallback);
+        // kept for a moment (pagefindSearch): "all results" opens the search page on the same words without a second search
+        let res = await pagefindSearch("fast", q);
+        if (!res.results.length && fallback) res = await pagefindSearch("fast", fallback);
         // one of each kind first (verse, talk, letter, book chapter, song) rather than six songs. The kind index is kept
         // between visits; on a first visit it is worked out after these first results are shown, and Pagefind's own
         // order does for this keystroke.

@@ -132,7 +132,7 @@ export default function WordPage() {
             {e.v.map((id) => (
               <li key={id} className="inline-flex items-center rounded-full border border-line bg-surface pl-3 text-sm">
                 <VerseRef id={id} className={cn("no-underline hover:underline", BOOK_TEXT[verseBook(id)])}>{verseLabel(id)}</VerseRef>
-                <Link to={to.verse(id)} aria-label={`Open ${verseLabel(id)}`} className="ml-1 grid size-7 place-items-center rounded-full text-faint hover:bg-raised hover:text-accent"><ArrowUpRight className="size-3.5" /></Link>
+                <Link to={to.verse(id)} aria-label={`Open ${verseLabel(id)}`} className="ml-1 grid size-7 place-items-center rounded-full text-faint hover:bg-raised hover:text-accent max-sm:size-11"><ArrowUpRight className="size-3.5" /></Link>
               </li>
             ))}
           </ul>

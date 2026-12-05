@@ -46,7 +46,7 @@ export default function Slokas() {
     <Page>
       <PageHeader eyebrow="Language" title="Śloka index"
         lede="Remember how a verse begins? Type its first words — diacritics, hyphens and spaces are optional — and go straight to it."
-        actions={<Link to={to.dictionary()} className="rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted hover:border-accent/60 hover:text-accent">Sanskrit dictionary</Link>} />
+        actions={<Link to={to.dictionary()} className="btn">Sanskrit dictionary</Link>} />
 
       <SearchBox value={q} onChange={setQ} label="Find a verse by its first line" placeholder="sarva-dharman parityajya, karmany evadhikaras te, vande gurun…" />
       <div className="mt-4"><LetterTabs value={letter} onChange={pickTab} label="First letter of the verse" /></div>
@@ -57,7 +57,7 @@ export default function Slokas() {
         </span>
         {BOOKS.filter((b) => counts[b]).map((b) => (
           <button key={b} type="button" aria-pressed={book === b} onClick={() => setBook(book === b ? null : b)} title={BOOK_TITLES[b]}
-            className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 transition-colors", book === b ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface hover:text-ink")}>
+            className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 transition-colors max-sm:min-h-11", book === b ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface hover:text-ink")}>
             {b}<span className="tabular-nums text-faint">{nf(counts[b])}</span>
           </button>
         ))}

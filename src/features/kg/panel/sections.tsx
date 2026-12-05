@@ -98,7 +98,7 @@ function CopyLink({ href, what }: { href: string; what: string }) {
   };
   return (
     <button type="button" onClick={copy} aria-label={done ? "Link copied" : `Copy a link to ${what}`} title={done ? "Link copied" : `Copy a link to ${what}`}
-      className={cn("grid size-7 shrink-0 place-items-center rounded-md transition-colors hover:bg-raised", done ? "text-success" : "text-faint hover:text-accent")}>
+      className={cn("grid size-11 shrink-0 place-items-center rounded-md transition-colors hover:bg-raised sm:size-7", done ? "text-success" : "text-faint hover:text-accent")}>
       {done ? <Check className="size-3.5" /> : <Link2 className="size-3.5" />}
       <span className="sr-only" aria-live="polite">{done ? "Link copied" : ""}</span>
     </button>
@@ -118,7 +118,7 @@ export function DomainTags({ tags, max = 10, className }: { tags: KgView["tags"]
     <div className={cn("flex flex-wrap items-center gap-1.5", className)}>
       <span className={cn(LABEL, "mr-0.5")}>Domains</span>
       {shown.map(({ tag, n }) => (
-        <Link key={tag} to={kgTo.domain(slugOf(tag))} title={`Explore the domain “${tag}”`} className="chip hover:border-accent hover:text-accent">
+        <Link key={tag} to={kgTo.domain(slugOf(tag))} title={`Explore the domain “${tag}”`} className="chip hover:border-accent hover:text-accent max-sm:min-h-11 max-sm:px-3">
           {tag}{n > 1 && <span className="tabular-nums text-faint">×{n}</span>}
         </Link>
       ))}
@@ -187,7 +187,7 @@ function Concepts({ v, c }: { v: KgView; c: SectionCtx }) {
             <li key={x.id}>
               <Link to={kgTo.concept(x.id)} title={`${x.label} — ${type}`}
                 onMouseEnter={() => setHot(x.id)} onMouseLeave={() => setHot(null)} onFocus={() => setHot(x.id)} onBlur={() => setHot(null)}
-                className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs text-ink transition-colors", fam.chip)}>
+                className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs text-ink transition-colors max-sm:min-h-11 max-sm:px-3", fam.chip)}>
                 <FamilyMark fam={fam} size={10} />
                 <span className="truncate">{x.label}</span>
                 <span className="sr-only">({type})</span>
@@ -214,7 +214,7 @@ function Questions({ v, c }: { v: KgView; c: SectionCtx }) {
       {(q, i) => (
         <li key={i} id={c.anchors ? qAnchor(q.t) : undefined} className="-mx-1.5 flex scroll-mt-28 items-start gap-2 rounded-lg px-1.5 py-1 hover:bg-raised/70">
           <HelpCircle aria-hidden className="mt-1.5 size-3.5 shrink-0 text-accent" />
-          <Link to={`${kgTo.catalog("questions")}?q=${encodeURIComponent(q.t)}`} title="Find this question across all the teachings" className="min-w-0 flex-1 py-1 text-sm leading-snug text-ink hover:text-accent">{q.t}</Link>
+          <Link to={`${kgTo.catalog("questions")}?q=${encodeURIComponent(q.t)}`} title="Find this question across all the teachings" className="min-w-0 flex-1 py-1 text-sm leading-snug text-ink hover:text-accent max-sm:min-h-11">{q.t}</Link>
           <span className="mt-1.5"><SegMark c={c} seg={q.seg} /></span>
           <CopyLink href={`${kgTo.unit(c.kind, c.id)}#${qAnchor(q.t)}`} what="this question" />
         </li>

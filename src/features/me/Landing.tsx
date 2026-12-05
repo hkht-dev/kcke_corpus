@@ -3,8 +3,7 @@
  * the figures are fixed (LANDING_FIGURES), so not a single data request leaves the browser before approval.
  * <SignInPanel/> is shared with /login.
  */
-import { useState, type FormEvent, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { BookOpen, Bookmark, Globe2, Lock, Mail, Mic, Moon, ScrollText, Search, ShieldCheck, Sun, type LucideIcon } from "lucide-react";
 import { BrandMark } from "@/components/shell/Brand";
 import { THEME_ORDER } from "@/components/shell/theme";
@@ -148,9 +147,11 @@ export function SignInPanel({ title = "Sign in", lede, className }: { title?: st
 
 /* ------------------------------------------------------------------ landing */
 
+/** The first screen rises into place part by part (index.css `.rise-in`, a CSS animation: this page loads no animation
+ *  library). Nothing moves for a reader who asked for less motion. */
+const rise = (delay: number): CSSProperties => ({ animationDelay: `${delay}s` });
+
 export function Landing() {
-  const reduce = useReducedMotion();
-  const rise = (delay: number) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay } });
 
   return (
     <div className="relative isolate min-h-dvh overflow-x-clip bg-bg text-ink">
@@ -170,25 +171,25 @@ export function Landing() {
 
       <main className="mx-auto grid grid-cols-1 max-w-6xl gap-x-14 gap-y-10 px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:pt-16">
         <section className="min-w-0 lg:col-start-1 lg:row-start-1">
-          <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted backdrop-blur sm:text-xs">
+          <div style={rise(0)} className="rise-in inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted backdrop-blur sm:text-xs">
             <Lock aria-hidden className="size-3.5 text-accent" />A private library · by invitation
-          </motion.div>
-          <motion.h1 {...rise(0.05)} className="mt-6 bg-gradient-to-br from-ink via-ink to-accent bg-clip-text font-display text-6xl font-semibold leading-[0.95] tracking-tight text-transparent sm:text-7xl lg:text-8xl">
+          </div>
+          <h1 style={rise(0.05)} className="rise-in mt-6 bg-gradient-to-br from-ink via-ink to-accent bg-clip-text font-display text-6xl font-semibold leading-[0.95] tracking-tight text-transparent sm:text-7xl lg:text-8xl">
             Vāṇī Atlas
-          </motion.h1>
-          <motion.p {...rise(0.12)} className="mt-6 max-w-2xl text-balance font-serif text-xl leading-relaxed text-muted sm:text-2xl">
+          </h1>
+          <p style={rise(0.12)} className="rise-in mt-6 max-w-2xl text-balance font-serif text-xl leading-relaxed text-muted sm:text-2xl">
             Every verse, lecture, conversation and letter of <span className="whitespace-nowrap text-ink">Śrīla Prabhupāda</span> — connected.
-          </motion.p>
-          <motion.p {...rise(0.18)} className="mt-4 max-w-xl text-pretty text-muted">
+          </p>
+          <p style={rise(0.18)} className="rise-in mt-4 max-w-xl text-pretty text-muted">
             A place to read, search and study the whole body of teaching. It is open to members only: sign in, and an administrator lets you in.
-          </motion.p>
+          </p>
         </section>
 
-        <motion.aside {...rise(0.2)} id="sign-in" aria-label="Sign in" className="min-w-0 scroll-mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <aside style={rise(0.2)} id="sign-in" aria-label="Sign in" className="rise-in min-w-0 scroll-mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <SignInPanel title="Sign in or ask for access" className="lg:sticky lg:top-6" />
-        </motion.aside>
+        </aside>
 
-        <motion.section {...rise(0.26)} aria-label="The corpus in numbers" className="min-w-0 lg:col-start-1 lg:row-start-2">
+        <section style={rise(0.26)} aria-label="The corpus in numbers" className="rise-in min-w-0 lg:col-start-1 lg:row-start-2">
           <dl className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
             {LANDING_FIGURES.map((f) => (
               <div key={f.label} className="flex flex-col">
@@ -197,7 +198,7 @@ export function Landing() {
               </div>
             ))}
           </dl>
-        </motion.section>
+        </section>
 
         <section aria-labelledby="landing-inside" className="min-w-0 lg:col-span-2">
           <div className="eyebrow">Inside</div>

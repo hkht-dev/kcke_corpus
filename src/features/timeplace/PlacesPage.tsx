@@ -57,7 +57,7 @@ export default function PlacesPage() {
   return (
     <Page wide>
       <PageHeader eyebrow="Place" title="Every place" lede="Each city, village and farm where Śrīla Prabhupāda spoke or wrote, with the number of talks and letters recorded there."
-        actions={<Link to={to.globe()} className="btn btn-sm">The journey on the globe</Link>} />
+        actions={<Link to={to.globe()} className="btn btn-sm max-sm:h-11">The journey on the globe</Link>} />
       {error ? <ErrorState error={error} /> : places.isLoading || counting || !tallies ? <Loading /> : (
         <>
           <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -79,7 +79,7 @@ export default function PlacesPage() {
                 className="h-11 w-full rounded-full border border-line bg-surface pl-9 pr-3 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none sm:h-10" />
             </label>
             <span className="text-sm tabular-nums text-muted" role="status">{nf(list.length)} {list.length === 1 ? "place" : "places"}{list.length !== rows.length && ` of ${nf(rows.length)}`}</span>
-            <button type="button" onClick={() => click("total")} aria-pressed={sort.k === "total"} className={cn("tab ml-auto text-xs", sort.k === "total" && "is-active")}>
+            <button type="button" onClick={() => click("total")} aria-pressed={sort.k === "total"} className={cn("tab ml-auto text-xs max-sm:min-h-11", sort.k === "total" && "is-active")}>
               Most recorded first{sort.k === "total" && (sort.dir === 1 ? <ArrowUp className="size-3" aria-label="ascending" /> : <ArrowDown className="size-3" aria-label="descending" />)}
             </button>
           </div>
@@ -88,7 +88,7 @@ export default function PlacesPage() {
               <div role="row" className="flex items-center gap-3 border-b border-line bg-raised/50 px-4 py-1">
                 {COLS.map((c) => (
                   <div key={c.k} role="columnheader" aria-sort={sort.k === c.k ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className={cn(c.cls, c.end && "text-right")}>
-                    <button type="button" onClick={() => click(c.k)} className={cn("label inline-flex min-h-9 items-center gap-1 hover:text-ink", sort.k === c.k && "text-accent")}>
+                    <button type="button" onClick={() => click(c.k)} className={cn("label inline-flex min-h-9 items-center gap-1 hover:text-ink max-sm:min-h-11", sort.k === c.k && "text-accent")}>
                       {c.label}{sort.k === c.k && (sort.dir === 1 ? <ArrowUp className="size-3" aria-hidden /> : <ArrowDown className="size-3" aria-hidden />)}
                     </button>
                   </div>

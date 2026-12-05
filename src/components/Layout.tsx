@@ -9,7 +9,6 @@ import { Tracker, HeaderMe } from "@/features/me/Tracker";
 import { SelectionToolbar } from "@/features/highlights/SelectionToolbar";
 import { Shortcuts } from "@/features/shell/Shortcuts";
 import { TimeLensChip } from "@/features/shell/TimeLens";
-import { recoverFromStaleChunks } from "@/features/shell/stale";
 import { useTabTitle } from "@/features/shell/title";
 import { JourneyBar } from "@/features/journeys/JourneyBar";
 import { Brand } from "./shell/Brand";
@@ -20,12 +19,8 @@ import { TopProgress } from "./shell/Progress";
 import { Footer } from "./shell/Footer";
 import { applyTheme } from "./shell/theme";
 
-// Apply the stored theme as soon as this module loads, so the first paint is already in the reader's theme.
-// (Embed frames theme themselves from their URL and never render this layout.)
-if (typeof window !== "undefined" && !/^\/embed\/./.test(window.location.pathname)) applyTheme(usePrefs.getState().theme);
-
-// A tab that is older than the current release reloads itself, once, when a lazily loaded piece is no longer on the server.
-recoverFromStaleChunks();
+// The stored theme is applied, and stale-chunk recovery switched on, when the app starts (src/App.tsx): this layout is
+// part of the site that loads only once the access gate has let the reader in (components/Site.tsx).
 
 export function Layout() {
   const { theme, readingScale } = usePrefs();
@@ -83,7 +78,9 @@ export function Layout() {
       </header>
       {/* relative + overflow-x-clip: nothing inside a page (not even a visually-hidden table) can widen the document, which on
           phones would expand the layout viewport and push the fixed tab bar off screen */}
-      <div id="content" data-above-tabbar className="relative min-w-0 flex-1 overflow-x-clip"><Suspense fallback={<Loading />}><Outlet /></Suspense></div>
+      {/* while a page's code loads, its placeholder is as tall as the window: the footer stays out of sight instead of
+          jumping down when the page arrives */}
+      <div id="content" data-above-tabbar className="relative min-w-0 flex-1 overflow-x-clip"><Suspense fallback={<div className="min-h-dvh"><Loading /></div>}><Outlet /></Suspense></div>
       <Footer onSearch={search} />
       <TabBar pathname={loc.pathname} />
       <MenuSheet open={open} onClose={() => setOpen(false)} pathname={loc.pathname} onSearch={search} />

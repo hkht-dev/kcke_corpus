@@ -236,6 +236,46 @@ the cookie, as an embedded preview does when the browser refuses third-party coo
 | Search | 3 | it returns results (waits up to 20 seconds, prints the time); every request for the search index carries the header and succeeds; Pagefind did not start a worker |
 | Clean | 2 | no page error; clean console |
 
+### Behaviour tests
+
+`scripts/qa/flows.mjs` (`npm run test:flows`) uses the features the way a reader would and reports pass or fail for
+each row of `docs/FEATURE_TRACKER.md` it covers: 48 flows over 47 rows (`--list` names them). Like the smoke
+test it runs Chromium against a production build served next to the data by `scripts/qa/serve.mjs`; each flow has a
+fresh browser with nothing saved; three run at a time. About one minute on the build machine, two when it is busy.
+**It is not a stage of `release.sh` yet.**
+
+```bash
+# against a build: the suite starts scripts/qa/serve.mjs on port 4825 (--port) and stops it afterwards
+BUILD_COPY_PUBLIC=0 PRERENDER=0 npx vite build --outDir /tmp/vani-dist --emptyOutDir
+npm run test:flows -- --dist /tmp/vani-dist
+# against a QA server that is already running
+npm run test:flows -- --base http://127.0.0.1:4825
+# some flows only: by id, tracker row, section or a word of the id; on a phone-sized screen
+npm run test:flows -- --base http://127.0.0.1:4825 --only 1.3-jump,8.4,14,lens
+npm run test:flows -- --base http://127.0.0.1:4825 --mobile
+```
+
+A flow checks behaviour, not looks: a number on the screen equals the number in the index file the page reads (talks
+counted once per recording), a choice survives a reload and Back/Forward, a link opens what it names, something saved
+on the device is still there after a reload. Ids — the verse, talk, letter, person, day, song, concept — are taken
+from `public/index` and `public/kg` when the suite starts, so the flows follow the data. A failed flow is run once more
+in a fresh browser (`--retries`); one that passes then is reported as *flaky*, not failed.
+
+Written to `--out` (default `$TMPDIR/vani-flows`): `report.json` (per flow: pass, fail, flaky or skip, the steps, the
+expectation that failed with what was found instead and the file that probably holds the fault, timings, notes),
+`summary.txt`, and `shots/<flow>.png` for each failure. The last line printed is `48/48 flows passed in 1m 02s → …`.
+Exit code 0 when every flow passed (skips allowed), 1 when a flow failed, 2 when the suite could not run (no build,
+port taken, a locked site — the suite needs a plain build).
+
+Not covered, and why: the lock and sign-in (the lock suites above); the 3D globe, the constellation and the concept
+galaxy (WebGL and canvas pictures without anything a test can read); offline reading and installing (needs the service
+worker, which the suite blocks); meaning search (being built); link previews and pre-rendered pages (not in a QA
+build). To add a flow: an entry `{ id, rows, title, run(t) }` in the file of its section under `scripts/qa/flows/`,
+the ids it needs in `scripts/qa/flows/ids.mjs`.
+
+To make it a release stage: in `release.sh`, right after the smoke test has passed and before its server is stopped,
+`node "$REPO/scripts/qa/flows.mjs" --base "http://127.0.0.1:$PORT_QA" --out "$WORK_DIR/flows"`, and stop on exit code 1.
+
 ## 7. Adding a check
 
 **A server check** goes into `test_server_lock.sh`, under the `echo "--- …"` line of its group:
@@ -319,4 +359,5 @@ Look at the `RESULT:` line first, then at the log it names.
 | `scripts/release/harness.env.example` | the test values, and how to start the pieces by hand |
 | `scripts/release/lib.sh` | what the three shell scripts share: settings, ports, starting and stopping processes, the lock on the work folder |
 | `scripts/qa/serve.mjs`, `scripts/qa/smoke.mjs` | the server for a build next to the data, and the smoke test |
+| `scripts/qa/flows.mjs`, `scripts/qa/flows/` | the behaviour tests (`npm run test:flows`, section 6): the runner, and one file of flows per section of the feature tracker |
 | `lovable/apply_overlay.sh` | the sync (`docs/LOVABLE_DEPLOY.md`, section 1) |

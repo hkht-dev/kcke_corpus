@@ -12,6 +12,7 @@ export function BookmarkButton({ kind, id, title, href, className }: BookmarkTar
   const toggle = useSaved((s) => s.toggle);
   const setNote = useSaved((s) => s.setNote);
   const reduce = useReducedMotion();
+  const phone = typeof window !== "undefined" && !!window.matchMedia?.("(max-width: 639.98px)").matches;   // R12: 44 px targets
   const [pulse, setPulse] = useState(0);
   const [open, setOpen] = useState(false);
   const [alignLeft, setAlignLeft] = useState(false);
@@ -38,7 +39,7 @@ export function BookmarkButton({ kind, id, title, href, className }: BookmarkTar
 
   return (
     <span ref={wrap} className={cn("relative inline-flex", className)}>
-      <span className={cn("inline-flex h-9 items-stretch overflow-hidden rounded-full border text-sm transition-colors", isSaved ? "border-accent/50 bg-accent-soft text-ink" : "border-line bg-surface text-muted hover:text-ink")}>
+      <span className={cn("inline-flex h-9 items-stretch overflow-hidden rounded-full border text-sm transition-colors max-sm:h-11", isSaved ? "border-accent/50 bg-accent-soft text-ink" : "border-line bg-surface text-muted hover:text-ink")}>
         <motion.button type="button" onClick={onToggle} aria-pressed={isSaved} whileTap={reduce ? undefined : { scale: 0.94 }}
           aria-label={isSaved ? `Remove bookmark: ${title}` : `Bookmark: ${title}`} title={isSaved ? "Saved — click to remove" : "Save to your bookmarks"}
           className="flex items-center gap-1.5 pl-3 pr-3 outline-none focus-visible:bg-raised">
@@ -50,7 +51,7 @@ export function BookmarkButton({ kind, id, title, href, className }: BookmarkTar
         <AnimatePresence initial={false}>
           {isSaved && (
             <motion.button key="note" type="button" onClick={onNote} aria-expanded={open} aria-label={saved?.note ? "Edit your note" : "Add a note"} title={saved?.note ? "Edit your note" : "Add a note"}
-              initial={reduce ? false : { width: 0, opacity: 0 }} animate={{ width: 36, opacity: 1 }} exit={reduce ? { opacity: 0 } : { width: 0, opacity: 0 }} transition={{ duration: 0.18 }}
+              initial={reduce ? false : { width: 0, opacity: 0 }} animate={{ width: phone ? 44 : 36, opacity: 1 }} exit={reduce ? { opacity: 0 } : { width: 0, opacity: 0 }} transition={{ duration: 0.18 }}
               className="relative grid shrink-0 place-items-center border-l border-accent/30 text-muted outline-none hover:text-ink focus-visible:bg-raised">
               <NotebookPen className="size-4" />
               {saved?.note && <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-accent" />}

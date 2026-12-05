@@ -16,7 +16,7 @@ import { HBars, KIND, KIND_ORDER, KgPreparing, Section, YearChart, human, labelO
 
 /** related concepts listed before "Show all" */
 const RELATED_CAP = 12;
-const VERSE_CHIP = "inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs text-ink no-underline hover:border-accent hover:text-accent";
+const VERSE_CHIP = "inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs text-ink no-underline hover:border-accent hover:text-accent max-sm:min-h-11 max-sm:px-3";
 
 export default function ConceptPage() {
   const { id } = useParams();
@@ -65,7 +65,7 @@ export default function ConceptPage() {
     <Page wide className="pb-14">
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept galaxy", to: kgTo.atlas() }, { label: c.label }]} eyebrow={human(c.type)} title={c.label}
         actions={<>
-          {inGalaxy && <Link to={`${kgTo.atlas()}?c=${encodeURIComponent(c.id)}`} className="btn"><Orbit className="size-4" aria-hidden />Show in galaxy</Link>}
+          {inGalaxy && <Link to={`${kgTo.atlas()}?c=${encodeURIComponent(c.id)}`} className="btn max-sm:h-11"><Orbit className="size-4" aria-hidden />Show in galaxy</Link>}
           <BookmarkButton kind="concept" id={c.id} title={c.label} href={kgTo.concept(c.id)} />
         </>} />
 
@@ -133,14 +133,14 @@ export default function ConceptPage() {
                   </li>
                 ))}
               </ul>
-              {c.related.length > RELATED_CAP && <button type="button" onClick={() => setAllRelated((a) => !a)} className="mt-2 px-2 text-sm text-accent hover:underline">{allRelated ? "Show fewer" : `Show all ${nf(c.related.length)}`}</button>}
+              {c.related.length > RELATED_CAP && <button type="button" onClick={() => setAllRelated((a) => !a)} className="mt-2 min-h-11 px-2 text-sm text-accent hover:underline sm:min-h-0">{allRelated ? "Show fewer" : `Show all ${nf(c.related.length)}`}</button>}
             </div>
           </div>
         </Section>
       )}
 
       {c.claims?.length > 0 && (
-        <Section title="What is said about it" hint="AI-written summaries of the sources — not quotations. Follow each link to read the original words.">
+        <Section title="What is said about it" hint="Summaries of what the sources say, not quotations: follow each link to read the original words.">
           <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {c.claims.map((cl, i) => (
               <li key={i} className="card flex flex-col justify-between gap-3 p-4 sm:p-5">
@@ -164,7 +164,7 @@ export default function ConceptPage() {
       )}
 
       <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-        <a href={kgUrl(`concepts/shard/${conceptShard(c.id)}.json`)} target="_blank" rel="noreferrer" title="The digest file this page is drawn from. The raw extraction files are linked from each source’s knowledge page." className="inline-flex items-center gap-1.5 hover:text-accent"><Braces className="size-4" />Knowledge digest file (JSON)</a>
+        <a href={kgUrl(`concepts/shard/${conceptShard(c.id)}.json`)} target="_blank" rel="noreferrer" title="The digest file this page is drawn from. The raw extraction files are linked from each source’s knowledge page." className="inline-flex min-h-11 items-center gap-1.5 hover:text-accent sm:min-h-0"><Braces className="size-4" />Knowledge digest file (JSON)</a>
         <span className="text-faint">Identifier: <code className="break-all text-xs">{c.id}</code></span>
       </p>
     </Page>
@@ -186,7 +186,7 @@ function SourceLink({ info }: { info: SrcInfo }) {
     <span className="inline-flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
       <span className="inline-flex items-center gap-1.5 text-faint"><span className={cn("size-2 rounded-full", K.dot)} />{K.one}</span>
       {info.kind === "v" && <VerseRef id={info.id} className={VERSE_CHIP}>{info.label}</VerseRef>}
-      <Link to={info.href} className="inline-flex min-w-0 items-center gap-1 font-medium text-ink hover:text-accent">
+      <Link to={info.href} className="inline-flex min-w-0 items-center gap-1 font-medium text-ink hover:text-accent max-sm:min-h-11">
         <span className="truncate">{info.kind === "v" ? "Open the verse" : info.label}</span><ArrowUpRight className="size-3.5 shrink-0" />
       </Link>
       {info.kind !== "v" && info.sub && <span className="text-faint">{info.sub}</span>}
@@ -215,7 +215,7 @@ function SourceGroup({ kind, list, info }: { kind: KgKind; list: KgSrc[]; info: 
           ); })}
         </ul>
       )}
-      {list.length > cap && <button type="button" onClick={() => setAll((a) => !a)} className="mt-2 text-sm text-accent hover:underline">{all ? "Show fewer" : `Show all ${nf(list.length)}`}</button>}
+      {list.length > cap && <button type="button" onClick={() => setAll((a) => !a)} className="mt-2 min-h-11 text-sm text-accent hover:underline sm:min-h-0">{all ? "Show fewer" : `Show all ${nf(list.length)}`}</button>}
     </div>
   );
 }
@@ -290,7 +290,7 @@ function EgoGraph({ concept }: { concept: Concept }) {
       <ul className="mt-2 flex flex-wrap justify-center gap-1.5" aria-label="Kinds of relation">
         {groups.map((g) => (
           <li key={g.rel}><button type="button" onPointerEnter={() => setHotRel(g.rel)} onPointerLeave={() => setHotRel(null)} onFocus={() => setHotRel(g.rel)} onBlur={() => setHotRel(null)}
-            className={cn("rounded-full border px-2.5 py-0.5 text-xs transition-colors", hotRel === g.rel ? "border-accent text-ink" : "border-line text-muted")}>{relWords(g.rel)} <span className="tabular-nums text-faint">{g.items.length}</span></button></li>
+            className={cn("rounded-full border px-2.5 py-0.5 text-xs transition-colors max-sm:min-h-11 max-sm:px-3", hotRel === g.rel ? "border-accent text-ink" : "border-line text-muted")}>{relWords(g.rel)} <span className="tabular-nums text-faint">{g.items.length}</span></button></li>
         ))}
       </ul>
     </div>

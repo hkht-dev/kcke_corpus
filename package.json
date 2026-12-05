@@ -10,6 +10,7 @@
     "typecheck": "tsc -b --noEmit",
     "release": "bash scripts/release/release.sh",
     "test:lock": "bash scripts/release/locktest.sh",
+    "test:flows": "node scripts/qa/flows.mjs",
     "index": "python3 scripts/build_index.py",
     "index:all": "python3 scripts/build_all.py --force",
     "index:stale": "python3 scripts/build_all.py",

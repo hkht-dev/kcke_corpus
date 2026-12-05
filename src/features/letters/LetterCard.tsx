@@ -30,8 +30,8 @@ export const LetterCard = memo(function LetterCard({ l, hideRecipient, layer }: 
         ? <Link to={to.day(l.d)} title={`${niceDate(l.d)}: everything from this day`} className={cn(stampBox, "relative z-10 order-last transition-colors hover:border-letters hover:bg-letters/20")}><span className="sr-only">{niceDate(l.d)}</span>{stamp}</Link>
         : <div className={cn(stampBox, "order-last")} title={niceDate(l.d)}><span className="sr-only">{niceDate(l.d)}</span>{stamp}</div>}
       <div className="flex min-w-0 flex-1 flex-col p-4 pb-5">
-        <h3 className="truncate font-sans text-base font-semibold leading-snug text-ink">
-          <Link to={to.letter(l.id)} className="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-accent">
+        <h3 className="font-sans text-base font-semibold leading-snug text-ink">
+          <Link to={to.letter(l.id)} className="block truncate outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-accent">
             {hideRecipient ? niceDate(l.d) : <>To {l.to}</>}
           </Link>
         </h3>

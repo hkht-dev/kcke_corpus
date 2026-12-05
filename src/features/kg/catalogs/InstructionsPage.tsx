@@ -35,7 +35,7 @@ function Item({ row, last, app, onApp }: { row: Row; last: boolean; app: string;
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {apps.slice(0, 5).map((a, i) => (
               <button key={`${a}${i}`} type="button" onClick={() => onApp(keys[i])} aria-pressed={keys[i] === app} title={`Instructions for ${a}`}
-                className={cn("chip !py-0 transition-colors hover:!border-accent/60 hover:!text-ink", keys[i] === app && "!border-accent/50 !bg-accent-soft !text-accent")}>{pretty(a)}</button>
+                className={cn("chip !py-0 transition-colors hover:!border-accent/60 hover:!text-ink max-sm:min-h-11 max-sm:!px-3", keys[i] === app && "!border-accent/50 !bg-accent-soft !text-accent")}>{pretty(a)}</button>
             ))}
             <ConceptChips ids={it.concepts} />
           </div>
@@ -80,7 +80,7 @@ function AppFilter({ ex, app, apps }: { ex: Explorer; app: string; apps: [string
           {apps.slice(9, 300).map((a) => <option key={a[0]} value={a[0]}>{pretty(a[1])} ({nf(a[2])})</option>)}
         </select>
       )}
-      {app && <button type="button" onClick={() => pick(null)} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-accent hover:underline"><X className="size-3" />All areas</button>}
+      {app && <button type="button" onClick={() => pick(null)} className="inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap text-xs text-accent hover:underline sm:min-h-0"><X className="size-3" />All areas</button>}
     </div>
   );
 }

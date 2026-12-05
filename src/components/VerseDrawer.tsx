@@ -10,6 +10,7 @@ import { Loading, nf } from "@/components/ui";
 import { Inline, RichText } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { fullLabel, isBengali, shortLabel, useResolvedVerse, VerseNotFound } from "@/features/reader/lib";
+import { scriptOfBook, useReadingFonts } from "@/features/reader/skeleton";
 
 export function VerseDrawer() {
   const id = useUi((s) => s.drawerVerse);
@@ -92,7 +93,10 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
   const lead = paras.slice(0, paras[0] && paras[0].length < 500 ? 2 : 1);
   const script = (v?.verse_text_devanagari ?? "").trim();
   const missKey = q.error instanceof VerseNotFound ? q.error.chapterKey : null;
-  const icon = "grid size-9 shrink-0 place-items-center rounded-full border border-line bg-bg text-muted transition-colors hover:border-accent/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-accent";
+  // opened from a talk or from another book, the panel may need a face the page did not: it waits for it, so the verse is
+  // drawn once instead of re-wrapping under the reader's eyes when the face arrives
+  const fontsReady = useReadingFonts(showScript ? scriptOfBook(book) : false);
+  const icon = "grid size-9 shrink-0 place-items-center rounded-full border border-line bg-bg text-muted transition-colors hover:border-accent/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-accent max-sm:size-11";
 
   return (
     <>
@@ -107,14 +111,14 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 scrollbar-thin">
-        {q.isLoading ? <Loading label="Opening the verse…" /> : !v ? (
+        {q.isLoading || !fontsReady ? <Loading label="Opening the verse…" /> : !v ? (
           <div className="py-10 text-center">
             <SearchX className="mx-auto size-9 text-faint" />
             <p className="mt-4 font-display text-xl text-ink">{shortLabel(id)} was not found</p>
             <p className="mx-auto mt-2 max-w-xs text-sm text-muted">The citation does not match a verse in the corpus — the numbering in the transcript may differ from the published edition.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
-              {missKey && <Link onClick={onClose} to={to.chapter(missKey)} className="inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent-soft px-4 py-2 text-sm text-ink hover:border-accent"><BookOpen className="size-4 text-accent" />Open {divisionLabel(missKey)}</Link>}
-              <Link onClick={onClose} to={to.book(book)} className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm text-muted hover:text-ink">Browse {BOOK_TITLES[book] ?? "the scriptures"}</Link>
+              {missKey && <Link onClick={onClose} to={to.chapter(missKey)} className="btn btn-primary"><BookOpen className="size-4" />Open {divisionLabel(missKey)}</Link>}
+              <Link onClick={onClose} to={to.book(book)} className="btn">Browse {BOOK_TITLES[book] ?? "the scriptures"}</Link>
             </div>
           </div>
         ) : (
@@ -141,10 +145,10 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
         )}
       </div>
 
-      {v && (
+      {v && fontsReady && (
         <footer className="flex flex-wrap items-center gap-2 border-t border-line bg-surface px-5 py-3.5">
           <Link onClick={onClose} to={to.verse(rid)} className="btn btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Open full verse<ArrowRight className="size-4" /></Link>
-          <Link onClick={onClose} to={`${to.chapter(key)}#v-${rid}`} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-sm text-muted hover:text-ink"><BookOpen className="size-4" />In chapter</Link>
+          <Link onClick={onClose} to={`${to.chapter(key)}#v-${rid}`} className="btn"><BookOpen className="size-4" />In chapter</Link>
           <span className="ml-auto text-right text-xs leading-tight text-muted">{n > 0 ? <>Cited <span className="font-semibold tabular-nums text-ink">{nf(n)}×</span><br />across the corpus</> : cites.data ? "Not cited elsewhere" : null}</span>
         </footer>
       )}

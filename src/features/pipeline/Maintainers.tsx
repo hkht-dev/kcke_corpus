@@ -1,5 +1,5 @@
 /**
- * "For maintainers" — the closed section at the foot of the coverage pages. Everything the people who run the extraction
+ * "Technical details" — the closed section at the foot of the coverage pages. Everything the people who run the extraction
  * need, in their own terms (stage 3, stage 4, orphans, quarantine, alias twins, empty files, unexpected names…), each term
  * explained in one line: the figures of the run, the exceptions listed in full, what the files contain, the verdicts they
  * carry, when they were made, with which extractor, the map of every group, and the naming rule.
@@ -434,8 +434,8 @@ export function Maintainers({ s, scope, rows, className }: { s: S4Summary; scope
         <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 outline-none hover:bg-[var(--hover)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-6 [&::-webkit-details-marker]:hidden">
           <Wrench aria-hidden className="size-4 shrink-0 text-faint" />
           <span className="min-w-0 flex-1">
-            <span id="maintainers-title" className="h-card block">For maintainers</span>
-            <span className="mt-0.5 block text-pretty text-sm text-muted">Files and folders, extractor versions, verdicts and the exceptions of the run, in the terms of the people who run the extraction — each term explained.</span>
+            <span id="maintainers-title" className="h-card block">Technical details</span>
+            <span className="mt-0.5 block text-pretty text-sm text-muted">Files and folders, extractor versions, verdicts and the exceptions of the run, in the terms of the people who run the extraction, each term explained.</span>
           </span>
           <span className="shrink-0 text-xs text-faint group-open/m:hidden">Show</span><span className="hidden shrink-0 text-xs text-faint group-open/m:inline">Hide</span>
           <ChevronDown aria-hidden className="size-5 shrink-0 text-muted transition-transform group-open/m:rotate-180" />

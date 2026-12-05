@@ -10,7 +10,7 @@ import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useSize, useWorld } from "./shared";
 
-export interface MiniMapPlace { lat: number; lng: number; weight: number; label?: string; slug?: string }
+export interface MiniMapPlace { lat: number; lng: number; weight: number; label?: string; slug?: string; /** drawn quietly (e.g. not yet reached at the month shown) */ dim?: boolean }
 export interface MiniMapLeg { a: [number, number]; b: [number, number]; hot?: boolean } // [lng, lat]
 export interface MiniMapProps {
   places: MiniMapPlace[];
@@ -87,18 +87,23 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
   // draw order: big first, small on top, the active place last of all
   const ordered = useMemo(() => (activeSlug ? [...pts.filter((d) => d.p.slug !== activeSlug), ...pts.filter((d) => d.p.slug === activeSlug)] : pts), [pts, activeSlug]);
   // greedy label placement in screen space: biggest places first, skip anything that would collide
+  //   a label that would run past the right edge is written on the left of its circle (1: right, -1: left)
   const labelled = useMemo(() => {
-    const out = new Set<MiniMapPlace>(); const boxes: [number, number, number, number][] = [];
+    const out = new Map<MiniMapPlace, 1 | -1>(); const boxes: [number, number, number, number][] = [];
     const k = tf.k; let tried = 0;
     for (const d of pts) {
       if (out.size >= labels || tried++ > labels * 4) break;
       if (!d.p.label) continue;
-      const x0 = d.x * k + d.r * Math.sqrt(k) + 3, y0 = d.y * k - 7, x1 = x0 + d.p.label.length * 6.1 + 4, y1 = y0 + 14;
-      if (boxes.some((b) => x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1])) continue;
-      boxes.push([x0, y0, x1, y1]); out.add(d.p);
+      const sx = d.x * k + tf.x, sy = d.y * k + tf.y, gap = d.r * Math.sqrt(k) + 3, w = d.p.label.length * 6.4 + 4;
+      const side: 1 | -1 = sx + gap + w > width - 2 ? -1 : 1;
+      const x0 = side === 1 ? sx + gap : sx - gap - w, x1 = x0 + w, y0 = sy - 7, y1 = sy + 7;
+      if (x0 < 2 || boxes.some((b) => x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1])) continue;
+      boxes.push([x0, y0, x1, y1]); out.set(d.p, side);
     }
     return out;
-  }, [pts, labels, tf.k]);
+  }, [pts, labels, tf.k, tf.x, tf.y, width]);
+  /** the side of its circle a label is written on: the placed side, else the side with room for it */
+  const sideOf = (p: MiniMapPlace, x: number, chars: number, px: number): 1 | -1 => labelled.get(p) ?? (x * tf.k + tf.x + 12 + chars * px > width - 2 ? -1 : 1);
   const legPaths = useMemo(() => (legs ?? []).map((l, i) => ({ i, hot: !!l.hot, d: path({ type: "LineString", coordinates: [l.a, l.b] }) ?? "" })).filter((l) => l.d), [legs, path]);
   const cur = useMemo(() => {
     if (!current) return null;
@@ -153,8 +158,8 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
                   onMouseEnter={() => { setHover({ p, x: x * k + tf.x, y: y * k + tf.y }); onHover?.(p); }} onMouseLeave={() => { setHover(null); onHover?.(null); }}
                   onFocus={() => setHover({ p, x: x * k + tf.x, y: y * k + tf.y })} onBlur={() => setHover(null)}
                   onClick={() => pick(p)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(p); } }}>
-                  <circle r={rr * 1.9} fill="var(--accent)" opacity={active ? 0.3 : 0.12} />
-                  <circle r={rr} fill={active ? "var(--ink)" : "var(--accent)"} fillOpacity={active ? 1 : 0.82} stroke="var(--bg)" strokeWidth={0.8 / k} filter={pts.length < 60 ? `url(#${glowId})` : undefined} />
+                  {!p.dim && <circle r={rr * 1.9} fill="var(--accent)" opacity={active ? 0.3 : 0.12} />}
+                  <circle r={rr} fill={active ? "var(--ink)" : p.dim ? "var(--faint)" : "var(--accent)"} fillOpacity={active ? 1 : p.dim ? 0.55 : 0.82} stroke="var(--bg)" strokeWidth={0.8 / k} filter={pts.length < 60 && !p.dim ? `url(#${glowId})` : undefined} />
                 </g>
               );
             })}
@@ -164,7 +169,8 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
               const active = !!activeSlug && p.slug === activeSlug;
               if (!p.label || !(active || labelled.has(p))) return null;
               const rr = (active ? Math.max(r, 5) : r) / Math.sqrt(k);
-              return <text key={(p.slug ?? p.label) + i} x={x + rr + 4 / k} y={y + 3.5 / k} fontSize={(active ? 12 : 10.5) / k} fontWeight={active ? 600 : 500} fill="var(--ink)" stroke="var(--bg)" strokeWidth={3 / k} paintOrder="stroke">{p.label}</text>;
+              const side = sideOf(p, x, p.label.length, active ? 7.3 : 6.4);
+              return <text key={(p.slug ?? p.label) + i} x={x + side * (rr + 4 / k)} y={y + 3.5 / k} textAnchor={side === 1 ? "start" : "end"} fontSize={(active ? 12 : 11) / k} fontWeight={active ? 600 : 500} fill="var(--ink)" stroke="var(--bg)" strokeWidth={3 / k} paintOrder="stroke">{p.label}</text>;
             })}
           </g>
           {cur && (
@@ -174,7 +180,7 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
                 {!still && <animate attributeName="opacity" values="0.9;0" dur="1.8s" repeatCount="indefinite" />}
               </circle>
               <circle r={4.5 / k} fill="var(--ink)" stroke="var(--accent)" strokeWidth={2 / k} />
-              {current?.label && <text x={9 / k} y={4 / k} fontSize={12.5 / k} fontWeight={600} fill="var(--ink)" stroke="var(--bg)" strokeWidth={3.5 / k} paintOrder="stroke">{current.label}</text>}
+              {current?.label && <text x={(cur.x * k + tf.x + 9 + current.label.length * 7.6 > width - 2 ? -9 : 9) / k} textAnchor={cur.x * k + tf.x + 9 + current.label.length * 7.6 > width - 2 ? "end" : "start"} y={4 / k} fontSize={12.5 / k} fontWeight={600} fill="var(--ink)" stroke="var(--bg)" strokeWidth={3.5 / k} paintOrder="stroke">{current.label}</text>}
             </g>
           )}
         </g>
@@ -189,9 +195,9 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
       )}
       {zoomable && (
         <div className="absolute bottom-2 right-2 flex flex-col gap-1">
-          <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.8)} className="grid size-8 place-items-center rounded-lg border border-line bg-surface/90 text-muted hover:text-ink"><Plus className="size-4" /></button>
-          <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.8)} className="grid size-8 place-items-center rounded-lg border border-line bg-surface/90 text-muted hover:text-ink"><Minus className="size-4" /></button>
-          <button type="button" aria-label="Reset map" onClick={reset} className="grid size-8 place-items-center rounded-lg border border-line bg-surface/90 text-muted hover:text-ink"><RotateCcw className="size-3.5" /></button>
+          <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.8)} className="grid size-8 place-items-center rounded-lg border border-line bg-surface/90 text-muted hover:text-ink max-sm:size-11"><Plus className="size-4" /></button>
+          <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.8)} className="grid size-8 place-items-center rounded-lg border border-line bg-surface/90 text-muted hover:text-ink max-sm:size-11"><Minus className="size-4" /></button>
+          <button type="button" aria-label="Reset map" onClick={reset} className="grid size-8 place-items-center rounded-lg border border-line bg-surface/90 text-muted hover:text-ink max-sm:size-11"><RotateCcw className="size-3.5" /></button>
         </div>
       )}
     </div>

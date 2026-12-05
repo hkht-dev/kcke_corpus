@@ -93,6 +93,8 @@ function buildMonths(groups: S4Group[]) {
     oddFiles: odd.reduce((a, g) => a + g.files, 0), oddGaps: odd.reduce((a, g) => a + g.none + g.partial, 0),
   };
 }
+/** The drawing's height before its box is measured: the box is the page width less the page and card padding (R1 wide page). */
+const guessHeight = () => (typeof window === "undefined" ? 264 : window.innerWidth - (window.innerWidth >= 640 ? 100 : 66) >= 640 ? 264 : 224);
 const runWords = (months: Month[], r: Run, short = false) => (r.from === r.to ? monthWords(months[r.from].key, short) : `${monthWords(months[r.from].key, short)} – ${monthWords(months[r.to].key, short)}`);
 
 /** A dated collection month by month. `selected` outlines one month (the one the list below is narrowed to). */
@@ -139,6 +141,9 @@ export function MonthFigure({ coll, selected, className, as }: { coll: S4Collect
       chart={
         <div>
           <div ref={box} className="min-w-0">
+            {/* until the box is measured, hold the drawing's height: a page restored to a scroll position (back / forward)
+                must not grow above the reader after the router has put them there */}
+            {width === 0 && <div aria-hidden style={{ height: guessHeight() }} />}
             {width > 0 && (
               <svg width={width} height={H} role="img" className="block select-none overflow-visible"
                 aria-label={`${name} by month, ${model.first} to ${model.last}: ${nf(coll.complete)} of ${nf(coll.stage3Files)} have their knowledge file${waiting ? `; ${nf(waiting)} are waiting, in ${runs.map((r) => runWords(months, r)).join(" and ")}` : ""}. The Table view lists every month.`}>
@@ -213,7 +218,7 @@ export function MonthFigure({ coll, selected, className, as }: { coll: S4Collect
                   {monthWords(m.key)} <span className="tabular-nums text-muted">{nf(m.waiting + m.partial)}</span>
                 </Link>
               ))}
-              {waitingMonths.length > 12 && <Link to={listHref(coll.key, null, null, true)} className="font-medium text-accent hover:underline">and {nf(waitingMonths.length - 12)} more months</Link>}
+              {waitingMonths.length > 12 && <Link to={listHref(coll.key, null, null, true)} className="inline-flex min-h-11 items-center font-medium text-accent hover:underline sm:min-h-0">and {nf(waitingMonths.length - 12)} more months</Link>}
             </div>
           )}
         </div>
@@ -231,7 +236,7 @@ export function MonthFigure({ coll, selected, className, as }: { coll: S4Collect
           {[model.early.files > 0 ? `${plural(model.early.files, one, many)} of ${model.early.from === model.early.to ? model.early.from : `${model.early.from}–${model.early.to}`}` : "",
             model.oddFiles > 0 ? `${plural(model.oddFiles, one, many)} without a month or a date` : ""].filter(Boolean).join(" and ")}
           {model.oddGaps > 0 ? <> — {nf(model.oddGaps)} of them {model.oddGaps === 1 ? "is" : "are"} waiting.</> : <> — all of them have their knowledge file.</>}{" "}
-          <Link to={listHref(coll.key, null, null, waiting > 0)} className="whitespace-nowrap font-medium text-accent hover:underline">{waiting > 0 ? `List the ${nf(waiting)} waiting ${waiting === 1 ? one : many}` : `List the ${many}`} <ArrowRight aria-hidden className="inline-block size-3.5 align-[-0.15em]" /></Link>
+          <Link to={listHref(coll.key, null, null, waiting > 0)} className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap font-medium text-accent hover:underline sm:inline sm:min-h-0">{waiting > 0 ? `List the ${nf(waiting)} waiting ${waiting === 1 ? one : many}` : `List the ${many}`} <ArrowRight aria-hidden className="inline-block size-3.5 align-[-0.15em]" /></Link>
         </>
       ) : undefined} />
   );
@@ -319,7 +324,7 @@ export function GroupFigure({ coll, rows, selected, className, as }: { coll: S4C
             nf(b.files), nf(b.complete), nf(b.waiting + b.partial), ...(coll.excluded > 0 ? [nf(b.excluded)] : []),
           ])} />
       }
-      footer={<Link to={listHref(coll.key, null, null, waiting > 0)} className="whitespace-nowrap font-medium text-accent hover:underline">{waiting > 0 ? `List the ${nf(waiting)} waiting ${waiting === 1 ? one : many}` : `List the ${many}`} <ArrowRight aria-hidden className="inline-block size-3.5 align-[-0.15em]" /></Link>} />
+      footer={<Link to={listHref(coll.key, null, null, waiting > 0)} className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap font-medium text-accent hover:underline sm:inline sm:min-h-0">{waiting > 0 ? `List the ${nf(waiting)} waiting ${waiting === 1 ? one : many}` : `List the ${many}`} <ArrowRight aria-hidden className="inline-block size-3.5 align-[-0.15em]" /></Link>} />
   );
 }
 

@@ -35,7 +35,7 @@ const SORTS: Record<string, { label: string; cmp: (a: LectureStub, b: LectureStu
 function Facet({ active, onClick, children, count, dot, disabled, title }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; disabled?: boolean; title?: string }) {
   return (
     <button type="button" aria-pressed={active} onClick={onClick} disabled={disabled && !active} title={title}
-      className={cn("chip shrink-0 !py-1 transition-colors max-sm:min-h-9 max-sm:!px-3", active ? CHIP_ON : "hover:border-faint hover:text-ink", disabled && !active && "opacity-40")}>
+      className={cn("chip shrink-0 !py-1 transition-colors max-sm:min-h-11 max-sm:!px-3", active ? CHIP_ON : "hover:border-faint hover:text-ink", disabled && !active && "opacity-40")}>
       {dot && <span className="size-2 rounded-full" style={{ background: dot }} aria-hidden />}
       {children}
       {count != null && <span className={cn("tabular-nums", !active && "text-faint")}>{nf(count)}</span>}
@@ -229,7 +229,7 @@ export default function LecturesPage() {
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.06 }} className="card flex min-w-0 flex-col p-4 sm:p-5" aria-label="Places with the most talks">
           <div className="mb-3 flex items-baseline justify-between gap-2">
             <h2 className="h-card">Where he spoke</h2>
-            <Link to={to.globe()} className="text-xs text-muted hover:text-accent">Globe →</Link>
+            <Link to={to.globe()} className="text-xs text-muted hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Globe →</Link>
           </div>
           {topPlaces.length === 0 && <p className="text-sm text-muted">No located talks match these filters.</p>}
           <ol className="space-y-1">
@@ -237,7 +237,7 @@ export default function LecturesPage() {
               <li key={slug}>
                 <button type="button" aria-pressed={place === slug} onClick={() => set({ place: place === slug ? null : slug })}
                   title={`Show talks given in ${view.placeNames.get(slug) ?? slug}`}
-                  className={cn("group grid w-full grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-x-2 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-raised", place === slug && "bg-accent-soft")}>
+                  className={cn("group grid w-full grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-x-2 rounded-lg px-1.5 py-1 text-left max-sm:min-h-11 transition-colors hover:bg-raised", place === slug && "bg-accent-soft")}>
                   <span className="text-xs tabular-nums text-faint">{i + 1}</span>
                   <span className="truncate text-sm text-ink group-hover:text-accent">{view.placeNames.get(slug) ?? slug}</span>
                   <span className="text-xs tabular-nums text-muted">{nf(n)}</span>
@@ -287,15 +287,15 @@ export default function LecturesPage() {
           {view.cats.map(([c, n]) => <Facet key={c} active={cat === c} onClick={() => set({ cat: cat === c ? null : c })} count={n} dot={talkKindColor(c)}>{catLabel(c)}</Facet>)}
         </FacetRow>
         <FacetRow label="Place">
-          <label className={cn("chip shrink-0 !py-0 !pr-1 max-sm:min-h-9", place && CHIP_ON)}>
+          <label className={cn("chip shrink-0 !py-0 !pr-1 max-sm:min-h-11", place && CHIP_ON)}>
             <MapPin className="size-3.5" aria-hidden /><span className="sr-only">Place</span>
-            <select value={place ?? ""} onChange={(e) => set({ place: e.target.value || null })} className={cn("max-w-56 bg-transparent py-1 text-xs focus:outline-none", place ? "text-accent" : "text-ink")}>
+            <select value={place ?? ""} onChange={(e) => set({ place: e.target.value || null })} className={cn("max-w-56 bg-transparent py-1 text-xs focus:outline-none max-sm:h-11", place ? "text-accent" : "text-ink")}>
               <option value="" className="bg-surface text-ink">Any of {nf(view.places.length)} places</option>
               {place && !view.places.some(([slug]) => slug === place) && <option value={place} className="bg-surface text-ink">{view.placeNames.get(place) ?? place} (0)</option>}
               {view.places.map(([slug, n]) => <option key={slug} value={slug} className="bg-surface text-ink">{view.placeNames.get(slug) ?? slug} ({n})</option>)}
             </select>
           </label>
-          {place && <button type="button" onClick={() => set({ place: null })} className="chip shrink-0 !py-1 hover:border-faint hover:text-ink max-sm:min-h-9"><X className="size-3" aria-hidden />Any place</button>}
+          {place && <button type="button" onClick={() => set({ place: null })} className="chip shrink-0 !py-1 hover:border-faint hover:text-ink max-sm:min-h-11"><X className="size-3" aria-hidden />Any place</button>}
         </FacetRow>
         {/* the verse a class is about: book › canto or līlā › chapter › verse */}
         {(tv || view.topics.length > 0) && (
@@ -304,9 +304,9 @@ export default function LecturesPage() {
               <span key={k} className="inline-flex shrink-0 items-center gap-1">
                 {i > 0 && <ChevronRight className="size-3 text-faint" aria-hidden />}
                 {i < trail.length - 1
-                  ? <button type="button" onClick={() => set({ tv: k })} title={`Widen to ${topicLabel(k)}`} className="chip !py-1 hover:border-faint hover:text-ink max-sm:min-h-9 max-sm:!px-3">{topicStep(k)}</button>
+                  ? <button type="button" onClick={() => set({ tv: k })} title={`Widen to ${topicLabel(k)}`} className="chip !py-1 hover:border-faint hover:text-ink max-sm:min-h-11 max-sm:!px-3">{topicStep(k)}</button>
                   : (
-                    <button type="button" aria-pressed onClick={() => set({ tv: topicParent(k) })} title={`Remove the filter “${topicLabel(k)}”`} className={cn("chip !py-1 max-sm:min-h-9 max-sm:!px-3", CHIP_ON)}>
+                    <button type="button" aria-pressed onClick={() => set({ tv: topicParent(k) })} title={`Remove the filter “${topicLabel(k)}”`} className={cn("chip !py-1 max-sm:min-h-11 max-sm:!px-3", CHIP_ON)}>
                       {topicStep(k)}<X className="size-3" aria-hidden /><span className="sr-only">(remove)</span>
                     </button>
                   )}
@@ -328,7 +328,7 @@ export default function LecturesPage() {
             <>
               <p className="min-w-0">Each talk is counted once: {nf(dupTotal)} recordings are filed twice in the archive ({nf(files)} transcript files in all), and the second file is left out of the list, the totals and the chart.</p>
               <button type="button" role="switch" aria-checked={dups} onClick={() => set({ dups: dups ? null : "1" })} disabled={!dups && view.dupHere === 0}
-                className={cn("inline-flex shrink-0 items-center gap-2 rounded-full border px-2.5 py-1 transition-colors disabled:opacity-50", dups ? "border-accent bg-accent-soft text-ink" : "border-line hover:border-faint hover:text-ink")}>
+                className={cn("inline-flex shrink-0 items-center gap-2 rounded-full border px-2.5 py-1 transition-colors disabled:opacity-50 max-sm:min-h-11 max-sm:px-3", dups ? "border-accent bg-accent-soft text-ink" : "border-line hover:border-faint hover:text-ink")}>
                 <span aria-hidden className={cn("relative h-3.5 w-6 rounded-full transition-colors", dups ? "bg-accent" : "bg-line")}><span className={cn("absolute top-0.5 size-2.5 rounded-full bg-surface transition-[left]", dups ? "left-3" : "left-0.5")} /></span>
                 Show duplicate recordings ({nf(view.dupHere)})
               </button>
@@ -339,7 +339,7 @@ export default function LecturesPage() {
         <div className="flex min-h-9 flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted">
           {s4c && s4c.stage3Files > 0 && (
             <>
-              <Link to={s4To.collection("lectures")} className="inline-flex items-center gap-1 underline-offset-4 hover:text-accent hover:underline">
+              <Link to={s4To.collection("lectures")} className="inline-flex items-center gap-1 underline-offset-4 hover:text-accent hover:underline max-sm:min-h-11">
                 {s4c.complete === s4c.stage3Files
                   ? <>All {nf(s4c.stage3Files)} transcript files have a knowledge layer</>
                   : <>{nf(s4c.complete)} of {nf(s4c.stage3Files)} transcript files have a knowledge layer{s4c.partial > 0 ? `, ${nf(s4c.partial)} in part` : ""}{s4c.none > 0 ? `, ${nf(s4c.none)} not yet` : ""}</>}

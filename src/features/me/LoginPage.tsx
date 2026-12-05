@@ -21,23 +21,25 @@ export default function LoginPage() {
   const [leaving, setLeaving] = useState(false);
 
   return (
-    <Page className="max-w-xl">
+    // the page keeps the site's column (its title sits where every other title sits); the form keeps a short line
+    <Page>
       <PageHeader eyebrow={accessRequired ? "Your account" : "Optional"} title={user ? "Your account" : "Sign in"} crumbs={[{ label: "My Atlas", to: "/me" }, { label: user ? "Account" : "Sign in" }]}
         lede={accessRequired
           ? "Vāṇī Atlas is open to approved members only. Your reading time, streak, bookmarks and notes are kept with your account and follow you to every device."
           : "The whole site works without an account. Signing in only keeps your reading time, streak, bookmarks and notes in step across your devices."} />
+      <div className="max-w-xl">
       {!configured ? (
         <div className="card p-6">
-          <h2 className="font-display text-xl font-semibold text-ink">Not configured yet</h2>
+          <h2 className="h-card">Not configured yet</h2>
           <p className="mt-2 text-muted">Sign-in has not been switched on for this copy of the site. Nothing is lost: your reading time, bookmarks and notes are kept on this device.</p>
-          <Link to="/me" className={`${primary} mt-5`}>Go to my reading</Link>
+          <Link to="/me" className={`${primary} mt-5`}>Open My Atlas</Link>
         </div>
       ) : loading ? <Loading /> : user ? (
         <div className="card p-6">
           <div className="flex items-center gap-3">
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent"><Check aria-hidden className="size-5" /></span>
             <div className="min-w-0">
-              <h2 className="truncate font-display text-xl font-semibold text-ink">Signed in as {displayName(user)}</h2>
+              <h2 className="h-card truncate">Signed in as {displayName(user)}</h2>
               <p className="truncate text-sm text-muted">{user.email}{accessRequired && <> · {isAdmin ? "Administrator" : "Approved member"}</>}</p>
             </div>
           </div>
@@ -47,7 +49,7 @@ export default function LoginPage() {
               : "What you had read on this device has been merged into your account."}
           </p>
           <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <Link to="/me" className={primary}>Go to my reading</Link>
+            <Link to="/me" className={primary}>Open My Atlas</Link>
             <button type="button" className={secondary} disabled={leaving} onClick={() => { setLeaving(true); void signOut().finally(() => setLeaving(false)); }}>
               <LogOut aria-hidden className="size-4" />{leaving ? "Signing out…" : "Sign out"}
             </button>
@@ -61,13 +63,14 @@ export default function LoginPage() {
       ) : accessRequired ? (
         // only reachable offline (the gate lets a known reader through without a session)
         <div className="card p-6">
-          <h2 className="font-display text-xl font-semibold text-ink">You are offline</h2>
+          <h2 className="h-card">You are offline</h2>
           <p className="mt-2 text-muted">You are reading what is saved on this device. Signing in needs a connection.</p>
-          <Link to="/me" className={`${primary} mt-5`}>Go to my reading</Link>
+          <Link to="/me" className={`${primary} mt-5`}>Open My Atlas</Link>
         </div>
       ) : (
         <SignInPanel lede="Sign in to keep your reading time, bookmarks and notes in step across your devices." />
       )}
+      </div>
     </Page>
   );
 }

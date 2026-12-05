@@ -149,12 +149,12 @@ function PurportPara({ n, text, href, target }: { n: number; text: string; href:
     <div id={`p${n}`} className={cn("group/para relative scroll-mt-28 rounded-xl transition-colors duration-700", target && "bg-accent-soft/50 px-3 pt-3 -mx-3 ring-1 ring-accent/30")}>
       <RichText text={text} className="text-ink/95" />
       <button type="button" onClick={() => copy(href)} aria-label={`Copy link to paragraph ${n}`} title={`Copy link to paragraph ${n}`}
-        className={cn("absolute -left-11 top-1 hidden h-7 items-center gap-1 rounded-full px-1.5 text-xs tabular-nums text-faint transition-opacity hover:text-accent focus-visible:opacity-100 lg:inline-flex",
+        className={cn("no-print absolute -left-11 top-1 hidden h-7 items-center gap-1 rounded-full px-1.5 text-xs tabular-nums text-faint transition-opacity hover:text-accent focus-visible:opacity-100 lg:inline-flex",
           copied ? "opacity-100" : "opacity-0 group-hover/para:opacity-100")}>
         {copied ? <Check className="size-3.5 text-accent" /> : <Link2 className="size-3.5" />}<span>{n}</span>
       </button>
       <button type="button" onClick={() => copy(href)} aria-label={`Copy link to paragraph ${n}`}
-        className="-mt-3 mb-4 flex items-center gap-1 text-xs tabular-nums text-faint hover:text-accent lg:hidden">
+        className="no-print relative -mt-3 mb-4 flex w-fit items-center gap-1 text-xs tabular-nums text-faint after:absolute after:-inset-x-3 after:-inset-y-3.5 hover:text-accent lg:hidden">
         {copied ? <Check className="size-3 text-accent" /> : <Link2 className="size-3" />}{copied ? "Link copied" : `¶ ${n}`}
       </button>
     </div>

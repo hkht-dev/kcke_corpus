@@ -150,7 +150,7 @@ export default function PersonPage() {
       <LensBanner className="mb-4" />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat tone="letters" label="Letters received" value={nf(lens.active && ready ? inLens.T : nLetters)}
-          sub={ofAll(nLetters) ?? (nLetters > 0 ? <Link to={`${to.letters()}?to=${encodeURIComponent(p.slug)}`} className="hover:text-accent">Open in the letter explorer →</Link> : undefined)} />
+          sub={ofAll(nLetters) ?? (nLetters > 0 ? <Link to={`${to.letters()}?to=${encodeURIComponent(p.slug)}`} className="hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Open in the letter explorer →</Link> : undefined)} />
         <Stat tone="lectures" label="Talks with their voice" value={nf(lens.active && ready ? inLens.L : nTalks)}
           sub={ofAll(nTalks) ?? (twice > 0 ? `${nf(nFiles)} transcript files; each recording counted once` : nTalks > 0 ? "Recorded talks & conversations" : undefined)} />
         <Stat label={lens.active ? "In the record · all years" : "In the record"} value={years ?? "—"} sub={p.first && p.last ? `${niceDate(p.first, true)} → ${niceDate(p.last, true)}` : undefined} />
@@ -215,7 +215,7 @@ export default function PersonPage() {
         </>
       )}
       <p className="mt-8 text-xs text-faint">
-        <a href={indexUrl(`people/${encodeURIComponent(p.slug)}.json`)} className="inline-flex items-center gap-1.5 hover:text-accent"><FileJson className="size-3.5" />View this person's index record (JSON)</a>
+        <a href={indexUrl(`people/${encodeURIComponent(p.slug)}.json`)} className="inline-flex items-center gap-1.5 hover:text-accent max-sm:min-h-11"><FileJson className="size-3.5" />View this person's index record (JSON)</a>
       </p>
     </Page>
   );
@@ -270,7 +270,7 @@ function Portrait({ p, lensOn, letters, talks }: { p: PortraitData; lensOn: bool
     const row = (label: string, x: Dated, note?: string) => (
       <li className="flex items-baseline gap-3">
         <span className="w-[4.75rem] shrink-0 text-xs text-faint">{label}</span>
-        <Link to={to.letter(x.l.id)} className="group min-w-0 flex-1">
+        <Link to={to.letter(x.l.id)} className="group min-w-0 flex-1 max-sm:py-3">
           <span className="text-ink underline decoration-line underline-offset-4 group-hover:text-accent group-hover:decoration-accent">{niceDate(x.d, true)}</span>
           <span className="text-faint">{x.l.loc ? ` · ${x.l.loc}` : ""}{note ? ` · ${note}` : ""}</span>
         </Link>
@@ -337,7 +337,7 @@ function TallyCard({ title, aside, rows, color, unit, more = "more place" }: { t
       <ol className="space-y-1.5">
         {shown.map((r) => (
           <li key={r.key} className="grid grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)_2.5rem] items-center gap-2 text-sm">
-            {r.href ? <Link to={r.href} className="truncate text-ink hover:text-accent">{r.label}</Link> : <span className="truncate text-ink">{r.label}</span>}
+            {r.href ? <Link to={r.href} className="truncate text-ink hover:text-accent max-sm:py-3">{r.label}</Link> : <span className="truncate text-ink">{r.label}</span>}
             <span aria-hidden className="h-2 rounded-r-[4px]" style={{ width: `${Math.max(2, (r.n / top) * 100)}%`, background: color }} />
             <span className="text-right tabular-nums text-muted">{nf(r.n)}<span className="sr-only"> {r.n === 1 ? unit : `${unit}s`}</span></span>
           </li>
@@ -481,8 +481,8 @@ function ActivityTimeline({ items, lens, month, onMonth }: { items: Item[]; lens
         )}
       </div>
       {/* the same numbers as text */}
-      <table className="sr-only">
-        <caption>{summary} per year, {model.y0} to {model.y1}{model.undated > 0 ? `; ${plural(model.undated, "item")} without a known month ${model.undated === 1 ? "is" : "are"} not included` : ""}.</caption>
+      <table className="sr-only table-fixed">
+        <caption className="whitespace-normal">{summary} per year, {model.y0} to {model.y1}{model.undated > 0 ? `; ${plural(model.undated, "item")} without a known month ${model.undated === 1 ? "is" : "are"} not included` : ""}.</caption>
         <thead><tr><th scope="col">Year</th>{maxL > 0 && <th scope="col">Letters received</th>}{maxT > 0 && <th scope="col">Talks</th>}</tr></thead>
         <tbody>{model.perYear.map((r) => <tr key={r.y}><th scope="row">{r.y}</th>{maxL > 0 && <td>{r.letters}</td>}{maxT > 0 && <td>{r.talks}</td>}</tr>)}</tbody>
       </table>

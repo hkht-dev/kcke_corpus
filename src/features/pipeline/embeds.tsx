@@ -64,18 +64,21 @@ export function Stage4Dot({ kind, id, status, link, showLabel, className }: { ki
 
 const NB = " ";   // keeps each "·" with the words before it when the line wraps
 
+/** A talk, and a chapter in several chunks, have one knowledge file per part: the line then speaks of files, and counts parts. */
+const manyFiles = (item: S4Item) => item.expected > 1;
 /**
- * What the line may add after "extracted". The knowledge panel above it counts the concepts shown in the study notes — a
- * selection (seven for Bg. 2.13) — while the file holds all of them (twenty-one): so a concept count is always said to be
- * that of the full file, and a text of several parts gives its parts instead.
+ * What the line adds after "extracted" (ruling 1: "Knowledge file: extracted · 21 concepts · File and status →").
+ * One file: the concepts it holds — all of them, as the file has them (the study notes above show a selection).
+ * Several files (a talk's segments, a chapter's parts): how many parts; concept counts summed over parts would count a
+ * concept again in every part that names it.
  */
 function markerDetail(kind: S4Kind, item: S4Item): string | null {
   const [one, many] = KIND_PART[kind];
   if (item.status === "partial") return `${nf(item.present)} of ${nf(item.expected)} ${many}`;
   if (item.status !== "complete") return null;
-  if (kind === "l" || item.expected > 1) return plural(item.expected, one, many);
-  if (item.empty >= item.present) return "empty: no concepts or key points";
-  return item.counts.concepts > 0 ? `${plural(item.counts.concepts, "concept", "concepts")} in the full file` : null;
+  if (manyFiles(item)) return plural(item.expected, one, many);
+  if (item.empty >= item.present) return "the file is empty";
+  return item.counts.concepts > 0 ? plural(item.counts.concepts, "concept", "concepts") : null;
 }
 const MARKER_WORDS: Record<S4Status, (kind: S4Kind) => string> = {
   complete: () => "extracted",
@@ -95,12 +98,13 @@ export function Stage4Card({ kind, id, className }: { kind: S4Kind; id: string; 
   if (isError || item === null) return null;
   if (isLoading || !item) return <div aria-hidden className={cn("min-h-6", className)} />;
   const s = STATUS[item.status], detail = markerDetail(kind, item);
+  const several = item.exists && manyFiles(item);
   return (
     <p data-s4-marker={item.status} className={cn("no-print min-w-0 text-pretty font-sans text-sm leading-6 text-muted", className)}>
       <s.Icon aria-hidden className={cn("mr-1.5 inline-block size-3.5 align-[-0.15em]", s.text)} />
-      Knowledge file: {MARKER_WORDS[item.status](kind)}{detail && <>{NB}· {detail}</>}{NB}·{" "}
+      {several ? "Knowledge files" : "Knowledge file"}: {MARKER_WORDS[item.status](kind)}{detail && <>{NB}· {detail}</>}{NB}·{" "}
       <Link to={s4To.item(kind, id)} className="whitespace-nowrap font-medium text-accent underline-offset-4 outline-none hover:underline focus-visible:underline">
-        {item.exists ? "File and status" : "Status"}<ArrowRight aria-hidden className="ml-1 inline-block size-3.5 align-[-0.15em]" />
+        {item.exists ? (several ? "Files and status" : "File and status") : "Status"}<ArrowRight aria-hidden className="ml-1 inline-block size-3.5 align-[-0.15em]" />
       </Link>
     </p>
   );

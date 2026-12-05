@@ -73,7 +73,7 @@ function YearChart({ rows, slug, name, lens }: { rows: YearRow[]; slug: string; 
         <span className="text-faint sm:ml-auto">{lens.active ? "Years outside the time lens are dimmed · " : ""}Select a coloured segment to open those talks or letters</span>
       </div>
       <details className="mt-3 text-sm">
-        <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs font-medium text-accent hover:underline">Show these numbers as a table</summary>
+        <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs font-medium text-accent hover:underline max-sm:min-h-11">Show these numbers as a table</summary>
         <div className="scrollbar-thin mt-2 max-h-72 overflow-auto rounded-lg border border-line">
           <table className="w-full text-right tabular-nums">
             <caption className="sr-only">Talks and letters recorded in {name}, by year</caption>
@@ -239,7 +239,7 @@ export default function PlacePage() {
                 : <div className="grid h-40 place-items-center px-6 text-center text-sm text-faint">This place has not been located on the map yet.</div>}
               <div className="flex items-center justify-between border-t border-line px-4 py-2.5 text-xs text-muted">
                 <span className="tabular-nums">{hasGeo ? `${Math.abs(place.lat!).toFixed(2)}°${place.lat! >= 0 ? "N" : "S"}, ${Math.abs(place.lng!).toFixed(2)}°${place.lng! >= 0 ? "E" : "W"}` : "No coordinates"}</span>
-                <Link to={`${to.globe()}?place=${place.slug}`} className="font-medium text-accent hover:underline">On the globe <ArrowRight className="inline size-3.5" aria-hidden /></Link>
+                <Link to={`${to.globe()}?place=${place.slug}`} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:gap-1">On the globe <ArrowRight className="inline size-3.5" aria-hidden /></Link>
               </div>
             </div>
             <section className="card p-5 sm:p-6" aria-labelledby="place-years">
@@ -278,7 +278,7 @@ export default function PlacePage() {
                   </li>
                 ))}
               </ul>
-              {stay.rows.length > 12 && <button type="button" className="btn btn-sm mt-3" aria-expanded={allStays} onClick={() => setAllStays((v) => !v)}>{allStays ? "Show the first 12 stays" : `Show all ${nf(stay.rows.length)} stays`}</button>}
+              {stay.rows.length > 12 && <button type="button" className="btn btn-sm mt-3 max-sm:h-11" aria-expanded={allStays} onClick={() => setAllStays((v) => !v)}>{allStays ? "Show the first 12 stays" : `Show all ${nf(stay.rows.length)} stays`}</button>}
             </section>
           )}
 
@@ -288,7 +288,7 @@ export default function PlacePage() {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <Tabs idBase="place-list" aria-label="Talks or letters" value={showTab} onChange={setTab}
                 tabs={[{ id: "talks", label: "Talks", count: nf(talks.length), disabled: talks.length === 0 }, { id: "letters", label: "Letters", count: nf(lets.length), disabled: lets.length === 0 }]} />
-              <Link to={showTab === "talks" ? talksIn(place.slug) : lettersIn(place.slug)} className="text-sm font-medium text-accent hover:underline">{showTab === "talks" ? "Filter and search these talks" : "Filter and search these letters"} <ArrowRight className="inline size-3.5" aria-hidden /></Link>
+              <Link to={showTab === "talks" ? talksIn(place.slug) : lettersIn(place.slug)} className="text-sm font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:gap-1">{showTab === "talks" ? "Filter and search these talks" : "Filter and search these letters"} <ArrowRight className="inline size-3.5" aria-hidden /></Link>
             </div>
             {talks.length + lets.length === 0 ? <Empty>{lens.active ? "Nothing recorded at this place falls inside the time lens." : "No talks or letters are linked to this place."}</Empty> : (
               <>

@@ -59,7 +59,7 @@ let listening = false;
 /**
  * Vite announces every failed lazy import (and its CSS) with a `vite:preloadError` event on window. Reload instead of
  * letting the piece fail — unless the reader is typing (a note or a query would be lost; the next page change reloads).
- * Called once, when the app starts (components/Layout).
+ * Called once, when the app starts (src/App.tsx).
  */
 export function recoverFromStaleChunks() {
   if (listening || typeof window === "undefined") return;

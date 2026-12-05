@@ -33,7 +33,7 @@ function useConceptNames(): { name: (id: string) => string | null; failed: boole
 const nameFromId = (id: string) => human(id.replace(/^[A-Za-z]+_/, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2"));
 
 /* ------------------------------------------------------------------ one question */
-const CHIP = "chip no-underline hover:border-accent hover:text-accent focus-visible:border-accent max-md:min-h-9 max-md:px-3";
+const CHIP = "chip no-underline hover:border-accent hover:text-accent focus-visible:border-accent max-md:min-h-11 max-md:px-3";
 
 function Wording({ id, q, open, onToggle, width }: { id: string; q: string; open: boolean; onToggle: () => void; width: number }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -49,7 +49,7 @@ function Wording({ id, q, open, onToggle, width }: { id: string; q: string; open
       <h3 ref={ref} id={id} className={cn("font-serif text-[1.0625rem] font-normal leading-[1.6] text-ink [text-wrap:pretty]", !open && "line-clamp-6")}>
         <Inline text={body} />{note && <span className="font-sans text-[0.8125rem] text-muted"> {note}</span>}
       </h3>
-      {(over || open) && <button type="button" aria-expanded={open} onClick={onToggle} className="mt-1 py-1 text-xs font-medium text-accent hover:underline">{open ? "Less" : "More"}</button>}
+      {(over || open) && <button type="button" aria-expanded={open} onClick={onToggle} className="mt-1 inline-flex items-center py-1 text-xs font-medium text-accent hover:underline max-md:min-h-11">{open ? "Less" : "More"}</button>}
     </div>
   );
 }
@@ -58,11 +58,11 @@ const Dot = () => <span aria-hidden className="text-faint">·</span>;
 
 function Meta({ it }: { it: KgAskedItem }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[0.8125rem] leading-5 text-muted">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[0.8125rem] leading-5 text-muted max-md:gap-y-2.5">
       {it.who
         ? <span className="inline-flex items-center gap-1.5">Asked by{" "}
             {it.whoSlug
-              ? <Link to={to.person(it.whoSlug)} className="rounded-full bg-raised px-2 py-0.5 font-medium text-muted no-underline transition-colors hover:text-accent" title={`Open the page of ${it.who}`}>{it.who}</Link>
+              ? <Link to={to.person(it.whoSlug)} className="relative rounded-full bg-raised px-2 py-0.5 font-medium text-muted no-underline transition-colors hover:text-accent max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-2.5 max-md:after:content-['']" title={`Open the page of ${it.who}`}>{it.who}</Link>
               : <span className="rounded-full bg-raised px-2 py-0.5 font-medium text-muted" title="The transcript labels this speaker but does not name them">{it.who}</span>}
           </span>
         : <span className="text-faint" title="The transcript does not say who asked">Asker not recorded</span>}

@@ -74,7 +74,7 @@ function Asker({ it }: { it: QaItem }) {
   const a = askerLabel(it.who);       // "Question [translated]" and the like are labels, not names
   const cls = "inline-flex max-w-full items-center rounded-full bg-raised px-2 py-0.5 font-sans text-xs font-medium text-muted";
   return it.whoSlug
-    ? <Link to={to.person(it.whoSlug)} title={`${it.who} — letters and talks`} className={cn(cls, "underline-offset-2 hover:text-ink hover:underline")}><span className="truncate">{a.name}</span></Link>
+    ? <Link to={to.person(it.whoSlug)} title={`${it.who} — letters and talks`} className={cn(cls, "underline-offset-2 hover:text-ink hover:underline max-sm:min-h-11 max-sm:px-3")}><span className="truncate">{a.name}</span></Link>
     : <span title={a.note} className={cls}><span className="truncate">{a.name}</span></span>;
 }
 
@@ -99,13 +99,13 @@ const QaCard = memo(function QaCard({ it, featured }: { it: QaItem; featured?: b
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-xs">
         <span className="chip !px-2 !py-0.5"><span className="size-1.5 rounded-full" style={{ background: talkKindColor(it.cat) }} aria-hidden />{catLabel(it.cat)}</span>
         {(more || (open && !featured)) && (
-          <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="inline-flex items-center gap-1 rounded-full py-1 text-muted hover:text-ink">
+          <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="inline-flex items-center gap-1 rounded-full py-1 text-muted hover:text-ink max-sm:min-h-11 max-sm:px-2">
             {open ? "Less" : "More"}<ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} aria-hidden />
           </button>
         )}
         <span className="ml-auto flex items-center gap-2">
           <BookmarkButton kind="qa" id={it.id} title={it.q.slice(0, 90)} href={to.lecture(it.lec, it.seg)} />
-          <Link to={to.lecture(it.lec, it.seg)} className="inline-flex items-center gap-1 font-medium text-accent hover:underline">Read in context<ArrowRight className="size-3.5" aria-hidden /></Link>
+          <Link to={to.lecture(it.lec, it.seg)} className="inline-flex items-center gap-1 font-medium text-accent hover:underline max-sm:min-h-11">Read in context<ArrowRight className="size-3.5" aria-hidden /></Link>
         </span>
       </div>
     </article>
@@ -289,7 +289,7 @@ export default function QaPage() {
     return <Page wide><PageHeader eyebrow="Q&A" title={TITLE} /><ErrorState error={index.error ?? "The Q&A index is not available yet."} /></Page>;
   }
   const askerTop = view.askers.slice(0, 10);
-  const chip = "chip shrink-0 !py-1 transition-colors max-sm:min-h-9 max-sm:!px-3";
+  const chip = "chip shrink-0 !py-1 transition-colors max-sm:min-h-11 max-sm:!px-3";
   const chipOff = "hover:border-faint hover:text-ink";
   const field = "h-10 rounded-full border border-line bg-surface text-sm text-ink max-sm:h-11";
 
@@ -364,7 +364,7 @@ export default function QaPage() {
           {view.askers.length > askerTop.length && (
             <label className={cn(chip, "!py-0 !pr-1")}>
               <span className="sr-only">Everyone who asked</span>
-              <select value={who ?? ""} onChange={(e) => set({ who: e.target.value || null })} className="max-w-40 bg-transparent py-1 text-xs text-ink focus:outline-none max-sm:py-2">
+              <select value={who ?? ""} onChange={(e) => set({ who: e.target.value || null })} className="max-w-40 bg-transparent py-1 text-xs text-ink focus:outline-none max-sm:h-11">
                 <option value="" className="bg-surface text-ink">All {nf(view.askers.length)} names…</option>
                 {view.askers.slice(0, 600).map(([w, n]) => <option key={w} value={w} className="bg-surface text-ink">{askerLabel(w).label ? `${askerLabel(w).name} — “${w}”` : w || "Unnamed"} ({n})</option>)}
               </select>
@@ -386,14 +386,14 @@ export default function QaPage() {
         {/* why the list can be shorter than the index: the entries that are not questions, each one named */}
         {leftOut.length > 0 && (
           <details className="pt-1 text-xs text-muted">
-            <summary className="cursor-pointer select-none hover:text-ink">
+            <summary className="cursor-pointer select-none hover:text-ink max-sm:py-3">
               The index lists {nf(listed)} entries {y === "all" ? (loadingMore ? "so far" : lensOn ? "for the years of the time lens" : "in all") : `for ${yearName(y)}`}; {nf(leftOut.length)} {leftOut.length === 1 ? "is" : "are"} not {leftOut.length === 1 ? "a question" : "questions"} and {leftOut.length === 1 ? "is" : "are"} left out.
             </summary>
             <ul className="mt-2 space-y-1.5 border-l border-line pl-3">
               {leftOut.map((it) => (
                 <li key={it.id}>
                   A line of the talk that the transcript marks as a turn by “{it.who}”: <span className="font-serif text-[0.95rem] text-ink/90">“{it.q.length > 110 ? `${it.q.slice(0, 110).trimEnd()}…` : it.q}”</span>{" "}
-                  <Link to={to.lecture(it.lec, it.seg)} className="whitespace-nowrap text-accent hover:underline">See it in the talk →</Link>
+                  <Link to={to.lecture(it.lec, it.seg)} className="whitespace-nowrap text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">See it in the talk →</Link>
                 </li>
               ))}
             </ul>

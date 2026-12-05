@@ -55,7 +55,7 @@ export default function WordsPage() {
             <ol className="space-y-0.5">
               {list.map(([w, n], i) => (
                 <li key={w}>
-                  <Link to={to.word(w)} className="group grid grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-2 rounded-lg px-1.5 py-1 text-sm hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent">
+                  <Link to={to.word(w)} className="group grid grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-2 rounded-lg px-1.5 py-1 text-sm max-sm:min-h-11 hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent">
                     <span className="text-right text-xs tabular-nums text-faint">{i + 1}</span>
                     <span className="truncate font-serif italic text-ink group-hover:text-accent">{w}</span>
                     <span className="tabular-nums text-muted">{nf(n)}</span>
@@ -64,7 +64,7 @@ export default function WordsPage() {
                 </li>
               ))}
             </ol>
-            <Link to={to.dictionary()} className="mt-4 inline-block text-sm text-accent hover:underline">Browse the whole dictionary →</Link>
+            <Link to={to.dictionary()} className="mt-4 inline-block text-sm text-accent hover:underline max-sm:mt-2 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Browse the whole dictionary →</Link>
           </VizCard>
         </div>
       )}

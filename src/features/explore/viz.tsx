@@ -128,7 +128,7 @@ export function Seg<T extends string>({ value, onChange, options, label, classNa
     <div role="group" aria-label={label} className={cn("inline-flex max-w-full flex-wrap rounded-full border border-line bg-surface p-0.5 text-sm", className)}>
       {options.map((o) => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
-          className={cn("rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent", value === o.value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>
+          className={cn("rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11 max-sm:min-w-11", value === o.value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>
           {o.label}
         </button>
       ))}
@@ -166,7 +166,7 @@ export function Legend({ items, onToggle, className, shape = "rect" }: { items: 
         <li key={it.key}>
           {onToggle ? (
             <button type="button" aria-pressed={!it.off} onClick={() => onToggle(it.key)} title={it.off ? `Show ${it.label}` : `Hide ${it.label}`}
-              className={cn("flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 transition-colors hover:border-faint focus-visible:outline-2 focus-visible:outline-accent", it.off ? "text-faint" : "text-muted")}>
+              className={cn("flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 transition-colors hover:border-faint max-sm:min-h-11 max-sm:px-3 focus-visible:outline-2 focus-visible:outline-accent", it.off ? "text-faint" : "text-muted")}>
               {swatch(it)}<span>{it.label}</span>{it.value != null && <span className="tabular-nums text-faint">{it.value}</span>}
             </button>
           ) : (
@@ -192,11 +192,11 @@ export const EXPLORE: ExploreEntry[] = [
 export function ExploreNav() {
   return (
     <nav aria-label="Explore sections" className="scrollbar-thin -mx-1 mb-6 flex gap-1 overflow-x-auto px-1 pb-1">
-      <NavLink to={to.explore()} end className={({ isActive }) => cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors", isActive ? "border-transparent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink")}>
+      <NavLink to={to.explore()} end className={({ isActive }) => cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors max-sm:min-h-11", isActive ? "border-transparent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink")}>
         <Compass className="size-3.5" />Overview
       </NavLink>
       {EXPLORE.map((e) => (
-        <NavLink key={e.path} to={e.path} className={({ isActive }) => cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors", isActive ? "border-transparent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink")}>
+        <NavLink key={e.path} to={e.path} className={({ isActive }) => cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors max-sm:min-h-11", isActive ? "border-transparent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink")}>
           <e.icon className="size-3.5" />{e.title}
         </NavLink>
       ))}

@@ -152,6 +152,7 @@ export function DayBars({ data, goalSeconds }: { data: DayPoint[]; goalSeconds: 
   const ticks = [0, maxMin / 2, maxMin];
   const goalPct = (goalSeconds / max) * 100;
   const total = data.reduce((a, d) => a + d.seconds, 0);
+  if (!total) return <p className="py-6 text-center text-sm text-muted">No reading in the last 30 days yet — a bar appears for each day you read.</p>;
   return (
     <div>
       <div className="flex gap-2">
@@ -205,27 +206,33 @@ export function DayBars({ data, goalSeconds }: { data: DayPoint[]; goalSeconds: 
  * Seven labelled bars in a fixed order (the parts of the site never change places), each as long as its share of the
  * largest. A part that was not read keeps its row — empty — so the reader also sees what has not been opened yet.
  */
-export function SectionBars({ totals }: { totals: Partial<Record<Section, number>> }) {
+export function SectionBars({ totals, empty = "No reading time in this period yet." }: { totals: Partial<Record<Section, number>>; empty?: string }) {
   const rows = SECTIONS.map((s) => ({ s, v: totals[s] ?? 0 }));
   const total = rows.reduce((a, d) => a + d.v, 0);
   const peak = Math.max(...rows.map((d) => d.v), 1);
   const pct = (v: number) => { const p = (v / total) * 100; return p > 0 && p < 1 ? "under 1%" : `${Math.round(p)}%`; };
+  // seven empty bars say nothing: one sentence instead (design rule R11)
+  if (!total) return <p className="py-6 text-center text-sm text-muted">{empty}</p>;
   return (
-    <ul className="space-y-2.5" aria-label="Reading time by part of the site">
+    <ul className="-mx-2" aria-label="Reading time by part of the site">
       {rows.map(({ s, v }) => (
         <li key={s}>
-          <div className="flex items-baseline justify-between gap-3 text-sm">
-            <Link to={SECTION_META[s].to} className="inline-flex min-w-0 items-center gap-2 rounded-sm text-ink underline-offset-4 hover:text-accent hover:underline max-sm:min-h-6">
-              <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: SECTION_META[s].color }} />
-              <span className="truncate">{SECTION_META[s].label}</span>
-            </Link>
-            <span className="shrink-0 tabular-nums text-muted">
-              {v > 0 ? <><span className="text-ink">{fmtLong(v)}</span> · {pct(v)}</> : <span className="text-faint">not read</span>}
+          {/* the whole row is the link: a full-height target on a phone */}
+          <Link to={SECTION_META[s].to} className="group block rounded-xl px-2 py-1.5 transition-colors hover:bg-raised"
+            aria-label={`${SECTION_META[s].label}: ${v > 0 ? `${fmtLong(v)}, ${pct(v)}` : "not read"}`}>
+            <span className="flex items-baseline justify-between gap-3 text-sm">
+              <span className="inline-flex min-w-0 items-center gap-2 text-ink group-hover:text-accent">
+                <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: SECTION_META[s].color }} />
+                <span className="truncate">{SECTION_META[s].label}</span>
+              </span>
+              <span className="shrink-0 tabular-nums text-muted">
+                {v > 0 ? <><span className="text-ink">{fmtLong(v)}</span> · {pct(v)}</> : <span className="text-faint">not read</span>}
+              </span>
             </span>
-          </div>
-          <div className="mt-1 h-2 overflow-hidden rounded-full bg-raised" aria-hidden="true">
-            {v > 0 && <div className="h-full rounded-full" style={{ width: `${Math.max((v / peak) * 100, 1)}%`, background: SECTION_META[s].color }} />}
-          </div>
+            <span className="mt-1 block h-2 overflow-hidden rounded-full bg-raised" aria-hidden="true">
+              {v > 0 && <span className="block h-full rounded-full" style={{ width: `${Math.max((v / peak) * 100, 1)}%`, background: SECTION_META[s].color }} />}
+            </span>
+          </Link>
         </li>
       ))}
     </ul>

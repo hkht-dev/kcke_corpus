@@ -206,12 +206,12 @@ export default function HeatPage() {
               </ul>
               <Grid rowsIn={rows} scale={scale} pal={pal} hotId={hotId} onRowHover={(k) => { if (!small) setWanted((w) => (w.includes(k) ? w : [...w, k])); }} />
               <details className="mt-4 text-sm">
-                <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs font-medium text-accent hover:underline">Show the chapters as a list</summary>
+                <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs font-medium text-accent hover:underline max-sm:min-h-11">Show the chapters as a list</summary>
                 <ol className="mt-2 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
                   {divisions.map((d) => (
                     <li key={d.key} className="flex items-baseline gap-2 border-t border-line py-1.5">
                       <span className="w-6 shrink-0 text-right tabular-nums text-faint">{d.chapter}</span>
-                      <Link to={to.chapter(d.key)} className="min-w-0 flex-1 truncate text-ink hover:text-accent">{d.title || divisionLabel(d.key)}</Link>
+                      <Link to={to.chapter(d.key)} className="min-w-0 flex-1 truncate text-ink hover:text-accent max-sm:py-3">{d.title || divisionLabel(d.key)}</Link>
                       <span className="shrink-0 tabular-nums text-muted">{nf(d.cites)} {d.cites === 1 ? "citation" : "citations"}</span>
                     </li>
                   ))}
@@ -226,7 +226,7 @@ export default function HeatPage() {
               {top.map(([id, n], i) => (
                 <li key={id}>
                   <Link to={to.verse(id)} onPointerEnter={() => setHotId(id)} onPointerLeave={() => setHotId(null)} onFocus={() => setHotId(id)} onBlur={() => setHotId(null)}
-                    className={cn("group grid grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-2 rounded-lg px-1.5 py-1 text-sm hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent")}>
+                    className={cn("group grid grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-2 rounded-lg px-1.5 py-1 text-sm max-sm:min-h-11 hover:bg-raised focus-visible:outline-2 focus-visible:outline-accent")}>
                     <span className="text-right text-xs tabular-nums text-faint">{i + 1}</span>
                     <span className="truncate text-ink group-hover:text-accent">{verseLabel(id)}</span>
                     <span className="tabular-nums text-muted">{nf(n)}</span>

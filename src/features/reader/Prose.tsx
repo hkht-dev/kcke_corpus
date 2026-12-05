@@ -11,7 +11,7 @@ import { ErrorState, Page, PageHeader, Stat, compact, nf } from "@/components/ui
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { Inline, RichText } from "@/components/RichText";
 import { AuthorityBadge, btn, HeatBar, NavArrow, Ornament, PrevNext, SourceLink } from "./bits";
-import { BodySkeleton, PageSkeleton, warmReadingFonts } from "./skeleton";
+import { BodySkeleton, PageSkeleton, useReadingFonts } from "./skeleton";
 import { readMinutes, useDocTitle } from "./lib";
 import { KnowledgePanel, Stage4Card } from "./Guarded";
 
@@ -229,7 +229,7 @@ export function ProseChapter() {
   useDocTitle(d ? (bare && norm(title) === norm(bookTitle) ? bookTitle : `${title} · ${bookTitle}`) : null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
-  useEffect(() => { void warmReadingFonts(); }, []);
+  const fontsReady = useReadingFonts();      // the chapter is drawn once, in its own face: no re-wrap when it arrives
 
   /* previous / next among what there is to read (heading-only files are stepped over) */
   const list = useMemo(() => (book ? readable(book) : []), [book]);
@@ -246,14 +246,14 @@ export function ProseChapter() {
   const where = n != null ? `Chapter ${n}${part ? `, part ${part.k}` : ""}` : bare && norm(title) === norm(bookTitle) ? "Title page" : title;
   const crumbs = [{ label: "Books", to: to.proseBooks() }, { label: bookTitle, to: to.proseBook(code) }, { label: where }];
 
-  if (q.isLoading) return <PageSkeleton label="Opening the chapter…" reading />;
+  if (q.isLoading || !fontsReady) return <PageSkeleton label="Opening the chapter…" reading />;
   if (q.error || !d) return <Page><PageHeader crumbs={crumbs} title="Chapter not found" /><ErrorState error={q.error ?? "Missing chapter"} /></Page>;
   const actions = (
-    <>
+    <span className="no-print contents">{/* on paper: the text, not the controls (index.css, print) */}
       <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous chapter"} />
       <NavArrow dir="next" href={next?.href} label={next ? `Next: ${next.label}` : "Next chapter"} />
       {!bare && <BookmarkButton kind="chapter" id={stem} title={`${title} — ${bookTitle}`} href={to.proseChapter(code, stem)} />}
-    </>
+    </span>
   );
 
   /* a file that is only a heading: say so, and lead on to the text */
@@ -290,16 +290,16 @@ export function ProseChapter() {
       <div className="measure mx-auto mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line py-2.5 text-xs text-muted">
         {wc > 0 && <span className="inline-flex items-center gap-1.5 tabular-nums"><Clock className="size-3.5" />{readMinutes(wc)} min · {nf(wc)} words</span>}
         <AuthorityBadge profile={d.authority_profile} />
-        <SourceLink path={rawPath.prose(code, stem)} className="ml-auto" />
+        <SourceLink path={rawPath.prose(code, stem)} className="no-print ml-auto" />
       </div>
       <motion.article initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="measure mx-auto">
         {blocks.length ? <ProseBody blocks={blocks} /> : <p className="py-10 text-center text-muted">This chapter has no text in the source file.</p>}
-        <KnowledgePanel kind="b" id={stem} className="mt-12" />
+        <KnowledgePanel kind="b" id={stem} className="no-print mt-12" />
         {/* stage 3 → stage 4 status of this chapter's file (pipeline feature); renders nothing until that feature exists */}
         <Stage4Card kind="b" id={stem} className="mt-6" />
         <Ornament className="mt-12" />
-        <PrevNext prev={prev} next={next} pending={books.isPending} />
-        {book && at >= 0 && <p className="mt-4 text-center text-xs tabular-nums text-faint"><Fragment>{at + 1} of {list.length} in </Fragment><Link to={to.proseBook(code)} className="hover:text-accent">{book.title}</Link></p>}
+        <PrevNext prev={prev} next={next} pending={books.isPending} className="no-print" />
+        {book && at >= 0 && <p className="no-print mt-4 text-center text-xs tabular-nums text-faint"><Fragment>{at + 1} of {list.length} in </Fragment><Link to={to.proseBook(code)} className="hover:text-accent">{book.title}</Link></p>}
       </motion.article>
     </Page>
   );

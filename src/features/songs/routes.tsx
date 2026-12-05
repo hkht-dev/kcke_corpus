@@ -7,7 +7,8 @@ const SongPage = lazy(() => import("./SongPage"));
 const SongBookPage = lazy(() => import("./SongLists").then((m) => ({ default: m.SongBookPage })));
 const SongAuthorPage = lazy(() => import("./SongLists").then((m) => ({ default: m.SongAuthorPage })));
 
-const page = (el: ReactNode) => <Suspense fallback={<Page><Loading /></Page>}>{el}</Suspense>;
+// the placeholder is as tall as the window, so the footer is out of sight until the page is there and nothing jumps
+const page = (el: ReactNode) => <Suspense fallback={<Page className="min-h-dvh"><Loading /></Page>}>{el}</Suspense>;
 
 export const routes: RouteObject[] = [
   { path: "/songs", element: page(<SongsLibrary />) },

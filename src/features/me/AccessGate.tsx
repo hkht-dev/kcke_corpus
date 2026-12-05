@@ -15,7 +15,7 @@ import { formatDistanceToNowStrict } from "date-fns";
 import { Ban, CloudOff, Hourglass, Lock, LogOut, RefreshCw } from "lucide-react";
 import { BrandMark } from "@/components/shell/Brand";
 import { applyTheme } from "@/components/shell/theme";
-import { Spinner } from "@/components/ui";
+import { Spinner } from "@/components/shell/Splash";
 import { usePrefs } from "@/lib/store";
 import { accessRequired, checkAccess, rememberReturnPath, signOut, takeReturnPath, useAccess, watchAccess, type AccessStatus } from "./access";
 import { Landing, ThemeButton, Wordmark } from "./Landing";

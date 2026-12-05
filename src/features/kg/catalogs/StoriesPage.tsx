@@ -25,7 +25,7 @@ export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?:
             // people are not collections: neutral chips; the chosen one takes the one selected look (accent on accent-soft)
             const cls = cn("chip !py-0.5", on ? "!border-accent/50 !bg-accent-soft !text-accent" : "!bg-raised !text-muted");
             return onWho
-              ? <button key={c} type="button" onClick={() => onWho(c)} aria-pressed={on} title={`Stories with ${c}`} className={cn(cls, "transition-colors hover:!border-accent/60 hover:!text-ink")}>{c}</button>
+              ? <button key={c} type="button" onClick={() => onWho(c)} aria-pressed={on} title={`Stories with ${c}`} className={cn(cls, "transition-colors hover:!border-accent/60 hover:!text-ink max-sm:min-h-11 max-sm:!px-3")}>{c}</button>
               : <span key={c} className={cls}>{c}</span>;
           })}
           {cast.length > 8 && <span className="text-xs text-faint">+{cast.length - 8}</span>}

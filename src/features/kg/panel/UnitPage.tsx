@@ -3,7 +3,7 @@
    The page is a set of study notes ABOUT a text: it names the source and sends the reader back to it. */
 import { useEffect, useMemo, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, BookOpenText, Braces, Download, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpenText, Braces, Download, FileCheck2, Sparkles } from "lucide-react";
 import { kgTo, kgUrl, useKgUnit, type KgKind, type KgPart, type KgUnit } from "@/lib/kg";
 import { useBooks, useLectureMap, useLetterMap, divisionKey } from "@/lib/data";
 import { BOOK_TITLES, catLabel, divisionLabel, fmtDate, to, verseBook, verseLabel } from "@/lib/refs";
@@ -64,7 +64,7 @@ export default function UnitPage() {
     return (
       <Page wide>
         <PageHeader eyebrow="Knowledge view" title="No such item" crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Unknown item" }]} />
-        <Empty icon={<Sparkles />} title="This address does not name a text" action={<Link to={kgTo.hub()} className="btn">Explore the knowledge layer</Link>}>
+        <Empty icon={<Sparkles />} title="This address does not name a text" action={<Link to={kgTo.hub()} className="btn max-sm:h-11">Explore the knowledge layer</Link>}>
           A knowledge view belongs to one verse, talk, letter or book chapter.
         </Empty>
       </Page>
@@ -115,7 +115,7 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
   }, [has]);
 
   const original = (
-    <Link to={info.href} className="btn btn-primary"><BookOpenText aria-hidden className="size-4" />Read the original<ArrowRight aria-hidden className="size-4" /></Link>
+    <Link to={info.href} className="btn btn-primary max-sm:h-11"><BookOpenText aria-hidden className="size-4" />Read the original<ArrowRight aria-hidden className="size-4" /></Link>
   );
 
   return (
@@ -137,7 +137,7 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
 
       {q.isLoading ? <Loading label="Gathering the notes…" />
         : !has ? (
-          <Empty icon={<Sparkles />} title="No knowledge layer for this item yet" action={<div className="flex min-w-0 flex-wrap justify-center gap-2">{original}<Link to={kgTo.hub()} className="btn">Explore the knowledge layer</Link></div>}>
+          <Empty icon={<Sparkles />} title="No knowledge layer for this item yet" action={<div className="flex min-w-0 flex-wrap justify-center gap-2">{original}<Link to={kgTo.hub()} className="btn max-sm:h-11">Explore the knowledge layer</Link></div>}>
             The study notes for this {KIND_LABEL[kind].toLowerCase()} have not been prepared — the knowledge layer is still being built, text by text. The original is ready to read.
           </Empty>
         ) : (
@@ -161,11 +161,11 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
             </div>
 
             <footer className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-5 text-xs text-muted">
-              <Link to={info.href} className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"><BookOpenText aria-hidden className="size-3.5" />Read the original</Link>
-              <button type="button" onClick={() => q.data && exportJson(q.data)} className="btn btn-sm"><Download aria-hidden className="size-3.5" />Export as JSON</button>
-              <a href={kgUrl(`unit/${kind}/${encodeURIComponent(id)}.json`)} target="_blank" rel="noreferrer" title="The condensed file this page is drawn from" className="inline-flex items-center gap-1.5 hover:text-accent"><Braces aria-hidden className="size-3.5" />Knowledge digest file</a>
+              <Link to={info.href} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent hover:underline sm:min-h-0"><BookOpenText aria-hidden className="size-3.5" />Read the original</Link>
+              <button type="button" onClick={() => q.data && exportJson(q.data)} className="btn btn-sm max-sm:h-11"><Download aria-hidden className="size-3.5" />Export as JSON</button>
+              <a href={kgUrl(`unit/${kind}/${encodeURIComponent(id)}.json`)} target="_blank" rel="noreferrer" title="The condensed file this page is drawn from" className="inline-flex min-h-11 items-center gap-1.5 hover:text-accent sm:min-h-0"><Braces aria-hidden className="size-3.5" />Knowledge digest file</a>
               {/* the raw stage 4 extraction file(s) of this text, beside the stage 3 file they were made from */}
-              <Link to={to.stage4(kind, id)} title="The raw extraction files (stage 4) this page is distilled from, beside the source file" className="inline-flex items-center gap-1.5 hover:text-accent sm:ml-auto"><Braces aria-hidden className="size-3.5" />View source JSON</Link>
+              <Link to={to.stage4(kind, id)} title="The complete extraction this page is drawn from, beside the source text it was made from" className="inline-flex min-h-11 items-center gap-1.5 hover:text-accent sm:ml-auto sm:min-h-0"><FileCheck2 aria-hidden className="size-3.5" />Knowledge file and status</Link>
             </footer>
           </>
         )}
@@ -192,8 +192,8 @@ function Overview({ v, parts, noun, full }: { v: KgView; parts: number; noun: st
         ))}
       </dl>
       <p className="mt-3 max-w-3xl text-xs leading-relaxed text-faint">
-        A condensed selection: the counts are of what this page shows, not of everything the extraction recorded — the complete extraction is in the{" "}
-        <Link to={full} className="font-medium text-accent hover:underline">source JSON</Link>.
+        A condensed selection: the counts are of what this page shows, not of everything the extraction recorded. The complete extraction is in the{" "}
+        <Link to={full} className="font-medium text-accent hover:underline">knowledge file</Link>.
       </p>
       <DomainTags tags={v.tags} max={14} className="mt-4 border-t border-line pt-3" />
       <ReviewLine v={v} max={8} className="mt-3 border-t border-line pt-3" />
@@ -227,7 +227,7 @@ function PartNotes({ part, kind, id, multi, bookCode }: { part: KgPart; kind: Kg
         <header className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-2">
           <h2 className="h-section">{noun} {part.seg}</h2>
           <span className="text-xs text-muted">{headline(v).join(" · ")}</span>
-          <Link to={sourceHref(kind, id, part.seg, bookCode)} className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline">
+          <Link to={sourceHref(kind, id, part.seg, bookCode)} className="ml-auto inline-flex min-h-11 items-center gap-1 text-xs font-medium text-accent hover:underline sm:min-h-0">
             {kind === "l" ? `Read this segment in the talk` : "Read the original"}<ArrowUpRight aria-hidden className="size-3.5" />
           </Link>
         </header>

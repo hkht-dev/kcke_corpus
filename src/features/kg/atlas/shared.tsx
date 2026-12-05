@@ -137,8 +137,8 @@ export function KgPreparing({ what = "This part of the map", className }: { what
       <h2 className="h-section">The knowledge layer is being prepared</h2>
       <p className="max-w-md text-sm text-muted">{what} is not available yet. The concepts, claims and connections are still being distilled from the source texts — please look in again shortly.</p>
       <div className="mt-1 flex flex-wrap justify-center gap-2 text-sm">
-        <Link to={kgTo.hub()} className="btn">Knowledge hub</Link>
-        <Link to={to.library()} className="btn">Read the books</Link>
+        <Link to={kgTo.hub()} className="btn max-sm:h-11">Knowledge hub</Link>
+        <Link to={to.library()} className="btn max-sm:h-11">Read the books</Link>
       </div>
     </div>
   );
@@ -214,7 +214,7 @@ export function YearChart({ data, unit = "mentions", color = "var(--accent)", he
         {[0, 0.5, 1].map((f) => (
           <g key={f}>
             <line x1={m.l} x2={W - m.r} y1={y(top * f)} y2={y(top * f)} stroke="var(--line)" strokeWidth={1} strokeDasharray={f ? "2 4" : undefined} />
-            <text x={m.l - 6} y={y(top * f)} dy="0.32em" textAnchor="end" fontSize={10} fill="var(--faint)" className="tabular-nums">{short(Math.round(top * f))}</text>
+            <text x={m.l - 6} y={y(top * f)} dy="0.32em" textAnchor="end" fontSize={11} fill="var(--faint)" className="tabular-nums">{short(Math.round(top * f))}</text>
           </g>
         ))}
         {years.map((d, i) => {
@@ -225,7 +225,7 @@ export function YearChart({ data, unit = "mentions", color = "var(--accent)", he
               {bh > 0 && <path d={`M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + bw - r}Q${x + bw},${y1} ${x + bw},${y1 + r}V${y0}Z`} fill={color} opacity={hot == null || hot === i ? 0.92 : 0.45} />}
               <rect x={m.l + i * step} y={m.t} width={step} height={ih} fill="transparent" tabIndex={d.n ? 0 : -1} aria-label={`${d.y}: ${nf(d.n)} ${unit}`}
                 onPointerEnter={() => setHot(i)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} className="outline-none" />
-              {tickText(i) && <text x={m.l + i * step + step / 2} y={height - 7} textAnchor="middle" fontSize={10} fill="var(--faint)" className="tabular-nums">{tickText(i)}</text>}
+              {tickText(i) && <text x={m.l + i * step + step / 2} y={height - 7} textAnchor="middle" fontSize={11} fill="var(--faint)" className="tabular-nums">{tickText(i)}</text>}
             </g>
           );
         })}
@@ -257,7 +257,7 @@ export function HBars({ rows, unit, max, format = nf }: { rows: BarRow[]; unit?:
             <span className="text-right text-sm tabular-nums text-muted">{format(r.value)}</span>
           </>
         );
-        const cls = "group grid grid-cols-[minmax(0,9.5rem)_1fr_4.5rem] items-center gap-3 rounded-lg px-1 py-0.5 sm:grid-cols-[minmax(0,13rem)_1fr_4.5rem]";
+        const cls = cn("group grid grid-cols-[minmax(0,9.5rem)_1fr_4.5rem] items-center gap-3 rounded-lg px-1 py-0.5 sm:grid-cols-[minmax(0,13rem)_1fr_4.5rem]", r.href && "max-sm:min-h-11");
         const title = `${typeof r.label === "string" ? r.label : r.key}: ${format(r.value)}${unit ? ` ${unit}` : ""}${r.note ? ` · ${r.note}` : ""}`;
         return <li key={`${r.key}-${i}`}>{r.href ? <Link to={r.href} title={title} className={cn(cls, "hover:bg-raised/60")}>{body}</Link> : <div title={title} className={cls}>{body}</div>}</li>;
       })}
@@ -374,4 +374,4 @@ export function useMedia(query: string) {
 
 /* A card that is a link: the shared .card with its hover lift (R5). `pill` is the small inline link in the same family. */
 export const tile = "card card-hover outline-none focus-visible:border-accent";
-export const pill = "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink outline-none transition-colors hover:border-accent hover:text-accent focus-visible:border-accent";
+export const pill = "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink outline-none transition-colors hover:border-accent hover:text-accent focus-visible:border-accent sm:min-h-0";   // 44 px on a phone (R12)

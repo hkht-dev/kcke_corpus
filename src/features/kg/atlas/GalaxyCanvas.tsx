@@ -379,9 +379,9 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
         <>
           <div ref={tipRef} className="pointer-events-none absolute z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-raised/95 px-2.5 py-0.5 text-xs text-muted shadow-e2"><span /></div>
           <div className="absolute bottom-3 left-3 z-10 flex flex-col overflow-hidden rounded-xl border border-line bg-surface/90 shadow-e2 backdrop-blur">
-            <button type="button" onClick={() => zoomBy(1.6)} aria-label="Zoom in" title="Zoom in" className="grid size-9 place-items-center text-muted hover:bg-raised hover:text-ink"><Plus className="size-4" /></button>
-            <button type="button" onClick={() => zoomBy(1 / 1.6)} aria-label="Zoom out" title="Zoom out" className="grid size-9 place-items-center border-t border-line text-muted hover:bg-raised hover:text-ink"><Minus className="size-4" /></button>
-            <button type="button" onClick={() => animateTo(zoomIdentity)} aria-label="Show the whole galaxy" title="Show the whole galaxy" className="grid size-9 place-items-center border-t border-line text-muted hover:bg-raised hover:text-ink"><Maximize className="size-4" /></button>
+            <button type="button" onClick={() => zoomBy(1.6)} aria-label="Zoom in" title="Zoom in" className="grid size-11 place-items-center sm:size-9 text-muted hover:bg-raised hover:text-ink"><Plus className="size-4" /></button>
+            <button type="button" onClick={() => zoomBy(1 / 1.6)} aria-label="Zoom out" title="Zoom out" className="grid size-11 place-items-center sm:size-9 border-t border-line text-muted hover:bg-raised hover:text-ink"><Minus className="size-4" /></button>
+            <button type="button" onClick={() => animateTo(zoomIdentity)} aria-label="Show the whole galaxy" title="Show the whole galaxy" className="grid size-11 place-items-center sm:size-9 border-t border-line text-muted hover:bg-raised hover:text-ink"><Maximize className="size-4" /></button>
           </div>
         </>
       )}

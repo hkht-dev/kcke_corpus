@@ -56,7 +56,7 @@ export function Segmented<V extends string>({ value, options, onChange, label, c
     <div role="group" aria-label={label} className={cn("inline-flex rounded-full border border-line bg-surface p-0.5", className)}>
       {options.map((o) => (
         <button key={o.value} type="button" title={o.title} aria-pressed={o.value === value} onClick={() => onChange(o.value)}
-          className={cn("rounded-full px-3 py-1.5 text-sm transition-colors max-sm:min-h-10", o.value === value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>
+          className={cn("rounded-full px-3 py-1.5 text-sm transition-colors max-sm:min-h-11", o.value === value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>
           {o.label}
         </button>
       ))}
@@ -91,7 +91,7 @@ export function FacetPicker({ label, icon, value, options, onChange, align = "le
   const pick = (v: string | null) => { onChange(v); setOpen(false); setQ(""); };
   return (
     <div ref={root} className="relative">
-      <div className={cn("flex h-10 items-center rounded-full border bg-surface text-sm transition-colors", value ? "border-accent/60 text-ink" : "border-line text-muted hover:text-ink")}>
+      <div className={cn("flex h-10 items-center rounded-full border bg-surface text-sm transition-colors max-sm:h-11", value ? "border-accent/60 text-ink" : "border-line text-muted hover:text-ink")}>
         <button type="button" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex h-full min-w-0 items-center gap-2 rounded-full pl-3.5 pr-2.5">
           {icon}
           <span className="text-faint">{label}</span>
@@ -99,7 +99,7 @@ export function FacetPicker({ label, icon, value, options, onChange, align = "le
           <ChevronDown className={cn("size-4 shrink-0 text-faint transition-transform", open && "rotate-180")} aria-hidden />
         </button>
         {value && (
-          <button type="button" aria-label={`Clear ${label.toLowerCase()} filter`} onClick={() => pick(null)} className="mr-1 grid size-7 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink">
+          <button type="button" aria-label={`Clear ${label.toLowerCase()} filter`} onClick={() => pick(null)} className="mr-1 grid size-7 place-items-center rounded-full text-muted max-sm:mr-0 max-sm:size-11 hover:bg-raised hover:text-ink">
             <X className="size-3.5" />
           </button>
         )}
@@ -140,12 +140,12 @@ export function AzStrip({ value, counts, onChange, label }: { value: string | nu
   return (
     <nav aria-label={label} className="scrollbar-thin -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <div className="flex min-w-max items-center gap-0.5 sm:min-w-0 sm:flex-wrap">
-        <button type="button" aria-pressed={!value} onClick={() => onChange(null)} className={cn("h-8 rounded-full px-3 text-xs font-semibold uppercase tracking-wider transition-colors max-sm:h-10", !value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>All</button>
+        <button type="button" aria-pressed={!value} onClick={() => onChange(null)} className={cn("h-8 rounded-full px-3 text-xs font-semibold uppercase tracking-wider transition-colors max-sm:h-11", !value ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>All</button>
         {AZ.map((l) => {
           const n = counts.get(l) ?? 0; const on = value === l;
           return (
             <button key={l} type="button" disabled={!n && !on} aria-pressed={on} aria-label={l === "#" ? `Other characters, ${n}` : `${l}, ${n}`} title={`${nf(n)}`} onClick={() => onChange(on ? null : l)}
-              className={cn("grid size-8 place-items-center rounded-full font-sans text-sm font-medium transition-colors max-sm:size-10", on ? "bg-accent-soft font-semibold text-accent" : n ? "text-ink hover:bg-raised" : "cursor-default text-faint/50")}>
+              className={cn("grid size-8 place-items-center rounded-full font-sans text-sm font-medium transition-colors max-sm:size-11", on ? "bg-accent-soft font-semibold text-accent" : n ? "text-ink hover:bg-raised" : "cursor-default text-faint/50")}>
               {l}
             </button>
           );

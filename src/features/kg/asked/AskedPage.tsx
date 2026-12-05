@@ -2,7 +2,7 @@
    extraction found them. Five small charts that are also filters, and a virtualised list that links every item to its
    exchange in the transcript. The wording and the answer points are machine-written notes, never quotations. */
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { MessageCircleQuestion, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -47,7 +47,7 @@ function Tail({ summary, items, selected, onPick }: { summary: string; items: { 
   if (!items.length) return null;
   return (
     <details className="mt-3 text-sm">
-      <summary className="cursor-pointer select-none rounded py-1 text-accent hover:underline max-md:py-2.5">{summary}</summary>
+      <summary className="cursor-pointer select-none rounded py-1 text-accent hover:underline max-md:py-3">{summary}</summary>
       <div className="scrollbar-thin mt-2 flex max-h-60 flex-wrap gap-1.5 overflow-y-auto pb-1 pr-1">
         {items.map((it) => (
           <button key={it.key} type="button" aria-pressed={selected === it.key} onClick={() => onPick(it.key)} className={cn(pressable, selected === it.key && "is-active border-accent/40")}>
@@ -58,6 +58,10 @@ function Tail({ summary, items, selected, onPick }: { summary: string; items: { 
     </details>
   );
 }
+
+/** The chart a phone showed when the reader left each history entry: Back from a talk shows it again, so the page
+    above the list has the same height and the browser lands on the same question. */
+const chartOfEntry = new Map<string, ChartId>();
 
 const CHARTS = [["year", "Years"], ["type", "Question"], ["cat", "Talk"], ["tag", "Themes"], ["who", "Asker"]] as const;
 type ChartId = (typeof CHARTS)[number][0];
@@ -126,7 +130,10 @@ export default function AskedPage() {
   const facets = useFacets(all.data, index.data, near || !!filters.type || !!filters.who);
   const res = useCounts(all.data, index.data, facets.facets, filters, lens);
   const desktop = useMedia("(min-width: 768px)");
-  const [chart, setChart] = useState<ChartId>("year");
+  const { key: entry } = useLocation();
+  const [chart, setChart] = useState<ChartId>(() => chartOfEntry.get(entry) ?? "year");
+  const leaving = useRef({ entry, chart }); leaving.current = { entry, chart };
+  useEffect(() => () => { chartOfEntry.set(leaving.current.entry, leaving.current.chart); }, []);
 
   const head = (
     <>
@@ -361,11 +368,11 @@ function ActiveFilters({ filters, people, onRemove, onClear }: { filters: Filter
       <span aria-hidden className="label shrink-0">Filters</span>
       {chips.map((c) => (
         <button key={c.key} type="button" onClick={() => onRemove(c.key)} title="Remove this filter"
-          className="tab is-active shrink-0 gap-1.5 border border-accent/40 px-2.5 py-1 text-xs max-md:min-h-9">
+          className="tab is-active shrink-0 gap-1.5 border border-accent/40 px-2.5 py-1 text-xs max-md:min-h-11">
           <span>{c.label}</span><X aria-hidden className="size-3" /><span className="sr-only">(remove)</span>
         </button>
       ))}
-      <button type="button" onClick={onClear} className="ml-1 shrink-0 rounded-full px-2 py-1 text-xs font-medium text-accent hover:underline max-md:min-h-9">Clear all</button>
+      <button type="button" onClick={onClear} className="ml-1 shrink-0 rounded-full px-2 py-1 text-xs font-medium text-accent hover:underline max-md:min-h-11">Clear all</button>
     </div>
   );
 }

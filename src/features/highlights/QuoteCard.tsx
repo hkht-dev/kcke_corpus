@@ -78,7 +78,7 @@ function Pills<T extends string>({ label, value, onChange, options }: { label: s
     <div role="radiogroup" aria-label={label} className="inline-flex w-fit rounded-full border border-line bg-bg p-0.5">
       {options.map((o) => (
         <button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)}
-          className={cn("rounded-full px-3 py-1.5 text-sm transition-colors", value === o.value ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink")}>
+          className="tab px-3 py-1.5 max-sm:min-h-11">
           {o.label}
         </button>
       ))}

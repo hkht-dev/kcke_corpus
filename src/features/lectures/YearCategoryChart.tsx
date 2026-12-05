@@ -148,8 +148,8 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
         ))}
         {undated > 0 && <span className="chip border-dashed">{nf(undated)} undated not plotted</span>}
       </div>
-      <table className="sr-only">
-        <caption>Talks per year by occasion ({nf(plotted)} talks{undated > 0 ? `; ${nf(undated)} without a date are not in the table` : ""})</caption>
+      <table className="sr-only table-fixed">
+        <caption className="whitespace-normal">Talks per year by occasion ({nf(plotted)} talks{undated > 0 ? `; ${nf(undated)} without a date are not in the table` : ""})</caption>
         <thead><tr><th scope="col">Year</th>{CAT_GROUPS.map((g) => <th key={g} scope="col">{groupLabel(g)}</th>)}<th scope="col">Total</th></tr></thead>
         <tbody>{data.map((d) => <tr key={d.year}><th scope="row">{d.year}</th>{CAT_GROUPS.map((g) => <td key={g}>{d[g]}</td>)}<td>{d.total}</td></tr>)}</tbody>
         <tfoot><tr><th scope="row">All years</th>{CAT_GROUPS.map((g) => <td key={g}>{data.reduce((a, d) => a + d[g], 0)}</td>)}<td>{plotted}</td></tr></tfoot>

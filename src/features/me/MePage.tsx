@@ -1,5 +1,5 @@
 /**
- * /me — the personal dashboard: reading time, streak, bookmarks and notes, progress, offline books.
+ * /me — "My Atlas": reading time, streak, bookmarks and notes, progress, offline books, and the reader's own data.
  * On the locked site the reader is always signed in here and everything syncs to the account; on a copy of the
  * site without sign-in it works from this device alone.
  */
@@ -7,36 +7,27 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { format, formatDistanceToNow } from "date-fns";
-import { ArrowRight, BookOpen, Check, Download, Flame, LogOut, Minus, Pencil, Plus, RefreshCw, ShieldCheck, Trash2, Trophy, WifiOff } from "lucide-react";
-import { Page, PageHeader, nf } from "@/components/ui";
+import { ArrowRight, BookOpen, Check, Download, Flame, LogOut, Minus, Pencil, Plus, RefreshCw, ShieldCheck, Trash2, Trophy, Undo2, WifiOff } from "lucide-react";
+import { Page, PageHeader, Stat, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useManifest } from "@/lib/data";
-import { BOOK_TITLES, to } from "@/lib/refs";
+import { BOOK_TITLES, fmtDate, to } from "@/lib/refs";
+import { KgNotice } from "@/features/kg/KgNotice";
+import { useHighlights } from "@/features/highlights/store";
 import { Ring } from "./Ring";
 import { DayBars, Heatmap, SectionBars, type DayPoint } from "./charts";
 import { fmtBytes, offlineSupported, OFFLINE_BOOKS, readOfflineMeta, removeBookOffline, saveBookOffline, type OfflineBook, type OfflineInfo } from "./offline";
-import { addDays, dayKey, fmtDur, fmtLong, kindMeta, parseDay, useProgress, useSaved, useTime, type DayTime, type SavedItem, type Section } from "./store";
+import { addDays, dayKey, fmtDur, fmtLong, kindMeta, SAVED_GROUPS, useProgress, useSaved, useTime, type SavedGroup, type SavedItem, type Section } from "./store";
+import { dateOfId, places, readLast, streaks, tidyTitle, totals } from "./stats";
+import { buildExport, downloadJson, summarise } from "./mydata";
 import { accessRequired, signOut, useAccess } from "./access";
 import { displayName, useSession } from "./supabase";
-import { deleteAllData, syncNow, useSyncStatus } from "./sync";
+import { deleteAllData, syncNow, useSyncStatus, type DeleteResult } from "./sync";
 
-const ACTIVE_DAY = 60; // a day counts towards a streak with at least a minute of reading
 const VERSE_BOOKS = ["BG", "SB", "CC", "ISO", "NOI"] as const;
-
-function streaks(days: Record<string, DayTime>) {
-  const active = (k: string) => (days[k]?.total ?? 0) >= ACTIVE_DAY;
-  const today = new Date();
-  let current = 0;
-  let d = active(dayKey(today)) ? today : addDays(today, -1);
-  while (active(dayKey(d))) { current++; d = addDays(d, -1); }
-  const keys = Object.keys(days).filter(active).sort();
-  let longest = 0; let run = 0; let prev: string | null = null;
-  for (const k of keys) {
-    run = prev && dayKey(addDays(parseDay(prev), 1)) === k ? run + 1 : 1;
-    longest = Math.max(longest, run); prev = k;
-  }
-  return { current, longest: Math.max(longest, current), activeDays: keys.length };
-}
+/** Buttons of this page: the shared look, and a full 44 px target on phones (design rule R12). */
+const BTN = "btn btn-sm max-sm:h-11 max-sm:px-4";
+const ICON_BTN = "grid size-8 shrink-0 place-items-center rounded-full text-faint transition-colors hover:bg-raised hover:text-ink max-sm:size-11";
 
 function Card({ title, hint, actions, children, className, i = 0 }: { title?: ReactNode; hint?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; i?: number }) {
   const reduce = useReducedMotion();
@@ -45,7 +36,7 @@ function Card({ title, hint, actions, children, className, i = 0 }: { title?: Re
       {(title || actions) && (
         <div className="mb-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
           <div className="min-w-0">
-            {title && <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>}
+            {title && <h2 className="h-card">{title}</h2>}
             {hint && <p className="mt-0.5 text-sm text-muted">{hint}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -55,8 +46,8 @@ function Card({ title, hint, actions, children, className, i = 0 }: { title?: Re
     </motion.section>
   );
 }
-const btn = "inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm text-muted transition-colors hover:text-ink disabled:opacity-50";
-const btnPrimary = "inline-flex h-9 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50";
+const EmptyNote = ({ children }: { children: ReactNode }) => <p className="py-6 text-center text-sm text-muted">{children}</p>;
+const unit = (n: number, one: string, many: string) => <span className="ml-1.5 font-sans text-sm font-normal text-muted">{n === 1 ? one : many}</span>;
 
 export default function MePage() {
   const days = useTime((s) => s.days);
@@ -65,17 +56,17 @@ export default function MePage() {
   const setGoal = useTime((s) => s.setGoal);
   const { user, configured } = useSession();
   const todayKey = dayKey();
-  const today = days[todayKey]?.total ?? 0;
   const goalSeconds = goal * 60;
   const [range, setRange] = useState<7 | 30 | 0>(30);
 
+  // todayKey keeps the figures right when the page stays open past midnight
   const st = useMemo(() => streaks(days), [days, todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const t = useMemo(() => totals(days), [days, todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const today = t.today;
   const last30 = useMemo<DayPoint[]>(() => {
     const now = new Date();
     return Array.from({ length: 30 }, (_, i) => { const date = addDays(now, i - 29); const key = dayKey(date); return { key, date, seconds: days[key]?.total ?? 0 }; });
   }, [days, todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  const allTime = useMemo(() => Object.values(days).reduce((a, d) => a + d.total, 0), [days]);
-  const week = last30.slice(-7).reduce((a, d) => a + d.seconds, 0);
   const sectionTotals = useMemo(() => {
     const cutoff = range ? dayKey(addDays(new Date(), -(range - 1))) : "";
     const out: Partial<Record<Section, number>> = {};
@@ -85,10 +76,8 @@ export default function MePage() {
     }
     return out;
   }, [days, range, todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  const recent = useMemo(() => Object.entries(items).map(([href, it]) => ({ href, ...it })).sort((a, b) => b.last - a.last).slice(0, 8), [items]);
-  const last = useMemo(() => {
-    try { const v = JSON.parse(localStorage.getItem("vani-last") ?? "null") as { title?: string; href?: string } | null; return v?.href && v.title ? { title: v.title, href: v.href } : null; } catch { return null; }
-  }, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  const recent = useMemo(() => places(items).slice(0, 8), [items]);
+  const last = useMemo(() => readLast(), [items]); // eslint-disable-line react-hooks/exhaustive-deps
   const left = Math.max(0, goalSeconds - today);
 
   return (
@@ -102,33 +91,35 @@ export default function MePage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card i={0} className="lg:col-span-1">
-          <div className="flex items-center gap-5">
-            <Ring value={today / goalSeconds} size={132} stroke={11}>
+          <div className="flex items-center gap-5 max-[400px]:gap-4">
+            <Ring value={today / goalSeconds} size={124} stroke={10}>
               <span>
                 <span className="block font-display text-4xl font-semibold leading-none text-ink">{Math.floor(today / 60)}</span>
-                <span className="mt-1 block text-[11px] uppercase tracking-wider text-faint">min today</span>
+                <span className="label mt-1 block">min today</span>
               </span>
             </Ring>
             <div className="min-w-0">
-              <h2 className="font-display text-xl font-semibold text-ink">{left === 0 ? "Goal reached" : "Today"}</h2>
+              <h2 className="h-card">{left === 0 ? "Goal reached" : "Today"}</h2>
               <p className="mt-1 text-sm text-muted">
-                {left === 0 ? <span className="inline-flex items-center gap-1"><Check className="size-4 text-accent" /> {fmtLong(today)} of attentive reading.</span>
+                {left === 0 ? <span className="inline-flex items-center gap-1"><Check className="size-4 shrink-0 text-accent" /> {fmtLong(today)} of attentive reading.</span>
                   : today > 0 ? <>{fmtLong(left)} to go for your daily goal.</> : <>Open any verse, talk or letter — only active reading is counted.</>}
               </p>
-              <div className="mt-3 flex items-center gap-1.5" role="group" aria-label="Daily goal">
-                <button type="button" aria-label="Lower daily goal by 5 minutes" disabled={goal <= 5} onClick={() => setGoal(Math.max(5, goal - 5))} className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink disabled:opacity-40"><Minus className="size-3.5" /></button>
-                <span className="min-w-24 text-center text-sm tabular-nums text-ink">Goal {goal} min</span>
-                <button type="button" aria-label="Raise daily goal by 5 minutes" disabled={goal >= 240} onClick={() => setGoal(Math.min(240, goal - (goal % 5) + 5))} className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink disabled:opacity-40"><Plus className="size-3.5" /></button>
+              <div className="mt-3 flex items-center gap-1" role="group" aria-label="Daily goal">
+                <button type="button" aria-label="Lower the daily goal by 5 minutes" disabled={goal <= 5} onClick={() => setGoal(Math.max(5, goal - 5))} className="btn btn-icon btn-sm max-sm:size-11"><Minus className="size-3.5" /></button>
+                <span className="min-w-[5.5rem] text-center text-sm tabular-nums text-ink" aria-live="polite">Goal {goal} min</span>
+                <button type="button" aria-label="Raise the daily goal by 5 minutes" disabled={goal >= 240} onClick={() => setGoal(Math.min(240, goal - (goal % 5) + 5))} className="btn btn-icon btn-sm max-sm:size-11"><Plus className="size-3.5" /></button>
               </div>
             </div>
           </div>
         </Card>
 
         <div className="grid grid-cols-2 gap-4 lg:col-span-2 lg:grid-cols-4">
-          <Tile i={1} icon={<Flame className="size-4" />} label="Current streak" value={st.current} unit={st.current === 1 ? "day" : "days"} sub={st.current ? "in a row, a minute or more" : "read a minute today to start"} />
-          <Tile i={2} icon={<Trophy className="size-4" />} label="Longest streak" value={st.longest} unit={st.longest === 1 ? "day" : "days"} sub={`${nf(st.activeDays)} reading ${st.activeDays === 1 ? "day" : "days"} in all`} />
-          <Tile i={3} label="This week" value={fmtDur(week)} sub="last 7 days" />
-          <Tile i={4} label="All time" value={fmtDur(allTime)} sub="of active reading" />
+          <Stat icon={<Flame />} label="Current streak" value={<>{nf(st.current)}{unit(st.current, "day", "days")}</>}
+            sub={st.current ? (st.todayCounts ? "in a row, today included" : "in a row — read a minute today to keep it") : "read a minute today to start"} />
+          <Stat icon={<Trophy />} label="Longest streak" value={<>{nf(st.longest)}{unit(st.longest, "day", "days")}</>}
+            sub={`${nf(st.activeDays)} reading ${st.activeDays === 1 ? "day" : "days"} in all`} />
+          <Stat label="This week" value={fmtDur(t.week)} sub={t.lastWeek ? `since Monday · last week ${fmtDur(t.lastWeek)}` : "since Monday"} />
+          <Stat label="All time" value={fmtDur(t.allTime)} sub={t.firstDay ? `since ${fmtDate(t.firstDay)}` : "of active reading"} />
         </div>
       </div>
 
@@ -137,7 +128,7 @@ export default function MePage() {
           <Link to={last.href} className="card group flex items-center gap-4 p-4 transition-colors hover:border-accent/60">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><BookOpen className="size-5" /></span>
             <span className="min-w-0 flex-1">
-              <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-accent">Continue reading</span>
+              <span className="eyebrow block">Continue reading</span>
               <span className="block truncate font-display text-lg text-ink">{last.title}</span>
             </span>
             <ArrowRight className="size-5 shrink-0 text-faint transition-transform group-hover:translate-x-1 group-hover:text-accent" />
@@ -145,7 +136,7 @@ export default function MePage() {
         </motion.div>
       )}
 
-      <Card i={5} className="mt-4" title="Your year" hint="Every day of the last twelve months; the deeper the colour, the closer to your daily goal.">
+      <Card i={5} className="mt-4" title="Your year" hint="Each square is a day; the deeper the colour, the closer you came to your daily goal.">
         <Heatmap days={days} goalMinutes={goal} />
       </Card>
 
@@ -154,12 +145,13 @@ export default function MePage() {
           <DayBars data={last30} goalSeconds={goalSeconds} />
         </Card>
         <Card i={7} title="Where the time went" hint="Reading time by part of the site."
-          actions={<div className="flex rounded-full border border-line bg-surface p-0.5 text-xs" role="group" aria-label="Period">
+          actions={<div className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5" role="group" aria-label="Period">
             {([[7, "7 days"], [30, "30 days"], [0, "All time"]] as const).map(([v, label]) => (
-              <button key={v} type="button" aria-pressed={range === v} onClick={() => setRange(v)} className={cn("rounded-full px-2.5 py-1 transition-colors", range === v ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}>{label}</button>
+              <button key={v} type="button" aria-pressed={range === v} onClick={() => setRange(v)}
+                className={cn("tab !px-3 !py-1 text-xs max-sm:min-h-11", range === v && "is-active")}>{label}</button>
             ))}
           </div>}>
-          <SectionBars totals={sectionTotals} />
+          <SectionBars totals={sectionTotals} empty={range === 7 ? "No reading in the last 7 days yet." : range === 30 ? "No reading in the last 30 days yet." : "No reading recorded yet."} />
         </Card>
       </div>
 
@@ -169,18 +161,22 @@ export default function MePage() {
         <Card i={9} title="Recently read" hint="The pages you spent time on most recently.">
           {recent.length ? (
             <ul className="-mx-2">
-              {recent.map((r) => (
-                <li key={r.href}>
-                  <Link to={r.href} className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-raised">
-                    <span className="size-2 shrink-0 rounded-full" style={{ background: kindMeta(r.kind).color }} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm text-ink">{r.title}</span>
-                      <span className="block text-xs text-faint">{kindMeta(r.kind).label} · {formatDistanceToNow(r.last, { addSuffix: true })}</span>
-                    </span>
-                    <span className="shrink-0 text-xs tabular-nums text-muted">{fmtLong(r.seconds)}</span>
-                  </Link>
-                </li>
-              ))}
+              {recent.map((r) => {
+                const meta = kindMeta(r.kind, r.href);
+                const when = dateOfId(r.kind, r.href);
+                return (
+                  <li key={r.href}>
+                    <Link to={r.href} className="flex min-h-11 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-raised">
+                      <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: meta.color }} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm text-ink">{r.title}</span>
+                        <span className="block truncate text-xs text-faint">{meta.label}{when && !r.title.includes(when) ? ` · ${when}` : ""} · {formatDistanceToNow(r.last, { addSuffix: true })}</span>
+                      </span>
+                      <span className="shrink-0 text-xs tabular-nums text-muted">{fmtLong(r.seconds)}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           ) : <EmptyNote>Nothing yet. <Link to={to.library()} className="text-accent hover:underline">Open the scriptures</Link> or <Link to={to.lectures()} className="text-accent hover:underline">a talk</Link> and it will appear here.</EmptyNote>}
         </Card>
@@ -188,22 +184,10 @@ export default function MePage() {
       </div>
 
       <SavedSection />
-      <PrivacySection signedIn={!!user} />
+      <PrivacySection signedIn={!!user} account={user ? displayName(user) : null} />
     </Page>
   );
 }
-
-function Tile({ label, value, unit, sub, icon, i }: { label: string; value: ReactNode; unit?: string; sub?: string; icon?: ReactNode; i: number }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: i * 0.04 }} className="card p-4">
-      <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-faint">{icon && <span className="text-accent">{icon}</span>}{label}</div>
-      <div className="mt-1 font-display text-3xl font-semibold text-ink">{value}{unit && <span className="ml-1.5 font-sans text-sm font-normal text-muted">{unit}</span>}</div>
-      {sub && <div className="mt-0.5 text-xs text-muted">{sub}</div>}
-    </motion.div>
-  );
-}
-const EmptyNote = ({ children }: { children: ReactNode }) => <p className="py-6 text-center text-sm text-muted">{children}</p>;
 
 /* ------------------------------------------------------------------ account */
 function AccountBar({ configured, signedIn, name, email }: { configured: boolean; signedIn: boolean; name: string; email: string }) {
@@ -222,9 +206,9 @@ function AccountBar({ configured, signedIn, name, email }: { configured: boolean
             {accessRequired && <span className="text-faint"> · {isAdmin ? "Administrator" : "Member"}</span>}
           </div>
         </div>
-        {accessRequired && isAdmin && <Link to="/admin/access" className={btn}><ShieldCheck className="size-4" />Manage access</Link>}
-        <button type="button" className={btn} disabled={syncing} onClick={() => void syncNow({ pull: true })}><RefreshCw className={cn("size-4", syncing && "animate-spin")} />Sync now</button>
-        <button type="button" className={btn} disabled={leaving} title={accessRequired ? "Signs you out and removes what was saved for reading on this device" : undefined}
+        {accessRequired && isAdmin && <Link to="/admin/access" className={BTN}><ShieldCheck className="size-4" />Manage access</Link>}
+        <button type="button" className={BTN} disabled={syncing} onClick={() => void syncNow({ pull: true })}><RefreshCw className={cn("size-4", syncing && "animate-spin")} />Sync now</button>
+        <button type="button" className={BTN} disabled={leaving} title={accessRequired ? "Signs you out and removes what was saved for reading on this device" : undefined}
           onClick={() => { setLeaving(true); void signOut().finally(() => setLeaving(false)); }}><LogOut className="size-4" />{leaving ? "Signing out…" : "Sign out"}</button>
       </div>
     );
@@ -238,7 +222,7 @@ function AccountBar({ configured, signedIn, name, email }: { configured: boolean
       ) : configured ? (
         <>
           <span className="min-w-0 flex-1">Everything here is saved on this device only. <span className="text-ink">Sign in to keep it across devices</span> — optional, and nothing changes if you don't.</span>
-          <Link to="/login" className={btnPrimary}>Sign in</Link>
+          <Link to="/login" className="btn btn-primary btn-sm max-sm:h-11">Sign in</Link>
         </>
       ) : (
         <span className="min-w-0 flex-1">Everything here is saved on this device only — no account needed. Optional sign-in, to keep it across devices, has not been switched on for this site yet.</span>
@@ -260,7 +244,7 @@ function ProgressSection() {
       return { key: b, title: info?.title ?? BOOK_TITLES[b], href: to.book(b), read: n(`v:${b}`), total: info?.verses, unit: "verses",
         extra: `${nf(n(`c:${b}`))}${info ? ` of ${nf(info.divisions)}` : ""} ${b === "ISO" || b === "NOI" ? "overview" : "chapters"} opened`, color: "var(--c-verses)" };
     }),
-    { key: "lectures", title: "Talks & conversations", href: to.lectures(), read: n("lectures"), total: m?.counts.lectures, unit: "talks", color: "var(--c-lectures)" },
+    { key: "lectures", title: "Talks", href: to.lectures(), read: n("lectures"), total: m?.counts.lectures, unit: "talks", color: "var(--c-lectures)" },
     { key: "letters", title: "Letters", href: to.letters(), read: n("letters"), total: m?.counts.letters, unit: "letters", color: "var(--c-letters)" },
     ...started.map((code) => {
       const info = m?.proseBooks.find((p) => p.code === code);
@@ -269,7 +253,7 @@ function ProgressSection() {
   ];
   return (
     <Card i={8} className="mt-4" title="How far you have read" hint="Counted when you spend a few attentive seconds on a verse, chapter, talk or letter."
-      actions={!started.length ? <Link to={to.proseBooks()} className={btn}>Start a book<ArrowRight className="size-4" /></Link> : undefined}>
+      actions={!started.length ? <Link to={to.proseBooks()} className={BTN}>Start a book<ArrowRight className="size-4" /></Link> : undefined}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((r) => {
           const read = r.total ? Math.min(r.read, r.total) : r.read;
@@ -277,7 +261,7 @@ function ProgressSection() {
           const pct = !r.total ? "–" : frac > 0 && frac < 0.01 ? "<1%" : `${Math.floor(frac * 100)}%`;
           return (
             <Link key={r.key} to={r.href} className="flex items-center gap-3.5 rounded-2xl border border-line bg-bg/40 p-3.5 transition-colors hover:border-accent/60">
-              <Ring value={frac} size={60} stroke={6} color={r.color}><span className="text-[13px] font-semibold tabular-nums text-ink">{pct}</span></Ring>
+              <Ring value={frac} size={56} stroke={6} color={r.color}><span className="text-[13px] font-semibold tabular-nums text-ink">{pct}</span></Ring>
               <span className="min-w-0">
                 <span className="block truncate font-display text-base text-ink">{r.title}</span>
                 <span className="block text-xs tabular-nums text-muted">{nf(read)}{r.total ? ` of ${nf(r.total)}` : ""} {r.unit}</span>
@@ -326,9 +310,9 @@ function OfflineSection() {
                         : "Not saved on this device"}
                     </div>
                   </div>
-                  {working ? <button type="button" className={btn} onClick={() => abort.current?.abort()}>Cancel</button>
-                    : info ? <><button type="button" className={btn} disabled={!!busy} onClick={() => void save(book)}><RefreshCw className="size-4" />Update</button><button type="button" className={btn} disabled={!!busy} aria-label={`Remove ${BOOK_TITLES[book]} from this device`} onClick={() => void remove(book)}><Trash2 className="size-4" /></button></>
-                    : <button type="button" className={btn} disabled={!!busy} onClick={() => void save(book)}><Download className="size-4" />Save this book for offline</button>}
+                  {working ? <button type="button" className={BTN} onClick={() => abort.current?.abort()}>Cancel</button>
+                    : info ? <><button type="button" className={BTN} disabled={!!busy} onClick={() => void save(book)}><RefreshCw className="size-4" />Update</button><button type="button" className={cn(BTN, "btn-icon max-sm:w-11 max-sm:px-0")} disabled={!!busy} aria-label={`Remove ${BOOK_TITLES[book]} from this device`} title="Remove from this device" onClick={() => void remove(book)}><Trash2 className="size-4" /></button></>
+                    : <button type="button" className={BTN} disabled={!!busy} onClick={() => void save(book)}><Download className="size-4" />Save for offline</button>}
                 </div>
                 {working && <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-accent-soft" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={`Saving ${BOOK_TITLES[book]}`}><div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${pct}%` }} /></div>}
               </li>
@@ -343,104 +327,154 @@ function OfflineSection() {
 }
 
 /* ------------------------------------------------------------------ bookmarks & notes */
+type SavedFilter = "all" | "notes" | SavedGroup;
 function SavedSection() {
   const items = useSaved((s) => s.items);
   const remove = useSaved((s) => s.remove);
+  const restore = useSaved((s) => s.restore);
   const setNote = useSaved((s) => s.setNote);
-  const [kind, setKind] = useState<string>("all");
+  const [filter, setFilter] = useState<SavedFilter>("all");
   const [editing, setEditing] = useState<string | null>(null);
   const [limit, setLimit] = useState(30);
-  const kinds = useMemo(() => { const c = new Map<string, number>(); items.forEach((i) => c.set(i.kind, (c.get(i.kind) ?? 0) + 1)); return [...c.entries()].sort((a, b) => b[1] - a[1]); }, [items]);
-  const shown = useMemo(() => (kind === "all" ? items : kind === "notes" ? items.filter((i) => i.note) : items.filter((i) => i.kind === kind)), [items, kind]);
+  const [undo, setUndo] = useState<SavedItem | null>(null);
+  // the filters follow one fixed order (store.SAVED_GROUPS); only groups that hold something are offered
+  const groups = useMemo(() => {
+    const c = new Map<SavedGroup, number>();
+    items.forEach((i) => { const g = kindMeta(i.kind, i.href).group; c.set(g, (c.get(g) ?? 0) + 1); });
+    return SAVED_GROUPS.filter((g) => c.has(g.id)).map((g) => ({ ...g, n: c.get(g.id) ?? 0 }));
+  }, [items]);
   const notes = items.filter((i) => i.note).length;
-  const exportJson = () => {
-    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), source: location.origin, items }, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `vani-atlas-bookmarks-${dayKey()}.json`;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  };
-  const chip = (id: string, label: string, n: number) => (
-    <button key={id} type="button" aria-pressed={kind === id} onClick={() => { setKind(id); setLimit(30); }}
-      className={cn("rounded-full border px-3 py-1 text-xs transition-colors", kind === id ? "border-accent/50 bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:text-ink")}>
+  // a filter whose last item was removed falls back to everything
+  useEffect(() => {
+    if (filter === "all" || (filter === "notes" ? notes > 0 : groups.some((g) => g.id === filter))) return;
+    setFilter("all");
+  }, [filter, groups, notes]);
+  useEffect(() => { if (!undo) return; const t = window.setTimeout(() => setUndo(null), 9000); return () => window.clearTimeout(t); }, [undo]);
+  const shown = useMemo(() => (filter === "all" ? items : filter === "notes" ? items.filter((i) => i.note) : items.filter((i) => kindMeta(i.kind, i.href).group === filter)), [items, filter]);
+  const visible = shown.slice(0, limit);
+  const anyKg = visible.some((i) => kindMeta(i.kind, i.href).kg);
+  const exportJson = () => downloadJson(`vani-atlas-bookmarks-${dayKey()}.json`, {
+    exportedAt: new Date().toISOString(), source: location.origin,
+    items: items.map((i) => ({ kind: i.kind, id: i.id, title: i.title, href: i.href, savedAt: new Date(i.savedAt).toISOString(), note: i.note ?? null })),
+  });
+  const chip = (id: SavedFilter, label: string, n: number) => (
+    <button key={id} type="button" aria-pressed={filter === id} onClick={() => { setFilter(id); setLimit(30); }}
+      className={cn("inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors max-sm:min-h-11 max-sm:px-3.5",
+        filter === id ? "border-accent/40 bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:text-ink")}>
       {label} <span className="tabular-nums opacity-70">{nf(n)}</span>
     </button>
   );
   return (
-    <Card i={11} className="mt-4" title="Bookmarks & notes" hint="Saved with the bookmark button on any verse, talk, letter or chapter."
-      actions={<button type="button" className={btn} disabled={!items.length} onClick={exportJson}><Download className="size-4" />Export JSON</button>}>
+    <Card i={11} className="mt-4" title="Bookmarks & notes" hint="Saved with the bookmark button on any verse, chapter, talk, letter or song."
+      actions={<button type="button" className={BTN} disabled={!items.length} onClick={exportJson}><Download className="size-4" />Export bookmarks</button>}>
+      {undo && (
+        <div role="status" className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-raised/60 px-3 py-2 text-sm text-muted">
+          <span className="min-w-0 flex-1 truncate">Removed “{tidyTitle(undo.title).head}”.</span>
+          <button type="button" className={BTN} onClick={() => { restore(undo); setUndo(null); }}><Undo2 className="size-4" />Undo</button>
+        </div>
+      )}
       {!items.length ? <EmptyNote>No bookmarks yet. Use <span className="text-ink">Save</span> on any page, and add a note if something strikes you.</EmptyNote> : (
         <>
-          <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter bookmarks">
+          <div className="scrollbar-thin -mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible" role="group" aria-label="Show bookmarks of one kind">
             {chip("all", "All", items.length)}
-            {kinds.map(([k, n]) => chip(k, kindMeta(k).plural, n))}
+            {groups.map((g) => chip(g.id, g.label, g.n))}
             {notes > 0 && chip("notes", "With notes", notes)}
           </div>
+          {anyKg && <KgNotice compact className="mb-2" />}
           <ul className="divide-y divide-line">
-            {shown.slice(0, limit).map((it) => <SavedRow key={`${it.kind}:${it.id}`} it={it} editing={editing === `${it.kind}:${it.id}`}
-              onEdit={(on) => setEditing(on ? `${it.kind}:${it.id}` : null)} onNote={(t) => setNote(it.kind, it.id, t)} onRemove={() => remove(it.kind, it.id)} />)}
+            {visible.map((it) => <SavedRow key={`${it.kind}:${it.id}`} it={it} editing={editing === `${it.kind}:${it.id}`}
+              onEdit={(on) => setEditing(on ? `${it.kind}:${it.id}` : null)} onNote={(text) => setNote(it.kind, it.id, text)}
+              onRemove={() => { remove(it.kind, it.id); setUndo(it); }} />)}
           </ul>
           {!shown.length && <EmptyNote>Nothing in this filter.</EmptyNote>}
-          {shown.length > limit && <button type="button" className={cn(btn, "mt-3")} onClick={() => setLimit(limit + 50)}>Show more ({nf(shown.length - limit)} left)</button>}
+          {shown.length > limit && <button type="button" className={cn(BTN, "mt-3")} onClick={() => setLimit(limit + 50)}>Show more ({nf(shown.length - limit)} left)</button>}
         </>
       )}
     </Card>
   );
 }
 function SavedRow({ it, editing, onEdit, onNote, onRemove }: { it: SavedItem; editing: boolean; onEdit: (on: boolean) => void; onNote: (t: string) => void; onRemove: () => void }) {
-  const meta = kindMeta(it.kind);
+  const meta = kindMeta(it.kind, it.href);
+  const { head, tail } = tidyTitle(it.title);
+  const when = dateOfId(it.kind, it.id);
+  const plain = tail ? `${head} — ${tail}` : head;
   return (
     <li className="py-3">
       <div className="flex items-start gap-3">
-        <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: meta.color }} />
+        <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: meta.color }} />
         <div className="min-w-0 flex-1">
-          <Link to={it.href} className="block truncate text-ink hover:text-accent">{it.title}</Link>
-          <div className="text-xs text-faint">{meta.label} · saved {format(it.savedAt, "d MMM yyyy")}</div>
+          <Link to={it.href} className="group block">
+            <span className="line-clamp-2 text-ink group-hover:text-accent">{head}{tail && <span className="text-muted"> — {tail}</span>}</span>
+            <span className="block text-xs text-faint">{meta.label}{when && !it.title.includes(when) ? ` · ${when}` : ""} · saved {format(it.savedAt, "d MMM yyyy")}</span>
+          </Link>
           {editing ? (
             <div className="mt-2">
-              <textarea autoFocus rows={3} maxLength={4000} value={it.note ?? ""} onChange={(e) => onNote(e.target.value)} aria-label={`Note on ${it.title}`} placeholder="What struck you here?"
+              <textarea autoFocus rows={3} maxLength={4000} value={it.note ?? ""} onChange={(e) => onNote(e.target.value)} aria-label={`Note on ${plain}`} placeholder="What struck you here?"
+                onKeyDown={(e) => { if (e.key === "Escape") onEdit(false); }}
                 className="w-full resize-y rounded-xl border border-line bg-bg p-2.5 font-serif text-[15px] leading-relaxed text-ink outline-none placeholder:text-faint focus:border-accent" />
-              <div className="mt-1.5 flex gap-2">
-                <button type="button" className={btnPrimary} onClick={() => onEdit(false)}>Done</button>
-                {it.note && <button type="button" className={btn} onClick={() => { onNote(""); onEdit(false); }}>Delete note</button>}
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                <button type="button" className="btn btn-primary btn-sm max-sm:h-11" onClick={() => onEdit(false)}>Done</button>
+                {it.note && <button type="button" className={BTN} onClick={() => { onNote(""); onEdit(false); }}>Delete note</button>}
               </div>
             </div>
           ) : it.note && <p className="mt-1.5 whitespace-pre-wrap border-l-2 border-accent/50 pl-3 font-serif text-[15px] leading-relaxed text-muted">{it.note}</p>}
         </div>
-        {!editing && <button type="button" onClick={() => onEdit(true)} aria-label={it.note ? `Edit note on ${it.title}` : `Add a note to ${it.title}`} title={it.note ? "Edit note" : "Add a note"} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink"><Pencil className="size-4" /></button>}
-        <button type="button" onClick={onRemove} aria-label={`Remove bookmark: ${it.title}`} title="Remove bookmark" className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink"><Trash2 className="size-4" /></button>
+        {/* on a phone the two 44 px buttons stand one above the other, so the title keeps most of the line */}
+        <div className="flex shrink-0 items-center gap-1 max-sm:-my-1.5 max-sm:flex-col max-sm:gap-0">
+          {!editing && <button type="button" onClick={() => onEdit(true)} aria-label={it.note ? `Edit note on ${plain}` : `Add a note to ${plain}`} title={it.note ? "Edit note" : "Add a note"} className={ICON_BTN}><Pencil className="size-4" /></button>}
+          <button type="button" onClick={onRemove} aria-label={`Remove bookmark: ${plain}`} title="Remove bookmark" className={ICON_BTN}><Trash2 className="size-4" /></button>
+        </div>
       </div>
     </li>
   );
 }
 
 /* ------------------------------------------------------------------ privacy */
-function PrivacySection({ signedIn }: { signedIn: boolean }) {
+const RESULT: Record<DeleteResult["remote"], (error?: string) => string> = {
+  deleted: () => "Deleted, on this device and in your account. Other devices keep what they hold until they next sync.",
+  skipped: () => "Deleted from this device.",
+  partial: (e) => `Everything but your highlights was deleted, here and in your account. The highlights could not be deleted from the account${e ? ` (${e})` : ""} and are still here; try again when you are online.`,
+  failed: (e) => `Nothing was deleted: the account could not be reached${e ? ` (${e})` : ""}. Try again when you are online.`,
+};
+function PrivacySection({ signedIn, account }: { signedIn: boolean; account: string | null }) {
   const [step, setStep] = useState<"idle" | "confirm" | "working" | "done">("idle");
   const [note, setNote] = useState<string | null>(null);
+  // what is held right now: re-read whenever one of the stores changes
+  const days = useTime((s) => s.days); const saved = useSaved((s) => s.items); const books = useProgress((s) => s.books); const hl = useHighlights((s) => s.items);
+  const sum = useMemo(() => summarise(), [days, saved, books, hl, step]); // eslint-disable-line react-hooks/exhaustive-deps
   const wipe = async () => {
     setStep("working");
     const res = await deleteAllData();
-    setNote(res.remote === "failed" ? `This device was cleared, but the account could not be reached (${res.error ?? "unknown error"}). Try again when you are online.`
-      : res.remote === "deleted" ? "Cleared on this device and in your account. Other devices you use keep their own copy until you delete it there too."
-      : "Cleared on this device.");
+    setNote(RESULT[res.remote](res.error));
     setStep("done");
   };
+  const held = [
+    sum.days ? `${nf(sum.days)} reading ${sum.days === 1 ? "day" : "days"} (${fmtLong(sum.seconds)})` : null,
+    sum.opened ? `${nf(sum.opened)} ${sum.opened === 1 ? "text" : "texts"} opened` : null,
+    sum.bookmarks ? `${nf(sum.bookmarks)} ${sum.bookmarks === 1 ? "bookmark" : "bookmarks"}${sum.notes ? ` (${nf(sum.notes)} with notes)` : ""}` : null,
+    sum.highlights ? `${nf(sum.highlights)} ${sum.highlights === 1 ? "highlight" : "highlights"}` : null,
+  ].filter(Boolean).join(" · ");
   return (
     <Card i={12} className="mt-4" title="Your data, plainly">
-      <div className="grid grid-cols-1 gap-4 text-sm text-muted md:grid-cols-[1fr_auto] md:items-end">
-        <ul className="max-w-3xl list-disc space-y-1.5 pl-5">
-          <li><span className="text-ink">What is recorded:</span> seconds of active reading per day and per part of the site, which verses, chapters, talks and letters you opened, the last page you read, and your bookmarks and notes.</li>
-          <li><span className="text-ink">What is not:</span> no advertising or analytics trackers, no keystrokes, no scroll positions, nothing while the tab is hidden or you are idle for a minute.</li>
-          <li><span className="text-ink">Where it lives:</span> in this browser's own storage. {signedIn ? "Because you are signed in, a copy is kept in your private account so your other devices can show it; only you can read it." : "Nothing is sent anywhere unless you choose to sign in."}</li>
-        </ul>
-        <div className="flex flex-wrap items-center gap-2">
-          {step === "confirm" ? (
-            <>
-              <span className="text-ink">Delete all reading history, bookmarks and notes{signedIn ? " here and in your account" : ""}?</span>
-              <button type="button" onClick={() => void wipe()} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-letters px-4 text-sm font-semibold text-bg"><Trash2 className="size-4" />Delete everything</button>
-              <button type="button" className={btn} onClick={() => setStep("idle")}>Keep it</button>
-            </>
-          ) : <button type="button" className={btn} disabled={step === "working"} onClick={() => { setNote(null); setStep("confirm"); }}><Trash2 className="size-4" />{step === "working" ? "Deleting…" : "Delete my data"}</button>}
-        </div>
+      <ul className="max-w-3xl list-disc space-y-1.5 pl-5 text-sm text-muted">
+        <li><span className="text-ink">What is recorded:</span> seconds of active reading per day and per part of the site, which verses, chapters, talks and letters you opened, the last page you read and the place you reached in a chapter or talk, your bookmarks, notes and highlights.</li>
+        <li><span className="text-ink">What is not:</span> no advertising or analytics trackers, no keystrokes, nothing while the tab is hidden or you are idle for a minute.</li>
+        <li><span className="text-ink">Where it lives:</span> in this browser's own storage. {signedIn ? "Because you are signed in, a copy is kept in your private account so your other devices can show it; only you can read it." : "Nothing is sent anywhere unless you choose to sign in."}</li>
+      </ul>
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4 text-sm">
+        {step === "confirm" ? (
+          <>
+            <p className="basis-full text-ink">Delete your reading time, what you opened, bookmarks, notes and highlights{signedIn ? ", here and in your account" : " from this device"}? The look of the site and books saved for offline stay.</p>
+            <button type="button" onClick={() => void wipe()} className="btn btn-sm border-danger/40 bg-danger/12 text-danger shadow-none hover:border-danger/70 hover:bg-danger/20 max-sm:h-11"><Trash2 className="size-4" />Delete everything</button>
+            <button type="button" className={BTN} onClick={() => setStep("idle")}>Keep it</button>
+          </>
+        ) : (
+          <>
+            <span className="mr-auto min-w-0 basis-full text-xs text-faint sm:basis-auto">{sum.empty ? "Nothing about your reading is held on this device." : `On this device now: ${held || "the last places you read"}.`}</span>
+            <button type="button" className={BTN} disabled={sum.empty} onClick={() => downloadJson(`vani-atlas-my-data-${dayKey()}.json`, buildExport(account))}><Download className="size-4" />Export my data</button>
+            <button type="button" className={BTN} disabled={step === "working" || sum.empty} onClick={() => { setNote(null); setStep("confirm"); }}><Trash2 className="size-4" />{step === "working" ? "Deleting…" : "Delete my data"}</button>
+          </>
+        )}
       </div>
       {note && <p className="mt-3 text-sm text-ink" role="status">{note}</p>}
     </Card>

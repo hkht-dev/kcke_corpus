@@ -45,7 +45,7 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
     for (const p of [...points].sort((a, b) => +was.has(b.slug) - +was.has(a.slug) || b.weight - a.weight)) {
       if (names.length >= NAMES) break;
       if (p.name === current?.name || !front(p.lat, p.lng)) continue;      // the place he is in wears its own tag
-      const size = Math.round(10.5 + 3 * Math.sqrt(p.weight / max));
+      const size = Math.round(11.5 + 2.5 * Math.sqrt(p.weight / max));      // 12 to 14 px: never under 12 (R12)
       const c = g.getScreenCoords(p.lat, p.lng, 0.012); if (!c) continue;
       const box: [number, number, number, number] = [c.x - 4, c.y - size * 0.75, c.x + 14 + p.name.length * size * 0.6, c.y + size * 0.75];
       if (box[0] < 0 || box[2] > W || box[1] < 0 || box[3] > H || boxes.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) continue;

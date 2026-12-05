@@ -59,8 +59,8 @@ function TalkCard({ l, i, also }: { l: LectureStub; i: number; also?: LectureStu
         <p className="mt-3 text-xs text-muted">The source holds this recording in {also.length === 1 ? "a second file" : `${also.length} more files`}, counted here once: {also.map((d, k) => <span key={d.id}>{k > 0 && ", "}<Link to={to.lecture(d.id)} className="text-accent hover:underline">{d.t && d.t !== l.t ? d.t : d.id}</Link></span>)}.</p>
       )}
       <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
-        <Link to={to.lecture(l.id)} className="inline-flex items-center gap-1 font-medium text-accent hover:underline">Read the full {lane === 2 ? "walk" : lane === 3 ? "conversation" : "talk"} <ArrowRight className="size-3.5" /></Link>
-        <Link to={to.source(rawPath.lecture(l.id, l.col))} className="inline-flex items-center gap-1 text-xs text-faint hover:text-accent"><FileJson className="size-3.5" />View source JSON</Link>
+        <Link to={to.lecture(l.id)} className="inline-flex items-center gap-1 font-medium text-accent hover:underline max-sm:min-h-11">Read the full {lane === 2 ? "walk" : lane === 3 ? "conversation" : "talk"} <ArrowRight className="size-3.5" /></Link>
+        <Link to={to.source(rawPath.lecture(l.id, l.col))} className="inline-flex items-center gap-1 text-xs text-faint hover:text-accent max-sm:min-h-11"><FileJson className="size-3.5" />View source JSON</Link>
       </div>
     </motion.article>
   );
@@ -80,9 +80,9 @@ function LetterCard({ l, i }: { l: LetterStub; i: number }) {
       {l.sn && <p className="measure mt-2 line-clamp-3 font-serif text-[1.02rem] leading-relaxed text-muted"><Inline text={l.sn.replace(/[…\s]+$/, "")} />…</p>}
       <Refs refs={l.refs} />
       <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
-        <Link to={to.letter(l.id)} className="inline-flex items-center gap-1 font-medium text-accent hover:underline">Read the letter <ArrowRight className="size-3.5" /></Link>
-        {l.toSlug && <Link to={to.person(l.toSlug)} className="text-muted hover:text-accent">More to {l.to}</Link>}
-        <Link to={to.source(rawPath.letter(l.id))} className="inline-flex items-center gap-1 text-xs text-faint hover:text-accent"><FileJson className="size-3.5" />View source JSON</Link>
+        <Link to={to.letter(l.id)} className="inline-flex items-center gap-1 font-medium text-accent hover:underline max-sm:min-h-11">Read the letter <ArrowRight className="size-3.5" /></Link>
+        {l.toSlug && <Link to={to.person(l.toSlug)} className="text-muted hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">More to {l.to}</Link>}
+        <Link to={to.source(rawPath.letter(l.id))} className="inline-flex items-center gap-1 text-xs text-faint hover:text-accent max-sm:min-h-11"><FileJson className="size-3.5" />View source JSON</Link>
       </div>
     </motion.article>
   );
@@ -157,7 +157,7 @@ export default function DayPage() {
                 {n === 0 ? <span className="h-px bg-line" /> : <span className="flex flex-col gap-0.5" style={{ height: `${Math.max(14, (n / stripMax) * 100)}%` }}>{s.T > 0 && <span className="bg-letters" style={{ flex: s.T }} />}{s.L > 0 && <span className="bg-lectures" style={{ flex: s.L }} />}</span>}
               </span>
               <span className={cn("mt-1 text-[11px] tabular-nums", cur ? "font-semibold text-accent" : n ? "text-ink" : "text-faint")}>{+s.d.slice(8)}</span>
-              <span className="text-[9px] uppercase text-faint max-sm:hidden">{fmtDate(s.d, { weekday: "short" }).slice(0, 2)}</span>
+              <span className="text-[11px] uppercase text-faint max-sm:hidden">{fmtDate(s.d, { weekday: "short" }).slice(0, 2)}</span>
             </Link>
           ); })}
         </div>
@@ -199,7 +199,7 @@ export default function DayPage() {
                 <div className="mt-1 font-display text-xl font-semibold text-ink">{placeName ?? "Unknown"}</div>
                 {place?.country && <div className="text-sm text-muted">{place.country}</div>}
                 {stay && <p className="mt-2 text-sm text-muted">Stay: {fmtRange(stay.from, stay.to)}{stayLen > 1 ? ` · ${stayLen} days` : ""}</p>}
-                {place && <Link to={to.place(place.slug)} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline">Everything from {place.name} <ArrowRight className="size-3.5" /></Link>}
+                {place && <Link to={to.place(place.slug)} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline max-sm:min-h-11">Everything from {place.name} <ArrowRight className="size-3.5" /></Link>}
               </div>
             </div>
             <div className="card p-4 text-sm">

@@ -2,7 +2,7 @@
    included), pressing it filters the list, pressing it again clears that filter.
    — YearStack: questions per year, stacked "answer point extracted" (filled) over "none extracted" (outlined).
    — BarList: ranked horizontal bars with the name and the figure beside each one. */
-import { useMemo, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { scaleLinear } from "d3";
 import { cn } from "@/lib/cn";
 import { nf } from "@/components/ui";
@@ -116,6 +116,36 @@ export function AnswerLegend({ yes, no, ans, onAns }: { yes: number; no: number;
 }
 
 /* ------------------------------------------------------------------ ranked bars */
+let measurer: CanvasRenderingContext2D | null | undefined;
+const widths = new Map<string, number>();
+/** How wide a bar's name is drawn (bold, as a chosen bar shows it), so that the names column can hold the longest name.
+    `fonts`: whether the web fonts had loaded (a width measured with a fallback font is measured again once they have). */
+function nameWidth(text: string, fonts: boolean): number {
+  const key = (fonts ? "1" : "0") + text;
+  let v = widths.get(key);
+  if (v === undefined) {
+    if (measurer === undefined) measurer = typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d");
+    if (measurer) { measurer.font = `600 13px ${getComputedStyle(document.body).fontFamily}`; v = measurer.measureText(text).width; } else v = text.length * 7.4;
+    widths.set(key, v);
+  }
+  return v;
+}
+/** Changes once the web fonts have loaded, so that names measured with a fallback font are measured again. */
+function useFontsReady(): boolean {
+  const [ready, setReady] = useState(() => typeof document === "undefined" || document.fonts?.status === "loaded");
+  useEffect(() => {
+    if (ready || !document.fonts) return;
+    let live = true;
+    void document.fonts.ready.then(() => { if (live) setReady(true); });
+    return () => { live = false; };
+  }, [ready]);
+  return ready;
+}
+
+/** The width each list of bars had when last drawn. Drawn again (Back from a talk), it starts at that width instead of
+    none, so that the charts above the list keep their height and the browser lands on the same question. */
+const lastWidth = new Map<string, number>();
+
 export interface BarRow { key: string; label: string; value: number; color?: string; /** shown in the tooltip under the figure */ hint?: ReactNode }
 
 export function BarList({ rows, selected, onPick, color = HUE, unit, label, columns = 1, max }: {
@@ -123,13 +153,21 @@ export function BarList({ rows, selected, onPick, color = HUE, unit, label, colu
   /** what one unit of a bar is, plural: "questions" */ unit: string; /** names the group for assistive technology */ label: string;
   columns?: 1 | 2; max?: number;
 }) {
-  const [ref, { w }] = useSize<HTMLDivElement>();
+  const [ref, size] = useSize<HTMLDivElement>();
+  const w = size.w || lastWidth.get(label) || 0;
+  useEffect(() => { if (size.w) lastWidth.set(label, size.w); }, [size.w, label]);
   const { tip, bind } = useTip();
   const top = max ?? Math.max(1, ...rows.map((r) => r.value));
   const x = useMemo(() => scaleLinear().domain([0, top]).range([0, 100]), [top]);
   const cols = columns === 2 && w >= 560 ? 2 : 1;
   const colW = cols === 2 ? (w - 24) / 2 : w;
-  const inline = colW >= 300;                       // name · bar · figure on one line; narrower than that, the bar goes under the name
+  // name · bar · figure on one line when the longest name fits in half the row; otherwise the bar goes under the name,
+  // so that no name is cut short (the names column is the same for every row, so the bars start together)
+  const fonts = useFontsReady();
+  const need = Math.ceil(Math.max(0, ...rows.map((r) => nameWidth(r.label, fonts)))) + 4;
+  const inner = colW - 16;
+  const nameW = Math.max(inner * 0.42, need);
+  const inline = colW >= 300 && nameW <= inner * 0.5;
   const perCol = Math.ceil(rows.length / cols);
   return (
     <div ref={ref}>
@@ -141,8 +179,9 @@ export function BarList({ rows, selected, onPick, color = HUE, unit, label, colu
           return (
             <button key={r.key} type="button" aria-pressed={on} onClick={() => onPick(r.key)}
               aria-label={`${r.label}: ${nf(r.value)} ${unit}`}
+              style={inline ? { gridTemplateColumns: `${Math.floor(nameW)}px minmax(0,1fr) auto` } : undefined}
               className={cn("grid w-full items-center gap-x-2.5 rounded-lg px-2 text-left transition-colors max-md:min-h-11",
-                inline ? "grid-cols-[minmax(0,42%)_minmax(0,1fr)_auto] py-1" : "grid-cols-[minmax(0,1fr)_auto] gap-y-1 py-1.5",
+                inline ? "py-1" : "grid-cols-[minmax(0,1fr)_auto] gap-y-1 py-1.5",
                 on ? "bg-accent-soft" : "hover:bg-[var(--hover)]", r.value === 0 && !on && "opacity-55")}
               {...bind(() => (
                 <>

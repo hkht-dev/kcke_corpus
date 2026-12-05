@@ -320,7 +320,10 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
     if (p.notes?.length) {
       const font = `600 11px ${sans}`; ctx.font = font;
       for (const a of p.notes) {
-        const [sx, sy] = t.apply([a.x, a.y]); const text = a.text.toUpperCase(); const tw = measure(font, text) + 8;
+        const [ax, sy] = t.apply([a.x, a.y]); const text = a.text.toUpperCase(); const tw = measure(font, text) + 8;
+        // keep a group's note whole inside the canvas (on a phone the graph is narrower than its notes)
+        if (ax < -tw / 2 || ax > w + tw / 2 || sy < -10 || sy > h + 10) continue;
+        const sx = tw >= w ? w / 2 : Math.min(Math.max(ax, tw / 2), w - tw / 2);
         ctx.globalAlpha = 0.9; ctx.lineWidth = 6; ctx.strokeStyle = surface; ctx.strokeText(text, sx, sy);
         ctx.fillStyle = faint; ctx.fillText(text, sx, sy);
         boxes.push([sx - tw / 2, sy - 8, sx + tw / 2, sy + 8]);

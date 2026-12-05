@@ -14,8 +14,8 @@ function CopyBtn({ text, label = "Copy" }: { text: string; label?: string }) {
   const [done, setDone] = useState(false);
   return (
     <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1500); } catch { /* clipboard blocked */ } }}
-      className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-muted hover:border-accent/60 hover:text-accent">
-      {done ? <Check className="size-3.5 text-lectures" /> : <Copy className="size-3.5" />}{done ? "Copied" : label}
+      className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-muted hover:border-accent/60 hover:text-accent max-sm:min-h-11 max-sm:px-3.5">
+      {done ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}{done ? "Copied" : label}
     </button>
   );
 }
@@ -54,18 +54,18 @@ function TryIt({ url, blocked }: { url: string; blocked?: string }) {
   };
   return (
     <div>
-      <button type="button" onClick={run} disabled={busy || !!blocked} className="btn btn-sm">
+      <button type="button" onClick={run} disabled={busy || !!blocked} className="btn btn-sm max-sm:h-11">
         {busy ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}Try it
       </button>
       {blocked && <span className="ml-3 text-xs text-muted">{blocked}</span>}
       {res && (
         <div className="mt-3 rounded-xl border border-line bg-surface p-3" aria-live="polite">
           <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
-            <span className={cn("rounded-full px-2 py-0.5 font-medium tabular-nums", res.error ? "bg-letters/15 text-letters" : "bg-lectures/15 text-lectures")}>{res.status || "ERR"}</span>
+            <span className={cn("rounded-full px-2 py-0.5 font-medium tabular-nums", res.error ? "bg-danger/15 text-danger" : "bg-success/15 text-success")}>{res.status || "ERR"}</span>
             <span className="tabular-nums">{fmtBytes(res.bytes)}</span><span className="tabular-nums">{res.ms} ms</span>
             <code className="min-w-0 truncate font-mono">{res.url}</code>
           </div>
-          {res.error ? <p className="text-sm text-letters">{res.error}</p> : <div className="scrollbar-thin max-h-96 overflow-auto"><JsonTree value={res.json} depth={1} /></div>}
+          {res.error ? <p className="text-sm text-danger">{res.error}</p> : <div className="scrollbar-thin max-h-96 overflow-auto"><JsonTree value={res.json} depth={1} /></div>}
         </div>
       )}
     </div>

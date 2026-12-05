@@ -31,7 +31,7 @@ function AtlasPreview({ stats, pal }: { stats?: Stats; pal: Palette }) {
         const top = n.ancestors().find((a) => a.depth === 1) ?? n, c = tint(top.data.key, pal) ?? tint(top.data.name, pal), w = n.x1 - n.x0, h = n.y1 - n.y0;
         return (
           <div key={i} className="absolute overflow-hidden rounded-[3px]" style={{ left: n.x0, top: n.y0, width: w, height: h, background: `color-mix(in oklab, ${c ?? pal.faint} 34%, ${pal.surface})` }}>
-            {w > 60 && h > 22 && <span className="block truncate px-1.5 pt-1 text-[10px] leading-none text-ink/80">{n.data.name}</span>}
+            {w > 60 && h > 22 && <span className="block truncate px-1.5 pt-1 text-[11px] leading-none text-ink/80">{n.data.name}</span>}
           </div>
         );
       })}

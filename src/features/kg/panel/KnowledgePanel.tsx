@@ -71,7 +71,7 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
     const el = document.getElementById(tabId(tabs[j].key));
     el?.focus(); el?.scrollIntoView({ block: "nearest", inline: "nearest" });
   };
-  const pill = (on: boolean) => cn("h-7 min-w-7 shrink-0 rounded-full border px-2 text-xs font-medium tabular-nums transition-colors",
+  const pill = (on: boolean) => cn("h-11 min-w-11 shrink-0 rounded-full border px-2 text-xs font-medium tabular-nums transition-colors sm:h-7 sm:min-w-7",
     on ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink");
 
   return (
@@ -110,7 +110,7 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
                       ))}
                     </div>
                     {pick != null && kind === "l" && (
-                      <Link to={to.lecture(id, pick)} className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent hover:underline">Read segment {pick}<ArrowUpRight aria-hidden className="size-3" /></Link>
+                      <Link to={to.lecture(id, pick)} className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-medium text-accent hover:underline sm:min-h-0">Read segment {pick}<ArrowUpRight aria-hidden className="size-3" /></Link>
                     )}
                   </div>
                 )}
@@ -122,7 +122,7 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
                         const on = t.key === cur, n = t.key === "brief" ? 0 : sectionCount(view, t.key);
                         return (
                           <button key={t.key} type="button" role="tab" id={tabId(t.key)} aria-selected={on} aria-controls={panelId} tabIndex={on ? 0 : -1} onClick={() => choose(t.key)}
-                            className="tab shrink-0 px-2.5 py-1 text-xs sm:text-[13px]">
+                            className="tab min-h-11 shrink-0 px-2.5 py-1 text-xs sm:min-h-0 sm:text-[13px]">
                             <span className="sm:hidden">{t.short}</span><span className="hidden sm:inline">{t.label}</span>
                             {n > 0 && <span className={cn("tabular-nums", on ? "text-accent/80" : "text-faint")}>{n}</span>}
                           </button>
@@ -143,7 +143,7 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-dashed border-line pt-3">
                   <ReviewLine v={view} className="min-w-0" />
-                  <Link to={kgTo.unit(kind, id)} className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent hover:underline">Open full knowledge view<ArrowUpRight aria-hidden className="size-3.5" /></Link>
+                  <Link to={kgTo.unit(kind, id)} className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-medium text-accent hover:underline sm:min-h-0">Open full knowledge view<ArrowUpRight aria-hidden className="size-3.5" /></Link>
                 </div>
               </div>
             </motion.div>

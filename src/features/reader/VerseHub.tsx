@@ -86,7 +86,7 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
   const yearText = (d: { y: string; L: number; T: number }) => `${d.y}: ${plural(d.L, "talk")}, ${plural(d.T, "letter")}`;
 
   return (
-    <section aria-labelledby="hub-title" className="mt-16">
+    <section aria-labelledby="hub-title" className="no-print mt-16">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="eyebrow">Verse hub</div>
@@ -98,7 +98,7 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
             </p>
           )}
         </div>
-        {!waiting && talks.length >= 2 && <Link to={to.compare(id)} className={cn(btn, "border-accent/40 text-ink")}><Columns3 className="size-4 text-accent" />Compare talks side by side</Link>}
+        {!waiting && talks.length >= 2 && <Link to={to.compare(id)} className={cn(btn, "border-accent/40 text-ink max-sm:min-h-11")}><Columns3 className="size-4 text-accent" />Compare talks side by side</Link>}
       </div>
 
       {waiting ? <HubSkeleton rows={Math.min(Math.max(cited, 1), 6)} chart={cited > 2} />
@@ -131,7 +131,7 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                   })}
                 </div>
                 {/* the years, each under its own bar */}
-                <div aria-hidden className="mt-1 flex h-3.5 gap-[3px] text-[10px] leading-none tabular-nums text-faint">
+                <div aria-hidden className="mt-1 flex h-3.5 gap-[3px] text-[11px] leading-none tabular-nums text-faint">
                   {byYear.map((d, i) => (
                     <span key={d.y} className="relative min-w-0 flex-1">
                       {labelled(i) && (
@@ -142,7 +142,7 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                     </span>
                   ))}
                 </div>
-                <p className="mt-2 text-[11px] text-faint">
+                <p className="mt-2 text-xs text-faint">
                   Each bar counts the talks and letters of that year that cite this verse; the tallest stands for {nf(maxYear)}.
                   {undated > 0 && <> {undated === 1 ? "One undated item is" : `${nf(undated)} undated items are`} not on the chart.</>}
                 </p>
@@ -168,7 +168,7 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
                     <Link to={to.lecture(t.id, t.segs[0])} className="font-medium text-ink hover:text-accent">{t.stub?.t ?? t.id}</Link>
                     <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
                       {t.stub?.loc && <span>{t.stub.loc}</span>}
-                      {t.stub && <span className={t.stub.col === "CONV" ? "text-convo" : "text-lectures"}>{catLabel(t.stub.cat)}</span>}
+                      {t.stub && <span className="text-lectures">{catLabel(t.stub.cat)}</span>}
                       {t.segs.length > 0 && <span className="flex flex-wrap items-center gap-1">
                         {t.segs.slice(0, 8).map((s) => <Link key={s} to={to.lecture(t.id, s)} title={`Open at segment ${s}`} className="rounded bg-raised px-1.5 tabular-nums text-muted hover:bg-accent-soft hover:text-accent">§{s}</Link>)}
                         {t.segs.length > 8 && <span className="text-faint">+{t.segs.length - 8}</span>}

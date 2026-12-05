@@ -149,7 +149,8 @@ export default function GlobePage() {
     if (!n && !visited.has(p.slug)) return [];
     return [{ slug: p.slug, name: p.name, lat: p.lat!, lng: p.lng!, weight: Math.max(1, n), visited: visited.has(p.slug), note: tallies ? `${nf(n)} ${TALKS_LETTERS[n === 1 ? 0 : 1]}` : "" }];
   }), [places.data, visited, lens, tallies]);
-  const mapPlaces = useMemo(() => points.map((p) => ({ lat: p.lat, lng: p.lng, weight: p.weight, label: p.name, slug: p.slug })), [points]);
+  // the flat map draws the places not reached yet as quietly as the globe does (Globe3D: faint unless visited)
+  const mapPlaces = useMemo(() => points.map((p) => ({ lat: p.lat, lng: p.lng, weight: p.weight, label: p.name, slug: p.slug, dim: !p.visited })), [points]);
   const current = useMemo(() => (here ? { lat: here.p.lat!, lng: here.p.lng!, name: here.p.name, label: here.p.name } : null), [here]);
   const sel = selected ? bySlug.get(selected) ?? null : null;
   const selTally = sel ? tallies?.get(sel.slug) ?? (tallies ? NO_TALLY : null) : null;
@@ -230,8 +231,8 @@ export default function GlobePage() {
         lede="Where the dated talks and letters place Śrīla Prabhupāda, month by month. Press play to follow the journey, or select a place to see what was spoken and written there."
         actions={webgl && !failed ? (
           <div className="flex rounded-full border border-line bg-surface p-0.5 text-sm" role="group" aria-label="Map style">
-            <button type="button" aria-pressed={mode === "3d"} onClick={() => setMode("3d")} className={cn("flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent", mode === "3d" ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}><Globe2 className="size-3.5" aria-hidden />Globe</button>
-            <button type="button" aria-pressed={mode === "2d"} onClick={() => setMode("2d")} className={cn("flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent", mode === "2d" ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}><MapIcon className="size-3.5" aria-hidden />Flat map</button>
+            <button type="button" aria-pressed={mode === "3d"} onClick={() => setMode("3d")} className={cn("flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11", mode === "3d" ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}><Globe2 className="size-3.5" aria-hidden />Globe</button>
+            <button type="button" aria-pressed={mode === "2d"} onClick={() => setMode("2d")} className={cn("flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11", mode === "2d" ? "bg-accent-soft text-accent" : "text-muted hover:text-ink")}><MapIcon className="size-3.5" aria-hidden />Flat map</button>
           </div>
         ) : undefined} />
       <LensBanner className="mb-4" />
@@ -269,7 +270,7 @@ export default function GlobePage() {
                 )}
               </div>
               <dl className="pointer-events-none absolute right-4 top-3 text-right text-xs text-muted tabular-nums">
-                <div><dd className="inline font-semibold text-ink">{nf(visited.size)}</dd> <dt className="inline">{visited.size === 1 ? "place" : "places"}{overview ? "" : " so far"}</dt></div>
+                <div><dd className="inline font-semibold text-ink">{nf(visited.size)}</dd> <dt className="inline">{visited.size === 1 ? "place" : "places"}{overview ? " on the journey" : " so far"}</dt></div>
                 <div><dd className="inline font-semibold text-ink">{nf(legCount)}</dd> <dt className="inline">{legCount === 1 ? "journey" : "journeys"} between them</dt></div>
                 {km >= 1 && <div><dd className="inline font-semibold text-ink">{nf(km < 1000 ? Math.round(km / 10) * 10 : Math.round(km / 1000) * 1000)} km</dd> <dt className="inline">in straight lines</dt></div>}
               </dl>
@@ -286,7 +287,7 @@ export default function GlobePage() {
             <div className="border-t border-line p-3 sm:p-4">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
                 <button type="button" className={iconBtn} aria-label={overview ? "Last month of the period" : "Previous month"} onClick={() => step(-1)} disabled={!overview && month <= lo}><SkipBack className="size-4" /></button>
-                <button type="button" onClick={toggle} aria-label={playing ? "Pause" : overview ? "Play the journey from its first month" : "Play the journey from this month"} className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-ink shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <button type="button" onClick={toggle} aria-label={playing ? "Pause" : overview ? "Play the journey from its first month" : "Play the journey from this month"} className="btn btn-primary btn-icon btn-lg">
                   {playing ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
                 </button>
                 <button type="button" className={iconBtn} aria-label={!overview && month >= hi ? wholeName : "Next month"} onClick={() => step(1)} disabled={overview}><SkipForward className="size-4" /></button>
@@ -297,14 +298,14 @@ export default function GlobePage() {
                     {activity.a.map((v, k) => v > 0 && <rect key={k} x={k + 0.12} width={0.76} y={28 - Math.max(1.5, (v / activity.max) * 27)} height={Math.max(1.5, (v / activity.max) * 27)} fill={!overview && lo + k === month ? "var(--ink)" : overview || lo + k < month ? "var(--accent)" : "var(--faint)"} opacity={overview || lo + k <= month ? 0.95 : 0.4} />)}
                   </svg>
                   <input type="range" min={lo} max={hi + 1} step={1} value={overview ? hi + 1 : month} onChange={(e) => { setPlaying(false); const v = +e.target.value; setMonth(v > hi ? null : v); }}
-                    aria-label={`Month; the last stop is ${wholeName.toLowerCase()}`} aria-valuetext={nowLabel} className="absolute inset-x-0 top-5 h-4 w-full cursor-pointer accent-[var(--accent)]" />
+                    aria-label={`Month; the last stop is ${wholeName.toLowerCase()}`} aria-valuetext={nowLabel} className="absolute inset-x-0 top-2 h-10 w-full cursor-pointer accent-[var(--accent)] max-sm:top-1 max-sm:h-11" />
                   <div className="absolute inset-x-0 bottom-0 h-3.5 text-[11px] tabular-nums text-faint" aria-hidden>
                     {ticks.map((t) => <button key={t.i} type="button" tabIndex={-1} onClick={() => { setPlaying(false); setMonth(t.i); }} className="absolute top-0 -translate-x-1/2 whitespace-nowrap hover:text-accent" style={{ left: at(t.i) }}>{t.label}</button>)}
                     <button type="button" tabIndex={-1} onClick={() => { setPlaying(false); setMonth(null); }} className={cn("absolute right-0 top-0 whitespace-nowrap hover:text-accent", overview && "font-semibold text-accent")}>{wholeName}</button>
                   </div>
                 </div>
               </div>
-              <p className="mt-2 text-[11px] leading-snug text-faint">
+              <p className="mt-2 text-xs leading-snug text-faint">
                 Bars: talks and letters per month (tallest {nf(activity.max)}). Journeys are read from where consecutive dated records were made; distances are great-circle lines between those places.
                 {failed === "webgl" && <> This device cannot draw the 3D globe, so the flat map is shown; everything else on the page works the same.</>}
                 {failed === "load" && <> The 3D globe could not be loaded, so the flat map is shown; reload the page to try again.</>}
@@ -316,24 +317,24 @@ export default function GlobePage() {
           <aside className="flex min-h-0 flex-col gap-4" aria-live={playing ? "off" : "polite"}>
             {sel && (
               <div className="card relative p-4">
-                <button type="button" aria-label="Close place" onClick={() => setSelected(null)} className="absolute right-3 top-3 grid size-7 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"><X className="size-4" /></button>
-                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{sel.country || "Place"}</div>
-                <h2 className="mt-1 font-display text-2xl font-semibold text-ink">{sel.name}</h2>
+                <button type="button" aria-label="Close place" onClick={() => setSelected(null)} className="absolute right-2 top-2 grid size-9 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink focus-visible:outline-2 focus-visible:outline-accent max-sm:size-11"><X className="size-4" /></button>
+                <div className="label">{sel.country || "Place"}</div>
+                <h2 className="h-card mt-1 pr-10 text-2xl">{sel.name}</h2>
                 <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-                  <div><dt className="text-xs text-faint">Talks</dt><dd className="font-display text-xl tabular-nums text-ink">{selTally ? nf(selTally.talks) : "…"}</dd></div>
-                  <div><dt className="text-xs text-faint">Letters</dt><dd className="font-display text-xl tabular-nums text-ink">{selTally ? nf(selTally.letters) : "…"}</dd></div>
-                  <div><dt className="text-xs text-faint">First record</dt><dd className="text-ink">{selTally ? (selTally.first ? fmtDate(selTally.first, { day: "numeric", month: "short", year: "numeric" }) : "—") : "…"}</dd></div>
-                  <div><dt className="text-xs text-faint">Last record</dt><dd className="text-ink">{selTally ? (selTally.last ? fmtDate(selTally.last, { day: "numeric", month: "short", year: "numeric" }) : "—") : "…"}</dd></div>
+                  <div><dt className="label">Talks</dt><dd className="font-display text-xl tabular-nums text-ink">{selTally ? nf(selTally.talks) : "…"}</dd></div>
+                  <div><dt className="label">Letters</dt><dd className="font-display text-xl tabular-nums text-ink">{selTally ? nf(selTally.letters) : "…"}</dd></div>
+                  <div><dt className="label">First record</dt><dd className="text-ink">{selTally ? (selTally.first ? fmtDate(selTally.first, { day: "numeric", month: "short", year: "numeric" }) : "—") : "…"}</dd></div>
+                  <div><dt className="label">Last record</dt><dd className="text-ink">{selTally ? (selTally.last ? fmtDate(selTally.last, { day: "numeric", month: "short", year: "numeric" }) : "—") : "…"}</dd></div>
                 </dl>
                 {lens.active && <p className="mt-2 text-xs text-faint">Within {lens.label}.</p>}
-                <Link to={to.place(sel.slug)} className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-ink hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Open {sel.name} <ArrowRight className="size-4" aria-hidden /></Link>
+                <Link to={to.place(sel.slug)} className="btn btn-sm mt-4 max-sm:h-11">Open {sel.name} <ArrowRight className="size-4" aria-hidden /></Link>
               </div>
             )}
             {overview ? (
               <div className="card flex min-h-0 flex-1 flex-col p-4">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="font-display text-xl font-semibold text-ink">{lens.active ? `All of ${lens.label}` : "The whole record"}</h2>
-                  <Link to={to.timeline()} className="text-xs text-accent hover:underline">On the timeline</Link>
+                  <h2 className="h-card">{lens.active ? `All of ${lens.label}` : "The whole record"}</h2>
+                  <Link to={to.timeline()} className="inline-flex min-h-8 shrink-0 items-center text-xs text-accent hover:underline max-sm:min-h-11">On the timeline</Link>
                 </div>
                 <div className="mt-1 text-xs tabular-nums text-muted">{recordsLoading ? "Counting…" : `${nf(whole.nT)} ${whole.nT === 1 ? "talk" : "talks"} · ${nf(whole.nL)} ${whole.nL === 1 ? "letter" : "letters"} with a known place`}</div>
                 <p className="mt-3 text-sm text-muted">Press play to follow the journey month by month, or select a place. These are the places where the most was spoken and written:</p>
@@ -350,19 +351,19 @@ export default function GlobePage() {
                     ))}
                   </ol>
                 )}
-                <Link to={to.places()} className="mt-2 border-t border-line pt-2 text-sm font-medium text-accent hover:underline">All {nf(whole.rows.length)} places <ArrowRight className="inline size-3.5" aria-hidden /></Link>
+                <Link to={to.places()} className="mt-2 border-t border-line pt-2 text-sm font-medium text-accent hover:underline max-sm:min-h-11">All {nf(whole.rows.length)} places <ArrowRight className="inline size-3.5" aria-hidden /></Link>
               </div>
             ) : (
             <div className="card flex min-h-0 flex-1 flex-col p-4">
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="font-display text-xl font-semibold text-ink">{monthName} {year}</h2>
-                <Link to={`${to.timeline()}?from=${monthStart}&to=${monthEnd}`} className="text-xs text-accent hover:underline">On the timeline</Link>
+                <h2 className="h-card">{monthName} {year}</h2>
+                <Link to={`${to.timeline()}?from=${monthStart}&to=${monthEnd}`} className="inline-flex min-h-8 shrink-0 items-center text-xs text-accent hover:underline max-sm:min-h-11">On the timeline</Link>
               </div>
               <div className="mt-1 text-xs tabular-nums text-muted">{recordsLoading ? "Counting…" : `${nf(nTalks)} ${nTalks === 1 ? "talk" : "talks"} · ${nf(nLetters)} ${nLetters === 1 ? "letter" : "letters"}`}</div>
               {whereabouts.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {whereabouts.map(([slug, n]) => { const p = bySlug.get(slug); return (
-                    <button key={slug} type="button" onClick={() => pick(slug)} aria-pressed={selected === slug} title={`${p?.name ?? slug}: records on a stay covering ${n} ${n === 1 ? "day" : "days"} of this month`} className={cn("chip transition-colors hover:border-accent hover:text-ink", selected === slug && "border-accent text-ink")}>
+                    <button key={slug} type="button" onClick={() => pick(slug)} aria-pressed={selected === slug} title={`${p?.name ?? slug}: records on a stay covering ${n} ${n === 1 ? "day" : "days"} of this month`} className={cn("chip transition-colors hover:border-accent hover:text-ink max-sm:min-h-11 max-sm:px-3", selected === slug && "border-accent/40 bg-accent-soft text-accent")}>
                       {p?.name ?? slug} <span className="tabular-nums text-faint">{n} {n === 1 ? "day" : "days"}</span>
                     </button>
                   ); })}
@@ -376,14 +377,14 @@ export default function GlobePage() {
                     render={(r, i) => (
                       <div>
                         {(i === 0 || rows[i - 1].d !== r.d) && (r.d
-                          ? <Link to={to.day(r.d)} className="mt-2 block px-3 text-[11px] font-semibold uppercase tracking-wider text-faint hover:text-accent">{fmtDate(r.d, { weekday: "short", day: "numeric", month: "short" })}</Link>
-                          : <div className="mt-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-faint">Day not recorded</div>)}
+                          ? <Link to={to.day(r.d)} className="label mt-1 flex items-center px-3 py-1.5 hover:text-accent max-sm:min-h-11">{fmtDate(r.d, { weekday: "short", day: "numeric", month: "short" })}</Link>
+                          : <div className="label mt-1 px-3 py-1.5">Day not recorded</div>)}
                         {r.L ? <TalkRow l={r.L} showDate={false} /> : <LetterRow l={r.T!} showDate={false} />}
                       </div>
                     )} />
                 )}
               </div>
-              {monthStays.length > 0 && <p className="mt-2 border-t border-line pt-2 text-[11px] text-faint">Stays this month: {monthStays.slice(0, 4).map((s) => `${bySlug.get(s.place)?.name ?? s.place} (${fmtRange(s.from, s.to)})`).join(" · ")}{monthStays.length > 4 ? ` · and ${nf(monthStays.length - 4)} more` : ""}</p>}
+              {monthStays.length > 0 && <p className="mt-2 border-t border-line pt-2 text-xs text-faint">Stays this month: {monthStays.slice(0, 4).map((s) => `${bySlug.get(s.place)?.name ?? s.place} (${fmtRange(s.from, s.to)})`).join(" · ")}{monthStays.length > 4 ? ` · and ${nf(monthStays.length - 4)} more` : ""}</p>}
             </div>
             )}
           </aside>

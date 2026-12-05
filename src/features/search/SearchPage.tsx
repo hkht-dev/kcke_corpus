@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { catLabel, fmtDate } from "@/lib/refs";
 import { useVerse } from "@/lib/data";
 import {
-  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, PAGEFIND_BASE, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, inTurn, keptKindIndex, kindIndexSoon, kindOf, loadKindIndex, loadPagefind, splitByKind,
+  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, PAGEFIND_BASE, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, firstOfKind, hitHref, inTurn, keptKindIndex, kindIndexInMemory, kindIndexSoon, kindOf, loadKindIndex, loadPagefind, pagefindSearch, splitByKind,
   type Facet, type FilterCounts, type Kind, type KindIndex, type PagefindDoc, type PagefindHit, type PagefindResponse, type PagefindSearchOptions,
 } from "./pagefind";
 import { parseRef, resolveRef, useRefsFile, type RefTarget } from "./refparse";
@@ -42,7 +42,9 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
     kindCounts: Record<Kind, number> | null;
     /** the list deals the best of each kind in turn (several kinds matched, ordered by best match) */
     dealt: boolean;
-  }>({ status: "idle", hits: [], docs: [], filters: {}, totals: {}, searched: "", kindCounts: null, dealt: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
+    /** only the first hits of the chosen kind are known yet (a first visit on a link with ?kind=): the whole list follows */
+    partial: boolean;
+  }>({ status: "idle", hits: [], docs: [], filters: {}, totals: {}, searched: "", kindCounts: null, dealt: false, partial: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
   const run = useRef(0);
   const key = JSON.stringify([q, selected, sort]);
   const active = !!q || FACETS.some((f) => selected[f].length);
@@ -68,7 +70,7 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
           if (stale()) return;
           loadKindIndex().catch(() => {});
           const all = await (await loadPagefind("facets")).filters();
-          if (!stale()) setState({ status: "ready", hits: [], docs: [], filters: all, totals: all, searched: "", kindCounts: null, dealt: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
+          if (!stale()) setState({ status: "ready", hits: [], docs: [], filters: all, totals: all, searched: "", kindCounts: null, dealt: false, partial: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
           return;
         }
         setState((s) => ({ ...s, status: "loading" }));
@@ -105,29 +107,44 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
           const { hits, dealt } = deal(res.results, index, KINDS);
           const first = order(await Promise.all(hits.slice(0, PAGE_SIZE).map((h) => h.data())), used);
           if (stale()) return;
-          setState({ status: "ready", hits, docs: first, filters: res.filters ?? {}, totals: res.totalFilters ?? {}, searched: used, kindCounts: null, dealt, total: hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false });
+          setState({ status: "ready", hits, docs: first, filters: res.filters ?? {}, totals: res.totalFilters ?? {}, searched: used, kindCounts: null, dealt, partial: false, total: hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false });
           if (!index) loadKindIndex().catch(() => {});      // for the next search; this list is on screen
         };
         if (narrowed || !plan.primary.trim()) { await filteredSearch(await kindIndexSoon()); return; }
         // 1) the result list, from the instance that never counts facets (fast even for "krsna"); the kind tabs are
-        //    served from the same list, split by kind on the page
+        //    served from the same list, split by kind on the page. The search may already be on its way: the palette or
+        //    this page's route started it (pagefindSearch keeps the last few).
         // The list never waits for the kind index beyond a short grace: without it, it is shown in Pagefind's order.
-        // Only a kind tab has to wait (a first visit that opens on a link with ?kind=): its list cannot be drawn up
-        // without the kind of each record, and working the index out beside the search is the quickest way to know.
+        // A kind tab cannot be drawn up without the kind of each record. On a first visit that opens on a link with
+        // ?kind=, the index is worked out beside the search, and a single kind's first hits are shown as soon as they
+        // are known (firstOfKind); its whole list, its number and the other tabs' counts follow with the index.
         const needed = selected.kind.length ? loadKindIndex().catch(() => null) : null;
-        const fast = await loadPagefind("fast");
-        const { res, used } = await firstWithHits((text) => fast.search(text, sortOpt));
+        const { res, used } = await firstWithHits((text) => pagefindSearch("fast", text, sortOpt));
         if (stale()) return;
+        const none = res.unfilteredResultCount === 0;
+        const one = needed && selected.kind.length === 1 && !kindIndexInMemory() ? (selected.kind[0] as Kind) : null;
+        const early = one && needed ? await Promise.race([needed.then(() => null), firstOfKind(res.results, one, PAGE_SIZE)]) : null;
+        if (stale()) return;
+        if (early) {
+          const shown = early.docs?.slice(0, PAGE_SIZE) ?? await Promise.all(early.hits.slice(0, PAGE_SIZE).map((h) => h.data()));
+          if (stale()) return;
+          setState((s) => ({ ...s, status: "ready", hits: early.hits, docs: order(shown, used), searched: used, kindCounts: null, dealt: false, partial: !early.complete, total: early.hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: !none, ...(none ? { filters: {}, totals: {} } : {}) }));
+        }
         const index = await (needed ?? kindIndexSoon());
         if (stale()) return;
         if (!index && selected.kind.length) { await filteredSearch(null); return; }     // no kind index to be had: let Pagefind filter
         const kindCounts = index ? countKinds(res.results, index) : null;
         const { hits, dealt } = deal(res.results, index, selected.kind.length ? (selected.kind as Kind[]) : KINDS);
         if (stale()) return;
-        const first = order(await Promise.all(hits.slice(0, PAGE_SIZE).map((h) => h.data())), used);
-        if (stale()) return;
-        const none = res.unfilteredResultCount === 0;
-        setState((s) => ({ ...s, status: "ready", hits, docs: first, searched: used, kindCounts, dealt, total: hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: !none, ...(none ? { filters: {}, totals: {} } : {}) }));
+        const firstIds = (l: PagefindHit[]) => l.slice(0, PAGE_SIZE).map((h) => h.id).join();
+        if (early && firstIds(early.hits) === firstIds(hits)) {
+          // the list on screen starts as the whole list does: it keeps its records, and gets its number and the counts
+          setState((s) => ({ ...s, hits, kindCounts, dealt, partial: false, total: hits.length }));
+        } else {
+          const first = order(await Promise.all(hits.slice(0, PAGE_SIZE).map((h) => h.data())), used);
+          if (stale()) return;
+          setState((s) => ({ ...s, status: "ready", hits, docs: first, searched: used, kindCounts, dealt, partial: false, total: hits.length, unfiltered: res.unfilteredResultCount, ms: early ? s.ms : Math.round(performance.now() - t), loadingMore: false, counting: !none, ...(none ? { filters: {}, totals: {} } : {}) }));
+        }
         if (!index) {
           // First visit: the index is worked out now that the list is on screen. The kind tabs get their counts when it
           // arrives; the list the reader is looking at keeps its order — the next search is dealt by kind.
@@ -156,8 +173,8 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
   const pageRun = useRef(0);
   const loadMore = useCallback(async () => {
     const id = run.current;
-    const { hits, docs } = stateRef.current;
-    if (pageRun.current === id || docs.length >= hits.length) return;
+    const { hits, docs, partial } = stateRef.current;
+    if (pageRun.current === id || partial || docs.length >= hits.length) return;
     const from = docs.length;
     pageRun.current = id;
     setState((s) => ({ ...s, loadingMore: true }));
@@ -222,6 +239,8 @@ export default function SearchPage() {
   // kind tabs: counts for the query as if no kind were chosen (known unless another facet narrows the list)
   const onlyKindSelected = nSelected === selected.kind.length;
   const tabCounts: Record<string, number> | undefined = s.kindCounts ?? (!selected.kind.length ? s.filters.kind : onlyKindSelected ? s.totals.kind : undefined);
+  // the tabs keep a place for their counts while these are worked out, so nothing moves when they arrive
+  const countsComing = onlyKindSelected && s.status !== "missing" && s.status !== "error";
   const pickKind = (k: Kind | null) => setParam("kind", k);
 
   // the tab says what was searched for (several searches side by side, and the history list)
@@ -290,7 +309,8 @@ export default function SearchPage() {
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
           <span className="tabular-nums" aria-live="polite">
-            {s.status === "ready" && s.active && <><b className="font-semibold text-ink">{nf(s.total)}</b> {s.total === 1 ? "result" : "results"}{nSelected > 0 && s.unfiltered > s.total && <> of {nf(s.unfiltered)}</>}{s.dealt && <span data-dealt> · the best of each type in turn</span>} <span className="text-faint">· {s.ms} ms</span></>}
+            {s.status === "ready" && s.active && s.partial && <>Counting results… <span className="text-faint">· {s.ms} ms</span></>}
+            {s.status === "ready" && s.active && !s.partial && <><b className="font-semibold text-ink">{nf(s.total)}</b> {s.total === 1 ? "result" : "results"}{nSelected > 0 && s.unfiltered > s.total && <> of {nf(s.unfiltered)}</>}{s.dealt && <span data-dealt> · the best of each type in turn</span>} <span className="text-faint">· {s.ms} ms</span></>}
             {s.status === "loading" && s.active && "Searching…"}
           </span>
           <div className="ml-auto flex items-center gap-2">
@@ -323,7 +343,7 @@ export default function SearchPage() {
                   on ? "border-accent bg-accent-soft text-ink" : "border-line bg-surface text-muted hover:text-ink")}>
                 {k && <span aria-hidden className={cn("size-2 rounded-full", KIND_META[k].dot)} />}
                 {k ? KIND_META[k].plural : "All"}
-                {n !== undefined && <span className="text-xs tabular-nums text-faint">{nf(n)}</span>}
+                {n !== undefined ? <span className="text-xs tabular-nums text-faint">{nf(n)}</span> : k && countsComing && <span aria-hidden data-count-pending className="skeleton h-2 w-6 rounded-full" />}
               </button>
             );
           })}
@@ -361,7 +381,8 @@ export default function SearchPage() {
             </div>
           )}
 
-          {s.active && s.status === "loading" && s.docs.length === 0 && <SkeletonList />}
+          {/* also before the first search has started (idle), so the page has its height from the first frame */}
+          {s.active && (s.status === "loading" || s.status === "idle") && s.docs.length === 0 && <SkeletonList />}
 
           {s.docs.length > 0 && s.active && (
             <ol ref={listRef} onKeyDown={onListKey} className={cn("space-y-3 transition-opacity", s.status === "loading" && "opacity-60")}>
@@ -373,7 +394,7 @@ export default function SearchPage() {
             </ol>
           )}
 
-          {s.active && s.docs.length < s.total && s.docs.length > 0 && (
+          {s.active && !s.partial && s.docs.length < s.total && s.docs.length > 0 && (
             <div ref={sentinel} className="flex justify-center py-8">
               <button onClick={() => void s.loadMore()} disabled={s.loadingMore} className="flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2 text-sm text-muted hover:border-accent hover:text-ink disabled:opacity-60">
                 {s.loadingMore && <Loader2 className="size-4 animate-spin" />}
@@ -381,7 +402,7 @@ export default function SearchPage() {
               </button>
             </div>
           )}
-          {s.active && s.total > 0 && s.docs.length >= s.total && <p className="py-8 text-center text-xs text-faint">End of results</p>}
+          {s.active && !s.partial && s.total > 0 && s.docs.length >= s.total && <p className="py-8 text-center text-xs text-faint">End of results</p>}
         </section>
       </div>
     </Page>
@@ -481,9 +502,10 @@ function Welcome({ onPick, counts }: { onPick: (q: string) => void; counts: Filt
   );
 }
 
+/** As tall as the window: the footer stays out of sight until the results are in, instead of jumping down. */
 function SkeletonList() {
   return (
-    <div className="space-y-3" aria-hidden>
+    <div className="min-h-dvh space-y-3" aria-hidden>
       {Array.from({ length: 5 }, (_, i) => (
         <div key={i} className="card animate-pulse p-5">
           <div className="h-4 w-1/3 rounded bg-raised" /><div className="mt-3 h-3 w-full rounded bg-raised" /><div className="mt-2 h-3 w-4/5 rounded bg-raised" />
@@ -504,8 +526,10 @@ function Facets({ counts, selected, toggle, proseBooks, browsing, counting }: { 
   if (!groups.length) return counting ? <p className="flex items-center gap-2 text-xs text-faint"><Loader2 className="size-3.5 animate-spin" />Counting matches per type, book and year…</p> : null;
   return (
     <div className={cn("space-y-6 transition-opacity", counting && "opacity-60")} aria-busy={counting}>
-      {browsing && <p className="text-xs text-faint">Pick a filter to browse, or type to search.</p>}
-      {counting && <p className="flex items-center gap-2 text-xs text-faint"><Loader2 className="size-3.5 animate-spin" />Updating counts…</p>}
+      {/* one line, always there: the groups below do not move when the counts are being updated */}
+      {browsing
+        ? <p className="text-xs text-faint">Pick a filter to browse, or type to search.</p>
+        : <p className="flex h-4 items-center gap-2 text-xs text-faint">{counting && <><Loader2 className="size-3.5 animate-spin" />Updating counts…</>}</p>}
       {groups.map(({ facet, counts: c, values }) => facet === "year"
         ? <YearFacet key={facet} counts={c} selected={selected.year} toggle={(v) => toggle("year", v)} />
         : <FacetList key={facet} facet={facet} counts={c} values={values} selected={selected[facet]} toggle={(v) => toggle(facet, v)} proseBooks={proseBooks} />)}

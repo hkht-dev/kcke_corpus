@@ -152,8 +152,8 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
       </div>
 
       {/* the same numbers as text: letters per month of every year */}
-      <table className="sr-only">
-        <caption>
+      <table className="sr-only table-fixed">
+        <caption className="whitespace-normal">
           Letters per month, {FIRST_YEAR} to {LAST_YEAR}: {nf(letters.length - model.noYear)} letters
           {model.noYear > 0 ? `; ${nf(model.noYear)} more have no year and are not in this table` : ""}.
         </caption>

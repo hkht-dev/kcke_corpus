@@ -121,7 +121,7 @@ export default function Dictionary() {
     <Page>
       <PageHeader eyebrow="Language" title="Sanskrit dictionary"
         lede={<>Every word of the word-for-word synonyms in the verse books, with the meanings Śrīla Prabhupāda gave it and the verses where it appears{index.data ? <> — <span className="tabular-nums text-ink">{nf(index.data.total)}</span> words.</> : "."}</>}
-        actions={<Link to={to.slokas()} className="rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted hover:border-accent/60 hover:text-accent">Śloka index</Link>} />
+        actions={<Link to={to.slokas()} className="btn">Śloka index</Link>} />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <SearchBox value={q} onChange={setQ} label="Search the dictionary"
@@ -129,7 +129,7 @@ export default function Dictionary() {
         <div role="radiogroup" aria-label="Search in" className="flex rounded-2xl border border-line bg-surface p-1 text-sm">
           {(["word", "meaning"] as const).map((m) => (
             <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}
-              className={cn("flex-1 rounded-xl px-4 py-2 transition-colors", mode === m ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink")}>
+              className="tab flex-1 justify-center rounded-xl px-4 py-2 max-sm:min-h-11">
               {m === "word" ? "Sanskrit" : "Meanings"}
             </button>
           ))}
@@ -154,7 +154,7 @@ export default function Dictionary() {
               : null}
         </div>
         {mode === "word" && (
-          <button type="button" onClick={() => setSort(sort === "az" ? "freq" : "az")} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 hover:text-ink"
+          <button type="button" onClick={() => setSort(sort === "az" ? "freq" : "az")} className="btn btn-sm max-sm:h-11"
             aria-label={sort === "az" ? "Sorted alphabetically. Switch to most frequent first" : "Sorted by frequency. Switch to alphabetical"}>
             {sort === "az" ? <ArrowDownAZ className="size-4" /> : <ArrowDownWideNarrow className="size-4" />}{sort === "az" ? "A–Z" : "Most frequent"}
           </button>
@@ -191,7 +191,7 @@ export default function Dictionary() {
           <div className="card mt-4 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 p-5 sm:p-8">
             {cloud.map((c) => (
               <Link key={c.w} to={to.word(c.w)} lang="sa-Latn" title={`${c.w} — ${nf(c.n)} occurrences`} style={{ fontSize: `${c.size}rem` }}
-                className={cn("font-serif italic leading-snug transition-colors hover:text-accent", c.i < 8 ? "text-verses" : c.i < 28 ? "text-ink" : "text-muted")}>
+                className={cn("font-serif italic leading-snug transition-colors hover:text-accent", c.i < 8 ? "font-semibold text-ink" : c.i < 28 ? "text-ink" : "text-muted")}>
                 {c.w}
               </Link>
             ))}

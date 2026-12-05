@@ -13,6 +13,13 @@ import { readLast } from "./stats";
 import { DEVICE_TRACES, useProgress, useSaved, useTime } from "./store";
 
 const readJson = (key: string): unknown => { try { return JSON.parse(localStorage.getItem(key) ?? "null") as unknown; } catch { return null; } };
+/** Does a stored value say anything? An emptied store (`{"state":{"p":{}},"version":0}`) or an empty list does not. */
+function holds(v: unknown): boolean {
+  if (v == null || v === "" || v === false) return false;
+  if (Array.isArray(v)) return v.some(holds);
+  if (typeof v === "object") return Object.entries(v as Record<string, unknown>).some(([k, x]) => k !== "version" && holds(x));
+  return true;
+}
 
 export interface DataSummary {
   /** days with any reading time, and the seconds on them */
@@ -29,7 +36,7 @@ export function summarise(): DataSummary {
   const t = useTime.getState(); const saved = useSaved.getState().items; const hl = useHighlights.getState().items;
   const dayList = Object.values(t.days).filter((d) => (d?.total ?? 0) > 0);
   const opened = Object.values(useProgress.getState().books).reduce((a, b) => a + (b?.length ?? 0), 0);
-  const traces = DEVICE_TRACES.some(({ key }) => { try { return localStorage.getItem(key) !== null; } catch { return false; } });
+  const traces = DEVICE_TRACES.some(({ key }) => holds(readJson(key)));
   const s = {
     days: dayList.length, seconds: dayList.reduce((a, d) => a + d.total, 0), opened,
     bookmarks: saved.length, notes: saved.filter((i) => i.note).length,

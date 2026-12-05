@@ -72,7 +72,7 @@ function Bar({ slug, n }: { slug: string; n: number }) {
   const prev = idx > 0 ? withJourney(j.stops[idx - 1].href, j.slug, idx) : null;
   const next = idx < total - 1 ? withJourney(j.stops[idx + 1].href, j.slug, idx + 2) : null;
   const markNow = () => mark(j.slug, cur.id);
-  const iconBtn = "grid size-10 shrink-0 place-items-center rounded-full border border-line bg-bg text-muted outline-none transition-colors hover:border-accent/50 hover:text-ink focus-visible:border-accent focus-visible:text-ink";
+  const iconBtn = "grid size-10 max-sm:size-11 shrink-0 place-items-center rounded-full border border-line bg-bg text-muted outline-none transition-colors hover:border-accent/50 hover:text-ink focus-visible:border-accent focus-visible:text-ink";
 
   return (
     <>
@@ -88,7 +88,7 @@ function Bar({ slug, n }: { slug: string; n: number }) {
             : <span aria-hidden className={cn(iconBtn, "opacity-35")}><ChevronLeft className="size-5" /></span>}
 
           <Link to={home} title="Open the itinerary" className="group min-w-0 flex-1 rounded-lg px-1.5 py-1 outline-none focus-visible:bg-raised">
-            <span className="block truncate text-[11px] font-semibold uppercase tracking-wider text-faint">
+            <span className="label block truncate">
               <span className="tabular-nums">Stop {nf(idx + 1)} of {nf(total)}</span>
               <span className="hidden font-normal normal-case tracking-normal sm:inline"> · {cur.title}</span>
             </span>
@@ -98,7 +98,7 @@ function Bar({ slug, n }: { slug: string; n: number }) {
           <button type="button" onClick={() => { markNow(); nav(next ?? home); }}
             aria-label={next ? "Mark as read and continue to the next stop" : "Mark as read and finish the journey"}
             title={isVisited ? "Read" : "Counts as read after 20 seconds on the page"}
-            className={cn("relative flex h-10 shrink-0 items-center gap-2 rounded-full border px-2.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/50 md:pl-2.5 md:pr-4",
+            className={cn("relative flex h-10 shrink-0 items-center gap-2 rounded-full border px-2.5 max-sm:h-11 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/50 md:pl-2.5 md:pr-4",
               isVisited ? "border-accent/50 bg-accent-soft text-ink" : "border-line bg-bg text-muted hover:border-accent/50 hover:text-ink")}>
             <span className="relative grid size-5 place-items-center">
               <svg viewBox="0 0 20 20" className="absolute inset-0 -rotate-90" aria-hidden>
@@ -115,13 +115,13 @@ function Bar({ slug, n }: { slug: string; n: number }) {
 
           {next
             ? <Link to={next} onClick={markNow} title={`Next stop: ${j.stops[idx + 1].title}`}
-                className="flex h-10 shrink-0 items-center gap-1 rounded-full bg-accent pl-3.5 pr-2 text-sm font-semibold text-accent-ink outline-none transition-transform hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                className="btn btn-primary shrink-0 gap-1 pl-3.5 pr-2 max-sm:h-11">
                 Next<span className="sr-only"> stop</span><ChevronRight className="size-5" /></Link>
             : <Link to={home} onClick={markNow} title="Back to the itinerary"
-                className="flex h-10 shrink-0 items-center gap-1 rounded-full bg-accent px-3.5 text-sm font-semibold text-accent-ink outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface">Finish</Link>}
+                className="btn btn-primary shrink-0 px-3.5 max-sm:h-11">Finish</Link>}
 
           <button type="button" onClick={close} aria-label="Leave the journey" title="Leave the journey (progress is kept)"
-            className="grid size-9 shrink-0 place-items-center rounded-full text-muted outline-none transition-colors hover:bg-raised hover:text-ink focus-visible:bg-raised focus-visible:text-ink"><X className="size-4" /></button>
+            className="grid size-9 shrink-0 place-items-center rounded-full text-muted outline-none transition-colors hover:bg-raised hover:text-ink focus-visible:bg-raised focus-visible:text-ink max-sm:size-11"><X className="size-4" /></button>
         </div>
       </motion.nav>
     </>

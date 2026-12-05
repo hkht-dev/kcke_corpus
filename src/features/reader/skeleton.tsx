@@ -32,8 +32,10 @@ export function warmReadingFonts(script: ReadingScript = false): Promise<unknown
 }
 /** True once the reading faces are in — or after `maxWait` ms, because text in a fallback face is better than no text.
  *  A page keeps its placeholder until then, so the text is drawn once, in its final shape. After the first reading
- *  page of a visit the faces are already there and this is true from the first render. */
-export function useReadingFonts(script: ReadingScript = false, maxWait = 900): boolean {
+ *  page of a visit the faces are already there and this is true from the first render. The cap is generous (2.5 s):
+ *  the faces are asked for when the route starts loading, so they usually arrive with the text; when they come after
+ *  the cap, every line re-wraps and the page jumps under the reader (measured: CLS 0.11 on Bg. 2.13 with a 900 ms cap). */
+export function useReadingFonts(script: ReadingScript = false, maxWait = 2500): boolean {
   const [ready, setReady] = useState(() => facesFor(script).every(loaded));
   useEffect(() => {
     if (facesFor(script).every(loaded)) { setReady(true); return; }

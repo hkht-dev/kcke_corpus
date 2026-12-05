@@ -90,7 +90,7 @@ export default function DomainPage() {
             <div className="mb-5">
               <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink"><span className={cn("size-2 rounded-full", KIND.v.dot)} />Verses <span className="font-normal tabular-nums text-muted">{nf(verses.length)}</span></h3>
               <div className="flex flex-wrap gap-1.5">
-                {verses.map((s, i) => <VerseRef key={`${s[1]}-${i}`} id={s[1]} className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs text-ink no-underline hover:border-accent hover:text-accent">{verseLabel(s[1])}</VerseRef>)}
+                {verses.map((s, i) => <VerseRef key={`${s[1]}-${i}`} id={s[1]} className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs text-ink no-underline hover:border-accent hover:text-accent max-sm:min-h-11 max-sm:px-3">{verseLabel(s[1])}</VerseRef>)}
               </div>
             </div>
           )}
@@ -114,7 +114,7 @@ export default function DomainPage() {
 
       <nav className="mt-10 flex flex-wrap items-center justify-between gap-3 text-sm" aria-label="Neighbouring domains">
         {prev ? <Link to={kgTo.domain(prev.slug)} className={pill}><ArrowLeft className="size-3.5" />{labelOf(prev.tag)}</Link> : <span />}
-        <a href={kgUrl(`domains/${d.slug}.json`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-accent"><Braces className="size-4" />Knowledge digest file (JSON)</a>
+        <a href={kgUrl(`domains/${d.slug}.json`)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-muted hover:text-accent sm:min-h-0"><Braces className="size-4" />Knowledge digest file (JSON)</a>
         {next ? <Link to={kgTo.domain(next.slug)} className={pill}>{labelOf(next.tag)}<ArrowRight className="size-3.5" /></Link> : <span />}
       </nav>
     </Page>

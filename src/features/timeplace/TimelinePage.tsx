@@ -678,9 +678,9 @@ export default function TimelinePage() {
               {YEARS.map((y) => (
                 <button key={y} type="button" onClick={() => flyTo(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1))} aria-pressed={activeYear === y} title={`${nf(yearCounts[y] ?? 0)} talks and letters in ${y}`}
                   data-year={y}
-                  className={cn("relative min-w-[36px] flex-1 rounded-lg px-0.5 pb-2 pt-1 text-[11px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-accent", activeYear === y ? "bg-accent text-accent-ink" : "text-muted hover:bg-raised hover:text-ink")}>
+                  className={cn("relative min-w-[36px] flex-1 rounded-lg px-0.5 pb-2 pt-1 text-[11px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11 max-sm:min-w-11 max-sm:text-xs", activeYear === y ? "bg-accent-soft font-semibold text-accent" : "text-muted hover:bg-raised hover:text-ink")}>
                   {y}
-                  <span className="absolute inset-x-1.5 bottom-0.5 h-0.5 rounded-full bg-line"><span className={cn("block h-full rounded-full", activeYear === y ? "bg-accent-ink" : "bg-accent")} style={{ width: `${Math.sqrt((yearCounts[y] ?? 0) / maxYear) * 100}%` }} /></span>
+                  <span className="absolute inset-x-1.5 bottom-0.5 h-0.5 rounded-full bg-line"><span className="block h-full rounded-full bg-accent" style={{ width: `${Math.sqrt((yearCounts[y] ?? 0) / maxYear) * 100}%` }} /></span>
                 </button>
               ))}
             </div>
@@ -690,13 +690,13 @@ export default function TimelinePage() {
                 aria-label={`Timeline of ${fmtRange(fromIso, toIso)}: ${nf(total)} talks and letters. Arrow keys pan, plus and minus zoom, Home shows all years. Every item is listed under the chart.`}
                 className={cn("absolute inset-0 block size-full cursor-grab rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent active:cursor-grabbing", armed && "ring-1 ring-accent/40")} style={{ touchAction: "pan-y" }} />
               {LANES.map((l, i) => (
-                <div key={l.key} ref={(el) => { labelEls.current[i] = el; }} className="pointer-events-none absolute left-1.5 flex items-center gap-1.5 rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium backdrop-blur-sm" style={{ top: LANES_TOP + i * (laneH + GAP) + 3, opacity: enabled[i] ? 1 : 0.45 }}>
+                <div key={l.key} ref={(el) => { labelEls.current[i] = el; }} className="pointer-events-none absolute left-1.5 flex items-center gap-1.5 rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium backdrop-blur-sm max-sm:text-xs" style={{ top: LANES_TOP + i * (laneH + GAP) + 3, opacity: enabled[i] ? 1 : 0.45 }}>
                   <span className="size-1.5 rounded-full" style={{ background: `var(${l.cssVar})` }} /><span className="text-ink">{l.label}</span><span className="tabular-nums text-faint">{nf(feed.counts[i])}</span>
                 </div>
               ))}
-              {!stays.length && !journey.isLoading && <div className="pointer-events-none absolute left-2 text-[11px] text-faint" style={{ top: STRIP_TOP + 4 }}>Journey data unavailable</div>}
+              {!stays.length && !journey.isLoading && <div className="pointer-events-none absolute left-2 text-[11px] text-faint max-sm:text-xs" style={{ top: STRIP_TOP + 4 }}>Journey data unavailable</div>}
               <div ref={tipRef} className="pointer-events-none absolute z-10 w-max max-w-[240px] -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs opacity-0 shadow-xl transition-opacity">
-                <div className="line-clamp-2 font-medium text-ink" /><div className="text-muted" /><div className="text-[10px] uppercase tracking-wider text-faint" />
+                <div className="line-clamp-2 font-medium text-ink" /><div className="text-muted" /><div className="text-[11px] uppercase tracking-wider text-faint" />
               </div>
               <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 bottom-2 mx-auto w-fit rounded-full bg-ink/90 px-3 py-1 text-xs font-medium text-bg shadow-lg transition-opacity duration-200", wheelHint && !armed ? "opacity-100" : "opacity-0")}>Click the chart, or hold Ctrl, to zoom with the wheel</div>
               {loading && <div className="absolute inset-0 grid place-items-center"><Loading label="Gathering thirty-one years…" /></div>}
@@ -707,7 +707,7 @@ export default function TimelinePage() {
               <svg className="absolute inset-0 size-full overflow-visible" role="img" aria-label={`Overview of all years; the highlighted period is ${fmtRange(fromIso, toIso)}. Drag it, or use the year buttons above.`}><g ref={brushGRef} /></svg>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-muted">
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-muted max-sm:text-xs">
               <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="text-faint">Where he was</span>
                 {REGIONS.map((r) => <span key={r.key} className="inline-flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-4 rounded-[3px]" style={{ background: `var(${r.cssVar})` }} />{r.label}</span>)}
@@ -719,10 +719,10 @@ export default function TimelinePage() {
             </div>
 
             <details className="group mt-3 border-t border-line pt-2 text-xs">
-              <summary className="cursor-pointer select-none text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">Key dates and year-by-year counts as text</summary>
+              <summary className="cursor-pointer select-none text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent max-sm:py-3">Key dates and year-by-year counts as text</summary>
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {events.map((e) => (
-                  <li key={e.date + e.short}><button type="button" onClick={() => flyTo(e.ms - 10 * DAY, e.ms + 11 * DAY)} className="chip text-left transition-colors hover:border-accent hover:text-ink"><span className="tabular-nums text-faint">{shortDate(e.date)}</span>{e.label}</button></li>
+                  <li key={e.date + e.short}><button type="button" onClick={() => flyTo(e.ms - 10 * DAY, e.ms + 11 * DAY)} className="chip text-left max-sm:min-h-11 transition-colors hover:border-accent hover:text-ink"><span className="tabular-nums text-faint">{shortDate(e.date)}</span>{e.label}</button></li>
                 ))}
               </ul>
               <p className="mt-1.5 text-faint">The dated events come from the standard biography; the two “first” dates and everything else on this page are read from the records. {nf(stays.length)} stays and {nf(journeyCount)} journeys between places are inferred from where the dated talks and letters were given and written.</p>

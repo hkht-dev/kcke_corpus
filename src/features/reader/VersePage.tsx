@@ -160,11 +160,11 @@ function Verse({ id }: { id: string }) {
         crumbs={crumbs}
         eyebrow={<Link to={chapterHref} className="hover:underline">{chapterTitle || (ch.data?.label ?? BOOK_TITLES[book] ?? book)}</Link>}
         title={label}
-        actions={<>
+        actions={<span className="no-print contents">{/* on paper: the text, not the controls (index.css, print) */}
           <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous"} />
           <NavArrow dir="next" href={next?.href} label={next ? `Next: ${next.label}` : "Next"} />
           <BookmarkButton kind="verse" id={id} title={v ? `${label} — ${v.translation.replace(/\*+/g, "").slice(0, 90)}` : label} href={to.verse(id)} />
-        </>}
+        </span>}
       />
 
       <Toolbar id={id} mode={mode} setMode={setMode} scriptName={scriptName} citation={v ? citation : null} onShare={v ? () => setShare(true) : null} />
@@ -181,7 +181,7 @@ function Verse({ id }: { id: string }) {
 
       {v && (
         <>
-          {!overlay && <KnowledgeSlot kind="v" id={id} className="mx-auto mt-12 max-w-3xl" />}
+          {!overlay && <KnowledgeSlot kind="v" id={id} className="no-print mx-auto mt-12 max-w-3xl" />}
           {/* stage 3 → stage 4 status of this verse's file (pipeline feature); renders nothing until that feature exists */}
           {!overlay && <Stage4Card kind="v" id={id} className="mx-auto mt-6 max-w-3xl" />}
 
@@ -189,17 +189,17 @@ function Verse({ id }: { id: string }) {
             <AuthorityBadge profile={v.authority_profile} />
             {edition && <span className="text-xs text-muted">{edition}</span>}
             {nCites > 0 && <span title="Every passage that cites this verse: each passage of a talk, each letter, book chapter and purport" className="text-xs tabular-nums text-muted">Cited {nf(nCites)}×</span>}
-            <Link to={chapterHref} className="inline-flex items-center gap-1.5 text-xs text-faint underline-offset-4 hover:text-accent hover:underline"><ScrollText className="size-3.5" />Read in chapter</Link>
-            <SourceLink path={rawPath.verse(id)} />
+            <Link to={chapterHref} className="no-print inline-flex items-center gap-1.5 text-xs text-faint underline-offset-4 hover:text-accent hover:underline max-sm:min-h-11"><ScrollText className="size-3.5" />Read in chapter</Link>
+            <SourceLink path={rawPath.verse(id)} className="no-print" />
           </div>
 
-          <PrevNext prev={prev} next={next} pending={pending} className="mx-auto mt-8 max-w-3xl" />
-          <p className="mt-3 hidden text-center text-xs text-faint sm:block">
+          <PrevNext prev={prev} next={next} pending={pending} className="no-print mx-auto mt-8 max-w-3xl" />
+          <p className="no-print mt-3 hidden text-center text-xs text-faint sm:block">
             <kbd className="kbd">←</kbd> <kbd className="kbd">→</kbd> previous / next verse · <kbd className="kbd">f</kbd> focus mode
           </p>
 
           <VerseHub key={id} id={id} cited={nCites} />
-          <RelatedVerses id={id} className="mt-16" />
+          <RelatedVerses id={id} className="no-print mt-16" />
         </>
       )}
 
@@ -264,7 +264,7 @@ function Toolbar({ id, mode, setMode, scriptName, citation, onShare }: { id: str
   const shown = LAYERS.filter((l) => layers[l.k]).length;
   const row = cn(menuItem, "justify-start border-0 bg-transparent shadow-none hover:border-0");      // a menu row, also when the control brings its own button look
   return (
-    <div className="card mb-8 flex items-center gap-2 p-2 sm:mb-10 sm:gap-3 sm:p-2.5">
+    <div className="no-print card mb-8 flex items-center gap-2 p-2 sm:mb-10 sm:gap-3 sm:p-2.5">
       <Segmented label="Reading mode" value={mode} onChange={setMode} options={MODES} />
       <MenuButton label={`Layers shown: ${shown} of ${LAYERS.length}`} title="Choose which layers of the verse are shown" panelClassName="max-sm:-left-24"
         button={<><LayersIcon aria-hidden className="size-4" /><span className="max-sm:sr-only">Layers</span>{shown < LAYERS.length && <span className="text-xs tabular-nums text-faint">{shown}/{LAYERS.length}</span>}<ChevronDown aria-hidden className="size-3.5 text-faint max-sm:hidden" /></>}>

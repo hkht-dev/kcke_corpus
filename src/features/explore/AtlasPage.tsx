@@ -73,7 +73,7 @@ function Treemap({ focus, width, pal, pick, tipFor, show, hide, idOf }: ViewProp
             className={cn("absolute flex flex-col items-start justify-start overflow-hidden rounded-[4px] text-left transition-[filter] duration-150 hover:brightness-110 hover:saturate-150 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-accent", w > 30 && h > 16 ? "p-1.5" : "p-0")}
             style={{ left: n.x0, top: n.y0, width: w, height: h, background: `color-mix(in oklab, ${color} ${n.depth === 1 ? 34 : 26}%, ${pal.surface})` }}>
             {big ? (<><span className="block w-full truncate text-[11.5px] font-medium leading-tight text-ink">{o.data.name}</span>{h > 44 && <span className="block w-full truncate text-[10.5px] tabular-nums text-muted">{compact(o.value)}</span>}</>)
-              : w > 30 && h > 16 ? <span className="block w-full truncate text-[10px] leading-none text-ink/80">{o.data.name}</span> : null}
+              : w > 30 && h > 16 ? <span className="block w-full truncate text-[11px] leading-none text-ink/80">{o.data.name}</span> : null}
           </button>
         );
       })}
@@ -113,7 +113,7 @@ function Sunburst({ focus, width, pal, pick, up, tipFor, show, hide, idOf }: Vie
         <g className="pointer-events-none" textAnchor="middle">
           <text y={-8} fontSize={12} fill={pal.muted}>{fitText(focus.data.name, R * 0.5, 6.4)}</text>
           <text y={14} fontSize={20} fontWeight={600} fill={pal.ink}>{compact(focus.value)}</text>
-          {focus.parent && <text y={32} fontSize={10} fill={pal.faint}>click to zoom out</text>}
+          {focus.parent && <text y={32} fontSize={11} fill={pal.faint}>click to zoom out</text>}
         </g>
       </svg>
     </motion.div>
