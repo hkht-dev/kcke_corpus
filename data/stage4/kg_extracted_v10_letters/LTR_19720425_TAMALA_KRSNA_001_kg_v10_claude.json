@@ -1,0 +1,3247 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LTR_19720425_TAMALA_KRSNA_001",
+    "source_type": "letter",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Letters_Complete_Prompt_v1_0",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "whole_letter_is_the_unit": true,
+      "target_letter_id": "LTR_19720425_TAMALA_KRSNA_001",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "whole_letter_is_the_unit_no_external_context_used"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD",
+    "extraction_corpus": "letters",
+    "source_manifest": "letter_extraction_ready_manifest",
+    "unit_id": "LTR_19720425_TAMALA_KRSNA_001",
+    "extracted_at": "2026-12-02T13:47:46"
+  },
+  "source_record": {
+    "source_id": "LTR_19720425_TAMALA_KRSNA_001",
+    "letter_id": "LTR_19720425_TAMALA_KRSNA_001",
+    "title": "Letter to Tamala Krsna, 25 April 1972",
+    "extraction_unit_type": "letter",
+    "recipient_name": "Tamala Krsna",
+    "recipient_role_as_stated_in_letter": "gbc_member",
+    "recipient_address": null,
+    "date_written": "1972-04-25",
+    "place_written": "Tokyo",
+    "salutation": "My dear Tamala Krishna,",
+    "closing_signature": "Your ever well-wisher, A.C. Bhaktivedanta Swami",
+    "has_postscript": false,
+    "is_reply_to_previous_correspondence": true,
+    "letter_purpose_type": "preaching_strategy",
+    "letter_purpose_confidence_score_percent": 90,
+    "topics_addressed": [
+      "acknowledgment of recipient's report",
+      "instruction to travel to Jessore, Bangladesh",
+      "meeting the president of Bangladesh and interfaith preaching argument",
+      "cultural unification as the mission's aim",
+      "establishing a preaching center at Jessore",
+      "prasadam distribution and foodstuff logistics (Jessore and Bombay)",
+      "utilizing incoming devotees for propaganda in India and Bangladesh"
+    ],
+    "sequence_in_source_file": null,
+    "multiple_letters_in_input_detected": false,
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "section_type": "letter_body",
+    "language": "en",
+    "edition_or_collection": null,
+    "source_path_or_reference": "LTR_19720425_TAMALA_KRSNA_001",
+    "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+    "raw_text_ref": "LTR_19720425_TAMALA_KRSNA_001_body",
+    "verification_status": "needs_review",
+    "authority_code": "P0D",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_personal_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "requires_source_backing": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "letter",
+    "letter_id": "LTR_19720425_TAMALA_KRSNA_001",
+    "recipient_name": "Tamala Krsna",
+    "date_iso": "1972-04-25",
+    "place_written": "Tokyo",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "sequence_index": null,
+    "boundary_type": "letter_body",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "letter_text": null,
+    "verse_refs": [],
+    "letter_discussed_refs": [],
+    "letter_basis_type": "general_teaching",
+    "letter_occasion_role": "none",
+    "letter_basis_refs": [],
+    "basis_ref_confidence_score_percent": 0,
+    "speaker_turns": [],
+    "letter_text_ref": "LTR_19720425_TAMALA_KRSNA_001_body",
+    "paragraphs": [
+      {
+        "paragraph_id": "LTR_19720425_TAMALA_KRSNA_001_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Main body paragraph: acknowledgment, Jessore instruction, Mujibur Rehman, cultural unity, center establishment, prasadam distribution, devotee deployment.",
+        "source_text_reference": "Please accept my blessings. I beg to acknowledge receipt of your letter dated 20th April, 1972",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LTR_19720425_TAMALA_KRSNA_001_LETTER",
+      "node_type": "Other",
+      "label": "Letter to Tamala Krsna, 25 April 1972",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "My dear Tamala Krishna, Please accept my blessings.",
+      "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Letter identity directly given by input metadata and salutation/closing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LTR_19720425_TAMALA_KRSNA_001_IC_001",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "It appears that things are going very nicely there in all respects, and I am very much relieved.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "parent_ref": "LTR_19720425_TAMALA_KRSNA_001_LETTER",
+      "parent_paragraph_id": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "I beg to acknowledge receipt of your letter dated 20th April, 1972, and I have noted the contents with great pleasure. It appears that things are going very nicely there in all respects, and I am very much relieved.",
+      "source_text_reference": "It appears that things are going very nicely there in all respects, and I am very much relieved.",
+      "summary": "Prabhupada acknowledges Tamala Krsna's report of 20 April 1972 and expresses satisfaction and relief at the progress being reported.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_001"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated acknowledgment and personal reaction; exact substring preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720425_TAMALA_KRSNA_001_IC_002",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "my godbrother in Jessore district was very much anxious for us to come there and I was suggesting for you to go there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "parent_ref": "LTR_19720425_TAMALA_KRSNA_001_LETTER",
+      "parent_paragraph_id": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "I did not hear from you in Sydney, as you have mentioned, but anyway I was also writing to you and Acyutananda that my godbrother in Jessore district was very much anxious for us to come there and I was suggesting for you to go there.",
+      "source_text_reference": "my godbrother in Jessore district was very much anxious for us to come there and I was suggesting for you to go there.",
+      "summary": "Context: Prabhupada recalls that his godbrother in Jessore district was eager for them to come, which had already been the subject of earlier correspondence with Tamala Krsna and Acyutananda.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_002"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_ST_001"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Refers to prior correspondence not supplied; the invitation is directly stated but its wider context is unseen.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720425_TAMALA_KRSNA_001_IC_003",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So now I think it is a very good opportunity, so you may go with your party immediately.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "parent_ref": "LTR_19720425_TAMALA_KRSNA_001_LETTER",
+      "parent_paragraph_id": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "So now I think it is a very good opportunity, so you may go with your party immediately.",
+      "source_text_reference": "so you may go with your party immediately.",
+      "summary": "Instruction to Tamala Krsna to proceed with his party to Jessore immediately, the present being judged a good opportunity.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_REL_001",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_002",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_003"
+      ],
+      "process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Direct, explicit travel instruction addressed to the recipient and his party.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720425_TAMALA_KRSNA_001_IC_004",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If possible see Sri Mujibur Rehman, president of Bangladesh, and show him evidence that Parsis, Jews, Christians, Muslims, all parties are participating in this Krishna Consciousness Movement—so why they Bangladesh Muslims should not join?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "parent_ref": "LTR_19720425_TAMALA_KRSNA_001_LETTER",
+      "parent_paragraph_id": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "If possible see Sri Mujibur Rehman, president of Bangladesh, and show him evidence that Parsis, Jews, Christians, Muslims, all parties are participating in this Krishna Consciousness Movement—so why they Bangladesh Muslims should not join?",
+      "source_text_reference": "If possible see Sri Mujibur Rehman, president of Bangladesh, and show him evidence that Parsis, Jews, Christians, Muslims, all parties are participating in this Krishna Consciousness Movement—so why they Bangladesh Muslims should not join?",
+      "summary": "Conditional instruction to meet the president of Bangladesh and present the argument, supported by the fact of broad interfaith participation, that Bangladesh Muslims too can join the Krishna consciousness movement.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Leadership and Political Science",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_004"
+      ],
+      "relationship_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_REL_004",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_010",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_011"
+      ],
+      "process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct conditional instruction and preaching argument stated verbatim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720425_TAMALA_KRSNA_001_IC_005",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We want to unite everyone culturally. Without this, every society is imperfect, but with it, society is perfect. All intelligent leaders of society should try to understand in depth this fact.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "parent_ref": "LTR_19720425_TAMALA_KRSNA_001_LETTER",
+      "parent_paragraph_id": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "We want to unite everyone culturally. Without this, every society is imperfect, but with it, society is perfect. All intelligent leaders of society should try to understand in depth this fact.",
+      "source_text_reference": "We want to unite everyone culturally. Without this, every society is imperfect, but with it, society is perfect. All intelligent leaders of society should try to understand in depth this fact.",
+      "summary": "The aim of the movement is to unite everyone culturally; Prabhupada states that cultural (Krishna conscious) unification is what makes a society perfect and that its absence leaves society imperfect.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_003"
+      ],
+      "relationship_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement, but it reads as a doctrinal/sociological principle that must not be established from a letter alone; requires P0A/P0B corroboration before doctrinal use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720425_TAMALA_KRSNA_001_IC_006",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So take the help of Sri Bhakti Turyasrami and implant one center there at Jessore. He has land but no money, so we should invest a little money and open one center.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "parent_ref": "LTR_19720425_TAMALA_KRSNA_001_LETTER",
+      "parent_paragraph_id": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "So take the help of Sri Bhakti Turyasrami and implant one center there at Jessore. He has land but no money, so we should invest a little money and open one center.",
+      "source_text_reference": "So take the help of Sri Bhakti Turyasrami and implant one center there at Jessore. He has land but no money, so we should invest a little money and open one center.",
+      "summary": "Instruction to establish a center at Jessore with the help of Sri Bhakti Turyasrami, who has land but no money; a little money is to be invested to open the center.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_005"
+      ],
+      "relationship_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_REL_005",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_006",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_007",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_013"
+      ],
+      "process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_003",
+        "LTR_19720425_TAMALA_KRSNA_001_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct managerial/financial instruction with its stated condition preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720425_TAMALA_KRSNA_001_IC_007",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Have a huge prasadam program. Gurudasa has secured foodstuffs from the American government, and I think he has acquired an excessive amount, so balance can be distributed, part to Jessore, part to Bombay, where they are also having a successful prasadam distribution program.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "parent_ref": "LTR_19720425_TAMALA_KRSNA_001_LETTER",
+      "parent_paragraph_id": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "chunk_sequence_number": 7,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Have a huge prasadam program. Gurudasa has secured foodstuffs from the American government, and I think he has acquired an excessive amount, so balance can be distributed, part to Jessore, part to Bombay, where they are also having a successful prasadam distribution program.",
+      "source_text_reference": "Have a huge prasadam program. Gurudasa has secured foodstuffs from the American government, and I think he has acquired an excessive amount, so balance can be distributed, part to Jessore, part to Bombay, where they are also having a successful prasadam distribution program.",
+      "summary": "Instruction to run a large prasadam program at Jessore, using the surplus foodstuffs Gurudasa obtained from the American government, the balance being split between Jessore and Bombay (which already runs a successful prasadam distribution).",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics",
+        "Sadhana and Practice"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_006",
+        "LTR_19720425_TAMALA_KRSNA_001_CL_007"
+      ],
+      "relationship_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_REL_008",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_009",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_014"
+      ],
+      "process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_005",
+        "LTR_19720425_TAMALA_KRSNA_001_INS_006"
+      ],
+      "story_or_event_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_ST_002"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct managerial/logistical instruction with concrete particulars preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720425_TAMALA_KRSNA_001_IC_008",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Now there are many devotees coming from London and USA, so utilize them for vigorous propaganda in India and Bangladesh.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "parent_ref": "LTR_19720425_TAMALA_KRSNA_001_LETTER",
+      "parent_paragraph_id": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "chunk_sequence_number": 8,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Now there are many devotees coming from London and USA, so utilize them for vigorous propaganda in India and Bangladesh.",
+      "source_text_reference": "Now there are many devotees coming from London and USA, so utilize them for vigorous propaganda in India and Bangladesh.",
+      "summary": "Instruction to deploy the many devotees arriving from London and the USA for vigorous preaching work in India and Bangladesh.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_008"
+      ],
+      "relationship_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_REL_015",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_016",
+        "LTR_19720425_TAMALA_KRSNA_001_REL_017"
+      ],
+      "process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_007"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct organisational/preaching-strategy instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LTR_19720425_TAMALA_KRSNA_001_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prasādam",
+      "legacy_transliteration": "prasadam",
+      "base_form": "prasāda",
+      "english_gloss": "sanctified food offered to Krishna, then distributed",
+      "grammar_note": null,
+      "source_text_reference": "Have a huge prasadam program.",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_PrasadamDistribution"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term used in the letter; gloss is standard, not defined in-text.",
+      "senior_review_required": true,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19720425_TAMALA_KRSNA_001_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": null,
+      "legacy_transliteration": "Krishna",
+      "base_form": "Kṛṣṇa",
+      "english_gloss": "The Supreme Personality of Godhead; here as part of 'Krishna Consciousness Movement'",
+      "grammar_note": null,
+      "source_text_reference": "all parties are participating in this Krishna Consciousness Movement",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Name preserved as written in the letter (non-diacritic spelling).",
+      "senior_review_required": true,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Krishna Consciousness Movement",
+      "type": "modern_concept",
+      "aliases": [
+        "KC Movement",
+        "Hare Krishna Movement",
+        "ISKCON mission"
+      ],
+      "sanskrit_labels": [],
+      "description": "The worldwide movement for spreading Krishna consciousness, described in the letter as one in which people of all religious communities participate.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19720425_TAMALA_KRSNA_001_SKT_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement",
+        "Concept_ISKCON"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly; standard concept, flagged as merge candidate.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CulturalUnification",
+      "label": "Cultural Unification",
+      "type": "domain_concept",
+      "aliases": [
+        "uniting everyone culturally",
+        "cultural unity"
+      ],
+      "sanskrit_labels": [],
+      "description": "The uniting of all people on a common (Krishna conscious) cultural basis, which the letter presents as the condition that makes a society perfect.",
+      "canonical_definition": "Uniting everyone culturally; its presence is said to make a society perfect and its absence to leave society imperfect (as stated in this letter).",
+      "definition_source_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_005"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CulturalUnification",
+        "Concept_SocietalPerfection"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined within the letter but the definition is a doctrinal/sociological statement needing corroboration before canonical doctrinal use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PrasadamDistribution",
+      "label": "Prasadam Distribution",
+      "type": "practice",
+      "aliases": [
+        "prasadam program",
+        "prasadam distribution program"
+      ],
+      "sanskrit_labels": [
+        "prasādam"
+      ],
+      "description": "The program of distributing sanctified food (prasadam), promoted in this letter for Jessore and operating successfully in Bombay.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19720425_TAMALA_KRSNA_001_SKT_001"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_005",
+        "LTR_19720425_TAMALA_KRSNA_001_INS_006"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PrasadamDistribution"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly named practice tied to concrete instructions.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PreachingPropaganda",
+      "label": "Preaching Propaganda (Outreach)",
+      "type": "practice",
+      "aliases": [
+        "vigorous propaganda",
+        "propaganda",
+        "preaching"
+      ],
+      "sanskrit_labels": [],
+      "description": "Vigorous preaching/outreach work for spreading Krishna consciousness, here to be carried out in India and Bangladesh using incoming devotees.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_008"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Preaching",
+        "Concept_PreachingPropaganda"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named activity tied to a direct instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PreachingCenter",
+      "label": "Preaching Center (Temple Center)",
+      "type": "domain_concept",
+      "aliases": [
+        "center",
+        "one center"
+      ],
+      "sanskrit_labels": [],
+      "description": "A local preaching center/temple; the letter instructs establishing one at Jessore on land held by Sri Bhakti Turyasrami.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_003",
+        "LTR_19720425_TAMALA_KRSNA_001_INS_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Temple",
+        "Concept_PreachingCenter"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named target of a direct managerial instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_TamalaKrsna",
+      "label": "Tamala Krsna",
+      "type": "person",
+      "aliases": [
+        "Tamala Krishna"
+      ],
+      "sanskrit_labels": [],
+      "description": "The recipient of the letter, a GBC member, directed to lead a party to Jessore and establish preaching work there.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_TamalaKrsnaGoswami"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named recipient copied from input metadata and salutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Acyutananda",
+      "label": "Acyutananda",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A devotee named alongside Tamala Krsna as an earlier co-recipient of Prabhupada's correspondence about going to Jessore.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Acyutananda"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named in the letter as co-recipient of prior correspondence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_MujiburRehman",
+      "label": "Sri Mujibur Rehman",
+      "type": "person",
+      "aliases": [
+        "Mujibur Rehman",
+        "president of Bangladesh"
+      ],
+      "sanskrit_labels": [],
+      "description": "Identified in the letter as the president of Bangladesh; Tamala Krsna is asked, if possible, to meet him and present the interfaith-participation argument.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_002"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_SheikhMujiburRahman"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named with role stated in the letter; spelling preserved as written.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_BhaktiTuryasrami",
+      "label": "Sri Bhakti Turyasrami",
+      "type": "person",
+      "aliases": [
+        "Bhakti Turyasrami",
+        "godbrother in Jessore district"
+      ],
+      "sanskrit_labels": [],
+      "description": "Prabhupada's godbrother connected with Jessore district, who has land but no money; his help is to be taken to establish a center at Jessore.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_BhaktiTuryasrami"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named; identification with 'godbrother in Jessore district' is strongly implied but not explicitly equated in the text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_Gurudasa",
+      "label": "Gurudasa",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A devotee who secured foodstuffs from the American government, reported to have acquired an excessive amount, the surplus of which is to be distributed.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_006"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_Gurudasa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named with his role in the foodstuff matter stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Jessore",
+      "label": "Jessore district",
+      "type": "place",
+      "aliases": [
+        "Jessore"
+      ],
+      "sanskrit_labels": [],
+      "description": "A district (in Bangladesh) where Prabhupada's godbrother is located and where a preaching center and prasadam program are to be established.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_002",
+        "LTR_19720425_TAMALA_KRSNA_001_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_001",
+        "LTR_19720425_TAMALA_KRSNA_001_INS_003",
+        "LTR_19720425_TAMALA_KRSNA_001_INS_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Jessore"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Named repeatedly as the operational target of several instructions.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Bangladesh",
+      "label": "Bangladesh",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The country whose president (Mujibur Rehman) is to be approached and where preaching propaganda is to be conducted.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_004",
+        "LTR_19720425_TAMALA_KRSNA_001_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_002",
+        "LTR_19720425_TAMALA_KRSNA_001_INS_007"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Bangladesh"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named country, operational scope of instructions.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Bombay",
+      "label": "Bombay",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "City with a successful prasadam distribution program, to receive part of the surplus foodstuffs.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Bombay",
+        "Place_Mumbai"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named with its role in the logistics instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_India",
+      "label": "India",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Country named alongside Bangladesh as a field for vigorous preaching propaganda using incoming devotees.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_INS_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_India"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named operational scope of the propaganda instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LTR_19720425_TAMALA_KRSNA_001_CL_001",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "It appears that things are going very nicely there in all respects, and I am very much relieved.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "claim_text": "According to Tamala Krsna's report of 20 April 1972, matters at his location are progressing well in all respects, which relieves Prabhupada.",
+      "claim_type": "historical",
+      "source_text_reference": "It appears that things are going very nicely there in all respects, and I am very much relieved.",
+      "basis_chunk_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_001"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; scoped to the recipient's reported situation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720425_TAMALA_KRSNA_001_CL_002",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "my godbrother in Jessore district was very much anxious for us to come there",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "claim_text": "Prabhupada's godbrother in Jessore district was very anxious for them to come, and Prabhupada had been suggesting that Tamala Krsna go there.",
+      "claim_type": "historical",
+      "source_text_reference": "my godbrother in Jessore district was very much anxious for us to come there and I was suggesting for you to go there.",
+      "basis_chunk_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_002"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupada as his own prior communication.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720425_TAMALA_KRSNA_001_CL_003",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Without this, every society is imperfect, but with it, society is perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "claim_text": "Cultural unification of all people (through Krishna consciousness) is what makes a society perfect; without such unification every society remains imperfect, and intelligent leaders should grasp this deeply. (Stated in a letter; requires P0A/P0B corroboration before any doctrinal use.)",
+      "claim_type": "doctrinal",
+      "source_text_reference": "We want to unite everyone culturally. Without this, every society is imperfect, but with it, society is perfect. All intelligent leaders of society should try to understand in depth this fact.",
+      "basis_chunk_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_005"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim doctrinal/sociological statement; letter authority cannot establish it as siddhanta, so requires source backing (requires_source_backing).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720425_TAMALA_KRSNA_001_CL_004",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Parsis, Jews, Christians, Muslims, all parties are participating in this Krishna Consciousness Movement",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "claim_text": "People of all religious communities — Parsis, Jews, Christians, Muslims — are participating in the Krishna Consciousness Movement; hence Bangladesh Muslims too can join.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "show him evidence that Parsis, Jews, Christians, Muslims, all parties are participating in this Krishna Consciousness Movement—so why they Bangladesh Muslims should not join?",
+      "basis_chunk_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_004"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as a preaching argument/evidence to be presented; its universality should not be treated as settled doctrine from a letter.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720425_TAMALA_KRSNA_001_CL_005",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He has land but no money",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "claim_text": "Sri Bhakti Turyasrami has land but no money, so a little money should be invested to open a center on it at Jessore.",
+      "claim_type": "practical",
+      "source_text_reference": "He has land but no money, so we should invest a little money and open one center.",
+      "basis_chunk_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_006"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_006"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated situational/financial fact.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720425_TAMALA_KRSNA_001_CL_006",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Gurudasa has secured foodstuffs from the American government, and I think he has acquired an excessive amount",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "claim_text": "Gurudasa has secured foodstuffs from the American government and, in Prabhupada's estimation, has acquired an excessive amount, so the balance can be distributed.",
+      "claim_type": "historical",
+      "source_text_reference": "Gurudasa has secured foodstuffs from the American government, and I think he has acquired an excessive amount, so balance can be distributed, part to Jessore, part to Bombay",
+      "basis_chunk_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_007"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, with Prabhupada's own qualifier ('I think') preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720425_TAMALA_KRSNA_001_CL_007",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "part to Bombay, where they are also having a successful prasadam distribution program",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "claim_text": "Bombay is also running a successful prasadam distribution program.",
+      "claim_type": "historical",
+      "source_text_reference": "part to Bombay, where they are also having a successful prasadam distribution program.",
+      "basis_chunk_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_007"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_007"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated situational report.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720425_TAMALA_KRSNA_001_CL_008",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Now there are many devotees coming from London and USA",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "claim_text": "Many devotees are coming from London and the USA, who are to be utilized for vigorous preaching in India and Bangladesh.",
+      "claim_type": "historical",
+      "source_text_reference": "Now there are many devotees coming from London and USA, so utilize them for vigorous propaganda in India and Bangladesh.",
+      "basis_chunk_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_008"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_008"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated situational report tied to the deployment instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Person_TamalaKrsna",
+      "target_node_type": "Person",
+      "source_text_reference": "so you may go with your party immediately.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_009"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction explicitly addressed to the recipient.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to this recipient and his party; not a universal injunction.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Place_Jessore",
+      "target_node_type": "Place",
+      "source_text_reference": "my godbrother in Jessore district was very much anxious for us to come there",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_009"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Jessore is the destination of the travel instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Person_Acyutananda",
+      "target_node_type": "Person",
+      "source_text_reference": "I was also writing to you and Acyutananda that my godbrother in Jessore district was very much anxious for us to come there and I was suggesting for you to go there.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Acyutananda was a co-recipient of the earlier suggestion; whether this specific travel directive also binds him is inferred, not explicit here.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred co-application from the mention of prior correspondence to both.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Person_MujiburRehman",
+      "target_node_type": "Person",
+      "source_text_reference": "If possible see Sri Mujibur Rehman, president of Bangladesh",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Conditional instruction naming the person to meet.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Conditional on 'If possible'.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Person_BhaktiTuryasrami",
+      "target_node_type": "Person",
+      "source_text_reference": "So take the help of Sri Bhakti Turyasrami and implant one center there at Jessore.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction names the person whose help is to be taken.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "ESTABLISHES",
+      "target_node_id": "Concept_PreachingCenter",
+      "target_node_type": "Concept",
+      "source_text_reference": "implant one center there at Jessore",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction directs establishing a center.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_004",
+      "source_node_type": "Instruction",
+      "relationship_type": "CONDITIONAL_ON",
+      "target_node_id": "LTR_19720425_TAMALA_KRSNA_001_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "He has land but no money, so we should invest a little money and open one center.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_006"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "The money-investment instruction is premised on the stated fact that he has land but no money.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_005",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_PrasadamDistribution",
+      "target_node_type": "Concept",
+      "source_text_reference": "Have a huge prasadam program.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction directly prescribes a prasadam program.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_006",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Place_Bombay",
+      "target_node_type": "Place",
+      "source_text_reference": "balance can be distributed, part to Jessore, part to Bombay",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Distribution instruction names Bombay as a recipient location.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_002",
+      "target_node_type": "Instruction",
+      "source_text_reference": "show him evidence that Parsis, Jews, Christians, Muslims, all parties are participating in this Krishna Consciousness Movement—so why they Bangladesh Muslims should not join?",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The broad-participation claim is offered as the evidence underpinning the instruction to approach Mujibur Rehman.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LTR_19720425_TAMALA_KRSNA_001_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "so why they Bangladesh Muslims should not join?",
+      "evidence_type": "REFUTED_VIEW",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The rhetorical question corrects the implicit view that Bangladesh Muslims cannot/should not join the movement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Authoritative claim -> refuted view (correct direction).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_CulturalUnification",
+      "target_node_type": "Concept",
+      "source_text_reference": "We want to unite everyone culturally. Without this, every society is imperfect, but with it, society is perfect.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim characterizes cultural unification, but as doctrine it requires corroboration beyond a letter.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Letter-level characterization, not canonical doctrinal definition.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_003",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Place_Jessore",
+      "target_node_type": "Place",
+      "source_text_reference": "implant one center there at Jessore",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Center is to be established at Jessore.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_Gurudasa",
+      "target_node_type": "Person",
+      "source_text_reference": "Gurudasa has secured foodstuffs from the American government",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Gurudasa is the actor in the foodstuff-acquisition event.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_007",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_PreachingPropaganda",
+      "target_node_type": "Concept",
+      "source_text_reference": "utilize them for vigorous propaganda in India and Bangladesh.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_008"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction directs deploying devotees for vigorous preaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_007",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Place_Bangladesh",
+      "target_node_type": "Place",
+      "source_text_reference": "vigorous propaganda in India and Bangladesh.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_008"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Bangladesh is a named operational scope of the propaganda instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_INS_007",
+      "source_node_type": "Instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Place_India",
+      "target_node_type": "Place",
+      "source_text_reference": "vigorous propaganda in India and Bangladesh.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_008"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "India is a named operational scope of the propaganda instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720425_TAMALA_KRSNA_001_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "source_node_id": "LTR_19720425_TAMALA_KRSNA_001_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFERENCES",
+      "target_node_id": "Concept_KrishnaConsciousnessMovement",
+      "target_node_type": "Concept",
+      "source_text_reference": "all parties are participating in this Krishna Consciousness Movement",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "The participation claim is about the Krishna Consciousness Movement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LTR_19720425_TAMALA_KRSNA_001_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "It appears that things are going very nicely there in all respects, and I am very much relieved.",
+      "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+      "raw_text_pointer": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "short_evidence_phrase": "things are going very nicely there in all respects",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720425_TAMALA_KRSNA_001_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "my godbrother in Jessore district was very much anxious for us to come there and I was suggesting for you to go there.",
+      "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+      "raw_text_pointer": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "short_evidence_phrase": "godbrother in Jessore district was very much anxious for us to come",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720425_TAMALA_KRSNA_001_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "We want to unite everyone culturally. Without this, every society is imperfect, but with it, society is perfect. All intelligent leaders of society should try to understand in depth this fact.",
+      "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+      "raw_text_pointer": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "short_evidence_phrase": "with it, society is perfect",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Exact substring; doctrinal content requiring corroboration.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720425_TAMALA_KRSNA_001_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "show him evidence that Parsis, Jews, Christians, Muslims, all parties are participating in this Krishna Consciousness Movement—so why they Bangladesh Muslims should not join?",
+      "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+      "raw_text_pointer": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "short_evidence_phrase": "all parties are participating in this Krishna Consciousness Movement",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Exact substring of the letter body.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720425_TAMALA_KRSNA_001_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Gurudasa has secured foodstuffs from the American government, and I think he has acquired an excessive amount, so balance can be distributed, part to Jessore, part to Bombay",
+      "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+      "raw_text_pointer": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "short_evidence_phrase": "Gurudasa has secured foodstuffs from the American government",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720425_TAMALA_KRSNA_001_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "So take the help of Sri Bhakti Turyasrami and implant one center there at Jessore. He has land but no money, so we should invest a little money and open one center.",
+      "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+      "raw_text_pointer": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "short_evidence_phrase": "take the help of Sri Bhakti Turyasrami and implant one center there at Jessore",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720425_TAMALA_KRSNA_001_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "part to Bombay, where they are also having a successful prasadam distribution program.",
+      "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+      "raw_text_pointer": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "short_evidence_phrase": "successful prasadam distribution program",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720425_TAMALA_KRSNA_001_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Now there are many devotees coming from London and USA, so utilize them for vigorous propaganda in India and Bangladesh.",
+      "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+      "raw_text_pointer": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "short_evidence_phrase": "utilize them for vigorous propaganda in India and Bangladesh",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720425_TAMALA_KRSNA_001_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "So now I think it is a very good opportunity, so you may go with your party immediately.",
+      "canonical_source_reference": "Letter to Tamala Krsna, 25 April 1972, Tokyo",
+      "raw_text_pointer": "LTR_19720425_TAMALA_KRSNA_001_P001",
+      "short_evidence_phrase": "you may go with your party immediately",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter body.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LTR_19720425_TAMALA_KRSNA_001_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "scope": "source_unit",
+      "view_label": "Muslims cannot/should not join the Krishna consciousness movement",
+      "view_summary": "The implicit view, addressed by Prabhupada's rhetorical question, that Bangladesh Muslims would have no reason or standing to join the Krishna Consciousness Movement.",
+      "who_or_what_holds_view": "Implicit view the preaching argument is designed to overcome (not attributed to a named holder in the letter).",
+      "refuted_by_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_004"
+      ],
+      "source_text_reference": "so why they Bangladesh Muslims should not join?",
+      "refutation_reason": "People of all communities (Parsis, Jews, Christians, Muslims) already participate, so community affiliation is no bar to joining.",
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "The refuted view is implicit in a rhetorical question rather than explicitly stated; scoped to this preaching context.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LTR_19720425_TAMALA_KRSNA_001_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "process_chain_scope": "source_unit",
+      "title": "Plan for establishing preaching work at Jessore, Bangladesh",
+      "process_type": "instruction_sequence",
+      "source_text_reference": "so you may go with your party immediately. If possible see Sri Mujibur Rehman, president of Bangladesh ... So take the help of Sri Bhakti Turyasrami and implant one center there at Jessore ... Have a huge prasadam program ... utilize them for vigorous propaganda in India and Bangladesh.",
+      "central_claim_id": null,
+      "related_concept_ids": [
+        "Place_Jessore",
+        "Concept_PreachingCenter",
+        "Concept_PrasadamDistribution",
+        "Concept_PreachingPropaganda"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LTR_19720425_TAMALA_KRSNA_001_PC_001_STEP_001",
+          "step_label": "Go to Jessore immediately",
+          "step_description": "Tamala Krsna and his party travel to Jessore at once, the present being judged a good opportunity.",
+          "source_text_reference": "so you may go with your party immediately.",
+          "related_concept_ids": [
+            "Place_Jessore",
+            "Person_TamalaKrsna"
+          ],
+          "leads_to_step_id": "LTR_19720425_TAMALA_KRSNA_001_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LTR_19720425_TAMALA_KRSNA_001_PC_001_STEP_002",
+          "step_label": "If possible, meet the president of Bangladesh",
+          "step_description": "If possible, meet Sri Mujibur Rehman and present the interfaith-participation argument.",
+          "source_text_reference": "If possible see Sri Mujibur Rehman, president of Bangladesh",
+          "related_concept_ids": [
+            "Person_MujiburRehman",
+            "Place_Bangladesh"
+          ],
+          "leads_to_step_id": "LTR_19720425_TAMALA_KRSNA_001_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LTR_19720425_TAMALA_KRSNA_001_PC_001_STEP_003",
+          "step_label": "Take help of Bhakti Turyasrami and invest to open a center",
+          "step_description": "Take Sri Bhakti Turyasrami's help and, since he has land but no money, invest a little money to open a center at Jessore.",
+          "source_text_reference": "So take the help of Sri Bhakti Turyasrami and implant one center there at Jessore.",
+          "related_concept_ids": [
+            "Person_BhaktiTuryasrami",
+            "Concept_PreachingCenter"
+          ],
+          "leads_to_step_id": "LTR_19720425_TAMALA_KRSNA_001_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LTR_19720425_TAMALA_KRSNA_001_PC_001_STEP_004",
+          "step_label": "Run a huge prasadam program",
+          "step_description": "Operate a large prasadam program using surplus foodstuffs, with the balance split between Jessore and Bombay.",
+          "source_text_reference": "Have a huge prasadam program.",
+          "related_concept_ids": [
+            "Concept_PrasadamDistribution",
+            "Place_Bombay"
+          ],
+          "leads_to_step_id": "LTR_19720425_TAMALA_KRSNA_001_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LTR_19720425_TAMALA_KRSNA_001_PC_001_STEP_005",
+          "step_label": "Deploy incoming devotees for propaganda",
+          "step_description": "Utilize the many devotees coming from London and USA for vigorous preaching in India and Bangladesh.",
+          "source_text_reference": "utilize them for vigorous propaganda in India and Bangladesh.",
+          "related_concept_ids": [
+            "Concept_PreachingPropaganda",
+            "Place_India",
+            "Place_Bangladesh"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Managerial/instruction sequence explicitly laid out in order in the letter; a plan, not a doctrinal process.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LTR_19720425_TAMALA_KRSNA_001_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "other",
+      "instruction": "Go with your party immediately to Jessore (the present being a good opportunity). [instruction_subtype: managerial/preaching travel directive; applies_to_person: Tamala Krsna (and, from prior correspondence, Acyutananda); applies_to_situation: the godbrother's invitation and present opportunity]",
+      "basis_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_002"
+      ],
+      "related_concept_ids": [
+        "Person_TamalaKrsna",
+        "Place_Jessore"
+      ],
+      "source_text_reference": "So now I think it is a very good opportunity, so you may go with your party immediately.",
+      "application_domains": [
+        "preaching_strategy",
+        "temple_administration"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct, explicit instruction; conditionality ('now ... a very good opportunity') preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19720425_TAMALA_KRSNA_001_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "preaching_application",
+      "instruction": "If possible, meet Sri Mujibur Rehman, president of Bangladesh, and show him that people of all communities already participate in the Krishna Consciousness Movement, so Bangladesh Muslims may also join. [applies_to_person: Tamala Krsna; applies_to_situation: outreach to the Bangladesh government; conditional on 'If possible']",
+      "basis_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_004"
+      ],
+      "related_concept_ids": [
+        "Person_MujiburRehman",
+        "Place_Bangladesh",
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "source_text_reference": "If possible see Sri Mujibur Rehman, president of Bangladesh, and show him evidence that Parsis, Jews, Christians, Muslims, all parties are participating in this Krishna Consciousness Movement—so why they Bangladesh Muslims should not join?",
+      "application_domains": [
+        "preaching_strategy",
+        "government_outreach"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct conditional instruction; the 'If possible' qualifier is retained.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19720425_TAMALA_KRSNA_001_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "other",
+      "instruction": "Take the help of Sri Bhakti Turyasrami and establish one center at Jessore. [instruction_subtype: organisational; applies_to_person: Tamala Krsna with Bhakti Turyasrami; applies_to_situation: the godbrother's land at Jessore]",
+      "basis_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_005"
+      ],
+      "related_concept_ids": [
+        "Person_BhaktiTuryasrami",
+        "Place_Jessore",
+        "Concept_PreachingCenter"
+      ],
+      "source_text_reference": "So take the help of Sri Bhakti Turyasrami and implant one center there at Jessore.",
+      "application_domains": [
+        "temple_administration",
+        "preaching_strategy"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct organisational instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19720425_TAMALA_KRSNA_001_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "other",
+      "instruction": "Since he has land but no money, invest a little money and open one center. [instruction_subtype: financial; applies_to_person: Tamala Krsna's management; applies_to_situation: Bhakti Turyasrami's land at Jessore; conditional on 'He has land but no money']",
+      "basis_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_PreachingCenter",
+        "Place_Jessore"
+      ],
+      "source_text_reference": "He has land but no money, so we should invest a little money and open one center.",
+      "application_domains": [
+        "financial_management",
+        "temple_administration"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct financial instruction with its stated condition preserved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19720425_TAMALA_KRSNA_001_INS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Have a huge prasadam program [at Jessore]. [applies_to_person: Tamala Krsna's party; applies_to_situation: the new Jessore work]",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_PrasadamDistribution",
+        "Place_Jessore"
+      ],
+      "source_text_reference": "Have a huge prasadam program.",
+      "application_domains": [
+        "preaching_strategy",
+        "temple_administration"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct practical instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19720425_TAMALA_KRSNA_001_INS_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "other",
+      "instruction": "Distribute the balance of the surplus foodstuffs Gurudasa obtained, part to Jessore and part to Bombay. [instruction_subtype: managerial/logistical; applies_to_person: Tamala Krsna's management; applies_to_situation: surplus foodstuffs from the American government]",
+      "basis_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_PrasadamDistribution",
+        "Place_Jessore",
+        "Place_Bombay",
+        "Person_Gurudasa"
+      ],
+      "source_text_reference": "balance can be distributed, part to Jessore, part to Bombay, where they are also having a successful prasadam distribution program.",
+      "application_domains": [
+        "financial_management",
+        "temple_administration"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct logistical instruction; 'can be distributed' phrased as a possibility, preserved as such.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19720425_TAMALA_KRSNA_001_INS_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "preaching_application",
+      "instruction": "Utilize the many devotees coming from London and USA for vigorous propaganda in India and Bangladesh. [applies_to_person: Tamala Krsna's management; applies_to_situation: incoming devotees from London and USA]",
+      "basis_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_PreachingPropaganda",
+        "Place_India",
+        "Place_Bangladesh"
+      ],
+      "source_text_reference": "Now there are many devotees coming from London and USA, so utilize them for vigorous propaganda in India and Bangladesh.",
+      "application_domains": [
+        "preaching_strategy",
+        "temple_administration"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct organisational/preaching-strategy instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LTR_19720425_TAMALA_KRSNA_001_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "Godbrother in Jessore invites the party",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupada recounts that his godbrother in Jessore district was very anxious for them to come, which had already prompted correspondence with Tamala Krsna and Acyutananda, and which now forms the occasion of the present travel instruction.",
+      "characters_or_persons": [
+        "A.C. Bhaktivedanta Swami Prabhupada",
+        "Tamala Krsna",
+        "Acyutananda",
+        "Sri Bhakti Turyasrami (godbrother)"
+      ],
+      "places": [
+        "Jessore district",
+        "Sydney"
+      ],
+      "time_context": "Prior to 25 April 1972 (earlier correspondence)",
+      "source_text_reference": "I was also writing to you and Acyutananda that my godbrother in Jessore district was very much anxious for us to come there and I was suggesting for you to go there.",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_002"
+      ],
+      "related_concept_ids": [
+        "Place_Jessore",
+        "Person_BhaktiTuryasrami",
+        "Person_Acyutananda"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly narrated management context; some surrounding detail is in unseen prior letters.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "Management/preaching context only; not a doctrinal source.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LTR_19720425_TAMALA_KRSNA_001_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "Gurudasa's surplus foodstuffs from the American government",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Gurudasa secured foodstuffs from the American government and, in Prabhupada's estimation, an excessive amount, so the surplus is to be distributed between Jessore and Bombay for prasadam programs.",
+      "characters_or_persons": [
+        "Gurudasa",
+        "A.C. Bhaktivedanta Swami Prabhupada"
+      ],
+      "places": [
+        "Jessore district",
+        "Bombay"
+      ],
+      "time_context": "Around 25 April 1972",
+      "source_text_reference": "Gurudasa has secured foodstuffs from the American government, and I think he has acquired an excessive amount, so balance can be distributed, part to Jessore, part to Bombay",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_CL_006",
+        "LTR_19720425_TAMALA_KRSNA_001_CL_007"
+      ],
+      "related_concept_ids": [
+        "Person_Gurudasa",
+        "Concept_PrasadamDistribution",
+        "Place_Bombay"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LTR_19720425_TAMALA_KRSNA_001_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly narrated logistical context.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "Logistical/management context only; not a doctrinal source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Preaching and Mission Layer",
+    "Sociology",
+    "Economics",
+    "Leadership and Political Science",
+    "Comparative Philosophy",
+    "Sadhana and Practice"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LTR_19720425_TAMALA_KRSNA_001_SVF_001",
+      "node_ref": "LTR_19720425_TAMALA_KRSNA_001_CL_003",
+      "issue": "Letter states a doctrinal/sociological principle ('with cultural unification, society is perfect'). Per P0D discipline a letter cannot define siddhanta; this must be corroborated by P0A/P0B before any doctrinal use.",
+      "risk_level": "medium",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "LTR_19720425_TAMALA_KRSNA_001_SVF_002",
+      "node_ref": "LTR_19720425_TAMALA_KRSNA_001_CL_004",
+      "issue": "Interfaith-participation claim framed as a preaching argument; its universality should not be treated as settled doctrine from a letter alone.",
+      "risk_level": "medium",
+      "senior_review_required": true
+    },
+    {
+      "flag_id": "LTR_19720425_TAMALA_KRSNA_001_SVF_003",
+      "node_ref": "source_record.authority",
+      "issue": "Input authority_profile declared can_define_siddhanta=true / siddhanta_weight=primary_doctrinal for this letter. Overridden to can_define_siddhanta=false / primary_personal_contextual per the non-negotiable Letters P0D discipline (a letter may support but never define siddhanta).",
+      "risk_level": "medium",
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "prior_correspondence",
+      "layer_or_field": "is_reply_to_previous_correspondence",
+      "description": "Letter acknowledges Tamala Krsna's letter dated 20 April 1972 and references Prabhupada's own earlier letters to Tamala Krsna and Acyutananda about Jessore; those letters are not supplied and were not reconstructed.",
+      "impact": "low",
+      "action_required": "link_in_later_cross_letter_pass"
+    },
+    {
+      "gap_type": "recipient_role",
+      "layer_or_field": "recipient_role_as_stated_in_letter",
+      "description": "Input metadata gives recipient role as 'gbc'; the letter body itself does not state the role. Role taken from input metadata ('gbc') and recorded as gbc_member; location in input metadata was None/null.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (comparison across domains) appears in this letter; empty by correct fidelity.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "The letter quotes or references no scripture or acarya work; empty by correct fidelity.",
+      "impact": "none",
+      "action_required": "none"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input authority_profile set can_define_siddhanta=true and siddhanta_weight=primary_doctrinal for a letter. This conflicts with the mandatory Letters P0D discipline; the extraction overrides to can_define_siddhanta=false and siddhanta_weight=primary_personal_contextual on all emitted objects while preserving authority_code P0D verbatim. Senior review flagged.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "RECIPIENT_METADATA_MISSING",
+      "detail": "recipient_location was null/None in input metadata and was not inferred; recipient_address left null.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "PERSONAL_INSTRUCTION_SCOPE",
+      "detail": "All instructions (INS_001–INS_007) are scoped to Tamala Krsna / his party and the Jessore-Bangladesh situation; none is a general injunction. Managerial, financial, and preaching-strategy content typed as instructions, not siddhanta claims.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Interfaith/preaching generalizations (CL_003, CL_004) and the implicit refuted view (RV_001) touch sensitive sociological/comparative-philosophy ground; senior review advised before doctrinal or public use.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies and scriptural_source_nodes are empty because the letter contains no analogy and quotes no scripture. question_nodes/answer_nodes/synonym_words empty by letter-type rule (not a gap).",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "REL_003 (INS_001 APPLIES_TO Acyutananda) is inferred from the mention of prior joint correspondence; the present travel directive is explicitly addressed to Tamala Krsna only.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": [
+      "Input authority downgraded to letter P0D discipline (see validation_warnings OTHER)."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains`_missing": false
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_letter_link_candidates": [
+    {
+      "link_id": "LTR_19720425_TAMALA_KRSNA_001_CLL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LTR_19720425_TAMALA_KRSNA_001_LETTER",
+      "to_letter_id": null,
+      "to_reference_hint": "Letter from Tamala Krsna to Prabhupada dated 20th April 1972 (the letter being acknowledged)",
+      "evidence_span_or_pointer": "I beg to acknowledge receipt of your letter dated 20th April, 1972",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit acknowledgment of a dated incoming letter; is_reply_to is a boolean so no target id is fabricated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LTR_19720425_TAMALA_KRSNA_001_CLL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LTR_19720425_TAMALA_KRSNA_001_ST_001",
+      "to_letter_id": null,
+      "to_reference_hint": "Prabhupada's earlier letter(s) to Tamala Krsna and Acyutananda about the godbrother in Jessore being anxious for them to come",
+      "evidence_span_or_pointer": "I was also writing to you and Acyutananda that my godbrother in Jessore district was very much anxious for us to come there",
+      "confidence_score_percent": 78,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "References prior outgoing correspondence; target letter id unknown and not fabricated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable emerged: the letter's managerial/preaching content, interfaith preaching argument, and logistics all map onto existing instruction/claim/story/process-chain types and registered domains (Preaching, Sociology, Economics, Leadership).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LTR_19720425_TAMALA_KRSNA_001",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept/person/place IDs use canonical registry-style IDs (Concept_*, Person_*, Place_*) per the global concept registry; all source-specific object IDs (IC/CL/REL/EV/INS/ST/PC/RV/CLL/SVF/SKT) are prefixed with the letter_id."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LTR_19720425_TAMALA_KRSNA_001_REL_003 (inferred co-application to Acyutananda)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Prabhupada's contextual instruction / sociological statement treated as universal doctrine (CL_003: 'with it, society is perfect')",
+      "Interfaith participation generalization (CL_004) presented as settled doctrine"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present CL_003/CL_004 as Prabhupada's situational statement to a GBC member for preaching purposes, pending P0A/P0B corroboration, rather than as established siddhanta.",
+    "notes": "Letter P0D discipline enforced: can_define_siddhanta=false throughout; input authority override logged."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: question_nodes taken from continuation; answer_nodes taken from continuation; cross_letter_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-12-02T13:47:46"
+    },
+    {
+      "repair_type": "AUTHORITY_RESTORED_FROM_MANIFEST",
+      "detail": "163 authority field(s) on LTR_19720425_TAMALA_KRSNA_001 were replaced with the manifest's authority_profile (P0D). Observed values: {\"semantic_chunks.siddhanta_weight\": [\"primary_personal_contextual\"], \"semantic_chunks.can_define_siddhanta\": [\"False\"], \"claim_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"claim_nodes.can_define_siddhanta\": [\"False\"], \"concept_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"concept_nodes.can_define_siddhanta\": [\"False\"], \"relationship_records.siddhanta_weight\": [\"primary_personal_contextual\"], \"relationship_records.can_define_siddhanta\": [\"False\"], \"stories_or_events.siddhanta_weight\": [\"contextual_only\"], \"stories_or_events.can_define_siddhanta\": [\"False\"], \"instructions.siddhanta_weight\": [\"primary_personal_contextual\"], \"process_chains.siddhanta_weight\": [\"primary_personal_contextual\"]}",
+      "repaired_by": "extract_prose_letters_session.enforce_authority",
+      "repaired_at": "2026-12-02T13:47:46"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human senior review of CL_003/CL_004 and RV_001 before any doctrinal or public use.",
+      "Resolve cross-letter links to the 20 April 1972 incoming letter and the prior Jessore correspondence in a later linking pass."
+    ],
+    "minor_improvements": [
+      "Confirm identification of 'godbrother in Jessore district' with Sri Bhakti Turyasrami.",
+      "Populate input_file_trace offsets when the source file is available."
+    ],
+    "chunking_quality": "excellent",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "excellent",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

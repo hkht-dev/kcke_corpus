@@ -1,0 +1,2763 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LTR_19720204_SRI_GALIM_001",
+    "source_type": "letter",
+    "source_type_confidence_score_percent": 100,
+    "extraction_version": "KCKE_Letters_Complete_Prompt_v1_0",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "whole_letter_is_the_unit": true,
+      "target_letter_id": "LTR_19720204_SRI_GALIM_001",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "whole_letter_is_the_unit_no_external_context_used"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD",
+    "extraction_corpus": "letters",
+    "source_manifest": "letter_extraction_ready_manifest",
+    "unit_id": "LTR_19720204_SRI_GALIM_001",
+    "extracted_at": "2026-11-30T22:16:58"
+  },
+  "source_record": {
+    "source_id": "LTR_19720204_SRI_GALIM_001",
+    "letter_id": "LTR_19720204_SRI_GALIM_001",
+    "title": "Letter to Sri Galim, 4 February 1972",
+    "extraction_unit_type": "letter",
+    "recipient_name": "Sri Galim",
+    "recipient_role_as_stated_in_letter": "disciple",
+    "recipient_address": null,
+    "date_written": "1972-02-04",
+    "place_written": "Bombay",
+    "salutation": "My Dear Sri Galim,",
+    "closing_signature": "Your ever well-wisher, A.C. Bhaktivedanta Swami",
+    "has_postscript": false,
+    "is_reply_to_previous_correspondence": true,
+    "letter_purpose_type": "mixed",
+    "letter_purpose_confidence_score_percent": 90,
+    "topics_addressed": [
+      "encouragement in preaching despite difficulties",
+      "hardships as Krishna's favor",
+      "book distribution and university teaching as the most important program",
+      "instruction not to close the Austin center",
+      "expansion policy (not to decrease, only increase)",
+      "acceptance for second (Gayatri/brahminical) initiation",
+      "arrangements for fire yajna and Gayatri mantra via Satsvarupa",
+      "instruction on hearing the Gayatri tape through the right ear"
+    ],
+    "sequence_in_source_file": null,
+    "multiple_letters_in_input_detected": false,
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "section_type": "letter_body",
+    "language": "en",
+    "edition_or_collection": null,
+    "source_path_or_reference": "LTR_19720204_SRI_GALIM_001",
+    "canonical_source_reference": "Letter to Sri Galim, 4 February 1972, Bombay",
+    "raw_text_ref": "LTR_19720204_SRI_GALIM_001_body",
+    "verification_status": "needs_review",
+    "authority_code": "P0D",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_personal_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "requires_source_backing": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "letter",
+    "letter_id": "LTR_19720204_SRI_GALIM_001",
+    "recipient_name": "Sri Galim",
+    "date_iso": "1972-02-04",
+    "place_written": "Bombay",
+    "author_attribution": "A.C. Bhaktivedanta Swami Prabhupada",
+    "sequence_index": null,
+    "boundary_type": "whole_letter",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "letter_text": null,
+    "verse_refs": [],
+    "letter_discussed_refs": [],
+    "letter_basis_type": "general_teaching",
+    "letter_occasion_role": "none",
+    "letter_basis_refs": [],
+    "basis_ref_confidence_score_percent": 0,
+    "speaker_turns": [],
+    "letter_text_ref": "LTR_19720204_SRI_GALIM_001_body",
+    "paragraphs": [
+      {
+        "paragraph_id": "LTR_19720204_SRI_GALIM_001_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Main body (single paragraph from salutation blessings through the Gayatri-tape instruction).",
+        "source_text_reference": "Please accept my blessings. I beg to acknowledge receipt of your letter of January 17, 1972",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LTR_19720204_SRI_GALIM_001_LETTER",
+      "node_type": "Other",
+      "label": "Letter to Sri Galim, 4 February 1972",
+      "work_id": "PRABHUPADA_LETTERS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "My Dear Sri Galim, Please accept my blessings.",
+      "canonical_source_reference": "Letter to Sri Galim, 4 February 1972, Bombay",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 100,
+      "confidence_band": "high",
+      "confidence_reason": "Letter identity directly given in input metadata and salutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LTR_19720204_SRI_GALIM_001_IC_001",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Please accept my blessings. I beg to acknowledge receipt of your letter of January 17, 1972, and I am pleased that, despite some difficulties, you are progressing steadily in pushing this Krishna Consciousness Movement in the Austin city.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "parent_ref": "LTR_19720204_SRI_GALIM_001_P001",
+      "parent_paragraph_id": "LTR_19720204_SRI_GALIM_001_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Please accept my blessings. I beg to acknowledge receipt of your letter of January 17, 1972, and I am pleased that, despite some difficulties, you are progressing steadily in pushing this Krishna Consciousness Movement in the Austin city.",
+      "source_text_reference": "I am pleased that, despite some difficulties, you are progressing steadily in pushing this Krishna Consciousness Movement in the Austin city.",
+      "summary": "Opening blessings, acknowledgement of Galim's letter of 17 January 1972, and encouragement that he is progressing steadily in preaching in Austin despite difficulties.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated opening of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720204_SRI_GALIM_001_IC_002",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Actually, all such hardships should be understood as Krishna's favoring us, so that by enduring them we shall enhance our spiritual progress.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "parent_ref": "LTR_19720204_SRI_GALIM_001_P001",
+      "parent_paragraph_id": "LTR_19720204_SRI_GALIM_001_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Actually, all such hardships should be understood as Krishna's favoring us, so that by enduring them we shall enhance our spiritual progress.",
+      "source_text_reference": "all such hardships should be understood as Krishna's favoring us, so that by enduring them we shall enhance our spiritual progress.",
+      "summary": "Teaching that hardships in preaching should be understood as Krishna's favor, and that enduring them enhances spiritual progress.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_001"
+      ],
+      "relationship_ids": [
+        "LTR_19720204_SRI_GALIM_001_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated teaching principle; marked as requiring higher-authority backing before being treated as settled doctrine.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720204_SRI_GALIM_001_IC_003",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I am encouraged by the amount of books you are selling, that is very, very good sign, and also by our course you are teaching in the University. That is our most important program: to teach in the schools and colleges and distribute many books and literatures.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "parent_ref": "LTR_19720204_SRI_GALIM_001_P001",
+      "parent_paragraph_id": "LTR_19720204_SRI_GALIM_001_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "I am encouraged by the amount of books you are selling, that is very, very good sign, and also by our course you are teaching in the University. That is our most important program: to teach in the schools and colleges and distribute many books and literatures.",
+      "source_text_reference": "That is our most important program: to teach in the schools and colleges and distribute many books and literatures.",
+      "summary": "Encouragement about book selling and the university course, and a statement that teaching in schools/colleges and distributing books/literatures is the movement's most important program.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_002",
+        "LTR_19720204_SRI_GALIM_001_CL_005"
+      ],
+      "relationship_ids": [
+        "LTR_19720204_SRI_GALIM_001_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated preaching-strategy teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720204_SRI_GALIM_001_IC_004",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I have just heard from Sankarsana that you are planning to close down your center there... Our policy is not to decrease, only increase, therefore I do not think it is a good idea to leave Austin just because you have not got a temple house there. Better to stay there and work very hard, and then Krishna will provide a nice house where you may open your center very soon. There have been cases of closing down, but only where the field was absolutely hopeless and there was waste of time.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "parent_ref": "LTR_19720204_SRI_GALIM_001_P001",
+      "parent_paragraph_id": "LTR_19720204_SRI_GALIM_001_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "I have just heard from Sankarsana that you are planning to close down your center there. I cannot understand why this should be done if there is such good field for preaching and if you are having a university course. Our policy is not to decrease, only increase, therefore I do not think it is a good idea to leave Austin just because you have not got a temple house there. Better to stay there and work very hard, and then Krishna will provide a nice house where you may open your center very soon. There have been cases of closing down, but only where the field was absolutely hopeless and there was waste of time.",
+      "source_text_reference": "Our policy is not to decrease, only increase, therefore I do not think it is a good idea to leave Austin just because you have not got a temple house there. Better to stay there and work very hard, and then Krishna will provide a nice house where you may open your center very soon.",
+      "summary": "Responding to Sankarsana's report that Galim plans to close the Austin center, Prabhupada states the movement's policy is to increase not decrease, instructs Galim not to leave Austin merely for lack of a temple house, and to stay and work hard with the assurance that Krishna will provide a house; closing is justified only where the field is hopeless.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_003",
+        "LTR_19720204_SRI_GALIM_001_CL_004"
+      ],
+      "relationship_ids": [
+        "LTR_19720204_SRI_GALIM_001_REL_001",
+        "LTR_19720204_SRI_GALIM_001_REL_002",
+        "LTR_19720204_SRI_GALIM_001_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_001",
+        "LTR_19720204_SRI_GALIM_001_INS_003"
+      ],
+      "story_or_event_ids": [
+        "LTR_19720204_SRI_GALIM_001_ST_001"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated managerial instruction with explicit conditionality.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720204_SRI_GALIM_001_IC_005",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But Sankarsana does not think you should close down, and he has offered to stay as President, and from your report it appears there is good prospect, so I think you should remain there and preach with increased determination.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "parent_ref": "LTR_19720204_SRI_GALIM_001_P001",
+      "parent_paragraph_id": "LTR_19720204_SRI_GALIM_001_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "But Sankarsana does not think you should close down, and he has offered to stay as President, and from your report it appears there is good prospect, so I think you should remain there and preach with increased determination.",
+      "source_text_reference": "I think you should remain there and preach with increased determination.",
+      "summary": "Noting that Sankarsana opposes closing and has offered to stay as President, and that Galim's own report shows good prospect, Prabhupada concludes Galim should remain in Austin and preach with increased determination.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19720204_SRI_GALIM_001_REL_003",
+        "LTR_19720204_SRI_GALIM_001_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_001"
+      ],
+      "story_or_event_ids": [
+        "LTR_19720204_SRI_GALIM_001_ST_001"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated managerial conclusion scoped to this situation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720204_SRI_GALIM_001_IC_006",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Upon the recommendation of Visnujana, I am gladly accepting you for 2nd initiation. One sacred thread duly chanted by me, and one copy of Gayatri mantra, are included in a letter to Satsvarupa, and he may come there, since Dallas is not far from Austin, and hold a fire yajna and give you Gayatri mantra. I think he has got a tape of me reciting gayatri mantra.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "parent_ref": "LTR_19720204_SRI_GALIM_001_P001",
+      "parent_paragraph_id": "LTR_19720204_SRI_GALIM_001_P001",
+      "chunk_sequence_number": 6,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Upon the recommendation of Visnujana, I am gladly accepting you for 2nd initiation. One sacred thread duly chanted by me, and one copy of Gayatri mantra, are included in a letter to Satsvarupa, and he may come there, since Dallas is not far from Austin, and hold a fire yajna and give you Gayatri mantra. I think he has got a tape of me reciting gayatri mantra.",
+      "source_text_reference": "Upon the recommendation of Visnujana, I am gladly accepting you for 2nd initiation.",
+      "summary": "On Visnujana's recommendation Prabhupada accepts Galim for second initiation; a sacred thread chanted by Prabhupada and a copy of the Gayatri mantra are enclosed in a letter to Satsvarupa, who may travel from Dallas to Austin to hold a fire yajna and give the Gayatri mantra, Satsvarupa also having a tape of Prabhupada reciting it.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19720204_SRI_GALIM_001_REL_004",
+        "LTR_19720204_SRI_GALIM_001_REL_005",
+        "LTR_19720204_SRI_GALIM_001_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_004"
+      ],
+      "story_or_event_ids": [
+        "LTR_19720204_SRI_GALIM_001_ST_002"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated initiation arrangement; sensitive guru/initiation topic flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LTR_19720204_SRI_GALIM_001_IC_007",
+      "chunk_scope": "source_unit",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "One thing, the tape must be heard through earphones into the right ear.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "parent_ref": "LTR_19720204_SRI_GALIM_001_P001",
+      "parent_paragraph_id": "LTR_19720204_SRI_GALIM_001_P001",
+      "chunk_sequence_number": 7,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "One thing, the tape must be heard through earphones into the right ear.",
+      "source_text_reference": "the tape must be heard through earphones into the right ear.",
+      "summary": "Practical instruction that the Gayatri-mantra tape must be heard through earphones into the right ear.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LTR_19720204_SRI_GALIM_001_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_005"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated procedural instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LTR_19720204_SRI_GALIM_001_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gāyatrī",
+      "legacy_transliteration": "Gayatri",
+      "base_form": "gāyatrī",
+      "english_gloss": null,
+      "grammar_note": "Referred to as the Gayatri mantra given at second (brahminical) initiation; the letter does not define it.",
+      "source_text_reference": "one copy of Gayatri mantra",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_GayatriMantra",
+        "Concept_SecondInitiation"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term appears verbatim; no gloss supplied in letter so definition left null.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "term_id": "LTR_19720204_SRI_GALIM_001_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "scope": "source_unit",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yajña",
+      "legacy_transliteration": "yajna",
+      "base_form": "yajña",
+      "english_gloss": "sacrifice (here, the fire sacrifice performed at initiation)",
+      "grammar_note": "Appears as 'fire yajna', the sacrificial fire ceremony held at initiation.",
+      "source_text_reference": "hold a fire yajna and give you Gayatri mantra",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_FireYajna",
+        "Concept_SecondInitiation"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term appears verbatim in context of the initiation ceremony.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Krishna Consciousness Movement",
+      "type": "domain_concept",
+      "aliases": [
+        "KC Movement",
+        "the movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The preaching movement Prabhupada directs, being pushed in Austin by the recipient.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement",
+        "Concept_ISKCON",
+        "Concept_Preaching"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly; likely an existing canonical concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HardshipAsKrishnasFavor",
+      "label": "Hardship understood as Krishna's favor",
+      "type": "domain_concept",
+      "aliases": [
+        "difficulties as Krishna's mercy",
+        "tolerating hardship for spiritual progress"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that hardships encountered in devotional service / preaching are Krishna's favor, and enduring them enhances spiritual progress.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_002"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Tolerance",
+        "Concept_DivineMercy",
+        "Concept_Titiksa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated principle; doctrinal content needs higher-authority corroboration.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualProgress",
+      "label": "Spiritual progress",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Advancement in spiritual life, said to be enhanced by enduring hardships.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualProgress",
+        "Concept_SpiritualAdvancement"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named directly as the outcome of enduring hardship.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BookDistribution",
+      "label": "Book distribution",
+      "type": "practice",
+      "aliases": [
+        "selling books",
+        "distributing books and literatures"
+      ],
+      "sanskrit_labels": [],
+      "description": "Selling and distributing books and literatures, praised as a very good sign and part of the most important program.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BookDistribution",
+        "Concept_Sankirtana"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_UniversityAndCollegePreaching",
+      "label": "Teaching in schools and colleges",
+      "type": "practice",
+      "aliases": [
+        "university course",
+        "college preaching"
+      ],
+      "sanskrit_labels": [],
+      "description": "Teaching Krishna consciousness courses in schools, colleges and universities, described as part of the most important program.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_003"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CollegePreaching",
+        "Concept_UniversityPreaching"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly as the most important program.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ExpansionPolicyIncreaseNotDecrease",
+      "label": "Policy: not to decrease, only increase",
+      "type": "domain_concept",
+      "aliases": [
+        "expansion policy",
+        "increase not decrease"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement's organizational policy of expanding rather than contracting its preaching presence.",
+      "canonical_definition": "Our policy is not to decrease, only increase.",
+      "definition_source_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_004"
+      ],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ExpansionPolicy",
+        "Concept_PreachingStrategy"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Stated verbatim as a policy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TempleCenter",
+      "label": "Temple / preaching center",
+      "type": "place",
+      "aliases": [
+        "center",
+        "temple house"
+      ],
+      "sanskrit_labels": [],
+      "description": "A local preaching center / temple house; the Austin center under discussion.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Temple",
+        "Concept_PreachingCenter"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced directly as the center/temple house in Austin.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SecondInitiation",
+      "label": "Second (brahminical/Gayatri) initiation",
+      "type": "practice",
+      "aliases": [
+        "2nd initiation",
+        "brahminical initiation"
+      ],
+      "sanskrit_labels": [],
+      "description": "The second initiation at which the sacred thread and Gayatri mantra are given.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19720204_SRI_GALIM_001_SKT_001",
+        "LTR_19720204_SRI_GALIM_001_SKT_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SecondInitiation",
+        "Concept_BrahminicalInitiation",
+        "Concept_Diksa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly; guru/initiation topic flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GayatriMantra",
+      "label": "Gayatri mantra",
+      "type": "sanskrit_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "gāyatrī"
+      ],
+      "description": "The Gayatri mantra given at second initiation; chanted by Prabhupada and conveyed via sacred thread, copy, and a recorded tape.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_006",
+        "LTR_19720204_SRI_GALIM_001_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19720204_SRI_GALIM_001_SKT_001"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_004",
+        "LTR_19720204_SRI_GALIM_001_INS_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GayatriMantra"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly; mantra/initiation topic flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SacredThread",
+      "label": "Sacred thread",
+      "type": "domain_concept",
+      "aliases": [
+        "brahmin thread"
+      ],
+      "sanskrit_labels": [],
+      "description": "The sacred thread given at second initiation, here duly chanted by Prabhupada and enclosed for Galim.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SacredThread",
+        "Concept_BrahminThread"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in the initiation arrangement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FireYajna",
+      "label": "Fire yajna (initiation sacrifice)",
+      "type": "practice",
+      "aliases": [
+        "fire sacrifice",
+        "yajna"
+      ],
+      "sanskrit_labels": [
+        "yajña"
+      ],
+      "description": "The fire sacrifice held at initiation, to be conducted by Satsvarupa when giving Galim the Gayatri mantra.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "LTR_19720204_SRI_GALIM_001_SKT_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FireYajna",
+        "Concept_FireSacrifice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly in the initiation arrangement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_SriGalim",
+      "label": "Sri Galim",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The recipient disciple preaching in Austin, being accepted for second initiation.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_001",
+        "LTR_19720204_SRI_GALIM_001_INS_004",
+        "LTR_19720204_SRI_GALIM_001_INS_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_SriGalim"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Recipient named directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_Sankarsana",
+      "label": "Sankarsana",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Devotee who reported Galim's plan to close the center, opposed closing, and offered to stay as President.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_004",
+        "LTR_19720204_SRI_GALIM_001_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Sankarsana"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_Visnujana",
+      "label": "Visnujana",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Devotee on whose recommendation Prabhupada accepts Galim for second initiation.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Visnujana"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_Satsvarupa",
+      "label": "Satsvarupa",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Devotee in Dallas who is to receive the enclosed thread and mantra, travel to Austin, hold the fire yajna, and give Galim the Gayatri mantra.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Satsvarupa"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_Krishna",
+      "label": "Krishna",
+      "type": "theological_entity",
+      "aliases": [],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, said to favor the devotee through hardships and to provide a house if one works hard.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_002",
+        "LTR_19720204_SRI_GALIM_001_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly; Krishna-tattva flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Place_Austin",
+      "label": "Austin",
+      "type": "place",
+      "aliases": [
+        "Austin city"
+      ],
+      "sanskrit_labels": [],
+      "description": "City in Texas where Galim is preaching; the center Prabhupada instructs him not to close.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_001",
+        "LTR_19720204_SRI_GALIM_001_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Place_Austin"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Place_Dallas",
+      "label": "Dallas",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "City in Texas, near Austin, where Satsvarupa is located.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LTR_19720204_SRI_GALIM_001_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Place_Dallas"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LTR_19720204_SRI_GALIM_001_CL_001",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "all such hardships should be understood as Krishna's favoring us, so that by enduring them we shall enhance our spiritual progress.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "claim_text": "Hardships (in preaching) should be understood as Krishna's favor, and by enduring them one's spiritual progress is enhanced.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "all such hardships should be understood as Krishna's favoring us, so that by enduring them we shall enhance our spiritual progress.",
+      "basis_chunk_ids": [
+        "LTR_19720204_SRI_GALIM_001_IC_002"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; doctrinal in content so requires P0A/P0B corroboration before being treated as settled siddhanta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720204_SRI_GALIM_001_CL_002",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is our most important program: to teach in the schools and colleges and distribute many books and literatures.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "claim_text": "Teaching in schools and colleges and distributing books and literatures is the movement's most important program.",
+      "claim_type": "practical",
+      "source_text_reference": "That is our most important program: to teach in the schools and colleges and distribute many books and literatures.",
+      "basis_chunk_ids": [
+        "LTR_19720204_SRI_GALIM_001_IC_003"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated preaching-strategy statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720204_SRI_GALIM_001_CL_003",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Our policy is not to decrease, only increase",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "claim_text": "The movement's policy is not to decrease (its preaching presence) but only to increase.",
+      "claim_type": "practical",
+      "source_text_reference": "Our policy is not to decrease, only increase",
+      "basis_chunk_ids": [
+        "LTR_19720204_SRI_GALIM_001_IC_004"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Stated verbatim as organizational policy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720204_SRI_GALIM_001_CL_004",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There have been cases of closing down, but only where the field was absolutely hopeless and there was waste of time.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "claim_text": "A preaching center should be closed down only where the field is absolutely hopeless and staying would be a waste of time.",
+      "claim_type": "practical",
+      "source_text_reference": "There have been cases of closing down, but only where the field was absolutely hopeless and there was waste of time.",
+      "basis_chunk_ids": [
+        "LTR_19720204_SRI_GALIM_001_IC_004"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated managerial criterion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LTR_19720204_SRI_GALIM_001_CL_005",
+      "claim_scope": "source_unit",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the amount of books you are selling, that is very, very good sign",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "claim_text": "The amount of books being sold is a very good sign (of spiritual progress / successful preaching).",
+      "claim_type": "practical",
+      "source_text_reference": "I am encouraged by the amount of books you are selling, that is very, very good sign",
+      "basis_chunk_ids": [
+        "LTR_19720204_SRI_GALIM_001_IC_003"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated, scoped to Galim's situation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "LTR_19720204_SRI_GALIM_001_INS_001",
+      "source_node_type": "instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Concept_Person_SriGalim",
+      "target_node_type": "concept_node",
+      "source_text_reference": "I do not think it is a good idea to leave Austin just because you have not got a temple house there.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction is explicitly addressed to the recipient about his center.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Defining letter edge: instruction scoped to recipient.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "LTR_19720204_SRI_GALIM_001_INS_001",
+      "source_node_type": "instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Concept_Place_Austin",
+      "target_node_type": "concept_node",
+      "source_text_reference": "I think you should remain there and preach with increased determination.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction concerns remaining in Austin specifically.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "LTR_19720204_SRI_GALIM_001_INS_001",
+      "source_node_type": "instruction",
+      "relationship_type": "CONDITIONAL_ON",
+      "target_node_id": "LTR_19720204_SRI_GALIM_001_ST_001",
+      "target_node_type": "stories_or_events",
+      "source_text_reference": "from your report it appears there is good prospect, so I think you should remain there",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The instruction to remain is conditioned on the good-prospect report and Sankarsana's willingness to stay as President.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Conditionality preserved.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "Concept_Person_Visnujana",
+      "source_node_type": "concept_node",
+      "relationship_type": "RECOMMENDED_FOR_INITIATION",
+      "target_node_id": "Concept_Person_SriGalim",
+      "target_node_type": "concept_node",
+      "source_text_reference": "Upon the recommendation of Visnujana, I am gladly accepting you for 2nd initiation.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated recommendation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; see validation warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "Concept_Person_Satsvarupa",
+      "source_node_type": "concept_node",
+      "relationship_type": "CONDUCTS_INITIATION_FOR",
+      "target_node_id": "Concept_Person_SriGalim",
+      "target_node_type": "concept_node",
+      "source_text_reference": "he may come there, since Dallas is not far from Austin, and hold a fire yajna and give you Gayatri mantra.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_005"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated arrangement (conditional 'may come').",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; see validation warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "LTR_19720204_SRI_GALIM_001_IC_002",
+      "source_node_type": "semantic_chunk",
+      "relationship_type": "ASSERTS",
+      "target_node_id": "LTR_19720204_SRI_GALIM_001_CL_001",
+      "target_node_type": "claim_node",
+      "source_text_reference": "all such hardships should be understood as Krishna's favoring us, so that by enduring them we shall enhance our spiritual progress.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Chunk directly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "LTR_19720204_SRI_GALIM_001_CL_002",
+      "source_node_type": "claim_node",
+      "relationship_type": "PRIORITIZES",
+      "target_node_id": "Concept_UniversityAndCollegePreaching",
+      "target_node_type": "concept_node",
+      "source_text_reference": "That is our most important program: to teach in the schools and colleges and distribute many books and literatures.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim identifies college teaching and book distribution as the most important program.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; see validation warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "LTR_19720204_SRI_GALIM_001_CL_003",
+      "source_node_type": "claim_node",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LTR_19720204_SRI_GALIM_001_INS_001",
+      "target_node_type": "instruction",
+      "source_text_reference": "Our policy is not to decrease, only increase, therefore I do not think it is a good idea to leave Austin",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The expansion policy is explicitly given ('therefore') as the basis for the instruction to stay.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "Concept_Person_Sankarsana",
+      "source_node_type": "concept_node",
+      "relationship_type": "OFFERS_TO_SERVE_AS",
+      "target_node_id": "Concept_TempleCenter",
+      "target_node_type": "concept_node",
+      "source_text_reference": "he has offered to stay as President",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupada reports Sankarsana's offer to stay as President of the Austin center.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; see validation warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "LTR_19720204_SRI_GALIM_001_INS_004",
+      "source_node_type": "instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Concept_SecondInitiation",
+      "target_node_type": "concept_node",
+      "source_text_reference": "I am gladly accepting you for 2nd initiation. One sacred thread duly chanted by me, and one copy of Gayatri mantra, are included in a letter to Satsvarupa",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Initiation instruction concerns the second-initiation arrangement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LTR_19720204_SRI_GALIM_001_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "source_node_id": "LTR_19720204_SRI_GALIM_001_INS_005",
+      "source_node_type": "instruction",
+      "relationship_type": "APPLIES_TO",
+      "target_node_id": "Concept_GayatriMantra",
+      "target_node_type": "concept_node",
+      "source_text_reference": "the tape must be heard through earphones into the right ear.",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "evidence_ids": [
+        "LTR_19720204_SRI_GALIM_001_EV_006"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Procedural instruction concerns hearing the Gayatri-mantra tape.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LTR_19720204_SRI_GALIM_001_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "all such hardships should be understood as Krishna's favoring us, so that by enduring them we shall enhance our spiritual progress.",
+      "canonical_source_reference": "Letter to Sri Galim, 4 February 1972, Bombay",
+      "raw_text_pointer": "LTR_19720204_SRI_GALIM_001_P001",
+      "short_evidence_phrase": "hardships are Krishna's favoring us",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720204_SRI_GALIM_001_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "That is our most important program: to teach in the schools and colleges and distribute many books and literatures.",
+      "canonical_source_reference": "Letter to Sri Galim, 4 February 1972, Bombay",
+      "raw_text_pointer": "LTR_19720204_SRI_GALIM_001_P001",
+      "short_evidence_phrase": "most important program: schools, colleges, books",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720204_SRI_GALIM_001_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Our policy is not to decrease, only increase, therefore I do not think it is a good idea to leave Austin just because you have not got a temple house there. Better to stay there and work very hard, and then Krishna will provide a nice house where you may open your center very soon.",
+      "canonical_source_reference": "Letter to Sri Galim, 4 February 1972, Bombay",
+      "raw_text_pointer": "LTR_19720204_SRI_GALIM_001_P001",
+      "short_evidence_phrase": "policy to increase; stay and work hard",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720204_SRI_GALIM_001_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "Upon the recommendation of Visnujana, I am gladly accepting you for 2nd initiation. One sacred thread duly chanted by me, and one copy of Gayatri mantra, are included in a letter to Satsvarupa",
+      "canonical_source_reference": "Letter to Sri Galim, 4 February 1972, Bombay",
+      "raw_text_pointer": "LTR_19720204_SRI_GALIM_001_P001",
+      "short_evidence_phrase": "accepting for 2nd initiation; thread and Gayatri enclosed",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720204_SRI_GALIM_001_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "he may come there, since Dallas is not far from Austin, and hold a fire yajna and give you Gayatri mantra.",
+      "canonical_source_reference": "Letter to Sri Galim, 4 February 1972, Bombay",
+      "raw_text_pointer": "LTR_19720204_SRI_GALIM_001_P001",
+      "short_evidence_phrase": "Satsvarupa to hold fire yajna and give Gayatri",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "evidence_id": "LTR_19720204_SRI_GALIM_001_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "scope": "source_unit",
+      "source_text_reference": "the tape must be heard through earphones into the right ear.",
+      "canonical_source_reference": "Letter to Sri Galim, 4 February 1972, Bombay",
+      "raw_text_pointer": "LTR_19720204_SRI_GALIM_001_P001",
+      "short_evidence_phrase": "hear the tape into the right ear",
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Exact substring of the letter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "siddhanta_weight": "primary_doctrinal",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LTR_19720204_SRI_GALIM_001_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "other",
+      "instruction": "Do not close the Austin center or leave merely for lack of a temple house; remain there and preach with increased determination.",
+      "basis_claim_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_003",
+        "LTR_19720204_SRI_GALIM_001_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Place_Austin",
+        "Concept_TempleCenter",
+        "Concept_Person_SriGalim",
+        "Concept_ExpansionPolicyIncreaseNotDecrease"
+      ],
+      "source_text_reference": "I do not think it is a good idea to leave Austin just because you have not got a temple house there. Better to stay there and work very hard... I think you should remain there and preach with increased determination.",
+      "application_domains": [
+        "organisational",
+        "preaching_strategy"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated, scoped to the recipient and the Austin situation; conditional on good prospect.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19720204_SRI_GALIM_001_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand the difficulties you face as Krishna's favor, enduring which will enhance your spiritual progress.",
+      "basis_claim_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_HardshipAsKrishnasFavor",
+        "Concept_SpiritualProgress",
+        "Concept_Person_Krishna"
+      ],
+      "source_text_reference": "all such hardships should be understood as Krishna's favoring us, so that by enduring them we shall enhance our spiritual progress.",
+      "application_domains": [
+        "personal_guidance"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated understanding-instruction addressed to the recipient's situation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19720204_SRI_GALIM_001_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Stay in Austin and work very hard, trusting that then Krishna will provide a nice house where you may soon open your center.",
+      "basis_claim_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Place_Austin",
+        "Concept_Person_Krishna",
+        "Concept_TempleCenter"
+      ],
+      "source_text_reference": "Better to stay there and work very hard, and then Krishna will provide a nice house where you may open your center very soon.",
+      "application_domains": [
+        "personal_guidance",
+        "preaching_strategy"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction with its stated condition ('work very hard, and then Krishna will provide').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19720204_SRI_GALIM_001_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "other",
+      "instruction": "Receive second initiation via Satsvarupa, who (coming from nearby Dallas) will hold a fire yajna and give the enclosed sacred thread and Gayatri mantra.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_SecondInitiation",
+        "Concept_Person_Satsvarupa",
+        "Concept_Person_Visnujana",
+        "Concept_FireYajna",
+        "Concept_GayatriMantra",
+        "Concept_SacredThread",
+        "Concept_Person_SriGalim"
+      ],
+      "source_text_reference": "I am gladly accepting you for 2nd initiation. One sacred thread duly chanted by me, and one copy of Gayatri mantra, are included in a letter to Satsvarupa, and he may come there, since Dallas is not far from Austin, and hold a fire yajna and give you Gayatri mantra.",
+      "application_domains": [
+        "organisational",
+        "initiation_or_sannyasa"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated initiation arrangement; sensitive guru/initiation topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    },
+    {
+      "instruction_id": "LTR_19720204_SRI_GALIM_001_INS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "instruction_scope": "personal",
+      "instruction_type": "practice_instruction",
+      "instruction": "The Gayatri-mantra tape must be heard through earphones into the right ear.",
+      "basis_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_GayatriMantra"
+      ],
+      "source_text_reference": "One thing, the tape must be heard through earphones into the right ear.",
+      "application_domains": [
+        "personal_guidance",
+        "initiation_or_sannyasa"
+      ],
+      "evidence_type": "LETTER_INSTRUCTION",
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_doctrinal",
+      "confidence_score_percent": 93,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated procedural instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {},
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LTR_19720204_SRI_GALIM_001_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "Proposed closing of the Austin center",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupada reports hearing from Sankarsana that Galim plans to close the Austin center; Sankarsana opposes this and has offered to stay as President, and Galim's own report shows good prospect. On this basis Prabhupada directs Galim to remain and preach rather than close.",
+      "characters_or_persons": [
+        "Sri Galim",
+        "Sankarsana"
+      ],
+      "places": [
+        "Austin"
+      ],
+      "time_context": "1972-02-04",
+      "source_text_reference": "I have just heard from Sankarsana that you are planning to close down your center there... But Sankarsana does not think you should close down, and he has offered to stay as President, and from your report it appears there is good prospect",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_003",
+        "LTR_19720204_SRI_GALIM_001_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Place_Austin",
+        "Concept_TempleCenter",
+        "Concept_Person_Sankarsana",
+        "Concept_Person_SriGalim",
+        "Concept_ExpansionPolicyIncreaseNotDecrease"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LTR_19720204_SRI_GALIM_001_IC_004",
+        "LTR_19720204_SRI_GALIM_001_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Directly narrated management situation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "A specific management decision about one center; not a universal rule.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LTR_19720204_SRI_GALIM_001_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_letter_ids": [
+        "LTR_19720204_SRI_GALIM_001"
+      ],
+      "story_scope": "source_unit",
+      "story_or_event_type": "instructional_relationship",
+      "title_or_short_label": "Arrangement for Galim's second initiation",
+      "narrator_or_speaker": "A.C. Bhaktivedanta Swami Prabhupada",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "On Visnujana's recommendation Prabhupada accepts Galim for second initiation and arranges for Satsvarupa, coming from nearby Dallas, to hold a fire yajna and give the enclosed sacred thread and Gayatri mantra, with the Gayatri-reciting tape to be heard into the right ear.",
+      "characters_or_persons": [
+        "Sri Galim",
+        "Visnujana",
+        "Satsvarupa"
+      ],
+      "places": [
+        "Dallas",
+        "Austin"
+      ],
+      "time_context": "1972-02-04",
+      "source_text_reference": "Upon the recommendation of Visnujana, I am gladly accepting you for 2nd initiation... he may come there, since Dallas is not far from Austin, and hold a fire yajna and give you Gayatri mantra.",
+      "teaching_purpose": "establishes_instructional_relationship",
+      "related_claim_ids": [],
+      "related_concept_ids": [
+        "Concept_SecondInitiation",
+        "Concept_Person_Visnujana",
+        "Concept_Person_Satsvarupa",
+        "Concept_Person_SriGalim",
+        "Concept_FireYajna",
+        "Concept_GayatriMantra",
+        "Concept_SacredThread"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LTR_19720204_SRI_GALIM_001_IC_006",
+        "LTR_19720204_SRI_GALIM_001_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "authority_code": "P0D",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Directly narrated initiation arrangement; sensitive guru/initiation topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "primary_doctrinal",
+      "limitations": "A specific personal initiation arrangement; not a general procedure statement.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Preaching and Mission Layer",
+    "Sādhana and Practice",
+    "Bhakti Science",
+    "Ethics and Character",
+    "Leadership and Political Science",
+    "Education",
+    "Epistemology",
+    "Theology / Bhagavat-tattva"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LTR_19720204_SRI_GALIM_001_SF_001",
+      "flag_type": "personal_contextual_instruction",
+      "description": "All instructions are addressed to a single disciple about the Austin center and his second initiation; they must not be universalised.",
+      "related_node_ids": [
+        "LTR_19720204_SRI_GALIM_001_INS_001",
+        "LTR_19720204_SRI_GALIM_001_INS_004"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LTR_19720204_SRI_GALIM_001_SF_002",
+      "flag_type": "doctrinal_content_in_letter",
+      "description": "The teaching that hardships are Krishna's favor enhancing spiritual progress is doctrinal in content; as a letter it can support but not define siddhanta and needs P0A/P0B corroboration.",
+      "related_node_ids": [
+        "LTR_19720204_SRI_GALIM_001_CL_001"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LTR_19720204_SRI_GALIM_001_SF_003",
+      "flag_type": "guru_and_initiation_tattva",
+      "description": "Second-initiation, Gayatri mantra, sacred thread and fire yajna touch guru-tattva / initiation; senior review required.",
+      "related_node_ids": [
+        "Concept_SecondInitiation",
+        "Concept_GayatriMantra",
+        "LTR_19720204_SRI_GALIM_001_INS_004"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "recipient_metadata",
+      "layer_or_field": "recipient_role_and_location",
+      "description": "Input metadata gives recipient role and location as None; role inferred as 'disciple' from the letter text (accepted for 2nd initiation, teaching a university course). Location not stated in the letter and left null.",
+      "impact": "low",
+      "action_required": "verify_recipient_role_and_location"
+    },
+    {
+      "gap_type": "unresolved_reference",
+      "layer_or_field": "previous_correspondence",
+      "description": "The letter acknowledges Galim's letter of 17 January 1972 and references a separate letter to Satsvarupa enclosing the thread and Gayatri mantra. Neither is shown; not reconstructed.",
+      "impact": "low",
+      "action_required": "link_in_cross_letter_pass"
+    },
+    {
+      "gap_type": "authority_profile_conflict",
+      "layer_or_field": "authority_profile",
+      "description": "Input authority_profile states can_define_siddhanta true and siddhanta_weight 'primary_doctrinal'. The non-negotiable Letters P0D discipline and the source-type validation tests require can_define_siddhanta false and siddhanta_weight 'primary_personal_contextual'. The P0D discipline was applied; authority_code (P0D) and authority_family were copied verbatim.",
+      "impact": "medium",
+      "action_required": "senior_review_of_authority_profile_for_letters"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input authority_profile set can_define_siddhanta=true / siddhanta_weight=primary_doctrinal, which conflicts with the Letters P0D discipline and validation tests. Overrode to can_define_siddhanta=false, siddhanta_weight=primary_personal_contextual per the non-negotiable letter rules; authority_code P0D and family copied verbatim.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "PERSONAL_INSTRUCTION_SCOPE",
+      "detail": "All instructions are scoped to Sri Galim and the Austin situation/second initiation, not phrased as general injunctions.",
+      "severity": "info",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs RECOMMENDED_FOR_INITIATION, CONDUCTS_INITIATION_FOR, OFFERS_TO_SERVE_AS and PRIORITIZES are outside the core registered vocabulary; proposed for the registry and flagged for direction/vocabulary review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Second initiation, Gayatri mantra, sacred thread and fire yajna (guru/initiation tattva) and Krishna-tattva appear; senior review advised.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes, analogies, refuted_views and process_chains are empty: the letter quotes no scripture, uses no analogy, corrects no stated misconception, and contains no ordered/causal sequence of steps.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 20,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 9,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "NOT_APPLICABLE",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "NOT_APPLICABLE",
+    "lecture_basis_detection_status": "NOT_APPLICABLE",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Input authority_profile conflicts with Letters P0D discipline; overridden to can_define_siddhanta=false.",
+      "Four non-standard relationship verbs proposed and flagged for vocabulary review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_letter_link_candidates": [
+    {
+      "link_id": "LTR_19720204_SRI_GALIM_001_XL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LTR_19720204_SRI_GALIM_001_LETTER",
+      "to_letter_id": "UNKNOWN_GALIM_LETTER_19720117",
+      "to_reference_hint": "Galim's letter of January 17, 1972 being acknowledged",
+      "evidence_span_or_pointer": "I beg to acknowledge receipt of your letter of January 17, 1972",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Letter explicitly acknowledges an earlier letter from Galim; target id unknown (is_reply_to boolean only).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LTR_19720204_SRI_GALIM_001_XL_002",
+      "link_type": "refers_forward_to",
+      "from_node_id": "LTR_19720204_SRI_GALIM_001_INS_004",
+      "to_letter_id": "UNKNOWN_SATSVARUPA_LETTER_19720204",
+      "to_reference_hint": "a letter to Satsvarupa enclosing the sacred thread and Gayatri mantra",
+      "evidence_span_or_pointer": "One sacred thread duly chanted by me, and one copy of Gayatri mantra, are included in a letter to Satsvarupa",
+      "confidence_score_percent": 75,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Letter references a concurrent enclosing letter to Satsvarupa; target id unknown.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; all content maps to existing instruction/claim/story/concept types. Four relationship verbs are proposed as registry additions.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "RECOMMENDED_FOR_INITIATION",
+        "description": "A devotee recommends another devotee to the guru for initiation.",
+        "direction_rule": "recommending_devotee -> candidate_devotee",
+        "closest_existing_relationship_type": "APPLIES_TO",
+        "reason_for_addition": "Existing verbs do not capture one devotee's recommendation of another for initiation, a recurring letter pattern.",
+        "example_edges_in_this_letter": [
+          "Concept_Person_Visnujana RECOMMENDED_FOR_INITIATION Concept_Person_SriGalim"
+        ],
+        "source_text_reference": "Upon the recommendation of Visnujana, I am gladly accepting you for 2nd initiation.",
+        "evidence_span_or_pointer": "Upon the recommendation of Visnujana",
+        "confidence_score_percent": 80,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      },
+      {
+        "proposed_relationship_type": "CONDUCTS_INITIATION_FOR",
+        "description": "A senior devotee conducts the initiation ceremony (fire yajna, giving mantra) on behalf of the guru for a candidate.",
+        "direction_rule": "officiating_devotee -> candidate_devotee",
+        "closest_existing_relationship_type": "APPLIES_TO",
+        "reason_for_addition": "Captures delegated performance of an initiation ceremony, common in letters where Prabhupada appoints a local devotee to officiate.",
+        "example_edges_in_this_letter": [
+          "Concept_Person_Satsvarupa CONDUCTS_INITIATION_FOR Concept_Person_SriGalim"
+        ],
+        "source_text_reference": "he may come there... and hold a fire yajna and give you Gayatri mantra.",
+        "evidence_span_or_pointer": "hold a fire yajna and give you Gayatri mantra",
+        "confidence_score_percent": 78,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LTR_19720204_SRI_GALIM_001",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use stable canonical/global-registry style IDs (Concept_*) per P0.5 rather than the letter prefix; all other node IDs are letter-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "LTR_19720204_SRI_GALIM_001_REL_004",
+      "LTR_19720204_SRI_GALIM_001_REL_005",
+      "LTR_19720204_SRI_GALIM_001_REL_007",
+      "LTR_19720204_SRI_GALIM_001_REL_009"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "all such hardships should be understood as Krishna's favoring us",
+        "risk": "A contextual personal consolation stated as doctrine could be universalised; kept scoped and marked requires_source_backing.",
+        "handling": "Marked P0D, can_define_siddhanta false, requires P0A/P0B corroboration."
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Treat the hardship teaching as supporting, not defining, siddhanta; corroborate with purports/lectures before general use.",
+    "notes": "No phrase from the risky-siddhanta registry asserted as settled doctrine; main risk is context-collapse, mitigated by scoping."
+  },
+  "repair_log": [
+    {
+      "repair_type": "AUTHORITY_RESTORED_FROM_MANIFEST",
+      "detail": "128 authority field(s) on LTR_19720204_SRI_GALIM_001 were replaced with the manifest's authority_profile (P0D). Observed values: {\"semantic_chunks.siddhanta_weight\": [\"primary_personal_contextual\"], \"semantic_chunks.can_define_siddhanta\": [\"False\"], \"claim_nodes.siddhanta_weight\": [\"primary_personal_contextual\"], \"claim_nodes.can_define_siddhanta\": [\"False\"], \"concept_nodes.siddhanta_weight\": [\"contextual_only\", \"primary_personal_contextual\"], \"concept_nodes.can_define_siddhanta\": [\"False\"], \"relationship_records.siddhanta_weight\": [\"primary_personal_contextual\"], \"relationship_records.can_define_siddhanta\": [\"False\"], \"stories_or_events.siddhanta_weight\": [\"contextual_only\"], \"stories_or_events.can_define_siddhanta\": [\"False\"], \"instructions.siddhanta_weight\": [\"primary_personal_contextual\"]}",
+      "repaired_by": "extract_prose_letters_session.enforce_authority",
+      "repaired_at": "2026-11-30T22:16:58"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Senior review of the input authority_profile conflict (can_define_siddhanta) for letters.",
+      "Registry review of the four proposed non-standard relationship verbs."
+    ],
+    "minor_improvements": [
+      "Confirm recipient role/location; currently inferred/null."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
