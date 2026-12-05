@@ -65,6 +65,7 @@ export const NAV_GROUPS: NavGroup[] = [
           { to: kgTo.catalog("chains"), label: "Processes" }, { to: kgTo.catalog("instructions"), label: "Instructions" }, { to: kgTo.catalog("stories"), label: "Stories" },
         ],
       },
+      { to: "/knowledge/asked", label: "Question atlas", desc: "16,901 questions put to Śrīla Prabhupāda, by year, kind and asker", icon: MessageCircleQuestion, tone: "accent" },
       { to: kgTo.review(), label: "Review status", desc: "What a person has checked, and what is still pending", icon: ClipboardCheck, tone: "accent" },
     ],
   },
