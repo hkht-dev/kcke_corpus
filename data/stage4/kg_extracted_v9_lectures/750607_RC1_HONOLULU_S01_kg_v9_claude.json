@@ -1,0 +1,2335 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750607_RC1_HONOLULU_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750607_RC1_HONOLULU_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750607_RC1_HONOLULU.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750607_RC1_HONOLULU_S01",
+    "lecture_id": "750607_RC1_HONOLULU",
+    "title": "Room Conversation with Yogi Bhajan",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750607_RC1_HONOLULU_S01",
+    "segment_index": 1,
+    "total_segments": 16,
+    "previous_segment_id": null,
+    "next_segment_id": "750607_RC1_HONOLULU_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750607_RC1_HONOLULU_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750607_RC1_HONOLULU_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with Yogi Bhajan",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English dialogue with occasional quoted Sanskrit (Bhagavad-gītā reference)",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversational)",
+    "section_type": "qa_segment",
+    "date": "1975-06-07",
+    "place": "Honolulu",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750607_RC1_HONOLULU",
+    "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7, 1975, segment S01",
+    "raw_text_ref": "750607_RC1_HONOLULU_S01",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750607_RC1_HONOLULU",
+    "lecture_title": "Room Conversation with Yogi Bhajan",
+    "date_iso": "1975-06-07",
+    "location": "Honolulu",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "750607_RC1_HONOLULU_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Opening of the room conversation: greetings, logistics about the 'Unity of Man' conference in New Mexico, then Prabhupāda's argument that human-unity conferences fail for lack of a common (God/spirit-soul) platform.",
+    "verse_refs": [
+      "BG_5_18"
+    ],
+    "segment_discussed_refs": [
+      "BG_5_18"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_5_18"
+    ],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "750607_RC1_HONOLULU_S01_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They will never. [laughs] You may call all conferences, hundreds and thousands, but they will never, because there is no common platform. Godless.",
+        "source_text_reference": "S01 turn T020",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S01_T032",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Thirty years. What they have done? All the best men of the whole world, they are there, but no united, simply disunited. Common platform, they are not agreeable. They do not accept God.",
+        "source_text_reference": "S01 turn T032",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S01_T034",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is the difficulty---no central point. You have got your own philosophy; I have got my own philosophy; he has got his own philosophy. Now, how we will agree?",
+        "source_text_reference": "S01 turn T034",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S01_T035",
+        "speaker": "Yogi Bhajan",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, I may not agree with your philosophy... but one thing we both have agreed that you are you, and I am I, and both can have respect and love for each other. And there has to be a place where everybody should be given that opportunity.",
+        "source_text_reference": "S01 turn T035",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S01_T036",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is going on. When I meet you I say, \"Yes, sir.\"... That is social etiquette. But real unity is on the platform of spirit soul. Paṇḍitāḥ sama-darśinaḥ Bg. 5.18...",
+        "source_text_reference": "S01 turn T036",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750607_RC1_HONOLULU_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Yogi Bhajan — Segment 1",
+      "work_id": "750607_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "750607_RC1_HONOLULU",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7, 1975, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity explicit in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T020",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T020 (no common platform / godless)",
+      "work_id": "750607_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 20,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_750607_RC1_HONOLULU_S01",
+      "source_text_reference": "S01 turn T020",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T032",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T032 (UN failure)",
+      "work_id": "750607_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 32,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_750607_RC1_HONOLULU_S01",
+      "source_text_reference": "S01 turn T032",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T034",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T034 (no central point)",
+      "work_id": "750607_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 34,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_750607_RC1_HONOLULU_S01",
+      "source_text_reference": "S01 turn T034",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T035",
+      "node_type": "Question",
+      "label": "Yogi Bhajan objection T035 (respect as basis of unity)",
+      "work_id": "750607_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 35,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_750607_RC1_HONOLULU_S01",
+      "source_text_reference": "S01 turn T035",
+      "canonical_source_reference": null,
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative audience.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T036",
+      "node_type": "Answer",
+      "label": "Prabhupāda turn T036 (real unity on spirit-soul platform)",
+      "work_id": "750607_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 36,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_750607_RC1_HONOLULU_S01",
+      "source_text_reference": "S01 turn T036",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; turn runs into S02.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Bg 5.18 paṇḍitāḥ sama-darśinaḥ (partial)",
+      "work_id": "BG",
+      "chapter_id": "BG_5",
+      "verse_id": "BG_5_18",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T036",
+      "source_text_reference": "S01 turn T036",
+      "canonical_source_reference": "Bhagavad-gītā 5.18",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse reference stated explicitly; full verse completed in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S01_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Opening greetings and logistical talk about the Unity of Man conference (invitation, New Mexico, dates, Indira Gandhi) yield no doctrinal claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "How are you?... She will be there on the 17th and 18th.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Greetings and conference logistics (invitation, location, attendees).",
+      "source_text_reference": "S01 turns T001-T027",
+      "summary": "Social/logistical opening of the conversation.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly small talk / logistics.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They will never... because there is no common platform. Godless.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S01_ST_T020",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Unity conferences will never succeed because there is no common platform; the world is godless.",
+      "source_text_reference": "S01 turns T020, T022",
+      "summary": "Human-unity conferences cannot succeed without a common (God) platform.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Preaching and Mission Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Thirty years. What they have done? All the best men of the whole world... They do not accept God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S01_ST_T032",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "The United Nations, after ~30 years with the world's best men, remains disunited because its members do not accept God and have no common platform.",
+      "source_text_reference": "S01 turns T028, T032",
+      "summary": "UN failure cited as evidence that godless unity fails.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy",
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_REL_002",
+        "LECTURE_750607_RC1_HONOLULU_S01_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with concrete example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is the difficulty---no central point. You have got your own philosophy... how we will agree?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S01_ST_T034",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Without a central point (God), each person's separate philosophy makes mutual agreement/unity impossible.",
+      "source_text_reference": "S01 turn T034",
+      "summary": "No central point means no basis for agreement.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...That is social etiquette. But real unity is on the platform of spirit soul. Paṇḍitāḥ sama-darśinaḥ Bg. 5.18...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S01_ST_T036",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Formal mutual respect is only social etiquette; real unity exists only on the spiritual platform of the spirit soul, where the learned (paṇḍita) see all equally.",
+      "source_text_reference": "S01 turn T036",
+      "summary": "Real unity is on the spiritual platform, distinct from social etiquette; supported by Bg 5.18.",
+      "answers_questions": [
+        "LECTURE_750607_RC1_HONOLULU_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_REL_003",
+        "LECTURE_750607_RC1_HONOLULU_S01_REL_005",
+        "LECTURE_750607_RC1_HONOLULU_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with scriptural reference; jīva-tattva context raises sensitivity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750607_RC1_HONOLULU_S01_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paṇḍitāḥ sama-darśinaḥ",
+      "legacy_transliteration": null,
+      "base_form": "paṇḍita / sama-darśin",
+      "english_gloss": "the learned see all (beings) equally",
+      "grammar_note": "Phrase quoted from Bg 5.18.",
+      "source_text_reference": "S01 turn T036",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Pandita",
+        "Concept_SpiritSoul"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted scripture phrase.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_RealUnity",
+      "label": "Real unity",
+      "type": "domain_concept",
+      "aliases": [
+        "genuine unity",
+        "actual unity"
+      ],
+      "sanskrit_labels": [],
+      "description": "Genuine unity among living beings, which Prabhupāda locates on the spiritual platform rather than on material/social agreement.",
+      "canonical_definition": "Unity established on the recognition that all beings are spirit souls.",
+      "definition_source_refs": [
+        "S01 turn T036"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn T036"
+      ],
+      "related_sanskrit_terms": [
+        "paṇḍitāḥ sama-darśinaḥ"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Unity",
+        "Concept_SpiritualUnity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly discussed concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritSoul",
+      "label": "Spirit soul",
+      "type": "ontological_entity",
+      "aliases": [
+        "ātmā",
+        "pure soul"
+      ],
+      "sanskrit_labels": [
+        "ātmā"
+      ],
+      "description": "The spiritual self; the common ground of all living beings on which real unity rests.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T036"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn T036"
+      ],
+      "related_sanskrit_terms": [
+        "paṇḍitāḥ sama-darśinaḥ"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Jīva-tattva concept; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SocialEtiquette",
+      "label": "Social etiquette",
+      "type": "modern_concept",
+      "aliases": [
+        "formal mutual respect"
+      ],
+      "sanskrit_labels": [],
+      "description": "Conventional courtesy ('Yes, sir') that is distinct from, and insufficient for, real spiritual unity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T036"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn T036"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Courtesy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly contrasted with real unity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Godlessness",
+      "label": "Godlessness",
+      "type": "domain_concept",
+      "aliases": [
+        "atheism",
+        "non-acceptance of God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The condition of not accepting God, which Prabhupāda identifies as the root reason human-unity efforts fail.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T020",
+        "S01 turn T032"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn T020",
+        "S01 turn T032"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Atheism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named ('Godless').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CommonPlatformOfGod",
+      "label": "Common platform (God / central point)",
+      "type": "domain_concept",
+      "aliases": [
+        "central point",
+        "common platform"
+      ],
+      "sanskrit_labels": [],
+      "description": "A shared central principle (acceptance of God) that Prabhupāda holds is the necessary basis for genuine unity and agreement.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T020",
+        "S01 turn T034"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn T020",
+        "S01 turn T032",
+        "S01 turn T034"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CentralPrinciple"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeatedly invoked.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Pandita",
+      "label": "Paṇḍita (learned, equal-visioned)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "learned person",
+        "sama-darśī"
+      ],
+      "sanskrit_labels": [
+        "paṇḍita",
+        "sama-darśinaḥ"
+      ],
+      "description": "A truly learned person who sees all beings equally because he perceives the spirit soul rather than the body; from Bg 5.18.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T036"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn T036"
+      ],
+      "related_sanskrit_terms": [
+        "paṇḍitāḥ sama-darśinaḥ"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Pandita_SamaDarsi"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from quoted Bg 5.18; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_UnitedNations",
+      "label": "United Nations",
+      "type": "modern_concept",
+      "aliases": [
+        "UN",
+        "United Nation"
+      ],
+      "sanskrit_labels": [],
+      "description": "International body cited by Prabhupāda as a concrete example of a godless unity effort that has failed to unite the world.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T028",
+        "S01 turn T032"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn T028",
+        "S01 turn T032"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_YogiBhajan",
+      "label": "Yogi Bhajan",
+      "type": "person",
+      "aliases": [
+        "Yogiji"
+      ],
+      "sanskrit_labels": [],
+      "description": "Visiting Sikh/yoga teacher and organizer of the 'Unity of Man' conference; the audience interlocutor who proposes that mutual respect/love is the basis of unity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn T035"
+      ],
+      "source_occurrence_refs": [
+        "S01"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named speaker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You may call all conferences, hundreds and thousands, but they will never, because there is no common platform. Godless.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "claim_text": "Human-unity conferences will never succeed because there is no common platform; the world is godless.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turns T020, T022",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "All the best men of the whole world, they are there, but no united, simply disunited... They do not accept God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "claim_text": "The United Nations, despite gathering the world's best men for about thirty years, has failed to unite the world because its members do not accept God and have no common platform.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turns T028, T032",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is social etiquette. But real unity is on the platform of spirit soul. Paṇḍitāḥ sama-darśinaḥ Bg. 5.18.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "claim_text": "Formal mutual respect is merely social etiquette; real unity exists only on the spiritual platform of the spirit soul, as the learned (paṇḍita) see all beings equally.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T036",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva",
+        "Epistemology",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and scripturally grounded; jīva-tattva sensitivity warrants senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is the difficulty---no central point. You have got your own philosophy... Now, how we will agree?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "claim_text": "Without a central point (God), each person holding his own separate philosophy makes mutual agreement and unity impossible.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T034",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T020",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T020",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T032",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T032",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_003",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T036",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T036",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T034",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T034",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_005",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T036",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Bg 5.18 cited to support equal-vision / spirit-soul claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn T036",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda contrasts social etiquette with real unity, refuting the respect-only thesis.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_RealUnity",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SpiritSoul",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T036",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "'real unity is on the platform of spirit soul'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_RealUnity",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_SocialEtiquette",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T036",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'That is social etiquette. But real unity is...'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_UnitedNations",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns T028, T032",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "UN given as the concrete example of the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Godlessness",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_RealUnity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns T020, T032",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Godlessness identified as the reason unity fails.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_CommonPlatformOfGod",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_RealUnity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns T020, T034",
+      "evidence_type": "INFERRED_FROM_SOURCE",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Implied by 'no common platform' → no unity; direction inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Inferred positive form of the stated negative.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_012",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Pandita",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SpiritSoul",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T036",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Paṇḍita sees equally because perceiving the spirit soul (Bg 5.18).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S01_RV_001",
+      "source_node_type": "RefutedView",
+      "relationship_type": "HELD_BY",
+      "target_node_id": "Concept_YogiBhajan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T035",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Yogi Bhajan explicitly proposes respect/love as the basis of unity.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-authoritative audience position.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T036",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750607_RC1_HONOLULU_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns T020, T022",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7 1975, S01",
+      "raw_text_pointer": "They will never... because there is no common platform. Godless.",
+      "short_evidence_phrase": "no common platform; Godless",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation from Prabhupāda's turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750607_RC1_HONOLULU_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T032",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7 1975, S01",
+      "raw_text_pointer": "All the best men of the whole world, they are there, but no united... They do not accept God.",
+      "short_evidence_phrase": "UN disunited; do not accept God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750607_RC1_HONOLULU_S01_EV_003",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T036",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7 1975, S01; cf. Bhagavad-gītā 5.18",
+      "raw_text_pointer": "But real unity is on the platform of spirit soul. Paṇḍitāḥ sama-darśinaḥ Bg. 5.18.",
+      "short_evidence_phrase": "real unity on spirit-soul platform; paṇḍitāḥ sama-darśinaḥ",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation with scriptural reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750607_RC1_HONOLULU_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T034",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7 1975, S01",
+      "raw_text_pointer": "That is the difficulty---no central point... Now, how we will agree?",
+      "short_evidence_phrase": "no central point; no agreement",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 5.18",
+      "citation_text_or_pointer": "S01 turn T036",
+      "quoted_text_as_appears": "Paṇḍitāḥ sama-darśinaḥ",
+      "quoted_text_iast": "paṇḍitāḥ sama-darśinaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 5.18",
+      "appears_in_paragraph_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T036",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_ST_T036"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Pandita",
+        "Concept_SpiritSoul",
+        "Concept_RealUnity"
+      ],
+      "normalized_reference_candidate": "BG_5_18",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Bhagavad-gītā); translation/purport by Śrīla Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "vidyā-vinaya-sampanne",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_5_18",
+      "linked_prabhupada_translation_node_candidate_id": "BG_5_18_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_5_18_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn T036",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse reference explicit; only the final pāda quoted here, full verse recited in S02.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750607_RC1_HONOLULU_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Mutual respect as sufficient basis for unity",
+      "view_summary": "The view, proposed by Yogi Bhajan, that even without agreeing on philosophy, mutual respect and love ('you are you, and I am I') together with a meeting place is a sufficient basis for uniting people.",
+      "who_or_what_holds_view": "Yogi Bhajan (audience interlocutor)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_003"
+      ],
+      "source_text_reference": "S01 turns T035, T036",
+      "refutation_reason": "Prabhupāda holds that such mutual respect is merely social etiquette; real unity requires the spiritual platform of the spirit soul.",
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "View stated by audience; refutation implied by contrast in T036.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750607_RC1_HONOLULU_S01_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "The United Nations' thirty years of disunity",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls that the United Nations, founded in 1947 and running for roughly thirty years, has gathered the world's best men yet remains disunited, because its members do not accept God or a common platform. He uses this as an argument that godless unity efforts fail.",
+      "characters_or_persons": [],
+      "places": [],
+      "time_context": "Founded 1947; ~30 years by 1975",
+      "source_text_reference": "S01 turns T028, T032",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_UnitedNations",
+        "Concept_Godlessness",
+        "Concept_CommonPlatformOfGod"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Real-world example narrated by Prabhupāda as argument context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Used as supporting illustration, not as doctrinal proof; dates are approximate as stated in the dialogue.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Ontology",
+    "Jiva-tattva",
+    "Epistemology",
+    "Sociology",
+    "Leadership and Political Science",
+    "Modern Commentary Layer",
+    "Preaching and Mission Layer",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_750607_RC1_HONOLULU_S01_SF_001",
+      "topic": "jiva-tattva (spirit soul as basis of equality/unity; paṇḍitāḥ sama-darśinaḥ)",
+      "related_node_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_003",
+        "Concept_SpiritSoul",
+        "Concept_Pandita"
+      ],
+      "senior_review_required": true,
+      "reason": "Equal vision (sama-darśana) and spirit-soul identity are jīva-tattva-sensitive and must be reviewed so that distinctions between soul, Supersoul, and Supreme Lord are not collapsed.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (explanatory domain-comparison) appears in this segment; the UN reference is a historical example, modeled as a story/event, not an analogy.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal multi-step sequence is present in this segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "instructions",
+      "layer_or_field": "instructions",
+      "description": "No explicit practical instruction/application is issued in this segment; the content is diagnostic/argumentative.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "sanskrit_terms",
+      "layer_or_field": "sanskrit_terms",
+      "description": "Lectures/conversations have no word-for-word synonym line; only the quoted phrase paṇḍitāḥ sama-darśinaḥ is present, preserved as a technical term.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "source_record.timestamps/char_offsets",
+      "description": "No timestamps or char offsets supplied in the input manifest; segment id used for alignment.",
+      "impact": "low",
+      "action_required": "timestamp_alignment_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input per-turn authority labels gave Prabhupāda turns as P0B, but the lecture manifest authority_profile for this RC (room conversation) unit is P0C (SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta:false). Per the overriding conversational-authority rule, all Prabhupāda nodes were emitted as P0C; the quoting-context authority on the Bg 5.18 citation is therefore P0C (not P0B).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches jīva-tattva (spirit soul, equal vision / paṇḍitāḥ sama-darśinaḥ); senior review advised for CL_003 and related concepts.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "Prabhupāda's turn T036 runs past the segment boundary ('So paṇḍitāḥ means,') and the Bg 5.18 verse is fully recited in S02; cross-segment link candidates recorded.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies, process_chains, and instructions arrays are empty; reasons given in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "EMPTY_WITH_REASON",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 5,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 5,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority de-escalation from input P0B to manifest P0C applied; quoting-context authority recorded as P0C against the illustrative P0B|null enum."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750607_RC1_HONOLULU_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750607_RC1_HONOLULU_S01_T035",
+      "question_text_or_pointer": "Can't unity rest simply on mutual respect/love plus a place to meet, even without agreeing on philosophy? (objection)",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn T035",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit audience objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750607_RC1_HONOLULU_S01_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_5_18"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S01"
+      ],
+      "answered_by_turn_id": "750607_RC1_HONOLULU_S01_T036",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S01_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn T036",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly responds to the respect-as-unity objection; continues into S02.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750607_RC1_HONOLULU_S01_XLINK_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750607_RC1_HONOLULU_S01_ST_T036",
+      "to_segment_id": "750607_RC1_HONOLULU_S02",
+      "to_reference_hint": "Verse Bg 5.18 fully recited (vidyā-vinaya-sampanne...) and explained at start of S02",
+      "evidence_span_or_pointer": "S01 turn T036 ends 'So paṇḍitāḥ means,' continuing into S02.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's sentence is cut at the segment boundary and resumes in S02.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750607_RC1_HONOLULU_S01_XLINK_002",
+      "link_type": "refers_forward_to",
+      "from_node_id": "LECTURE_750607_RC1_HONOLULU_S01_CIT_001",
+      "to_segment_id": "750607_RC1_HONOLULU_S02",
+      "to_reference_hint": "Full Bg 5.18 verse and translation given in S02",
+      "evidence_span_or_pointer": "Partial quote 'Paṇḍitāḥ sama-darśinaḥ' in S01; full verse in S02.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Same citation occurrence completed in next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing in this segment exceeds the registered schema/domains; conference-unity argumentation maps to existing modern-commentary/comparative-philosophy domains and existing node/edge types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750607_RC1_HONOLULU_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept nodes use canonical Concept_* registry ids per P0.5; all segment-scoped nodes use the LECTURE_750607_RC1_HONOLULU_S01 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_011 (LEADS_TO direction inferred from a negative statement)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "equal vision / sama-darśana of all beings (jīva-tattva) — must not collapse soul/Supersoul/Supreme distinctions"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Frame 'real unity on the platform of spirit soul' strictly as equal spiritual vision of all living entities, retaining the eternal distinction between jīva, Paramātmā, and Bhagavān.",
+    "notes": "No statements equating jīva with God were made; risk is only interpretive."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority tier (P0C vs input P0B) for RC units at the pipeline level.",
+      "Align Bg 5.18 citation occurrence with the full-verse occurrence in S02 during cross-segment linking."
+    ],
+    "minor_improvements": [
+      "Add timestamps/char offsets when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

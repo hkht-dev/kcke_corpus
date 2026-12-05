@@ -1,0 +1,3659 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "751010_RC1_DURBAN_S13",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 90,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "751010_RC1_DURBAN_S13",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "751010_RC1_DURBAN.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_751010_RC1_DURBAN_S13",
+    "lecture_id": "751010_RC1_DURBAN",
+    "title": "Room Conversation with Professor Olivier",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "751010_RC1_DURBAN_S13",
+    "segment_index": 13,
+    "total_segments": 23,
+    "previous_segment_id": "751010_RC1_DURBAN_S12",
+    "next_segment_id": "751010_RC1_DURBAN_S14",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 751010_RC1_DURBAN_S13>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 751010_RC1_DURBAN_S13>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "SU_6_23",
+      "SB_7_12_1",
+      "BG_4_34"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with Professor Olivier",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verses (Śvetāśvatara Upaniṣad, Śrīmad-Bhāgavatam, Bhagavad-gītā) interspersed.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "A. C. Bhaktivedanta Swami Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1975-10-10",
+    "place": "Durban",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "751010_RC1_DURBAN / segment S13",
+    "canonical_source_reference": "Room Conversation with Professor Olivier, Durban, 10 October 1975, segment 13",
+    "raw_text_ref": "751010_RC1_DURBAN_S13 target segment text",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "contextual_only",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "pipeline_manifest",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "751010_RC1_DURBAN",
+    "lecture_title": "Room Conversation with Professor Olivier",
+    "date_iso": "1975-10-10",
+    "location": "Durban",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "751010_RC1_DURBAN_S13",
+    "segment_index": 13,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda's teaching on the guru-disciple process, gurukula training, the example of Kṛṣṇa attending gurukula, followed by dialogue on book writing, costs, and distribution.",
+    "verse_refs": [
+      "SU_6_23",
+      "SB_7_12_1",
+      "BG_4_34"
+    ],
+    "segment_discussed_refs": [
+      "SU_6_23",
+      "SB_7_12_1",
+      "BG_4_34"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SU_6_23",
+      "SB_7_12_1",
+      "BG_4_34"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "751010_RC1_DURBAN_S13_T000",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But this is the process... (through) ...And another gurukula just going to open in Vṛndāvana.",
+        "source_text_reference": "S13 opening teaching turn (continuation from S12)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751010_RC1_DURBAN_S13_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "In Vṛndāvana, in India.",
+        "source_text_reference": "S13 turn T002",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751010_RC1_DURBAN_S13_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So we have got this scheme, but we haven't got sufficient money that we can immediately start all these things. With great difficulty we are writing these books and selling. And whatever little money we are getting, we are gradually developing.",
+        "source_text_reference": "S13 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751010_RC1_DURBAN_S13_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Very expensive. We have got expenditure to the extent of twenty lakhs per month. ... Lakhs. Twenty hundred thousand rupees.",
+        "source_text_reference": "S13 turns T008/T010",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751010_RC1_DURBAN_S13_T015",
+        "speaker": "Puṣṭa Kṛṣṇa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Last year, these books were distributed almost seven million..., over six million books, hardbound books.",
+        "source_text_reference": "S13 turn T015",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "751010_RC1_DURBAN_S13",
+    "paragraphs": [
+      {
+        "paragraph_id": "751010_RC1_DURBAN_S13_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "But this is the process... (guru-disciple, secret of success, gurukula examples)",
+        "source_text_reference": "S13 paragraph 1",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "751010_RC1_DURBAN_S13_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "So all of the students had to do like that... (brahmacārī, SB 7.12.1, BG 4.34, Texas & Vṛndāvana gurukula)",
+        "source_text_reference": "S13 paragraph 2",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "751010_RC1_DURBAN_S13_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Professor Olivier — Segment 13",
+      "work_id": "751010_RC1_DURBAN",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SU_6_23",
+        "SB_7_12_1",
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "parent_node_id": "751010_RC1_DURBAN",
+      "source_text_reference": "S13 full segment",
+      "canonical_source_reference": "Room Conversation, Durban, 10 Oct 1975, S13",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries explicitly marked in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "751010_RC1_DURBAN_S13_T000",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (guru-disciple process, gurukula)",
+      "work_id": "751010_RC1_DURBAN",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SU_6_23",
+        "SB_7_12_1",
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "parent_node_id": "751010_RC1_DURBAN_S13_SEG",
+      "source_text_reference": "S13 opening teaching turn",
+      "canonical_source_reference": "Room Conversation, Durban, 10 Oct 1975, S13",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly attributable continuous teaching turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "751010_RC1_DURBAN_S13_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Śvetāśvatara Upaniṣad 6.23 citation",
+      "work_id": "751010_RC1_DURBAN",
+      "chapter_id": null,
+      "verse_id": "SU_6_23",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "parent_node_id": "751010_RC1_DURBAN_S13_T000",
+      "source_text_reference": "S13 paragraph 1",
+      "canonical_source_reference": "Śvetāśvatara Upaniṣad 6.23",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted with reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "751010_RC1_DURBAN_S13_CIT_002",
+      "node_type": "ScripturalCitation",
+      "label": "Śrīmad-Bhāgavatam 7.12.1 citation",
+      "work_id": "751010_RC1_DURBAN",
+      "chapter_id": null,
+      "verse_id": "SB_7_12_1",
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "parent_node_id": "751010_RC1_DURBAN_S13_T000",
+      "source_text_reference": "S13 paragraph 2",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 7.12.1",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted with explicit SB 7.12.1 reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "751010_RC1_DURBAN_S13_CIT_003",
+      "node_type": "ScripturalCitation",
+      "label": "Bhagavad-gītā 4.34 citation",
+      "work_id": "751010_RC1_DURBAN",
+      "chapter_id": null,
+      "verse_id": "BG_4_34",
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "parent_node_id": "751010_RC1_DURBAN_S13_T000",
+      "source_text_reference": "S13 paragraph 2",
+      "canonical_source_reference": "Bhagavad-gītā 4.34",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted with explicit BG 4.34 reference; also discussed in prior segment S12.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "751010_RC1_DURBAN_S13_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But this is the process. If the spiritual master is bona fide and the disciple is very sincere, then the knowledge is immediately there. This is the secret = yasya deve parā bhaktir yathā deve tathā gurau. This is the secret of success.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "parent_ref": "751010_RC1_DURBAN_S13_T000",
+      "parent_paragraph_id": "751010_RC1_DURBAN_S13_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "If the spiritual master is bona fide and the disciple is very sincere, then the knowledge is immediately there — the secret being parā bhakti for both Lord and guru (ŚU 6.23).",
+      "source_text_reference": "S13 paragraph 1",
+      "summary": "The secret of success in receiving spiritual knowledge: a bona fide guru and a sincere, devoted disciple.",
+      "answers_questions": [
+        "How is spiritual knowledge successfully transmitted?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_001",
+        "751010_RC1_DURBAN_S13_CL_002"
+      ],
+      "relationship_ids": [
+        "751010_RC1_DURBAN_S13_REL_001",
+        "751010_RC1_DURBAN_S13_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "751010_RC1_DURBAN_S13_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching, but guru-tattva is sensitive and conversational authority limits doctrinal use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "751010_RC1_DURBAN_S13_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Therefore formerly, the students were sent to gurukula. It doesn't matter whether he's a king's son or... the brāhmaṇa, kṣatriya, vaiśya, they were coming from very respectable... Even Kṛṣṇa, He had to go to gurukula.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "parent_ref": "751010_RC1_DURBAN_S13_T000",
+      "parent_paragraph_id": "751010_RC1_DURBAN_S13_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Formerly all students, regardless of social rank, were sent to gurukula; even Kṛṣṇa Himself went to gurukula and served the guru as a menial servant (illustrated by the dry-wood forest episode recalled to Sudāmā Vipra).",
+      "source_text_reference": "S13 paragraph 1",
+      "summary": "Historical practice of sending all students to gurukula, exemplified by Kṛṣṇa's own gurukula service.",
+      "answers_questions": [
+        "Did even Kṛṣṇa attend gurukula?",
+        "Who was sent to gurukula formerly?"
+      ],
+      "domain_tags": [
+        "Education",
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_003",
+        "751010_RC1_DURBAN_S13_CL_004"
+      ],
+      "relationship_ids": [
+        "751010_RC1_DURBAN_S13_REL_004",
+        "751010_RC1_DURBAN_S13_REL_012",
+        "751010_RC1_DURBAN_S13_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "751010_RC1_DURBAN_S13_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly narrated; Kṛṣṇa-tattva sensitivity requires review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "751010_RC1_DURBAN_S13_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "How a brahmacārī would live, the description is there = brahmacārī guru-kule vasan dānto guror hitau SB 7.12.1. A brahmacārī should live at gurukula, very submissively. Dānto means submissive, and only for the benefit of guru. No personal benefit. ... That is tad viddhi praṇipātena paripraśnena sevayā Bg. 4.34.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_12_1",
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "parent_ref": "751010_RC1_DURBAN_S13_T000",
+      "parent_paragraph_id": "751010_RC1_DURBAN_S13_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "A brahmacārī should live at gurukula submissively (dānta), acting only for the guru's benefit without personal motive — matching the method of praṇipāta, paripraśna, sevā (BG 4.34).",
+      "source_text_reference": "S13 paragraph 2",
+      "summary": "The prescribed mode of brahmacārī life at gurukula: submission, service, no personal benefit.",
+      "answers_questions": [
+        "How should a brahmacārī live at gurukula?",
+        "What is the correct attitude toward the guru?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Education",
+        "Ethics and Character"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_005",
+        "751010_RC1_DURBAN_S13_CL_006"
+      ],
+      "relationship_ids": [
+        "751010_RC1_DURBAN_S13_REL_005",
+        "751010_RC1_DURBAN_S13_REL_006",
+        "751010_RC1_DURBAN_S13_REL_007",
+        "751010_RC1_DURBAN_S13_REL_008",
+        "751010_RC1_DURBAN_S13_REL_009"
+      ],
+      "process_chain_ids": [
+        "751010_RC1_DURBAN_S13_PC_001"
+      ],
+      "instruction_ids": [
+        "751010_RC1_DURBAN_S13_INS_001",
+        "751010_RC1_DURBAN_S13_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly scripture-backed; guru-tattva sensitivity applies.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "751010_RC1_DURBAN_S13_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Then guru, out of affection, would teach him open-hearted... There was no question of monetary transaction. On the basis of love and education. So we have already one gurukula, in Texas. We are teaching on that basis. And another gurukula just going to open in Vṛndāvana.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "parent_ref": "751010_RC1_DURBAN_S13_T000",
+      "parent_paragraph_id": "751010_RC1_DURBAN_S13_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The guru teaches the submissive student open-heartedly out of affection, on the basis of love and education with no monetary transaction; ISKCON runs gurukulas in Texas and (opening) Vṛndāvana.",
+      "source_text_reference": "S13 paragraph 2",
+      "summary": "Gurukula teaching rests on love, not money; ISKCON gurukula examples in Texas and Vṛndāvana.",
+      "answers_questions": [
+        "On what basis does the guru teach?",
+        "Where are ISKCON's gurukulas?"
+      ],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_007",
+        "751010_RC1_DURBAN_S13_CL_008"
+      ],
+      "relationship_ids": [
+        "751010_RC1_DURBAN_S13_REL_014",
+        "751010_RC1_DURBAN_S13_REL_015"
+      ],
+      "process_chain_ids": [
+        "751010_RC1_DURBAN_S13_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement; mixes doctrinal principle with contemporary organizational fact.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "751010_RC1_DURBAN_S13_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So we have got this scheme, but we haven't got sufficient money... With great difficulty we are writing these books and selling... We have got expenditure to the extent of twenty lakhs per month. ... Twenty hundred thousand rupees. ... Two million.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "parent_ref": "751010_RC1_DURBAN_S13_T004",
+      "parent_paragraph_id": "751010_RC1_DURBAN_S13_P002",
+      "chunk_sequence_number": 5,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "The mission's schemes are developed gradually by writing and selling books despite a monthly expenditure of about twenty lakhs (two million) rupees.",
+      "source_text_reference": "S13 turns T004–T010",
+      "answers_questions": [
+        "How is the mission financed?"
+      ],
+      "summary": "Mission finances: gradual development funded by book sales against ~20 lakh/month expenditure.",
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_009"
+      ],
+      "relationship_ids": [
+        "751010_RC1_DURBAN_S13_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Factual/organizational statement; no doctrinal weight.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "751010_RC1_DURBAN_S13_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "gurukula",
+      "legacy_transliteration": null,
+      "base_form": "gurukula",
+      "english_gloss": "the school/residence of the spiritual master where students live and study",
+      "grammar_note": null,
+      "source_text_reference": "S13 paragraphs 1-2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "guru",
+        "kula"
+      ],
+      "related_concepts": [
+        "Concept_Gurukula"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken repeatedly and explained.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "751010_RC1_DURBAN_S13_SKT_002",
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brahmacārī",
+      "legacy_transliteration": null,
+      "base_form": "brahmacārin",
+      "english_gloss": "a celibate student living under the spiritual master",
+      "grammar_note": null,
+      "source_text_reference": "S13 paragraph 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Brahmacari"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_001",
+        "751010_RC1_DURBAN_S13_SKT_003"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted from SB 7.12.1 and explained.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "751010_RC1_DURBAN_S13_SKT_003",
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dānta",
+      "legacy_transliteration": "dānto",
+      "base_form": "dānta",
+      "english_gloss": "submissive; self-controlled",
+      "grammar_note": "Prabhupāda glosses 'dānto' as 'submissive'.",
+      "source_text_reference": "S13 paragraph 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Danta"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted and explicitly glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "751010_RC1_DURBAN_S13_SKT_004",
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "praṇipāta",
+      "legacy_transliteration": "praṇipātena",
+      "base_form": "praṇipāta",
+      "english_gloss": "submission; offering obeisances / approaching submissively",
+      "grammar_note": null,
+      "source_text_reference": "S13 paragraph 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SubmissiveInquiry"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_005",
+        "751010_RC1_DURBAN_S13_SKT_006"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted from BG 4.34.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "751010_RC1_DURBAN_S13_SKT_005",
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "paripraśna",
+      "legacy_transliteration": "paripraśnena",
+      "base_form": "paripraśna",
+      "english_gloss": "relevant/submissive inquiry",
+      "grammar_note": null,
+      "source_text_reference": "S13 paragraph 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SubmissiveInquiry"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_004",
+        "751010_RC1_DURBAN_S13_SKT_006"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted from BG 4.34.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "751010_RC1_DURBAN_S13_SKT_006",
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sevā",
+      "legacy_transliteration": "sevayā",
+      "base_form": "sevā",
+      "english_gloss": "service rendered to the spiritual master",
+      "grammar_note": null,
+      "source_text_reference": "S13 paragraph 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ServiceToGuru",
+        "Concept_SubmissiveInquiry"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_004",
+        "751010_RC1_DURBAN_S13_SKT_005"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted from BG 4.34.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "751010_RC1_DURBAN_S13_SKT_007",
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "parā bhakti",
+      "legacy_transliteration": null,
+      "base_form": "parā bhakti",
+      "english_gloss": "transcendental/supreme devotion",
+      "grammar_note": "From 'yasya deve parā bhaktir' (ŚU 6.23).",
+      "source_text_reference": "S13 paragraph 1",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ParaBhakti"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted from ŚU 6.23.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_BonaFideSpiritualMaster",
+      "label": "Bona fide spiritual master (guru)",
+      "type": "theological_entity",
+      "aliases": [
+        "bona fide guru",
+        "ācārya"
+      ],
+      "sanskrit_labels": [
+        "guru"
+      ],
+      "description": "A genuine spiritual master in disciplic succession through whom knowledge is immediately transmitted to a sincere disciple.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 1"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "751010_RC1_DURBAN_S13_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualMaster",
+        "Concept_Guru"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SincereDisciple",
+      "label": "Sincere disciple",
+      "type": "theological_entity",
+      "aliases": [
+        "sincere student",
+        "submissive student"
+      ],
+      "sanskrit_labels": [],
+      "description": "A disciple who is very sincere, submissive and serving, to whom knowledge is immediately available from a bona fide guru.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 1"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "751010_RC1_DURBAN_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "751010_RC1_DURBAN_S13_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Disciple"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gurukula",
+      "label": "Gurukula",
+      "type": "domain_concept",
+      "aliases": [
+        "school of the guru"
+      ],
+      "sanskrit_labels": [
+        "gurukula"
+      ],
+      "description": "The traditional residential school where students live with and serve the spiritual master to receive education.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraphs 1-2"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_002",
+        "751010_RC1_DURBAN_S13_IC_003",
+        "751010_RC1_DURBAN_S13_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "751010_RC1_DURBAN_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "751010_RC1_DURBAN_S13_INS_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit and repeated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahmacari",
+      "label": "Brahmacārī",
+      "type": "domain_concept",
+      "aliases": [
+        "celibate student"
+      ],
+      "sanskrit_labels": [
+        "brahmacārī"
+      ],
+      "description": "A celibate student who lives at the gurukula submissively, serving the guru for the guru's benefit without personal motive.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "751010_RC1_DURBAN_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "751010_RC1_DURBAN_S13_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted from SB 7.12.1 and explained.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SubmissiveInquiry",
+      "label": "Submissive approach, inquiry and service (praṇipāta, paripraśna, sevā)",
+      "type": "process",
+      "aliases": [
+        "praṇipāta paripraśna sevā"
+      ],
+      "sanskrit_labels": [
+        "praṇipāta",
+        "paripraśna",
+        "sevā"
+      ],
+      "description": "The prescribed method of receiving knowledge from a bona fide spiritual master: submission, relevant inquiry, and service (BG 4.34).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_004",
+        "751010_RC1_DURBAN_S13_SKT_005",
+        "751010_RC1_DURBAN_S13_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "751010_RC1_DURBAN_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "751010_RC1_DURBAN_S13_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Directly scripture-based; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ServiceToGuru",
+      "label": "Service to the spiritual master (sevā)",
+      "type": "practice",
+      "aliases": [
+        "menial service to guru"
+      ],
+      "sanskrit_labels": [
+        "sevā"
+      ],
+      "description": "Rendering service to the guru like a menial servant, for the guru's benefit without personal motive — a component of receiving knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraphs 1-2"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_002",
+        "751010_RC1_DURBAN_S13_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "751010_RC1_DURBAN_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "751010_RC1_DURBAN_S13_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear; sensitive guru-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ParaBhakti",
+      "label": "Parā bhakti (supreme devotion to Lord and guru)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "transcendental devotion"
+      ],
+      "sanskrit_labels": [
+        "parā bhakti"
+      ],
+      "description": "Supreme devotion directed equally to the Supreme Lord and to the spiritual master; identified as the secret of success in spiritual knowledge (ŚU 6.23).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 1"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_007"
+      ],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "751010_RC1_DURBAN_S13_INS_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Scripture-rooted; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Danta",
+      "label": "Dānta (submissiveness / self-control)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "submissive",
+        "self-controlled"
+      ],
+      "sanskrit_labels": [
+        "dānta"
+      ],
+      "description": "The quality of submissiveness and self-control that a brahmacārī must have at gurukula (SB 7.12.1).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "751010_RC1_DURBAN_S13_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "751010_RC1_DURBAN_S13_INS_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KnowledgeTransmission",
+      "label": "Transmission of spiritual knowledge",
+      "type": "process",
+      "aliases": [
+        "receiving knowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transfer of spiritual knowledge from a bona fide guru to a sincere disciple, which occurs immediately when devotion and sincerity are present.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 1"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "751010_RC1_DURBAN_S13_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Core claim concept; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "person",
+      "aliases": [
+        "Lord Kṛṣṇa",
+        "the Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, who nevertheless went to gurukula and served the guru as a menial servant.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 1"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLordKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly; Kṛṣṇa-tattva very sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SudamaVipra",
+      "label": "Sudāmā Vipra",
+      "type": "person",
+      "aliases": [
+        "Sudāmā (friend of Kṛṣṇa)"
+      ],
+      "sanskrit_labels": [
+        "Sudāmā Vipra"
+      ],
+      "description": "A brāhmaṇa friend and gurukula classmate of Kṛṣṇa, to whom Kṛṣṇa recalled their shared night of suffering in the forest.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 1"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named in narrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vrndavana",
+      "label": "Vṛndāvana",
+      "type": "place",
+      "aliases": [
+        "Vrindavan"
+      ],
+      "sanskrit_labels": [
+        "Vṛndāvana"
+      ],
+      "description": "Holy place in India where ISKCON was opening a gurukula at the time of this conversation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Place named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TexasGurukula",
+      "label": "Texas (ISKCON gurukula)",
+      "type": "place",
+      "aliases": [
+        "Texas"
+      ],
+      "sanskrit_labels": [],
+      "description": "Location in the USA of an established ISKCON gurukula at the time of this conversation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Place named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BookDistribution",
+      "label": "Book writing and distribution (mission activity)",
+      "type": "modern_concept",
+      "aliases": [
+        "book selling",
+        "literature distribution"
+      ],
+      "sanskrit_labels": [],
+      "description": "The mission's activity of writing, printing, and distributing transcendental books to fund and spread Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 paragraph 2",
+        "S13 turns T004-T015"
+      ],
+      "source_occurrence_refs": [
+        "751010_RC1_DURBAN_S13_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Organizational concept.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "751010_RC1_DURBAN_S13_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If the spiritual master is bona fide and the disciple is very sincere, then the knowledge is immediately there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "claim_text": "When the spiritual master is bona fide and the disciple is very sincere, spiritual knowledge is transmitted immediately.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 paragraph 1",
+      "basis_chunk_ids": [
+        "751010_RC1_DURBAN_S13_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; conversational authority and guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751010_RC1_DURBAN_S13_CL_002",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is the secret = yasya deve parā bhaktir yathā deve tathā gurau. This is the secret of success.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "claim_text": "The secret of success in spiritual life is to have supreme devotion (parā bhakti) for the Lord and equally for the spiritual master (ŚU 6.23).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 paragraph 1",
+      "basis_chunk_ids": [
+        "751010_RC1_DURBAN_S13_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Scripture-supported; conversational quoting context.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751010_RC1_DURBAN_S13_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Therefore formerly, the students were sent to gurukula. It doesn't matter whether he's a king's son or...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "claim_text": "Formerly all students, regardless of social rank (even a king's son), were sent to gurukula.",
+      "claim_type": "historical",
+      "source_text_reference": "S13 paragraph 1",
+      "basis_chunk_ids": [
+        "751010_RC1_DURBAN_S13_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Education",
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear historical statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751010_RC1_DURBAN_S13_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So even Kṛṣṇa, whom we accept the Supreme Lord, He had to go to the gurukula---this is example---and serve the guru as a menial servant.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "claim_text": "Even Kṛṣṇa, the Supreme Lord, went to gurukula and served the guru as a menial servant, setting the example.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 paragraph 1",
+      "basis_chunk_ids": [
+        "751010_RC1_DURBAN_S13_IC_002"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Education",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa-tattva very sensitive; stated as example.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751010_RC1_DURBAN_S13_CL_005",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "brahmacārī guru-kule vasan dānto guror hitau SB 7.12.1. A brahmacārī should live at gurukula, very submissively. Dānto means submissive, and only for the benefit of guru. No personal benefit.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "claim_text": "A brahmacārī should live at gurukula submissively (dānta), acting only for the guru's benefit, with no personal benefit (SB 7.12.1).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 paragraph 2",
+      "basis_chunk_ids": [
+        "751010_RC1_DURBAN_S13_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Education",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Scripture-supported and glossed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751010_RC1_DURBAN_S13_CL_006",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is tad viddhi praṇipātena paripraśnena sevayā Bg. 4.34. They were trained up from the very beginning how to become the first-class submissive student.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "claim_text": "Knowledge is received by approaching the spiritual master with submission (praṇipāta), inquiry (paripraśna) and service (sevā), as taught in BG 4.34.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 paragraph 2",
+      "basis_chunk_ids": [
+        "751010_RC1_DURBAN_S13_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Scripture-supported; also discussed in S12.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751010_RC1_DURBAN_S13_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then guru, out of affection, would teach him open-hearted... There was no question of monetary transaction. On the basis of love and education.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "claim_text": "The guru, out of affection, teaches the submissive serving student open-heartedly, on the basis of love and education, without any monetary transaction.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 paragraph 2",
+      "basis_chunk_ids": [
+        "751010_RC1_DURBAN_S13_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_006"
+      ],
+      "domain_tags": [
+        "Education",
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear principle; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751010_RC1_DURBAN_S13_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So we have already one gurukula, in Texas. We are teaching on that basis. And another gurukula just going to open in Vṛndāvana.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "claim_text": "ISKCON already has a gurukula in Texas teaching on these principles and is about to open another in Vṛndāvana.",
+      "claim_type": "historical",
+      "source_text_reference": "S13 paragraph 2",
+      "basis_chunk_ids": [
+        "751010_RC1_DURBAN_S13_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_006"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct organizational fact.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "751010_RC1_DURBAN_S13_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We have got expenditure to the extent of twenty lakhs per month. ... Two million.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "claim_text": "The mission's monthly expenditure is about twenty lakhs (two million) rupees, funded through book writing and selling.",
+      "claim_type": "economic",
+      "source_text_reference": "S13 turns T004–T010",
+      "basis_chunk_ids": [
+        "751010_RC1_DURBAN_S13_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_007"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Factual financial statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_001",
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "751010_RC1_DURBAN_S13_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 paragraph 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_002",
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_SSN_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "751010_RC1_DURBAN_S13_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 paragraph 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse directly supports the secret-of-success claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "CIT node id = scriptural_source_nodes[0].scriptural_source_node_id",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_003",
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "751010_RC1_DURBAN_S13_SSN_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S13 paragraph 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "751010_RC1_DURBAN_S13_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 paragraph 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Story explicitly given as example of Kṛṣṇa attending gurukula.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_005",
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_SSN_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "751010_RC1_DURBAN_S13_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly cited to support the brahmacārī claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_006",
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "751010_RC1_DURBAN_S13_SSN_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit quotation with SB 7.12.1 reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_007",
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_SSN_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "751010_RC1_DURBAN_S13_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly supports the submission-inquiry-service claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_008",
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "751010_RC1_DURBAN_S13_SSN_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit quotation with BG 4.34 reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_009",
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "Concept_Brahmacari",
+      "source_node_type": "Concept",
+      "relationship_type": "RESIDES_AT",
+      "target_node_id": "Concept_Gurukula",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Education",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "SB 7.12.1 states brahmacārī living in gurukula.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_010",
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "Concept_Brahmacari",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_CHARACTERIZED_BY",
+      "target_node_id": "Concept_Danta",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "'dānto' qualifies the brahmacārī in the verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "751010_RC1_DURBAN_S13_T000",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 paragraph 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa is the principal character of the narrative.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_SudamaVipra",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 paragraph 1",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Sudāmā Vipra named as the friend reminded of the episode.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "Concept_Gurukula",
+      "source_node_type": "Concept",
+      "relationship_type": "LOCATED_IN",
+      "target_node_id": "Concept_TexasGurukula",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_006"
+      ],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "ISKCON gurukula stated to be in Texas.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to ISKCON gurukula instance in claim CL_008.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "Concept_Gurukula",
+      "source_node_type": "Concept",
+      "relationship_type": "LOCATED_IN",
+      "target_node_id": "Concept_Vrndavana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_006"
+      ],
+      "domain_tags": [
+        "Education",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "ISKCON gurukula stated to be opening in Vṛndāvana.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to ISKCON gurukula instance in claim CL_008.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_CL_009",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_BookDistribution",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turns T004–T015",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_007"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim describes the book distribution/finance activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_017",
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "Concept_ParaBhakti",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_KnowledgeTransmission",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 paragraph 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Parā bhakti to Lord and guru revealed as the secret through which knowledge comes.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_018",
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "751010_RC1_DURBAN_S13_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_SubmissiveInquiry",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes the praṇipāta/paripraśna/sevā approach.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_019",
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "Concept_ServiceToGuru",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_SubmissiveInquiry",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "sevā is one member of the praṇipāta/paripraśna/sevā triad.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "751010_RC1_DURBAN_S13_REL_020",
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "source_node_id": "Concept_BonaFideSpiritualMaster",
+      "source_node_type": "Concept",
+      "relationship_type": "TRANSMITS_KNOWLEDGE_TO",
+      "target_node_id": "Concept_SincereDisciple",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 paragraph 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "751010_RC1_DURBAN_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Core relation of CL_001 scoped between the two concepts.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "751010_RC1_DURBAN_S13_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 paragraph 1",
+      "canonical_source_reference": "Room Conversation, Durban, 10 Oct 1975, S13",
+      "raw_text_pointer": "If the spiritual master is bona fide and the disciple is very sincere, then the knowledge is immediately there.",
+      "short_evidence_phrase": "knowledge immediately there",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct spoken statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "751010_RC1_DURBAN_S13_EV_002",
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S13 paragraph 1",
+      "canonical_source_reference": "Śvetāśvatara Upaniṣad 6.23",
+      "raw_text_pointer": "yasya deve parā bhaktir yathā deve tathā gurau",
+      "short_evidence_phrase": "yasya deve parā bhaktiḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit verse quotation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "751010_RC1_DURBAN_S13_EV_003",
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S13 paragraph 2",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 7.12.1",
+      "raw_text_pointer": "brahmacārī guru-kule vasan dānto guror hitau",
+      "short_evidence_phrase": "brahmacārī guru-kule vasan dānto",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit verse quotation with reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "751010_RC1_DURBAN_S13_EV_004",
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S13 paragraph 2",
+      "canonical_source_reference": "Bhagavad-gītā 4.34",
+      "raw_text_pointer": "tad viddhi praṇipātena paripraśnena sevayā",
+      "short_evidence_phrase": "praṇipātena paripraśnena sevayā",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit verse quotation with reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "751010_RC1_DURBAN_S13_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 paragraph 1",
+      "canonical_source_reference": "Room Conversation, Durban, 10 Oct 1975, S13",
+      "raw_text_pointer": "There is story, one day Kṛṣṇa went to collect dry wood from the forest... This story was being reminded to His one friend, Sudāmā Vipra.",
+      "short_evidence_phrase": "Kṛṣṇa collecting wood in the forest",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrative recounted by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "751010_RC1_DURBAN_S13_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 paragraph 2",
+      "canonical_source_reference": "Room Conversation, Durban, 10 Oct 1975, S13",
+      "raw_text_pointer": "So we have already one gurukula, in Texas... And another gurukula just going to open in Vṛndāvana.",
+      "short_evidence_phrase": "gurukula in Texas and Vṛndāvana",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct organizational statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "751010_RC1_DURBAN_S13_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turns T004–T010",
+      "canonical_source_reference": "Room Conversation, Durban, 10 Oct 1975, S13",
+      "raw_text_pointer": "We have got expenditure to the extent of twenty lakhs per month. ... Two million.",
+      "short_evidence_phrase": "twenty lakhs per month expenditure",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct financial statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "751010_RC1_DURBAN_S13_SSN_CIT_001",
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śvetāśvatara Upaniṣad",
+      "source_reference": "Śvetāśvatara Upaniṣad 6.23",
+      "citation_text_or_pointer": "yasya deve parā bhaktir yathā deve tathā gurau",
+      "quoted_text_as_appears": "yasya deve parā bhaktir yathā deve tathā gurau",
+      "quoted_text_iast": "yasya deve parā bhaktir yathā deve tathā gurau",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "ŚU 6.23",
+      "appears_in_paragraph_id": "751010_RC1_DURBAN_S13_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "751010_RC1_DURBAN_S13_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_ParaBhakti",
+        "Concept_BonaFideSpiritualMaster"
+      ],
+      "normalized_reference_candidate": "SU_6_23",
+      "quoted_source_work_type": "upanisad",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yasya deve parā bhaktir",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Svetasvatara Upanisad",
+      "canonical_passage_candidate_id": "SU_6_23",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 paragraph 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with reference marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "751010_RC1_DURBAN_S13_SSN_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "Śrīmad-Bhāgavatam 7.12.1",
+      "citation_text_or_pointer": "brahmacārī guru-kule vasan dānto guror hitau",
+      "quoted_text_as_appears": "brahmacārī guru-kule vasan dānto guror hitau",
+      "quoted_text_iast": "brahmacārī guru-kule vasan dānto guror hitau",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 7.12.1",
+      "appears_in_paragraph_id": "751010_RC1_DURBAN_S13_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "751010_RC1_DURBAN_S13_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Brahmacari",
+        "Concept_Gurukula",
+        "Concept_Danta"
+      ],
+      "normalized_reference_candidate": "SB_7_12_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (Śrīla Prabhupāda translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "brahmacārī guru-kule vasan",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_7_12_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_7_12_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_7_12_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Partial verse quoted with explicit SB 7.12.1 reference.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "751010_RC1_DURBAN_S13_SSN_CIT_003",
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bhagavad-gītā 4.34",
+      "citation_text_or_pointer": "tad viddhi praṇipātena paripraśnena sevayā",
+      "quoted_text_as_appears": "tad viddhi praṇipātena paripraśnena sevayā",
+      "quoted_text_iast": "tad viddhi praṇipātena paripraśnena sevayā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 4.34",
+      "appears_in_paragraph_id": "751010_RC1_DURBAN_S13_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "751010_RC1_DURBAN_S13_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SubmissiveInquiry",
+        "Concept_ServiceToGuru"
+      ],
+      "normalized_reference_candidate": "BG_4_34",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrī Kṛṣṇa (Śrīla Prabhupāda translation/purport, Bhagavad-gītā As It Is)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tad viddhi praṇipātena",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gita As It Is",
+      "canonical_passage_candidate_id": "BG_4_34",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_34_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_34_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 paragraph 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Partial verse quoted with explicit BG 4.34 reference; the full verse and purport appear in context segment S12.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "751010_RC1_DURBAN_S13_PC_001",
+      "applies_to_verse_ids": [
+        "SB_7_12_1",
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Gurukula training and knowledge-reception sequence",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "S13 paragraphs 1-2",
+      "central_claim_id": "751010_RC1_DURBAN_S13_CL_006",
+      "related_concept_ids": [
+        "Concept_Gurukula",
+        "Concept_Brahmacari",
+        "Concept_SubmissiveInquiry",
+        "Concept_KnowledgeTransmission"
+      ],
+      "domain_tags": [
+        "Education",
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "751010_RC1_DURBAN_S13_PC_001_STEP_001",
+          "step_label": "sent to gurukula",
+          "step_description": "The student is sent to the gurukula regardless of social rank.",
+          "source_text_reference": "S13 paragraph 1",
+          "related_concept_ids": [
+            "Concept_Gurukula"
+          ],
+          "leads_to_step_id": "751010_RC1_DURBAN_S13_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "751010_RC1_DURBAN_S13_PC_001_STEP_002",
+          "step_label": "lives submissively, serving guru",
+          "step_description": "The brahmacārī lives submissively (dānta), approaching with praṇipāta, paripraśna and sevā, only for the guru's benefit.",
+          "source_text_reference": "S13 paragraph 2",
+          "related_concept_ids": [
+            "Concept_Brahmacari",
+            "Concept_SubmissiveInquiry",
+            "Concept_ServiceToGuru"
+          ],
+          "leads_to_step_id": "751010_RC1_DURBAN_S13_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "751010_RC1_DURBAN_S13_PC_001_STEP_003",
+          "step_label": "guru teaches open-heartedly out of affection",
+          "step_description": "Seeing the student's service and submission, the guru out of affection teaches open-heartedly, on the basis of love, not money.",
+          "source_text_reference": "S13 paragraph 2",
+          "related_concept_ids": [
+            "Concept_BonaFideSpiritualMaster"
+          ],
+          "leads_to_step_id": "751010_RC1_DURBAN_S13_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "751010_RC1_DURBAN_S13_PC_001_STEP_004",
+          "step_label": "knowledge received immediately",
+          "step_description": "With bona fide guru and sincere disciple, the knowledge is immediately there.",
+          "source_text_reference": "S13 paragraph 1",
+          "related_concept_ids": [
+            "Concept_KnowledgeTransmission"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 83,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence clearly assembled across the teaching turn; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "751010_RC1_DURBAN_S13_INS_001",
+      "applies_to_verse_ids": [
+        "BG_4_34"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Approach a bona fide spiritual master and receive knowledge through submission (praṇipāta), relevant inquiry (paripraśna), and service (sevā).",
+      "basis_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SubmissiveInquiry",
+        "Concept_BonaFideSpiritualMaster"
+      ],
+      "source_text_reference": "S13 paragraph 2",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "guru_tattva"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Scripture-based instruction; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "751010_RC1_DURBAN_S13_INS_002",
+      "applies_to_verse_ids": [
+        "SB_7_12_1"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "A brahmacārī should live at gurukula submissively, acting only for the guru's benefit without personal motive.",
+      "basis_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Brahmacari",
+        "Concept_Gurukula",
+        "Concept_Danta"
+      ],
+      "source_text_reference": "S13 paragraph 2",
+      "application_domains": [
+        "devotee_training",
+        "education"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Scripture-based; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "751010_RC1_DURBAN_S13_INS_003",
+      "applies_to_verse_ids": [
+        "SU_6_23"
+      ],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Cultivate supreme devotion (parā bhakti) for the Supreme Lord and equally for the spiritual master; this is the secret of success in spiritual life.",
+      "basis_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_ParaBhakti",
+        "Concept_BonaFideSpiritualMaster"
+      ],
+      "source_text_reference": "S13 paragraph 1",
+      "application_domains": [
+        "devotee_training",
+        "guru_tattva",
+        "preaching_content"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Scripture-based; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "751010_RC1_DURBAN_S13_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751010_RC1_DURBAN_S13"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Kṛṣṇa collecting firewood and stranded in the forest at gurukula",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "While attending gurukula, Kṛṣṇa went to collect dry wood in the forest; sudden rain stranded the party, who passed the whole night in great difficulty amid torrents of rain, and the guru with other students searched them out the next morning. Kṛṣṇa later reminded His friend Sudāmā Vipra of that night of suffering — showing that even the Supreme Lord served the guru as a menial servant.",
+      "characters_or_persons": [
+        "Kṛṣṇa",
+        "Sudāmā Vipra",
+        "the guru"
+      ],
+      "places": [
+        "forest (near the gurukula)"
+      ],
+      "time_context": "Kṛṣṇa's gurukula period",
+      "source_text_reference": "S13 paragraph 1",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "751010_RC1_DURBAN_S13_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_SudamaVipra",
+        "Concept_Gurukula",
+        "Concept_ServiceToGuru"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "751010_RC1_DURBAN_S13_IC_002"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Education",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Narrative clearly told by Prabhupāda; Kṛṣṇa-tattva sensitive and doctrinal use must be tied to supported claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational retelling; doctrinal use requires confirmation against canonical SB/CC līlā source.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Epistemology",
+    "Bhakti Science",
+    "Education",
+    "Sādhana and Practice",
+    "Theology / Bhagavat-tattva",
+    "History / Sacred History",
+    "Ethics and Character",
+    "Preaching and Mission Layer",
+    "Economics"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "SENSITIVE_TOPIC_GURU_TATTVA",
+      "description": "Segment centers on guru-tattva and the guru-disciple process; requires senior review.",
+      "related_node_ids": [
+        "751010_RC1_DURBAN_S13_CL_001",
+        "751010_RC1_DURBAN_S13_CL_005",
+        "751010_RC1_DURBAN_S13_CL_006",
+        "751010_RC1_DURBAN_S13_INS_001"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_type": "SENSITIVE_TOPIC_KRISHNA_TATTVA",
+      "description": "Story and claim involve Kṛṣṇa as the Supreme Lord attending gurukula; Kṛṣṇa-tattva sensitivity.",
+      "related_node_ids": [
+        "751010_RC1_DURBAN_S13_CL_004",
+        "751010_RC1_DURBAN_S13_ST_001",
+        "Concept_Krishna"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (domain-to-domain comparison) is present in the target segment; the Kṛṣṇa forest episode is a narrative/līlā example, captured under stories_or_events.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No view is refuted in the target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes",
+      "description": "No substantive audience question is present in the target segment; audience turns are only short acknowledgements and a figure clarification (book distribution totals), which carry no doctrinal question.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not provided; timestamp_status PENDING_ALIGNMENT with segment ids preserved.",
+      "impact": "low",
+      "action_required": "align_later_without_re_extraction"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority discrepancy: the target-segment speaker_turns manifest marks Prabhupāda turns as P0B, but the lecture metadata authority block and the mandatory RC-class inheritance rule classify this room conversation (RC1) as P0C with can_define_siddhanta=false. Resolved to P0C on all Prabhupāda-authored nodes per the overriding inheritance rule; quoted scriptures keep their own authority (S1 / P0A).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Doctrinal content (guru-disciple process, parā bhakti, brahmacārī duties) is scripture-grounded; a human may wish to confirm whether any claim warrants a higher tier. Not acted on here.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Guru-tattva and Kṛṣṇa-tattva present; senior_review_required set on affected nodes.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The opening teaching turn (T000, 'But this is the process...') continues the BG 4.34 praṇipāta/paripraśna/sevā theme introduced in S12; BG 4.34 and its purport were recited there. Cross-segment link candidate recorded.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies, refuted_views, question_nodes, answer_nodes empty; reasons in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 13,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 11,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS"
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "751010_RC1_DURBAN_S13_XSL_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "751010_RC1_DURBAN_S13_CL_006",
+      "to_segment_id": "751010_RC1_DURBAN_S12",
+      "to_reference_hint": "BG 4.34 (tad viddhi praṇipātena paripraśnena sevayā) full verse, translation and purport recited in S12",
+      "evidence_span_or_pointer": "S13 paragraph 2: 'That is tad viddhi praṇipātena paripraśnena sevayā Bg. 4.34.' — re-invokes the verse first quoted and purported in S12.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same verse explicitly reused; prior segment holds the full recitation and purport.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "751010_RC1_DURBAN_S13_XSL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "751010_RC1_DURBAN_S13_T000",
+      "to_segment_id": "751010_RC1_DURBAN_S12",
+      "to_reference_hint": "Guru-disciple submission/service theme and Prabhupāda's example of his Western disciples serving as menial servants (S12).",
+      "evidence_span_or_pointer": "S13 opening 'But this is the process.' continues the discussion of praṇipāta/paripraśna/sevā and the bona fide guru-disciple relationship begun in S12.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "751010_RC1_DURBAN_S13_XSL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "751010_RC1_DURBAN_S13_CL_009",
+      "to_segment_id": "751010_RC1_DURBAN_S14",
+      "to_reference_hint": "Book distribution figures and mission finances continue in S14 (75,000 books/month, pricing).",
+      "evidence_span_or_pointer": "S13 closing turns on expenditure and book distribution flow directly into S14's distribution figures.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct continuation of the book-distribution/finance thread into the next segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema/domains was required; the segment maps cleanly to existing domains (epistemology, bhakti science, education), node types, and relationship verbs.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "751010_RC1_DURBAN_S13",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node/edge ids use the 751010_RC1_DURBAN_S13_ prefix; canonical concept ids (Concept_*) are shared-registry ids by design and are intentionally not segment-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Even Kṛṣṇa... had to go to the gurukula and serve the guru as a menial servant",
+        "why_flagged": "Statement about the Supreme Lord submitting to a guru can be misread without proper tattva context; must be framed as Kṛṣṇa's exemplary pastime, not as a limitation on His supremacy.",
+        "handling": "Flagged senior_review_required; doctrinal_use_allowed=false on the story node."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Even Kṛṣṇa, the Supreme Personality of Godhead, voluntarily enacted the role of a gurukula student serving the spiritual master, to set the perfect example — His supremacy being undiminished.",
+    "notes": "No phrase collapses jīva–Īśvara or personalist distinctions; main sensitivity is the Kṛṣṇa-as-student pastime and guru-tattva."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-09T13:27:20"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the manifest P0B vs RC-class P0C authority discrepancy with a human reviewer.",
+      "Supply input_file_trace (file name/hash/offsets) for full traceability."
+    ],
+    "minor_improvements": [
+      "Confirm ŚU 6.23 vs its parallel occurrences for citation-registry normalization.",
+      "Verify the Kṛṣṇa firewood/Sudāmā gurukula episode against the canonical Bhāgavatam līlā source."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

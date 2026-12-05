@@ -1,0 +1,3442 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750721_MW_SAN_FRANCISCO_S13",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750721_MW_SAN_FRANCISCO.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13",
+    "lecture_id": "750721_MW_SAN_FRANCISCO",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750721_MW_SAN_FRANCISCO_S13",
+    "segment_index": 13,
+    "total_segments": 13,
+    "previous_segment_id": "750721_MW_SAN_FRANCISCO_S12",
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750721_MW_SAN_FRANCISCO_S13>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750721_MW_SAN_FRANCISCO_S13>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit (Gurv-aṣṭaka) and Bengali (Narottama dāsa Ṭhākura song) phrases embedded.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker) with devotee questioners",
+    "section_type": "qa_segment",
+    "date": "1975-07-21",
+    "place": "San Francisco",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750721_MW_SAN_FRANCISCO_S13",
+    "canonical_source_reference": "Morning Walk, San Francisco, July 21, 1975 — segment 13",
+    "raw_text_ref": "750721_MW_SAN_FRANCISCO_S13 target markers",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750721_MW_SAN_FRANCISCO",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-07-21",
+    "location": "San Francisco",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750721_MW_SAN_FRANCISCO_S13",
+    "segment_index": 13,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Jayādvaita: We are. All of us. Prabhupāda: Yes. Yasya prasādād bhagavat-prasādaḥ. If you get guru's kṛpā, then automatically you get Kṛṣṇa. ... Prabhupāda: That you do not require to question. [end]",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T001",
+        "speaker": "Jayādvaita",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We are. All of us.",
+        "source_text_reference": "S13 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Yasya prasādād bhagavat-prasādaḥ. If you get guru's kṛpā, then automatically you get Kṛṣṇa.",
+        "source_text_reference": "S13 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T003",
+        "speaker": "Nārāyaṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Guru-kṛpā only comes by pleasing the spiritual master, Śrīla Prabhupāda?",
+        "source_text_reference": "S13 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Otherwise how?",
+        "source_text_reference": "S13 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T005",
+        "speaker": "Nārāyaṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Excuse me?",
+        "source_text_reference": "S13 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Otherwise how it can come?",
+        "source_text_reference": "S13 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T007",
+        "speaker": "Nārāyaṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So those disciples who don't have opportunity to see you or speak with you...",
+        "source_text_reference": "S13 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "That he was speaking, vāṇī and vapuḥ. Even if you don't see his body, you take his word, vāṇī.",
+        "source_text_reference": "S13 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T009",
+        "speaker": "Nārāyaṇa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But how do they know they're pleasing you, Śrīla Prabhupāda?",
+        "source_text_reference": "S13 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "If you actually follow the words of guru, that means he is pleased. And if you do not follow, how he can be pleased?",
+        "source_text_reference": "S13 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T011",
+        "speaker": "Sudāmā",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Not only that, but your mercy is spread everywhere, and if we take advantage, you told us once, then we will feel the result.",
+        "source_text_reference": "S13 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S13 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T013",
+        "speaker": "Jayādvaita",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "And if we have faith in what the guru says, then automatically we'll do that.",
+        "source_text_reference": "S13 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. My Guru Mahārāja passed in 1936, and I started this movement in 1965, thirty years after. Then? I am getting the mercy of guru. This is vāṇī. Even the guru is not physically present, if you follow the vāṇī, then you are getting help.",
+        "source_text_reference": "S13 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T015",
+        "speaker": "Sudāmā",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "So there's no question of ever separation as long as the disciple follows the instruction of guru.",
+        "source_text_reference": "S13 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. Cakhu-dān dilo jei... What is that, next one?",
+        "source_text_reference": "S13 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T017",
+        "speaker": "Sudāmā",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "bn",
+        "turn_script": "Latin",
+        "text_or_pointer": "Cakhu-dān dilo jei, janme janme prabhu sei.",
+        "source_text_reference": "S13 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Janme janme prabhu sei. So where there is separation? Who has opened your eyes, he is birth after birth your prabhu.",
+        "source_text_reference": "S13 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T019",
+        "speaker": "Kṛṣṇadāsa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You never feel any intense separation from your spiritual master?",
+        "source_text_reference": "S13 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750721_MW_SAN_FRANCISCO_S13_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That you do not require to question. [end]",
+        "source_text_reference": "S13 turn 20",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750721_MW_SAN_FRANCISCO_S13",
+    "paragraphs": [
+      {
+        "paragraph_id": "750721_MW_SAN_FRANCISCO_S13_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Full target-segment dialogue, turns T001–T020.",
+        "source_text_reference": "S13 full segment",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk San Francisco 1975-07-21, Segment 13 (guru-kṛpā, vāṇī-vapuḥ)",
+      "work_id": "750721_MW_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_node_id": "750721_MW_SAN_FRANCISCO",
+      "source_text_reference": "S13 full segment",
+      "canonical_source_reference": "Morning Walk, San Francisco, July 21, 1975 — segment 13",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundary and identity explicitly marked in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T002 — yasya prasādād bhagavat-prasādaḥ",
+      "work_id": "750721_MW_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13",
+      "source_text_reference": "S13 turn 2",
+      "canonical_source_reference": "Morning Walk 1975-07-21 SF, turn 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T008 — vāṇī and vapuḥ",
+      "work_id": "750721_MW_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13",
+      "source_text_reference": "S13 turn 8",
+      "canonical_source_reference": "Morning Walk 1975-07-21 SF, turn 8",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T010 — following guru's words = pleasing",
+      "work_id": "750721_MW_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13",
+      "source_text_reference": "S13 turn 10",
+      "canonical_source_reference": "Morning Walk 1975-07-21 SF, turn 10",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T014 — vāṇī help despite guru's physical absence",
+      "work_id": "750721_MW_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13",
+      "source_text_reference": "S13 turn 14",
+      "canonical_source_reference": "Morning Walk 1975-07-21 SF, turn 14",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T018",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T018 — janme janme prabhu sei, no separation",
+      "work_id": "750721_MW_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 18,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13",
+      "source_text_reference": "S13 turn 18",
+      "canonical_source_reference": "Morning Walk 1975-07-21 SF, turn 18",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Yes. Yasya prasādād bhagavat-prasādaḥ. If you get guru's kṛpā, then automatically you get Kṛṣṇa.",
+      "english_rendering_for_retrieval": "By the mercy of the spiritual master one obtains the mercy of the Lord; if one gets the guru's mercy, one automatically attains Kṛṣṇa.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_ref": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T002",
+      "parent_paragraph_id": "750721_MW_SAN_FRANCISCO_S13_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Yes. Yasya prasādād bhagavat-prasādaḥ. If you get guru's kṛpā, then automatically you get Kṛṣṇa.",
+      "source_text_reference": "S13 turn 2",
+      "summary": "Mercy of guru yields mercy of Kṛṣṇa; guru's grace gives automatic access to Kṛṣṇa.",
+      "answers_questions": [
+        "How is Kṛṣṇa obtained through the spiritual master?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_001",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_002"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement; guru-tattva sensitivity and conversational authority lower the band slightly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "That he was speaking, vāṇī and vapuḥ. Even if you don't see his body, you take his word, vāṇī.",
+      "english_rendering_for_retrieval": "The guru exists in two features — vāṇī (his words/instructions) and vapuḥ (his physical body). Even without seeing his body, one accepts his word (vāṇī).",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_ref": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T008",
+      "parent_paragraph_id": "750721_MW_SAN_FRANCISCO_S13_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "That he was speaking, vāṇī and vapuḥ. Even if you don't see his body, you take his word, vāṇī.",
+      "source_text_reference": "S13 turn 8",
+      "summary": "Guru has two features: vāṇī (words) and vapuḥ (body); one takes the vāṇī even in the body's absence.",
+      "answers_questions": [
+        "How can disciples without access to the guru's body still connect with him?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_005",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear vāṇī/vapuḥ distinction; references prior-segment discussion ('That he was speaking').",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If you actually follow the words of guru, that means he is pleased. And if you do not follow, how he can be pleased?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_ref": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T010",
+      "parent_paragraph_id": "750721_MW_SAN_FRANCISCO_S13_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "If you actually follow the words of guru, that means he is pleased. And if you do not follow, how he can be pleased?",
+      "source_text_reference": "S13 turn 10",
+      "summary": "Pleasing the guru means actually following his words; non-compliance cannot please him.",
+      "answers_questions": [
+        "How does a disciple know he is pleasing the guru?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_002",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_004",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_015"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer defining how one pleases the guru.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Yes. My Guru Mahārāja passed in 1936, and I started this movement in 1965, thirty years after. Then? I am getting the mercy of guru. This is vāṇī. Even the guru is not physically present, if you follow the vāṇī, then you are getting help.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_ref": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T014",
+      "parent_paragraph_id": "750721_MW_SAN_FRANCISCO_S13_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Yes. My Guru Mahārāja passed in 1936, and I started this movement in 1965, thirty years after. Then? I am getting the mercy of guru. This is vāṇī. Even the guru is not physically present, if you follow the vāṇī, then you are getting help.",
+      "source_text_reference": "S13 turn 14",
+      "summary": "Even without the guru's physical presence, following his vāṇī brings his mercy and help — exemplified by Prabhupāda receiving his guru's mercy decades after his guru's 1936 departure.",
+      "answers_questions": [
+        "Can the guru's mercy be received in his physical absence?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_007",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_INS_001"
+      ],
+      "story_or_event_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Teaching with explicit personal illustration; dates stated directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Janme janme prabhu sei. So where there is separation? Who has opened your eyes, he is birth after birth your prabhu.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "parent_ref": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T018",
+      "parent_paragraph_id": "750721_MW_SAN_FRANCISCO_S13_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Janme janme prabhu sei. So where there is separation? Who has opened your eyes, he is birth after birth your prabhu.",
+      "source_text_reference": "S13 turn 18",
+      "summary": "When the disciple follows the guru's instructions there is no separation; the one who gave spiritual sight is the disciple's master birth after birth.",
+      "answers_questions": [
+        "Is there separation from the guru?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_009",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_010",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching anchored on a quoted ācārya-song line; separation/union is a rasa/bhāva-adjacent sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_ST_vani",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vāṇī",
+      "legacy_transliteration": "vani",
+      "base_form": "vāṇī",
+      "english_gloss": "words, speech, instructions (of the guru)",
+      "grammar_note": "feminine noun; here the guru's transmitted instructions",
+      "source_text_reference": "S13 turn 8, turn 14",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_GuruVani"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_ST_vapuh"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed in context as 'word'.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_ST_vapuh",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vapuḥ",
+      "legacy_transliteration": "vapuh",
+      "base_form": "vapus",
+      "english_gloss": "body, physical form (of the guru)",
+      "grammar_note": "neuter noun; here the guru's physical presence",
+      "source_text_reference": "S13 turn 8",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_GuruVapuh"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_ST_vani"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and contextually glossed as 'body'.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_ST_gurukrpa",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "guru-kṛpā",
+      "legacy_transliteration": "guru-krpa",
+      "base_form": "guru-kṛpā",
+      "english_gloss": "mercy/grace of the spiritual master",
+      "grammar_note": "compound: guru + kṛpā (mercy)",
+      "source_text_reference": "S13 turn 2, turn 3",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "guru",
+        "kṛpā"
+      ],
+      "related_concepts": [
+        "Concept_GuruKrpa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Compound used explicitly and glossed in English.",
+      "senior_review_required": true,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SpiritualMaster",
+      "label": "Spiritual Master (Guru)",
+      "type": "domain_concept",
+      "aliases": [
+        "guru",
+        "spiritual master",
+        "prabhu"
+      ],
+      "sanskrit_labels": [
+        "guru"
+      ],
+      "description": "The bona fide spiritual master who gives spiritual vision and instruction to the disciple.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 2",
+        "S13 turn 10",
+        "S13 turn 18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Guru",
+        "Concept_BonaFideSpiritualMaster"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept; guru-tattva sensitivity requires review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GuruKrpa",
+      "label": "Mercy of the Spiritual Master (guru-kṛpā)",
+      "type": "state",
+      "aliases": [
+        "guru's grace",
+        "guru's mercy"
+      ],
+      "sanskrit_labels": [
+        "guru-kṛpā"
+      ],
+      "description": "The grace of the spiritual master, obtained by pleasing him through following his instructions.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 2",
+        "S13 turn 3"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_ST_gurukrpa"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_001",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GuruMercy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit concept; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaMercy",
+      "label": "Mercy of Kṛṣṇa (bhagavat-prasāda)",
+      "type": "state",
+      "aliases": [
+        "mercy of the Lord",
+        "bhagavat-prasāda"
+      ],
+      "sanskrit_labels": [
+        "bhagavat-prasāda"
+      ],
+      "description": "The grace of the Supreme Lord Kṛṣṇa, said to follow automatically from the mercy of the guru.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavatPrasada",
+        "Concept_MercyOfKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit in the quoted phrase and gloss.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GuruVani",
+      "label": "Vāṇī (words/instructions of the guru)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "instructions of the guru",
+        "words of the guru"
+      ],
+      "sanskrit_labels": [
+        "vāṇī"
+      ],
+      "description": "The transmitted words/instructions of the spiritual master, through which association and help continue even in the guru's physical absence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 8",
+        "S13 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 8",
+        "S13 turn 14"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_ST_vani"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_004",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vani"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and explained concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GuruVapuh",
+      "label": "Vapuḥ (physical body/presence of the guru)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "physical presence of the guru",
+        "guru's body"
+      ],
+      "sanskrit_labels": [
+        "vapuḥ"
+      ],
+      "description": "The physical body/presence of the spiritual master, contrasted with vāṇī; its absence does not block the disciple's connection via vāṇī.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 8"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_ST_vapuh"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vapuh"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named in contrast to vāṇī.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PleasingTheGuru",
+      "label": "Pleasing the Spiritual Master",
+      "type": "practice",
+      "aliases": [
+        "satisfying the guru"
+      ],
+      "sanskrit_labels": [],
+      "description": "The act by which guru-kṛpā is obtained; identified with actually following the guru's instructions.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 3",
+        "S13 turn 10"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_002",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SatisfyingTheGuru"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined directly in the dialogue.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FollowingGurusInstructions",
+      "label": "Following the Guru's Instructions",
+      "type": "practice",
+      "aliases": [
+        "obeying the guru's words",
+        "following vāṇī"
+      ],
+      "sanskrit_labels": [],
+      "description": "Actually carrying out the words/instructions of the guru; the means of pleasing him and of receiving help in his absence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 10",
+        "S13 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 10",
+        "S13 turn 14"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_ST_vani"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_INS_001",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ObedienceToGuru"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeatedly stated as the operative practice.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Disciple",
+      "label": "Disciple",
+      "type": "domain_concept",
+      "aliases": [
+        "student of the guru"
+      ],
+      "sanskrit_labels": [],
+      "description": "The follower of the spiritual master who receives instruction and spiritual vision.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S13 turn 15",
+        "S13 turn 18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sisya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Implicit role throughout dialogue; relationship to guru stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualVision",
+      "label": "Spiritual Vision given by the Guru (cakhu-dān)",
+      "type": "domain_concept",
+      "aliases": [
+        "opening of the eyes",
+        "gift of spiritual sight"
+      ],
+      "sanskrit_labels": [
+        "cakhu-dān"
+      ],
+      "description": "The spiritual sight bestowed by the guru ('who has opened your eyes'), establishing him as the disciple's eternal master.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 17",
+        "S13 turn 18"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 18"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CakhuDan",
+        "Concept_DivyaJnana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from the quoted Bengali line and Prabhupāda's gloss.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_BhaktisiddhantaSarasvati",
+      "label": "Bhaktisiddhānta Sarasvatī Ṭhākura (Prabhupāda's Guru Mahārāja)",
+      "type": "person",
+      "aliases": [
+        "Guru Mahārāja",
+        "Śrīla Bhaktisiddhānta Sarasvatī"
+      ],
+      "sanskrit_labels": [],
+      "description": "Śrīla Prabhupāda's spiritual master, who departed in 1936; referenced as the source of the mercy Prabhupāda continues to receive via vāṇī.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S13 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_BhaktisiddhantaSarasvatiThakura"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "'My Guru Mahārāja passed in 1936' uniquely identifies Bhaktisiddhānta Sarasvatī; identity inferred from well-established biographical fact.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_SrilaPrabhupada",
+      "label": "Śrīla Prabhupāda (A.C. Bhaktivedanta Swami)",
+      "type": "person",
+      "aliases": [
+        "Prabhupāda"
+      ],
+      "sanskrit_labels": [],
+      "description": "Primary speaker of the morning walk and disciple of Bhaktisiddhānta Sarasvatī; founder-ācārya who started the movement in 1965.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S13 turn 14"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_ACBhaktivedantaSwami"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Speaker explicitly identified in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Yasya prasādād bhagavat-prasādaḥ. If you get guru's kṛpā, then automatically you get Kṛṣṇa.",
+      "english_rendering_for_retrieval": "By the guru's mercy one obtains the Lord's mercy; receiving the guru's grace yields Kṛṣṇa automatically.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "claim_text": "By the mercy of the spiritual master one obtains the mercy of the Lord; if one gets the guru's mercy (guru-kṛpā), one automatically attains Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and grounded on a quoted ācārya prayer; conversational authority and guru-tattva sensitivity lower the band.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "[Q: Guru-kṛpā only comes by pleasing the spiritual master?] Otherwise how? Otherwise how it can come?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "claim_text": "Guru-kṛpā comes only by pleasing the spiritual master; there is no other way for it to come.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turns 3–6",
+      "basis_chunk_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda affirms the questioner's proposition via rhetorical 'Otherwise how?' rather than a full statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If you actually follow the words of guru, that means he is pleased. And if you do not follow, how he can be pleased?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "claim_text": "Pleasing the guru means actually following his words/instructions; failing to follow cannot please him.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit, direct definition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "That he was speaking, vāṇī and vapuḥ. Even if you don't see his body, you take his word, vāṇī.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "claim_text": "The spiritual master exists in two features — vāṇī (his words/instructions) and vapuḥ (his physical body); even without seeing the body, the disciple accepts his word (vāṇī).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit vāṇī/vapuḥ distinction stated directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Even the guru is not physically present, if you follow the vāṇī, then you are getting help.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "claim_text": "Even when the spiritual master is not physically present, by following his vāṇī (instructions) the disciple receives the guru's mercy and help.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 14",
+      "basis_chunk_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated and reinforced by personal example.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "So where there is separation? Who has opened your eyes, he is birth after birth your prabhu.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "claim_text": "When the disciple follows the guru's instruction there is no separation; the one who has opened the disciple's (spiritual) eyes is his master birth after birth (janme janme prabhu sei).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 18",
+      "basis_chunk_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated directly and grounded on a quoted ācārya-song line; separation/union is bhāva-adjacent sensitive material.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 2 (Yasya prasādād bhagavat-prasādaḥ)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda grounds the claim on the cited Gurv-aṣṭaka line.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "Concept_GuruKrpa",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_KrishnaMercy",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "'If you get guru's kṛpā, then automatically you get Kṛṣṇa' states the directional link.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly asserts the vāṇī/vapuḥ claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "Concept_GuruVani",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_GuruVapuh",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "vāṇī and vapuḥ named as two distinct features of the guru.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn explicitly asserts the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "SUPPORTS_CLAIM",
+      "target_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 14",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Personal account offered as living proof of receiving the guru's mercy via vāṇī.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn explicitly asserts the no-separation claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turns 16–18 (Cakhu-dān dilo jei, janme janme prabhu sei)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The quoted ācārya-song line grounds the eternal-master claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "Concept_PleasingTheGuru",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_GuruKrpa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turns 3–6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru-kṛpā comes only by pleasing the guru.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_FollowingGurusInstructions",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 8, turn 14",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to follow vāṇī prescribes the practice of following the guru's instructions.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S13 turns 3–6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct in-segment Q&A pairing.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_BhaktisiddhantaSarasvati",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 14",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru Mahārāja is the referenced person in the anecdote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "Concept_PleasingTheGuru",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_FollowingGurusInstructions",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "'If you actually follow the words of guru, that means he is pleased' equates the two.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "Concept_SpiritualMaster",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SpiritualVision",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "'Who has opened your eyes, he is ... your prabhu' defines the guru by the gift of spiritual sight.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "Concept_SpiritualMaster",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_Disciple",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Guru as eternal master of the disciple ('janme janme prabhu sei') implies the instructing relationship.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "Person_SrilaPrabhupada",
+      "source_node_type": "Concept",
+      "relationship_type": "RECEIVES_INSTRUCTION_FROM",
+      "target_node_id": "Person_BhaktisiddhantaSarasvati",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 14",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda says he is receiving his Guru Mahārāja's mercy via vāṇī.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_003",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_ANS_003",
+      "target_node_type": "Answer",
+      "source_text_reference": "S13 turns 15–18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Sudāmā's separation statement is answered by Prabhupāda's 'No ... janme janme prabhu sei'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 2",
+      "canonical_source_reference": "Morning Walk 1975-07-21 SF, turn 2",
+      "raw_text_pointer": "Yes. Yasya prasādād bhagavat-prasādaḥ. If you get guru's kṛpā, then automatically you get Kṛṣṇa.",
+      "short_evidence_phrase": "Yasya prasādād bhagavat-prasādaḥ",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim transcript line.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turns 3–10",
+      "canonical_source_reference": "Morning Walk 1975-07-21 SF, turns 3–10",
+      "raw_text_pointer": "Otherwise how? ... If you actually follow the words of guru, that means he is pleased. And if you do not follow, how he can be pleased?",
+      "short_evidence_phrase": "follow the words of guru = he is pleased",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim transcript lines across the Q&A exchange.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 8, turn 14",
+      "canonical_source_reference": "Morning Walk 1975-07-21 SF, turns 8 & 14",
+      "raw_text_pointer": "That he was speaking, vāṇī and vapuḥ. ... My Guru Mahārāja passed in 1936, and I started this movement in 1965 ... I am getting the mercy of guru. This is vāṇī.",
+      "short_evidence_phrase": "vāṇī and vapuḥ; getting mercy via vāṇī",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim transcript lines including the personal example.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turns 16–18",
+      "canonical_source_reference": "Morning Walk 1975-07-21 SF, turns 16–18",
+      "raw_text_pointer": "Cakhu-dān dilo jei... Janme janme prabhu sei. So where there is separation? Who has opened your eyes, he is birth after birth your prabhu.",
+      "short_evidence_phrase": "janme janme prabhu sei — no separation",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim transcript lines including the quoted ācārya-song line.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrī Śrī Gurv-aṣṭaka (by Viśvanātha Cakravartī Ṭhākura)",
+      "source_reference": "Gurv-aṣṭaka, verse 8 (yasya prasādād bhagavat-prasādo yasyāprasādān na gatiḥ kuto 'pi)",
+      "citation_text_or_pointer": "S13 turn 2 — quoted partial line",
+      "quoted_text_as_appears": "Yasya prasādād bhagavat-prasādaḥ",
+      "quoted_text_iast": "yasya prasādād bhagavat-prasādaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "By the mercy of the spiritual master one receives the mercy of the Lord.",
+      "citation_marker_text": "Yasya prasādād bhagavat-prasādaḥ",
+      "appears_in_paragraph_id": "750721_MW_SAN_FRANCISCO_S13_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_GuruKrpa",
+        "Concept_KrishnaMercy"
+      ],
+      "normalized_reference_candidate": "Gurv-astaka 8",
+      "quoted_source_work_type": "acarya_prayer",
+      "quoted_source_category": "acarya_prayer",
+      "quoted_source_author_name": "Viśvanātha Cakravartī Ṭhākura",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Gurv-aṣṭaka (eight prayers to the spiritual master)",
+      "quoted_source_opening_words": "yasya prasādād bhagavat-prasādo",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Sri Guru-vandana / Gurv-astaka corpus",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Line is a well-known Gurv-aṣṭaka phrase; exact source classification (S2 vs S3) needs registry verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrī Guru-vandanā (song by Narottama dāsa Ṭhākura)",
+      "source_reference": "Śrī Guru-vandanā — 'cakhu-dān dilo jei, janme janme prabhu sei'",
+      "citation_text_or_pointer": "S13 turns 16–18 — line prompted by Prabhupāda, completed by Sudāmā, re-stated by Prabhupāda",
+      "quoted_text_as_appears": "Cakhu-dān dilo jei, janme janme prabhu sei.",
+      "quoted_text_iast": "cakhu-dān dilo jei, janme janme prabhu sei",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "He who gave me (the gift of spiritual) eyes is my master birth after birth.",
+      "citation_marker_text": "Cakhu-dān dilo jei, janme janme prabhu sei",
+      "appears_in_paragraph_id": "750721_MW_SAN_FRANCISCO_S13_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_T016",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_T017",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_T018"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualVision",
+        "Concept_SpiritualMaster"
+      ],
+      "normalized_reference_candidate": "Narottama dasa Thakura — Sri Guru-vandana",
+      "quoted_source_work_type": "acarya_song",
+      "quoted_source_category": "acarya_song",
+      "quoted_source_author_name": "Narottama dāsa Ṭhākura",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "Bengali bhajan (Śrī Guru-vandanā / Śrī Guru-caraṇa-padma)",
+      "quoted_source_opening_words": "cakhu-dān dilo jei",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Prema-bhakti-candrikā / Narottama-dāsa bhajana corpus",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 72,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 turns 16–18",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Well-known Narottama dāsa Ṭhākura line; exact work/passage and S2-vs-S3 classification need registry verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Following the guru's vāṇī leads to Kṛṣṇa's mercy",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S13 turns 2, 10",
+      "central_claim_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_001",
+      "related_concept_ids": [
+        "Concept_FollowingGurusInstructions",
+        "Concept_PleasingTheGuru",
+        "Concept_GuruKrpa",
+        "Concept_KrishnaMercy"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Epistemology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001_STEP_001",
+          "step_label": "follow the guru's words (vāṇī)",
+          "step_description": "The disciple actually follows the instructions/words of the spiritual master.",
+          "source_text_reference": "S13 turn 10",
+          "related_concept_ids": [
+            "Concept_FollowingGurusInstructions"
+          ],
+          "leads_to_step_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001_STEP_002",
+          "step_label": "the guru is pleased",
+          "step_description": "By following his words the disciple pleases the spiritual master.",
+          "source_text_reference": "S13 turn 10",
+          "related_concept_ids": [
+            "Concept_PleasingTheGuru"
+          ],
+          "leads_to_step_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001_STEP_003",
+          "step_label": "guru-kṛpā obtained",
+          "step_description": "The pleased spiritual master bestows his mercy (guru-kṛpā).",
+          "source_text_reference": "S13 turns 2–6",
+          "related_concept_ids": [
+            "Concept_GuruKrpa"
+          ],
+          "leads_to_step_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_PC_001_STEP_004",
+          "step_label": "Kṛṣṇa's mercy / Kṛṣṇa attained",
+          "step_description": "By the guru's mercy one automatically obtains the Lord's mercy (bhagavat-prasāda) and attains Kṛṣṇa.",
+          "source_text_reference": "S13 turn 2",
+          "related_concept_ids": [
+            "Concept_KrishnaMercy"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence assembled from two clearly-related turns (yasya prasādād... and pleasing-by-following); ordering is inferential but source-grounded.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Follow the words/instructions (vāṇī) of the spiritual master; even when the guru is not physically present, by following his vāṇī one continues to receive his help and mercy.",
+      "basis_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_004",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_GuruVani",
+        "Concept_FollowingGurusInstructions"
+      ],
+      "source_text_reference": "S13 turn 8, turn 14",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated practical teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Please the spiritual master by actually carrying out his instructions; not following his words cannot please him and blocks guru-kṛpā.",
+      "basis_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_002",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_PleasingTheGuru",
+        "Concept_FollowingGurusInstructions"
+      ],
+      "source_text_reference": "S13 turns 3–10",
+      "application_domains": [
+        "devotee_training",
+        "guru_tattva",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as the means of pleasing the guru.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "biography_memory",
+      "title_or_short_label": "Prabhupāda receiving his Guru Mahārāja's mercy via vāṇī after 1936",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda states that his Guru Mahārāja (Bhaktisiddhānta Sarasvatī) departed in 1936 and that he started the movement in 1965, thirty years later; he is still receiving the mercy of his guru through vāṇī, demonstrating that help comes even when the guru is not physically present.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "Bhaktisiddhānta Sarasvatī Ṭhākura (Guru Mahārāja)"
+      ],
+      "places": [],
+      "time_context": "Guru Mahārāja departed 1936; movement started 1965",
+      "source_text_reference": "S13 turn 14",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_GuruVani",
+        "Concept_GuruKrpa",
+        "Person_BhaktisiddhantaSarasvati",
+        "Person_SrilaPrabhupada"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Prabhupāda's first-person account with explicit dates.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Personal anecdote in conversation (P0C); supports but does not independently define the vāṇī doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Epistemology",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Theology / Bhagavat-tattva",
+    "Ethics and Character",
+    "History / Sacred History",
+    "Spiritual Psychology of Love"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "SENSITIVE_TOPIC_GURU_TATTVA",
+      "description": "Entire segment is guru-tattva (guru-kṛpā, vāṇī/vapuḥ, eternal relationship with the guru, non-separation). All derived nodes carry senior_review_required: true.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No comparison/analogy (source-domain → target-domain mapping) appears in this segment; teaching proceeds by direct statement, personal example, and quoted ācārya lines.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No refuted view is presented in this segment; the 'separation' notion is answered, not framed as a doctrinal opponent position.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied in input; char offsets also absent. Stable segment-prefixed IDs used so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "citation_source_classification",
+      "layer_or_field": "scriptural_source_nodes.quoted_source_authority_code",
+      "description": "Gurv-aṣṭaka (Viśvanātha Cakravartī) and the Narottama dāsa Ṭhākura line are classified S3 pending registry verification of S2-vs-S3 status.",
+      "impact": "medium",
+      "action_required": "verify_against_authority_registry"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority reconciliation: the input per-turn data and schema field for Prabhupāda turns indicated P0B, but the lecture manifest classifies this unit as a morning walk (P0C). Per the mandatory 'Authority is INHERITED' rule (RC*/MW/IV = P0C, can_define_siddhanta=false), all extracted nodes/claims/concepts/relationships/evidence were emitted as P0C. Prabhupāda turns remain authoritative teaching but conversational-tier.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Guru-tattva throughout (guru-kṛpā, vāṇī/vapuḥ, eternal guru-disciple relationship, non-separation). senior_review_required set true on all substantive nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "'That he was speaking, vāṇī and vapuḥ' (turn 8) refers back to discussion in prior segment S12; emitted as cross_segment_link_candidate rather than importing that content.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship verbs RECEIVES_INSTRUCTION_FROM and HAS_CHARACTER used per the story/event and direction-rule vocabularies in this prompt; confirm against canonical relationship registry.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SPEAKER_ADDRESSEE_INFERRED",
+      "detail": "Person_BhaktisiddhantaSarasvati identity inferred from 'My Guru Mahārāja passed in 1936' using well-established biographical fact; flagged for verification.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 20,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 16,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority reconciled to P0C (manifest MW) despite input turn-level P0B.",
+      "Quoted ācārya sources classified S3 pending registry verification."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Guru-tattva sensitive segment; all nodes require senior review before canonical import.",
+      "S2-vs-S3 classification of quoted Gauḍīya ācārya works needs verification."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T003"
+    },
+    {
+      "question_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T003",
+      "question_text_or_pointer": "Guru-kṛpā only comes by pleasing the spiritual master?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turn 3",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T007",
+      "question_text_or_pointer": "So those disciples who don't have opportunity to see you or speak with you...? / But how do they know they're pleasing you?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turns 7 & 9",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Two linked audience turns (7 and 9) form one practical question about disciples lacking the guru's physical presence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T015",
+      "question_text_or_pointer": "So there's no question of ever separation as long as the disciple follows the instruction of guru?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turn 15",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sudāmā's proposition, confirmed and expanded by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T019",
+      "question_text_or_pointer": "You never feel any intense separation from your spiritual master?",
+      "question_type": "doubt",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turn 19",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question; Prabhupāda deflects ('That you do not require to question').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "answered_by_turn_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S13 turns 4 & 6",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Rhetorical affirmation ('Otherwise how?') confirming the questioner's proposition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "answered_by_turn_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_004",
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S13 turns 8 & 10",
+      "confidence_score_percent": 89,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "vāṇī/vapuḥ (turn 8) and follow-words-means-pleased (turn 10) together answer the two-part question about disciples lacking physical access.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "answered_by_turn_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T018",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S13 turns 16 & 18",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "'No. Cakhu-dān dilo jei... Janme janme prabhu sei. So where there is separation?' directly answers the non-separation question.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_ANS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750721_MW_SAN_FRANCISCO_S13"
+      ],
+      "answered_by_turn_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T020",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750721_MW_SAN_FRANCISCO_S13_Q_004"
+      ],
+      "basis_claim_ids": [],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S13 turn 20",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda deflects the personal question ('That you do not require to question'); no doctrinal claim extracted from the deflection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_XS_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T008",
+      "to_segment_id": "750721_MW_SAN_FRANCISCO_S12",
+      "to_reference_hint": "Prior discussion of guru-kṛpā and guru/Kṛṣṇa association ('That he was speaking, vāṇī and vapuḥ' refers back).",
+      "evidence_span_or_pointer": "S13 turn 8: 'That he was speaking, vāṇī and vapuḥ.'",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit back-reference ('That he was speaking') indicates the vāṇī/vapuḥ topic began in an earlier segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_XS_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_T011",
+      "to_segment_id": "750721_MW_SAN_FRANCISCO_S12",
+      "to_reference_hint": "'you told us once' — Sudāmā references a prior instruction of Prabhupāda about taking advantage of his spread mercy.",
+      "evidence_span_or_pointer": "S13 turn 11: 'if we take advantage, you told us once, then we will feel the result.'",
+      "confidence_score_percent": 70,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "'you told us once' points to an earlier statement not located in this segment; target segment uncertain.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable novelty: the vāṇī/vapuḥ distinction, guru-kṛpā→Kṛṣṇa progression, and eternal guru-disciple relationship are all representable with existing concept, process-chain, instruction, and relationship types. One minor observation recorded.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13_OBS_001",
+        "observation": "The vāṇī (instruction) vs vapuḥ (physical presence) distinction expresses a 'continuity of the guru relationship independent of physical presence' dimension that could warrant a dedicated guru-tattva sub-ontology link type (e.g. CONTINUES_THROUGH_VANI) if it recurs across the corpus.",
+        "why_not_captured": "Currently modeled with DISTINCT_FROM between two concepts plus a practice-instruction; a dedicated verb might capture the 'presence-independent continuity' semantics more directly.",
+        "suggested_handling": "new_relationship_type",
+        "source_text_reference": "S13 turn 8, turn 14",
+        "evidence_span_or_pointer": "'Even if you don't see his body, you take his word, vāṇī' / 'Even the guru is not physically present, if you follow the vāṇī, then you are getting help.'",
+        "confidence_score_percent": 55,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750721_MW_SAN_FRANCISCO_S13",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Segment-scoped nodes use the LECTURE_750721_MW_SAN_FRANCISCO_S13_ prefix; canonical cross-corpus concept/person IDs (Concept_*, Person_*) intentionally use registry-style stable IDs per P0.5 and are flagged merge_candidate."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_003 and REL_011 LEADS_TO edges between abstract states were scoped to the source's explicit directional statements; confirm no over-generalisation."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "If you get guru's kṛpā, then automatically you get Kṛṣṇa",
+        "why_risky": "Guru-tattva statement that, if detached from its paramparā context, could be misread; must retain qualification that guru-kṛpā is obtained by following the bona fide guru's instructions.",
+        "handling": "Kept with full context; senior_review_required true; authority held at P0C (cannot define siddhānta)."
+      },
+      {
+        "phrase": "Who has opened your eyes, he is birth after birth your prabhu",
+        "why_risky": "Eternal guru-disciple relationship / non-separation — bhāva-adjacent, guru-tattva sensitive.",
+        "handling": "Grounded on quoted ācārya line; senior review required."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Preserve verbatim and present strictly within guru-tattva/paramparā context; do not universalize beyond following the bona fide guru's instructions.",
+    "notes": "No doctrinal error detected; risk is context-sensitivity of guru-tattva, handled by P0C authority and senior review."
+  },
+  "repair_log": [
+    {
+      "issue_type": "authority_reconciliation",
+      "original_value": "Prabhupāda turns P0B (input/field default)",
+      "corrected_value": "P0C (morning-walk conversational tier) on all emitted nodes",
+      "reason": "Mandatory 'Authority is INHERITED' rule: RC*/MW/IV = P0C, can_define_siddhanta=false. Documented in validation_warnings.",
+      "review_required": true
+    },
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: question_nodes_continued -> question_nodes (+4); answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-08T23:19:41"
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify S2-vs-S3 classification of the Gurv-aṣṭaka (Viśvanātha Cakravartī) and Narottama dāsa Ṭhākura song quotations against the authority registry.",
+      "Confirm the P0B→P0C authority reconciliation is the intended policy for this morning-walk unit."
+    ],
+    "minor_improvements": [
+      "Align timestamps when available.",
+      "Confirm non-standard relationship verbs (RECEIVES_INSTRUCTION_FROM, HAS_CHARACTER) against canonical registry."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

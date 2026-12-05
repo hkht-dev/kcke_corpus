@@ -1,0 +1,2477 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "750725_MW_LOS_ANGELES_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750725_MW_LOS_ANGELES_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750725_MW_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750725_MW_LOS_ANGELES_S01",
+    "lecture_id": "750725_MW_LOS_ANGELES",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750725_MW_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "total_segments": 8,
+    "previous_segment_id": null,
+    "next_segment_id": "750725_MW_LOS_ANGELES_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750725_MW_LOS_ANGELES_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750725_MW_LOS_ANGELES_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English morning-walk conversation; no Sanskrit verse quoted in this target segment.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); devotee participants (Rādhā-vallabha, Jayādvaita, Hṛdayānanda, Satsvarūpa, Devotee)",
+    "section_type": "qa_segment",
+    "date": "1975-07-25",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750725_MW_LOS_ANGELES / segment S01",
+    "canonical_source_reference": "Morning Walk, July 25, 1975, Los Angeles, segment S01",
+    "raw_text_ref": "750725_MW_LOS_ANGELES_S01 target markers",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750725_MW_LOS_ANGELES",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-07-25",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750725_MW_LOS_ANGELES_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment transcript of the morning-walk dialogue: devotees relay scientists'/Darwinian claims (facts vs faith, geometric reproduction, variation and survival, species change) and Śrīla Prabhupāda critiques them as blind faith, accident-worship, and unverifiable 'post-dated check' promises, and rejects false humility.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...book?",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T004",
+        "speaker": "Rādhā-vallabha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, it seems that they're complaining that people are depending on faith for their knowledge. So their claim is that \"We do not depend on this faith. We simply take a group of facts... we develop a theory which will explain them.\"",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Theory is not faith? Theory is not faith?",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is faith, I can say, blind faith.",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Who made that geometric?",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Ah, accident. [laughter] That's all.",
+        "source_text_reference": "S01 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is already there. You are living more than the ants. That is already there.",
+        "source_text_reference": "S01 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Can they increase the life period of an ant?",
+        "source_text_reference": "S01 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "\"Can happen.\" That post-dated check again. This is the only shelter, post-dated check.",
+        "source_text_reference": "S01 turn 22",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T026",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Why we should be humble? We are not foolish men, that we shall be humble. We must be proud of our knowledge. You are foolish; you become humble. The dog is humble; man is not humble...",
+        "source_text_reference": "S01 turn 26",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750725_MW_LOS_ANGELES_S01_T028",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What is that original species?",
+        "source_text_reference": "S01 turn 28",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750725_MW_LOS_ANGELES_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk 1975-07-25 Los Angeles, Segment S01",
+      "work_id": "750725_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_750725_MW_LOS_ANGELES",
+      "source_text_reference": "S01 full segment",
+      "canonical_source_reference": "Morning Walk, July 25, 1975, Los Angeles, S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_T022",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T022 — post-dated check",
+      "work_id": "750725_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 22,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 22",
+      "canonical_source_reference": "Morning Walk, July 25, 1975, Los Angeles, S01 T022",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_T026",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T026 — false humility / dog analogy",
+      "work_id": "750725_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 26,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 26",
+      "canonical_source_reference": "Morning Walk, July 25, 1975, Los Angeles, S01 T026",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_T025",
+      "node_type": "AudienceContext",
+      "label": "Satsvarūpa objection — scientists claim humility",
+      "work_id": "750725_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 25,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "parent_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01",
+      "source_text_reference": "S01 turn 25",
+      "canonical_source_reference": "Morning Walk, July 25, 1975, Los Angeles, S01 T025",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative relay/objection.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750725_MW_LOS_ANGELES_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Theory is not faith? ... So that is faith. ... That is faith, I can say, blind faith.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_750725_MW_LOS_ANGELES_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "When devotees relay that scientists depend on theories built from facts rather than faith, Prabhupāda replies that a theory — an idea of how something 'could happen,' believed before it is proven — is itself faith, indeed blind faith.",
+      "source_text_reference": "S01 turns 4–9",
+      "summary": "A scientific theory accepted on the basis of accumulated facts is still a form of (blind) faith.",
+      "answers_questions": [
+        "Is scientific theory free of faith?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_REL_001",
+        "LECTURE_750725_MW_LOS_ANGELES_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda in the target segment; narrative built across adjacent Prabhupāda turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750725_MW_LOS_ANGELES_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Who made that geometric? ... Ah, accident. [laughter] That's all.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_750725_MW_LOS_ANGELES_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Hearing that population reproduces in a fixed geometric pattern, Prabhupāda challenges, 'Who made that geometric?' — and when the devotee answers that it is just going on by itself, Prabhupāda ironically supplies the materialist answer 'accident,' exposing that attributing orderly law to chance is unreasonable; order implies a maker.",
+      "source_text_reference": "S01 turns 12–16",
+      "summary": "The orderly (geometric) regularity of reproduction is not an accident; such lawful order implies an intelligent maker.",
+      "answers_questions": [
+        "Can lawful natural order arise by accident?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_REL_003",
+        "LECTURE_750725_MW_LOS_ANGELES_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Point is conveyed by rhetorical question plus ironic 'accident'; the maker-implication requires light interpretation of the irony.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750725_MW_LOS_ANGELES_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is already there. You are living more than the ants. That is already there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_750725_MW_LOS_ANGELES_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Responding to the selection theory (favorable variations survive, unfavorable die out), Prabhupāda replies that variation of survival capacity among species already exists — a man naturally lives longer than an ant — so this is a pre-existing arrangement, not something newly produced by evolutionary selection.",
+      "source_text_reference": "S01 turns 17–18",
+      "summary": "Differences of lifespan/survival among species already exist as a pre-arranged condition, not as a product of natural selection.",
+      "answers_questions": [
+        "Does variation among species require evolutionary selection to explain?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Terse colloquial reply; meaning strongly supported by context but condensed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750725_MW_LOS_ANGELES_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Can they increase the life period of an ant? ... \"Can happen.\" That post-dated check again. This is the only shelter, post-dated check.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_750725_MW_LOS_ANGELES_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Prabhupāda asks whether scientists can actually increase the lifespan of an ant; when the answer is only that it 'can happen,' he names this the recurring 'post-dated check' — an unredeemable future promise that is the only shelter of such claims.",
+      "source_text_reference": "S01 turns 19–22",
+      "summary": "Scientists cannot presently demonstrate control over lifespan; their reliance on what 'can happen' is an unverifiable future promise (a 'post-dated check').",
+      "answers_questions": [
+        "Can scientists demonstrate the powers they claim, or only promise them?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_REL_006",
+        "LECTURE_750725_MW_LOS_ANGELES_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated with the explicit 'post-dated check' metaphor.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750725_MW_LOS_ANGELES_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Why we should be humble? We are not foolish men... We must be proud of our knowledge. You are foolish; you become humble. The dog is humble; man is not humble...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "parent_ref": "LECTURE_750725_MW_LOS_ANGELES_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Answering the objection that scientists are more humble about their knowledge, Prabhupāda rejects false humility: those who actually possess knowledge should stand by it confidently; feigned humility belongs to the foolish, as a submissive dog, not a knowing man.",
+      "source_text_reference": "S01 turns 25–26",
+      "summary": "One who possesses genuine (perfect) knowledge should be confident in it; professed humility about one's knowledge, when it merely masks ignorance, is foolishness.",
+      "answers_questions": [
+        "Is the scientists' professed humility a virtue to imitate?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_REL_008",
+        "LECTURE_750725_MW_LOS_ANGELES_S01_REL_009",
+        "LECTURE_750725_MW_LOS_ANGELES_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated, but the qualification (confidence is warranted because the knowledge is received perfect knowledge, not mere pride) is contextual and should be reviewed to avoid misreading as endorsement of ordinary pride.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_ScientificTheory",
+      "label": "Scientific Theory",
+      "type": "modern_concept",
+      "aliases": [
+        "theory",
+        "hypothesis"
+      ],
+      "sanskrit_labels": [],
+      "description": "An explanatory framework developed from observed facts and accepted before being conclusively proven; in this dialogue, treated by Prabhupāda as a form of belief.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 4–9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ScientificTheory",
+        "Concept_Hypothesis"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced; canonical ID is a merge candidate pending registry.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BlindFaith",
+      "label": "Blind Faith",
+      "type": "modern_concept",
+      "aliases": [
+        "blind belief"
+      ],
+      "sanskrit_labels": [],
+      "description": "Belief accepted without complete or conclusive demonstration; Prabhupāda identifies unproven scientific theory as this.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BlindFaith",
+        "Concept_Faith"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly named by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeMaker",
+      "label": "Supreme Maker / Intelligent Cause",
+      "type": "theological_entity",
+      "aliases": [
+        "designer",
+        "maker",
+        "God as cause"
+      ],
+      "sanskrit_labels": [],
+      "description": "The intelligent originator implied by orderly, lawful natural arrangement; Prabhupāda invokes this by asking 'Who made that geometric?'",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 13–16"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeMaker",
+        "Concept_Krishna_Creator",
+        "Concept_IntelligentDesign"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied by rhetorical question; concept well-grounded though not named explicitly in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChanceOrigin",
+      "label": "Chance / Accidental Origin",
+      "type": "refuted_view",
+      "aliases": [
+        "accident",
+        "random origin"
+      ],
+      "sanskrit_labels": [],
+      "description": "The materialist view that orderly natural phenomena arise by accident without a designer; presented ironically by Prabhupāda and rejected.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 15–16"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ChanceOrigin",
+        "Concept_Accidentalism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Materialist refuted-view concept appearing via Prabhupāda's irony.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpeciesVariation",
+      "label": "Variation Among Species / Life Forms",
+      "type": "domain_concept",
+      "aliases": [
+        "variation",
+        "survival variation"
+      ],
+      "sanskrit_labels": [],
+      "description": "The already-existing differences among living forms (e.g. lifespan of man vs ant); in the Darwinian claim, the raw material of natural selection.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 17–18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpeciesVariation",
+        "Concept_LifeForms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept present; linkage to pre-existing arrangement inferred from terse reply.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NaturalSelection",
+      "label": "Natural Selection (Darwinian)",
+      "type": "modern_concept",
+      "aliases": [
+        "survival of the fittest",
+        "evolution by selection"
+      ],
+      "sanskrit_labels": [],
+      "description": "The theory that favorable variations survive and unfavorable ones die out, driving species change; relayed by the devotees and contested by Prabhupāda.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 17, 27"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NaturalSelection",
+        "Concept_DarwinianEvolution"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly relayed concept under discussion in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PostDatedCheck",
+      "label": "Post-dated Check (unverifiable future promise)",
+      "type": "analogy_concept",
+      "aliases": [
+        "post-dated cheque",
+        "future promise"
+      ],
+      "sanskrit_labels": [],
+      "description": "Prabhupāda's recurring metaphor for a claim that cannot be presently redeemed — scientists' assurance that a feat 'can happen' in the future.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 22"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PostDatedCheck"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Metaphor explicitly used by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FalseHumility",
+      "label": "False Humility",
+      "type": "domain_concept",
+      "aliases": [
+        "feigned humility"
+      ],
+      "sanskrit_labels": [],
+      "description": "Professed modesty about one's knowledge that, in Prabhupāda's view, actually masks ignorance and is foolish.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 26"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FalseHumility"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly addressed by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RealKnowledge",
+      "label": "Real (Perfect) Knowledge",
+      "type": "domain_concept",
+      "aliases": [
+        "genuine knowledge",
+        "perfect knowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "Received, conclusive knowledge in which one may stand confident; contrasted by Prabhupāda with the tentative, falsely-humble knowledge of the scientists.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 26"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RealKnowledge",
+        "Concept_PerfectKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept present; its precise theological grounding (received paramparā knowledge) is implicit and needs review.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Theory is not faith? ... So that is faith. ... That is faith, I can say, blind faith.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "A scientific theory — an unproven idea of how something could happen, believed on the strength of assembled facts — is itself a form of faith, indeed blind faith.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turns 5, 7, 9",
+      "basis_chunk_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and explicitly stated by Prabhupāda in the target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Who made that geometric? ... Ah, accident. [laughter] That's all.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "The orderly, lawful (geometric) regularity of living reproduction is not an accident; such order implies an intelligent maker, and attributing it to chance is unreasonable.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 13, 16",
+      "basis_chunk_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Conveyed via rhetorical question and ironic 'accident'; maker-implication requires light interpretation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is already there. You are living more than the ants. That is already there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Differences of lifespan and survival among living species (e.g. man living longer than an ant) already exist as a pre-arranged condition, not as something newly produced by evolutionary selection.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 18",
+      "basis_chunk_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Terse colloquial reply; meaning strongly supported by surrounding exchange but condensed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Can they increase the life period of an ant? ... \"Can happen.\" That post-dated check again.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "Scientists cannot presently demonstrate the powers they claim (such as extending a creature's lifespan); their reliance on what 'can happen' in the future is an unredeemable promise — a 'post-dated check.'",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turns 20, 22",
+      "basis_chunk_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated with the explicit metaphor.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Why we should be humble? ... We must be proud of our knowledge. You are foolish; you become humble. The dog is humble; man is not humble...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "claim_text": "One who possesses genuine (received, perfect) knowledge should stand confident in it rather than feign humility; professed humility that masks ignorance is foolishness, likened to a submissive dog.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 26",
+      "basis_chunk_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; the qualification that the warranted confidence rests on received perfect knowledge (not ordinary ego/pride) is contextual and should be reviewed before doctrinal use.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns 5–9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly asserts the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_ScientificTheory",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_BlindFaith",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda equates unproven theory with blind faith.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to this contextual claim, not a universal definition of all theory.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turns 13–16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's maker-implication refutes the accident view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_SupremeMaker",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_ChanceOrigin",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 13–16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The exchange sets intelligent maker against accidental origin.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the pre-existing-variation claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_T022",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 22",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn directly makes the post-dated-check claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 22",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "The post-dated-check analogy directly illustrates the unverifiable-promise claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_T026",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the claim; needs review for correct framing of 'proud of knowledge.'",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "Concept_FalseHumility",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_RealKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda opposes feigned humility to confidence in genuine knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 26",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The dog-humility comparison illustrates the false-humility claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_T022",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 22",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment from input turn list.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns 25–26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Satsvarūpa's objection about scientists' humility is directly answered in the next Prabhupāda turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750725_MW_LOS_ANGELES_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "source_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750725_MW_LOS_ANGELES_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turns 4–9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim directly rebuts the scientists' facts-not-faith view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750725_MW_LOS_ANGELES_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 5, 7, 9",
+      "canonical_source_reference": "Morning Walk, July 25, 1975, Los Angeles, S01 T005/T007/T009",
+      "raw_text_pointer": "Theory is not faith? ... So that is faith. ... That is faith, I can say, blind faith.",
+      "short_evidence_phrase": "That is faith ... blind faith.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda utterance in target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750725_MW_LOS_ANGELES_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 13, 16",
+      "canonical_source_reference": "Morning Walk, July 25, 1975, Los Angeles, S01 T013/T016",
+      "raw_text_pointer": "Who made that geometric? ... Ah, accident. [laughter] That's all.",
+      "short_evidence_phrase": "Who made that geometric? ... accident.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda utterance in target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750725_MW_LOS_ANGELES_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 18",
+      "canonical_source_reference": "Morning Walk, July 25, 1975, Los Angeles, S01 T018",
+      "raw_text_pointer": "That is already there. You are living more than the ants. That is already there.",
+      "short_evidence_phrase": "That is already there.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim but terse; interpretation needs context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750725_MW_LOS_ANGELES_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 20, 22",
+      "canonical_source_reference": "Morning Walk, July 25, 1975, Los Angeles, S01 T020/T022",
+      "raw_text_pointer": "Can they increase the life period of an ant? ... \"Can happen.\" That post-dated check again. This is the only shelter, post-dated check.",
+      "short_evidence_phrase": "That post-dated check again.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda utterance in target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750725_MW_LOS_ANGELES_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 26",
+      "canonical_source_reference": "Morning Walk, July 25, 1975, Los Angeles, S01 T026",
+      "raw_text_pointer": "Why we should be humble? ... We must be proud of our knowledge. You are foolish; you become humble. The dog is humble; man is not humble...",
+      "short_evidence_phrase": "We must be proud of our knowledge.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim utterance; framing sensitive, requires review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750725_MW_LOS_ANGELES_S01_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Post-dated check",
+      "source_domain": "Banking / finance (a check dated for future payment that cannot be cashed now)",
+      "target_domain": "Scientists' unverifiable future promises ('it can happen')",
+      "analogy_summary": "A scientist's assurance that a claimed feat 'can happen' in the future is like a post-dated check — a promise of payment that cannot be redeemed at present and may never be honored.",
+      "illustrates_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_PostDatedCheck"
+      ],
+      "source_text_reference": "S01 turn 22",
+      "limitations": "The comparison targets the non-present, unredeemable nature of a promise; it is not a claim about financial instruments and does not deny that some future scientific results do materialize.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly drawn by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750725_MW_LOS_ANGELES_S01_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "The humble dog vs. the knowing man",
+      "source_domain": "Behavior of a dog (submissive, barking, told 'Shut up!')",
+      "target_domain": "Those who feign humility about their knowledge",
+      "analogy_summary": "Prabhupāda compares feigned humility to a dog's submissiveness: a dog is 'humble' and is silenced, whereas a man of real knowledge speaks with confidence; so professed humility signals the foolish, dog-like, not the knowing.",
+      "illustrates_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_FalseHumility",
+        "Concept_RealKnowledge"
+      ],
+      "source_text_reference": "S01 turn 26",
+      "limitations": "The comparison is rhetorical and context-bound; it targets false humility masking ignorance and should not be read as endorsing arrogance or ordinary material ego — the warranted confidence is in received, perfect knowledge.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly made; framing is sensitive and should be reviewed.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750725_MW_LOS_ANGELES_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Scientific theories rest on facts, not faith",
+      "view_summary": "The view (relayed by devotees as the scientists' claim) that empirical science does not depend on faith but only on a strong body of facts from which theories are developed and tested.",
+      "who_or_what_holds_view": "Empirical scientists / the critiqued book's authors (as relayed by devotees)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_001"
+      ],
+      "source_text_reference": "S01 turns 4, 10",
+      "refutation_reason": "Prabhupāda holds that a theory, being an unproven idea believed before conclusive proof, is itself faith — indeed blind faith.",
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Relayed scientist view clearly identified and refuted within segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_750725_MW_LOS_ANGELES_S01_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Orderly natural phenomena arise by accident / on their own",
+      "view_summary": "The view that lawful, orderly natural regularities (such as geometric population patterns) simply 'go on' by themselves, with no intelligent maker.",
+      "who_or_what_holds_view": "Materialist scientists (as relayed by the devotee)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_002"
+      ],
+      "source_text_reference": "S01 turns 15–16",
+      "refutation_reason": "Prabhupāda's rhetorical 'Who made that geometric?' and ironic 'accident' expose that attributing lawful order to chance implies no explanation; order presupposes an intelligent maker.",
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Accident-origin view and its rejection both present in segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_750725_MW_LOS_ANGELES_S01_RV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Species are impermanent and change into new species by selection",
+      "view_summary": "The Darwinian claim relayed by the devotee that favorable variations are selected and unfavorable ones die out, so that species are not constant but change until the original species is gone and a new one is created.",
+      "who_or_what_holds_view": "Darwinian/evolutionary scientists (as relayed by Rādhā-vallabha)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_003"
+      ],
+      "source_text_reference": "S01 turns 17, 27",
+      "refutation_reason": "Prabhupāda counters that the variation among living beings already exists as a pre-arranged condition and challenges the claim's basis ('What is that original species?'), treating the selection-driven change as unproven.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "View clearly relayed; Prabhupāda's full refutation unfolds partly into S02 (challenge of 'original species').",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750725_MW_LOS_ANGELES_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not adopt the scientists' feigned humility about knowledge; one grounded in genuine (received, perfect) knowledge should stand confident in it rather than present uncertain conjecture as humble wisdom.",
+      "basis_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_FalseHumility",
+        "Concept_RealKnowledge"
+      ],
+      "source_text_reference": "S01 turn 26",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "epistemology_study"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 75,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction derived from Prabhupāda's statement; must be reviewed so 'proud of knowledge' is correctly understood as confidence in received truth, not material ego.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750725_MW_LOS_ANGELES_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not waste time endlessly engaging speculative claims; simply recognize and expose their folly ('Don't waste time. But see their rascaldom').",
+      "basis_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_PostDatedCheck"
+      ],
+      "source_text_reference": "S01 turn 24",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Instruction inferred from a brief exhortation; contextual and preaching-strategic rather than a universal rule.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750725_MW_LOS_ANGELES_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Morning-walk discussion of a book on science vs. faith",
+      "narrator_or_speaker": "Rādhā-vallabha",
+      "speaker_status": "disciple",
+      "story_summary": "During the morning walk, the devotee Rādhā-vallabha reports on a book he read the previous night, relaying the scientists' argument that they rely on facts rather than faith and defending evolutionary selection; this relay sets the frame for Prabhupāda's critiques throughout the segment.",
+      "characters_or_persons": [
+        "Rādhā-vallabha",
+        "Jayādvaita",
+        "Hṛdayānanda",
+        "Satsvarūpa",
+        "Śrīla Prabhupāda"
+      ],
+      "places": [
+        "Los Angeles"
+      ],
+      "time_context": "July 25, 1975, morning walk",
+      "source_text_reference": "S01 turns 1–28",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_001",
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_ScientificTheory",
+        "Concept_NaturalSelection"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_001",
+        "LECTURE_750725_MW_LOS_ANGELES_S01_IC_004"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Dialogue frame clearly present; the referenced book is unnamed.",
+      "senior_review_required": false,
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational dialogue context, not a doctrinal narrative; the specific book is not identified in the segment.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Epistemology",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Theology / Bhagavat-tattva",
+    "Cosmology",
+    "Ontology",
+    "Anthropology of Life Forms",
+    "Ethics and Character"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_750725_MW_LOS_ANGELES_S01_SF_001",
+      "flagged_item_id": "LECTURE_750725_MW_LOS_ANGELES_S01_CL_005",
+      "issue": "Statement 'We must be proud of our knowledge' could be misread as endorsing material ego/pride rather than confidence in received perfect knowledge.",
+      "risk_level": "medium",
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture, verse, song, or ācārya work is quoted or paraphrased in this target segment. The title-range/no-verse condition holds; no citation occurrence exists.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "sanskrit_terms",
+      "layer_or_field": "sanskrit_terms",
+      "description": "No Sanskrit/IAST terms or verse synonym lines appear in this English morning-walk segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No Prabhupāda-taught ordered/causal/transformation sequence is present. The devotee's relayed geometric-reproduction progression belongs to the refuted scientist view (audience context), not to extractable Prabhupāda teaching.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "Timestamps are not aligned (timestamp_status PENDING_ALIGNMENT); segment-prefixed stable IDs used so later alignment needs no re-extraction.",
+      "impact": "none",
+      "action_required": "later timestamp alignment pass"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name/hash/offsets were supplied in the manifest; traceability limited to segment and turn identifiers.",
+      "impact": "low",
+      "action_required": "attach file-level trace during ingestion if available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority discrepancy: input speaker_turns carry authority_code P0B, but the lecture manifest and the mandatory MW-authority override classify this morning-walk unit as P0C (conversational, can_define_siddhanta=false). Per the overriding authority-inheritance rule, all Prabhupāda nodes were emitted as P0C, not P0B. Recorded for human reconciliation.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "CL_005 / INS_001 ('be proud of our knowledge', false humility) is epistemically/doctrinally sensitive; flagged for senior review to ensure correct framing as confidence in received perfect knowledge, not material ego.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Prabhupāda's closing challenge 'What is that original species?' (T028) is answered in segment S02 ('they say originally chemicals'). Emitted as a cross_segment_link_candidate.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SPEAKER_TURN_MERGED",
+      "detail": "Adjacent Prabhupāda turns (T005/T007/T009 and T020/T022) by the same speaker were combined into single idea chunks (IC_001, IC_004) to reassemble claims spread across interjections.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes, sanskrit_terms, process_chains are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 4,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority P0B (input turns) vs P0C (manifest/override) discrepancy applied in favor of P0C per mandatory inheritance rule; senior reconciliation advised."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750725_MW_LOS_ANGELES_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750725_MW_LOS_ANGELES_S01_T025",
+      "question_text_or_pointer": "Scientists claim they are more humble in their knowledge than we are; is that humility a point in their favor? (Satsvarūpa, objection)",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 25",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear objection relayed by a devotee; non-authoritative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750725_MW_LOS_ANGELES_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750725_MW_LOS_ANGELES_S01"
+      ],
+      "answered_by_turn_id": "750725_MW_LOS_ANGELES_S01_T026",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750725_MW_LOS_ANGELES_S01_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 26",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly answers the humility objection; framing sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750725_MW_LOS_ANGELES_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "750725_MW_LOS_ANGELES_S01_T028",
+      "to_segment_id": "750725_MW_LOS_ANGELES_S02",
+      "to_reference_hint": "Prabhupāda's challenge 'What is that original species?' is taken up at the start of S02 ('Well, they say originally chemicals...').",
+      "evidence_span_or_pointer": "S01 turn 28; continued in S02 opening turn",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit topical continuity across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable domain, node type, relationship type, or chunk/claim type emerged; the segment's science-vs-faith critique maps onto existing Epistemology/Comparative-Philosophy/Modern-Commentary domains and standard node/edge types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750725_MW_LOS_ANGELES_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node IDs use the segment prefix. Concept IDs use canonical registry-style names (merge_candidate) per the global concept registry convention; these are not source-prefixed by design."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "We must be proud of our knowledge"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Confidence here is in received, perfect (paramparā) knowledge — not material ego or ordinary pride; frame CL_005/INS_001 as 'stand firm in received truth' rather than endorsing self-pride.",
+    "notes": "Prabhupāda's 'proud of our knowledge' is a corrective to false humility, not an endorsement of material ahaṅkāra; mark for senior review."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile the P0B (input turns) vs P0C (manifest/override) authority discrepancy with a human reviewer.",
+      "Senior review of CL_005/INS_001/ANS_001 framing of 'proud of our knowledge' to prevent misreading as material pride."
+    ],
+    "minor_improvements": [
+      "Attach input-file-level trace (name/hash/offsets) during ingestion.",
+      "Align timestamps in a later pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

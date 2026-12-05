@@ -1,0 +1,3311 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "750623_RC1_LOS_ANGELES_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 97,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750623_RC1_LOS_ANGELES_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "750623_RC1_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "750623_RC1_LOS_ANGELES_S02",
+    "lecture_id": "750623_RC1_LOS_ANGELES",
+    "title": "Room Conversation with Dr. John Mize",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750623_RC1_LOS_ANGELES_S02",
+    "segment_index": 2,
+    "total_segments": 18,
+    "previous_segment_id": "750623_RC1_LOS_ANGELES_S01",
+    "next_segment_id": "750623_RC1_LOS_ANGELES_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750623_RC1_LOS_ANGELES_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750623_RC1_LOS_ANGELES_S02>>>",
+    "lecture_topic_refs": [
+      "BG_3_42"
+    ],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "SB_9_4_18",
+      "BG_3_42"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with Dr. John Mize",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit (SB 9.4.18, Hare Kṛṣṇa mahāmantra) and an English BG 3.42 purport reading.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Dr. John Mize and Bahulāśva (audience)",
+    "section_type": "qa_segment",
+    "date": "1975-06-23",
+    "place": "Los Angeles",
+    "language": "en",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "750623_RC1_LOS_ANGELES",
+    "canonical_source_reference": "Room Conversation with Dr. John Mize, Los Angeles, June 23, 1975, segment S02",
+    "raw_text_ref": "LECTURE_750623_RC1_LOS_ANGELES_S02",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750623_RC1_LOS_ANGELES",
+    "lecture_title": "Room Conversation with Dr. John Mize",
+    "date_iso": "1975-06-23",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750623_RC1_LOS_ANGELES_S02",
+    "segment_index": 2,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "[Target segment between markers: BG 3.42 purport continuation read aloud + Prabhupāda on engaging the mind in Kṛṣṇa (SB 9.4.18) + Q&A on Kant, soul as uncreated part and parcel of God, and falldown by misuse of independence.]",
+    "verse_refs": [
+      "SB_9_4_18",
+      "BG_3_42"
+    ],
+    "segment_discussed_refs": [
+      "SB_9_4_18",
+      "BG_3_42"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_9_4_18",
+      "BG_3_42"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S02_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hmm. The yogic process is to control the mind. Our process is = immediately engage the mind in Kṛṣṇa---thinking of Kṛṣṇa, feeling for Kṛṣṇa, willing to act for Kṛṣṇa... Sa vai manaḥ kṛṣṇa-padāravindayoḥ [SB 9.4.18]... Hare Kṛṣṇa... engaging the mind, meditation.",
+        "source_text_reference": "S02 turn T001 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S02_T002",
+        "speaker": "Bahulāśva",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīla Prabhupāda, the doctor was saying that he holds to the philosophy of Kant.",
+        "source_text_reference": "S02 turn T002 (Bahulāśva)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S02_T006",
+        "speaker": "Dr. Mize",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "One major difference... is that the soul of man does not seem to be something eternal, but it seems to be something created.",
+        "source_text_reference": "S02 turn T006 (Dr. Mize)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S02_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. Soul is part and parcel of God... God is above creation... Therefore He is not created; He is creator of all created things. And the soul, being part and parcel of God, he is also not created.",
+        "source_text_reference": "S02 turn T009 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S02_T010",
+        "speaker": "Dr. Mize",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...why would the soul... falls out of this blissful condition due to pride... it seems puzzling why the soul would be so silly, so foolish, so insane, as to do such a thing.",
+        "source_text_reference": "S02 turn T010 (Dr. Mize)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S02_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is his independence.",
+        "source_text_reference": "S02 turn T011 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S02_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Instead of using independence properly, when he misuses independence he falls.",
+        "source_text_reference": "S02 turn T013 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750623_RC1_LOS_ANGELES_S02",
+    "paragraphs": [
+      {
+        "paragraph_id": "750623_RC1_LOS_ANGELES_S02_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "BG 3.42 purport continuation read aloud: 'With intelligence one has to seek out the constitutional position of the soul... serpents with broken fangs... chance of falling down due to the agitated mind.'",
+        "source_text_reference": "S02 opening quoted purport block",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "750623_RC1_LOS_ANGELES_S02_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Dr. John Mize — Segment S02",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_9_4_18",
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "750623_RC1_LOS_ANGELES",
+      "source_text_reference": "Target segment S02",
+      "canonical_source_reference": "Room Conversation with Dr. John Mize, LA, 1975-06-23, S02",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly supplied in manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750623_RC1_LOS_ANGELES_S02_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T001 — engage mind in Kṛṣṇa",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_9_4_18"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "750623_RC1_LOS_ANGELES_S02_SEG",
+      "source_text_reference": "S02 turn T001",
+      "canonical_source_reference": "Room Conversation, S02 T001",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in source.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750623_RC1_LOS_ANGELES_S02_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T009 — soul not created",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "750623_RC1_LOS_ANGELES_S02_SEG",
+      "source_text_reference": "S02 turn T009",
+      "canonical_source_reference": "Room Conversation, S02 T009",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in source; jīva-tattva content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750623_RC1_LOS_ANGELES_S02_T013",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T013 — falls by misuse of independence",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "750623_RC1_LOS_ANGELES_S02_SEG",
+      "source_text_reference": "S02 turn T013",
+      "canonical_source_reference": "Room Conversation, S02 T013",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; soul-origin/falldown sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750623_RC1_LOS_ANGELES_S02_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Dr. Mize turn T006 — Kant: soul created",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "parent_node_id": "750623_RC1_LOS_ANGELES_S02_SEG",
+      "source_text_reference": "S02 turn T006",
+      "canonical_source_reference": "Room Conversation, S02 T006",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative audience turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "750623_RC1_LOS_ANGELES_S02_IC_001",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "With intelligence one has to seek out the constitutional position of the soul and then engage the mind always in Kṛṣṇa consciousness... even though the senses are very strong, like serpents, they will be no more effective than serpents with broken fangs... there is every chance of falling down due to the agitated mind.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "750623_RC1_LOS_ANGELES_S02_P001",
+      "parent_paragraph_id": "750623_RC1_LOS_ANGELES_S02_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Quoted BG 3.42 purport (continuation): intelligence used to seek the soul's constitutional position, engage the mind in Kṛṣṇa consciousness by surrender; the mind thereby strengthened, senses become like fangless serpents.",
+      "source_text_reference": "S02 opening purport reading",
+      "summary": "Read purport: intelligence engages the mind in Kṛṣṇa consciousness; strengthened mind renders the senses harmless like fangless serpents.",
+      "answers_questions": [
+        "How does one control the senses/mind?"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_002"
+      ],
+      "relationship_ids": [
+        "750623_RC1_LOS_ANGELES_S02_REL_022"
+      ],
+      "process_chain_ids": [
+        "750623_RC1_LOS_ANGELES_S02_PC_001"
+      ],
+      "instruction_ids": [
+        "750623_RC1_LOS_ANGELES_S02_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim reading of Prabhupāda's BG 3.42 purport; speaker of the reading inferred (reader) from S01 context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750623_RC1_LOS_ANGELES_S02_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The yogic process is to control the mind. Our process is = immediately engage the mind in Kṛṣṇa---thinking of Kṛṣṇa, feeling for Kṛṣṇa, willing to act for Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "750623_RC1_LOS_ANGELES_S02_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Contrasts the yogic process (controlling the mind) with the Kṛṣṇa conscious process: immediately engaging the mind in Kṛṣṇa through thinking, feeling and willing for Kṛṣṇa.",
+      "source_text_reference": "S02 T001 (Prabhupāda)",
+      "answers_questions": [
+        "How does our process differ from yoga?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_001"
+      ],
+      "relationship_ids": [
+        "750623_RC1_LOS_ANGELES_S02_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750623_RC1_LOS_ANGELES_S02_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement by Prabhupāda in the target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750623_RC1_LOS_ANGELES_S02_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Sa vai manaḥ kṛṣṇa-padāravindayoḥ [SB 9.4.18]. Padāravindayoḥ, in the lotus feet of Kṛṣṇa mind is engaged. So this is our process = Hare Kṛṣṇa... engaging the mind, meditation.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_9_4_18"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "750623_RC1_LOS_ANGELES_S02_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Prabhupāda cites SB 9.4.18 (Ambarīṣa) to establish that fixing the mind on Kṛṣṇa's lotus feet is the process, achieved by chanting Hare Kṛṣṇa as meditation.",
+      "source_text_reference": "S02 T001 (Prabhupāda)",
+      "answers_questions": [
+        "Where is the mind to be fixed?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Scriptural Citation Layer",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_002"
+      ],
+      "relationship_ids": [
+        "750623_RC1_LOS_ANGELES_S02_REL_002",
+        "750623_RC1_LOS_ANGELES_S02_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750623_RC1_LOS_ANGELES_S02_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct citation by Prabhupāda; quoted source authority preserved separately.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750623_RC1_LOS_ANGELES_S02_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No. Soul is part and parcel of God. As God is not created---He is creator, above creation... And the soul, being part and parcel of God, he is also not created.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "750623_RC1_LOS_ANGELES_S02_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "The soul is part and parcel of God; since God is the uncreated creator (above creation, as a father precedes the child), the soul too is uncreated/eternal — refuting the view that the soul is created.",
+      "source_text_reference": "S02 T009 (Prabhupāda)",
+      "answers_questions": [
+        "Is the soul created or eternal?"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_003"
+      ],
+      "relationship_ids": [
+        "750623_RC1_LOS_ANGELES_S02_REL_004",
+        "750623_RC1_LOS_ANGELES_S02_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "750623_RC1_LOS_ANGELES_S02_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement by Prabhupāda; jīva-tattva / Kṛṣṇa-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750623_RC1_LOS_ANGELES_S02_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "That is his independence. ... Instead of using independence properly, when he misuses independence he falls.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "parent_ref": "750623_RC1_LOS_ANGELES_S02_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "The soul's falldown from its blissful condition is due to misuse of its God-given independence (free will), not inevitability.",
+      "source_text_reference": "S02 T011 & T013 (Prabhupāda)",
+      "answers_questions": [
+        "Why does the soul fall down?"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology",
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_004"
+      ],
+      "relationship_ids": [
+        "750623_RC1_LOS_ANGELES_S02_REL_006",
+        "750623_RC1_LOS_ANGELES_S02_REL_007",
+        "750623_RC1_LOS_ANGELES_S02_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; the origin/falldown of the jīva is a notably context-sensitive siddhanta topic requiring senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "750623_RC1_LOS_ANGELES_S02_ST_padaravindayoh",
+      "applies_to_verse_ids": [
+        "SB_9_4_18"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "padāravindayoḥ",
+      "legacy_transliteration": null,
+      "base_form": "pada-aravinda",
+      "english_gloss": "lotus feet (of Kṛṣṇa)",
+      "grammar_note": "locative dual; cited within SB 9.4.18 by Prabhupāda",
+      "source_text_reference": "S02 T001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "pada",
+        "aravinda"
+      ],
+      "related_concepts": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_sanskrit_terms": [
+        "750623_RC1_LOS_ANGELES_S02_ST_manah"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted from SB 9.4.18; gloss supplied by Prabhupāda in context.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750623_RC1_LOS_ANGELES_S02_ST_manah",
+      "applies_to_verse_ids": [
+        "SB_9_4_18"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "manaḥ",
+      "legacy_transliteration": null,
+      "base_form": "manas",
+      "english_gloss": "mind",
+      "grammar_note": "cited within SB 9.4.18",
+      "source_text_reference": "S02 T001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Mind"
+      ],
+      "related_sanskrit_terms": [
+        "750623_RC1_LOS_ANGELES_S02_ST_padaravindayoh"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted from SB 9.4.18.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750623_RC1_LOS_ANGELES_S02_ST_harekrsna",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "mantra_term",
+      "sanskrit": null,
+      "iast": "Hare Kṛṣṇa, Hare Kṛṣṇa, Kṛṣṇa Kṛṣṇa, Hare Hare / Hare Rāma, Hare Rāma, Rāma Rāma, Hare Hare",
+      "legacy_transliteration": null,
+      "base_form": "Hare Kṛṣṇa mahāmantra",
+      "english_gloss": "the great chant for deliverance; names of the Lord engaging the mind",
+      "grammar_note": "mahāmantra quoted as the process of engaging the mind",
+      "source_text_reference": "S02 T001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_HareKrishnaMahamantra",
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Mahāmantra spoken by Prabhupāda as the practical process.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual soul (jīva)",
+      "type": "theological_entity",
+      "aliases": [
+        "soul",
+        "living entity",
+        "part and parcel of God"
+      ],
+      "sanskrit_labels": [
+        "jīva",
+        "ātmā"
+      ],
+      "description": "The living entity, eternal part and parcel of God, uncreated like God, possessing minute independence.",
+      "canonical_definition": "The eternal individual soul, part and parcel of the Supreme Lord, uncreated and never losing its eternity.",
+      "definition_source_refs": [
+        "S02 T009"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_IC_004",
+        "750623_RC1_LOS_ANGELES_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central concept directly discussed; per-segment registry merge pending.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLordKrishna",
+      "label": "Supreme Lord Kṛṣṇa (God)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Supreme Personality of Godhead",
+        "creator"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa",
+        "Bhagavān"
+      ],
+      "description": "The uncreated creator of the cosmic manifestation, above creation; the whole of which the soul is part and parcel.",
+      "canonical_definition": "The Supreme Lord, uncreated creator of all, existing before creation.",
+      "definition_source_refs": [
+        "S02 T009"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly discussed as uncreated creator.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FreeWillIndependence",
+      "label": "Independence / free will of the soul",
+      "type": "domain_concept",
+      "aliases": [
+        "independence",
+        "minute independence",
+        "free will"
+      ],
+      "sanskrit_labels": [],
+      "description": "The minute independence inherent in the soul as part and parcel of the fully independent God; it can be used properly or misused.",
+      "canonical_definition": "The small quantum of free will the jīva possesses, by whose misuse it falls.",
+      "definition_source_refs": [
+        "S02 T011",
+        "S02 T013"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Independence",
+        "Concept_FreeWill"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated cause of falldown; sensitive jīva-tattva topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FallDown",
+      "label": "Falldown of the soul",
+      "type": "state",
+      "aliases": [
+        "fall down",
+        "conditioned state"
+      ],
+      "sanskrit_labels": [],
+      "description": "The soul's descent from its blissful constitutional position, resulting from misuse of independence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 T013"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FallDown",
+        "Concept_Falldown"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced; origin-of-jīva topic is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness (engaging the mind in Kṛṣṇa)",
+      "type": "process",
+      "aliases": [
+        "KC process",
+        "engaging the mind in Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "The process of immediately engaging the mind in Kṛṣṇa by thinking, feeling and willing for Kṛṣṇa, in contrast to the yogic attempt to merely control the mind.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 T001"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_IC_002",
+        "750623_RC1_LOS_ANGELES_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "750623_RC1_LOS_ANGELES_S02_ST_padaravindayoh"
+      ],
+      "defined_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "750623_RC1_LOS_ANGELES_S02_PC_001"
+      ],
+      "related_instruction_ids": [
+        "750623_RC1_LOS_ANGELES_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly described process.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mind",
+      "label": "Mind (manas)",
+      "type": "ontological_entity",
+      "aliases": [
+        "mind"
+      ],
+      "sanskrit_labels": [
+        "manas"
+      ],
+      "description": "The subtle instrument to be strengthened by intelligence and engaged in Kṛṣṇa; when agitated it occasions falldown.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 IC_001",
+        "S02 T001"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_IC_001",
+        "750623_RC1_LOS_ANGELES_S02_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "750623_RC1_LOS_ANGELES_S02_ST_manah"
+      ],
+      "defined_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "750623_RC1_LOS_ANGELES_S02_PC_001"
+      ],
+      "related_instruction_ids": [
+        "750623_RC1_LOS_ANGELES_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mind",
+        "Concept_Manas"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Discussed in purport and Prabhupāda's teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Intelligence",
+      "label": "Intelligence (buddhi)",
+      "type": "ontological_entity",
+      "aliases": [
+        "intelligence"
+      ],
+      "sanskrit_labels": [
+        "buddhi"
+      ],
+      "description": "The faculty used to seek the soul's constitutional position and to strengthen the mind for engagement in Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 IC_001"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "750623_RC1_LOS_ANGELES_S02_PC_001"
+      ],
+      "related_instruction_ids": [
+        "750623_RC1_LOS_ANGELES_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Intelligence",
+        "Concept_Buddhi"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Role stated in the quoted BG 3.42 purport (P0A quoted source).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SenseControl",
+      "label": "Control of the senses",
+      "type": "state",
+      "aliases": [
+        "sense control",
+        "fangless senses"
+      ],
+      "sanskrit_labels": [],
+      "description": "The condition in which the strong senses become ineffective (like serpents with broken fangs) when the mind is engaged in Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 IC_001"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "750623_RC1_LOS_ANGELES_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SenseControl"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated in quoted BG 3.42 purport.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HareKrishnaMahamantra",
+      "label": "Hare Kṛṣṇa mahāmantra",
+      "type": "practice",
+      "aliases": [
+        "Hare Kṛṣṇa chant",
+        "mahāmantra"
+      ],
+      "sanskrit_labels": [
+        "Hare Kṛṣṇa Hare Kṛṣṇa Kṛṣṇa Kṛṣṇa Hare Hare / Hare Rāma Hare Rāma Rāma Rāma Hare Hare"
+      ],
+      "description": "The chant by which the mind is engaged in Kṛṣṇa — the practical form of meditation in the Kṛṣṇa conscious process.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 T001"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "750623_RC1_LOS_ANGELES_S02_ST_harekrsna"
+      ],
+      "defined_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750623_RC1_LOS_ANGELES_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HareKrishnaMahamantra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly named as the process.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_DrJohnMize",
+      "label": "Dr. John Mize",
+      "type": "person",
+      "aliases": [
+        "Dr. Mize",
+        "the doctor"
+      ],
+      "sanskrit_labels": [],
+      "description": "Academic guest in the room conversation who raises Kant's philosophy and questions the soul's eternity and falldown.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "lecture metadata",
+        "S02 turns"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_DrJohnMize"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named speaker; non-authoritative person node.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_Bahulasva",
+      "label": "Bahulāśva",
+      "type": "person",
+      "aliases": [
+        "Bahulāśva dāsa"
+      ],
+      "sanskrit_labels": [],
+      "description": "Disciple present in the conversation who relays that Dr. Mize holds to Kant's philosophy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 T002"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_ST_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_Bahulasva"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named speaker; non-authoritative person node.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_ImmanuelKant",
+      "label": "Immanuel Kant",
+      "type": "person",
+      "aliases": [
+        "Kant"
+      ],
+      "sanskrit_labels": [],
+      "description": "Western philosopher referenced in the conversation; the view attributed to him (that the soul is created) is the refuted view in this segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 T002",
+        "S02 T006"
+      ],
+      "source_occurrence_refs": [
+        "750623_RC1_LOS_ANGELES_S02_ST_001",
+        "750623_RC1_LOS_ANGELES_S02_RV_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Person_ImmanuelKant"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced by name; the 'created soul' view attributed to Kant via Dr. Mize's paraphrase.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "750623_RC1_LOS_ANGELES_S02_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Our process is = immediately engage the mind in Kṛṣṇa---thinking of Kṛṣṇa, feeling for Kṛṣṇa, willing to act for Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "claim_text": "Whereas the yogic process tries to control the mind, the Kṛṣṇa conscious process immediately engages the mind in Kṛṣṇa — thinking of, feeling for, and willing to act for Kṛṣṇa.",
+      "claim_type": "practical",
+      "source_text_reference": "S02 T001 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "750623_RC1_LOS_ANGELES_S02_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement by Prabhupāda in target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750623_RC1_LOS_ANGELES_S02_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If the mind is immediately engaged in the lotus feet of Kṛṣṇa, then this side and that side, everything will be all right. Sa vai manaḥ kṛṣṇa-padāravindayoḥ.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_9_4_18"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "claim_text": "When the mind is fixed on Kṛṣṇa's lotus feet (as in SB 9.4.18), everything is resolved; strengthened by intelligence and surrender in Kṛṣṇa consciousness, the senses become harmless like fangless serpents.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 T001 and quoted BG 3.42 purport",
+      "basis_chunk_ids": [
+        "750623_RC1_LOS_ANGELES_S02_IC_001",
+        "750623_RC1_LOS_ANGELES_S02_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct citation plus supporting purport; combines spoken and quoted material.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750623_RC1_LOS_ANGELES_S02_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Soul is part and parcel of God... God is above creation... Therefore He is not created; He is creator of all created things. And the soul, being part and parcel of God, he is also not created.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "claim_text": "The soul is part and parcel of God; since God is the uncreated creator who exists before creation, the soul too is not created but eternal.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 T009 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "750623_RC1_LOS_ANGELES_S02_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement; jīva-tattva/Kṛṣṇa-tattva sensitive, requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750623_RC1_LOS_ANGELES_S02_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is his independence. ... Instead of using independence properly, when he misuses independence he falls.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "claim_text": "The soul falls from its blissful condition because of misuse of its minute independence (free will), not from inevitability or mere pride.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 T011 & T013 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "750623_RC1_LOS_ANGELES_S02_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; the origin/falldown of the jīva is a highly context-sensitive siddhanta topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 T001",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_002",
+      "applies_to_verse_ids": [
+        "SB_9_4_18"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_003",
+      "applies_to_verse_ids": [
+        "SB_9_4_18"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Cited verse directly supports the claim about fixing the mind on Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source (SB 9.4.18) authority preserved; the conversational claim built on it remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 T009",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S02 T009",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's 'No' directly refutes the created-soul view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: authoritative claim -> refuted view.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 T011 & T013",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution across two short answer turns.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "CORRECTS",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S02 T011 & T013",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda reframes Dr. Mize's 'due to pride' framing as misuse of independence; correction is interpretive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: correct teaching -> misunderstanding.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S02 T006 -> T009",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Adjacent Q&A in the same segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S02 T010 -> T011/T013",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Adjacent Q&A; answer continues into S03 (cross-segment candidate recorded).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 T009",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Father-child analogy explicitly used to show God is uncreated creator.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_SupremeLordKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 T009",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Soul stated as part and parcel of God (subordinate whole-part relation).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Part (jīva) subordinate to whole (Kṛṣṇa); distinction preserved, not oneness.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_FreeWillIndependence",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_FallDown",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 T013",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Jīva-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Misuse of independence stated as cause of falldown; scoped to this conversational claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Specifically misuse of independence, not independence per se.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_013",
+      "applies_to_verse_ids": [
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_Intelligence",
+      "source_node_type": "Concept",
+      "relationship_type": "STRENGTHENS",
+      "target_node_id": "Concept_Mind",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 quoted BG 3.42 purport",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Purport: 'strengthen the mind by use of intelligence'. Verb STRENGTHENS is outside the registered vocabulary (flagged).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb; see validation_warnings NON_STANDARD_RELATIONSHIP_VERB.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 T001",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to engage the mind in Kṛṣṇa prescribes the KC process.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_015",
+      "applies_to_verse_ids": [
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SenseControl",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 quoted BG 3.42 purport + T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Purport: engaging the mind in KC renders the senses like fangless serpents.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "Concept_HareKrishnaMahamantra",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 T001",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting named as the means of engaging the mind in the KC process.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Person_DrJohnMize",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 T006, T010",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Dr. Mize is a participant in the dialogue context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Person_Bahulasva",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 T002",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Bahulāśva introduces Kant into the exchange.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Person_ImmanuelKant",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 T002, T006",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Kant referenced as the philosopher whose view is under discussion.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_020",
+      "applies_to_verse_ids": [
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_SenseControl",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 quoted BG 3.42 purport",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Fangless-serpent analogy from the quoted purport illustrates sense control.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S02",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750623_RC1_LOS_ANGELES_S02_REL_022",
+      "applies_to_verse_ids": [
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "source_node_id": "750623_RC1_LOS_ANGELES_S02_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750623_RC1_LOS_ANGELES_S02_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 opening purport reading",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750623_RC1_LOS_ANGELES_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Psychology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 3.42 purport (read) supports the claim about engaging the mind to subdue the senses.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "750623_RC1_LOS_ANGELES_S02_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 T001 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation with Dr. John Mize, LA, 1975-06-23, S02 T001",
+      "raw_text_pointer": "Our process is = immediately engage the mind in Kṛṣṇa---thinking of Kṛṣṇa, feeling for Kṛṣṇa, willing to act for Kṛṣṇa.",
+      "short_evidence_phrase": "immediately engage the mind in Kṛṣṇa",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim spoken statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750623_RC1_LOS_ANGELES_S02_EV_002",
+      "applies_to_verse_ids": [
+        "SB_9_4_18",
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 T001 citation of SB 9.4.18 + quoted BG 3.42 purport",
+      "canonical_source_reference": "SB 9.4.18; BG 3.42 purport",
+      "raw_text_pointer": "Sa vai manaḥ kṛṣṇa-padāravindayoḥ; '...they will be no more effective than serpents with broken fangs.'",
+      "short_evidence_phrase": "mind fixed on Kṛṣṇa's lotus feet; senses like fangless serpents",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted scripture/purport supports the mind-engagement claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750623_RC1_LOS_ANGELES_S02_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 T009 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation with Dr. John Mize, LA, 1975-06-23, S02 T009",
+      "raw_text_pointer": "Soul is part and parcel of God... He is not created; He is creator of all created things. And the soul, being part and parcel of God, he is also not created.",
+      "short_evidence_phrase": "soul is part and parcel of God, also not created",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim spoken statement; jīva-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750623_RC1_LOS_ANGELES_S02_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 T011 & T013 (Prabhupāda)",
+      "canonical_source_reference": "Room Conversation with Dr. John Mize, LA, 1975-06-23, S02 T011/T013",
+      "raw_text_pointer": "That is his independence. ... when he misuses independence he falls.",
+      "short_evidence_phrase": "misuse of independence causes the fall",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim spoken statement; origin/falldown of jīva is very sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "750623_RC1_LOS_ANGELES_S02_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 3.42 (purport, continuation)",
+      "citation_text_or_pointer": "Opening quoted block of S02",
+      "quoted_text_as_appears": "With intelligence one has to seek out the constitutional position of the soul and then engage the mind always in Kṛṣṇa consciousness. That solves the whole problem. A neophyte spiritualist is generally advised to keep aloof from the objects of senses... even though the senses are very strong, like serpents, they will be no more effective than serpents with broken fangs. But even though the soul is the master of intelligence and mind, and the senses also, still, unless it is strengthened by association with Kṛṣṇa in Kṛṣṇa consciousness, there is every chance of falling down due to the agitated mind.",
+      "quoted_text_iast": null,
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "(reading of BG 3.42 purport)",
+      "appears_in_paragraph_id": "750623_RC1_LOS_ANGELES_S02_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750623_RC1_LOS_ANGELES_S02_P001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Intelligence",
+        "Concept_Mind",
+        "Concept_SenseControl",
+        "Concept_KrishnaConsciousness"
+      ],
+      "normalized_reference_candidate": "BG_3_42_PURPORT",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "en",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "With intelligence one has to seek out",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_3_42",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": "BG_3_42_PURPORT_CANDIDATE",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 opening purport reading",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim reading of a BG purport; reader identity carried from S01 context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "750623_RC1_LOS_ANGELES_S02_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_9_4_18"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 9.4.18",
+      "citation_text_or_pointer": "Quoted in Prabhupāda turn T001",
+      "quoted_text_as_appears": "Sa vai manaḥ kṛṣṇa-padāravindayoḥ",
+      "quoted_text_iast": "sa vai manaḥ kṛṣṇa-padāravindayoḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[SB 9.4.18]",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750623_RC1_LOS_ANGELES_S02_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Mind",
+        "Concept_KrishnaConsciousness"
+      ],
+      "normalized_reference_candidate": "SB_9_4_18",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation/purport); Śukadeva Gosvāmī (narrator of the verse re: Mahārāja Ambarīṣa)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sa vai manaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_9_4_18",
+      "linked_prabhupada_translation_node_candidate_id": "SB_9_4_18_TRANSLATION_CANDIDATE",
+      "linked_prabhupada_purport_node_candidate_id": "SB_9_4_18_PURPORT_CANDIDATE",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_9_4_18"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 T001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse first line explicitly cited with reference marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "750623_RC1_LOS_ANGELES_S02_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Father precedes the child, so God precedes (is above) creation",
+      "source_domain": "family / parentage",
+      "target_domain": "theology (God as uncreated creator)",
+      "analogy_summary": "As a father who creates a child is himself above (prior to) the child, so God, who created the cosmic manifestation, is above creation and therefore uncreated; and the soul, being His part and parcel, is likewise not created.",
+      "illustrates_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeLordKrishna",
+        "Concept_IndividualSoul"
+      ],
+      "source_text_reference": "S02 T009",
+      "limitations": "An earthly father is himself created and finite; the analogy illustrates only priority/causation, not God's absolute uncreatedness, and must not be pressed to equate God with a mortal parent.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit comparison used by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "750623_RC1_LOS_ANGELES_S02_AN_002",
+      "applies_to_verse_ids": [
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "quoted_scripture",
+      "analogy_type": "purport_analogy",
+      "title_or_label": "Senses as serpents with broken fangs",
+      "source_domain": "serpents / venom",
+      "target_domain": "sense control through Kṛṣṇa consciousness",
+      "analogy_summary": "When the mind is engaged in Kṛṣṇa consciousness, the senses—though strong like serpents—become as harmless as serpents whose fangs are broken.",
+      "illustrates_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_SenseControl",
+        "Concept_KrishnaConsciousness"
+      ],
+      "source_text_reference": "S02 quoted BG 3.42 purport",
+      "limitations": "The senses are not destroyed but rendered ineffective; the analogy pertains to control, not annihilation of the senses, and depends on continued engagement in Kṛṣṇa consciousness.",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy present verbatim in quoted purport.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "750623_RC1_LOS_ANGELES_S02_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "The soul is created (not eternal)",
+      "view_summary": "In the philosophy of Kant (as relayed by Dr. Mize), the soul of man is not something eternal but something created.",
+      "who_or_what_holds_view": "Immanuel Kant's philosophy, as paraphrased by Dr. John Mize",
+      "refuted_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_003"
+      ],
+      "source_text_reference": "S02 T006 (view); S02 T009 (refutation)",
+      "refutation_reason": "Prabhupāda states the soul is part and parcel of God; since God is the uncreated creator, the soul too is uncreated and eternal.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "View explicitly stated by the questioner and explicitly refuted by Prabhupāda ('No.').",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "750623_RC1_LOS_ANGELES_S02_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "The soul falls from the spiritual sky due to pride",
+      "view_summary": "Dr. Mize frames the soul's fall as happening 'due to pride,' comparing it to the Christian thesis that the devil fell out of heaven due to pride.",
+      "who_or_what_holds_view": "Dr. John Mize (framing via a Christian parallel)",
+      "refuted_by_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_004"
+      ],
+      "source_text_reference": "S02 T010 (framing); S02 T011/T013 (correction)",
+      "refutation_reason": "Prabhupāda locates the cause in misuse of the soul's independence (free will) rather than in pride as such.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda reframes rather than explicitly rejecting the questioner's 'pride' wording; correction is interpretive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "750623_RC1_LOS_ANGELES_S02_PC_001",
+      "applies_to_verse_ids": [
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Using intelligence to engage the mind in Kṛṣṇa consciousness and subdue the senses",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S02 quoted BG 3.42 purport + T001",
+      "central_claim_id": "750623_RC1_LOS_ANGELES_S02_CL_002",
+      "related_concept_ids": [
+        "Concept_Intelligence",
+        "Concept_Mind",
+        "Concept_KrishnaConsciousness",
+        "Concept_SenseControl"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "750623_RC1_LOS_ANGELES_S02_PC_001_STEP_001",
+          "step_label": "seek the soul's constitutional position",
+          "step_description": "With intelligence one seeks out the constitutional position of the soul.",
+          "source_text_reference": "S02 quoted BG 3.42 purport",
+          "related_concept_ids": [
+            "Concept_Intelligence",
+            "Concept_IndividualSoul"
+          ],
+          "leads_to_step_id": "750623_RC1_LOS_ANGELES_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "750623_RC1_LOS_ANGELES_S02_PC_001_STEP_002",
+          "step_label": "engage the mind in Kṛṣṇa consciousness",
+          "step_description": "By intelligence one engages the mind in Kṛṣṇa consciousness through complete surrender to the Supreme Personality of Godhead.",
+          "source_text_reference": "S02 quoted BG 3.42 purport + T001",
+          "related_concept_ids": [
+            "Concept_Mind",
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": "750623_RC1_LOS_ANGELES_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "750623_RC1_LOS_ANGELES_S02_PC_001_STEP_003",
+          "step_label": "mind becomes stronger",
+          "step_description": "Automatically the mind becomes stronger.",
+          "source_text_reference": "S02 quoted BG 3.42 purport",
+          "related_concept_ids": [
+            "Concept_Mind"
+          ],
+          "leads_to_step_id": "750623_RC1_LOS_ANGELES_S02_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "750623_RC1_LOS_ANGELES_S02_PC_001_STEP_004",
+          "step_label": "senses become harmless",
+          "step_description": "Though strong like serpents, the senses become no more effective than serpents with broken fangs.",
+          "source_text_reference": "S02 quoted BG 3.42 purport",
+          "related_concept_ids": [
+            "Concept_SenseControl"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence drawn from the quoted BG 3.42 purport within the target segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "750623_RC1_LOS_ANGELES_S02_INS_001",
+      "applies_to_verse_ids": [
+        "SB_9_4_18"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Immediately engage the mind in Kṛṣṇa — thinking of, feeling for, and willing to act for Kṛṣṇa — by chanting Hare Kṛṣṇa, fixing the mind on His lotus feet (as in SB 9.4.18).",
+      "basis_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_001",
+        "750623_RC1_LOS_ANGELES_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_HareKrishnaMahamantra",
+        "Concept_Mind"
+      ],
+      "source_text_reference": "S02 T001",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical process directly prescribed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "750623_RC1_LOS_ANGELES_S02_INS_002",
+      "applies_to_verse_ids": [
+        "BG_3_42"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Use intelligence to seek out the constitutional position of the soul and to strengthen the mind, so that the senses are subdued through association with Kṛṣṇa in Kṛṣṇa consciousness.",
+      "basis_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Intelligence",
+        "Concept_Mind",
+        "Concept_SenseControl"
+      ],
+      "source_text_reference": "S02 quoted BG 3.42 purport",
+      "application_domains": [
+        "study_material",
+        "devotee_training"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction drawn from quoted BG 3.42 purport.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "750623_RC1_LOS_ANGELES_S02_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Dr. Mize raises Kant's view that the soul is created",
+      "narrator_or_speaker": "Śrīla Prabhupāda (with Dr. Mize and Bahulāśva)",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Bahulāśva relays that Dr. Mize holds to Kant's philosophy; Dr. Mize states the soul seems created rather than eternal, and later asks why the soul would be so foolish as to fall out of its blissful condition (comparing it to the Christian devil's fall through pride). Prabhupāda establishes that the soul is the uncreated part and parcel of God and that the fall results from misuse of independence.",
+      "characters_or_persons": [
+        "Dr. John Mize",
+        "Bahulāśva",
+        "Immanuel Kant"
+      ],
+      "places": [
+        "Los Angeles"
+      ],
+      "time_context": "1975-06-23 room conversation",
+      "source_text_reference": "S02 T002–T013",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_003",
+        "750623_RC1_LOS_ANGELES_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_FreeWillIndependence"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "750623_RC1_LOS_ANGELES_S02_IC_004",
+        "750623_RC1_LOS_ANGELES_S02_IC_005"
+      ],
+      "related_analogy_ids": [
+        "750623_RC1_LOS_ANGELES_S02_AN_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Dialogue context directly present in the target segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Dialogue/contextual framing; doctrinal conclusions must rest on the linked claims, not on the questioner's framings.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Jīva-tattva",
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Psychology",
+    "Consciousness Studies",
+    "Comparative Philosophy",
+    "Soteriology",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "750623_RC1_LOS_ANGELES_S02_SF_001",
+      "topic": "jiva-tattva / origin and falldown of the soul",
+      "related_node_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_003",
+        "750623_RC1_LOS_ANGELES_S02_CL_004",
+        "Concept_FreeWillIndependence",
+        "Concept_FallDown"
+      ],
+      "reason": "Statements on whether the soul is created/eternal and on the cause of the soul's falldown are highly context-sensitive siddhanta; source unit is P0C (conversational), which can support but not define siddhanta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "750623_RC1_LOS_ANGELES_S02_SF_002",
+      "topic": "Krishna-tattva (God as uncreated creator)",
+      "related_node_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_003",
+        "Concept_SupremeLordKrishna"
+      ],
+      "reason": "Theological claims about God's uncreatedness require careful qualification; conversational authority only supports, not defines.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No audio timestamps supplied; transcript-first with PENDING_ALIGNMENT. Char offsets also not supplied in the manifest.",
+      "impact": "low",
+      "action_required": "Align timestamps/char offsets in a later pass; node IDs are stable so re-extraction is unnecessary."
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input file name/hash/offsets were provided in the manifest.",
+      "impact": "low",
+      "action_required": "Populate input_file_trace when the source file metadata is available."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Manifest speaker_turns tagged Prabhupāda turns as P0B, but the lecture manifest authority_code and the mandatory inheritance rule for room conversations (RC*) require P0C (can_define_siddhanta=false). All Prabhupāda-origin nodes were emitted as P0C per the override; a human may review whether any merit higher tier. Authority was inherited, not chosen.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment discusses jīva-tattva (origin/eternality and falldown of the soul) and Kṛṣṇa-tattva; related chunks, claims, concepts and relationships carry senior_review_required=true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship REL_013 uses verb 'STRENGTHENS' (Intelligence -> Mind), which is outside the registered controlled vocabulary. Proposed for registry review; direction validated as cause->effect.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The opening BG 3.42 purport reading continues from S01, and Dr. Mize's question 'why would the soul be so foolish' (answered tersely here) continues to be answered in S03 ('He falls down'). Cross-segment link candidates recorded.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "emergent_discoveries arrays are empty: the target segment's content is representable by existing domains, node types, relationship types and chunk/claim types. See discovery_summary.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verb STRENGTHENS used in REL_013; relationship_vocabulary_status set to WARNING pending registry review.",
+      "P0C authority inherited despite manifest speaker_turns showing P0B; AUTHORITY_ESCALATION_SUGGESTED logged."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "750623_RC1_LOS_ANGELES_S02_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750623_RC1_LOS_ANGELES_S02_T006",
+      "question_text_or_pointer": "Kant's view: the soul of man does not seem eternal but created — how does that stand?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750623_RC1_LOS_ANGELES_S02_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S02 T006 (Dr. Mize)",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "750623_RC1_LOS_ANGELES_S02_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750623_RC1_LOS_ANGELES_S02_T010",
+      "question_text_or_pointer": "Why would the soul be so foolish/insane as to fall out of its blissful condition (like the devil falling through pride)?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750623_RC1_LOS_ANGELES_S02_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [
+        "750623_RC1_LOS_ANGELES_S02_LINK_002"
+      ],
+      "source_text_reference": "S02 T010 (Dr. Mize)",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question; fuller answer continues in S03.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "750623_RC1_LOS_ANGELES_S02_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "answered_by_turn_id": "750623_RC1_LOS_ANGELES_S02_T009",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750623_RC1_LOS_ANGELES_S02_Q_001"
+      ],
+      "basis_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S02 T009 (Prabhupāda)",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer; jīva-tattva sensitive. Authority inherited as P0C per RC* rule (not P0B).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "750623_RC1_LOS_ANGELES_S02_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S02"
+      ],
+      "answered_by_turn_id": "750623_RC1_LOS_ANGELES_S02_T013",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750623_RC1_LOS_ANGELES_S02_Q_002"
+      ],
+      "basis_claim_ids": [
+        "750623_RC1_LOS_ANGELES_S02_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S02 T011 & T013 (Prabhupāda)",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer; falldown topic sensitive; fuller elaboration continues in S03.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "750623_RC1_LOS_ANGELES_S02_LINK_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "750623_RC1_LOS_ANGELES_S02_CIT_001",
+      "to_segment_id": "750623_RC1_LOS_ANGELES_S01",
+      "to_reference_hint": "BG 3.42 verse + purport begun (read by Jayatīrtha) in S01",
+      "evidence_span_or_pointer": "Opening purport block of S02 is the continuation of the BG 3.42 purport reading that starts in S01.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Text is a direct continuation of the S01 purport reading (confirmed via read-only context).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "750623_RC1_LOS_ANGELES_S02_LINK_002",
+      "link_type": "question_answered_by",
+      "from_node_id": "750623_RC1_LOS_ANGELES_S02_Q_002",
+      "to_segment_id": "750623_RC1_LOS_ANGELES_S03",
+      "to_reference_hint": "Prabhupāda elaborates the falldown-by-independence answer ('He falls down...') in S03",
+      "evidence_span_or_pointer": "S02 ends with Dr. Mize 'I'm sorry, he what?'; the elaboration of the answer begins S03.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer thread continues across the segment boundary into S03 (confirmed via read-only context).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable found: the segment's content (process of engaging the mind, soul-as-uncreated-part-and-parcel, falldown-by-independence, refuted created-soul view, quoted scripture) maps to existing domains, node types, relationship types and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "750623_RC1_LOS_ANGELES_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use canonical global concept IDs (registry merge_candidate) rather than the segment prefix, per the global concept registry rule; all other node IDs are segment-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_013 (STRENGTHENS verb outside controlled vocabulary)",
+      "REL_007 (CORRECTS is interpretive reframing of questioner's 'pride' wording)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "soul... not created / eternal part and parcel of God (jiva origin)",
+      "when he misuses independence he falls (falldown of the jiva)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain Prabhupāda's wording verbatim; present these as P0C conversational statements that support, but do not independently define, siddhanta on jīva origin and falldown. Corroborate with P0A book/purport sources before any canonical doctrinal use.",
+    "notes": "Statements are genuine utterances of Śrīla Prabhupāda recorded with fidelity; their conversational tier (P0C) governs that they cannot define siddhanta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Reconcile the manifest's P0B speaker-turn tags with the mandatory P0C inheritance for room conversations (AUTHORITY_ESCALATION_SUGGESTED).",
+      "Register or replace the non-standard 'STRENGTHENS' relationship verb."
+    ],
+    "minor_improvements": [
+      "Populate timestamps/char offsets and input_file_trace in a later alignment pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

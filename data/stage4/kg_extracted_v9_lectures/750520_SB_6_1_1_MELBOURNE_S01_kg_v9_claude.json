@@ -1,0 +1,3339 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 99,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750520_SB_6_1_1_MELBOURNE_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "750520_SB_6_1_1_MELBOURNE.json",
+    "prompt_version": "05_LECTURE_AUDIO_COMPLETE_PROMPT_v9_4"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01",
+    "lecture_id": "750520_SB_6_1_1_MELBOURNE",
+    "title": "Śrīmad-Bhāgavatam 6.1.1-4",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750520_SB_6_1_1_MELBOURNE_S01",
+    "segment_index": 1,
+    "total_segments": 10,
+    "previous_segment_id": null,
+    "next_segment_id": "750520_SB_6_1_1_MELBOURNE_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750520_SB_6_1_1_MELBOURNE_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750520_SB_6_1_1_MELBOURNE_S01>>>",
+    "lecture_topic_refs": [
+      "SB_6_1_1",
+      "SB_6_1_2",
+      "SB_6_1_3",
+      "SB_6_1_4"
+    ],
+    "lecture_category_type": "regular_scripture_class",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "verse_range_based",
+    "lecture_basis_refs": [
+      "SB_6_1_1",
+      "SB_6_1_2",
+      "SB_6_1_3",
+      "SB_6_1_4"
+    ],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 90,
+    "occasion_context_confidence_score_percent": 0,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": null,
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": "main_talk",
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English talk with quoted Sanskrit (IAST) verses from Śrīmad-Bhāgavatam and Padma Purāṇa",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "SB",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1975-05-20",
+    "place": "Melbourne",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750520_SB_6_1_1_MELBOURNE_S01",
+    "canonical_source_reference": "Śrīmad-Bhāgavatam 6.1.1-4 Lecture, Melbourne, May 20 1975, Segment 1",
+    "raw_text_ref": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0B",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": true,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": false,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750520_SB_6_1_1_MELBOURNE",
+    "lecture_title": "Śrīmad-Bhāgavatam 6.1.1-4",
+    "date_iso": "1975-05-20",
+    "location": "Melbourne",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750520_SB_6_1_1_MELBOURNE_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S01: recitation of SB 6.1.1-4, recap of Parīkṣit Mahārāja preparing for death, teaching that death is change of body, the living being is spirit soul in 8,400,000 forms, human form best for developed consciousness, evolutionary process through aquatics and trees, and the stand-up-punishment analogy for trees.",
+    "verse_refs": [
+      "SB_6_1_1",
+      "SB_6_1_2",
+      "SB_6_1_3",
+      "SB_6_1_4"
+    ],
+    "segment_discussed_refs": [
+      "SB_6_1_1",
+      "SB_6_1_2",
+      "SB_6_1_3",
+      "SB_6_1_4"
+    ],
+    "target_segment_basis_type": "verse_quoted",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "SB_6_1_1",
+      "SB_6_1_2",
+      "SB_6_1_3",
+      "SB_6_1_4"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "750520_SB_6_1_1_MELBOURNE_S01_T001",
+        "speaker": "Śrīla Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0B",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Recitation of SB 6.1.1-4 followed by teaching on death as change of body, spirit soul, 8,400,000 species, human form, evolutionary process, and trees as stand-up punishment.",
+        "source_text_reference": "S01 turn T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750520_SB_6_1_1_MELBOURNE_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "Recitation of SB 6.1.1-4 (rāja uvāca ... nady-udyāna-vanaspatīn).",
+        "source_text_reference": "S01 verse recitation",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Recap of Parīkṣit Mahārāja cursed by a brāhmaṇa boy and preparing for death at the Ganges.",
+        "source_text_reference": "S01 paragraph 2",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Teaching: death means change of body; every living being is spirit soul; 8,400,000 forms; human form best for developed consciousness.",
+        "source_text_reference": "S01 paragraph 3",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P004",
+        "paragraph_number": 4,
+        "paragraph_text_or_pointer": "Evolutionary process; Padma Purāṇa list of 900,000 aquatics and timiṅgala; sthāvara trees; stand-up punishment analogy.",
+        "source_text_reference": "S01 paragraph 4",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01",
+      "node_type": "LectureSegment",
+      "label": "SB 6.1.1-4 Melbourne Lecture Segment 1",
+      "work_id": "750520_SB_6_1_1_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "parent_node_id": "750520_SB_6_1_1_MELBOURNE",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "SB 6.1.1-4 Lecture, Melbourne, 1975-05-20, Segment 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly supplied.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn S01",
+      "work_id": "750520_SB_6_1_1_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "parent_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01",
+      "source_text_reference": "S01 turn T001",
+      "canonical_source_reference": "SB 6.1.1-4 Lecture, Melbourne, Segment 1, turn 1",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker for Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Death means change of this body. The modern civilization, they do not know it. That is the first understanding of spiritual knowledge, that we change our body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "parent_ref": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "parent_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P003",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "So what you do at the time of death? One has to change. Death means change of this body. The modern civilization, they do not know it. That is the first understanding of spiritual knowledge, that we change our body.",
+      "source_text_reference": "S01 paragraph 3",
+      "summary": "Death is defined as the change of the body, which is the first principle of spiritual knowledge and is unknown to modern civilization.",
+      "answers_questions": [
+        "What is death?",
+        "What is the first principle of spiritual knowledge?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_001",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_002",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated; touches jīva/eschatology so flagged for review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I am spirit soul, every one of us, spirit soul, even the animals and the trees and plants and aquatics---any living being.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "parent_ref": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "parent_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P003",
+      "chunk_sequence_number": 2,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "I am spirit soul, every one of us, spirit soul, even the animals and the trees and plants and aquatics---any living being. There are 8,400,000 different forms of living being.",
+      "source_text_reference": "S01 paragraph 3",
+      "summary": "Every living being — human, animal, tree, plant, aquatic — is a spirit soul, and there are 8,400,000 forms of living beings.",
+      "answers_questions": [
+        "Who is the living being?",
+        "How many forms of life are there?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_004",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; jīva-tattva content flagged for senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Of all of them, the human form is considered the best... the human form has got developed consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "parent_ref": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "parent_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P003",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Of all of them, the human form is considered the best. Best means it has got..., the human form has got developed consciousness. Developed consciousness means they can understand what is past, what is future, what is present. Especially to understand his position as spirit soul, to understand God, to understand what is His relation with God, and what he should do in that relationship---these things are understandable in the human form of life, not otherwise.",
+      "source_text_reference": "S01 paragraph 3",
+      "summary": "The human form is the best because it has developed consciousness capable of understanding time, the self as spirit soul, God, and one's relationship with God — understanding impossible for animals.",
+      "answers_questions": [
+        "Why is the human form best?",
+        "What is developed consciousness for?"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Consciousness Studies",
+        "Epistemology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_006",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_007",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So this is our special opportunity after evolutionary process passing through eight million..., at least eight million different forms of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "parent_ref": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "parent_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P004",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "So this is our special opportunity after evolutionary process passing through eight million..., at least eight million different forms of life. The list is there in Padma Purāṇa, jalajā nava-lakṣāni: \"Nine lakhs' forms of life within the water.\" ... And then jalajā nava-lakṣāni sthāvarā lakṣa-viṁśati.",
+      "source_text_reference": "S01 paragraph 4",
+      "summary": "Human life is attained after the evolutionary process through at least eight million forms; Padma Purāṇa lists 900,000 aquatic forms and 2,000,000 stationary (tree/plant) forms.",
+      "answers_questions": [
+        "How is human life attained?",
+        "How many aquatic and plant forms exist?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_009",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_010",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_005",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_006"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly cites Padma Purāṇa with numeric detail.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_005",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Sthāvarā means \"stand up.\" ... The trees, the plants, they are stand-up punishment.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "parent_ref": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "parent_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P004",
+      "chunk_sequence_number": 5,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Sthāvarā means \"stand up.\" ... in our school days, if a boy is making trouble, the teacher will ask him, \"Stand up on the bench.\" So the stand-up punishment... The trees, the plants, they are stand-up punishment. \"Stand up here for five thousand years.\" ... if one is ordered to stand up for seven thousand years, so just imagine what is the punishment.",
+      "source_text_reference": "S01 paragraph 4",
+      "summary": "The stationary condition of trees and plants is likened to a schoolboy's 'stand-up' punishment, illustrating that life as a tree is a prolonged punishment.",
+      "answers_questions": [
+        "Why are trees stationary?",
+        "What does tree life represent?"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Ontology",
+        "Psychology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_012"
+      ],
+      "relationship_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy clearly stated; teaching conclusion is illustrative.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_006",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So yesterday we talked about Parīkṣit Mahārāja. So he was cursed by a brāhmaṇa boy, so he prepared himself for death.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "parent_ref": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "parent_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P002",
+      "chunk_sequence_number": 6,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "So he was cursed by a brāhmaṇa boy, so he prepared himself for death. ... he left immediately his kingdom, and the kingdom was divided among his sons. ... within seven days, I will have to die. So immediately he left home and went to the bank of the Ganges. ... saintly person, kings, even some demigods from other planets, they came to see him.",
+      "source_text_reference": "S01 paragraph 2",
+      "summary": "Mahārāja Parīkṣit, cursed to die within seven days, immediately renounced his kingdom and went to the Ganges to prepare for death, attended by saints, kings and demigods.",
+      "answers_questions": [
+        "How did Parīkṣit prepare for death?"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Eschatology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_STORY_001"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Narrative recap clearly told within the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sthāvara",
+      "legacy_transliteration": "sthāvarā",
+      "base_form": "sthāvara",
+      "english_gloss": "stationary / 'stand up' (non-moving life forms such as trees and plants)",
+      "grammar_note": "Prabhupāda glosses sthāvarā as 'stand up'.",
+      "source_text_reference": "S01 paragraph 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_TreesAndPlants"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ST_003"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term and gloss spoken explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "timiṅgila",
+      "legacy_transliteration": "timiṅgala",
+      "base_form": "timiṅgila",
+      "english_gloss": "a gigantic aquatic creature that swallows a whale",
+      "grammar_note": null,
+      "source_text_reference": "S01 paragraph 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AquaticLife"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken; transcript spells 'timiṅgala'.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ST_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "jalajā nava-lakṣāni",
+      "legacy_transliteration": "jalajā nava-lakṣāni",
+      "base_form": "jalaja nava-lakṣa",
+      "english_gloss": "900,000 forms of life within the water",
+      "grammar_note": "Quoted from Padma Purāṇa.",
+      "source_text_reference": "S01 paragraph 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AquaticLife",
+        "Concept_SpeciesOfLife"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ST_001"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Compound quoted directly with gloss.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ST_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "brāhmaṇa",
+      "legacy_transliteration": "brāhmaṇa",
+      "base_form": "brāhmaṇa",
+      "english_gloss": "member of the priestly/intellectual class",
+      "grammar_note": null,
+      "source_text_reference": "S01 paragraph 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term used in narration.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_SpiritSoul",
+      "label": "Spirit Soul (ātmā / jīva)",
+      "type": "theological_entity",
+      "aliases": [
+        "spirit soul",
+        "living being",
+        "self"
+      ],
+      "sanskrit_labels": [
+        "ātmā",
+        "jīva"
+      ],
+      "description": "The eternal spiritual living entity present within every body — human, animal, tree, plant and aquatic — distinct from the material body.",
+      "canonical_definition": "The living being is the spirit soul situated within the material body; it is present in all 8,400,000 species of life.",
+      "definition_source_refs": [
+        "S01 paragraph 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva",
+        "Concept_Atma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central jīva-tattva concept clearly taught in segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChangeOfBody",
+      "label": "Change of Body / Transmigration",
+      "type": "process",
+      "aliases": [
+        "change of body",
+        "death as change"
+      ],
+      "sanskrit_labels": [],
+      "description": "Death is the change of the material body by the spirit soul; the soul does not die but takes another body.",
+      "canonical_definition": "Death means the change of the body, the first principle of spiritual knowledge.",
+      "definition_source_refs": [
+        "S01 paragraph 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration",
+        "Concept_Dehantara"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly defined in segment; eschatological/jīva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HumanFormOfLife",
+      "label": "Human Form of Life",
+      "type": "domain_concept",
+      "aliases": [
+        "human form",
+        "human life"
+      ],
+      "sanskrit_labels": [],
+      "description": "The best of the 8,400,000 forms of life, possessing developed consciousness capable of spiritual understanding.",
+      "canonical_definition": "The human form of life is the best because it has developed consciousness able to understand the self, God and the soul-God relationship.",
+      "definition_source_refs": [
+        "S01 paragraph 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HumanLife",
+        "Concept_ManushyaJanma"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly defined and valued in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DevelopedConsciousness",
+      "label": "Developed Consciousness",
+      "type": "state",
+      "aliases": [
+        "developed consciousness"
+      ],
+      "sanskrit_labels": [],
+      "description": "The expanded awareness of the human form by which past, present, future, the self as soul, God, and relationship with God can be understood.",
+      "canonical_definition": "Developed consciousness is the capacity to understand time, the self as spirit soul, God, and one's relationship and duty toward God.",
+      "definition_source_refs": [
+        "S01 paragraph 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Consciousness"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Defined by Prabhupāda in context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpeciesOfLife",
+      "label": "8,400,000 Forms of Life",
+      "type": "domain_concept",
+      "aliases": [
+        "8,400,000 species",
+        "forms of living being"
+      ],
+      "sanskrit_labels": [],
+      "description": "The total of 8,400,000 species through which the spirit soul transmigrates, including 900,000 aquatics and 2,000,000 stationary (tree/plant) forms.",
+      "canonical_definition": "There are 8,400,000 different forms of living beings.",
+      "definition_source_refs": [
+        "S01 paragraph 3",
+        "S01 paragraph 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_002",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_003",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_8400000Species",
+        "Concept_SpeciesOfLife"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Stated with scriptural support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AquaticLife",
+      "label": "Aquatic Life Forms (jalaja)",
+      "type": "domain_concept",
+      "aliases": [
+        "aquatics",
+        "water life"
+      ],
+      "sanskrit_labels": [
+        "jalaja"
+      ],
+      "description": "The 900,000 forms of life within the water, including gigantic creatures such as the timiṅgila.",
+      "canonical_definition": "There are 900,000 forms of aquatic life.",
+      "definition_source_refs": [
+        "S01 paragraph 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ST_002",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ST_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AquaticSpecies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Stated with Padma Purāṇa citation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TreesAndPlants",
+      "label": "Trees and Plants (sthāvara)",
+      "type": "domain_concept",
+      "aliases": [
+        "trees",
+        "plants",
+        "stationary life"
+      ],
+      "sanskrit_labels": [
+        "sthāvara"
+      ],
+      "description": "The 2,000,000 stationary (non-moving) forms of life; their standing condition is described as a prolonged 'stand-up punishment'.",
+      "canonical_definition": "Stationary life forms (sthāvara) are trees and plants, numbering 2,000,000.",
+      "definition_source_refs": [
+        "S01 paragraph 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_004",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_011",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sthavara"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Defined and illustrated in segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModernCivilization",
+      "label": "Modern Civilization",
+      "type": "modern_concept",
+      "aliases": [
+        "modern civilization",
+        "modern people"
+      ],
+      "sanskrit_labels": [],
+      "description": "Contemporary society which, according to Prabhupāda, is ignorant of the fact that death is merely the change of the body.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ModernCivilization"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Referenced as the ignorant counterpoint.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_ParikshitMaharaja",
+      "label": "Mahārāja Parīkṣit",
+      "type": "person",
+      "aliases": [
+        "Parīkṣit Mahārāja",
+        "Parīkṣit"
+      ],
+      "sanskrit_labels": [
+        "Parīkṣit"
+      ],
+      "description": "Emperor of the world, grandson of the Pāṇḍavas, cursed by a brāhmaṇa boy to die within seven days; he renounced his kingdom and went to the Ganges to prepare for death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_ParikshitMaharaja"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person in the narrated story.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Hastinapura",
+      "label": "Hastināpura (New Delhi)",
+      "type": "place",
+      "aliases": [
+        "Hastināpura",
+        "New Delhi"
+      ],
+      "sanskrit_labels": [
+        "Hastināpura"
+      ],
+      "description": "The ancient capital of the Pāṇḍavas, identified by Prabhupāda with present-day New Delhi, site of a very old fort.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Hastinapura"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named place in narration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Ganges",
+      "label": "Ganges (Ganga)",
+      "type": "place",
+      "aliases": [
+        "the Ganges",
+        "bank of the Ganges"
+      ],
+      "sanskrit_labels": [
+        "Gaṅgā"
+      ],
+      "description": "Sacred river to whose bank Mahārāja Parīkṣit retired to prepare for death.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 paragraph 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Ganges"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named place in narration.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Death means change of this body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "Death means the change of the body; the spirit soul changes its body at the time of death.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 3",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; jīva/eschatology sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The modern civilization, they do not know it.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "Modern civilization does not know that death is merely the change of the body.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 paragraph 3",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Eschatology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit critique of modern civilization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is the first understanding of spiritual knowledge, that we change our body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "The first principle of spiritual knowledge is the understanding that we (the spirit soul) change our body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 3",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; foundational jīva-tattva point.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I am spirit soul, every one of us, spirit soul, even the animals and the trees and plants and aquatics---any living being.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "Every living being — human, animal, tree, plant and aquatic — is a spirit soul.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 3",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated; core jīva-tattva claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There are 8,400,000 different forms of living being.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "There are 8,400,000 different forms of living beings.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 3",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Cosmology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit numeric doctrinal statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Of all of them, the human form is considered the best... the human form has got developed consciousness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "Among all forms of life the human form is the best because it possesses developed consciousness.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 3",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Developed consciousness means they can understand what is past, future, present... position as spirit soul, to understand God, His relation with God, and what he should do in that relationship.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "Developed consciousness enables understanding of past, present and future, one's position as spirit soul, God, one's relationship with God, and one's duty within that relationship.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 3",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Epistemology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "high",
+      "confidence_reason": "Directly enumerated by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "these things are understandable in the human form of life, not otherwise. We cannot invite dogs and cats to come here and hear about Śrīmad-Bhāgavatam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "Spiritual understanding of the self, God and the soul-God relationship is possible only in the human form of life and not for animals.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 3",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Epistemology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with illustration.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So this is our special opportunity after evolutionary process passing through eight million..., at least eight million different forms of life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "The human form of life is a special opportunity reached after the soul passes through the evolutionary process of at least eight million forms of life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 4",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_004"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_010",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The list is there in Padma Purāṇa, jalajā nava-lakṣāni: Nine lakhs' forms of life within the water.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "According to the Padma Purāṇa (jalajā nava-lakṣāni) there are 900,000 forms of life within the water.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 4",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit scriptural citation with figure.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_011",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "jalajā nava-lakṣāni sthāvarā lakṣa-viṁśati.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "There are 2,000,000 stationary (sthāvara) forms of life — trees and plants (sthāvarā lakṣa-viṁśati).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 4",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Scriptural compound quoted; number inferred from lakṣa-viṁśati (20 lakhs).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_012",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The trees, the plants, they are stand-up punishment.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "claim_text": "The stationary condition of trees and plants constitutes a prolonged punishment of standing in one place for thousands of years.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 paragraph 4",
+      "basis_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_005"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated via analogy; illustrative teaching conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_001",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 98,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_002",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 paragraph 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda turn explicitly states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "source_node_id": "Concept_SpiritSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_ChangeOfBody",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraph 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Soul remains while body changes — distinction taught.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Soul is the unchanging entity; change of body happens to it.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "source_node_id": "Concept_HumanFormOfLife",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_DevelopedConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraph 3",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Human form's superiority defined by developed consciousness.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_005",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 paragraph 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Padma Purāṇa citation supports the aquatic-species claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_006",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CIT_005",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 paragraph 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly quotes Padma Purāṇa.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_007",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_012",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 paragraph 4",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Stand-up-punishment analogy illustrates tree-life-as-punishment claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_008",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_ParikshitMaharaja",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 paragraph 2",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Parīkṣit is the central character of the narrated recap.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REL_009",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 verse recitation",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda recites SB 6.1.1 at the opening.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Representative QUOTES edge for the opening SB 6.1.1-4 recitation (see citations CIT_001-004).",
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_001",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 verse recitation",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 6.1.1-4",
+      "raw_text_pointer": "rāja uvāca nivṛtti-mārgaḥ kathita ... nady-udyāna-vanaspatīn",
+      "short_evidence_phrase": "SB 6.1.1-4 recitation",
+      "evidence_type": "DIRECT_VERSE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 95,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verses recited verbatim in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 paragraph 3",
+      "canonical_source_reference": "SB 6.1.1-4 Lecture, Melbourne, Segment 1",
+      "raw_text_pointer": "Death means change of this body... That is the first understanding of spiritual knowledge, that we change our body. I am spirit soul, every one of us...",
+      "short_evidence_phrase": "death is change of body; all are spirit soul",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct lecture statement.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_003",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 paragraph 3",
+      "canonical_source_reference": "SB 6.1.1-4 Lecture, Melbourne, Segment 1",
+      "raw_text_pointer": "There are 8,400,000 different forms of living being.",
+      "short_evidence_phrase": "8,400,000 species",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_004",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S01 paragraph 4",
+      "canonical_source_reference": "Padma Purāṇa (jalajā nava-lakṣāni sthāvarā lakṣa-viṁśati)",
+      "raw_text_pointer": "The list is there in Padma Purāṇa, jalajā nava-lakṣāni ... jalajā nava-lakṣāni sthāvarā lakṣa-viṁśati.",
+      "short_evidence_phrase": "Padma Purāṇa species enumeration",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit quotation with attribution to Padma Purāṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_005",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 paragraph 3",
+      "canonical_source_reference": "SB 6.1.1-4 Lecture, Melbourne, Segment 1",
+      "raw_text_pointer": "the human form is considered the best... the human form has got developed consciousness... these things are understandable in the human form of life, not otherwise.",
+      "short_evidence_phrase": "human form best; developed consciousness",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct lecture statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_EV_006",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S01 paragraph 4",
+      "canonical_source_reference": "SB 6.1.1-4 Lecture, Melbourne, Segment 1",
+      "raw_text_pointer": "The trees, the plants, they are stand-up punishment. Stand up here for five thousand years... seven thousand years old.",
+      "short_evidence_phrase": "trees as stand-up punishment",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_6_1_1"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 6.1.1",
+      "citation_text_or_pointer": "S01 verse recitation",
+      "quoted_text_as_appears": "rāja uvāca nivṛtti-mārgaḥ kathita ādau bhagavatā yathā krama-yogopalabdhena brahmaṇā yad asaṁsṛtiḥ",
+      "quoted_text_iast": "rājovāca / nivṛtti-mārgaḥ kathita ādau bhagavatā yathā / krama-yogopalabdhena brahmaṇā yad asaṁsṛtiḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 6.1.1",
+      "appears_in_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "SB_6_1_1",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "rāja uvāca nivṛtti-mārgaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_6_1_1",
+      "linked_prabhupada_translation_node_candidate_id": "SB_6_1_1_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_6_1_1_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 92,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 verse recitation",
+      "evidence_type": "DIRECT_VERSE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Opening verse of the lecture text recited verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_6_1_2"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 6.1.2",
+      "citation_text_or_pointer": "S01 verse recitation",
+      "quoted_text_as_appears": "pravṛtti-lakṣaṇaś caiva traiguṇya-viṣayo mune yo 'sāv alīna-prakṛter guṇa-sargaḥ punaḥ punaḥ",
+      "quoted_text_iast": "pravṛtti-lakṣaṇaś caiva traiguṇya-viṣayo mune / yo 'sāv alīna-prakṛter guṇa-sargaḥ punaḥ punaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 6.1.2",
+      "appears_in_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "SB_6_1_2",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "pravṛtti-lakṣaṇaś caiva",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_6_1_2",
+      "linked_prabhupada_translation_node_candidate_id": "SB_6_1_2_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_6_1_2_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 verse recitation",
+      "evidence_type": "DIRECT_VERSE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_6_1_3"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 6.1.3",
+      "citation_text_or_pointer": "S01 verse recitation",
+      "quoted_text_as_appears": "adharma-lakṣanā nānā narakāś cānuvarṇitaḥ manvantaraś ca vyākhyāta ādyaḥ svāyambhuvaḥ yataḥ",
+      "quoted_text_iast": "adharma-lakṣaṇā nānā narakāś cānuvarṇitāḥ / manvantaraś ca vyākhyāta ādyaḥ svāyambhuvo yataḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 6.1.3",
+      "appears_in_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "SB_6_1_3",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "adharma-lakṣaṇā nānā",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_6_1_3",
+      "linked_prabhupada_translation_node_candidate_id": "SB_6_1_3_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_6_1_3_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 verse recitation",
+      "evidence_type": "DIRECT_VERSE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CIT_004",
+      "applies_to_verse_ids": [
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 6.1.4",
+      "citation_text_or_pointer": "S01 verse recitation",
+      "quoted_text_as_appears": "priyavratottānapador vaṁśas tat-caritāni ca dvīpa-varṣa-samudrādri nady-udyāna-vanaspatīn",
+      "quoted_text_iast": "priyavratottānapador vaṁśas tat-caritāni ca / dvīpa-varṣa-samudrādri-nady-udyāna-vanaspatīn",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[SB 6.1.4]",
+      "appears_in_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "SB_6_1_4",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "priyavratottānapador vaṁśas",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Srimad-Bhagavatam",
+      "canonical_passage_candidate_id": "SB_6_1_4",
+      "linked_prabhupada_translation_node_candidate_id": "SB_6_1_4_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_6_1_4_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 verse recitation",
+      "evidence_type": "DIRECT_VERSE",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 91,
+      "confidence_band": "high",
+      "confidence_reason": "Verse recited verbatim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CIT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Padma Purāṇa",
+      "source_reference": "Padma Purāṇa (jalajā nava-lakṣāni sthāvarā lakṣa-viṁśati)",
+      "citation_text_or_pointer": "S01 paragraph 4",
+      "quoted_text_as_appears": "jalajā nava-lakṣāni sthāvarā lakṣa-viṁśati",
+      "quoted_text_iast": "jalajā nava-lakṣāni sthāvarā lakṣa-viṁśati",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Nine lakhs' forms of life within the water; two million stationary forms.",
+      "citation_marker_text": "The list is there in Padma Purāṇa",
+      "appears_in_paragraph_id": "750520_SB_6_1_1_MELBOURNE_S01_P004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_T001"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_010",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_AquaticLife",
+        "Concept_TreesAndPlants",
+        "Concept_SpeciesOfLife"
+      ],
+      "normalized_reference_candidate": "PADMA_PURANA_SPECIES_ENUMERATION",
+      "quoted_source_work_type": "purana",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "jalajā nava-lakṣāni",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Padma Purana",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 paragraph 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly attributes the species enumeration to Padma Purāṇa; exact passage id not determinable.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Trees as a schoolboy's stand-up punishment",
+      "source_domain": "School discipline (a boy ordered to stand up on the bench as punishment)",
+      "target_domain": "The stationary life of trees and plants standing in one place for thousands of years",
+      "analogy_summary": "Just as a troublesome schoolboy is punished by being made to stand up, trees and plants are made to stand in one place for thousands of years as a form of punishment for sinful activities.",
+      "illustrates_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_TreesAndPlants"
+      ],
+      "source_text_reference": "S01 paragraph 4",
+      "limitations": "The comparison conveys the idea of prolonged, immobile confinement but does not literally mean trees sit at school desks; it is an illustrative teaching device, not a complete account of plant consciousness or karma.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly drawn in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ANALOGY_002",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "example_comparison",
+      "title_or_label": "Timiṅgila swallows the whale as a big fish swallows a small fish",
+      "source_domain": "A big fish swallowing a small fish",
+      "target_domain": "The gigantic timiṅgila fish swallowing a whale",
+      "analogy_summary": "The enormous timiṅgila devours even a whale just as an ordinary big fish swallows a small fish, conveying the vast scale of aquatic life forms.",
+      "illustrates_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_AquaticLife"
+      ],
+      "source_text_reference": "S01 paragraph 4",
+      "limitations": "Illustrates relative scale among aquatic creatures; not a doctrinal statement.",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison stated directly but used descriptively.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Death is final / the body is the self (modern ignorance of transmigration)",
+      "view_summary": "The implicit modern-civilization view that one does not change the body at death — i.e. ignorance that the living being is an eternal spirit soul who changes bodies.",
+      "who_or_what_holds_view": "Modern civilization",
+      "refuted_by_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_001",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_001",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_004"
+      ],
+      "source_text_reference": "S01 paragraph 3",
+      "refutation_reason": "Prabhupāda states that death means the change of the body and that the living being is an eternal spirit soul, correcting modern civilization's ignorance.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Eschatology",
+        "Ontology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "The refuted view is implied by 'the modern civilization, they do not know it' rather than stated as an explicit opposing thesis.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Evolutionary process of the soul through species toward the human form",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 paragraph 4",
+      "central_claim_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_009",
+      "related_concept_ids": [
+        "Concept_AquaticLife",
+        "Concept_TreesAndPlants",
+        "Concept_SpeciesOfLife",
+        "Concept_HumanFormOfLife"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms",
+        "Consciousness Studies"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001_STEP_001",
+          "step_label": "aquatic life (900,000)",
+          "step_description": "The soul passes through 900,000 forms of life within the water (jalajā nava-lakṣāni).",
+          "source_text_reference": "S01 paragraph 4",
+          "related_concept_ids": [
+            "Concept_AquaticLife"
+          ],
+          "leads_to_step_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001_STEP_002",
+          "step_label": "trees and plants (2,000,000)",
+          "step_description": "Then through 2,000,000 stationary forms — trees and plants (sthāvarā lakṣa-viṁśati).",
+          "source_text_reference": "S01 paragraph 4",
+          "related_concept_ids": [
+            "Concept_TreesAndPlants"
+          ],
+          "leads_to_step_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_PC_001_STEP_003",
+          "step_label": "human form of life",
+          "step_description": "After passing through at least eight million forms, the soul attains the human form — the special opportunity with developed consciousness.",
+          "source_text_reference": "S01 paragraph 4",
+          "related_concept_ids": [
+            "Concept_HumanFormOfLife",
+            "Concept_DevelopedConsciousness"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence partially explicit (aquatics, trees named; full eight-million list implied by citation).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_INS_001",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that death is merely the change of the body and that one is the eternal spirit soul — this is the first principle of spiritual knowledge.",
+      "basis_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_001",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_003",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_ChangeOfBody",
+        "Concept_SpiritSoul"
+      ],
+      "source_text_reference": "S01 paragraph 3",
+      "application_domains": [
+        "spiritual_counseling",
+        "devotee_training",
+        "class_material",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda frames this explicitly as the first understanding of spiritual knowledge.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_INS_002",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Use the special opportunity of the human form — with its developed consciousness — to understand one's position as spirit soul, to understand God, and one's relationship and duty toward God, rather than wasting it like an animal.",
+      "basis_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_006",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_007",
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_HumanFormOfLife",
+        "Concept_DevelopedConsciousness"
+      ],
+      "source_text_reference": "S01 paragraph 3",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear practical application of the human-form teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_STORY_001",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Mahārāja Parīkṣit prepares for death at the Ganges",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Cursed by a brāhmaṇa boy to die within seven days, the young emperor Mahārāja Parīkṣit immediately left home, divided his kingdom among his sons, and went to the bank of the Ganges to prepare for death. His capital was Hastināpura (present New Delhi). Saintly persons, kings, and even demigods from other planets came to see him.",
+      "characters_or_persons": [
+        "Mahārāja Parīkṣit",
+        "brāhmaṇa boy",
+        "saintly persons",
+        "kings",
+        "demigods"
+      ],
+      "places": [
+        "bank of the Ganges",
+        "Hastināpura (New Delhi)"
+      ],
+      "time_context": "Referenced as discussed 'yesterday'; relates to the Śrīmad-Bhāgavatam narrative context.",
+      "source_text_reference": "S01 paragraph 2",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_001"
+      ],
+      "related_concept_ids": [
+        "Person_ParikshitMaharaja",
+        "Concept_ChangeOfBody",
+        "Place_Hastinapura",
+        "Place_Ganges"
+      ],
+      "related_verse_ids": [
+        "SB_6_1_1"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Eschatology"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Recap narrated clearly within the target segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "strong_supporting_authority",
+      "limitations": "Illustrative/contextual recap used to introduce the theme of preparing for death; specific details (fort, Rome comparison) are contextual.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_STORY_002",
+      "applies_to_verse_ids": [
+        "SB_6_1_1",
+        "SB_6_1_2",
+        "SB_6_1_3",
+        "SB_6_1_4"
+      ],
+      "applies_to_segment_ids": [
+        "750520_SB_6_1_1_MELBOURNE_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "The 7,000-year-old tree in California",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls seeing a tree in California said to be seven thousand years old, using it to convey the magnitude of the 'stand-up punishment' of tree life.",
+      "characters_or_persons": [],
+      "places": [
+        "California"
+      ],
+      "time_context": "Recalled from Prabhupāda's travels.",
+      "source_text_reference": "S01 paragraph 4",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_TreesAndPlants"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_IC_005"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0B",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Brief personal anecdote illustrating tree longevity.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Anecdotal; used to illustrate the duration of tree life, not as doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Ontology",
+    "Jiva-tattva",
+    "Eschatology",
+    "Cosmology",
+    "Anthropology of Life Forms",
+    "Epistemology",
+    "Consciousness Studies",
+    "History / Sacred History",
+    "Scriptural Citation Layer",
+    "Modern Commentary Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_SF_001",
+      "topic": "jīva-tattva (the living being is spirit soul in all species)",
+      "related_node_ids": [
+        "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_004",
+        "Concept_SpiritSoul"
+      ],
+      "reason": "Jīva-tattva content requires senior review per universal doctrinal rules.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "TIMESTAMPS_MISSING",
+      "description": "timestamp_start/end are null; timestamp_status is PENDING_ALIGNMENT. Segment-prefixed IDs used so later alignment needs no re-extraction.",
+      "impact": "none_on_extraction"
+    },
+    {
+      "gap_type": "CHAR_OFFSETS_MISSING",
+      "description": "char_start/char_end not supplied for the segment; paragraph-level references used instead.",
+      "impact": "minor"
+    },
+    {
+      "gap_type": "QUOTED_SOURCE_PASSAGE_ID",
+      "description": "Padma Purāṇa exact passage id for 'jalajā nava-lakṣāni sthāvarā lakṣa-viṁśati' not determinable; flagged NEEDS_SOURCE_VERIFICATION.",
+      "impact": "review_required"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "warning_type": "CROSS_DAY_REFERENCE",
+      "detail": "'So yesterday we talked about Parīkṣit Mahārāja' refers to a prior day's lecture, not a segment of this lecture (this is S01 with previous_segment_id null). Emitted as a cross_segment_link_candidate with no resolvable to_segment_id.",
+      "review_priority": "P3_LOW"
+    },
+    {
+      "warning_type": "IMPLIED_REFUTED_VIEW",
+      "detail": "REFUTEDVIEW_001 is inferred from 'the modern civilization, they do not know it' rather than an explicitly stated opposing thesis; confidence reduced.",
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Padma Purāṇa passage id unverified (NEEDS_SOURCE_VERIFICATION).",
+      "Refuted view is inferred, not explicit."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_XSEG_001",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_STORY_001",
+      "to_segment_id": "PRIOR_DAY_LECTURE_UNKNOWN",
+      "to_reference_hint": "'So yesterday we talked about Parīkṣit Mahārāja' — refers to a previous day's class, not a segment of this lecture.",
+      "evidence_span_or_pointer": "S01 paragraph 2: 'So yesterday we talked about Parīkṣit Mahārāja.'",
+      "confidence_score_percent": 70,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Explicit back-reference but the target lecture/segment is outside this lecture and unresolved.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_XSEG_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01_CL_001",
+      "to_segment_id": "750520_SB_6_1_1_MELBOURNE_S02",
+      "to_reference_hint": "The theme of nature's law and the inevitability of death/change of body continues into S02 and the dehāntara teaching of S03-S04.",
+      "evidence_span_or_pointer": "S01 teaching on death as change of body, continued in S02's 'nature's law is that you must die'.",
+      "confidence_score_percent": 72,
+      "senior_review_required": false,
+      "confidence_band": "low",
+      "confidence_reason": "Topic continuity evident from full-lecture context; finished edge deferred to linking pass.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this target segment requires a new domain, node type, relationship type, or chunk/claim type; all content maps to existing schema categories.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750520_SB_6_1_1_MELBOURNE_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept/person/place IDs use canonical registry style (Concept_*, Person_*, Place_*) per P0.5; all segment-local object IDs use the LECTURE_750520_SB_6_1_1_MELBOURNE_S01 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": null,
+    "notes": "Jīva-tattva statements (living being as spirit soul in all species, death as change of body) are standard siddhanta but flagged for senior review per universal doctrinal rules. No unsafe oneness/Māyāvāda phrasing present."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the exact Padma Purāṇa passage for the species enumeration.",
+      "Confirm whether the implied refuted view (modern ignorance of transmigration) should be retained as a RefutedView node."
+    ],
+    "minor_improvements": [
+      "Add char offsets for the segment once available.",
+      "Resolve the 'yesterday' cross-day back-reference to a specific prior lecture id."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

@@ -1,0 +1,3651 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750623_RC1_LOS_ANGELES_S05",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750623_RC1_LOS_ANGELES_S05",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "750623_RC1_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750623_RC1_LOS_ANGELES_S05",
+    "lecture_id": "750623_RC1_LOS_ANGELES",
+    "title": "Room Conversation with Dr. John Mize",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750623_RC1_LOS_ANGELES_S05",
+    "segment_index": 5,
+    "total_segments": 18,
+    "previous_segment_id": "750623_RC1_LOS_ANGELES_S04",
+    "next_segment_id": "750623_RC1_LOS_ANGELES_S06",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750623_RC1_LOS_ANGELES_S05>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750623_RC1_LOS_ANGELES_S05>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English dialogue; Sanskrit verse fragment (BG 18.63 yathecchasi tathā kuru) quoted within the English conversation.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (with Dr. John Mize and devotees)",
+    "section_type": "qa_segment",
+    "date": "1975-06-23",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "750623_RC1_LOS_ANGELES",
+    "canonical_source_reference": "Room Conversation with Dr. John Mize, Los Angeles, June 23, 1975 — segment S05",
+    "raw_text_ref": "750623_RC1_LOS_ANGELES_S05",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "contextual_only",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "very_high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": "750623_RC1_LOS_ANGELES.txt",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750623_RC1_LOS_ANGELES",
+    "lecture_title": "Room Conversation with Dr. John Mize",
+    "date_iso": "1975-06-23",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750623_RC1_LOS_ANGELES_S05",
+    "segment_index": 5,
+    "boundary_type": "qa_exchange",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dr. Mize and Śrīla Prabhupāda discuss how many souls fall from the spiritual world, Kṛṣṇa's omniscient foreknowledge, the origin of the tendency to fall as misuse of independence, and that Kṛṣṇa Himself has no tendency to fall.",
+    "verse_refs": [],
+    "segment_discussed_refs": [
+      "BG_18_63"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_18_63"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T001",
+        "speaker": "Dr. Mize",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Did all the souls that were in the spiritual sky fall out of the spiritual sky at once, or at different times, or are there any souls that are always good, they're not foolish, they don't fall down?",
+        "source_text_reference": "S05 turn T001",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, there are... Majority, ninety percent, they are always good. They never fall down.",
+        "source_text_reference": "S05 turn T002",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T003",
+        "speaker": "Dr. Mize",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So we're among the ten percent.",
+        "source_text_reference": "S05 turn T003",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Or less than that... Just like in the prison house there are some population, but they are not majority. The majority of the population, they are outside the prison house. Similarly, majority of living being, part and parcel of God, they are in the spiritual world. Only a few falls down.",
+        "source_text_reference": "S05 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T005",
+        "speaker": "Dr. Mize",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Does Kṛṣṇa know ahead of time that a soul is going to be foolish and fall?",
+        "source_text_reference": "S05 turn T005",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Kṛṣṇa? Yes, Kṛṣṇa may know because He is omniscient.",
+        "source_text_reference": "S05 turn T006",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T007",
+        "speaker": "Dr. Mize",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Are more souls falling all the time?",
+        "source_text_reference": "S05 turn T007",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Not all the time. But there is the tendency of fall down... Just like a government constructing a city and constructs also prison house because the government knows that somebody will be criminal... So if the ordinary government can know, why God cannot know? Because there is tendency.",
+        "source_text_reference": "S05 turn T008",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T009",
+        "speaker": "Dr. Mize",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The origin of that tendency is...?",
+        "source_text_reference": "S05 turn T009",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T011",
+        "speaker": "Dr. Mize",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "From where does that tendency come?",
+        "source_text_reference": "S05 turn T011",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Tendency means the independence. So everyone can know that independence means one can use it properly, one can misuse it... If you make it one way only, that you cannot become fall down, that is not independence. That is force. Therefore Kṛṣṇa says, yathecchasi tathā kuru = \"Now you do whatever you like.\"",
+        "source_text_reference": "S05 turn T012",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T013",
+        "speaker": "Jayatīrtha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Because Kṛṣṇa is independent, therefore the part and parcels...",
+        "source_text_reference": "S05 turn T013",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Part and parcel must have a little portion of independence... Just like you take a drop of water from the sea. The all the chemical composition is there in the drop. So Kṛṣṇa is fully independent. So we living entities, we are drop. Still, the independence quality is there in minute quantity.",
+        "source_text_reference": "S05 turn T014",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T015",
+        "speaker": "Dr. Mize",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But Kṛṣṇa has no tendency to fall, whereas we do.",
+        "source_text_reference": "S05 turn T015",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_RC1_LOS_ANGELES_S05_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. Because Kṛṣṇa is God. Therefore He is all good. Even He falls down, to our estimation, it is not fall down... If we are devotee, all circumstances we shall glorify God, \"You are all-good.\" That is devotee. You cannot criticize God.",
+        "source_text_reference": "S05 turn T016",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750623_RC1_LOS_ANGELES_S05",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Dr. John Mize — Segment S05",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_node_id": "LECTURE_750623_RC1_LOS_ANGELES",
+      "source_text_reference": "S05 full segment",
+      "canonical_source_reference": "Room Conversation with Dr. John Mize, Los Angeles, June 23, 1975 — S05",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries and identity supplied explicitly in manifest and markers.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — ninety percent always good",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_SEG",
+      "source_text_reference": "S05 turn T002",
+      "canonical_source_reference": "S05 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with clear speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — prison house analogy",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_SEG",
+      "source_text_reference": "S05 turn T004",
+      "canonical_source_reference": "S05 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with clear speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — Kṛṣṇa omniscient",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_SEG",
+      "source_text_reference": "S05 turn T006",
+      "canonical_source_reference": "S05 T006",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with clear speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — tendency / government-prison analogy",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_SEG",
+      "source_text_reference": "S05 turn T008",
+      "canonical_source_reference": "S05 T008",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with clear speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — independence, BG 18.63",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_SEG",
+      "source_text_reference": "S05 turn T012",
+      "canonical_source_reference": "S05 T012",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn quoting BG 18.63.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — drop of seawater analogy",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_SEG",
+      "source_text_reference": "S05 turn T014",
+      "canonical_source_reference": "S05 T014",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn with clear speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T016",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — Kṛṣṇa all-good, cannot be criticized",
+      "work_id": "750623_RC1_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_SEG",
+      "source_text_reference": "S05 turn T016",
+      "canonical_source_reference": "S05 T016",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn; contains a [break] so slight discontinuity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, there are... Majority, ninety percent, they are always good. They never fall down.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_ref": "LECTURE_750623_RC1_LOS_ANGELES_S05_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Majority, ninety percent, they are always good. They never fall down.",
+      "source_text_reference": "S05 T002",
+      "summary": "The majority of souls — about ninety percent — are always good and never fall down from the spiritual world.",
+      "answers_questions": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement, but touches jīva-tattva (origin/fall of the soul), a very sensitive topic requiring senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like in the prison house there are some population, but they are not majority. The majority of the population, they are outside the prison house. Similarly, majority of living being, part and parcel of God, they are in the spiritual world. Only a few falls down.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_ref": "LECTURE_750623_RC1_LOS_ANGELES_S05_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Just like in the prison house there are some population, but they are not majority... Similarly, majority of living being, part and parcel of God, they are in the spiritual world. Only a few falls down.",
+      "source_text_reference": "S05 T004",
+      "summary": "Prison-house analogy: as the imprisoned population is a minority, so only a minority of souls fall into the material world while the majority remain in the spiritual world.",
+      "answers_questions": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Soteriology"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_004",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear analogy in a Prabhupāda turn; sensitive jīva-tattva content raises review priority.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa? Yes, Kṛṣṇa may know because He is omniscient.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_ref": "LECTURE_750623_RC1_LOS_ANGELES_S05_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa may know because He is omniscient.",
+      "source_text_reference": "S05 T006",
+      "summary": "Kṛṣṇa can know beforehand that a soul will fall, because He is omniscient.",
+      "answers_questions": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_006",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of Kṛṣṇa's omniscience; Kṛṣṇa-tattva is sensitive. Note the qualified 'may know'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Not all the time. But there is the tendency of fall down... Just like a government constructing a city and constructs also prison house because the government knows that somebody will be criminal... So if the ordinary government can know, why God cannot know? Because there is tendency.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_ref": "LECTURE_750623_RC1_LOS_ANGELES_S05_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Just like a government constructing a city and constructs also prison house because the government knows that somebody will be criminal... So if the ordinary government can know, why God cannot know?",
+      "source_text_reference": "S05 T008",
+      "summary": "Souls are not falling all the time, but a tendency to fall exists; as a government builds a prison foreknowing some will be criminal, God foreknows that some souls will fall.",
+      "answers_questions": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_008",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_022"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear analogy and claim in a Prabhupāda turn; sensitive jīva-tattva/Kṛṣṇa-tattva content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Tendency means the independence. So everyone can know that independence means one can use it properly, one can misuse it... If you make it one way only, that you cannot become fall down, that is not independence. That is force. Therefore Kṛṣṇa says, yathecchasi tathā kuru = \"Now you do whatever you like.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_ref": "LECTURE_750623_RC1_LOS_ANGELES_S05_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Tendency means the independence... independence means one can use it properly, one can misuse it... If you make it one way only... that is not independence. That is force. Therefore Kṛṣṇa says, yathecchasi tathā kuru.",
+      "source_text_reference": "S05 T012",
+      "summary": "The tendency to fall is the soul's independence; genuine independence means the capacity to either use or misuse it — otherwise it is force, not freedom — as confirmed by Kṛṣṇa's words 'do whatever you like' (BG 18.63).",
+      "answers_questions": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Psychology",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_012",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_013",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_023"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Definition of the fall-tendency as independence, supported by BG 18.63 quotation; sensitive jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Part and parcel must have a little portion of independence... Just like you take a drop of water from the sea. The all the chemical composition is there in the drop. So Kṛṣṇa is fully independent. So we living entities, we are drop. Still, the independence quality is there in minute quantity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_ref": "LECTURE_750623_RC1_LOS_ANGELES_S05_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Just like you take a drop of water from the sea. The all the chemical composition is there in the drop... we living entities, we are drop. Still, the independence quality is there in minute quantity.",
+      "source_text_reference": "S05 T014",
+      "summary": "As a drop of seawater contains the sea's full chemical composition, the living entity, being part and parcel of the fully independent Kṛṣṇa, possesses independence in minute quantity.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_014",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_024",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_025"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear analogy establishing qualitative oneness / minute independence; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No. Because Kṛṣṇa is God. Therefore He is all good. Even He falls down, to our estimation, it is not fall down... If we are devotee, all circumstances we shall glorify God, \"You are all-good.\" That is devotee. You cannot criticize God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "parent_ref": "LECTURE_750623_RC1_LOS_ANGELES_S05_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "SIDDHANTA_CONCLUSION",
+      "chunk_text_or_pointer": "Because Kṛṣṇa is God. Therefore He is all good... If we are devotee, all circumstances we shall glorify God... You cannot criticize God.",
+      "source_text_reference": "S05 T016",
+      "summary": "Kṛṣṇa, being God, is all-good and has no tendency to fall; a devotee glorifies God in all circumstances and does not criticize His actions.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_007",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_016",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_017",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_026"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching but contains a [break]; Kṛṣṇa-tattva (God is all-good, cannot fall/be criticized) is highly sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ST_001",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yathecchasi tathā kuru",
+      "legacy_transliteration": null,
+      "base_form": "yathā-icchasi tathā kuru",
+      "english_gloss": "do as you wish / now do whatever you like",
+      "grammar_note": "Phrase from Bhagavad-gītā 18.63; yathā (as) + icchasi (you desire) + tathā (so) + kuru (do).",
+      "source_text_reference": "S05 T012",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Independence"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Phrase quoted verbatim from BG 18.63; translation supplied by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_IndividualSoul",
+      "label": "Individual Soul (jīva)",
+      "type": "theological_entity",
+      "aliases": [
+        "living entity",
+        "spirit soul",
+        "jīva",
+        "part and parcel of God"
+      ],
+      "sanskrit_labels": [
+        "jīva",
+        "ātmā"
+      ],
+      "description": "The eternal living entity, part and parcel of Kṛṣṇa, possessing minute independence and the possibility of either remaining in the spiritual world or falling into the material world.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T004",
+        "S05 T014"
+      ],
+      "source_occurrence_refs": [
+        "S05 T002",
+        "S05 T004",
+        "S05 T014"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Jiva",
+        "Concept_LivingEntity",
+        "Concept_SpiritSoul"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly referenced; jīva-tattva sensitivity requires review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Lord / God)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Supreme Personality of Godhead",
+        "the fully independent"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa",
+        "Bhagavān"
+      ],
+      "description": "The Supreme Lord, fully independent, omniscient, all-good; the whole of which living entities are part and parcel.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T014",
+        "S05 T016"
+      ],
+      "source_occurrence_refs": [
+        "S05 T006",
+        "S05 T012",
+        "S05 T014",
+        "S05 T016"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_007"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Central entity of the discussion; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Independence",
+      "label": "Independence (of the living entity)",
+      "type": "domain_concept",
+      "aliases": [
+        "free will",
+        "minute independence"
+      ],
+      "sanskrit_labels": [],
+      "description": "The quality of free choice possessed by Kṛṣṇa fully and by the living entity in minute quantity; genuine independence entails the capacity to either use or misuse it.",
+      "canonical_definition": "Independence means one can use it properly or misuse it; forcing one way only is not independence but force.",
+      "definition_source_refs": [
+        "S05 T012"
+      ],
+      "source_occurrence_refs": [
+        "S05 T008",
+        "S05 T012",
+        "S05 T014"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_ST_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Psychology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FreeWill",
+        "Concept_MinuteIndependence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined in the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MisuseOfIndependence",
+      "label": "Misuse of Independence",
+      "type": "domain_concept",
+      "aliases": [
+        "improper use of free will"
+      ],
+      "sanskrit_labels": [],
+      "description": "The soul's wrong exercise of its minute independence, which is identified as the cause/tendency of falling down into the material world.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T008",
+        "S05 T012"
+      ],
+      "source_occurrence_refs": [
+        "S05 T008",
+        "S05 T012"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FallTendency"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from Prabhupāda's identification of the fall-tendency with independence; sensitive jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FallDown",
+      "label": "Falling Down (of the soul from the spiritual world)",
+      "type": "process",
+      "aliases": [
+        "fall down",
+        "falling from the spiritual sky"
+      ],
+      "sanskrit_labels": [],
+      "description": "The event/process by which a minority of living entities leave the spiritual world and enter the material world.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T004"
+      ],
+      "source_occurrence_refs": [
+        "S05 T002",
+        "S05 T004",
+        "S05 T008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SoulFallDown"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Central topic; the origin-of-jīva question is a well-known sensitive doctrinal area.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Omniscience",
+      "label": "Omniscience (of God)",
+      "type": "theological_entity",
+      "aliases": [
+        "all-knowing",
+        "foreknowledge"
+      ],
+      "sanskrit_labels": [],
+      "description": "Kṛṣṇa's quality of all-knowing, by which He knows beforehand which souls will fall.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T006"
+      ],
+      "source_occurrence_refs": [
+        "S05 T006",
+        "S05 T008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GodOmniscience"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated quality of Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual World",
+      "type": "place",
+      "aliases": [
+        "spiritual sky",
+        "spiritual world"
+      ],
+      "sanskrit_labels": [],
+      "description": "The eternal abode where the majority of living entities, part and parcel of God, always reside.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T004"
+      ],
+      "source_occurrence_refs": [
+        "S05 T004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vaikuntha",
+        "Concept_SpiritualSky"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as abode of majority of souls.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialWorld",
+      "label": "Material World",
+      "type": "place",
+      "aliases": [
+        "material world",
+        "prison house (analogical)"
+      ],
+      "sanskrit_labels": [],
+      "description": "The realm into which the minority of fallen living entities enter, compared to a prison house.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T004"
+      ],
+      "source_occurrence_refs": [
+        "S05 T004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialCreation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced via prison-house analogy as destination of fallen souls.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Devotee",
+      "label": "Devotee",
+      "type": "person",
+      "aliases": [
+        "bhakta"
+      ],
+      "sanskrit_labels": [],
+      "description": "One who glorifies God in all circumstances, accepting Him as all-good and never criticizing His actions.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S05 T016"
+      ],
+      "source_occurrence_refs": [
+        "S05 T016"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Bhakta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Characterized explicitly as one who glorifies God in all circumstances.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Majority, ninety percent, they are always good. They never fall down.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "claim_text": "The majority of living entities — about ninety percent — are always good and never fall down from the spiritual world.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T002",
+      "basis_chunk_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement; jīva fall-down is a very sensitive topic — conversational authority cannot define siddhānta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "majority of living being, part and parcel of God, they are in the spiritual world. Only a few falls down.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "claim_text": "The majority of living entities remain in the spiritual world; only a minority fall into the material world — as the imprisoned are a minority of the total population.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T004",
+      "basis_chunk_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_002"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Soteriology",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Supported by the prison-house analogy; sensitive jīva-tattva content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa may know because He is omniscient.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "claim_text": "Kṛṣṇa can know ahead of time that a soul will fall, because He is omniscient (all-knowing).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T006",
+      "basis_chunk_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of Kṛṣṇa's omniscience; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "there is the tendency of fall down... Because there is tendency... Tendency means the independence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "claim_text": "Souls are not falling all the time, but a tendency to fall exists; this tendency is the soul's independence, and God foreknows that some will fall as a government foreknows some will be criminal.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T008; S05 T012",
+      "basis_chunk_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_004",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim assembled across two Prabhupāda turns (T008, T012) interrupted by a short clarifying question; sensitive jīva-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "independence means one can use it properly, one can misuse it... If you make it one way only... that is not independence. That is force.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "claim_text": "Genuine independence necessarily includes the possibility of misuse; to allow only one outcome would be force, not independence — as Kṛṣṇa says 'do whatever you like' (BG 18.63).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T012",
+      "basis_chunk_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Psychology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definition supported by BG 18.63 quotation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Part and parcel must have a little portion of independence... we living entities, we are drop. Still, the independence quality is there in minute quantity.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "claim_text": "As part and parcel of the fully independent Kṛṣṇa, the living entity possesses the quality of independence in minute quantity — as a drop of seawater holds the sea's full chemical composition in minute quantity.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T014",
+      "basis_chunk_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_006"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear qualitative-oneness teaching supported by seawater-drop analogy; jīva-tattva sensitivity (quality shared, quantity minute — must not collapse jīva/Kṛṣṇa distinction).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because Kṛṣṇa is God. Therefore He is all good. Even He falls down, to our estimation, it is not fall down.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "claim_text": "Kṛṣṇa, being God, is all-good and has no tendency to fall; whatever He does is not a fall-down.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T016",
+      "basis_chunk_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear Kṛṣṇa-tattva statement; highly sensitive and conversational authority cannot define siddhānta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If we are devotee, all circumstances we shall glorify God... You cannot criticize God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "claim_text": "A devotee glorifies God as all-good in all circumstances and does not criticize God's actions.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S05 T016",
+      "basis_chunk_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct characterization of the devotee's attitude.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S05",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the claim directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T004",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states claim via analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states claim directly.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T008",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states claim via government-prison analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_012",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the independence definition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_013",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T012",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 18.63 cited to support the point that genuine independence allows free choice.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T014",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T014",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states claim via seawater-drop analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T016",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_007"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states Kṛṣṇa-tattva claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T016",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda turn states the devotee-attitude claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T004",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prison-house analogy illustrates that only a minority of souls fall.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T008",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Government-prison analogy illustrates God's foreknowledge of the fall-tendency.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANALOGY_003",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S05 T014",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Seawater-drop analogy illustrates minute independence of part-and-parcel soul.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "HAS_QUALITY",
+      "target_node_id": "Concept_Omniscience",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa is explicitly stated to be omniscient.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "Concept_MisuseOfIndependence",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_FallDown",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T008; S05 T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_004"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda identifies the fall-tendency with (misused) independence; inferential causal direction.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Fall-down mechanism; origin-of-jīva is doctrinally sensitive and must be read as conversational (P0C), not siddhānta-defining.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "HAS_QUALITY",
+      "target_node_id": "Concept_Independence",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T012; S05 T014",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The living entity possesses independence in minute quantity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T004; S05 T014",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_006"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The living entity is repeatedly described as part and parcel of God (the whole), hence subordinate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Qualitatively one, quantitatively distinct — must not collapse jīva/Kṛṣṇa distinction.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "Concept_IndividualSoul",
+      "source_node_type": "Concept",
+      "relationship_type": "RESIDES_IN",
+      "target_node_id": "Concept_SpiritualWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Majority of living beings stated to be in the spiritual world.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "Concept_Devotee",
+      "source_node_type": "Concept",
+      "relationship_type": "GLORIFIES",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T016",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_008"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Devotee glorifies God in all circumstances.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "Concept_FallDown",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_MaterialWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S05 T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Falling down places the soul in the material world (prison-house).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S05 T001 / T002,T004",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct in-segment question-answer adjacency.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S05 T005 / T006",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct in-segment question-answer adjacency.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_004",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_004",
+      "target_node_type": "Answer",
+      "source_text_reference": "S05 T009,T011 / T012",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Question about origin of the tendency answered in T012.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_031",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S05 T012",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda explicitly quotes BG 18.63 phrase in T012.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S05 T016",
+      "evidence_type": "REFUTED_VIEW",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly rejects criticizing God's actions.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 T002",
+      "canonical_source_reference": "Room Conversation, Los Angeles, June 23 1975, S05 T002",
+      "raw_text_pointer": "Majority, ninety percent, they are always good. They never fall down.",
+      "short_evidence_phrase": "ninety percent always good, never fall down",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from Prabhupāda turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 T004",
+      "canonical_source_reference": "Room Conversation, Los Angeles, June 23 1975, S05 T004",
+      "raw_text_pointer": "Just like in the prison house... majority of living being, part and parcel of God, they are in the spiritual world. Only a few falls down.",
+      "short_evidence_phrase": "majority in spiritual world; only a few fall",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from Prabhupāda turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 T006",
+      "canonical_source_reference": "Room Conversation, Los Angeles, June 23 1975, S05 T006",
+      "raw_text_pointer": "Kṛṣṇa may know because He is omniscient.",
+      "short_evidence_phrase": "Kṛṣṇa is omniscient",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from Prabhupāda turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 T008",
+      "canonical_source_reference": "Room Conversation, Los Angeles, June 23 1975, S05 T008",
+      "raw_text_pointer": "there is the tendency of fall down... government knows there will be criminal. So if the ordinary government can know, why God cannot know? Because there is tendency.",
+      "short_evidence_phrase": "tendency to fall; God foreknows as government foreknows criminals",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from Prabhupāda turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_005",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 T012",
+      "canonical_source_reference": "Room Conversation, Los Angeles, June 23 1975, S05 T012",
+      "raw_text_pointer": "independence means one can use it properly, one can misuse it... that is not independence. That is force. Therefore Kṛṣṇa says, yathecchasi tathā kuru.",
+      "short_evidence_phrase": "independence allows use or misuse; else it is force",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from Prabhupāda turn with scripture quotation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 T014",
+      "canonical_source_reference": "Room Conversation, Los Angeles, June 23 1975, S05 T014",
+      "raw_text_pointer": "Just like you take a drop of water from the sea. The all the chemical composition is there in the drop... the independence quality is there in minute quantity.",
+      "short_evidence_phrase": "drop of seawater has full composition; soul has minute independence",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim from Prabhupāda turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 T016",
+      "canonical_source_reference": "Room Conversation, Los Angeles, June 23 1975, S05 T016",
+      "raw_text_pointer": "Because Kṛṣṇa is God. Therefore He is all good. Even He falls down, to our estimation, it is not fall down.",
+      "short_evidence_phrase": "Kṛṣṇa is all-good; no fall for God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim from Prabhupāda turn, though a [break] interrupts.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S05 T016",
+      "canonical_source_reference": "Room Conversation, Los Angeles, June 23 1975, S05 T016",
+      "raw_text_pointer": "If we are devotee, all circumstances we shall glorify God... You cannot criticize God.",
+      "short_evidence_phrase": "devotee glorifies God in all circumstances; cannot criticize God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim from Prabhupāda turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "Bg. 18.63",
+      "citation_text_or_pointer": "yathecchasi tathā kuru = \"Now you do whatever you like.\"",
+      "quoted_text_as_appears": "yathecchasi tathā kuru",
+      "quoted_text_iast": "yathecchasi tathā kuru",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Now you do whatever you like.",
+      "citation_marker_text": "Bg. 18.63",
+      "appears_in_paragraph_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_T012",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_T012"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Independence"
+      ],
+      "normalized_reference_candidate": "BG_18_63",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation); spoken by Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "yathecchasi tathā kuru",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_63",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_63_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_63_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_18_63"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S05 T012",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase and verse number quoted explicitly; only a fragment of the full verse is given, so partial_quote.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Prison-house population analogy",
+      "source_domain": "civic society (prison house / general population)",
+      "target_domain": "souls in material world vs. spiritual world",
+      "analogy_summary": "As the imprisoned are only a minority of the total population, with the majority outside, so only a minority of living entities fall into the material world while the majority remain in the spiritual world.",
+      "illustrates_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_FallDown",
+        "Concept_SpiritualWorld",
+        "Concept_MaterialWorld"
+      ],
+      "source_text_reference": "S05 T004",
+      "limitations": "The analogy addresses proportion only; it does not define the cause or mechanism of the fall, nor the nature of the spiritual world.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit analogy in a Prabhupāda turn.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Government building a prison in foreknowledge of criminals",
+      "source_domain": "government city-planning / prison construction",
+      "target_domain": "God's foreknowledge of souls who will fall",
+      "analogy_summary": "As a government, knowing some citizens will become criminals, builds a prison in advance, so God, knowing some souls will misuse independence and fall, foreknows and provides for the material world.",
+      "illustrates_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_003",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Omniscience",
+        "Concept_FallDown",
+        "Concept_MaterialWorld"
+      ],
+      "source_text_reference": "S05 T008",
+      "limitations": "An ordinary government's knowledge is statistical/predictive; God's omniscience is of a different order — the analogy argues from lesser to greater and should not equate the two.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit analogy in a Prabhupāda turn.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANALOGY_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Drop of seawater analogy",
+      "source_domain": "a drop of water taken from the sea",
+      "target_domain": "the living entity as part and parcel of Kṛṣṇa",
+      "analogy_summary": "As a drop of seawater contains the same chemical composition as the whole sea but in minute quantity, the living entity possesses Kṛṣṇa's qualities — including independence — in minute quantity.",
+      "illustrates_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualSoul",
+        "Concept_Krishna",
+        "Concept_Independence"
+      ],
+      "source_text_reference": "S05 T014",
+      "limitations": "The analogy conveys qualitative sameness with quantitative difference; it must not be pressed to imply the soul can become equal to or merge indistinguishably into Kṛṣṇa.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit analogy in a Prabhupāda turn.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "That one may criticize God's actions as faulty",
+      "view_summary": "The view that God's actions can be judged or criticized by the living entity ('Oh, You are doing such thing').",
+      "who_or_what_holds_view": "non-devotees / the critical mind (stated hypothetically by Prabhupāda)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_007",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_008"
+      ],
+      "source_text_reference": "S05 T016",
+      "refutation_reason": "Kṛṣṇa, being God, is all-good; a devotee glorifies Him in all circumstances and does not criticize Him — 'You cannot criticize God.'",
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly rejects the criticizing attitude; framed as a hypothetical he rebuts.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Fall-down of the soul through misuse of independence",
+      "process_type": "fall_down_sequence",
+      "source_text_reference": "S05 T008; S05 T012",
+      "central_claim_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004",
+      "related_concept_ids": [
+        "Concept_Independence",
+        "Concept_MisuseOfIndependence",
+        "Concept_FallDown",
+        "Concept_MaterialWorld"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Soteriology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001_STEP_001",
+          "step_label": "possesses independence",
+          "step_description": "The living entity, as part and parcel of Kṛṣṇa, possesses a minute portion of independence.",
+          "source_text_reference": "S05 T012; S05 T014",
+          "related_concept_ids": [
+            "Concept_Independence"
+          ],
+          "leads_to_step_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001_STEP_002",
+          "step_label": "tendency to misuse",
+          "step_description": "Because independence genuinely allows either proper use or misuse, a tendency to misuse exists for some souls.",
+          "source_text_reference": "S05 T008; S05 T012",
+          "related_concept_ids": [
+            "Concept_MisuseOfIndependence"
+          ],
+          "leads_to_step_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001_STEP_003",
+          "step_label": "falls down",
+          "step_description": "When the soul misuses its independence it falls from the spiritual world.",
+          "source_text_reference": "S05 T004; S05 T008",
+          "related_concept_ids": [
+            "Concept_FallDown"
+          ],
+          "leads_to_step_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001_STEP_004",
+          "step_label": "enters material world",
+          "step_description": "The fallen soul enters the material world — the 'prison house' — a minority of the total living entities.",
+          "source_text_reference": "S05 T004",
+          "related_concept_ids": [
+            "Concept_MaterialWorld"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence is implied across turns rather than laid out as an explicit numbered chain; origin-of-jīva is doctrinally sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "A devotee should glorify God as all-good in all circumstances and should not criticize God's actions.",
+      "basis_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Devotee",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "S05 T016",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied instruction on the devotee's attitude; sensitive Kṛṣṇa-tattva.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Jiva-tattva",
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Soteriology",
+    "Eschatology",
+    "Psychology",
+    "Epistemology",
+    "Bhakti Science",
+    "Ethics and Character",
+    "Scriptural Citation Layer",
+    "Leadership and Political Science"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "SENSITIVE_TOPIC_JIVA_TATTVA",
+      "detail": "Segment discusses the origin/fall of the jīva from the spiritual world, proportion of fallen souls, minute independence — a well-known sensitive and debated area of jīva-tattva. Conversational (P0C) authority cannot define siddhānta on this; senior review required.",
+      "related_node_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_001",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_002",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_006",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_PC_001"
+      ],
+      "senior_review_required": true
+    },
+    {
+      "flag_type": "SENSITIVE_TOPIC_KRISHNA_TATTVA",
+      "detail": "Claims that Kṛṣṇa is omniscient, all-good, cannot fall and cannot be criticized touch Kṛṣṇa-tattva. Senior review required.",
+      "related_node_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_003",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_007",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_REFUTEDVIEW_001"
+      ],
+      "senior_review_required": true
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "The segment contains only analogies and doctrinal exchange; no narrated incident, episode, līlā, or personal anecdote is present. The prison and government examples are analogical comparisons, modeled as analogies rather than stories.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps provided in manifest (timestamp_status PENDING_ALIGNMENT). Segment-prefixed stable IDs preserved so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The target-segment manifest marks Prabhupāda speaker_turns as authority_code P0B, while the lecture metadata and the RC (room conversation) authority rule assign P0C (SRILA_PRABHUPADA_CONVERSATIONAL, can_define_siddhanta false). This extraction follows the inherited P0C per the authority-inheritance rule and does NOT upgrade. A human reviewer may decide whether any statement warrants higher authority.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Jīva-tattva (origin/fall of the soul) and Kṛṣṇa-tattva are materially present throughout the segment; all affected nodes carry senior_review_required true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "Concept-level edges MisuseOfIndependence CAUSES FallDown and FallDown LEADS_TO MaterialWorld are assembled from Prabhupāda's statements across turns T008/T012/T004 rather than a single explicit sentence; scoped to the conversational claim level and marked sensitive.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 30,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 28,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Sensitive jīva-tattva and Kṛṣṇa-tattva content; manifest/metadata authority mismatch (P0B vs P0C) resolved to P0C per inheritance rule."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority inheritance mismatch logged as AUTHORITY_ESCALATION_SUGGESTED.",
+      "All doctrinal claims marked NEEDS_SENIOR_REVIEW due to jīva/Kṛṣṇa-tattva sensitivity."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750623_RC1_LOS_ANGELES_S05_T001",
+      "question_text_or_pointer": "Did all the souls fall out of the spiritual sky at once, or at different times, or are any souls always good and never fall?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 T001",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question with clear speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750623_RC1_LOS_ANGELES_S05_T005",
+      "question_text_or_pointer": "Does Kṛṣṇa know ahead of time that a soul is going to be foolish and fall?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 T005",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question with clear speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750623_RC1_LOS_ANGELES_S05_T007",
+      "question_text_or_pointer": "Are more souls falling all the time?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 T007",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question with clear speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750623_RC1_LOS_ANGELES_S05_T011",
+      "question_text_or_pointer": "The origin of that tendency is...? / From where does that tendency come?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S05 T009; T011",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Question posed across T009 and T011 (restated); answered at T012.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "answered_by_turn_id": "750623_RC1_LOS_ANGELES_S05_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_001",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 T002; T004",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer spans T002 and T004; sensitive jīva-tattva. Authority inherited P0C (not P0B).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "answered_by_turn_id": "750623_RC1_LOS_ANGELES_S05_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 T006",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer; Kṛṣṇa-tattva sensitivity. Authority inherited P0C.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "answered_by_turn_id": "750623_RC1_LOS_ANGELES_S05_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 T008",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer with government-prison analogy; jīva-tattva sensitivity. Authority inherited P0C.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_ANS_004",
+      "applies_to_verse_ids": [
+        "BG_18_63"
+      ],
+      "applies_to_segment_ids": [
+        "750623_RC1_LOS_ANGELES_S05"
+      ],
+      "answered_by_turn_id": "750623_RC1_LOS_ANGELES_S05_T012",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_Q_004"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004",
+        "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S05 T012",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer identifies the tendency with independence, citing BG 18.63; jīva-tattva sensitivity. Authority inherited P0C.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_XLINK_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_004",
+      "to_segment_id": "750623_RC1_LOS_ANGELES_S03",
+      "to_reference_hint": "Earlier discussion of misuse of independence and fall-down (S03); BG 18.63 'yathecchasi tathā kuru' first quoted there.",
+      "evidence_span_or_pointer": "S05 T012 re-invokes the fall-tendency-as-independence theme and re-quotes BG 18.63, continuing the discussion begun in S03.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic and scriptural continuity with S03 established via read-only context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_XLINK_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750623_RC1_LOS_ANGELES_S05_CL_006",
+      "to_segment_id": "750623_RC1_LOS_ANGELES_S06",
+      "to_reference_hint": "Dr. Mize's puzzlement about the eternal soul falling continues into S06, where Prabhupāda introduces the sattva-guṇa qualification.",
+      "evidence_span_or_pointer": "The fall/independence/part-and-parcel exchange of S05 is continued by Dr. Mize's 'still puzzled' remark opening S06.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Context shows the same questioner continuing the same thread into S06.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domains, node types, relationship types, or chunk/claim types emerged; registered schema captured all content (jīva-tattva, Kṛṣṇa-tattva, independence, fall-down, analogies, Q&A).",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750623_RC1_LOS_ANGELES_S05",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use canonical registry form (Concept_*) per global concept registry rule (P0.5) and are intentionally not segment-prefixed; all segment-specific object IDs carry the LECTURE_750623_RC1_LOS_ANGELES_S05_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "the independence quality is there in minute quantity (jīva part and parcel of Kṛṣṇa)",
+        "why_risky": "Qualitative-oneness statements can be misread toward Māyāvāda equality if the quantitative distinction is dropped.",
+        "handling": "Kept jīva SUBORDINATE_TO Kṛṣṇa; analogy limitation recorded; senior_review_required true."
+      },
+      {
+        "phrase": "Majority, ninety percent, they are always good. They never fall down. / Only a few falls down.",
+        "why_risky": "Origin/fall of the jīva from the spiritual world is a well-known debated area; conversational statements must not be taken as settled siddhānta.",
+        "handling": "Marked P0C, can_define_siddhanta false, NEEDS_SENIOR_REVIEW."
+      }
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present these points explicitly as Śrīla Prabhupāda's conversational explanation to an inquirer, not as a canonical ruling on the origin of the jīva; retain the quantitative distinction between jīva and Kṛṣṇa.",
+    "notes": "All affected nodes flagged senior_review_required and NEEDS_SENIOR_REVIEW; nothing promoted to canonical graph."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the manifest/metadata authority mismatch (speaker_turns P0B vs RC-rule P0C) at review time; this extraction inherited P0C.",
+      "Senior devotee review required for all jīva-tattva and Kṛṣṇa-tattva claims before any canonical use."
+    ],
+    "minor_improvements": [
+      "Attach timestamps when alignment is available.",
+      "Populate input_file_trace offsets when raw file byte offsets become available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "human_review_required"
+  }
+}

@@ -1,0 +1,3314 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750801_RC1_NEW_ORLEANS_S02",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "750801_RC1_NEW_ORLEANS.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02",
+    "lecture_id": "750801_RC1_NEW_ORLEANS",
+    "title": "Room Conversation with Devotees",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750801_RC1_NEW_ORLEANS_S02",
+    "segment_index": 2,
+    "total_segments": 8,
+    "previous_segment_id": "750801_RC1_NEW_ORLEANS_S01",
+    "next_segment_id": "750801_RC1_NEW_ORLEANS_S03",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750801_RC1_NEW_ORLEANS_S02>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750801_RC1_NEW_ORLEANS_S02>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English room conversation with quoted Sanskrit verse (BG 7.25) and Sanskrit/Hindi terms (mūḍha, ghee, yogurt).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); devotee audience (Satsvarūpa, Brahmānanda, Nityānanda, Jagadīśa, Upendra, Devotee)",
+    "section_type": "qa_segment",
+    "date": "1975-08-01",
+    "place": "New Orleans",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "750801_RC1_NEW_ORLEANS",
+    "canonical_source_reference": "Room Conversation with Devotees, New Orleans, August 1, 1975 — Segment S02",
+    "raw_text_ref": "750801_RC1_NEW_ORLEANS_S02",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750801_RC1_NEW_ORLEANS",
+    "lecture_title": "Room Conversation with Devotees",
+    "date_iso": "1975-08-01",
+    "location": "New Orleans",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750801_RC1_NEW_ORLEANS_S02",
+    "segment_index": 2,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Satsvarūpa: Everything we do, we don't hide it ... Prabhupāda: ... So they take the butter, and the water separated from the butter, that is called... Whey?",
+    "verse_refs": [
+      "BG_7_25"
+    ],
+    "segment_discussed_refs": [
+      "BG_7_25"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "regular_class_context",
+    "target_segment_basis_refs": [
+      "BG_7_25"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "750801_RC1_NEW_ORLEANS_S02_T001",
+        "speaker": "Satsvarūpa",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Everything we do, we don't hide it. We show the world what we're doing. I don't see how we could hide that one man had many different wives.",
+        "source_text_reference": "S02 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750801_RC1_NEW_ORLEANS_S02_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "If you don't call wife, you can have. The law allows you to keep boyfriend, girlfriend. Then the... Instead of calling \"husband,\" call \"friend.\" That's all. But, er, it is risky, and the man must be responsible to keep... To keep more than one wife by trained-up man is not disallowed.",
+        "source_text_reference": "S02 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750801_RC1_NEW_ORLEANS_S02_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Public, we don't care... What is the public? All rascals... Mūḍhas, they have been described, mūḍhas. You know the meaning of mūḍha?",
+        "source_text_reference": "S02 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750801_RC1_NEW_ORLEANS_S02_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Ass. Mūḍho nābhijānāti mām ebhyaḥ paramaṁ mama Bg. 7.25.",
+        "source_text_reference": "S02 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750801_RC1_NEW_ORLEANS_S02_T009",
+        "speaker": "Nityānanda",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The householders on our farm, they should cooperate and produce the food centrally, or every householder should produce his own food independently?",
+        "source_text_reference": "S02 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750801_RC1_NEW_ORLEANS_S02_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. Why they are living in a community centrally? Community means work everything for the community.",
+        "source_text_reference": "S02 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750801_RC1_NEW_ORLEANS_S02_T014",
+        "speaker": "Upendra",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "One question I have, Prabhupāda... When I heard about New Vrindaban... but I understand that they use powdered milk.",
+        "source_text_reference": "S02 turns 14-20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750801_RC1_NEW_ORLEANS_S02_T023",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. This is not good. Ghee should be prepared where there is no more use... So they take the butter, and the water separated from the butter, that is called... Whey?",
+        "source_text_reference": "S02 turn 23",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750801_RC1_NEW_ORLEANS_S02",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation New Orleans — Segment S02",
+      "work_id": "750801_RC1_NEW_ORLEANS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "parent_node_id": "750801_RC1_NEW_ORLEANS",
+      "source_text_reference": "S02",
+      "canonical_source_reference": "Room Conversation with Devotees, New Orleans, August 1, 1975 — Segment S02",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in input manifest.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — plural marriage for trained man",
+      "work_id": "750801_RC1_NEW_ORLEANS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "parent_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02",
+      "source_text_reference": "S02 turn 2",
+      "canonical_source_reference": "Room Conversation New Orleans 1975-08-01, S02 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — mūḍha and BG 7.25",
+      "work_id": "750801_RC1_NEW_ORLEANS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "parent_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02",
+      "source_text_reference": "S02 turn 8",
+      "canonical_source_reference": "Room Conversation New Orleans 1975-08-01, S02 T008",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; verse citation present.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T023",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn — milk utilization in Indian village",
+      "work_id": "750801_RC1_NEW_ORLEANS",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 23,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "parent_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02",
+      "source_text_reference": "S02 turn 23",
+      "canonical_source_reference": "Room Conversation New Orleans 1975-08-01, S02 T023",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; detailed process described.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "it is risky, and the man must be responsible to keep... To keep more than one wife by trained-up man is not disallowed.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "parent_ref": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "If you don't call wife, you can have. The law allows you to keep boyfriend, girlfriend. Instead of calling \"husband,\" call \"friend.\" But it is risky, and the man must be responsible. To keep more than one wife by a trained-up man is not disallowed.",
+      "source_text_reference": "S02 turn 2",
+      "summary": "A trained-up man keeping more than one wife is not prohibited, though risky, and the man must be responsible; legally such an arrangement can be framed as keeping a 'friend' rather than a 'wife'.",
+      "answers_questions": [
+        "How can our society handle one man having more than one wife given legal and social constraints?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_001",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 2",
+      "addressed_to": "Satsvarūpa",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational statement; socially sensitive and context-bound, so flagged for review rather than treated as universal doctrine.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Public, we don't care... What is the public? All rascals... Mūḍhas, they have been described, mūḍhas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "parent_ref": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Public, we don't care... All rascals. They are killing cows and drinking, and topless dance, bottomless dance... Only after sense gratification... They do not know what is God... Mūḍhas, they have been described, mūḍhas.",
+      "source_text_reference": "S02 turn 6",
+      "summary": "The opinion of the general materialistic public is given no importance, because such people are rascals (mūḍhas) absorbed only in sense gratification, engaged in sinful activities, and ignorant of God.",
+      "answers_questions": [
+        "Should the devotional community be governed by the objections of the general public?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Psychology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_003",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_002",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_005"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 6",
+      "addressed_to": "Nityānanda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_003",
+      "chunk_scope": "quoted_scripture",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Mūḍho nābhijānāti mām ebhyaḥ paramaṁ mama Bg. 7.25.",
+      "english_rendering_for_retrieval": "The foolish (mūḍha) do not know Me, the Supreme.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "parent_ref": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Ass. Mūḍho nābhijānāti mām ebhyaḥ paramaṁ mama Bg. 7.25.",
+      "source_text_reference": "S02 turn 8",
+      "summary": "Prabhupāda cites Bhagavad-gītā 7.25 to establish that the foolish (mūḍha) do not recognize Kṛṣṇa as the Supreme.",
+      "answers_questions": [
+        "What does mūḍha mean and on what scriptural basis is the public called mūḍha?"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_003",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_004",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 8",
+      "addressed_to": "Devotees",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse clearly cited as BG 7.25, but the recited Sanskrit is garbled relative to the canonical text and needs source verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Why they are living in a community centrally? Community means work everything for the community.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "parent_ref": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "No. Why they are living in a community centrally? Community means work everything for the community.",
+      "source_text_reference": "S02 turn 10",
+      "summary": "In a central/cooperative community, members should work and produce for the whole community, not each householder producing food independently.",
+      "answers_questions": [
+        "Should householders on the farm produce food centrally or independently?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_006",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 10",
+      "addressed_to": "Nityānanda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer to a direct question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This is not good. Ghee should be prepared where there is no more use.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "parent_ref": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T023",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "No. This is not good. Ghee should be prepared where there is no more use. ... Why powdered milk if there is sufficient milk?",
+      "source_text_reference": "S02 turns 19, 23",
+      "summary": "Using powdered milk when sufficient fresh milk is available is not good; ghee should be made only from surplus milk (where there is no more use for it fresh).",
+      "answers_questions": [
+        "Why would a community with land and cows use powdered milk?"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_010",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 23",
+      "addressed_to": "Upendra",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; references unverified secondhand report about New Vrindaban.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "they have got a big pan, and whatever milk is collected, put into that pan... convert it into yogurt... they churn it and then butter comes out... the water separated from the butter, that is called... Whey?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "parent_ref": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T023",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "The Indian village, simply by keeping cows... big pan... milk collected... drink milk whenever they like... convert it into yogurt... when there is sufficient old yogurt, they churn it and then butter comes out... the water separated from the butter, that is called... Whey?",
+      "source_text_reference": "S02 turn 23",
+      "summary": "Describes the traditional Indian village sequence of milk utilization: fresh milk is drunk, surplus becomes yogurt, aged yogurt is churned into butter, butter yields ghee, and the separated water is whey.",
+      "answers_questions": [
+        "How is milk fully utilized in a traditional Indian village without waste?"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sādhana and Practice",
+        "History / Sacred History"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_011",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_012",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_014"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_STORY_001"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 23",
+      "addressed_to": "Devotees",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence is explicitly and clearly described step by step.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_ST_mudha",
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mūḍha",
+      "legacy_transliteration": "mudha",
+      "base_form": "mūḍha",
+      "english_gloss": "fool; ass; rascal; one who is bewildered and does not recognize Kṛṣṇa as the Supreme",
+      "grammar_note": "Used both singular (mūḍha) and plural (mūḍhas) in the transcript.",
+      "source_text_reference": "S02 turns 6, 8",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Mudha",
+        "Concept_MaterialisticPublic",
+        "Concept_Krishna"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term and its gloss ('ass'/fool) are explicitly discussed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Mudha",
+      "label": "Mūḍha (fool / rascal)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "fool",
+        "ass",
+        "rascal",
+        "bewildered person"
+      ],
+      "sanskrit_labels": [
+        "mūḍha"
+      ],
+      "description": "A foolish, bewildered person who, absorbed in sense gratification and ignorance, does not recognize Kṛṣṇa as the Supreme, as described in Bhagavad-gītā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turns 6, 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_002",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "mūḍha"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Psychology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mudha",
+        "Concept_FoolishMaterialist"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly discussed concept; canonical registry ID to be confirmed in later merge pass.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialisticPublic",
+      "label": "Materialistic general public",
+      "type": "modern_concept",
+      "aliases": [
+        "the public",
+        "general public",
+        "rascals"
+      ],
+      "sanskrit_labels": [],
+      "description": "The general materialistic society, characterized as absorbed in sense gratification, cow-killing, intoxication and immorality, with no ideals of life and no knowledge of God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "mūḍha"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_005"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialisticSociety"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SenseGratification",
+      "label": "Sense gratification",
+      "type": "domain_concept",
+      "aliases": [
+        "sense enjoyment",
+        "material enjoyment"
+      ],
+      "sanskrit_labels": [],
+      "description": "The pursuit of material sensual pleasure, identified as the sole aim of the materialistic public.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SenseGratification"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Mentioned as the public's only aim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (the Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "the Supreme"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead whom the mūḍhas fail to recognize, per Bhagavad-gītā 7.25.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced via BG 7.25 citation ('mām... paramaṁ').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CooperativeCommunity",
+      "label": "Cooperative (central) community",
+      "type": "domain_concept",
+      "aliases": [
+        "central community",
+        "farm community"
+      ],
+      "sanskrit_labels": [],
+      "description": "A community in which members live and work centrally, doing everything for the benefit of the whole community rather than each household working only for itself.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VarnasramaCommunity",
+        "Concept_FarmCommunity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined by Prabhupāda's direct answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ghee",
+      "label": "Ghee (clarified butter)",
+      "type": "domain_concept",
+      "aliases": [
+        "clarified butter"
+      ],
+      "sanskrit_labels": [
+        "ghṛta"
+      ],
+      "description": "Clarified butter, the final product of the milk-utilization sequence, prepared from surplus milk/butter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ghee"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly named in the milk process.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Yogurt",
+      "label": "Yogurt (dahi)",
+      "type": "domain_concept",
+      "aliases": [
+        "curd",
+        "dahi"
+      ],
+      "sanskrit_labels": [],
+      "description": "Fermented milk produced from surplus milk; when aged it is churned to produce butter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Yogurt"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named step in the described process.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Whey",
+      "label": "Whey",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The water separated from butter during churning, usable as a healthy drink so no milk is wasted.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Whey"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Named at the end of the process ('that is called... Whey?'), continuation into S03.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CowKeeping",
+      "label": "Cow-keeping / cow protection",
+      "type": "domain_concept",
+      "aliases": [
+        "go-rakṣya",
+        "cow protection",
+        "keeping cows"
+      ],
+      "sanskrit_labels": [
+        "go-rakṣya"
+      ],
+      "description": "The traditional practice of maintaining cows for milk, exemplified by Indian villages and by Nanda Mahārāja, forming the basis of the village dairy economy.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CowProtection"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced via Indian villages and Nanda Mahārāja example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NandaMaharaja",
+      "label": "Nanda Mahārāja",
+      "type": "person",
+      "aliases": [
+        "Nanda",
+        "Nanda Baba"
+      ],
+      "sanskrit_labels": [
+        "Nanda Mahārāja"
+      ],
+      "description": "The foster-father of Kṛṣṇa, cited as the archetypal example of a cow-keeping householder (vaiśya).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 23"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_STORY_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NandaMaharaja"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as a cow-keeping example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NewVrindaban",
+      "label": "New Vrindaban (community)",
+      "type": "place",
+      "aliases": [
+        "New Vrindaban",
+        "New Vṛndāvana"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ISKCON rural community (West Virginia, USA) raised in discussion regarding its reported use of powdered milk despite having land and cows.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turns 14-20"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_Q_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NewVrindaban"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named place discussed in the Q&A.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PluralMarriage",
+      "label": "Plural marriage (one man, more than one wife)",
+      "type": "domain_concept",
+      "aliases": [
+        "polygamy",
+        "more than one wife",
+        "many wives"
+      ],
+      "sanskrit_labels": [],
+      "description": "The arrangement, discussed in a varṇāśrama/community context, of a man keeping more than one wife; stated as not disallowed for a responsible, trained-up man but acknowledged as risky and legally/socially constrained.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PluralMarriage"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly discussed; socially sensitive and context-bound.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TrainedDevotee",
+      "label": "Trained-up (responsible) man",
+      "type": "domain_concept",
+      "aliases": [
+        "trained-up man",
+        "responsible man"
+      ],
+      "sanskrit_labels": [],
+      "description": "A properly trained and responsible devotee; the condition attached to the allowance that a man may keep more than one wife.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S02 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_TrainedDevotee"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Condition explicitly stated ('by trained-up man').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "To keep more than one wife by trained-up man is not disallowed.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "claim_text": "A trained-up, responsible man keeping more than one wife is not prohibited, though it is risky.",
+      "claim_type": "practical",
+      "source_text_reference": "S02 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; socially sensitive and context-bound, conversational (P0C) authority cannot define siddhānta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the man must be responsible to keep...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "claim_text": "A man who keeps more than one wife must be responsible and properly trained.",
+      "claim_type": "practical",
+      "source_text_reference": "S02 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Condition explicitly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The law allows you to keep boyfriend, girlfriend... Instead of calling \"husband,\" call \"friend.\"",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "claim_text": "Since the law permits keeping a boyfriend/girlfriend, such a relationship can be designated 'friend' rather than 'wife' to remain within the law.",
+      "claim_type": "application",
+      "source_text_reference": "S02 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as a practical/legal workaround; highly context-bound.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "What is the public? All rascals... Only after sense gratification... They do not know what is God.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "claim_text": "The general materialistic public has no value because they are rascals absorbed only in sense gratification, engaged in sinful activities (cow-killing, intoxication, immorality), with no ideals of life and no knowledge of God.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S02 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology",
+        "Psychology"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 6",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_005",
+      "claim_scope": "quoted_scripture",
+      "original_text_language_code": "mixed",
+      "original_claim_text_or_pointer": "Mūḍho nābhijānāti mām ebhyaḥ paramaṁ mama Bg. 7.25.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "claim_text": "The foolish (mūḍha) do not recognize Kṛṣṇa as the Supreme, as stated in Bhagavad-gītā 7.25.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S02 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_003"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 8",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Conclusion supported by BG 7.25 citation; recited Sanskrit is garbled and needs source verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Community means work everything for the community.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "claim_text": "In a central community, members should work and produce for the whole community rather than each household producing food independently.",
+      "claim_type": "sociological",
+      "source_text_reference": "S02 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Economics"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 10",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer to a direct question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Why powdered milk if there is sufficient milk? ... This is not good. Ghee should be prepared where there is no more use.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "claim_text": "Using powdered milk when sufficient fresh milk is available is not good; ghee should be made only from surplus milk.",
+      "claim_type": "practical",
+      "source_text_reference": "S02 turns 19, 23",
+      "basis_chunk_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Sādhana and Practice"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 23",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "milk collected, put into that pan... convert it into yogurt... they churn it and then butter comes out... the water separated from the butter, that is called... Whey?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "claim_text": "In a traditional Indian village, milk is fully utilized through a sequence: fresh milk drunk, surplus converted to yogurt, aged yogurt churned into butter, butter made into ghee, and the separated water (whey) consumed.",
+      "claim_type": "practical",
+      "source_text_reference": "S02 turn 23",
+      "basis_chunk_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "History / Sacred History"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S02 turn 23",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence clearly and explicitly described.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn directly states this claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly states the critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_003",
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse explicitly quoted and cited as BG 7.25.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_004",
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Citation supports the claim; recited text garbled, needs verification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": "Quoted source (BG 7.25) retains its own P0A authority; the surrounding conversational claim stays P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_005",
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Mudha",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns 6, 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Mūḍha defined as fool/ass who does not know Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S02 turns 9-10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Question and answer are adjacent turns within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S02 turns 14-23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Upendra's powdered-milk question answered by Prabhupāda within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the idea that the public's objection should govern the devotees.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_CooperativeCommunity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines what a central community means.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFERS_TO",
+      "target_node_id": "Concept_NewVrindaban",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turns 16-23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Powdered-milk discussion concerns the New Vrindaban community (secondhand report).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T023",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S02 turn 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Economics",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn states the milk-utilization claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "Concept_CowKeeping",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 23",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Nanda Mahārāja example illustrates cow-keeping.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "Concept_MaterialisticPublic",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_SenseGratification",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Public described as absorbed only in sense gratification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "Concept_PluralMarriage",
+      "source_node_type": "Concept",
+      "relationship_type": "REQUIRES",
+      "target_node_id": "Concept_TrainedDevotee",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Allowance explicitly conditioned on a trained-up, responsible man.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "Concept_Yogurt",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Ghee",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Aged yogurt is churned to butter and then ghee in the described sequence.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "Concept_Whey",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001",
+      "target_node_type": "ProcessChain",
+      "source_text_reference": "S02 turn 23",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Whey is the by-product at the end of the milk process chain.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "Concept_Mudha",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Per BG 7.25 the mūḍha fails to recognize Kṛṣṇa the Supreme.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "source_node_id": "Concept_NandaMaharaja",
+      "source_node_type": "Concept",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_STORY_001",
+      "target_node_type": "StoryEvent",
+      "source_text_reference": "S02 turn 23",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005"
+      ],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Nanda Mahārāja is the named character of the cow-keeping example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 2",
+      "canonical_source_reference": "Room Conversation New Orleans 1975-08-01, S02 T002",
+      "raw_text_pointer": "To keep more than one wife by trained-up man is not disallowed.",
+      "short_evidence_phrase": "more than one wife by trained-up man is not disallowed",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation from Prabhupāda's turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 6",
+      "canonical_source_reference": "Room Conversation New Orleans 1975-08-01, S02 T006",
+      "raw_text_pointer": "What is the public? All rascals... Only after sense gratification... They do not know what is God.",
+      "short_evidence_phrase": "public are all rascals, only sense gratification, do not know God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_003",
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S02 turn 8",
+      "canonical_source_reference": "Bhagavad-gītā 7.25 (as cited in conversation)",
+      "raw_text_pointer": "Mūḍho nābhijānāti mām ebhyaḥ paramaṁ mama Bg. 7.25.",
+      "short_evidence_phrase": "mūḍho nābhijānāti... Bg. 7.25",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Cited as BG 7.25; recited Sanskrit garbled, needs verification against canonical text.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 10",
+      "canonical_source_reference": "Room Conversation New Orleans 1975-08-01, S02 T010",
+      "raw_text_pointer": "Community means work everything for the community.",
+      "short_evidence_phrase": "community means work everything for the community",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S02 turn 23",
+      "canonical_source_reference": "Room Conversation New Orleans 1975-08-01, S02 T023",
+      "raw_text_pointer": "Ghee should be prepared where there is no more use... convert it into yogurt... they churn it and then butter comes out... the water separated from the butter, that is called... Whey?",
+      "short_evidence_phrase": "milk → yogurt → butter → ghee; whey separated",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct and detailed description.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_7_25"
+      ],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 7.25",
+      "citation_text_or_pointer": "Mūḍho nābhijānāti mām ebhyaḥ paramaṁ mama Bg. 7.25.",
+      "quoted_text_as_appears": "Mūḍho nābhijānāti mām ebhyaḥ paramaṁ mama",
+      "quoted_text_iast": "mūḍho nābhijānāti mām ebhyaḥ paramaṁ mama",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 7.25",
+      "appears_in_paragraph_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T008",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_T008"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Mudha",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_7_25",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva / Kṛṣṇa (spoken); A.C. Bhaktivedanta Swami Prabhupāda (translation and purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mūḍho nābhijānāti",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_25",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_25_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_25_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_25"
+      ],
+      "normalization_confidence_score_percent": 75,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S02 turn 8",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Reference explicitly given as BG 7.25 but recited Sanskrit is garbled relative to the canonical verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The devotional community should be governed by the objections of the general public",
+      "view_summary": "The view, raised by the audience (Nityānanda: 'The general public objects to that'), that the practices of the Kṛṣṇa conscious community must conform to the opinions and objections of the general public.",
+      "who_or_what_holds_view": "Audience (Nityānanda), representing general-public concern",
+      "refuted_by_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_004"
+      ],
+      "source_text_reference": "S02 turns 5-6",
+      "refutation_reason": "Prabhupāda dismisses public opinion because the materialistic public are rascals (mūḍhas) absorbed only in sense gratification and ignorant of God, so their objection has no value.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear objection followed by clear refutation within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Traditional Indian village milk utilization sequence",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S02 turn 23",
+      "central_claim_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_008",
+      "related_concept_ids": [
+        "Concept_Yogurt",
+        "Concept_Ghee",
+        "Concept_Whey",
+        "Concept_CowKeeping"
+      ],
+      "domain_tags": [
+        "Economics",
+        "History / Sacred History"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001_STEP_001",
+          "step_label": "collect and warm milk",
+          "step_description": "All collected milk is put into a big pan and warmed; family members drink fresh milk whenever they like.",
+          "source_text_reference": "S02 turn 23",
+          "related_concept_ids": [
+            "Concept_CowKeeping"
+          ],
+          "leads_to_step_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001_STEP_002",
+          "step_label": "surplus milk into yogurt",
+          "step_description": "Milk remaining at night is converted into yogurt; next day both milk and yogurt are used.",
+          "source_text_reference": "S02 turn 23",
+          "related_concept_ids": [
+            "Concept_Yogurt"
+          ],
+          "leads_to_step_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001_STEP_003",
+          "step_label": "churn aged yogurt into butter",
+          "step_description": "When sufficient old yogurt accumulates, it is churned and butter comes out.",
+          "source_text_reference": "S02 turn 23",
+          "related_concept_ids": [
+            "Concept_Yogurt"
+          ],
+          "leads_to_step_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001_STEP_004",
+          "step_label": "butter and separated whey",
+          "step_description": "The butter is taken, and the water separated from the butter is whey (butter later converted into ghee; continuation into S03).",
+          "source_text_reference": "S02 turn 23",
+          "related_concept_ids": [
+            "Concept_Ghee",
+            "Concept_Whey"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence explicitly and clearly described step by step.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "If a man keeps more than one wife, he must be a trained-up, responsible man; it is risky and should not be undertaken casually.",
+      "basis_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_001",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_PluralMarriage",
+        "Concept_TrainedDevotee"
+      ],
+      "source_text_reference": "S02 turn 2",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Context-bound, socially sensitive instruction; must not be universalized.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Do not use powdered milk when sufficient fresh milk is available; prepare ghee only from surplus milk so nothing is wasted.",
+      "basis_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Ghee",
+        "Concept_CowKeeping",
+        "Concept_NewVrindaban"
+      ],
+      "source_text_reference": "S02 turns 19, 23",
+      "application_domains": [
+        "farm_management",
+        "temple_kitchen",
+        "cow_protection"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated practical guidance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Householders living in a central community should work and produce for the whole community, not each household independently.",
+      "basis_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_CooperativeCommunity"
+      ],
+      "source_text_reference": "S02 turn 10",
+      "application_domains": [
+        "farm_management",
+        "community_organization"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Do not give importance to the objections of the materialistic general public, who are rascals absorbed in sense gratification and ignorant of God.",
+      "basis_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialisticPublic"
+      ],
+      "source_text_reference": "S02 turn 6",
+      "application_domains": [
+        "preaching_content",
+        "community_organization"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated attitude guidance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Nanda Mahārāja keeping cows",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda references Nanda Mahārāja as the example of a householder who maintained himself simply by keeping cows, illustrating the traditional Indian village dairy economy.",
+      "characters_or_persons": [
+        "Nanda Mahārāja"
+      ],
+      "places": [
+        "Indian village (Vṛndāvana context)"
+      ],
+      "time_context": null,
+      "source_text_reference": "S02 turn 23",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_NandaMaharaja",
+        "Concept_CowKeeping"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Brief but explicit reference to Nanda Mahārāja as cow-keeping example.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A brief passing reference used for a practical/economic point, not a developed līlā narration; not a basis for doctrinal conclusions.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Sociology",
+    "Economics",
+    "Dharma and Duty",
+    "Modern Commentary Layer",
+    "Theology / Bhagavat-tattva",
+    "Scriptural Citation Layer",
+    "Psychology",
+    "History / Sacred History",
+    "Sādhana and Practice",
+    "Philology and Sanskrit Semantics"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_FLAG_001",
+      "topic": "Plural marriage / one man keeping more than one wife",
+      "related_node_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_001",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_002",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_003",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_INS_001",
+        "Concept_PluralMarriage"
+      ],
+      "reason": "Socially and legally sensitive, context-bound conversational instruction (P0C) that must not be universalized or presented as prescriptive doctrine.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_FLAG_002",
+      "topic": "Garbled recitation of BG 7.25",
+      "related_node_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CIT_001",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_005"
+      ],
+      "reason": "Recited Sanskrit does not match the canonical BG 7.25 text; the citation reference requires verification before canonical import.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (comparison across domains to explain a principle) appears in this segment; the Nanda Mahārāja reference is modeled as a story/event, and the milk utilization is a process chain.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps provided in the manifest; timestamp_status is PENDING_ALIGNMENT. Char offsets also absent; stable segment-prefixed IDs preserve alignment for later re-attachment.",
+      "impact": "low",
+      "action_required": "align timestamps and char offsets in a later pass without re-extraction"
+    },
+    {
+      "gap_type": "scriptural_source_reference",
+      "layer_or_field": "scriptural_source_nodes.quoted_text",
+      "description": "BG 7.25 recited text is garbled relative to canonical verse; canonical Sanskrit/Devanagari/translation not reliably recoverable from the transcript.",
+      "impact": "medium",
+      "action_required": "verify against Bhagavad-gītā As It Is 7.25"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input manifest labeled Prabhupāda speaker_turns as authority_code P0B, but the lecture metadata and the overriding RC authority rule classify this room conversation (RC1) as P0C (can_define_siddhanta false). All extracted KG nodes were emitted as P0C per the inherited authority rule; the quoted BG 7.25 citation retains its own P0A quoted-source authority with P0B quoting-context.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Plural marriage / one man with more than one wife is socially and legally sensitive and context-bound; flagged for senior review, not treated as universal doctrine.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "A contextual/personal conversational instruction about plural marriage could be universalized if imported without context. Scoped to specific claims and marked P1.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "NEEDS_SOURCE_VERIFICATION",
+      "detail": "Recited BG 7.25 ('Mūḍho nābhijānāti mām ebhyaḥ paramaṁ mama') is garbled relative to canonical text; citation marked NEEDS_SOURCE_VERIFICATION.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "[indistinct] markers present in turns T003, T011, T013, T018 within the segment.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The milk-utilization process ends mid-thought with 'that is called... Whey?'; the answer and continuation (whey use, ghee from butter) occur in segment S03. Recorded as cross-segment link candidate.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 6,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 5,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "WARNING",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Garbled BG 7.25 recitation needs source verification",
+      "Plural marriage topic is sensitive and context-bound"
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Input manifest P0B labels overridden to P0C per RC authority rule",
+      "BG 7.25 citation garbled"
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T009",
+      "question_text_or_pointer": "Householders on the farm — produce food centrally or independently?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S02 turn 9",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question with clear speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T014",
+      "question_text_or_pointer": "Why does New Vrindaban use powdered milk despite having land and so many cows?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S02 turns 14-20",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience question stated across several turns with explicit speaker markers; based on secondhand report.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "answered_by_turn_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S02 turn 10",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer within the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750801_RC1_NEW_ORLEANS_S02"
+      ],
+      "answered_by_turn_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_T023",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_007",
+        "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_008"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S02 turns 19, 23",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda answers with the milk-utilization explanation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_CL_001",
+      "to_segment_id": "750801_RC1_NEW_ORLEANS_S01",
+      "to_reference_hint": "Prior discussion of girls' marriage and one husband having many wives (kṣatriyas may marry more than one wife).",
+      "evidence_span_or_pointer": "S02 T001: 'one man had many different wives' continues the marriage discussion begun in S01.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The plural-marriage topic is explicitly carried over from the preceding segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02_PC_001",
+      "to_segment_id": "750801_RC1_NEW_ORLEANS_S03",
+      "to_reference_hint": "The milk-utilization process ends with 'that is called... Whey?' and continues with the whey/ghee explanation in S03.",
+      "evidence_span_or_pointer": "S02 T023 ends mid-process; S03 confirms 'Whey' and continues the dairy explanation.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Thought clearly continues across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this segment is unrepresentable by the registered domains, node types, relationship types, or chunk/claim types; all content mapped to existing schema.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750801_RC1_NEW_ORLEANS_S02",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Claim/chunk/relationship/evidence/citation/question/answer/structure IDs use the LECTURE_750801_RC1_NEW_ORLEANS_S02 prefix; concept IDs use canonical registry form (Concept_*) as intended."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Keeping more than one wife is not disallowed (conversational, context-bound; risk of universalization)",
+      "Calling a wife 'friend' to satisfy the law"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present as a context-bound 1975 conversational remark within a varṇāśrama-community discussion, not as a general prescription; retain P0C authority with can_define_siddhanta false.",
+    "notes": "No rasa, guru-tattva, jīva-tattva, Kṛṣṇa-tattva, avatāra-tattva, or intimate-līlā content; sensitivity is social/legal rather than confidential-doctrinal."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify BG 7.25 recited text against the canonical verse.",
+      "Senior review of plural-marriage claims to prevent universalization."
+    ],
+    "minor_improvements": [
+      "Attach timestamps and char offsets in a later alignment pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

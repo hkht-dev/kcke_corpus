@@ -1,0 +1,3283 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "750807_MW_TORONTO_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750807_MW_TORONTO_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "750807_MW_TORONTO.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750807_MW_TORONTO_S01",
+    "lecture_id": "750807_MW_TORONTO",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750807_MW_TORONTO_S01",
+    "segment_index": 1,
+    "total_segments": 4,
+    "previous_segment_id": null,
+    "next_segment_id": "750807_MW_TORONTO_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750807_MW_TORONTO_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750807_MW_TORONTO_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English with a brief Bengali fragment ('hari-kīrtana koro') quoted by Prabhupāda.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience devotees and Indian guests (non-authoritative)",
+    "section_type": "qa_segment",
+    "date": "1975-08-07",
+    "place": "Toronto",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750807_MW_TORONTO_S01",
+    "canonical_source_reference": "Morning Walk, Toronto, 7 August 1975, Segment 1",
+    "raw_text_ref": "750807_MW_TORONTO_S01 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750807_MW_TORONTO",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-08-07",
+    "location": "Toronto",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750807_MW_TORONTO_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_break_delimited",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment 750807_MW_TORONTO_S01 (Toronto Morning Walk, 7 Aug 1975): discussion of US poverty and rent burden, the cause of the younger generation of India becoming demonic/atheistic (materialist leaders Nehru and Gandhi), and how to spread Kṛṣṇa consciousness (village to village; mass hari-kīrtana).",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 70,
+    "speaker_turns": [
+      {
+        "turn_id": "750807_MW_TORONTO_S01_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, it is all proportionate... You are paying rent for this room where I am staying, $175 per month?",
+        "source_text_reference": "S01 turn T006",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750807_MW_TORONTO_S01_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So out of five hundred dollars, if you have to pay 175 rent, then why it is not poverty? Almost one third money is finished by paying rent.",
+        "source_text_reference": "S01 turn T008",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750807_MW_TORONTO_S01_T015",
+        "speaker": "Indian man (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What is the reason of that? [younger generation of India becoming demonic/atheistic]",
+        "source_text_reference": "S01 turn T015",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750807_MW_TORONTO_S01_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "They have been taught by your rascal leaders, Jawaharlal Nehru and company. These rascals taught them.",
+        "source_text_reference": "S01 turn T016",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750807_MW_TORONTO_S01_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. And therefore he has ruined.",
+        "source_text_reference": "S01 turn T018",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750807_MW_TORONTO_S01_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Sometimes he came to Vṛndāvana---I was there, retired---to open a Ramakrishna Mission hospital... but not a single temple he visited.",
+        "source_text_reference": "S01 turn T020",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750807_MW_TORONTO_S01_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, Gandhi had no spiritual knowledge. He was little moralist, that's all. That was also good. But these men are not even moralist.",
+        "source_text_reference": "S01 turn T022",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750807_MW_TORONTO_S01_T025",
+        "speaker": "Indian man (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How can we spread the Kṛṣṇa consciousness?",
+        "source_text_reference": "S01 turn T025 (restates T023)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750807_MW_TORONTO_S01_T026",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "If we go village to village. The village people are still pure... We held this hari-kīrtana in Delhi, Calcutta, Bombay. Oh, at least fifteen to thirty thousand people were daily...",
+        "source_text_reference": "S01 turn T026",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750807_MW_TORONTO_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "750807_MW_TORONTO_S01",
+      "node_type": "LectureSegment",
+      "label": "Toronto Morning Walk 1975-08-07 Segment 1",
+      "work_id": "750807_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "750807_MW_TORONTO",
+      "source_text_reference": "Target segment 750807_MW_TORONTO_S01",
+      "canonical_source_reference": "Morning Walk, Toronto, 7 Aug 1975, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750807_MW_TORONTO_S01_T016",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer: cause of demonic generation",
+      "work_id": "750807_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "750807_MW_TORONTO_S01",
+      "source_text_reference": "S01 turn T016",
+      "canonical_source_reference": "Morning Walk, Toronto, 7 Aug 1975, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750807_MW_TORONTO_S01_T026",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer: spread KC village to village",
+      "work_id": "750807_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 26,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "750807_MW_TORONTO_S01",
+      "source_text_reference": "S01 turn T026",
+      "canonical_source_reference": "Morning Walk, Toronto, 7 Aug 1975, Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750807_MW_TORONTO_S01_T015",
+      "node_type": "Question",
+      "label": "Audience question: reason the younger generation is demonic",
+      "work_id": "750807_MW_TORONTO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 15,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "parent_node_id": "750807_MW_TORONTO_S01",
+      "source_text_reference": "S01 turn T015",
+      "canonical_source_reference": "Morning Walk, Toronto, 7 Aug 1975, Segment 1",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "750807_MW_TORONTO_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So out of five hundred dollars, if you have to pay 175 rent, then why it is not poverty? Almost one third money is finished by paying rent.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "parent_ref": "750807_MW_TORONTO_S01_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Prabhupāda argues the official poverty line is misleading: even above it, when nearly one-third of a five-hundred-dollar income is consumed by rent, the condition is effectively poverty.",
+      "source_text_reference": "S01 turn T006–T008",
+      "summary": "High rent burden means effective poverty even above the official income line.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750807_MW_TORONTO_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "750807_MW_TORONTO_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear conversational statement; economic figures contextual to 1975.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750807_MW_TORONTO_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "They have been taught by your rascal leaders, Jawaharlal Nehru and company. These rascals taught them.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "parent_ref": "750807_MW_TORONTO_S01_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda identifies the cause of the younger generation of India becoming demonic/atheistic: they were taught by materialist leaders such as Jawaharlal Nehru.",
+      "source_text_reference": "S01 turn T016",
+      "summary": "Younger generation's atheism is caused by the teaching of materialist leaders.",
+      "answers_questions": [
+        "750807_MW_TORONTO_S01_Q_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750807_MW_TORONTO_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "750807_MW_TORONTO_S01_REL_002",
+        "750807_MW_TORONTO_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer to the question; naming of specific leaders is context-sensitive critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750807_MW_TORONTO_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes. And therefore he has ruined... he came to Vṛndāvana... but not a single temple he visited.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "parent_ref": "750807_MW_TORONTO_S01_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda states Nehru ruined India, illustrated by the anecdote that Nehru spent a whole day in Vṛndāvana to open a Ramakrishna Mission hospital yet did not visit a single temple.",
+      "source_text_reference": "S01 turn T018–T020",
+      "summary": "Nehru ruined India; his day in Vṛndāvana without temple visit exemplifies his godlessness.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750807_MW_TORONTO_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "750807_MW_TORONTO_S01_REL_003",
+        "750807_MW_TORONTO_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "750807_MW_TORONTO_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement plus supporting anecdote; politically context-sensitive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750807_MW_TORONTO_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, Gandhi had no spiritual knowledge. He was little moralist, that's all. That was also good. But these men are not even moralist.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "parent_ref": "750807_MW_TORONTO_S01_T022",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda distinguishes morality from spiritual knowledge: Gandhi was a minor moralist (which was good) but had no spiritual knowledge; present leaders are not even moralists.",
+      "source_text_reference": "S01 turn T022",
+      "summary": "Gandhi had morality but no spiritual knowledge; modern leaders lack even morality.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750807_MW_TORONTO_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "750807_MW_TORONTO_S01_REL_004",
+        "750807_MW_TORONTO_S01_REL_012",
+        "750807_MW_TORONTO_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct distinction stated; context-sensitive naming of public figures.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750807_MW_TORONTO_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If we go village to village. The village people are still pure, at least not so polluted as the town people, or especially the so-called educated.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "parent_ref": "750807_MW_TORONTO_S01_T026",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Prabhupāda answers how to spread Kṛṣṇa consciousness: go village to village, because village people remain pure and are less polluted than town people and the so-called educated.",
+      "source_text_reference": "S01 turn T026",
+      "summary": "Spread Kṛṣṇa consciousness by going village to village, where people are purer.",
+      "answers_questions": [
+        "750807_MW_TORONTO_S01_Q_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750807_MW_TORONTO_S01_CL_005",
+        "750807_MW_TORONTO_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "750807_MW_TORONTO_S01_REL_005",
+        "750807_MW_TORONTO_S01_REL_006",
+        "750807_MW_TORONTO_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750807_MW_TORONTO_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct practical answer to the preaching question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750807_MW_TORONTO_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "We held this hari-kīrtana in Delhi, Calcutta, Bombay. Oh, at least fifteen to thirty thousand people were daily... Even from the office, with coats and pants, they are dancing. And they asked me, 'Swāmījī, continue it.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "parent_ref": "750807_MW_TORONTO_S01_T026",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Prabhupāda recalls mass hari-kīrtana programs in Delhi, Calcutta and Bombay with fifteen to thirty thousand people daily, including office workers in coats and pants dancing, who asked him to continue.",
+      "source_text_reference": "S01 turn T026",
+      "summary": "Memory of large daily hari-kīrtana gatherings in major Indian cities as evidence of preaching efficacy.",
+      "answers_questions": [
+        "750807_MW_TORONTO_S01_Q_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [
+        "750807_MW_TORONTO_S01_REL_015",
+        "750807_MW_TORONTO_S01_REL_016",
+        "750807_MW_TORONTO_S01_REL_017",
+        "750807_MW_TORONTO_S01_REL_018"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "750807_MW_TORONTO_S01_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear personal narrative memory supporting the preaching answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "750807_MW_TORONTO_S01_TERM_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "hari-kīrtana",
+      "legacy_transliteration": "hari-kirtana",
+      "base_form": "hari-kīrtana",
+      "english_gloss": "congregational chanting / glorification of Hari (Kṛṣṇa)",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn T026",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "hari",
+        "kīrtana"
+      ],
+      "related_concepts": [
+        "Concept_HarinamaSankirtana"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken verbatim in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750807_MW_TORONTO_S01_TERM_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Kṛṣṇa",
+      "legacy_transliteration": "Krishna",
+      "base_form": "Kṛṣṇa",
+      "english_gloss": "the Supreme Personality of Godhead",
+      "grammar_note": null,
+      "source_text_reference": "S01 turns T023/T025/T026 ('Kṛṣṇa consciousness')",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KrishnaConsciousness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Name appears verbatim in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa Consciousness",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna consciousness",
+        "KC"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa-bhāvanāmṛta"
+      ],
+      "description": "The state and movement of God consciousness centered on devotional service to Kṛṣṇa; in this segment discussed as the thing to be spread through preaching.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns T023/T025/T026"
+      ],
+      "related_sanskrit_terms": [
+        "750807_MW_TORONTO_S01_TERM_002"
+      ],
+      "defined_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_005"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750807_MW_TORONTO_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness",
+        "Concept_DevotionalService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central, explicitly named concept.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HarinamaSankirtana",
+      "label": "Hari-nāma Saṅkīrtana (Congregational Chanting)",
+      "type": "practice",
+      "aliases": [
+        "hari-kīrtana",
+        "congregational chanting",
+        "saṅkīrtana"
+      ],
+      "sanskrit_labels": [
+        "hari-kīrtana",
+        "saṅkīrtana"
+      ],
+      "description": "Congregational chanting of the holy names of Hari/Kṛṣṇa, recalled here as the practice that drew tens of thousands daily in Indian cities.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn T026"
+      ],
+      "related_sanskrit_terms": [
+        "750807_MW_TORONTO_S01_TERM_001"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HarinamaSankirtana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Practice named and described via memory.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DemonicAtheisticMentality",
+      "label": "Demonic / Atheistic Mentality",
+      "type": "domain_concept",
+      "aliases": [
+        "atheism",
+        "disbelief in God",
+        "demonic mentality"
+      ],
+      "sanskrit_labels": [
+        "āsura"
+      ],
+      "description": "The disposition of disbelief in God attributed to the younger generation of India, diagnosed as a product of materialist education.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns T013/T016"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Atheism",
+        "Concept_DemonicNature"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept inferred from described condition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialistLeadership",
+      "label": "Materialist/Godless Leadership",
+      "type": "modern_concept",
+      "aliases": [
+        "materialist leaders",
+        "rascal leaders"
+      ],
+      "sanskrit_labels": [],
+      "description": "Political leadership lacking God consciousness that, through its teaching, spreads atheism; exemplified in the segment by Jawaharlal Nehru and 'company'.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns T016/T018/T020"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_002",
+        "750807_MW_TORONTO_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_002",
+        "750807_MW_TORONTO_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialistLeadership"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept derived from repeated critique of leaders.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Morality",
+      "label": "Morality (Mundane Moralism)",
+      "type": "domain_concept",
+      "aliases": [
+        "moralist",
+        "moralism"
+      ],
+      "sanskrit_labels": [],
+      "description": "Ethical conduct at the mundane level, which Prabhupāda calls 'good' but distinct from and lower than spiritual knowledge; attributed to Gandhi.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn T022"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Morality"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly contrasted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualKnowledge",
+      "label": "Spiritual Knowledge",
+      "type": "theological_entity",
+      "aliases": [
+        "jñāna (spiritual)",
+        "spiritual knowledge"
+      ],
+      "sanskrit_labels": [
+        "jñāna"
+      ],
+      "description": "Transcendental knowledge of God and the soul, which Prabhupāda says Gandhi lacked; distinguished from mere morality.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn T022"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named and contrasted.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VillagePurity",
+      "label": "Purity of Village People",
+      "type": "domain_concept",
+      "aliases": [
+        "village people",
+        "rural simplicity"
+      ],
+      "sanskrit_labels": [],
+      "description": "The relative purity of village populations, held to be less contaminated than town people and the so-called educated, making them more receptive to Kṛṣṇa consciousness.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn T026"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750807_MW_TORONTO_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VillagePurity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialContamination",
+      "label": "Material Contamination of Town/Educated People",
+      "type": "domain_concept",
+      "aliases": [
+        "town people",
+        "so-called educated",
+        "pollution"
+      ],
+      "sanskrit_labels": [],
+      "description": "The relative impurity/contamination of town dwellers and especially the so-called educated, contrasted with village purity.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn T026"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialContamination"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Contrast term inferred from statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialEconomicDistress",
+      "label": "Material Economic Distress / Effective Poverty",
+      "type": "modern_concept",
+      "aliases": [
+        "poverty",
+        "rent burden"
+      ],
+      "sanskrit_labels": [],
+      "description": "The condition in which ordinary earners remain effectively impoverished because basic costs such as rent consume a large share of income.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns T006/T008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialEconomicDistress"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept derived from the rent/poverty argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_JawaharlalNehru",
+      "label": "Jawaharlal Nehru",
+      "type": "person",
+      "aliases": [
+        "Nehru"
+      ],
+      "sanskrit_labels": [],
+      "description": "First Prime Minister of India, cited by Prabhupāda as a materialist leader who ruined India and did not visit a temple during a day in Vṛndāvana.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns T016/T018/T020"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_JawaharlalNehru"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Person_MahatmaGandhi",
+      "label": "Mahatma Gandhi",
+      "type": "person",
+      "aliases": [
+        "Gandhi",
+        "Mahatma Gandhi"
+      ],
+      "sanskrit_labels": [],
+      "description": "Indian leader described by Prabhupāda as a minor moralist with no spiritual knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn T022"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Person_MahatmaGandhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Vrindavana",
+      "label": "Vṛndāvana",
+      "type": "place",
+      "aliases": [
+        "Vrindavan",
+        "Vṛndāvana"
+      ],
+      "sanskrit_labels": [
+        "Vṛndāvana"
+      ],
+      "description": "Holy place of Kṛṣṇa's pastimes; setting of the Nehru hospital-opening anecdote; Prabhupāda was there in retirement.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn T020"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Vrindavana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Delhi",
+      "label": "Delhi",
+      "type": "place",
+      "aliases": [
+        "New Delhi"
+      ],
+      "sanskrit_labels": [],
+      "description": "Indian city where Prabhupāda recalls holding mass hari-kīrtana.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn T026"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Delhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Calcutta",
+      "label": "Calcutta",
+      "type": "place",
+      "aliases": [
+        "Kolkata"
+      ],
+      "sanskrit_labels": [],
+      "description": "Indian city where Prabhupāda recalls holding mass hari-kīrtana.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn T026"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Calcutta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Bombay",
+      "label": "Bombay",
+      "type": "place",
+      "aliases": [
+        "Mumbai"
+      ],
+      "sanskrit_labels": [],
+      "description": "Indian city where Prabhupāda recalls holding mass hari-kīrtana.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn T026"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Bombay"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "750807_MW_TORONTO_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So out of five hundred dollars, if you have to pay 175 rent, then why it is not poverty? Almost one third money is finished by paying rent.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "claim_text": "Even those earning above the official poverty line are effectively in poverty, because nearly one-third of their income is consumed by rent.",
+      "claim_type": "economic",
+      "source_text_reference": "S01 turns T006–T008",
+      "basis_chunk_ids": [
+        "750807_MW_TORONTO_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Economics",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated conversational economic argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750807_MW_TORONTO_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "They have been taught by your rascal leaders, Jawaharlal Nehru and company. These rascals taught them.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "claim_text": "The younger generation of India has become demonic and atheistic because it was taught by materialist leaders such as Jawaharlal Nehru.",
+      "claim_type": "sociological",
+      "source_text_reference": "S01 turn T016",
+      "basis_chunk_ids": [
+        "750807_MW_TORONTO_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer to the question; context-sensitive political critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750807_MW_TORONTO_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yes. And therefore he has ruined. ... Well, that was the beginning, but he completed the finishing touch.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "claim_text": "Jawaharlal Nehru ruined India, completing the 'finishing touch' of its spiritual degradation.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turns T018–T020",
+      "basis_chunk_ids": [
+        "750807_MW_TORONTO_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; politically context-sensitive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750807_MW_TORONTO_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "No, Gandhi had no spiritual knowledge. He was little moralist, that's all. That was also good. But these men are not even moralist.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "claim_text": "Gandhi had no spiritual knowledge but was a minor moralist, which was good; present leaders are not even moralists — morality is distinct from and lower than spiritual knowledge.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn T022",
+      "basis_chunk_ids": [
+        "750807_MW_TORONTO_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated distinction; names public figure.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750807_MW_TORONTO_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If we go village to village.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "claim_text": "Kṛṣṇa consciousness can be spread effectively by going from village to village.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn T026",
+      "basis_chunk_ids": [
+        "750807_MW_TORONTO_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct practical answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750807_MW_TORONTO_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The village people are still pure, at least not so polluted as the town people, or especially the so-called educated.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "claim_text": "Village people are still relatively pure, less polluted than town people and especially the so-called educated.",
+      "claim_type": "sociological",
+      "source_text_reference": "S01 turn T026",
+      "basis_chunk_ids": [
+        "750807_MW_TORONTO_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated contrast.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_MaterialEconomicDistress",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns T006–T008",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim clearly characterizes the economic concept.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750807_MW_TORONTO_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T016",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_T018",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750807_MW_TORONTO_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turns T018–T020",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_T022",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750807_MW_TORONTO_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T022",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_T026",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750807_MW_TORONTO_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T026",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_T026",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750807_MW_TORONTO_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T026",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn directly asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_MaterialistLeadership",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_DemonicAtheisticMentality",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T016",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Causal relation stated in the answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Person_JawaharlalNehru",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "Concept_MaterialistLeadership",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns T016–T020",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Nehru given as the example of such leadership.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Person_MahatmaGandhi",
+      "source_node_type": "Concept",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "Concept_Morality",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T022",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Gandhi described as a 'little moralist'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_Morality",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTINCT_FROM",
+      "target_node_id": "Concept_SpiritualKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T022",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Morality ('good') explicitly distinguished from spiritual knowledge.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Concept_VillagePurity",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_MaterialContamination",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T026",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Village purity explicitly contrasted with town/educated pollution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_HarinamaSankirtana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T026",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Memory of mass kīrtana illustrates the practice's drawing power.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Delhi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T026",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Delhi named as a kīrtana location.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Calcutta",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T026",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Calcutta named as a kīrtana location.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_ST_002",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Bombay",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T026",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Bombay named as a kīrtana location.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "750807_MW_TORONTO_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn T020",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Anecdote given to support the claim that Nehru was godless.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Person_JawaharlalNehru",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T020",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Nehru is the subject of the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Vrindavana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T020",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Vṛndāvana is the setting of the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "Person_MahatmaGandhi",
+      "source_node_type": "Concept",
+      "relationship_type": "LACKS",
+      "target_node_id": "Concept_SpiritualKnowledge",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T022",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated: 'Gandhi had no spiritual knowledge.'",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn T026",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes spreading Kṛṣṇa consciousness village to village.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "750807_MW_TORONTO_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turns T018–T022",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes the premise that modern leaders gave India beneficial/spiritual guidance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "750807_MW_TORONTO_S01_T026",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn T026",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Turn is contained in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "750807_MW_TORONTO_S01_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns T015–T016",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Immediate question/answer pairing in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750807_MW_TORONTO_S01_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "source_node_id": "750807_MW_TORONTO_S01_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "750807_MW_TORONTO_S01_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S01 turns T023/T025–T026",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750807_MW_TORONTO_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Immediate question/answer pairing in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "750807_MW_TORONTO_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns T006–T008",
+      "canonical_source_reference": "Morning Walk, Toronto, 7 Aug 1975, Segment 1",
+      "raw_text_pointer": "turn T008",
+      "short_evidence_phrase": "Almost one third money is finished by paying rent.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750807_MW_TORONTO_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T016",
+      "canonical_source_reference": "Morning Walk, Toronto, 7 Aug 1975, Segment 1",
+      "raw_text_pointer": "turn T016",
+      "short_evidence_phrase": "They have been taught by your rascal leaders, Jawaharlal Nehru and company.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750807_MW_TORONTO_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns T018–T020",
+      "canonical_source_reference": "Morning Walk, Toronto, 7 Aug 1975, Segment 1",
+      "raw_text_pointer": "turns T018, T020",
+      "short_evidence_phrase": "And therefore he has ruined... not a single temple he visited.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational statement plus anecdote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750807_MW_TORONTO_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T022",
+      "canonical_source_reference": "Morning Walk, Toronto, 7 Aug 1975, Segment 1",
+      "raw_text_pointer": "turn T022",
+      "short_evidence_phrase": "Gandhi had no spiritual knowledge. He was little moralist, that's all.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750807_MW_TORONTO_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T026",
+      "canonical_source_reference": "Morning Walk, Toronto, 7 Aug 1975, Segment 1",
+      "raw_text_pointer": "turn T026",
+      "short_evidence_phrase": "If we go village to village.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750807_MW_TORONTO_S01_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn T026",
+      "canonical_source_reference": "Morning Walk, Toronto, 7 Aug 1975, Segment 1",
+      "raw_text_pointer": "turn T026",
+      "short_evidence_phrase": "The village people are still pure... not so polluted as the town people, or especially the so-called educated.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim conversational statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "750807_MW_TORONTO_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Unidentified Bengali Vaiṣṇava song/bhajan (fragment)",
+      "source_reference": "Unverified Bengali line 'hari-kīrtana koro'",
+      "citation_text_or_pointer": "S01 turn T026",
+      "quoted_text_as_appears": "...hari-kīrtana koro...",
+      "quoted_text_iast": "hari-kīrtana koro",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Bengali]",
+      "appears_in_paragraph_id": "750807_MW_TORONTO_S01_T026",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "allusion",
+      "quoted_or_referenced_by_node_ids": [
+        "750807_MW_TORONTO_S01_T026"
+      ],
+      "citation_function": "illustrates_point",
+      "supports_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_HarinamaSankirtana"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "acarya_song",
+      "quoted_source_category": "acarya_song",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "hari-kīrtana koro",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 30,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn T026",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 35,
+      "confidence_band": "very_low",
+      "confidence_reason": "Only a short partial Bengali fragment is given; the specific song/ācārya cannot be confidently identified.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "secondary_explanatory",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "750807_MW_TORONTO_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Modern Indian leadership gave the nation beneficial/spiritual guidance",
+      "view_summary": "The implied view (raised in the audience's question about leaders being 'spiritual masters') that modern materialist leaders such as Nehru and Gandhi imparted knowledge that benefited Indian culture.",
+      "who_or_what_holds_view": "Implied popular/audience assumption about modern Indian leaders",
+      "refuted_by_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_003",
+        "750807_MW_TORONTO_S01_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_002"
+      ],
+      "source_text_reference": "S01 turns T018–T022",
+      "refutation_reason": "Prabhupāda states Nehru ruined India and that Gandhi had no spiritual knowledge; their teaching produced an atheistic generation rather than benefit.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Refuted view is partly inferred from the audience's framing and Prabhupāda's rebuttal.",
+      "senior_review_required": false,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "750807_MW_TORONTO_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "preaching_application",
+      "instruction": "To spread Kṛṣṇa consciousness, go from village to village, because village people remain relatively pure and receptive compared to town people and the so-called educated.",
+      "basis_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_005",
+        "750807_MW_TORONTO_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_VillagePurity"
+      ],
+      "source_text_reference": "S01 turn T026",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "mission_strategy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct practical recommendation given in answer to how to preach.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "750807_MW_TORONTO_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "personal_anecdote",
+      "title_or_short_label": "Nehru spends a day in Vṛndāvana without visiting a temple",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls that Jawaharlal Nehru once came to Vṛndāvana (while Prabhupāda was there in retirement) to open a Ramakrishna Mission hospital and stayed the whole day, arriving in the morning and returning to New Delhi in the evening, yet did not visit a single temple though thousands of people came to see the temples.",
+      "characters_or_persons": [
+        "Jawaharlal Nehru"
+      ],
+      "places": [
+        "Vṛndāvana",
+        "New Delhi"
+      ],
+      "time_context": "During Prabhupāda's retirement years in Vṛndāvana (pre-1965)",
+      "source_text_reference": "S01 turn T020",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Person_JawaharlalNehru",
+        "Concept_MaterialistLeadership",
+        "Place_Vrindavana"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "750807_MW_TORONTO_S01_IC_003"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Clear first-person recollection by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "A personal recollection/critique of a public figure; not a doctrinal statement.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "750807_MW_TORONTO_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "Mass hari-kīrtana in Delhi, Calcutta and Bombay",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls holding hari-kīrtana in Delhi, Calcutta and Bombay, where fifteen to thirty thousand people attended daily — even office workers in coats and pants danced — and they asked him, 'Swāmījī, continue it.'",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "office workers / general public"
+      ],
+      "places": [
+        "Delhi",
+        "Calcutta",
+        "Bombay"
+      ],
+      "time_context": "Prabhupāda's early preaching in India (unspecified)",
+      "source_text_reference": "S01 turn T026",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_HarinamaSankirtana",
+        "Place_Delhi",
+        "Place_Calcutta",
+        "Place_Bombay"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "750807_MW_TORONTO_S01_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Clear first-person recollection supporting the preaching answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Personal preaching memory; attendance figures are approximate recollections.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Economics",
+    "Sociology",
+    "Modern Commentary Layer",
+    "Leadership and Political Science",
+    "Ethics and Character",
+    "Epistemology",
+    "Preaching and Mission Layer",
+    "Bhakti Science",
+    "History / Sacred History"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "750807_MW_TORONTO_S01_SF_001",
+      "flag_type": "CONVERSATIONAL_AUTHORITY_CANNOT_DEFINE_SIDDHANTA",
+      "description": "This is a P0C morning-walk conversation. All claims may support but not define siddhānta; political and sociological critiques are context-bound to 1975 India.",
+      "related_node_ids": [
+        "750807_MW_TORONTO_S01_CL_002",
+        "750807_MW_TORONTO_S01_CL_003",
+        "750807_MW_TORONTO_S01_CL_004"
+      ],
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (comparison used to explain a principle) appears in this target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered process, causal sequence, or stage-by-stage progression is present in this target segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps are not provided; timestamp_status is PENDING_ALIGNMENT. Char offsets were also not supplied in the input.",
+      "impact": "low",
+      "action_required": "Align timestamps/char offsets in a later pass; node IDs are stable."
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No full scriptural verse is quoted in this segment; only a short unidentified Bengali song fragment ('hari-kīrtana koro'). The CC Madhya 22.31 and SB 1.2.7 appear only in later (context-only) segments and were not emitted here.",
+      "impact": "low",
+      "action_required": "Verify/identify the Bengali song fragment during source review."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns carried authority_code P0B for Prabhupāda turns, but the lecture manifest/authority profile for this morning walk is P0C (SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta=false). Authority was inherited as P0C on all emitted nodes per the mandatory authority-inheritance rule for RC/MW/IV units.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment contains context-sensitive political critique of named public figures (Nehru, Gandhi). Treated as contextual (P0C), not siddhānta; flagged for reviewer awareness.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "A Bengali song fragment 'hari-kīrtana koro' was spoken; preserved in Latin transliteration as transcribed. Emitted as an unidentified acarya_song quoted-source occurrence needing verification.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "The topic of spreading Kṛṣṇa consciousness continues into Segment S02 (kṛṣṇa sūrya sama māyā andhakāra, CC Madhya 22.31); recorded as a cross_segment_link_candidate, not extracted here.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "analogies and process_chains are empty; reasons recorded in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Authority inherited as P0C overriding input turn-level P0B."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 3,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 2,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "WARNING",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority inheritance override from P0B to P0C applied."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "WARNING",
+    "blocking_issues": [],
+    "warnings": [
+      "Bengali song fragment unidentified; political critique context-sensitive; authority override from input P0B to manifest P0C."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "750807_MW_TORONTO_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750807_MW_TORONTO_S01_T015",
+      "question_text_or_pointer": "What is the reason of that? (why the younger generation of India has become demonic/atheistic)",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750807_MW_TORONTO_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turns T013/T015",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question with clear reference.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "750807_MW_TORONTO_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750807_MW_TORONTO_S01_T025",
+      "question_text_or_pointer": "How can we spread the Kṛṣṇa consciousness? (restates 'How can we fast move in India to spread our Kṛṣṇa consciousness?' at T023)",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "750807_MW_TORONTO_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turns T023/T025",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question, repeated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "750807_MW_TORONTO_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "answered_by_turn_id": "750807_MW_TORONTO_S01_T016",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750807_MW_TORONTO_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_002"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn T016",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to the audience question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "750807_MW_TORONTO_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750807_MW_TORONTO_S01"
+      ],
+      "answered_by_turn_id": "750807_MW_TORONTO_S01_T026",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "750807_MW_TORONTO_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "750807_MW_TORONTO_S01_CL_005",
+        "750807_MW_TORONTO_S01_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn T026",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer to the preaching question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "750807_MW_TORONTO_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "750807_MW_TORONTO_S01_ANS_002",
+      "to_segment_id": "750807_MW_TORONTO_S02",
+      "to_reference_hint": "Continuation of 'how to spread Kṛṣṇa consciousness / future of India' — Prabhupāda quotes CC Madhya 22.31 (kṛṣṇa sūrya sama māyā andhakāra) in S02.",
+      "evidence_span_or_pointer": "S01 T023–T026 question about spreading KC continues into S02 discussion",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Same questioner and theme carry into the next segment per read-only context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-breaking novelty found; registered domains (Economics, Sociology, Preaching, Ethics, Epistemology) and existing node/relationship/chunk types cover this morning-walk segment.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "750807_MW_TORONTO_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept/person/place nodes use canonical registry IDs (Concept_*/Person_*/Place_*) per P0.5; all segment-specific objects use the 750807_MW_TORONTO_S01_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Content is sociological/political critique and preaching strategy, not sensitive theology (rasa/guru-tattva/jīva-tattva etc.). Claims are P0C contextual and cannot define siddhānta."
+  },
+  "repair_log": [
+    {
+      "issue_type": "authority_inheritance_override",
+      "original_value": "P0B (input speaker_turns for Prabhupāda)",
+      "corrected_value": "P0C (manifest authority profile for Toronto Morning Walk)",
+      "reason": "Mandatory authority-inheritance rule: RC/MW/IV units are P0C, can_define_siddhanta=false; input turn-level P0B was incorrect and overridden on all emitted nodes.",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify/identify the Bengali song fragment 'hari-kīrtana koro'.",
+      "Confirm authority-inheritance override (P0B→P0C) is correct for this unit."
+    ],
+    "minor_improvements": [
+      "Align timestamps/char offsets in a later pass."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

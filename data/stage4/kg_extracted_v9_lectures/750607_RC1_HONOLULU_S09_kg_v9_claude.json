@@ -1,0 +1,3625 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750607_RC1_HONOLULU_S09",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750607_RC1_HONOLULU_S09",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750607_RC1_HONOLULU.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750607_RC1_HONOLULU_S09",
+    "lecture_id": "750607_RC1_HONOLULU",
+    "title": "Room Conversation with Yogi Bhajan",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750607_RC1_HONOLULU_S09",
+    "segment_index": 9,
+    "total_segments": 16,
+    "previous_segment_id": "750607_RC1_HONOLULU_S08",
+    "next_segment_id": "750607_RC1_HONOLULU_S10",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750607_RC1_HONOLULU_S09>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750607_RC1_HONOLULU_S09>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "BG_18_42",
+      "BG_18_43"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with Yogi Bhajan",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English dialogue with quoted Sanskrit verses (BG 18.42, BG 18.43) and Sanskrit technical terms.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "A.C. Bhaktivedanta Swami Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (conversational)",
+    "section_type": "qa_segment",
+    "date": "1975-06-07",
+    "place": "Honolulu",
+    "language": "English",
+    "edition_or_collection": "Prabhupada Lectures / Conversations",
+    "source_path_or_reference": "750607_RC1_HONOLULU",
+    "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7, 1975, segment S09",
+    "raw_text_ref": "750607_RC1_HONOLULU_S09",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": "750607_RC1_HONOLULU",
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750607_RC1_HONOLULU",
+    "lecture_title": "Room Conversation with Yogi Bhajan",
+    "date_iso": "1975-06-07",
+    "location": "Honolulu",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "750607_RC1_HONOLULU_S09",
+    "segment_index": 9,
+    "boundary_type": "speaker_turn_group",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "NOT_AVAILABLE",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Dialogue in which Śrīla Prabhupāda explains the qualities of the first-class man (brāhmaṇa) and second-class man (kṣatriya) from Bhagavad-gītā 18.42-43, using the example of Mahārāja Parīkṣit and a body (brain/hand) analogy, and critiques modern voting-based leadership.",
+    "verse_refs": [
+      "BG_18_42",
+      "BG_18_43"
+    ],
+    "segment_discussed_refs": [
+      "BG_18_42",
+      "BG_18_43"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_18_42",
+      "BG_18_43"
+    ],
+    "basis_ref_confidence_score_percent": 90,
+    "speaker_turns": [
+      {
+        "turn_id": "750607_RC1_HONOLULU_S09_T001",
+        "speaker": "Devotee",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śamo damas tapaḥ...",
+        "source_text_reference": "S09 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S09_T003",
+        "speaker": "Devotee",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śamo damas tapaḥ śaucam kṣāntir ārjavam eva ca, jñānam vijñānam āstikyaṁ... Bg. 18.42.",
+        "source_text_reference": "S09 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S09_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Brahma-karma svabhāva..., this is first-class man. Śamaḥ means controlling the sense or controlling the mind. And damaḥ, controlling the sense... So we have got everything already spoken by God. If we accept it, then there is unity. But we don't accept; we manufacture something. That is the difficulty.",
+        "source_text_reference": "S09 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S09_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Our difficulty is that we don't agree... If you want to become first-class man, then this is the formula = control your mind, control your senses, be fully in knowledge. Practically apply knowledge in life. So this is first class. Then the second-class men, you see, what is that? Kṣatriya.",
+        "source_text_reference": "S09 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S09_T009",
+        "speaker": "Devotee",
+        "speaker_role": "reader",
+        "is_authoritative_teaching": false,
+        "turn_function": "reading",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "reader_context",
+        "turn_language_code": "sa",
+        "turn_script": "Latin",
+        "text_or_pointer": "śauryaṁ tejo dhṛtir dākṣyaṁ yuddhe cāpy apalāyanam dānam īśvara-bhāvaś ca kṣātraṁ karma svabhāva-jam Bg. 18.43 \"Heroism...\"",
+        "source_text_reference": "S09 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S09_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Heroism. That is... Just like Mahārāja Parīkṣit... he saw one black man was trying to kill a cow. Immediately he took his sword... This is called heroism. Now, where is that hero? And they are becoming president.",
+        "source_text_reference": "S09 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S09_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Power. He must have power, influence. Why he should beg vote... Formerly the kings... used to take sword = \"If you don't accept me, then I shall kill you.\" This is power.",
+        "source_text_reference": "S09 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750607_RC1_HONOLULU_S09_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Determination, and yuddhe ca apalāyanam... Just like in your body you have got brain, brain is required. Then hand... So if we take Bhagavad-gītā seriously and train people from all over the world---not that Bhagavad-gītā is meant for the Hindu or for the Indians---for everyone.",
+        "source_text_reference": "S09 turn 20",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750607_RC1_HONOLULU_S09",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S09",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with Yogi Bhajan, segment S09",
+      "work_id": "750607_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_42",
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_node_id": "750607_RC1_HONOLULU",
+      "source_text_reference": "S09 full segment",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7, 1975, segment S09",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries are explicit in the input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S09_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T004 (first-class man / brāhmaṇa qualities)",
+      "work_id": "750607_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_node_id": "LECTURE_750607_RC1_HONOLULU_S09",
+      "source_text_reference": "S09 turn 4",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7, 1975, S09 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S09_T016",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T016 (Mahārāja Parīkṣit heroism example)",
+      "work_id": "750607_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_node_id": "LECTURE_750607_RC1_HONOLULU_S09",
+      "source_text_reference": "S09 turn 16",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7, 1975, S09 T016",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750607_RC1_HONOLULU_S09_T020",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T020 (determination, body analogy, Bhagavad-gītā training)",
+      "work_id": "750607_RC1_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 20,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_node_id": "LECTURE_750607_RC1_HONOLULU_S09",
+      "source_text_reference": "S09 turn 20",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7, 1975, S09 T020",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S09_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Śamaḥ means controlling the sense or controlling the mind. And damaḥ, controlling the sense... this is first-class man.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S09_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Śamaḥ means controlling the sense or controlling the mind. And damaḥ, controlling the sense. ... this is first-class man.",
+      "source_text_reference": "S09 turn 4",
+      "summary": "Śama is control of the mind and dama is control of the senses; these are qualities of the first-class (brāhmaṇa) man.",
+      "answers_questions": [
+        "What defines a first-class man / brāhmaṇa?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_REL_001",
+        "LECTURE_750607_RC1_HONOLULU_S09_REL_002"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct definitional statement in a conversational (P0C) context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S09_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "if anyone is trained up, it doesn't matter from which sect, which family he is coming, if he has learned how to control the mind, how control the senses, then he becomes first-class man.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S09_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Now, if either you may be Hindu, Muslim, Christian... if he has learned how to control the mind, how control the senses, then he becomes first-class man. ... everything already spoken by God. If we accept it, then there is unity. But we don't accept; we manufacture something. That is the difficulty.",
+      "source_text_reference": "S09 turn 4",
+      "summary": "Brāhmaṇa qualification is independent of sect or birth family; anyone trained in mind and sense control becomes first-class, and acceptance of God's standard (rather than manufacturing one's own) produces unity.",
+      "answers_questions": [
+        "Is the first-class qualification based on birth or training?",
+        "What produces unity?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_002",
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_REL_003"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S09_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "this is the formula = control your mind, control your senses, be fully in knowledge. Practically apply knowledge in life. So this is first class.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S09_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "PROCESS_STEP",
+      "chunk_text_or_pointer": "If you want to become first-class man, then this is the formula = control your mind, control your senses, be fully in knowledge. Practically apply knowledge in life. So this is first class.",
+      "source_text_reference": "S09 turn 8",
+      "summary": "The formula to become a first-class man: control the mind, control the senses, be full in knowledge (jñāna), and practically apply that knowledge (vijñāna).",
+      "answers_questions": [
+        "How does one become a first-class man?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_004"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit enumerated formula in conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S09_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṣatriya, the administrator. They have got śauryam... Heroism.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S09_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Kṣatriya, the administrator. They have got śauryam... Śauryam? Heroism.",
+      "source_text_reference": "S09 turns 12, 16",
+      "summary": "The kṣatriya is the second-class man, the administrator, whose defining quality is śauryam (heroism).",
+      "answers_questions": [
+        "What is a kṣatriya / second-class man?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_REL_004",
+        "LECTURE_750607_RC1_HONOLULU_S09_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definition in conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S09_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like Mahārāja Parīkṣit... he saw one black man was trying to kill a cow. Immediately he took his sword... This is called heroism.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S09_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Just like Mahārāja Parīkṣit. He was going on his tour, and he saw one black man was trying to kill a cow. Immediately he took his sword, \"Who are you? You are trying to kill cow in my kingdom?\" This is called heroism. Now, where is that hero? And they are becoming president.",
+      "source_text_reference": "S09 turn 16",
+      "summary": "Mahārāja Parīkṣit exemplifies kṣatriya heroism by instantly drawing his sword to stop a man killing a cow in his kingdom, contrasted with modern leaders who lack such heroism.",
+      "answers_questions": [
+        "What is an example of kṣatriya heroism?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "History / Sacred History",
+        "Economics"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrative example paraphrased by Prabhupāda; specific scriptural episode referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S09_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "He must have power, influence. Why he should beg vote... Formerly the kings... used to take sword... This is power.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S09_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "Power. He must have power, influence. Why he should beg vote, \"Give me vote, give me vote,\" begging? Where is power? If he is begging vote, where is power? Formerly the kings... used to take sword = \"If you don't accept me, then I shall kill you.\" This is power.",
+      "source_text_reference": "S09 turn 18",
+      "summary": "A genuine administrator (kṣatriya) must possess power and influence; a leader who begs for votes lacks the power that formerly characterized kings.",
+      "answers_questions": [
+        "What distinguishes a powerful administrator from a modern vote-begging politician?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear critique; partly rhetorical, conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S09_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "yuddhe ca apalāyanam... Formerly the king would first of all stand... If the king is killed, then the victory is there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S09_T020",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Determination, and yuddhe ca apalāyanam. Now when there is war, these politician will remain in their room safely. They will not go to the war... Formerly the king would first of all stand... If the king is killed, then the victory is there.",
+      "source_text_reference": "S09 turn 20",
+      "summary": "A kṣatriya administrator must have determination and must not flee from battle (yuddhe ca apalāyanam); formerly kings personally led and fought, unlike modern politicians who stay safe.",
+      "answers_questions": [
+        "What is the kṣatriya quality of not fleeing battle?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Dharma and Duty",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching tied to BG 18.43 phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S09_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like in your body you have got brain... Then hand... when there is attack, the brāhmaṇas are not expected to go forward; the kṣatriyas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S09_T020",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Just like in your body you have got brain, brain is required. Then hand... If you come to attack me with a knife, I don't push my head; I push my hand. So when there is attack, the brāhmaṇas are not expected to go forward; the kṣatriyas. So this is training.",
+      "source_text_reference": "S09 turn 20",
+      "summary": "The body analogy: as the brain (brāhmaṇa) directs and the hand (kṣatriya) meets attack, the social divisions have distinct protective functions, and this is a matter of training.",
+      "answers_questions": [
+        "Why is the division of social classes natural?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear analogy and conclusion in conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750607_RC1_HONOLULU_S09_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You don't require conference. You simply accept the standard knowledge... if we take Bhagavad-gītā seriously and train people from all over the world---not that Bhagavad-gītā is meant for the Hindu or for the Indians---for everyone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "parent_ref": "LECTURE_750607_RC1_HONOLULU_S09_T020",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "PREACHING_APPLICATION",
+      "chunk_text_or_pointer": "People are not accepting. You don't require conference. You simply accept the standard knowledge. Then everything is there... So if we take Bhagavad-gītā seriously and train people from all over the world---not that Bhagavad-gītā is meant for the Hindu or for the Indians---for everyone.",
+      "source_text_reference": "S09 turn 20",
+      "summary": "Rather than conferences, one should accept the standard knowledge of Bhagavad-gītā and train people worldwide, since it is meant not only for Hindus or Indians but for everyone.",
+      "answers_questions": [
+        "What is the solution instead of conferences?",
+        "For whom is Bhagavad-gītā meant?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit preaching application statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750607_RC1_HONOLULU_S09_SKT_001",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śama",
+      "legacy_transliteration": "sama",
+      "base_form": "śama",
+      "english_gloss": "control of the mind",
+      "grammar_note": "Prabhupāda glosses śamaḥ as controlling the sense or the mind.",
+      "source_text_reference": "S09 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MindControl"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750607_RC1_HONOLULU_S09_SKT_002",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dama",
+      "legacy_transliteration": "dama",
+      "base_form": "dama",
+      "english_gloss": "control of the senses",
+      "grammar_note": "Prabhupāda glosses damaḥ as controlling the senses.",
+      "source_text_reference": "S09 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SenseControl"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750607_RC1_HONOLULU_S09_SKT_003",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "śauryam",
+      "legacy_transliteration": "sauryam",
+      "base_form": "śaurya",
+      "english_gloss": "heroism",
+      "grammar_note": "Prabhupāda glosses śauryam as heroism, the defining quality of the kṣatriya.",
+      "source_text_reference": "S09 turns 12-16",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Heroism",
+        "Concept_Kshatriya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750607_RC1_HONOLULU_S09_SKT_004",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yuddhe ca apalāyanam",
+      "legacy_transliteration": "yuddhe ca apalayanam",
+      "base_form": "apalāyana",
+      "english_gloss": "not fleeing (from) battle",
+      "grammar_note": "Phrase from BG 18.43 referenced by Prabhupāda to mean not fleeing from war.",
+      "source_text_reference": "S09 turn 20",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_NotFleeingBattle",
+        "Concept_Kshatriya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Phrase cited and explained in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750607_RC1_HONOLULU_S09_SKT_005",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dhṛti",
+      "legacy_transliteration": "dhrti",
+      "base_form": "dhṛti",
+      "english_gloss": "determination",
+      "grammar_note": "dhṛtir glossed by the devotee and affirmed by Prabhupāda as determination.",
+      "source_text_reference": "S09 turns 19-20",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Determination",
+        "Concept_Kshatriya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Glossed within the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750607_RC1_HONOLULU_S09_SKT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṣatriya",
+      "legacy_transliteration": "ksatriya",
+      "base_form": "kṣatriya",
+      "english_gloss": "administrator / warrior; the second social class",
+      "grammar_note": "Prabhupāda identifies kṣatriya as the administrator, the second-class man.",
+      "source_text_reference": "S09 turns 8-12",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Kshatriya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly identified in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750607_RC1_HONOLULU_S09_SKT_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brāhmaṇa",
+      "legacy_transliteration": "brahmana",
+      "base_form": "brāhmaṇa",
+      "english_gloss": "first-class / intelligent man; the first social class",
+      "grammar_note": "Equated by Prabhupāda with the first-class man.",
+      "source_text_reference": "S09 turns 4-10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Brahmana",
+        "Concept_FirstClassMan"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly identified in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_FirstClassMan",
+      "label": "First-class man (brāhmaṇa)",
+      "type": "domain_concept",
+      "aliases": [
+        "first-class man",
+        "brāhmaṇa class"
+      ],
+      "sanskrit_labels": [
+        "brāhmaṇa"
+      ],
+      "description": "The highest of the four social classes, qualified by control of the mind and senses, full knowledge, and its practical application.",
+      "canonical_definition": "A first-class man / brāhmaṇa is one qualified by śama (mind control), dama (sense control), jñāna and vijñāna, regardless of birth or sect.",
+      "definition_source_refs": [
+        "S09 turn 4",
+        "S09 turn 8"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_001",
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_003"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_001",
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_002",
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_007"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_001",
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_INS_002"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahmana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly defined concept in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahmana",
+      "label": "Brāhmaṇa",
+      "type": "domain_concept",
+      "aliases": [
+        "brahmana"
+      ],
+      "sanskrit_labels": [
+        "brāhmaṇa"
+      ],
+      "description": "The intelligent/priestly social class, equated with the first-class man and likened to the brain of the social body.",
+      "canonical_definition": "The brāhmaṇa is the first of the four varṇas, characterized by brahminical qualities and not expected to go forward in physical attack.",
+      "definition_source_refs": [
+        "S09 turn 10",
+        "S09 turn 20"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_007"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FirstClassMan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced and partly defined in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MindControl",
+      "label": "Control of the mind (śama)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "mind control"
+      ],
+      "sanskrit_labels": [
+        "śama"
+      ],
+      "description": "Control of the mind, a brahminical qualification named by Prabhupāda as śama.",
+      "canonical_definition": "Śama: controlling the mind, a defining quality of the first-class man.",
+      "definition_source_refs": [
+        "S09 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_INS_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SenseControl",
+      "label": "Control of the senses (dama)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "sense control"
+      ],
+      "sanskrit_labels": [
+        "dama"
+      ],
+      "description": "Control of the senses, a brahminical qualification named by Prabhupāda as dama.",
+      "canonical_definition": "Dama: controlling the senses, a defining quality of the first-class man.",
+      "definition_source_refs": [
+        "S09 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_001"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_001"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_INS_002"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly glossed.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kshatriya",
+      "label": "Kṣatriya (administrator)",
+      "type": "domain_concept",
+      "aliases": [
+        "kshatriya",
+        "second-class man",
+        "administrator"
+      ],
+      "sanskrit_labels": [
+        "kṣatriya"
+      ],
+      "description": "The second social class, the administrator/warrior, characterized by heroism, power, determination, and not fleeing battle.",
+      "canonical_definition": "The kṣatriya is the second-class man, the administrator, whose qualities per BG 18.43 include śaurya, tejas, dhṛti and yuddhe ca apalāyanam.",
+      "definition_source_refs": [
+        "S09 turn 8",
+        "S09 turn 12",
+        "S09 turn 20"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_004",
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_006",
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_003",
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_004",
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_005",
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly defined with multiple qualities.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Heroism",
+      "label": "Heroism (śauryam)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "heroism"
+      ],
+      "sanskrit_labels": [
+        "śauryam"
+      ],
+      "description": "The defining quality of the kṣatriya: immediate heroic action to protect the innocent, exemplified by Mahārāja Parīkṣit defending a cow.",
+      "canonical_definition": "Śauryam (heroism): the kṣatriya quality of fearless, immediate protective action.",
+      "definition_source_refs": [
+        "S09 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_004",
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_005"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined and illustrated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Determination",
+      "label": "Determination (dhṛti)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "determination"
+      ],
+      "sanskrit_labels": [
+        "dhṛti"
+      ],
+      "description": "A kṣatriya quality from BG 18.43, affirmed by Prabhupāda as determination.",
+      "canonical_definition": "Dhṛti: steadfast determination, a quality of the kṣatriya administrator.",
+      "definition_source_refs": [
+        "S09 turn 20"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Named and affirmed in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_NotFleeingBattle",
+      "label": "Not fleeing from battle (yuddhe ca apalāyanam)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "apalāyanam",
+        "not fleeing war"
+      ],
+      "sanskrit_labels": [
+        "yuddhe ca apalāyanam"
+      ],
+      "description": "The kṣatriya quality of not fleeing battle; formerly kings personally led and fought.",
+      "canonical_definition": "Yuddhe ca apalāyanam: not retreating from battle, a defining kṣatriya quality.",
+      "definition_source_refs": [
+        "S09 turn 20"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Cited and explained.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FourSocialClasses",
+      "label": "Four social classes (cātur-varṇya)",
+      "type": "domain_concept",
+      "aliases": [
+        "four varṇas",
+        "classification of human beings",
+        "varṇāśrama classes"
+      ],
+      "sanskrit_labels": [
+        "cātur-varṇya"
+      ],
+      "description": "The division of human society into four classes, here the brāhmaṇa, kṣatriya, and the dependent fourth class, with distinct functions like organs of a body.",
+      "canonical_definition": "The four social classes constitute a functional division of the social body with distinct duties for each class.",
+      "definition_source_refs": [
+        "S09 turn 20"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_006",
+        "LECTURE_750607_RC1_HONOLULU_S09_SKT_007"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Division referenced via the body analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaharajaParikshit",
+      "label": "Mahārāja Parīkṣit",
+      "type": "person",
+      "aliases": [
+        "Pariksit Maharaja",
+        "Maharaja Pariksit"
+      ],
+      "sanskrit_labels": [
+        "Parīkṣit"
+      ],
+      "description": "The emperor who, while on tour, immediately took his sword to stop a man killing a cow, cited as an exemplar of kṣatriya heroism.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named person in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CowProtection",
+      "label": "Cow protection",
+      "type": "domain_concept",
+      "aliases": [
+        "protection of cows",
+        "right of animals to live"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that animals, specifically cows, have the right to live and must be protected by the heroic ruler.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Ethics and Character",
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced within the Parīkṣit example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGitaStandardKnowledge",
+      "label": "Bhagavad-gītā as standard knowledge",
+      "type": "domain_concept",
+      "aliases": [
+        "standard knowledge",
+        "Bhagavad-gītā for everyone"
+      ],
+      "sanskrit_labels": [
+        "Bhagavad-gītā"
+      ],
+      "description": "Bhagavad-gītā taken as the ready, complete standard of social and spiritual knowledge, meant for everyone and not only Hindus or Indians.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 turn 20"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_010"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_INS_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VoteBasedLeadership",
+      "label": "Vote-based (democratic) leadership",
+      "type": "modern_concept",
+      "aliases": [
+        "begging votes",
+        "elected politicians",
+        "modern democracy"
+      ],
+      "sanskrit_labels": [],
+      "description": "Modern leadership obtained by begging for votes, critiqued as lacking the power, heroism and willingness to fight that genuine kṣatriya administrators possessed.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S09 turn 18",
+        "S09 turn 20"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Critiqued modern concept in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Śamaḥ means controlling the sense or controlling the mind. And damaḥ, controlling the sense.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "claim_text": "Śama means controlling the mind and dama means controlling the senses; these are qualities of the first-class man (brāhmaṇa).",
+      "claim_type": "lexical",
+      "source_text_reference": "S09 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct gloss by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if anyone is trained up, it doesn't matter from which sect, which family he is coming, if he has learned how to control the mind, how control the senses, then he becomes first-class man.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "claim_text": "The qualification of a first-class man is based on training in mind and sense control, not on sect or birth family; anyone so trained becomes first-class.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement, conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So we have got everything already spoken by God. If we accept it, then there is unity. But we don't accept; we manufacture something. That is the difficulty.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "claim_text": "Everything required is already spoken by God; accepting it produces unity, but people instead manufacture their own ideas, which is the difficulty.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this is the formula = control your mind, control your senses, be fully in knowledge. Practically apply knowledge in life. So this is first class.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "claim_text": "The formula to become first-class is to control the mind, control the senses, be fully in knowledge, and practically apply that knowledge in life.",
+      "claim_type": "practical",
+      "source_text_reference": "S09 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_EV_001"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit enumerated formula.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṣatriya, the administrator. They have got śauryam.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "claim_text": "The kṣatriya is the second-class man, the administrator, whose defining quality is śauryam (heroism).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 turns 8-16",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_EV_002"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit identification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just like Mahārāja Parīkṣit... he saw one black man was trying to kill a cow. Immediately he took his sword... This is called heroism.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "claim_text": "Mahārāja Parīkṣit's immediate drawing of his sword to stop a man killing a cow in his kingdom exemplifies kṣatriya heroism, and such heroism is absent in modern leaders.",
+      "claim_type": "historical",
+      "source_text_reference": "S09 turn 16",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_005"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Narrative example paraphrased in conversation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He must have power, influence. Why he should beg vote... If he is begging vote, where is power?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "claim_text": "A genuine administrator must have power and influence; a leader who begs for votes has no real power, unlike former kings who commanded by strength.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S09 turn 18",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear critique, partly rhetorical.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Determination, and yuddhe ca apalāyanam... Formerly the king would first of all stand... If the king is killed, then the victory is there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "claim_text": "A kṣatriya administrator must have determination and must not flee from battle; formerly kings personally led the fight, whereas modern politicians stay safe.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 turn 20",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_EV_002"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit teaching tied to BG 18.43.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Just like in your body you have got brain... when there is attack, the brāhmaṇas are not expected to go forward; the kṣatriyas.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "claim_text": "As in the body the brain directs and the hand meets attack, the social classes have natural distinct functions, so brāhmaṇas are not expected to go forward in attack but the kṣatriyas; this is a matter of training.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S09 turn 20",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_008"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear analogical conclusion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You simply accept the standard knowledge... if we take Bhagavad-gītā seriously and train people from all over the world---not that Bhagavad-gītā is meant for the Hindu or for the Indians---for everyone.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "claim_text": "Instead of conferences, one should accept the standard knowledge of Bhagavad-gītā and train people worldwide, since it is meant for everyone and not only for Hindus or Indians.",
+      "claim_type": "application",
+      "source_text_reference": "S09 turn 20",
+      "basis_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit application statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_001",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_EV_001"
+      ],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_002",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "Concept_MindControl",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_QUALITY_OF",
+      "target_node_id": "Concept_FirstClassMan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Śama named as a first-class qualification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb IS_QUALITY_OF used to express defining attribute.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_003",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "Concept_SenseControl",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_QUALITY_OF",
+      "target_node_id": "Concept_FirstClassMan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Dama named as a first-class qualification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard verb IS_QUALITY_OF used to express defining attribute.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "Concept_Heroism",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_QUALITY_OF",
+      "target_node_id": "Concept_Kshatriya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turns 12-16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_EV_002"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Śauryam named as kṣatriya quality.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "Concept_Kshatriya",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FourSocialClasses",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 20",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṣatriya is one of the four classes.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_006",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "EXEMPLIFIES",
+      "target_node_id": "Concept_Heroism",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 16",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Story given to exemplify heroism.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_007",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S09_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S09 turn 18",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim critiques vote-begging leadership.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_008",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "Concept_NotFleeingBattle",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_QUALITY_OF",
+      "target_node_id": "Concept_Kshatriya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 20",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_EV_002"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Apalāyanam named as kṣatriya quality from BG 18.43.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_FourSocialClasses",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 20",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Body analogy illustrates functional social division.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_T020",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09 turn 20",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_011",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09 turn 3",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 18.42 lists brahminical qualities including śama, dama.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_012",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S09 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 18.43 lists kṣatriya qualities including heroism and not fleeing battle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_013",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_MaharajaParikshit",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 16",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Parīkṣit is the protagonist of the story.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_014",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "LINKED_TO_CONCEPT",
+      "target_node_id": "Concept_CowProtection",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 16",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Story concerns protecting a cow from slaughter.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_015",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001",
+      "source_node_type": "ProcessChain",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_FirstClassMan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The training formula leads to first-class status.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "Concept_Determination",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_QUALITY_OF",
+      "target_node_id": "Concept_Kshatriya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 20",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Dhṛti named as kṣatriya quality.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "Concept_Brahmana",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FourSocialClasses",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 20",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Brāhmaṇa is one of the four classes.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750607_RC1_HONOLULU_S09_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "source_node_id": "Concept_FirstClassMan",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Brahmana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S09 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda equates first-class man with brāhmaṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750607_RC1_HONOLULU_S09_EV_001",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S09 turn 4",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7, 1975, S09 T004",
+      "raw_text_pointer": "Śamaḥ means controlling the sense or controlling the mind. And damaḥ, controlling the sense... this is first-class man.",
+      "short_evidence_phrase": "Śamaḥ... controlling the mind; damaḥ... controlling the sense — first-class man",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim glossing in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750607_RC1_HONOLULU_S09_EV_002",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S09 turns 16-20",
+      "canonical_source_reference": "Room Conversation with Yogi Bhajan, Honolulu, June 7, 1975, S09 T016-T020",
+      "raw_text_pointer": "They have got śauryam... Heroism... Determination, and yuddhe ca apalāyanam.",
+      "short_evidence_phrase": "kṣatriya qualities: śauryam (heroism), dhṛti (determination), yuddhe ca apalāyanam",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct enumeration of kṣatriya qualities in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 18.42",
+      "citation_text_or_pointer": "Śamo damas tapaḥ śaucam kṣāntir ārjavam eva ca, jñānam vijñānam āstikyaṁ...",
+      "quoted_text_as_appears": "Śamo damas tapaḥ śaucam kṣāntir ārjavam eva ca, jñānam vijñānam āstikyaṁ... Bg. 18.42.",
+      "quoted_text_iast": "śamo damas tapaḥ śaucaṁ kṣāntir ārjavam eva ca jñānaṁ vijñānam āstikyaṁ brahma-karma svabhāva-jam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 18.42",
+      "appears_in_paragraph_id": "LECTURE_750607_RC1_HONOLULU_S09_T003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_T003",
+        "LECTURE_750607_RC1_HONOLULU_S09_T004"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_001",
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_FirstClassMan",
+        "Concept_Brahmana",
+        "Concept_MindControl",
+        "Concept_SenseControl"
+      ],
+      "normalized_reference_candidate": "BG_18_42",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "śamo damas tapaḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_42",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_42_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_42_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S09 turn 3 (recited by devotee at Prabhupāda's request)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly cited with reference Bg. 18.42.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750607_RC1_HONOLULU_S09_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 18.43",
+      "citation_text_or_pointer": "śauryaṁ tejo dhṛtir dākṣyaṁ yuddhe cāpy apalāyanam dānam īśvara-bhāvaś ca kṣātraṁ karma svabhāva-jam",
+      "quoted_text_as_appears": "śauryaṁ tejo dhṛtir dākṣyaṁ\nyuddhe cāpy apalāyanam\ndānam īśvara-bhāvaś ca\nkṣātraṁ karma svabhāva-jam\n\nBg. 18.43\n\n\"Heroism...\"",
+      "quoted_text_iast": "śauryaṁ tejo dhṛtir dākṣyaṁ yuddhe cāpy apalāyanam dānam īśvara-bhāvaś ca kṣātraṁ karma svabhāva-jam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Heroism... [partial, read as 'Heroism...' in the segment]",
+      "citation_marker_text": "Bg. 18.43",
+      "appears_in_paragraph_id": "LECTURE_750607_RC1_HONOLULU_S09_T009",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_T009",
+        "LECTURE_750607_RC1_HONOLULU_S09_T016",
+        "LECTURE_750607_RC1_HONOLULU_S09_T018",
+        "LECTURE_750607_RC1_HONOLULU_S09_T020"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_005",
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Kshatriya",
+        "Concept_Heroism",
+        "Concept_Determination",
+        "Concept_NotFleeingBattle"
+      ],
+      "normalized_reference_candidate": "BG_18_43",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "A.C. Bhaktivedanta Swami Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "śauryaṁ tejo dhṛtir dākṣyaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_43",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_43_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_43_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S09 turn 9 (recited by devotee)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse cited with reference Bg. 18.43.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750607_RC1_HONOLULU_S09_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Body (brain and hand) analogy for social divisions",
+      "source_domain": "Human body (brain, hand, protective reflex)",
+      "target_domain": "Social classes (brāhmaṇa directing, kṣatriya protecting)",
+      "analogy_summary": "As the brain is required to direct and the hand instinctively moves forward to meet an attack (not the head), so brāhmaṇas are not expected to go forward in battle but kṣatriyas are; the social division is as natural as the body's organs.",
+      "illustrates_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_FourSocialClasses",
+        "Concept_Brahmana",
+        "Concept_Kshatriya"
+      ],
+      "source_text_reference": "S09 turn 20",
+      "limitations": "The analogy addresses functional roles and protection, not an organic hierarchy of worth; all members remain spirit souls equally.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear body-based comparison in segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750607_RC1_HONOLULU_S09_RV_001",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Leadership legitimately obtained by begging votes",
+      "view_summary": "The view that political leaders who obtain office by begging for votes are fit administrators.",
+      "who_or_what_holds_view": "Modern democratic / electoral politics",
+      "refuted_by_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_007",
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_008"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_005",
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_008"
+      ],
+      "source_text_reference": "S09 turns 18-20",
+      "refutation_reason": "Genuine administration requires kṣatriya power, heroism, determination and willingness to fight; a vote-begging, war-avoiding leader lacks these and cannot bring peace.",
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Critique clearly expressed, though framed conversationally and rhetorically.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Formula to become a first-class man",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "S09 turn 8",
+      "central_claim_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_004",
+      "related_concept_ids": [
+        "Concept_FirstClassMan",
+        "Concept_MindControl",
+        "Concept_SenseControl"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Epistemology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001_STEP_001",
+          "step_label": "control the mind",
+          "step_description": "One controls the mind (śama).",
+          "source_text_reference": "S09 turn 8",
+          "related_concept_ids": [
+            "Concept_MindControl"
+          ],
+          "leads_to_step_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001_STEP_002",
+          "step_label": "control the senses",
+          "step_description": "One controls the senses (dama).",
+          "source_text_reference": "S09 turn 8",
+          "related_concept_ids": [
+            "Concept_SenseControl"
+          ],
+          "leads_to_step_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001_STEP_003",
+          "step_label": "be fully in knowledge",
+          "step_description": "One becomes full in knowledge (jñāna).",
+          "source_text_reference": "S09 turn 8",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001_STEP_004",
+          "step_label": "practically apply knowledge",
+          "step_description": "One practically applies that knowledge in life (vijñāna).",
+          "source_text_reference": "S09 turn 8",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LECTURE_750607_RC1_HONOLULU_S09_PC_001_STEP_005",
+          "step_label": "becomes first-class man",
+          "step_description": "So qualified, one becomes a first-class man (brāhmaṇa).",
+          "source_text_reference": "S09 turn 8",
+          "related_concept_ids": [
+            "Concept_FirstClassMan"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit enumerated qualification sequence.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750607_RC1_HONOLULU_S09_INS_001",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Come and learn how to control the mind and the senses, regardless of one's sect or birth family, to become a first-class man.",
+      "basis_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_MindControl",
+        "Concept_SenseControl",
+        "Concept_FirstClassMan"
+      ],
+      "source_text_reference": "S09 turn 4",
+      "application_domains": [
+        "devotee_training",
+        "education",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Invitation to learn stated in segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750607_RC1_HONOLULU_S09_INS_002",
+      "applies_to_verse_ids": [
+        "BG_18_42"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "To become first-class: control your mind, control your senses, be fully in knowledge, and practically apply that knowledge in life.",
+      "basis_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_FirstClassMan",
+        "Concept_MindControl",
+        "Concept_SenseControl"
+      ],
+      "source_text_reference": "S09 turn 8",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "education"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit formula/instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750607_RC1_HONOLULU_S09_INS_003",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Administration should be entrusted to heroic, powerful kṣatriya-qualified men, not to cowards who gain office by votes 'by hook and crook'.",
+      "basis_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_007",
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_Kshatriya",
+        "Concept_VoteBasedLeadership"
+      ],
+      "source_text_reference": "S09 turn 20",
+      "application_domains": [
+        "leadership",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied conduct instruction from the critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750607_RC1_HONOLULU_S09_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Accept the standard knowledge of Bhagavad-gītā seriously and train people all over the world, understanding that it is meant for everyone and not only for Hindus or Indians.",
+      "basis_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGitaStandardKnowledge"
+      ],
+      "source_text_reference": "S09 turn 20",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "education"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 87,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit preaching instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750607_RC1_HONOLULU_S09_ST_001",
+      "applies_to_verse_ids": [
+        "BG_18_43"
+      ],
+      "applies_to_segment_ids": [
+        "750607_RC1_HONOLULU_S09"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Mahārāja Parīkṣit draws his sword to stop cow-killing",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "While on tour, Mahārāja Parīkṣit saw a black man attempting to kill a cow and immediately took his sword, challenging, 'Who are you? You are trying to kill cow in my kingdom?' — cited as a model of kṣatriya heroism, contrasted with modern presidents who lack such heroism.",
+      "characters_or_persons": [
+        "Mahārāja Parīkṣit",
+        "a man attempting to kill a cow"
+      ],
+      "places": [],
+      "time_context": "Reign of Mahārāja Parīkṣit",
+      "source_text_reference": "S09 turn 16",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Heroism",
+        "Concept_Kshatriya",
+        "Concept_CowProtection",
+        "Concept_MaharajaParikshit"
+      ],
+      "related_verse_ids": [
+        "BG_18_43"
+      ],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750607_RC1_HONOLULU_S09_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Leadership and Political Science",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Prabhupāda's conversational paraphrase of a scriptural episode (cf. SB Canto 1).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversationally paraphrased; the figure described as a 'black man' is, in the Śrīmad-Bhāgavatam episode, Kali personified. Verify against SB before doctrinal/teaching use.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Sociology",
+    "Leadership and Political Science",
+    "Dharma and Duty",
+    "Ethics and Character",
+    "Psychology",
+    "Epistemology",
+    "Philology and Sanskrit Semantics",
+    "History / Sacred History",
+    "Economics",
+    "Preaching and Mission Layer",
+    "Modern Commentary Layer",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps are provided for this room-conversation segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "sanskrit_devanagari",
+      "layer_or_field": "scriptural_source_nodes.quoted_text_devanagari",
+      "description": "The transcript provides quoted verses only in IAST/Latin; no Devanāgarī is present.",
+      "impact": "low",
+      "action_required": "optional_backfill_from_canonical_registry"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input speaker_turns tag Prabhupāda turns P0B, but the lecture manifest/metadata classifies this room conversation (RC) unit as P0C (conversational). Per the governing inheritance rule for RC/MW/IV units, all emitted nodes use P0C (SRILA_PRABHUPADA_PRIMARY, can_define_siddhanta false). A human may review whether any statement warrants higher authority; the pipeline has not acted on it.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Varṇāśrama / social-class classification is addressed. Not in the very-high sensitivity list (rasa, guru-tattva, etc.), but downstream reviewers should confirm it is not conflated with hereditary caste.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "The verb IS_QUALITY_OF was used to express a defining-attribute relation between a quality concept and a class concept; it is not in the registered relationship vocabulary and should be normalized in review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "In the Parīkṣit episode the 'black man' trying to kill the cow is, in Śrīmad-Bhāgavatam, Kali personified; the conversational paraphrase does not name him. Flagged for source verification before doctrinal/teaching use.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 4,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "NOT_AVAILABLE",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Relationship verb IS_QUALITY_OF is non-standard and flagged for normalization.",
+      "Authority tier inheritance (P0C) overrides input P0B turn tags; flagged for review."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750607_RC1_HONOLULU_S09_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750607_RC1_HONOLULU_S09_IC_001",
+      "to_segment_id": "750607_RC1_HONOLULU_S08",
+      "to_reference_hint": "In S08 Prabhupāda asks the devotee to find the BG 18.42 verse (satya śama damaḥ...) on brāhmaṇa qualities; this segment continues reciting and explaining it.",
+      "evidence_span_or_pointer": "S09 turn 3-4 reads and explains Śamo damas tapaḥ... Bg. 18.42, the verse Prabhupāda was seeking at the end of S08.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear textual continuity of the brāhmaṇa-qualities verse search from S08 into S09.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750607_RC1_HONOLULU_S09_XL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750607_RC1_HONOLULU_S09_CL_010",
+      "to_segment_id": "750607_RC1_HONOLULU_S10",
+      "to_reference_hint": "The appeal to accept Bhagavad-gītā as standard knowledge and preach it continues into S10, where Prabhupāda urges Yogi Bhajan to accept and preach it.",
+      "evidence_span_or_pointer": "S09 turn 20 ends 'train people from all over the world... for everyone. Then there will be all right. Otherwise difficult...'; S10 opens continuing this appeal.",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Thematic continuation across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No material in this segment is unrepresentable by the registered domains, node types, relationship types, or chunk/claim types; the one non-standard verb (IS_QUALITY_OF) is handled as a validation warning for normalization rather than a new type.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750607_RC1_HONOLULU_S09",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Object IDs are prefixed with LECTURE_750607_RC1_HONOLULU_S09; concept nodes use global canonical Concept_* IDs per P0.5."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_002/REL_003/REL_004/REL_008/REL_016 use non-standard verb IS_QUALITY_OF; direction is correct (quality -> class) but verb should be normalized."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Varṇa classification described functionally (brain/hand body analogy) — risk only if misread as hereditary caste."
+    ],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": "Retain Prabhupāda's own framing: the four classes are by quality and work (guṇa-karma), not by birth.",
+    "notes": "Prabhupāda himself distinguishes this from the hereditary caste system in the surrounding context (S08)."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: spliced at the re-emitted key. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-10T02:28:19"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Normalize the IS_QUALITY_OF relationship verb against the registered vocabulary.",
+      "Reconcile the P0B (input turns) vs P0C (manifest inheritance) authority discrepancy with a human reviewer."
+    ],
+    "minor_improvements": [
+      "Backfill Devanāgarī for quoted BG 18.42 / 18.43 from the canonical registry.",
+      "Verify the Parīkṣit episode details (Kali personified) against Śrīmad-Bhāgavatam Canto 1."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

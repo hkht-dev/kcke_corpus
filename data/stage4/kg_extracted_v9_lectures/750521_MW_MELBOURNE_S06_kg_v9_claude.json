@@ -1,0 +1,4568 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750521_MW_MELBOURNE_S06",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750521_MW_MELBOURNE_S06",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750521_MW_MELBOURNE.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750521_MW_MELBOURNE_S06",
+    "lecture_id": "750521_MW_MELBOURNE",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750521_MW_MELBOURNE_S06",
+    "segment_index": 6,
+    "total_segments": 7,
+    "previous_segment_id": "750521_MW_MELBOURNE_S05",
+    "next_segment_id": "750521_MW_MELBOURNE_S07",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750521_MW_MELBOURNE_S06>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750521_MW_MELBOURNE_S06>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 97,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning Walk",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with quoted Sanskrit verses (BG, SB) in IAST within the dialogue.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience devotees Madhudviṣa, Śrutakīrti, Paramahaṁsa",
+    "section_type": "qa_segment",
+    "date": "1975-05-21",
+    "place": "Melbourne",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750521_MW_MELBOURNE_S06",
+    "canonical_source_reference": "Morning Walk, Melbourne, May 21 1975, segment S06",
+    "raw_text_ref": "750521_MW_MELBOURNE_S06 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750521_MW_MELBOURNE",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-05-21",
+    "location": "Melbourne",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750521_MW_MELBOURNE_S06",
+    "segment_index": 6,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment S06 of the Melbourne morning walk, covering: realization of 'everything is Kṛṣṇa' attained after many births; the material world as full of danger at every step; and the dangers of unrestricted male-female association versus association with devotees.",
+    "verse_refs": [
+      "BG_7_19",
+      "BG_9_13",
+      "SB_10_14_58",
+      "SB_5_5_2"
+    ],
+    "segment_discussed_refs": [
+      "BG_7_19",
+      "BG_9_13",
+      "SB_10_14_58",
+      "SB_5_5_2"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_7_19",
+      "BG_9_13",
+      "SB_10_14_58",
+      "SB_5_5_2"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "750521_MW_MELBOURNE_S06_T001",
+        "speaker": "Madhudviṣa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Some people want to artificially jump to that stage of seeing everything is Kṛṣṇa.",
+        "source_text_reference": "S06 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750521_MW_MELBOURNE_S06_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No. Bahūnāṁ janmanām ante (Bg 7.19). That stage is attained after many, many births... When one is actually wise, he can see 'vāsudevaḥ sarvam iti, everything is Kṛṣṇa.' Sa mahātmā sudurlabhaḥ. That is very rare. Mahātmānas tu māṁ pārtha daivīṁ prakṛ... (Bg 9.13). At that time he is under the control of spiritual energy. And what is the sign? Bhajanty ananya-manasaḥ. He has no other business than to render service to Kṛṣṇa.",
+        "source_text_reference": "S06 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750521_MW_MELBOURNE_S06_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh. And this path is not dangerous? Everything is dangerous in the material world. Padaṁ padaṁ yad vipadām (SB 10.14.58). In every step there is equal danger. That is material life. ...they claim equal rights, man and woman. Why in the lavatory they are different?",
+        "source_text_reference": "S06 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750521_MW_MELBOURNE_S06_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This too much intermingling of woman means the path of hell. Therefore the restriction is that only the married couple can freely mix, not others. Mahat-sevāṁ dvār... That is the defect of the modern civilization. They are not interested associating with devotees... Yoṣitāṁ saṅgi-saṅgam (SB 5.5.2). Therefore the civilization is becoming hellish... Yoṣit means for sense gratification. Tamo-dvāram. This is the path of darkness...",
+        "source_text_reference": "S06 turn 9",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750521_MW_MELBOURNE_S06",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750521_MW_MELBOURNE_S06",
+      "node_type": "LectureSegment",
+      "label": "Melbourne Morning Walk 1975 — Segment S06",
+      "work_id": "750521_MW_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_node_id": "750521_MW_MELBOURNE",
+      "source_text_reference": "S06",
+      "canonical_source_reference": "Morning Walk, Melbourne, May 21 1975, segment S06",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly supplied in input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T002 (realization after many births)",
+      "work_id": "750521_MW_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_7_19",
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_node_id": "LECTURE_750521_MW_MELBOURNE_S06",
+      "source_text_reference": "S06 turn 2",
+      "canonical_source_reference": "Morning Walk Melbourne 1975 S06 turn 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Speaker explicitly marked in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T005 (danger at every step)",
+      "work_id": "750521_MW_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_node_id": "LECTURE_750521_MW_MELBOURNE_S06",
+      "source_text_reference": "S06 turn 5",
+      "canonical_source_reference": "Morning Walk Melbourne 1975 S06 turn 5",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Speaker explicitly marked in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T009",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T009 (association / tamo-dvāra)",
+      "work_id": "750521_MW_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 9,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_node_id": "LECTURE_750521_MW_MELBOURNE_S06",
+      "source_text_reference": "S06 turn 9",
+      "canonical_source_reference": "Morning Walk Melbourne 1975 S06 turn 9",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Speaker explicitly marked; sensitive social content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T001",
+      "node_type": "Question",
+      "label": "Madhudviṣa objection T001 (artificial jump)",
+      "work_id": "750521_MW_MELBOURNE",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_node_id": "LECTURE_750521_MW_MELBOURNE_S06",
+      "source_text_reference": "S06 turn 1",
+      "canonical_source_reference": "Morning Walk Melbourne 1975 S06 turn 1",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Audience speaker explicitly marked.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750521_MW_MELBOURNE_S06_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No. Bahūnāṁ janmanām ante (Bg 7.19). That stage is attained after many, many births... Sa mahātmā sudurlabhaḥ. That is very rare.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_ref": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Realization that 'everything is Kṛṣṇa' (vāsudevaḥ sarvam) cannot be artificially reached; it comes after many births, and such a mahātmā is very rare.",
+      "source_text_reference": "S06 turn 2",
+      "summary": "The vision 'everything is Kṛṣṇa' is attained only after many births and is very rare.",
+      "answers_questions": [
+        "Can one artificially jump to seeing everything as Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_001",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_003",
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_004"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with BG citations.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750521_MW_MELBOURNE_S06_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Mahātmānas tu māṁ pārtha daivīṁ prakṛ... (Bg 9.13). At that time he is under the control of spiritual energy. And what is the sign? Bhajanty ananya-manasaḥ. He has no other business than to render service to Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_ref": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The mahātmā is under the control of the divine energy, and his distinguishing sign is exclusive devotional service to Kṛṣṇa (ananya-bhakti).",
+      "source_text_reference": "S06 turn 2",
+      "summary": "A true mahātmā is under divine energy and engages only in exclusive service to Kṛṣṇa.",
+      "answers_questions": [
+        "What is the sign of a realized mahātmā?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_003",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_005",
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated by Prabhupāda with BG 9.13 citation; verse partly truncated in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750521_MW_MELBOURNE_S06_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Everything is dangerous in the material world. Padaṁ padaṁ yad vipadām (SB 10.14.58). In every step there is equal danger. That is material life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_ref": "LECTURE_750521_MW_MELBOURNE_S06_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "In the material world there is danger at every step; that is the nature of material life.",
+      "source_text_reference": "S06 turn 5",
+      "summary": "Material life is characterized by danger at every step.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated with SB 10.14.58 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750521_MW_MELBOURNE_S06_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "they claim equal rights, man and woman. Why in the lavatory they are different? ... at least somewhere there is no equal right---in the lavatory.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_ref": "LECTURE_750521_MW_MELBOURNE_S06_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Man and woman are not equal in every respect, as even the distinct lavatory arrangement shows.",
+      "source_text_reference": "S06 turns 5-9",
+      "summary": "Man and woman are not identical in all respects despite claims of total equality.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_028"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Argued conversationally via the lavatory example; socially sensitive, needs review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750521_MW_MELBOURNE_S06_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "This too much intermingling of woman means the path of hell. Therefore the restriction is that only the married couple can freely mix, not others. Mahat-sevāṁ dvār... That is the defect of the modern civilization... Yoṣitāṁ saṅgi-saṅgam (SB 5.5.2) ... Yoṣit means for sense gratification. Tamo-dvāram. This is the path of darkness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_ref": "LECTURE_750521_MW_MELBOURNE_S06_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "Unrestricted male-female association is the path of darkness; only married couples should freely mix. Association with women for sense gratification is tamo-dvāra, while association with advanced devotees (mahat-sevā) is the gateway to liberation. The defect of modern civilization is preferring opposite-sex association over devotee association.",
+      "source_text_reference": "S06 turn 9",
+      "summary": "Mahat-sevā is the gateway to liberation; yoṣit-saṅga for sense gratification is the gateway to darkness.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Ethics and Character",
+        "Sociology",
+        "Soteriology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_007",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_008",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_009",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_008",
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_009",
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_010",
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_INS_001",
+        "LECTURE_750521_MW_MELBOURNE_S06_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with SB 5.5.2 citation; sensitive social-ethical content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750521_MW_MELBOURNE_S06_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Why the Roman Catholics, they are ordered not to marry?... Then why they have recommended this, unless there is some benefit?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "parent_ref": "LECTURE_750521_MW_MELBOURNE_S06_T009",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Clergy celibacy is recommended in religious traditions because there is a genuine benefit in it, not merely as personal preference.",
+      "source_text_reference": "S06 turns 9-13",
+      "summary": "Celibacy prescribed for clergy carries a real benefit.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_REL_026"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Argued rhetorically by Prabhupāda; cross-tradition comparison.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750521_MW_MELBOURNE_S06_ST_mahatma",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mahātmā",
+      "legacy_transliteration": null,
+      "base_form": "mahātman",
+      "english_gloss": "great soul; one who has realized that everything is Kṛṣṇa",
+      "grammar_note": null,
+      "source_text_reference": "S06 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Mahatma"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and explained by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750521_MW_MELBOURNE_S06_ST_yosit",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yoṣit",
+      "legacy_transliteration": null,
+      "base_form": "yoṣit",
+      "english_gloss": "woman; here, association for sense gratification",
+      "grammar_note": null,
+      "source_text_reference": "S06 turn 9",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_YositSanga"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term glossed by Prabhupāda ('Yoṣit means for sense gratification').",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750521_MW_MELBOURNE_S06_ST_tamodvara",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "tamo-dvāra",
+      "legacy_transliteration": null,
+      "base_form": "tamo-dvāra",
+      "english_gloss": "gateway/door of darkness",
+      "grammar_note": null,
+      "source_text_reference": "S06 turn 9",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_TamoDvara"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken by Prabhupāda ('Tamo-dvāram. This is the path of darkness').",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750521_MW_MELBOURNE_S06_ST_mahatseva",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mahat-sevā",
+      "legacy_transliteration": null,
+      "base_form": "mahat-sevā",
+      "english_gloss": "service to / association with great devotees",
+      "grammar_note": null,
+      "source_text_reference": "S06 turn 9",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_MahatSeva"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term partially spoken ('Mahat-sevāṁ dvār...') from SB 5.5.2.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Mahatma",
+      "label": "Mahātmā (great soul)",
+      "type": "theological_entity",
+      "aliases": [
+        "great soul"
+      ],
+      "sanskrit_labels": [
+        "mahātmā"
+      ],
+      "description": "A rare, wise soul who realizes that everything is Kṛṣṇa and is under the control of the divine energy, engaged in exclusive devotional service.",
+      "canonical_definition": "One who, after many births, realizes vāsudevaḥ sarvam and renders exclusive service to Kṛṣṇa.",
+      "definition_source_refs": [
+        "S06 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 2"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750521_MW_MELBOURNE_S06_ST_mahatma"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_002",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Mahatma",
+        "Concept_GreatSoul"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described by Prabhupāda; registry merge pending.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VasudevaSarvam",
+      "label": "Seeing everything as Kṛṣṇa (vāsudevaḥ sarvam)",
+      "type": "state",
+      "aliases": [
+        "everything is Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "vāsudevaḥ sarvam iti"
+      ],
+      "description": "The realized state of perceiving everything as Kṛṣṇa's energy/Kṛṣṇa Himself, attained by the rare mahātmā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VasudevaSarvam"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced via BG 7.19.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RealizationAfterManyBirths",
+      "label": "Realization after many births",
+      "type": "process",
+      "aliases": [
+        "bahūnāṁ janmanām ante"
+      ],
+      "sanskrit_labels": [
+        "bahūnāṁ janmanām ante"
+      ],
+      "description": "The principle that true wisdom and surrender to Kṛṣṇa are attained only after many, many lifetimes, not by an artificial shortcut.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated via BG 7.19.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DaiviPrakriti",
+      "label": "Divine/spiritual energy (daivī prakṛti)",
+      "type": "theological_entity",
+      "aliases": [
+        "spiritual energy",
+        "divine nature"
+      ],
+      "sanskrit_labels": [
+        "daivī prakṛti"
+      ],
+      "description": "The spiritual/divine energy of the Lord under whose control the realized mahātmā comes.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced via BG 9.13 (partially quoted).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AnanyaBhakti",
+      "label": "Exclusive devotional service (ananya-bhakti)",
+      "type": "practice",
+      "aliases": [
+        "exclusive devotion",
+        "bhajanty ananya-manasaḥ"
+      ],
+      "sanskrit_labels": [
+        "ananya-manasaḥ",
+        "ananya-bhakti"
+      ],
+      "description": "Undiverted devotional service in which one has no other business than to serve Kṛṣṇa; the sign of a true mahātmā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as 'the sign' by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Vāsudeva",
+        "Supreme Lord"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa",
+        "Vāsudeva"
+      ],
+      "description": "The Supreme Personality of Godhead; the object of the mahātmā's exclusive service and the source of everything.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa explicitly named throughout; Kṛṣṇa-tattva is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialWorldDanger",
+      "label": "Danger at every step in the material world",
+      "type": "domain_concept",
+      "aliases": [
+        "padaṁ padaṁ vipadām"
+      ],
+      "sanskrit_labels": [
+        "padaṁ padaṁ yad vipadām"
+      ],
+      "description": "The principle that material existence contains danger at every step.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated via SB 10.14.58.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MahatSeva",
+      "label": "Mahat-sevā (association with advanced devotees)",
+      "type": "practice",
+      "aliases": [
+        "service to great souls",
+        "association with devotees"
+      ],
+      "sanskrit_labels": [
+        "mahat-sevā"
+      ],
+      "description": "Service to and association with spiritually advanced devotees, described as the gateway to liberation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 9"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750521_MW_MELBOURNE_S06_ST_mahatseva"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_INS_001"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced via SB 5.5.2 (partially quoted).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_YositSanga",
+      "label": "Yoṣit-saṅga (association for sense gratification)",
+      "type": "domain_concept",
+      "aliases": [
+        "association with women for sense gratification"
+      ],
+      "sanskrit_labels": [
+        "yoṣitāṁ saṅgi-saṅgam"
+      ],
+      "description": "Association with the opposite sex for sense gratification, described as leading to the gateway of darkness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 9"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750521_MW_MELBOURNE_S06_ST_yosit"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Psychology",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly referenced via SB 5.5.2; sensitive content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_TamoDvara",
+      "label": "Tamo-dvāra (gateway of darkness)",
+      "type": "domain_concept",
+      "aliases": [
+        "path of darkness",
+        "door to hell"
+      ],
+      "sanskrit_labels": [
+        "tamo-dvāra"
+      ],
+      "description": "The gateway/door of darkness; the destination of those addicted to association for sense gratification.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 9"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750521_MW_MELBOURNE_S06_ST_tamodvara"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly spoken via SB 5.5.2.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Mukti",
+      "label": "Mukti (liberation)",
+      "type": "state",
+      "aliases": [
+        "liberation",
+        "vimukti"
+      ],
+      "sanskrit_labels": [
+        "mukti",
+        "vimukti"
+      ],
+      "description": "Liberation; the destination reached through mahat-sevā (association with advanced devotees).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Liberation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied from SB 5.5.2 mahat-sevāṁ dvāram vimukteḥ; liberation is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Celibacy",
+      "label": "Celibacy (brahmacarya)",
+      "type": "practice",
+      "aliases": [
+        "brahmacarya",
+        "clergy celibacy"
+      ],
+      "sanskrit_labels": [
+        "brahmacarya"
+      ],
+      "description": "Abstinence from sex life, recommended for the clergy and celibates; contrasted with association for sense gratification.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turns 9-13"
+      ],
+      "source_occurrence_refs": [
+        "S06 turns 9-13"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sādhana and Practice",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Discussed via Roman Catholic clergy example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModernCivilizationDefect",
+      "label": "Defect of modern civilization (opposite-sex over devotee association)",
+      "type": "modern_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "The flaw that people seek association with the opposite sex rather than with devotees or spiritually advanced persons.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; socially sensitive critique.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Person_Priest",
+      "label": "The priest (Melbourne program)",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A Christian priest encountered during the Melbourne program who argued that sex is nice and that celibacy is a personal preference; referenced by Prabhupāda.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S06 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S06 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as a character; unnamed, cross-referenced from S04 context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That stage is attained after many, many births. Bahūnāṁ janmanām ante jñānavān māṁ prapadyate.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "One cannot artificially jump to the stage of seeing everything as Kṛṣṇa; that realization is attained only after many, many births.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_001",
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement supported by BG 7.19.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Sa mahātmā sudurlabhaḥ. That is very rare.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "The mahātmā who realizes that everything is Kṛṣṇa (vāsudevaḥ sarvam) is very rare.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement supported by BG 7.19.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Mahātmānas tu māṁ pārtha daivīṁ prakṛ... At that time he is under the control of spiritual energy.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "The realized mahātmā comes under the control of the divine/spiritual energy (daivī prakṛti).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated via partly-quoted BG 9.13; jīva/tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And what is the sign? Bhajanty ananya-manasaḥ. He has no other business than to render service to Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "The distinguishing sign of a mahātmā is exclusive devotional service with no engagement other than serving Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement via BG 9.13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everything is dangerous in the material world. Padaṁ padaṁ yad vipadām. In every step there is equal danger.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "In the material world there is danger at every step; that is the nature of material life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 5",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement supported by SB 10.14.58.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "they claim equal rights, man and woman. Why in the lavatory they are different? ... at least somewhere there is no equal right---in the lavatory.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "Man and woman are not identical in every respect, as the distinct lavatory arrangement itself demonstrates.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S06 turns 5-9",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Argued conversationally; socially sensitive, context-bound.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This too much intermingling of woman means the path of hell. Therefore the restriction is that only the married couple can freely mix, not others.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "Excessive unrestricted intermingling of men and women leads to the path of hell; the Vedic restriction is that only married couples may freely associate.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; sensitive social-ethical teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "That is the defect of the modern civilization. They are not interested associating with devotees. They are interested associating with man or woman, that's all.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "The defect of modern civilization is that people seek association with the opposite sex rather than with devotees or spiritually advanced persons.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S06 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with SB 5.5.2 support; sensitive critique.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yoṣit means for sense gratification. Tamo-dvāram. This is the path of darkness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "Association with the opposite sex for sense gratification (yoṣit-saṅga) is the gateway of darkness (tamo-dvāra).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Eschatology",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated via SB 5.5.2; sensitive content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Mahat-sevāṁ dvār... One should associate with spiritually advanced men.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "One should associate with spiritually advanced persons (mahat-sevā), which is the gateway to liberation.",
+      "claim_type": "practical",
+      "source_text_reference": "S06 turn 9",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated via SB 5.5.2 (partly quoted).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then why they have recommended this, unless there is some benefit?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "claim_text": "Celibacy prescribed for clergy in religious traditions carries a genuine benefit; it is not merely a personal preference.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S06 turns 9-13",
+      "basis_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Argued rhetorically by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment from transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T009",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment from transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_003",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim in his turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_004",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim in his turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_005",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states claim via partly-quoted BG 9.13.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_006",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the sign of a mahātmā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_007",
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states the claim via SB 10.14.58.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_008",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim; sensitive content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_009",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the critique.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_010",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states claim via SB 5.5.2.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_011",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states claim via SB 5.5.2.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_012",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 2 (BG 7.19)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 7.19 directly quoted to support the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority is P0A (Prabhupāda-commented BG); quoting context is the conversation.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_013",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 2 (BG 7.19)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 7.19 (sa mahātmā sudurlabhaḥ) supports the rarity claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_014",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 2 (BG 9.13)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 9.13 supports the daivī prakṛti claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_015",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 2 (BG 9.13)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 9.13 (bhajanty ananya-manasaḥ) supports the ananya-bhakti claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_016",
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 5 (SB 10.14.58)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 10.14.58 directly quoted to support the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_017",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9 (SB 5.5.2)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 5.5.2 (tamo-dvāraṁ yoṣitāṁ saṅgi-saṅgam) supports the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_018",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 9 (SB 5.5.2)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 5.5.2 (mahat-sevāṁ dvāram) supports mahat-sevā claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_019",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes BG 7.19 in his turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_020",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes BG 9.13 in his turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_021",
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes SB 10.14.58.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_022",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T009",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes SB 5.5.2.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S06 turns 1-2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's T002 directly answers Madhudviṣa's T001 objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_024",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S06 turns 1-2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's 'No' + BG 7.19 refutes the artificial-jump view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S06 turns 5-9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes total man-woman equality via the lavatory example.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_011",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_RV_003",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S06 turns 9-13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda refutes 'celibacy is mere personal preference' by arguing there is a benefit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_027",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turn 13",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "'Coca-Cola, everywhere' analogy illustrates the ubiquity of sense-gratification association; interpretive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_ANALOGY_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S06 turns 5-9",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "The separate lavatory example illustrates non-identity of man and woman.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_029",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "Concept_RealizationAfterManyBirths",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_VasudevaSarvam",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "After many births one attains the vision that everything is Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_030",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "Concept_Mahatma",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_AnanyaBhakti",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The sign (definition) of a mahātmā is exclusive devotional service.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_031",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "Concept_Mahatma",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_DaiviPrakriti",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The mahātmā is under the control of the divine energy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_032",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "Concept_AnanyaBhakti",
+      "source_node_type": "Concept",
+      "relationship_type": "RENDERS_SERVICE_TO",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_006"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Exclusive devotional service is rendered to Kṛṣṇa; RENDERS_SERVICE_TO is non-standard verb.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Non-standard relationship verb proposed; flagged in validation_warnings.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_033",
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_MaterialWorldDanger",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim defines the concept of danger at every step in material life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_034",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "Concept_YositSanga",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_TamoDvara",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Yoṣit-saṅga is identified as tamo-dvāra per SB 5.5.2.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_035",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "Concept_MahatSeva",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Mukti",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Mahat-sevā is the gateway (dvāram) to liberation per SB 5.5.2.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_036",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "Concept_MahatSeva",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_YositSanga",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 5.5.2 contrasts mahat-sevā (liberation) with yoṣit-saṅga (darkness).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_037",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "Concept_Celibacy",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_YositSanga",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turns 9-13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_003"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Celibacy is contrasted with association for sense gratification.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_038",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_ModernCivilizationDefect",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The claim articulates the modern-civilization defect concept.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_039",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_MahatSeva",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_EV_004"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes association with advanced devotees.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750521_MW_MELBOURNE_S06_REL_040",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Person_Priest",
+      "target_node_type": "Concept",
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The priest is the character in the referenced dialogue context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750521_MW_MELBOURNE_S06_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S06 turn 2",
+      "canonical_source_reference": "Morning Walk Melbourne 1975 S06 turn 2",
+      "raw_text_pointer": "That stage is attained after many, many births.",
+      "short_evidence_phrase": "attained after many, many births",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct Prabhupāda statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750521_MW_MELBOURNE_S06_EV_002",
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 turn 5",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 10.14.58",
+      "raw_text_pointer": "Padaṁ padaṁ yad vipadām",
+      "short_evidence_phrase": "padaṁ padaṁ yad vipadām",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750521_MW_MELBOURNE_S06_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S06 turns 5-13",
+      "canonical_source_reference": "Morning Walk Melbourne 1975 S06",
+      "raw_text_pointer": "Why in the lavatory they are different? ... Then why they have recommended this, unless there is some benefit?",
+      "short_evidence_phrase": "lavatory difference; celibacy benefit",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's conversational argument; sensitive social content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750521_MW_MELBOURNE_S06_EV_004",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 turn 9",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 5.5.2",
+      "raw_text_pointer": "Mahat-sevāṁ dvār... Yoṣitāṁ saṅgi-saṅgam ... Tamo-dvāram.",
+      "short_evidence_phrase": "mahat-sevāṁ dvāram ... tamo-dvāraṁ yoṣitāṁ saṅgi-saṅgam",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 5.5.2 quoted (partly) by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750521_MW_MELBOURNE_S06_EV_005",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 turn 2",
+      "canonical_source_reference": "Bhagavad-gītā 7.19",
+      "raw_text_pointer": "Bahūnāṁ janmanām ante jñānavān māṁ prapadyate ... vāsudevaḥ sarvam iti sa mahātmā sudurlabhaḥ.",
+      "short_evidence_phrase": "bahūnāṁ janmanām ante ... sa mahātmā sudurlabhaḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "BG 7.19 quoted by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750521_MW_MELBOURNE_S06_EV_006",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S06 turn 2",
+      "canonical_source_reference": "Bhagavad-gītā 9.13",
+      "raw_text_pointer": "Mahātmānas tu māṁ pārtha daivīṁ prakṛ... Bhajanty ananya-manasaḥ.",
+      "short_evidence_phrase": "mahātmānas tu ... bhajanty ananya-manasaḥ",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 9.13 quoted (partly) by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_001",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 7.19",
+      "citation_text_or_pointer": "S06 turn 2",
+      "quoted_text_as_appears": "Bahūnāṁ janmanām ante ... jñānavān māṁ prapadyate ... vāsudevaḥ sarvam iti sa mahātmā sudurlabhaḥ.",
+      "quoted_text_iast": "bahūnāṁ janmanām ante jñānavān māṁ prapadyate vāsudevaḥ sarvam iti sa mahātmā sudurlabhaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 7.19",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_001",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_Mahatma",
+        "Concept_VasudevaSarvam",
+        "Concept_RealizationAfterManyBirths"
+      ],
+      "normalized_reference_candidate": "BG_7_19",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "bahūnāṁ janmanām ante",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_19",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_19_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_19_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "BG 7.19 recognizably quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 9.13",
+      "citation_text_or_pointer": "S06 turn 2",
+      "quoted_text_as_appears": "Mahātmānas tu māṁ pārtha daivīṁ prakṛ... Bhajanty ananya-manasaḥ.",
+      "quoted_text_iast": "mahātmānas tu māṁ pārtha daivīṁ prakṛtim āśritāḥ bhajanty ananya-manasaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 9.13",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_003",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Mahatma",
+        "Concept_DaiviPrakriti",
+        "Concept_AnanyaBhakti"
+      ],
+      "normalized_reference_candidate": "BG_9_13",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mahātmānas tu māṁ pārtha",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_9_13",
+      "linked_prabhupada_translation_node_candidate_id": "BG_9_13_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_9_13_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 86,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 9.13 quoted but truncated in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_003",
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 10.14.58",
+      "citation_text_or_pointer": "S06 turn 5",
+      "quoted_text_as_appears": "Padaṁ padaṁ yad vipadām",
+      "quoted_text_iast": "padaṁ padaṁ yad vipadāṁ na teṣām",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 10.14.58",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_T005"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialWorldDanger"
+      ],
+      "normalized_reference_candidate": "SB_10_14_58",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "padaṁ padaṁ yad vipadām",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_10_14_58",
+      "linked_prabhupada_translation_node_candidate_id": "SB_10_14_58_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_10_14_58_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 turn 5",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 10.14.58 phrase quoted with explicit reference.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750521_MW_MELBOURNE_S06_CIT_004",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 5.5.2",
+      "citation_text_or_pointer": "S06 turn 9",
+      "quoted_text_as_appears": "Mahat-sevāṁ dvār... Yoṣitāṁ saṅgi-saṅgam ... Tamo-dvāram.",
+      "quoted_text_iast": "mahat-sevāṁ dvāram āhur vimukteḥ tamo-dvāraṁ yoṣitāṁ saṅgi-saṅgam",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 5.5.2",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_T009"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_008",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_009",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_010"
+      ],
+      "related_concept_ids": [
+        "Concept_MahatSeva",
+        "Concept_YositSanga",
+        "Concept_TamoDvara",
+        "Concept_Mukti"
+      ],
+      "normalized_reference_candidate": "SB_5_5_2",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); Vyāsadeva (original)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mahat-sevāṁ dvāram āhuḥ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_5_5_2",
+      "linked_prabhupada_translation_node_candidate_id": "SB_5_5_2_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_5_5_2_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 87,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S06 turn 9",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 5.5.2 quoted in fragments across the turn; explicit reference given.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750521_MW_MELBOURNE_S06_ANALOGY_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "cultural_example",
+      "title_or_label": "Coca-Cola everywhere",
+      "source_domain": "ubiquitous commercial soft drink",
+      "target_domain": "ubiquity of sense-gratification association in modern society",
+      "analogy_summary": "Prabhupāda compares the pervasiveness of association for sense gratification to Coca-Cola being available everywhere, i.e. it has become universal.",
+      "illustrates_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_YositSanga"
+      ],
+      "source_text_reference": "S06 turn 13",
+      "limitations": "A brief rhetorical comparison about ubiquity only; it is not a structured philosophical analogy and should not be over-interpreted.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Terse idiomatic comparison; interpretation of intended point.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750521_MW_MELBOURNE_S06_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "example_comparison",
+      "title_or_label": "Separate lavatories (Ladies/Gents)",
+      "source_domain": "separate lavatory facilities for men and women",
+      "target_domain": "the fact that man and woman are not identical in all respects",
+      "analogy_summary": "Prabhupāda uses the universally maintained separate 'Ladies' and 'Gents' lavatories as an everyday example showing that even claimants of total equality acknowledge man and woman are not the same.",
+      "illustrates_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_ModernCivilizationDefect"
+      ],
+      "source_text_reference": "S06 turns 5-9",
+      "limitations": "A single practical example; it addresses only physical/social non-identity, not a full account of gender, and is context-bound preaching.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear example but socially sensitive and interpretive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750521_MW_MELBOURNE_S06_RV_001",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "One can artificially jump to the stage of seeing everything as Kṛṣṇa",
+      "view_summary": "The view that the exalted realization 'everything is Kṛṣṇa' can be reached immediately/artificially without the gradual qualification of many births.",
+      "who_or_what_holds_view": "'Some people' (raised by Madhudviṣa in T001)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_001"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_001",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_002"
+      ],
+      "source_text_reference": "S06 turns 1-2",
+      "refutation_reason": "BG 7.19 states this realization comes 'bahūnāṁ janmanām ante' (after many births) and such a mahātmā is very rare; so it cannot be reached artificially.",
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly answers 'No' and corrects the view.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_750521_MW_MELBOURNE_S06_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Man and woman have equal rights in every respect",
+      "view_summary": "The modern claim that man and woman are completely identical / should have identical arrangements in every respect.",
+      "who_or_what_holds_view": "Modern society; 'modern universities' (referenced in T007)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_006"
+      ],
+      "source_text_reference": "S06 turns 5-9",
+      "refutation_reason": "Prabhupāda points out that even the universally maintained separate lavatories show man and woman are not identical in all respects.",
+      "domain_tags": [
+        "Sociology",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 76,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly framed as a view Prabhupāda disputes; socially sensitive.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_750521_MW_MELBOURNE_S06_RV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Celibacy is merely a personal preference with no real benefit",
+      "view_summary": "The view (attributed to the priest and to modern clergy) that clerical celibacy is optional and merely a personal preference, with sex life being equally acceptable.",
+      "who_or_what_holds_view": "The priest / modern Roman Catholic position (reported by Madhudviṣa and Paramahaṁsa)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_011"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_011"
+      ],
+      "source_text_reference": "S06 turns 9-13",
+      "refutation_reason": "Prabhupāda argues celibacy would not have been prescribed unless there were a genuine benefit; its neglect indicates degradation.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda disputes the 'personal preference' framing.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750521_MW_MELBOURNE_S06_PC_001",
+      "applies_to_verse_ids": [
+        "BG_7_19"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "From many births to realization that everything is Kṛṣṇa",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S06 turn 2",
+      "central_claim_id": "LECTURE_750521_MW_MELBOURNE_S06_CL_001",
+      "related_concept_ids": [
+        "Concept_RealizationAfterManyBirths",
+        "Concept_VasudevaSarvam",
+        "Concept_Mahatma",
+        "Concept_AnanyaBhakti"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750521_MW_MELBOURNE_S06_PC_001_STEP_001",
+          "step_label": "many births",
+          "step_description": "The soul passes through many, many births (bahūnāṁ janmanām ante).",
+          "source_text_reference": "S06 turn 2",
+          "related_concept_ids": [
+            "Concept_RealizationAfterManyBirths"
+          ],
+          "leads_to_step_id": "LECTURE_750521_MW_MELBOURNE_S06_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750521_MW_MELBOURNE_S06_PC_001_STEP_002",
+          "step_label": "becomes actually wise",
+          "step_description": "One becomes genuinely wise (jñānavān) and surrenders to Kṛṣṇa.",
+          "source_text_reference": "S06 turn 2",
+          "related_concept_ids": [
+            "Concept_Mahatma"
+          ],
+          "leads_to_step_id": "LECTURE_750521_MW_MELBOURNE_S06_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750521_MW_MELBOURNE_S06_PC_001_STEP_003",
+          "step_label": "sees everything as Kṛṣṇa",
+          "step_description": "One realizes 'vāsudevaḥ sarvam iti' — everything is Kṛṣṇa.",
+          "source_text_reference": "S06 turn 2",
+          "related_concept_ids": [
+            "Concept_VasudevaSarvam"
+          ],
+          "leads_to_step_id": "LECTURE_750521_MW_MELBOURNE_S06_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_750521_MW_MELBOURNE_S06_PC_001_STEP_004",
+          "step_label": "under divine energy, exclusive service",
+          "step_description": "Such a rare mahātmā is under the divine energy and renders exclusive devotional service (bhajanty ananya-manasaḥ).",
+          "source_text_reference": "S06 turn 2",
+          "related_concept_ids": [
+            "Concept_DaiviPrakriti",
+            "Concept_AnanyaBhakti"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence drawn directly from BG 7.19 / 9.13 as Prabhupāda presents it.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750521_MW_MELBOURNE_S06_INS_001",
+      "applies_to_verse_ids": [
+        "SB_5_5_2"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Associate with spiritually advanced persons/devotees (mahat-sevā) rather than seeking association with the opposite sex for sense gratification.",
+      "basis_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_010",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_MahatSeva",
+        "Concept_YositSanga"
+      ],
+      "source_text_reference": "S06 turn 9",
+      "application_domains": [
+        "devotee_training",
+        "spiritual_counseling",
+        "preaching_content"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied instruction from SB 5.5.2 teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750521_MW_MELBOURNE_S06_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Avoid excessive free intermingling of men and women; the Vedic restriction allows only married couples to freely associate.",
+      "basis_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_YositSanga",
+        "Concept_Celibacy"
+      ],
+      "source_text_reference": "S06 turn 9",
+      "application_domains": [
+        "devotee_training",
+        "temple_culture",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated restriction; sensitive social-ethical content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750521_MW_MELBOURNE_S06_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "The priest who said sex is very nice",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls the priest (encountered during the Melbourne program) who argued 'sex is very nice, why you stop?', using it to contrast with the Roman Catholic rule of clerical celibacy and to critique the loss of regulative knowledge.",
+      "characters_or_persons": [
+        "the priest",
+        "Roman Catholic clergy",
+        "Prabhupāda"
+      ],
+      "places": [],
+      "time_context": "Referenced from the previous day's/program's exchange",
+      "source_text_reference": "S06 turn 9",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Celibacy",
+        "Concept_Person_Priest"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Referenced dialogue context; the priest exchange is also alluded to in S04 context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Context-bound anecdotal reference; not to be used as independent doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Bhakti Science",
+    "Soteriology",
+    "Consciousness Studies",
+    "Theology / Bhagavat-tattva",
+    "Jiva-tattva",
+    "Ontology",
+    "Eschatology",
+    "Ethics and Character",
+    "Sociology",
+    "Sādhana and Practice",
+    "Comparative Philosophy",
+    "Modern Commentary Layer",
+    "Psychology",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_750521_MW_MELBOURNE_S06_SVF_001",
+      "topic": "jiva-tattva / daivi-prakriti (mahātmā under control of spiritual energy)",
+      "source_text_reference": "S06 turn 2",
+      "related_node_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_003",
+        "Concept_DaiviPrakriti"
+      ],
+      "reason": "Statements about the jīva coming under the divine energy touch jīva-tattva; require senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_750521_MW_MELBOURNE_S06_SVF_002",
+      "topic": "liberation (mukti) via mahat-sevā",
+      "source_text_reference": "S06 turn 9",
+      "related_node_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_010",
+        "Concept_Mukti"
+      ],
+      "reason": "Liberation is a sensitive doctrinal topic; the gateway-to-liberation claim should be senior-reviewed.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_750521_MW_MELBOURNE_S06_SVF_003",
+      "topic": "socially sensitive statements (gender, male-female association, homosexuality)",
+      "source_text_reference": "S06 turns 5-13",
+      "related_node_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_006",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_007",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_009"
+      ],
+      "reason": "Conversational, context-bound social statements must not be universalized without senior review and careful presentation.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No timestamps supplied for the segment; timestamp_status is PENDING_ALIGNMENT.",
+      "impact": "none",
+      "action_required": "align later; segment ids preserved"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "No character offsets supplied in the input manifest.",
+      "impact": "low",
+      "action_required": "populate during alignment if available"
+    },
+    {
+      "gap_type": "quoted_verse_full_text",
+      "layer_or_field": "scriptural_source_nodes.quoted_text_as_appears",
+      "description": "BG 9.13 and SB 5.5.2 are quoted only in fragments in the transcript; full verse text was reconstructed only as normalization candidates (quoted_text_iast), not as transcript-present text.",
+      "impact": "low",
+      "action_required": "verify against canonical verse registry"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment contains jīva-tattva, liberation, and socially sensitive statements (gender equality, male-female association, homosexuality). Flagged for senior review; contextual statements must not be universalized.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "AUTHORITY DISCREPANCY: input speaker_turns labelled Prabhupāda turns as authority_code P0B, but the lecture manifest and the mandatory MW/RC/IV authority rule classify this morning-walk conversation as P0C (can_define_siddhanta=false). Extracted claims/concepts/relationships were emitted as P0C per the mandatory override. Quoted BG/SB verses retain P0A quoted-source authority. See AUTHORITY_ESCALATION_SUGGESTED.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input per-turn data suggested P0B for Prabhupāda's conversational teaching. Not acted on: a human may decide whether to escalate; the pipeline keeps P0C for this MW unit.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Relationship REL_032 uses verb RENDERS_SERVICE_TO (Concept_AnanyaBhakti -> Concept_Krishna), which is outside the registered concept-to-concept vocabulary. Proposed for registry review.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The priest exchange referenced in T009 originates in earlier context (S04); treated as dialogue-context story and as a cross-segment link candidate rather than imported as a context claim. Prabhupāda's question in T002 ('What is that?') leads into the 'dangerous tree' exchange, a thought that continues across turns.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "Concept-to-concept edges (REL_029-037) and the analogy illustrations were partly inferred from the teaching flow rather than verbatim statements; marked at medium/low confidence.",
+      "severity": "low",
+      "review_required": true
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 18,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 16,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority P0B vs P0C discrepancy between input turns and MW manifest rule; resolved to P0C."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Non-standard relationship verb RENDERS_SERVICE_TO used (REL_032).",
+      "Authority discrepancy resolved to P0C per MW mandatory rule."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750521_MW_MELBOURNE_S06_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750521_MW_MELBOURNE_S06_T001",
+      "question_text_or_pointer": "Some people want to artificially jump to the stage of seeing everything is Kṛṣṇa (implied: is that possible/valid?).",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S06 turn 1",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience statement functioning as an objection, directly answered.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750521_MW_MELBOURNE_S06_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_7_19",
+        "BG_9_13"
+      ],
+      "applies_to_segment_ids": [
+        "750521_MW_MELBOURNE_S06"
+      ],
+      "answered_by_turn_id": "LECTURE_750521_MW_MELBOURNE_S06_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_001",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_002",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_003",
+        "LECTURE_750521_MW_MELBOURNE_S06_CL_004"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S06 turn 2",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda directly answers the objection with BG 7.19 and 9.13.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750521_MW_MELBOURNE_S06_XS_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750521_MW_MELBOURNE_S06_T001",
+      "to_segment_id": "750521_MW_MELBOURNE_S05",
+      "to_reference_hint": "S05 'vāsudevaḥ sarvam iti sa mahātmā sudurlabhaḥ ... How it is realized' — the 'that stage of seeing everything is Kṛṣṇa' referenced in T001 continues this S05 topic.",
+      "evidence_span_or_pointer": "T001: 'Some people want to artificially jump to that stage of seeing everything is Kṛṣṇa.'",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The demonstrative 'that stage' refers back to the S05 discussion of vāsudevaḥ sarvam.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750521_MW_MELBOURNE_S06_XS_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_750521_MW_MELBOURNE_S06_ST_001",
+      "to_segment_id": "750521_MW_MELBOURNE_S04",
+      "to_reference_hint": "S04: the priest who said chanting is material / sex discussion; the priest ('Oh, sex is very nice. Why you stop?') referenced in T009.",
+      "evidence_span_or_pointer": "T009: 'Just like the priest was saying, \"Oh, sex is very nice. Why you stop?\"'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The priest is introduced in earlier context; T009 refers back to him.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-breaking novelty; registered domains, node types, relationship types and chunk/claim types adequately represent this morning-walk segment. One non-standard relationship verb was handled via validation_warnings rather than as an ontology proposal.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750521_MW_MELBOURNE_S06",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use the shared global registry convention (Concept_*) per P0.5 rather than the segment prefix; all segment-local structural/claim/relationship/citation IDs use the LECTURE_750521_MW_MELBOURNE_S06_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_032 (RENDERS_SERVICE_TO) — non-standard verb, direction validated but vocabulary pending."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Prabhupāda's contextual social instructions (gender/association) could be universalized as doctrine — context-bound.",
+      "Statements about homosexuality and gender equality are socially sensitive and must be presented with context."
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Present the association teachings (mahat-sevā vs yoṣit-saṅga, SB 5.5.2) as the doctrinal core, and keep the specific 1975 social-commentary remarks as context-bound conversational statements, not generalized doctrine.",
+    "notes": "No jīva=Kṛṣṇa oneness error; personalist distinctions preserved. Sensitivity is social-contextual rather than theological-identity error."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the P0B vs P0C authority discrepancy between the input speaker_turns and the MW manifest rule at the governance layer.",
+      "Review and normalize the non-standard relationship verb RENDERS_SERVICE_TO."
+    ],
+    "minor_improvements": [
+      "Populate char offsets and timestamps when alignment data becomes available.",
+      "Verify reconstructed IAST of partially-quoted BG 9.13 and SB 5.5.2 against the canonical verse registry."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

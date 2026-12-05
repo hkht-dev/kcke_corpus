@@ -1,0 +1,3437 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750527_MW_HONOLULU_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750527_MW_HONOLULU_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750527_MW_HONOLULU.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750527_MW_HONOLULU_S01",
+    "lecture_id": "750527_MW_HONOLULU",
+    "title": "Morning Walk on Waikiki Beach",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750527_MW_HONOLULU_S01",
+    "segment_index": 1,
+    "total_segments": 5,
+    "previous_segment_id": null,
+    "next_segment_id": "750527_MW_HONOLULU_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750527_MW_HONOLULU_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750527_MW_HONOLULU_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 85,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Morning walk on Waikiki Beach",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English; two [Hindi] passages near the opening are untranscribed; isolated Sanskrit terms (timiṅgala, maṇi, Talātala) and one Sanskrit niti-śāstra phrase are quoted within the English conversation.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience devotees Gurukṛpā, Śrutakīrti, Manasvī, Bali-mardana",
+    "section_type": "qa_segment",
+    "date": "1975-05-27",
+    "place": "Honolulu",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750527_MW_HONOLULU",
+    "canonical_source_reference": "Morning Walk, Honolulu, May 27, 1975 (Waikiki Beach), segment S01",
+    "raw_text_ref": "750527_MW_HONOLULU_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750527_MW_HONOLULU",
+    "lecture_title": "Morning Walk on Waikiki Beach",
+    "date_iso": "1975-05-27",
+    "location": "Honolulu",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750527_MW_HONOLULU_S01",
+    "segment_index": 1,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Morning walk conversation covering overpopulation myth, godlessness and divine chastisement, oceanic fish populations and the timiṅgala, deep-sea life and relativity of conditions, dark planets lit by serpent-jewels, the jewel-serpent simile for a godless learned man, and a rebuttal of the bacteria-origin evolution theory.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...one fourth land... three-fourths water population... These rascals say 'overpopulation.' ... All their calculation are simply bogus... It is chastisement... it is due to godlessness... nature will chastise them---no food, no rain, suffer. This is law.",
+        "source_text_reference": "S01 turn 1 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T003",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh. Everything is private. Nobody..., nothing belongs to God. This is their idea.",
+        "source_text_reference": "S01 turn 3 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "Yes, the timiṅgala, they are as big as this mountain.",
+        "source_text_reference": "S01 turn 5 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T010",
+        "speaker": "Gurukṛpā",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It's dark in the bottom of the ocean.",
+        "source_text_reference": "S01 turn 10 (Gurukṛpā)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, not dark. They have got their light. Everywhere arrangement is there. Otherwise, how they can live?",
+        "source_text_reference": "S01 turn 11 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T012",
+        "speaker": "Gurukṛpā",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "objection",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It's also very cold in the bottom of the ocean.",
+        "source_text_reference": "S01 turn 12 (Gurukṛpā)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Cold for you, not for them. ... these rascal scientists consider in relation, relatively. But relative world means every living being is relatively existing with a condition... You cannot fly in the sky; a small bird will fly. That is called relative world.",
+        "source_text_reference": "S01 turn 13 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "Just like down this planet there are dark... There are many other planets, Talātala... They are dark. The sunshine does not go there. But there are serpents who has got big, big jewels on the hood. That makes the light.",
+        "source_text_reference": "S01 turn 14 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "mixed",
+        "text_or_pointer": "...kim asau na bhayaṅkaraḥ. 'A serpent decorated with jewel, is it not ferocious?' Similarly a bad man, even if he is so-called learned and scientist, he is also ferocious, demons. Bad man means who does not recognize the supremacy of God. Bad. Demon.",
+        "source_text_reference": "S01 turn 16 (Prabhupāda)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T017",
+        "speaker": "Bali-mardana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The scientists say that in the beginning of the planet there were only little bacteria and algae.",
+        "source_text_reference": "S01 turn 17 (Bali-mardana)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750527_MW_HONOLULU_S01_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "His father, his great-grandfather. The scientists' great-grandfather, bacteria. Because from that bacteria his father developed and he was born, so therefore the bacteria his great-grandfather.",
+        "source_text_reference": "S01 turn 18 (Prabhupāda)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750527_MW_HONOLULU_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750527_MW_HONOLULU_S01_SEG",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Honolulu, segment S01",
+      "work_id": "750527_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "S01 full segment",
+      "canonical_source_reference": "Morning Walk, Honolulu, May 27, 1975, segment S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly marked in input.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750527_MW_HONOLULU_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (overpopulation / godlessness)",
+      "work_id": "750527_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_750527_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 1",
+      "canonical_source_reference": "Morning Walk, Honolulu, May 27, 1975, S01 T001",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; verbatim teaching.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750527_MW_HONOLULU_S01_T013",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (relative world)",
+      "work_id": "750527_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_750527_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 13",
+      "canonical_source_reference": "Morning Walk, Honolulu, May 27, 1975, S01 T013",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; verbatim teaching.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750527_MW_HONOLULU_S01_T016",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn (jewel-serpent / demon)",
+      "work_id": "750527_MW_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_node_id": "LECTURE_750527_MW_HONOLULU_S01_SEG",
+      "source_text_reference": "S01 turn 16",
+      "canonical_source_reference": "Morning Walk, Honolulu, May 27, 1975, S01 T016",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; verbatim teaching with quoted niti phrase.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750527_MW_HONOLULU_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "...one fourth land, and we are puzzled with the increase of population. But there is no puzzle, three-fourths water population. Wherever you go, you get immediately many thousand fishes... These rascals say 'overpopulation.' ... All their calculation are simply bogus. There is no question of overpopulation. ... Just like people simply can live on mango and coconut.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750527_MW_HONOLULU_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Earth is three-fourths water and one-fourth land; the waters hold an uncountable fish population. Therefore the scientists' 'overpopulation' calculation is bogus; there is no question of overpopulation, since people can live even simply on mango and coconut.",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "summary": "Rejection of the overpopulation theory by appeal to the vast self-sustaining aquatic population and simple living.",
+      "answers_questions": [
+        "Is the world overpopulated?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics",
+        "Cosmology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_001",
+        "LECTURE_750527_MW_HONOLULU_S01_CL_002",
+        "LECTURE_750527_MW_HONOLULU_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated in the segment; conversational context lowers tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750527_MW_HONOLULU_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "It is chastisement. When one cannot get proper food, that is not due to overpopulation, it is due to godlessness. As soon as people will become godless, nature will chastise them---no food, no rain, suffer. This is law.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750527_MW_HONOLULU_S01_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "Food scarcity is a chastisement caused by godlessness, not by overpopulation. When people become godless, nature chastises them with no food and no rain; this is law.",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "summary": "Causal doctrine: godlessness invites chastisement by nature in the form of scarcity.",
+      "answers_questions": [
+        "Why is there scarcity of food?"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Eschatology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_004",
+        "LECTURE_750527_MW_HONOLULU_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_REL_002",
+        "LECTURE_750527_MW_HONOLULU_S01_REL_003"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit causal teaching; conversational tier.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750527_MW_HONOLULU_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Oh. Everything is private. Nobody..., nothing belongs to God. This is their idea.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750527_MW_HONOLULU_S01_T003",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Prabhupāda characterizes the materialist mentality that treats everything as private property and holds that nothing belongs to God, labeling it 'their idea'.",
+      "source_text_reference": "S01 turn 3 (Prabhupāda)",
+      "summary": "Report and implicit rejection of the private-property / nothing-belongs-to-God mentality.",
+      "answers_questions": [
+        "To whom does everything belong?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics",
+        "Theology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "View is reported as 'their idea'; refutation implicit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750527_MW_HONOLULU_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Yes, the timiṅgala, they are as big as this mountain. ... You think simply small fishes are there? As the ocean is big, similarly, very, very big fishes are there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750527_MW_HONOLULU_S01_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Proportionate to the vastness of the ocean, there are very large fishes, such as the timiṅgala, as big as a mountain.",
+      "source_text_reference": "S01 turns 5 and 7 (Prabhupāda)",
+      "summary": "Existence of gigantic oceanic fishes (timiṅgala).",
+      "answers_questions": [
+        "What kinds of fish exist in the ocean?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; term timiṅgala drawn from Vedic cosmology.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750527_MW_HONOLULU_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Why dark condition? They are living very happily. ... No, not dark. They have got their light. Everywhere arrangement is there. Otherwise, how they can live?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750527_MW_HONOLULU_S01_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Deep-ocean creatures live happily; it is not dark for them, for they have their own light. Arrangement for life exists everywhere, otherwise they could not live.",
+      "source_text_reference": "S01 turns 9 and 11 (Prabhupāda)",
+      "summary": "God's arrangement provides for life everywhere; deep-sea beings have their own light.",
+      "answers_questions": [
+        "How can creatures live in the dark depths of the ocean?"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer to an objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750527_MW_HONOLULU_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Cold for you, not for them. ... these rascal scientists consider in relation, relatively. But relative world means every living being is relatively existing with a condition. And he is thinking only his relative condition. That is their foolishness. You cannot fly in the sky; a small bird will fly. That is called relative world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750527_MW_HONOLULU_S01_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Each living being exists under its own relative condition, so what is cold or impossible for one (e.g. a man cannot fly) is natural for another (a bird flies). Scientists foolishly judge everything only by their own relative condition.",
+      "source_text_reference": "S01 turn 13 (Prabhupāda)",
+      "summary": "Definition of the relative world and critique of judging all beings by one's own condition.",
+      "answers_questions": [
+        "What is the relative world?",
+        "Why is it wrong to judge other beings by one's own condition?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_009",
+        "LECTURE_750527_MW_HONOLULU_S01_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_REL_007",
+        "LECTURE_750527_MW_HONOLULU_S01_REL_012"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear definitional teaching with illustrative example.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750527_MW_HONOLULU_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Just like down this planet there are dark... There are many other planets, Talātala... They are dark. The sunshine does not go there. But there are serpents who has got big, big jewels on the hood. That makes the light.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750527_MW_HONOLULU_S01_T014",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "There are dark lower planets such as Talātala where sunshine does not reach; there serpents bear large jewels (maṇi) on their hoods which provide light.",
+      "source_text_reference": "S01 turn 14 (Prabhupāda)",
+      "summary": "Vedic cosmology: dark planets illuminated by jewels on serpents' hoods.",
+      "answers_questions": [
+        "How are lightless planets illuminated?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Scriptural Citation Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_011"
+      ],
+      "relationship_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated cosmological teaching drawn from Vedic sources.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750527_MW_HONOLULU_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "...kim asau na bhayaṅkaraḥ. 'A serpent decorated with jewel, is it not ferocious?' Similarly a bad man, even if he is so-called learned and scientist, he is also ferocious, demons. Bad man means who does not recognize the supremacy of God. Bad. Demon.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750527_MW_HONOLULU_S01_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Citing a niti-śāstra line, Prabhupāda compares a godless yet learned scientist to a jewel-decorated serpent: both are ferocious. A 'bad man' or demon is defined as one who does not recognize the supremacy of God.",
+      "source_text_reference": "S01 turn 16 (Prabhupāda)",
+      "summary": "Definition of demon/bad man as one not recognizing God's supremacy, via the jewel-serpent simile.",
+      "answers_questions": [
+        "Who is a demon?",
+        "Why is a godless learned man dangerous?"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ethics and Character",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_012",
+        "LECTURE_750527_MW_HONOLULU_S01_CL_013"
+      ],
+      "relationship_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_REL_009",
+        "LECTURE_750527_MW_HONOLULU_S01_REL_010",
+        "LECTURE_750527_MW_HONOLULU_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definition supported by a quoted niti phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750527_MW_HONOLULU_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "His father, his great-grandfather. The scientists' great-grandfather, bacteria. Because from that bacteria his father developed and he was born, so therefore the bacteria his great-grandfather.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "parent_ref": "LECTURE_750527_MW_HONOLULU_S01_T018",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "Prabhupāda mocks the evolutionary claim that life began from bacteria by observing that this would make bacteria the scientists' own great-grandfather.",
+      "source_text_reference": "S01 turn 18 (Prabhupāda)",
+      "summary": "Satirical rebuttal of the bacteria-origin evolution theory.",
+      "answers_questions": [
+        "Did life begin from bacteria?"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_014"
+      ],
+      "relationship_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear rhetorical rebuttal; satirical rather than systematic argument.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750527_MW_HONOLULU_S01_ST_timingala",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "timiṅgala",
+      "legacy_transliteration": "timingala",
+      "base_form": "timiṅgila",
+      "english_gloss": "a gigantic aquatic creature (whale-swallowing fish) described in Vedic literature",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 5 (Prabhupāda)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Timingala"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken; standard spelling inferred.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750527_MW_HONOLULU_S01_ST_mani",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "maṇi",
+      "legacy_transliteration": "mani",
+      "base_form": "maṇi",
+      "english_gloss": "jewel, gem",
+      "grammar_note": null,
+      "source_text_reference": "S01 turns 14-15 (Manasvī / Prabhupāda)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_JewelSerpentMani"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term explicitly supplied by Manasvī and confirmed.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750527_MW_HONOLULU_S01_ST_talatala",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Talātala",
+      "legacy_transliteration": "Talatala",
+      "base_form": "Talātala",
+      "english_gloss": "one of the lower (subterranean) planetary systems in Vedic cosmology",
+      "grammar_note": null,
+      "source_text_reference": "S01 turn 14 (Prabhupāda)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_DarkPlanetsTalatala"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Place-name spoken; standard spelling inferred.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Overpopulation",
+      "label": "Overpopulation (as a material misconception)",
+      "type": "refuted_view",
+      "aliases": [
+        "population explosion",
+        "overpopulation theory"
+      ],
+      "sanskrit_labels": [],
+      "description": "The materialist claim that scarcity arises from too many people, rejected by Prabhupāda as a bogus calculation.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Overpopulation",
+        "Concept_OverpopulationMyth"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly named and rejected in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Godlessness",
+      "label": "Godlessness",
+      "type": "domain_concept",
+      "aliases": [
+        "atheism",
+        "forgetfulness of God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The condition of not recognizing God, identified as the real cause of scarcity and suffering.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Godlessness",
+        "Concept_Atheism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named as cause of chastisement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DivineChastisement",
+      "label": "Chastisement by nature",
+      "type": "process",
+      "aliases": [
+        "nature's punishment",
+        "chastisement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The lawful response of material nature that withholds food and rain and imposes suffering upon godless people.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DivineChastisement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly described as law.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ScarcityOfFoodAndRain",
+      "label": "Scarcity of food and rain",
+      "type": "state",
+      "aliases": [
+        "famine",
+        "drought"
+      ],
+      "sanskrit_labels": [],
+      "description": "The manifest form of nature's chastisement: absence of food and rain and consequent suffering.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as the outcome ('no food, no rain, suffer').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PrivatePropertyMentality",
+      "label": "Private-property mentality",
+      "type": "refuted_view",
+      "aliases": [
+        "everything is private",
+        "nothing belongs to God"
+      ],
+      "sanskrit_labels": [],
+      "description": "The materialist outlook that everything is private property and nothing belongs to God, reported by Prabhupāda as 'their idea'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Theology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "View reported but not elaborated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Timingala",
+      "label": "Timiṅgala (gigantic fish)",
+      "type": "domain_concept",
+      "aliases": [
+        "mountain-sized fish"
+      ],
+      "sanskrit_labels": [
+        "timiṅgala"
+      ],
+      "description": "A gigantic aquatic creature, as big as a mountain, cited as evidence of the vast variety of oceanic life.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_004"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750527_MW_HONOLULU_S01_ST_timingala"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named with a size comparison.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RelativeWorld",
+      "label": "Relative world",
+      "type": "domain_concept",
+      "aliases": [
+        "relativity of conditions"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that each living being exists under its own relative condition, so conditions like cold, dark, or ability to fly are relative to the observer.",
+      "canonical_definition": "Relative world means every living being is relatively existing with a condition.",
+      "definition_source_refs": [
+        "S01 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DarkPlanetsTalatala",
+      "label": "Dark lower planets (Talātala)",
+      "type": "place",
+      "aliases": [
+        "sunless planets"
+      ],
+      "sanskrit_labels": [
+        "Talātala"
+      ],
+      "description": "Lower planetary systems such as Talātala where sunshine does not reach, illuminated by jewels on serpents' hoods.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 14"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750527_MW_HONOLULU_S01_ST_talatala"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named with cosmological description.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_JewelSerpentMani",
+      "label": "Jewel-bearing serpent (maṇi)",
+      "type": "domain_concept",
+      "aliases": [
+        "serpent with jewel on hood"
+      ],
+      "sanskrit_labels": [
+        "maṇi"
+      ],
+      "description": "A serpent whose hood bears a luminous jewel; used both as a cosmological fact (lighting dark planets) and as a simile for a dangerous godless scholar.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 14-16"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_007",
+        "LECTURE_750527_MW_HONOLULU_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750527_MW_HONOLULU_S01_ST_mani"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_011"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Described and used as a simile.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremacyOfGod",
+      "label": "Supremacy of God",
+      "type": "theological_entity",
+      "aliases": [
+        "supremacy of the Lord",
+        "God's supremacy"
+      ],
+      "sanskrit_labels": [],
+      "description": "God's position as supreme controller and proprietor; recognition of it distinguishes a good man from a demon.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_012"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Theology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as the criterion for a good man.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DemonBadMan",
+      "label": "Demon / bad man",
+      "type": "theological_entity",
+      "aliases": [
+        "asura",
+        "bad man"
+      ],
+      "sanskrit_labels": [],
+      "description": "One who does not recognize the supremacy of God; even a learned scientist, if godless, is classed as a ferocious demon.",
+      "canonical_definition": "Bad man means who does not recognize the supremacy of God.",
+      "definition_source_refs": [
+        "S01 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_012",
+        "LECTURE_750527_MW_HONOLULU_S01_CL_013"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Demon",
+        "Concept_Asura"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_EvolutionBacteriaOrigin",
+      "label": "Bacteria-origin evolution theory",
+      "type": "refuted_view",
+      "aliases": [
+        "life from bacteria",
+        "Darwinian evolution"
+      ],
+      "sanskrit_labels": [],
+      "description": "The scientific theory that life began from primitive bacteria and algae, ridiculed by Prabhupāda.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 17-18"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_014"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DarwinianEvolution"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "View introduced by a devotee and rejected by Prabhupāda.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "...one fourth land... three-fourths water population.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The earth's surface is three-fourths water and one-fourth land, and the waters hold an immense fish population.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Wherever you go, you get immediately many thousand fishes. So just imagine how many fishes are there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The aquatic population is so vast and self-sustaining that scarcity never arises there, showing that the universe naturally provides for life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as rhetorical support against overpopulation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There is no question of overpopulation. ... All their calculation are simply bogus.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "There is no question of overpopulation; the scientists' overpopulation calculations are bogus.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refutation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "When one cannot get proper food, that is not due to overpopulation, it is due to godlessness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The real cause of inability to obtain proper food is godlessness, not overpopulation.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit causal claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "As soon as people will become godless, nature will chastise them---no food, no rain, suffer. This is law.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "It is a law that when people become godless, nature chastises them with absence of food, absence of rain, and suffering.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as a law.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everything is private. Nobody..., nothing belongs to God. This is their idea.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The materialists' idea is that everything is private property and nothing belongs to God.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 3 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Reports a refuted view attributed to materialists.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yes, the timiṅgala, they are as big as this mountain. ... very, very big fishes are there.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The ocean contains very large fishes, such as the timiṅgala, as big as a mountain.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 turns 5 and 7 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "No, not dark. They have got their light. Everywhere arrangement is there. Otherwise, how they can live?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "Deep-ocean creatures are not in darkness but have their own light, because God's arrangement for life exists everywhere.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turns 9 and 11 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "relative world means every living being is relatively existing with a condition.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "Every living being exists relatively, under its own particular condition; what is cold or impossible for one is natural for another.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 13 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definitional claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "these rascal scientists consider in relation, relatively... And he is thinking only his relative condition. That is their foolishness.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "It is foolishness for scientists to judge all beings only by their own relative condition.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 13 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_011",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There are many other planets, Talātala... They are dark... But there are serpents who has got big, big jewels on the hood. That makes the light.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "There are dark lower planets such as Talātala where sunshine does not reach, which are illuminated by the jewels on the hoods of serpents.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 14 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Cosmological claim stated directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_012",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Bad man means who does not recognize the supremacy of God. Bad. Demon.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "A bad man or demon is one who does not recognize the supremacy of God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 16 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_013",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Similarly a bad man, even if he is so-called learned and scientist, he is also ferocious, demons.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "A godless man, even if learned and a scientist, is ferocious and demoniac, like a jewel-decorated serpent.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 turn 16 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_008"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated via the jewel-serpent simile and quoted niti phrase.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_014",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The scientists' great-grandfather, bacteria... so therefore the bacteria his great-grandfather.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "claim_text": "The claim that life began from bacteria absurdly makes bacteria the scientists' own ancestor, exposing the theory as foolish.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S01 turn 18 (Prabhupāda)",
+      "basis_chunk_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Satirical rebuttal, clearly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750527_MW_HONOLULU_S01_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_Overpopulation",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit refutation of the overpopulation idea.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Godlessness",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_DivineChastisement",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Godlessness stated as cause of chastisement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_DivineChastisement",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_ScarcityOfFoodAndRain",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Chastisement described as 'no food, no rain'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750527_MW_HONOLULU_S01_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "DESCRIBES",
+      "target_node_id": "Concept_PrivatePropertyMentality",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 3 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Economics",
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim characterizes the materialist view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Refutation implicit; recorded as description of the view.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750527_MW_HONOLULU_S01_CL_007",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Timingala",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 5 and 7 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim describes the timiṅgala.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750527_MW_HONOLULU_S01_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750527_MW_HONOLULU_S01_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 11 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Turn asserts the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_RelativeWorld",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_750527_MW_HONOLULU_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 13 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim gives the definition of the relative world.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_JewelSerpentMani",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_DarkPlanetsTalatala",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 14 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Jewel-serpents provide the light in the dark planets.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Relationship scoped to the cosmological context; serpent-jewels illuminate Talātala.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750527_MW_HONOLULU_S01_CL_012",
+      "source_node_type": "Claim",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_DemonBadMan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 16 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim defines the demon/bad man.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_DemonBadMan",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SupremacyOfGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 16 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Demon defined by non-recognition of God's supremacy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750527_MW_HONOLULU_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750527_MW_HONOLULU_S01_CL_013",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 16 (Prabhupāda, Nīti Śāstra quote)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Niti phrase supports the godless-scholar-as-demon claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750527_MW_HONOLULU_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750527_MW_HONOLULU_S01_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 13 (Prabhupāda)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Bird-flying example illustrates relativity of conditions.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750527_MW_HONOLULU_S01_CL_014",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_EvolutionBacteriaOrigin",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turn 18 (Prabhupāda)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim satirically refutes the bacteria-origin theory.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750527_MW_HONOLULU_S01_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750527_MW_HONOLULU_S01_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750527_MW_HONOLULU_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "source_node_id": "LECTURE_750527_MW_HONOLULU_S01_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750527_MW_HONOLULU_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 turn 16 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes a niti-śāstra line within the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750527_MW_HONOLULU_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Honolulu, May 27, 1975, S01 T001",
+      "raw_text_pointer": "These rascals say 'overpopulation.' ... All their calculation are simply bogus. There is no question of overpopulation.",
+      "short_evidence_phrase": "There is no question of overpopulation.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim statement in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750527_MW_HONOLULU_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Honolulu, May 27, 1975, S01 T001",
+      "raw_text_pointer": "it is due to godlessness. As soon as people will become godless, nature will chastise them---no food, no rain, suffer. This is law.",
+      "short_evidence_phrase": "godlessness → nature chastises → no food, no rain.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim causal statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750527_MW_HONOLULU_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 13 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Honolulu, May 27, 1975, S01 T013",
+      "raw_text_pointer": "relative world means every living being is relatively existing with a condition... You cannot fly in the sky; a small bird will fly.",
+      "short_evidence_phrase": "Each being exists under its own relative condition.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim definitional statement.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750527_MW_HONOLULU_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 16 (Prabhupāda)",
+      "canonical_source_reference": "Morning Walk, Honolulu, May 27, 1975, S01 T016",
+      "raw_text_pointer": "Bad man means who does not recognize the supremacy of God. Bad. Demon.",
+      "short_evidence_phrase": "Demon = one not recognizing God's supremacy.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim definition.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750527_MW_HONOLULU_S01_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Nīti Śāstra",
+      "source_reference": "Nīti Śāstra (moral/niti literature; exact passage unverified)",
+      "citation_text_or_pointer": "...kim asau na bhayaṅkaraḥ",
+      "quoted_text_as_appears": "...kim asau na bhayaṅkaraḥ",
+      "quoted_text_iast": "kim asau na bhayaṅkaraḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "A serpent decorated with jewel, is it not ferocious?",
+      "citation_marker_text": "[Nīti Śāstra]",
+      "appears_in_paragraph_id": "LECTURE_750527_MW_HONOLULU_S01_T016",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_T016"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_013"
+      ],
+      "related_concept_ids": [
+        "Concept_DemonBadMan",
+        "Concept_JewelSerpentMani"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kim asau na bhayaṅkaraḥ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 45,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 turn 16 (Prabhupāda)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Only a fragment quoted; exact niti-śāstra passage and tier not verifiable from the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0B",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750527_MW_HONOLULU_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Man cannot fly, but a bird flies",
+      "source_domain": "flight ability of birds vs humans",
+      "target_domain": "relativity of each being's living condition",
+      "analogy_summary": "A man cannot fly in the sky while a small bird flies easily; likewise each living being has abilities and comforts proper to its own relative condition.",
+      "illustrates_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_RelativeWorld"
+      ],
+      "source_text_reference": "S01 turn 13 (Prabhupāda)",
+      "limitations": "Illustrates relativity of conditions only; not a comment on the spiritual equality of souls.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear comparison stated to explain relativity.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750527_MW_HONOLULU_S01_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Jewel-decorated serpent and the godless scholar",
+      "source_domain": "a serpent adorned with a jewel",
+      "target_domain": "a godless but learned scientist",
+      "analogy_summary": "Just as a serpent decorated with a jewel is still ferocious, so a learned scientist who does not recognize God is still a ferocious demon.",
+      "illustrates_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_013"
+      ],
+      "related_concept_ids": [
+        "Concept_DemonBadMan",
+        "Concept_JewelSerpentMani"
+      ],
+      "source_text_reference": "S01 turn 16 (Prabhupāda, citing Nīti Śāstra)",
+      "limitations": "The comparison concerns moral dangerousness, not literal physical traits.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit 'Similarly' comparison built on the quoted niti line.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750527_MW_HONOLULU_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Overpopulation causes scarcity",
+      "view_summary": "The scientists' claim that the world is overpopulated and that scarcity results from too many people.",
+      "who_or_what_holds_view": "Modern scientists / economists ('these rascals')",
+      "refuted_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_003",
+        "LECTURE_750527_MW_HONOLULU_S01_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_004",
+        "LECTURE_750527_MW_HONOLULU_S01_CL_005"
+      ],
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "refutation_reason": "The vast self-sustaining aquatic population and simple living show there is no overpopulation; scarcity is caused by godlessness, not numbers.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Economics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly refuted.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_750527_MW_HONOLULU_S01_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Everything is private property; nothing belongs to God",
+      "view_summary": "The materialist idea that all things are private property and that nothing belongs to God.",
+      "who_or_what_holds_view": "Materialists ('their idea')",
+      "refuted_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_006"
+      ],
+      "corrected_view_claim_ids": [],
+      "source_text_reference": "S01 turn 3 (Prabhupāda)",
+      "refutation_reason": "Prabhupāda labels it merely 'their idea', implying the correct position that everything belongs to God; explicit correction lies outside this segment.",
+      "domain_tags": [
+        "Economics",
+        "Theology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "View reported and implicitly rejected.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_750527_MW_HONOLULU_S01_RV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Life began from bacteria and algae (evolution)",
+      "view_summary": "The scientists' claim that in the beginning of the planet there were only little bacteria and algae from which life developed.",
+      "who_or_what_holds_view": "Modern scientists (reported by Bali-mardana)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_014"
+      ],
+      "corrected_view_claim_ids": [],
+      "source_text_reference": "S01 turns 17-18 (Bali-mardana / Prabhupāda)",
+      "refutation_reason": "Prabhupāda ridicules the theory by pointing out it would make bacteria the scientists' own great-grandfather.",
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "View introduced then mocked/rejected.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750527_MW_HONOLULU_S01_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Godlessness leading to nature's chastisement",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "central_claim_id": "LECTURE_750527_MW_HONOLULU_S01_CL_005",
+      "related_concept_ids": [
+        "Concept_Godlessness",
+        "Concept_DivineChastisement",
+        "Concept_ScarcityOfFoodAndRain"
+      ],
+      "domain_tags": [
+        "Theology",
+        "Eschatology",
+        "Economics"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750527_MW_HONOLULU_S01_PC_001_STEP_001",
+          "step_label": "people become godless",
+          "step_description": "People lose recognition of God and become godless.",
+          "source_text_reference": "S01 turn 1",
+          "related_concept_ids": [
+            "Concept_Godlessness"
+          ],
+          "leads_to_step_id": "LECTURE_750527_MW_HONOLULU_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750527_MW_HONOLULU_S01_PC_001_STEP_002",
+          "step_label": "nature chastises",
+          "step_description": "Material nature responds by chastising the godless.",
+          "source_text_reference": "S01 turn 1",
+          "related_concept_ids": [
+            "Concept_DivineChastisement"
+          ],
+          "leads_to_step_id": "LECTURE_750527_MW_HONOLULU_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750527_MW_HONOLULU_S01_PC_001_STEP_003",
+          "step_label": "no food, no rain",
+          "step_description": "The chastisement manifests as absence of food and rain.",
+          "source_text_reference": "S01 turn 1",
+          "related_concept_ids": [
+            "Concept_ScarcityOfFoodAndRain"
+          ],
+          "leads_to_step_id": "LECTURE_750527_MW_HONOLULU_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_750527_MW_HONOLULU_S01_PC_001_STEP_004",
+          "step_label": "suffering",
+          "step_description": "People consequently suffer; this is law.",
+          "source_text_reference": "S01 turn 1",
+          "related_concept_ids": [],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit causal sequence stated as law.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750527_MW_HONOLULU_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that scarcity of food is a chastisement caused by godlessness, not by overpopulation.",
+      "basis_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_004",
+        "LECTURE_750527_MW_HONOLULU_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_Godlessness",
+        "Concept_DivineChastisement"
+      ],
+      "source_text_reference": "S01 turn 1 (Prabhupāda)",
+      "application_domains": [
+        "preaching_content",
+        "class_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied understanding instruction from the causal teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750527_MW_HONOLULU_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Recognize the supremacy of God; one who does not, however learned, is to be regarded as a demon.",
+      "basis_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_012"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremacyOfGod",
+        "Concept_DemonBadMan"
+      ],
+      "source_text_reference": "S01 turn 16 (Prabhupāda)",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied from the definition of a demon.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Theology",
+    "Cosmology",
+    "Modern Commentary Layer",
+    "Economics",
+    "Ontology",
+    "Eschatology",
+    "Ethics and Character",
+    "Comparative Philosophy",
+    "Anthropology of Life Forms",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "The segment contains comparisons/analogies and cosmological statements but no narrated incident, episode, or personal anecdote, so no Story/Event object was created.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes[0].source_reference",
+      "description": "The Nīti Śāstra line 'kim asau na bhayaṅkaraḥ' is quoted only as a fragment; the exact work, author, and passage could not be verified from the segment.",
+      "impact": "Citation authority tier (S3) and normalization are provisional.",
+      "action_required": "Human verification of the niti-śāstra source."
+    },
+    {
+      "gap_type": "OTHER",
+      "layer_or_field": "speaker_turns (opening Hindi passages)",
+      "description": "Two [Hindi] passages near the opening of turn T001 are untranscribed in the source, so any content there could not be extracted.",
+      "impact": "Minor; main English teaching is intact.",
+      "action_required": "Transcription/translation of the Hindi passages."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The input speaker_turns tagged Prabhupāda turns as P0B, but the lecture metadata and the RUN CONTRACT classify morning-walk (MW) units as P0C. All nodes were emitted as P0C per the mandatory authority-inheritance rule; a human may review whether any statement warrants a higher tier.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Theological claims about God's supremacy, demons, and divine chastisement are present. They are P0C conversational statements and cannot define siddhānta.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SCRIPTURAL_CITATION",
+      "detail": "Quoted Nīti Śāstra fragment could not be fully resolved; quoted_source authority tier is provisional (S3, NEEDS_SOURCE_VERIFICATION).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The bacteria/evolution discussion (T017-T018) continues into segment S02; recorded as a cross_segment_link_candidate rather than importing S02 content.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Opening turn contains untranscribed [Hindi] and [break] markers; no extractable content lost beyond the Hindi passages noted in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 1,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Niti-śāstra citation provisional; authority tier P0C applied per MW inheritance rule overriding input P0B tags."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750527_MW_HONOLULU_S01_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750527_MW_HONOLULU_S01_T010",
+      "question_text_or_pointer": "It's dark in the bottom of the ocean.",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 10 (Gurukṛpā)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit objection answered in the next turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750527_MW_HONOLULU_S01_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750527_MW_HONOLULU_S01_T012",
+      "question_text_or_pointer": "It's also very cold in the bottom of the ocean.",
+      "question_type": "objection",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S01 turn 12 (Gurukṛpā)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit objection answered in the next turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750527_MW_HONOLULU_S01_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "answered_by_turn_id": "750527_MW_HONOLULU_S01_T011",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_008"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 11 (Prabhupāda)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly answers the darkness objection.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750527_MW_HONOLULU_S01_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750527_MW_HONOLULU_S01"
+      ],
+      "answered_by_turn_id": "750527_MW_HONOLULU_S01_T013",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750527_MW_HONOLULU_S01_CL_009",
+        "LECTURE_750527_MW_HONOLULU_S01_CL_010"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S01 turn 13 (Prabhupāda)",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Answers the cold objection via the relative-world principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750527_MW_HONOLULU_S01_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750527_MW_HONOLULU_S01_CL_014",
+      "to_segment_id": "750527_MW_HONOLULU_S02",
+      "to_reference_hint": "Bali-mardana continues the bacteria/evolution and creation-divisions discussion at the opening of S02.",
+      "evidence_span_or_pointer": "S01 T017-T018 bacteria/algae exchange leads directly into S02 'Yes, they say that. ... From fossils.'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Topic clearly continues across the segment boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema was required; all content mapped to existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750527_MW_HONOLULU_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Structural, chunk, claim, relationship, evidence, citation, process-chain, instruction, question, answer and cross-link IDs use the segment prefix. Concept IDs use canonical Concept_* registry form per P0.5."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Claims about demons, God's supremacy and divine chastisement are standard preaching statements recorded at P0C conversational weight; none redefines sensitive tattva."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-21T23:36:41"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Verify the Nīti Śāstra fragment 'kim asau na bhayaṅkaraḥ' against a canonical source to confirm authority tier (provisionally S3, NEEDS_SOURCE_VERIFICATION).",
+      "Human review of the authority inheritance: input tagged Prabhupāda turns P0B, but MW units are P0C per the run contract and lecture metadata; all nodes emitted as P0C."
+    ],
+    "minor_improvements": [
+      "Transcribe the two untranscribed [Hindi] passages in turn T001 for completeness.",
+      "Align timestamps once available (currently PENDING_ALIGNMENT)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

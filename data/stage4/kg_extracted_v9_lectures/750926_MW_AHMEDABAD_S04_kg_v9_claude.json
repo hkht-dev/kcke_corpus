@@ -1,0 +1,3282 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750926_MW_AHMEDABAD_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_model_claimed": "claude-opus-4-8-KCKE-extractor",
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750926_MW_AHMEDABAD.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+    "lecture_id": "750926_MW_AHMEDABAD",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750926_MW_AHMEDABAD_S04",
+    "segment_index": 4,
+    "total_segments": 9,
+    "previous_segment_id": "750926_MW_AHMEDABAD_S03",
+    "next_segment_id": "750926_MW_AHMEDABAD_S05",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750926_MW_AHMEDABAD_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750926_MW_AHMEDABAD_S04>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Predominantly English with quoted Sanskrit technical terms (sarva-vyāpaka, prakāśa, vyāpaka) and brief Hindi markers.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience members (Indian man 2, Indian man 3, Yaśomatīnandana)",
+    "section_type": "qa_segment",
+    "date": "1975-09-26",
+    "place": "Ahmedabad",
+    "language": "en",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "750926_MW_AHMEDABAD / segment S04",
+    "canonical_source_reference": "Morning Walk, Ahmedabad, 26 September 1975, segment 4",
+    "raw_text_ref": "750926_MW_AHMEDABAD_S04 target segment",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750926_MW_AHMEDABAD",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-09-26",
+    "location": "Ahmedabad",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750926_MW_AHMEDABAD_S04",
+    "segment_index": 4,
+    "boundary_type": "transcript_segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Debate between Śrīla Prabhupāda and an Ārya-samājī (Indian man 3) over whether God has form, using the sun-globe / sunlight (sarva-vyāpaka) analogy.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T001",
+        "speaker": "Indian man (3)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But what is that sun?",
+        "source_text_reference": "S04 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Whatever it may be, it is example. It is example that this sarva-vyāpaka-prakāśa is coming from the sun globe. So sun globe is localized. Everyone can see. And this prakāśa is coming from Him. Similarly, the sarva-vyāpaka energy is extended everywhere, but it is coming from Kṛṣṇa.",
+        "source_text_reference": "S04 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Why no form? You can see.",
+        "source_text_reference": "S04 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "It is a matter... You have no idea without matter. How you can say of spirit? You have no idea.",
+        "source_text_reference": "S04 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You are accepting God is impersonal because He is sarva-vyāpaka. Why? Sarva-vyāpaka... He can be... You are thinking in your own way, that you are sitting here; you are not sarva-vyāpaka. You are vyāpaka here only, so you are thinking God is like you.",
+        "source_text_reference": "S04 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Aiye, aiye. That is your defect. You are comparing God with your existence.",
+        "source_text_reference": "S04 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then... I am giving you example that instead of sun having form, he is sarva-vyāpaka. That is my point. The sun and the sunlight is nondifferent. The sunlight is sarva-vyāpaka, but the sun is localized. That is my point.",
+        "source_text_reference": "S04 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T023",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's all right. You see, God... If creation of God can act like this, that he is localized, at the same time he is sarva-vyāpaka, and God cannot be localized and sarva-vyāpaka?",
+        "source_text_reference": "S04 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T024",
+        "speaker": "Indian man (3)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "How can God be localized?",
+        "source_text_reference": "S04 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then God is under your rule.",
+        "source_text_reference": "S04 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T027",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no. We can see the creation of God. It is localized, at the same time sarva-vyāpaka. And God, according to him, cannot be localized. He is simply sarva-vyāpaka. Why? Why? The creator can create something that he is localized, at the same time sarva-vyāpaka, and the creator cannot be localized and at the same time sarva-vyāpaka?",
+        "source_text_reference": "S04 turn 27",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750926_MW_AHMEDABAD_S04_T031",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Settle this. I create something which has got so power that it is localized, at the same time sarva-vyāpaka. And I myself, I cannot be sarva-vyāpaka. What is this logic?",
+        "source_text_reference": "S04 turn 31",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750926_MW_AHMEDABAD_S04",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Ahmedabad — Segment 4 (sun/sarva-vyāpaka debate on God's form)",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "750926_MW_AHMEDABAD",
+      "source_text_reference": "S04 segment",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, segment 4",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicit in input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T002 — sun globe localized, prakāśa sarva-vyāpaka, from Kṛṣṇa",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 2",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T004 — Why no form? You can see.",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 4",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 4",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T006 — no idea of spirit without matter",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 6",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 6",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T010 — impersonalism a defect of thinking God is like you",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 10",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 10",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T014",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T014 — comparing God with your existence is the defect",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 14,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 14",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 14",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T016",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T016 — sun and sunlight nondifferent; sun localized, sunlight sarva-vyāpaka",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 16,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 16",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 16",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T023",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T023 — if creation is both localized and sarva-vyāpaka, so can God be",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 23,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 23",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 23",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T024",
+      "node_type": "Question",
+      "label": "Audience (Indian man 3) T024 — How can God be localized?",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 24,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 24",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 24",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T025",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T025 — Then God is under your rule",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 25,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 25",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 25",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T027",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T027 — creator cannot be less capable than creation",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 27,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 27",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 27",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T031",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T031 — what is this logic (creator vs creation)",
+      "work_id": "750926_MW_AHMEDABAD",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 31,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_text_reference": "S04 turn 31",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 31",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750926_MW_AHMEDABAD_S04_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Whatever it may be, it is example. It is example that this sarva-vyāpaka-prakāśa is coming from the sun globe. So sun globe is localized. Everyone can see. And this prakāśa is coming from Him. Similarly, the sarva-vyāpaka energy is extended everywhere, but it is coming from Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_ref": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "The all-pervading effulgence (sarva-vyāpaka-prakāśa) comes from the localized sun globe; similarly the all-pervading energy extends everywhere but comes from Kṛṣṇa.",
+      "source_text_reference": "S04 turn 2",
+      "summary": "Sun-globe/sunlight analogy introduced: a localized source produces all-pervading effulgence; Kṛṣṇa is the localized source of the all-pervading energy.",
+      "answers_questions": [
+        "What is the sun in this example?",
+        "How can God have form yet be all-pervading?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_001",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_REL_003",
+        "LECTURE_750926_MW_AHMEDABAD_S04_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated in Prabhupāda's turn; analogy explicit.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750926_MW_AHMEDABAD_S04_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I am giving you example that instead of sun having form, he is sarva-vyāpaka. That is my point. The sun and the sunlight is nondifferent. The sunlight is sarva-vyāpaka, but the sun is localized. That is my point.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_ref": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T016",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "The sun and the sunlight are nondifferent; the sunlight is all-pervading while the sun itself is localized.",
+      "source_text_reference": "S04 turn 16",
+      "summary": "States simultaneous distinction-and-oneness: the sun (localized) and sunlight (all-pervading) are nondifferent, illustrating acintya-bhedābheda style relation between source and energy.",
+      "answers_questions": [
+        "How can a localized source and an all-pervading energy be one?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750926_MW_AHMEDABAD_S04_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If creation of God can act like this, that he is localized, at the same time he is sarva-vyāpaka, and God cannot be localized and sarva-vyāpaka? ... The creator can create something that he is localized, at the same time sarva-vyāpaka, and the creator cannot be localized and at the same time sarva-vyāpaka? ... I create something which has got so power that it is localized, at the same time sarva-vyāpaka. And I myself, I cannot be sarva-vyāpaka. What is this logic?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_ref": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T027",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "ARGUMENT_CONCLUSION",
+      "chunk_text_or_pointer": "If God's creation (the sun) is simultaneously localized and all-pervading, it is illogical to deny that God the creator can likewise be simultaneously localized and all-pervading.",
+      "source_text_reference": "S04 turns 23, 27, 31",
+      "summary": "A fortiori argument: the created object exhibits both localization and all-pervasiveness, so the creator cannot be denied the same; otherwise the creation surpasses the creator.",
+      "answers_questions": [
+        "Why must God be able to have form if He is all-pervading?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_REL_008",
+        "LECTURE_750926_MW_AHMEDABAD_S04_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Argument repeated across three Prabhupāda turns; clearly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750926_MW_AHMEDABAD_S04_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You are accepting God is impersonal because He is sarva-vyāpaka. ... You are vyāpaka here only, so you are thinking God is like you. ... That is your defect. You are comparing God with your existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_ref": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "REFUTATION",
+      "chunk_text_or_pointer": "The impersonalist concludes God is formless because He is all-pervading; this is a defect of projecting one's own limited (locally-pervading) existence onto God.",
+      "source_text_reference": "S04 turns 10, 14",
+      "summary": "Diagnoses impersonalism as the error of measuring God by one's own limited existence.",
+      "answers_questions": [
+        "Why do people conclude God is impersonal?"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_REL_007",
+        "LECTURE_750926_MW_AHMEDABAD_S04_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated; touches Māyāvāda/impersonalism (very sensitive).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750926_MW_AHMEDABAD_S04_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "It is a matter... You have no idea without matter. How you can say of spirit? You have no idea.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_ref": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The conditioned person has no conception of spirit except through matter, so cannot validly pronounce on the nature of spirit.",
+      "source_text_reference": "S04 turn 6",
+      "summary": "Epistemic limitation: without transcendence of material conception one cannot authoritatively speak of spirit.",
+      "answers_questions": [
+        "Can a materially conditioned person define spirit?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear but terse / partly interrupted; some interpretation of intent.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750926_MW_AHMEDABAD_S04_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Why no form? You can see.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "parent_ref": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "God has form; the all-pervading effulgence is visible and traces back to a form (as the sun's light traces to the sun globe).",
+      "source_text_reference": "S04 turn 4",
+      "summary": "Rebuts 'that has no form' by pointing to the visibility of the effulgence and its formed source.",
+      "answers_questions": [
+        "Does the all-pervading energy imply formlessness?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_REL_010",
+        "LECTURE_750926_MW_AHMEDABAD_S04_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Very brief turn; meaning reconstructed from the surrounding analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750926_MW_AHMEDABAD_S04_ST_sarvavyapaka",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "sarva-vyāpaka",
+      "legacy_transliteration": null,
+      "base_form": "sarva-vyāpaka",
+      "english_gloss": "all-pervading; present everywhere",
+      "grammar_note": "compound: sarva (all) + vyāpaka (pervading)",
+      "source_text_reference": "S04 turns 2, 16, 23, 27, 31",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "sarva",
+        "vyāpaka"
+      ],
+      "related_concepts": [
+        "Concept_SarvaVyapaka",
+        "Concept_Brahman"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_ST_prakasa",
+        "LECTURE_750926_MW_AHMEDABAD_S04_ST_vyapaka"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term repeatedly and clearly used; standard gloss.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750926_MW_AHMEDABAD_S04_ST_prakasa",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "prakāśa",
+      "legacy_transliteration": null,
+      "base_form": "prakāśa",
+      "english_gloss": "effulgence; light; manifestation",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Sunlight",
+        "Concept_Brahman"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_ST_sarvavyapaka"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly spoken (sarva-vyāpaka-prakāśa).",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750926_MW_AHMEDABAD_S04_ST_vyapaka",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vyāpaka",
+      "legacy_transliteration": null,
+      "base_form": "vyāpaka",
+      "english_gloss": "pervading; extending",
+      "grammar_note": "used contrastively: 'you are vyāpaka here only'",
+      "source_text_reference": "S04 turn 10",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_SarvaVyapaka"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_ST_sarvavyapaka"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly used in contrast with sarva-vyāpaka.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "Krishna",
+        "Supreme Lord",
+        "Bhagavān"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa"
+      ],
+      "description": "The original localized Supreme Person from whom the all-pervading energy emanates, as the sun globe is the source of sunlight.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 2"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named explicitly as source of the all-pervading energy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahman",
+      "label": "Brahman (impersonal all-pervading effulgence/energy)",
+      "type": "theological_entity",
+      "aliases": [
+        "impersonal Brahman",
+        "all-pervading energy"
+      ],
+      "sanskrit_labels": [
+        "Brahman"
+      ],
+      "description": "The all-pervading (sarva-vyāpaka) energy extended everywhere, likened to sunlight, emanating from Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 2"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_ST_sarvavyapaka",
+        "LECTURE_750926_MW_AHMEDABAD_S04_ST_prakasa"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahman",
+        "Concept_BrahmanEffulgence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahman not named in S04 but 'sarva-vyāpaka energy from Kṛṣṇa' maps to it; identification partly interpretive within segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SarvaVyapaka",
+      "label": "Sarva-vyāpaka (all-pervasiveness)",
+      "type": "sanskrit_concept",
+      "aliases": [
+        "all-pervading",
+        "omnipresence"
+      ],
+      "sanskrit_labels": [
+        "sarva-vyāpaka"
+      ],
+      "description": "The quality of being present everywhere; wrongly taken by impersonalists to entail formlessness.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 2, 16, 23, 27, 31"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_ST_sarvavyapaka"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SarvaVyapaka",
+        "Concept_AllPervasiveness"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Central term of the segment, clearly used.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SunGlobe",
+      "label": "Sun globe (localized source of light)",
+      "type": "analogy_concept",
+      "aliases": [
+        "sun",
+        "sun disc"
+      ],
+      "sanskrit_labels": [],
+      "description": "The localized, visible source of sunlight; analogical stand-in for the localized personal form of God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 2, 16"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SunGlobe",
+        "Concept_Sun"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit element of the analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sunlight",
+      "label": "Sunlight (all-pervading effulgence)",
+      "type": "analogy_concept",
+      "aliases": [
+        "sunshine",
+        "sun rays",
+        "prakāśa"
+      ],
+      "sanskrit_labels": [
+        "prakāśa"
+      ],
+      "description": "The all-pervading light nondifferent from the sun globe; analogical stand-in for the all-pervading energy (Brahman).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 16"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 2, 16"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_ST_prakasa"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sunlight",
+        "Concept_Sunshine"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit element of the analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_GodHasForm",
+      "label": "God has personal form (localized and all-pervading simultaneously)",
+      "type": "theological_entity",
+      "aliases": [
+        "personal God",
+        "God with form",
+        "sākāra"
+      ],
+      "sanskrit_labels": [],
+      "description": "The conclusion that God possesses form and is simultaneously localized (personal) and all-pervading, as the sun is localized while its light pervades all.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 4, 16, 27"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 4, 23, 27, 31"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_006",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_INS_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GodHasForm",
+        "Concept_PersonalGod",
+        "Concept_Sakara"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Core thesis defended throughout the segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Impersonalism",
+      "label": "Impersonalism (God is formless / only all-pervading)",
+      "type": "refuted_view",
+      "aliases": [
+        "nirākāravāda",
+        "formlessness doctrine",
+        "impersonal conception"
+      ],
+      "sanskrit_labels": [],
+      "description": "The view, held here by an Ārya-samājī, that God has no form and is only all-pervading. Treated as a refuted view in this segment.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 3, 10"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 3, 10, 22, 24"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Impersonalism",
+        "Concept_Nirakaravada",
+        "Concept_Mayavada"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly the opposing position under refutation; must be kept marked as refuted.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LocalizedAndAllPervadingSimultaneity",
+      "label": "Simultaneous localization and all-pervasiveness",
+      "type": "ontological_entity",
+      "aliases": [
+        "localized yet all-pervading",
+        "acintya-bhedābheda principle (source–energy)"
+      ],
+      "sanskrit_labels": [],
+      "description": "The ontological principle, demonstrated by the sun, that one entity can be both localized and all-pervading at once; the source and its energy being nondifferent.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turns 16, 23, 27"
+      ],
+      "source_occurrence_refs": [
+        "S04 turns 16, 23, 27, 31"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_ST_sarvavyapaka"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_003",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_002",
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_LocalizedAndAllPervadingSimultaneity",
+        "Concept_SourceEnergyNondifference"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Principle clearly demonstrated though labeled interpretively.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this sarva-vyāpaka-prakāśa is coming from the sun globe. So sun globe is localized.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "claim_text": "The all-pervading effulgence (sarva-vyāpaka-prakāśa) emanates from the localized, visible sun globe.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_IC_001"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated analogical premise.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "the sarva-vyāpaka energy is extended everywhere, but it is coming from Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "claim_text": "The all-pervading (sarva-vyāpaka) energy is extended everywhere but emanates from Kṛṣṇa (the localized personal source).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The sun and the sunlight is nondifferent. The sunlight is sarva-vyāpaka, but the sun is localized.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "claim_text": "The sun and its sunlight are nondifferent; the sunlight is all-pervading while the sun itself remains localized.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 16",
+      "basis_chunk_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated; central analogical ontology.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You have no idea without matter. How you can say of spirit? You have no idea.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "claim_text": "A materially conditioned person has no conception of spirit except through matter and therefore cannot authoritatively pronounce on spirit.",
+      "claim_type": "psychological",
+      "source_text_reference": "S04 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Terse/interrupted phrasing; intent reconstructed.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "You are thinking God is like you. ... That is your defect. You are comparing God with your existence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "claim_text": "Concluding that God is impersonal because He is all-pervading is a defect: it projects one's own limited (locally-pervading) existence onto God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turns 10, 14",
+      "basis_chunk_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated diagnosis of impersonalism.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The creator can create something that he is localized, at the same time sarva-vyāpaka, and the creator cannot be localized and at the same time sarva-vyāpaka? ... I create something which has got so power... And I myself, I cannot be sarva-vyāpaka. What is this logic?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "claim_text": "If God's creation (the sun) can be simultaneously localized and all-pervading, it is illogical to deny that God the creator can likewise be simultaneously localized (with form) and all-pervading.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turns 23, 27, 31",
+      "basis_chunk_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Core argument repeated and explicit across three turns.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then God is under your rule.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "claim_text": "To hold that God cannot be localized (cannot take form) subjects God to one's own rule and limits His omnipotence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 25",
+      "basis_chunk_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Brief but clear; meaning anchored by surrounding argument.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Why no form? You can see.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "claim_text": "God is not formless; that the all-pervading energy exists does not entail formlessness, since (like sunlight) it is visible and traces to a form.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_007"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Very brief turn; interpreted via surrounding analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T016",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04 turn 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 97,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Claim drawn verbatim from this turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Claim drawn from this turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T016",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Claim drawn from this turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Terse turn; claim inferred from phrasing.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turns 10, 14",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Claim drawn from this turn and T014.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Claim assembled across T010 and T014 (same speaker, continuous thread).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T027",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turns 23, 27, 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central argument assembled across T023/T027/T031.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Interrupted claim reassembled across turns separated by audience interjections.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T025",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 25",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Claim drawn from this turn.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_SPT_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_007"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Brief turn; claim reconstructed via analogy.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turns 2, 16, 27",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy is the explicit vehicle of the argument.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turns 23, 27, 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's argument directly rebuts the formlessness view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_CL_008",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_REFUTEDVIEW_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_007"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct rebuttal of 'that has no form'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "Concept_Sunlight",
+      "source_node_type": "Concept",
+      "relationship_type": "EMANATES_FROM",
+      "target_node_id": "Concept_SunGlobe",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit in analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "Concept_Brahman",
+      "source_node_type": "Concept",
+      "relationship_type": "EMANATES_FROM",
+      "target_node_id": "Concept_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "'sarva-vyāpaka energy ... coming from Kṛṣṇa' = Brahman emanating from Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "Concept_Sunlight",
+      "source_node_type": "Concept",
+      "relationship_type": "NONDIFFERENT_FROM",
+      "target_node_id": "Concept_SunGlobe",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "'The sun and the sunlight is nondifferent' stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 24, 25, 27, 31",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Question 'How can God be localized?' answered in the following Prabhupāda turns.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 1, 2, 16",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Question 'what is that sun?' answered as 'it is example' and elaborated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_ANALOGY_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_GodHasForm",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turns 2, 16",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy illustrates that God has form while being all-pervading.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "Concept_GodHasForm",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_LocalizedAndAllPervadingSimultaneity",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turns 16, 27",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Relation inferred from the argument's structure.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "Concept_GodHasForm",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Impersonalism",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turns 4, 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "The whole segment opposes the personal to the impersonal conception.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750926_MW_AHMEDABAD_S04_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "source_node_id": "Concept_Brahman",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_SarvaVyapaka",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Brahman characterized as the all-pervading (sarva-vyāpaka) energy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750926_MW_AHMEDABAD_S04_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 2",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 2",
+      "raw_text_pointer": "sarva-vyāpaka-prakāśa is coming from the sun globe ... sarva-vyāpaka energy ... coming from Kṛṣṇa",
+      "short_evidence_phrase": "energy is extended everywhere, but it is coming from Kṛṣṇa",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750926_MW_AHMEDABAD_S04_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 16",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 16",
+      "raw_text_pointer": "The sun and the sunlight is nondifferent. The sunlight is sarva-vyāpaka, but the sun is localized.",
+      "short_evidence_phrase": "sun and the sunlight is nondifferent",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750926_MW_AHMEDABAD_S04_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S04 turns 23, 27, 31",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turns 23/27/31",
+      "raw_text_pointer": "The creator can create something that he is localized, at the same time sarva-vyāpaka, and the creator cannot be localized and at the same time sarva-vyāpaka? ... What is this logic?",
+      "short_evidence_phrase": "What is this logic?",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim argument across three turns.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750926_MW_AHMEDABAD_S04_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S04 turns 10, 14",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turns 10/14",
+      "raw_text_pointer": "You are thinking God is like you. ... You are comparing God with your existence.",
+      "short_evidence_phrase": "comparing God with your existence",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750926_MW_AHMEDABAD_S04_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 6",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 6",
+      "raw_text_pointer": "You have no idea without matter. How you can say of spirit? You have no idea.",
+      "short_evidence_phrase": "no idea without matter",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim but terse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750926_MW_AHMEDABAD_S04_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 25",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 25",
+      "raw_text_pointer": "Then God is under your rule.",
+      "short_evidence_phrase": "God is under your rule",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim utterance.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750926_MW_AHMEDABAD_S04_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 4",
+      "canonical_source_reference": "Morning Walk, Ahmedabad, 26 Sep 1975, S04 turn 4",
+      "raw_text_pointer": "Why no form? You can see.",
+      "short_evidence_phrase": "Why no form? You can see.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim but very brief.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750926_MW_AHMEDABAD_S04_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Sun globe and sunlight (localized source, all-pervading effulgence)",
+      "source_domain": "Sun globe (localized, visible) and its all-pervading sunlight (sarva-vyāpaka)",
+      "target_domain": "Kṛṣṇa (localized personal God with form) and His all-pervading energy (Brahman)",
+      "analogy_summary": "As the localized sun globe is the source of the all-pervading sunlight, and the two are nondifferent, so God is a localized person with form who is simultaneously the source of the all-pervading energy; hence all-pervasiveness does not entail formlessness.",
+      "illustrates_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_002",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_003",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SunGlobe",
+        "Concept_Sunlight",
+        "Concept_Krishna",
+        "Concept_Brahman",
+        "Concept_GodHasForm"
+      ],
+      "source_text_reference": "S04 turns 2, 16, 27",
+      "limitations": "The sun is a material created object, whereas God is transcendental and the supreme creator; the analogy illustrates simultaneous localization and all-pervasiveness but does not equate God with a material object or imply God is subject to the sun's limitations (e.g. being obstructed).",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicit and repeated.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750926_MW_AHMEDABAD_S04_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "God is formless / impersonal (only all-pervading, no form)",
+      "view_summary": "Because God is all-pervading (sarva-vyāpaka), God can have no form and must be impersonal; the all-pervading energy proves formlessness.",
+      "who_or_what_holds_view": "Audience member (Indian man 3), described in context as influenced by Ārya-samāj",
+      "refuted_by_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_006",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_008",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_005"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_002",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_003"
+      ],
+      "source_text_reference": "S04 turns 3, 10, 22, 24",
+      "refutation_reason": "All-pervasiveness does not entail formlessness; the created sun is both localized and all-pervading, so the creator can be both; denying God form limits Him under one's own rule.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Opposing position and its refutation are explicit throughout the segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750926_MW_AHMEDABAD_S04_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that God, like His creation the sun, can be simultaneously localized (possessing a personal form) and all-pervading; all-pervasiveness therefore does not imply formlessness.",
+      "basis_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_006",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_GodHasForm",
+        "Concept_LocalizedAndAllPervadingSimultaneity"
+      ],
+      "source_text_reference": "S04 turns 16, 27",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "study_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction implicit in the teaching conclusion.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750926_MW_AHMEDABAD_S04_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not measure or conceive of God according to one's own limited material existence; imposing one's limitations on God (e.g. concluding He cannot take form) is a defect that places God under one's own rule.",
+      "basis_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_005",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_Impersonalism",
+        "Concept_GodHasForm"
+      ],
+      "source_text_reference": "S04 turns 10, 14, 25",
+      "application_domains": [
+        "preaching_content",
+        "spiritual_counseling",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction implicit in the diagnosis of the defect.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750926_MW_AHMEDABAD_S04_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "argument_context",
+      "title_or_short_label": "Morning-walk debate with an Ārya-samājī on whether God has form",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "During the Ahmedabad morning walk, Śrīla Prabhupāda debates an audience member (influenced by Ārya-samāj) who insists God is formless because He is all-pervading. Prabhupāda uses the sun-globe/sunlight example to argue that a localized source can simultaneously be all-pervading, so God can have form and be all-pervading at once.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "Indian man (3)",
+        "Indian man (2)",
+        "Yaśomatīnandana"
+      ],
+      "places": [
+        "Ahmedabad"
+      ],
+      "time_context": "26 September 1975, morning walk",
+      "source_text_reference": "S04 turns 1-33",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_006",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_GodHasForm",
+        "Concept_Impersonalism",
+        "Concept_SarvaVyapaka"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_IC_003",
+        "LECTURE_750926_MW_AHMEDABAD_S04_IC_004"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_ANALOGY_001"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "The dialogue/argument context is explicit in the segment.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "This is a conversational debate context, not an independent doctrinal source; doctrinal conclusions should rest on the linked claims and higher scriptural authority.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Comparative Philosophy",
+    "Epistemology",
+    "Hermeneutics and Interpretation"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_type": "KRISHNA_TATTVA_AND_IMPERSONALISM",
+      "detail": "Segment concerns the personal vs impersonal conception of God (Kṛṣṇa-tattva / Brahman / Māyāvāda-adjacent impersonalism). All God-form claims and the refuted impersonalist view require senior devotee review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture is quoted or paraphrased with a citation marker in this target segment; only Sanskrit technical terms (sarva-vyāpaka, prakāśa) are used. The SB 1.2.11 verse appears only in the next segment (S05), which is read-only context.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/transformation sequence is taught in this segment; the content is an analogical argument, not a step-by-step process.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "Timestamps not provided in the input manifest; timestamp_status is PENDING_ALIGNMENT. Segment ids and turn ids preserve alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_later"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment addresses Kṛṣṇa-tattva (personal vs impersonal God) and impersonalism/Māyāvāda-adjacent views; all relevant chunks, claims, concepts and the refuted view carry senior_review_required: true.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns labeled Prabhupāda turns as authority_code P0B, but this unit is a morning walk (MW). Per the conversation authority-inheritance rule and the lecture metadata manifest (authority_code P0C, can_define_siddhanta false), all extracted Prabhupāda nodes were emitted as P0C / SRILA_PRABHUPADA_PRIMARY. A room/morning-walk conversation may support but not define siddhānta.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "INFERRED_RELATIONSHIP",
+      "detail": "Concept-level relations Concept_Brahman EMANATES_FROM Concept_Krishna, Concept_Brahman IS_DEFINED_BY Concept_SarvaVyapaka, and Concept_GodHasForm IS_DEFINED_BY Concept_LocalizedAndAllPervadingSimultaneity were partly inferred from the analogy structure within the segment.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The sun/sarva-vyāpaka analogy begun here is carried into S05 where Prabhupāda quotes SB 1.2.11 (brahmeti paramātmeti bhagavān) to formalize it; emitted as a cross_segment_link_candidate.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 20,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 16,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE"
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750926_MW_AHMEDABAD_S04_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750926_MW_AHMEDABAD_S04_T001",
+      "question_text_or_pointer": "But what is that sun?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turn 1",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750926_MW_AHMEDABAD_S04_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750926_MW_AHMEDABAD_S04_T024",
+      "question_text_or_pointer": "How can God be localized?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turn 24",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750926_MW_AHMEDABAD_S04_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "answered_by_turn_id": "750926_MW_AHMEDABAD_S04_T027",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_006",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turns 25, 27, 31",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Answer to 'How can God be localized?' given via the creator/creation argument.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750926_MW_AHMEDABAD_S04_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750926_MW_AHMEDABAD_S04"
+      ],
+      "answered_by_turn_id": "750926_MW_AHMEDABAD_S04_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_001",
+        "LECTURE_750926_MW_AHMEDABAD_S04_CL_003"
+      ],
+      "answer_scope": "clarification",
+      "source_text_reference": "S04 turns 2, 16",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer treats the sun as 'example' and elaborates the analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750926_MW_AHMEDABAD_S04_XL_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_ANALOGY_001",
+      "to_segment_id": "750926_MW_AHMEDABAD_S05",
+      "to_reference_hint": "In S05 Prabhupāda formalizes the same sun analogy with SB 1.2.11 (brahmeti paramātmeti bhagavān iti śabdyate), mapping Brahman/Paramātmā/Bhagavān.",
+      "evidence_span_or_pointer": "S04 sun/sarva-vyāpaka analogy → S05 'vadanti tat tattva-vidas... brahmeti paramātmeti bhagavān iti'",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Clear thematic continuation of the same analogy into the next segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750926_MW_AHMEDABAD_S04_XL_002",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750926_MW_AHMEDABAD_S04_REFUTEDVIEW_001",
+      "to_segment_id": "750926_MW_AHMEDABAD_S03",
+      "to_reference_hint": "The 'God has no form / sarva-vyāpaka' debate and the sun analogy begin in S03 before continuing in this segment.",
+      "evidence_span_or_pointer": "S03 'God is sarva-vyāpaka... sun is sarva-vyāpaka' → S04 continuation",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Debate and analogy demonstrably originate in prior segment context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing unrepresentable found; the segment's analogical refutation of impersonalism maps cleanly onto existing domains, node types, relationship verbs, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750926_MW_AHMEDABAD_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use the shared global canonical-concept prefix (Concept_*) per P0.5 registry discipline rather than the segment prefix; all segment-local nodes (chunks, claims, relationships, evidence, turns, questions, answers, story, analogy, refuted view, sanskrit terms) use the LECTURE_750926_MW_AHMEDABAD_S04_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_020 and REL_022 (IS_DEFINED_BY) directions were inferred and should be confirmed in review."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "God is impersonal / formless (refuted view, correctly marked as RefutedView)",
+      "Brahman as all-pervading energy emanating from Kṛṣṇa (Kṛṣṇa-tattva; preserved as P0C, cannot define siddhānta)"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain the personal-vs-impersonal distinction; ensure the impersonalist position is only ever presented as a refuted view and that conversational (P0C) claims are not promoted to siddhānta-defining status.",
+    "notes": "Impersonalism is kept strictly as a refuted view; all God-form conclusions carry senior_review_required and cannot define siddhānta from this conversational source."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: question_nodes taken from continuation; answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-14T18:29:39"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm inferred concept-to-concept IS_DEFINED_BY relations (REL_020, REL_022).",
+      "Senior devotee to review all Kṛṣṇa-tattva / impersonalism claims and the refuted view."
+    ],
+    "minor_improvements": [
+      "Add timestamps when alignment data becomes available.",
+      "Populate input_file_trace offsets once the source file is linked."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

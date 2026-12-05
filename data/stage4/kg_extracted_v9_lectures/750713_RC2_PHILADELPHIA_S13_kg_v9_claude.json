@@ -1,0 +1,3088 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_750713_RC2_PHILADELPHIA_S13",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750713_RC2_PHILADELPHIA_S13",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750713_RC2_PHILADELPHIA.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750713_RC2_PHILADELPHIA_S13",
+    "lecture_id": "750713_RC2_PHILADELPHIA",
+    "title": "Room Conversation with Reporter Sandy Nixon and Anne Jackson",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750713_RC2_PHILADELPHIA_S13",
+    "segment_index": 13,
+    "total_segments": 19,
+    "previous_segment_id": "750713_RC2_PHILADELPHIA_S12",
+    "next_segment_id": "750713_RC2_PHILADELPHIA_S14",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750713_RC2_PHILADELPHIA_S13>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750713_RC2_PHILADELPHIA_S13>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "SB_6_3_19"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 70,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Room conversation with press reporters and a devotee's family",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with a Sanskrit verse (SB 6.3.19) quoted within it.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); Jayatīrtha, Father (audience)",
+    "section_type": "qa_segment",
+    "date": "1975-07-13",
+    "place": "Philadelphia",
+    "language": "en",
+    "edition_or_collection": "PRABHUPADA_LECTURES / Conversations",
+    "source_path_or_reference": "750713_RC2_PHILADELPHIA",
+    "canonical_source_reference": "Room Conversation, Philadelphia, July 13, 1975, segment S13",
+    "raw_text_ref": "750713_RC2_PHILADELPHIA_S13",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750713_RC2_PHILADELPHIA",
+    "lecture_title": "Room Conversation with Reporter Sandy Nixon and Anne Jackson",
+    "date_iso": "1975-07-13",
+    "location": "Philadelphia",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750713_RC2_PHILADELPHIA_S13",
+    "segment_index": 13,
+    "boundary_type": "qa_turn_group",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "SB 6.3.19 recited; Prabhupāda explains dharma is given by God, uses law/government, lawyer, and keep-to-the-right traffic analogies; audience (Father, Jayatīrtha) ask and restate; closes with Father's question about 'two hundred versions' of Bhagavad-gītā.",
+    "verse_refs": [
+      "SB_6_3_19"
+    ],
+    "segment_discussed_refs": [
+      "SB_6_3_19",
+      "BG"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_6_3_19"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Dharmaṁ tu sākṣād bhagavat-praṇitām: 'The principles of religion is given by God.' Just like law. Law means the process of activities which is given by the government. You cannot make law at home. Is it clear?",
+        "source_text_reference": "S13 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T002",
+        "speaker": "Father",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, I'm having a language problem, I'm afraid.",
+        "source_text_reference": "S13 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T003",
+        "speaker": "Jayatīrtha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "He says that law means that which is given by the government. You can't make your own law at home. So similarly, religion means that which is enunciated by the Lord. You can't make up your own process.",
+        "source_text_reference": "S13 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T004",
+        "speaker": "Father",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, I guess I'm missing the point. My question was what does the Hare Kṛṣṇa consciousness have to offer that other religions don't have to offer as far as...",
+        "source_text_reference": "S13 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T005",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "This is offering, that you want to be religious, so you try to understand religious principles from God... Similarly, if you want to become religious, you must learn what is religion from God. You don't manufacture your own religion. That is not religion... Everyone is manufacturing his own religion. This is the modern method, that religion is private; anyone can accept any type of religion. That is liberalism, is it not?",
+        "source_text_reference": "S13 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T006",
+        "speaker": "Jayatīrtha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S13 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T007",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Just convince him.",
+        "source_text_reference": "S13 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T008",
+        "speaker": "Jayatīrtha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So do you understand? The idea is that this Hare Kṛṣṇa movement is based on authority of the Vedas... we only accept it as truth what Kṛṣṇa says, and we don't accept anybody's mental concoctions or speculations as being truth...",
+        "source_text_reference": "S13 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T009",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Concoction.",
+        "source_text_reference": "S13 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T010",
+        "speaker": "Jayatīrtha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...philosophy of some ordinary man. So this is the primary differential.",
+        "source_text_reference": "S13 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T011",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We don't say anything which is not spoken by God in the Bhagavad-gītā. Therefore it is appealing everywhere. Although it is in Sanskrit language, still, it is appealing. Just like if you go on the street and the signboard is, 'Keep to the...'",
+        "source_text_reference": "S13 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T012",
+        "speaker": "Jayatīrtha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "'Keep to the right.'",
+        "source_text_reference": "S13 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "'Keep to the right,' this is law. I cannot say, 'What is the wrong if I keep to the left?' Then I am criminal. You cannot dictate. The government has said, 'Keep to the right.' You have to do that. That is law. If you violate, then you are criminal. Pay fine. But ordinarily, one may think... he doesn't know that is criminal.",
+        "source_text_reference": "S13 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T014",
+        "speaker": "Jayatīrtha",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You understand that point?",
+        "source_text_reference": "S13 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T015",
+        "speaker": "Father",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. But the Bhagavad-gītā, I'm told that there are some two hundred versions of that. Is that the case?",
+        "source_text_reference": "S13 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750713_RC2_PHILADELPHIA_S13_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Two hundred verses?",
+        "source_text_reference": "S13 turn 16",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750713_RC2_PHILADELPHIA_S13",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SEG",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation segment S13 (dharma given by God; law analogy)",
+      "work_id": "750713_RC2_PHILADELPHIA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "parent_node_id": "LECTURE_750713_RC2_PHILADELPHIA",
+      "source_text_reference": "S13 full segment",
+      "canonical_source_reference": "Room Conversation, Philadelphia, July 13, 1975, S13",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment clearly delimited by extraction markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T001",
+      "work_id": "750713_RC2_PHILADELPHIA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "parent_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SEG",
+      "source_text_reference": "S13 turn 1",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T005",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T005 (answer)",
+      "work_id": "750713_RC2_PHILADELPHIA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 5,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "parent_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SEG",
+      "source_text_reference": "S13 turn 5",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T011",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T011",
+      "work_id": "750713_RC2_PHILADELPHIA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 11,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "parent_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SEG",
+      "source_text_reference": "S13 turn 11",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T013",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda turn T013 (keep-to-the-right)",
+      "work_id": "750713_RC2_PHILADELPHIA",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "parent_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SEG",
+      "source_text_reference": "S13 turn 13",
+      "canonical_source_reference": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "SB 6.3.19 recited at segment opening",
+      "work_id": "SB",
+      "chapter_id": "SB_6_3",
+      "verse_id": "SB_6_3_19",
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "parent_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SEG",
+      "source_text_reference": "S13 verse recitation",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 6.3.19",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly present with SB 6.3.19 marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Dharmaṁ tu sākṣād bhagavat-praṇitām: 'The principles of religion is given by God.' Just like law. Law means the process of activities which is given by the government. You cannot make law at home.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "parent_ref": "LECTURE_750713_RC2_PHILADELPHIA_S13_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Dharmaṁ tu sākṣād bhagavat-praṇitām — the principles of religion are given by God, just as law is the process of activities given by the government; one cannot make law at home.",
+      "source_text_reference": "S13 turn 1",
+      "summary": "Religion's principles are enacted by God, analogous to how law is enacted by government and cannot be privately manufactured.",
+      "answers_questions": [
+        "What is the source of religious principles?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_010",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_040"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda with a supporting verse citation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "if you want to become religious, you must learn what is religion from God. You don't manufacture your own religion. That is not religion... Everyone is manufacturing his own religion. This is the modern method, that religion is private; anyone can accept any type of religion. That is liberalism.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "parent_ref": "LECTURE_750713_RC2_PHILADELPHIA_S13_T005",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "To become religious one must learn religion from God, not manufacture one's own; a privately manufactured, 'liberal' religion is not actual religion. Illustrated by the lawyer who must learn government law and cannot become a lawyer at home.",
+      "source_text_reference": "S13 turn 5",
+      "summary": "Real religion must be received from God; self-made, private religion (liberalism) is not religion.",
+      "answers_questions": [
+        "What does Kṛṣṇa consciousness offer that other religions do not?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_011",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_012",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_041",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_050"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated by Prabhupāda in answer to the Father's question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We don't say anything which is not spoken by God in the Bhagavad-gītā. Therefore it is appealing everywhere. Although it is in Sanskrit language, still, it is appealing.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "parent_ref": "LECTURE_750713_RC2_PHILADELPHIA_S13_T011",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The movement presents only what God spoke in Bhagavad-gītā; therefore it is universally appealing, even though it is in Sanskrit.",
+      "source_text_reference": "S13 turn 11",
+      "summary": "Fidelity to God's own words in Bhagavad-gītā makes the teaching universally appealing.",
+      "answers_questions": [
+        "Why is the teaching appealing everywhere?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer",
+        "Comparative Philosophy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_013",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_051"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; 'appealing everywhere' is a preaching generalization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "'Keep to the right,' this is law... The government has said, 'Keep to the right.' You have to do that... If you violate, then you are criminal... one may think, 'What is the wrong there...' but he doesn't know that is criminal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "parent_ref": "LECTURE_750713_RC2_PHILADELPHIA_S13_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "As a traffic 'keep to the right' law must be obeyed and cannot be privately reinterpreted (violation makes one a criminal though he thinks it harmless), so God's instructions cannot be dictated to or reinterpreted.",
+      "source_text_reference": "S13 turn 13",
+      "summary": "Traffic-law analogy: God's law, like state law, must be obeyed as given, not reinterpreted.",
+      "answers_questions": [
+        "Why can one not reinterpret God's instructions?"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_014",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_042"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly developed by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_TERM_dharma",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": "धर्म",
+      "iast": "dharma",
+      "legacy_transliteration": null,
+      "base_form": "dharma",
+      "english_gloss": "religion; the principles of religion / prescribed duty",
+      "grammar_note": "Here used in the sense of the principles of religion given by God (bhagavat-praṇīta).",
+      "source_text_reference": "S13 turn 1; SB 6.3.19",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dharma",
+        "Concept_RevealedReligionFromGod"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_TERM_bhagavat_pranita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken and glossed by Prabhupāda; devanagari supplied editorially.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_TERM_bhagavat_pranita",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "compound_term",
+      "sanskrit": null,
+      "iast": "bhagavat-praṇīta",
+      "legacy_transliteration": "bhagavat-praṇitām",
+      "base_form": "bhagavat-praṇīta",
+      "english_gloss": "given / enacted by the Supreme Lord",
+      "grammar_note": "From the verse phrase 'dharmaṁ tu sākṣād bhagavat-praṇitām' — religion is directly enacted by God.",
+      "source_text_reference": "S13 turn 1; SB 6.3.19",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "bhagavat",
+        "praṇīta"
+      ],
+      "related_concepts": [
+        "Concept_RevealedReligionFromGod",
+        "Concept_Bhagavan_Krishna"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_TERM_dharma"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Compound drawn from the quoted verse and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Dharma",
+      "label": "Dharma / Religion",
+      "type": "theological_entity",
+      "aliases": [
+        "religion",
+        "religious principles"
+      ],
+      "sanskrit_labels": [
+        "dharma"
+      ],
+      "description": "The principles of religion; in this segment, defined as that which is directly enacted by God.",
+      "canonical_definition": "The principles of religion given/enacted by God (dharmaṁ tu sākṣād bhagavat-praṇītam).",
+      "definition_source_refs": [
+        "S13 turn 1"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 1",
+        "S13 turn 5"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_TERM_dharma"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Dharma",
+        "Concept_Religion"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept explicitly defined in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RevealedReligionFromGod",
+      "label": "Religion learned/received from God",
+      "type": "domain_concept",
+      "aliases": [
+        "religion from God",
+        "revealed religion",
+        "God-given religious process"
+      ],
+      "sanskrit_labels": [
+        "bhagavat-praṇīta"
+      ],
+      "description": "The principle that authentic religion must be learned from God, not manufactured by man.",
+      "canonical_definition": "Authentic religion is that which is received from God and His authorized word, not self-manufactured.",
+      "definition_source_refs": [
+        "S13 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 1",
+        "S13 turn 5"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_TERM_bhagavat_pranita"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_001"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RevealedReligion",
+        "Concept_ReligionFromGod"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly articulated as the central teaching of the answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Bhagavan_Krishna",
+      "label": "God / Supreme Lord (Kṛṣṇa)",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "the Lord",
+        "Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "Bhagavān",
+        "Kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, the enactor and source of religious principles.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S13 turn 1",
+        "S13 turn 5",
+        "S13 turn 11"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_TERM_bhagavat_pranita"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Kṛṣṇa/God named as source of religion and of Bhagavad-gītā.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ManufacturedReligion",
+      "label": "Manufactured / self-made religion",
+      "type": "refuted_view",
+      "aliases": [
+        "self-made religion",
+        "private religion",
+        "concocted religion"
+      ],
+      "sanskrit_labels": [],
+      "description": "The idea that one may manufacture or privately choose one's own religion; presented by Prabhupāda as 'not religion'.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_001"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Comparative Philosophy"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ConcoctedReligion"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly characterized by Prabhupāda as 'not religion'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Liberalism_ReligiousPrivatism",
+      "label": "Liberalism (religion as private choice)",
+      "type": "modern_concept",
+      "aliases": [
+        "religious liberalism",
+        "religion is private"
+      ],
+      "sanskrit_labels": [],
+      "description": "The modern view that religion is a private matter and anyone may accept any type of religion.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 5"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 5"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Liberalism"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Named by Prabhupāda as 'liberalism' / 'modern method'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BhagavadGita",
+      "label": "Bhagavad-gītā (spoken by God)",
+      "type": "domain_concept",
+      "aliases": [
+        "Gītā",
+        "Bhagavad-gītā As It Is"
+      ],
+      "sanskrit_labels": [
+        "Bhagavad-gītā"
+      ],
+      "description": "The scripture spoken by God; the movement presents only what God speaks in it, hence its universal appeal.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S13 turn 11",
+        "S13 turn 15"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BhagavadGita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhagavad-gītā explicitly named as the source spoken by God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MentalConcoctionSpeculation",
+      "label": "Mental concoction / speculation",
+      "type": "refuted_view",
+      "aliases": [
+        "speculation",
+        "concoction",
+        "ordinary man's philosophy"
+      ],
+      "sanskrit_labels": [],
+      "description": "Accepting an ordinary man's interpretation or speculation as religious truth; rejected in favor of accepting only what Kṛṣṇa says.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 9"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 9",
+        "S13 turn 11"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_004"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_002"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MentalSpeculation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda endorses the critique with the one word 'Concoction'; fuller statement is the disciple's context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_StateLaw",
+      "label": "State law given by government",
+      "type": "analogy_concept",
+      "aliases": [
+        "law",
+        "government law",
+        "traffic law"
+      ],
+      "sanskrit_labels": [],
+      "description": "Civil law enacted by government, used analogically for religion as God's enacted law that must be obeyed, not reinterpreted.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S13 turn 1",
+        "S13 turn 13"
+      ],
+      "source_occurrence_refs": [
+        "S13 turn 1",
+        "S13 turn 5",
+        "S13 turn 13"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Law"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Repeated analogical anchor across the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Dharmaṁ tu sākṣād bhagavat-praṇitām: 'The principles of religion is given by God.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "claim_text": "The principles of religion are directly enacted/given by God, just as law is the process of activities given by the government; one cannot make law (or religion) at home.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 1",
+      "basis_chunk_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_001",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_SB"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and supported by SB 6.3.19 citation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you want to become religious, you must learn what is religion from God. You don't manufacture your own religion.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "claim_text": "To become religious one must learn religious principles from God; one must not manufacture one's own religion, just as one cannot become a lawyer at home but must learn the government's laws.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 5",
+      "basis_chunk_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly and clearly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is the modern method, that religion is private; anyone can accept any type of religion. That is liberalism... That is not religion.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "claim_text": "The modern liberal view that religion is private and one may accept any type of religion (manufacturing one's own) is not actual religion.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 5",
+      "basis_chunk_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Modern Commentary Layer",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly stated critique of 'liberalism' as not-religion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We don't say anything which is not spoken by God in the Bhagavad-gītā. Therefore it is appealing everywhere.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "claim_text": "Because the movement presents nothing except what God has spoken in the Bhagavad-gītā, the teaching is universally appealing, even though it is in Sanskrit.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 11",
+      "basis_chunk_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; universality claim is a preaching generalization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "'Keep to the right,' this is law... If you violate, then you are criminal... one may think, 'What is the wrong there...' but he doesn't know that is criminal.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "claim_text": "God's order, like a traffic law, must be obeyed as given and cannot be privately dictated to or reinterpreted; to violate it is to become a criminal/offender, even if one thinks the violation harmless.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S13 turn 13",
+      "basis_chunk_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_IC_004"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Dharma and Duty",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly developed via the traffic-law analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T001",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S13 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_010",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this claim directly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T005",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T011",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T013",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 13",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_020",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SSN_SB_6_3_19",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S13 turn 1; SB 6.3.19",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_SB"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 93,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and partly translated in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_021",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SSN_SB_6_3_19",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "SB 6.3.19",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_SB"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The verse directly states dharma is bhagavat-praṇīta, supporting the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority is P0A (SB); surrounding conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_040",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 1",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Law-given-by-government analogy illustrates religion-given-by-God.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_041",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 5",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Lawyer-must-learn-government-law analogy illustrates learning religion from God.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_042",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_AN_003",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 13",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Keep-to-the-right traffic law analogy illustrates non-reinterpretation of God's order.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_050",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_003",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S13 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim refutes the 'religion is private' view.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_051",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_004",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_RV_002",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Presenting only God's words refutes accepting mental concoction/speculation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_060",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_RevealedReligionFromGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction prescribes receiving religion from God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_070",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S13 turns 4 and 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Father's question answered by Prabhupāda's immediately following turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_080",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "Concept_Dharma",
+      "source_node_type": "Concept",
+      "relationship_type": "ORIGINATES_FROM",
+      "target_node_id": "Concept_Bhagavan_Krishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 1",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_001"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Dharma is said to be enacted/given by God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_081",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "Concept_ManufacturedReligion",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_RevealedReligionFromGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Self-made religion is contrasted with religion received from God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_082",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "Concept_ManufacturedReligion",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_Liberalism_ReligiousPrivatism",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 5",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_002"
+      ],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda links manufacturing one's religion to modern 'liberalism'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_083",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "Concept_BhagavadGita",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S13 turn 11",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Bhagavad-gītā is characterized as what God spoke, grounding claim CL_004.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_084",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "Concept_MentalConcoctionSpeculation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turns 9, 13",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_004"
+      ],
+      "domain_tags": [
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Not-reinterpreting God's order refutes accepting mental concoction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_085",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_AN_003",
+      "source_node_type": "Analogy",
+      "relationship_type": "LINKED_TO_CONCEPT",
+      "target_node_id": "Concept_StateLaw",
+      "target_node_type": "Concept",
+      "source_text_reference": "S13 turn 13",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "The analogy's source domain is state/traffic law.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_REL_086",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SSN_SB_6_3_19",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_Dharma",
+      "target_node_type": "Concept",
+      "source_text_reference": "SB 6.3.19",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_SB"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 6.3.19 defines dharma as directly enacted by the Lord.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_001",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 1",
+      "canonical_source_reference": "Room Conversation, Philadelphia, July 13, 1975, S13 turn 1",
+      "raw_text_pointer": "Dharmaṁ tu sākṣād bhagavat-praṇitām: 'The principles of religion is given by God.'",
+      "short_evidence_phrase": "The principles of religion is given by God.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_SB",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S13 verse recitation; SB 6.3.19",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 6.3.19",
+      "raw_text_pointer": "dharmaṁ tu sākṣād bhagavat-praṇitām / na vai vidur ṛsayo nāpi devaḥ / na siddha-mukhya asura manuṣyaḥ / kuto nu vidyādhara-cāraṇādayaḥ",
+      "short_evidence_phrase": "dharmaṁ tu sākṣād bhagavat-praṇitām",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 93,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Full verse present with SB 6.3.19 marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 5",
+      "canonical_source_reference": "Room Conversation, Philadelphia, July 13, 1975, S13 turn 5",
+      "raw_text_pointer": "if you want to become religious, you must learn what is religion from God. You don't manufacture your own religion. That is not religion.",
+      "short_evidence_phrase": "you must learn what is religion from God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 11",
+      "canonical_source_reference": "Room Conversation, Philadelphia, July 13, 1975, S13 turn 11",
+      "raw_text_pointer": "We don't say anything which is not spoken by God in the Bhagavad-gītā. Therefore it is appealing everywhere.",
+      "short_evidence_phrase": "nothing which is not spoken by God in the Bhagavad-gītā",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S13 turn 13",
+      "canonical_source_reference": "Room Conversation, Philadelphia, July 13, 1975, S13 turn 13",
+      "raw_text_pointer": "The government has said, 'Keep to the right.' You have to do that. That is law. If you violate, then you are criminal.",
+      "short_evidence_phrase": "If you violate, then you are criminal",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim analogy statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SSN_SB_6_3_19",
+      "applies_to_verse_ids": [
+        "SB_6_3_19"
+      ],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 6.3.19",
+      "citation_text_or_pointer": "Segment opening verse recitation + Prabhupāda's partial translation in turn 1",
+      "quoted_text_as_appears": "dharmaṁ tu sākṣād bhagavat-praṇitām\nna vai vidur ṛsayo nāpi devaḥ\nna siddha-mukhya asura manuṣyaḥ\nkuto nu vidyādhara-cāraṇādayaḥ",
+      "quoted_text_iast": "dharmaṁ tu sākṣād bhagavat-praṇītam na vai vidur ṛṣayo nāpi devāḥ na siddha-mukhyā asurā manuṣyāḥ kuto nu vidyādhara-cāraṇādayaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The principles of religion are enacted directly by the Supreme Lord; neither the sages, nor the demigods, nor the leaders of the perfected beings, demons, or men can know them — what then of lesser beings such as vidyādharas and cāraṇas? (per Prabhupāda's rendering: 'The principles of religion is given by God.')",
+      "citation_marker_text": "SB 6.3.19",
+      "appears_in_paragraph_id": null,
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_T001"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_Dharma",
+        "Concept_RevealedReligionFromGod",
+        "Concept_Bhagavan_Krishna"
+      ],
+      "normalized_reference_candidate": "SB_6_3_19",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Vyāsadeva (as presented by Śrīla Prabhupāda in Śrīmad-Bhāgavatam)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "dharmaṁ tu sākṣād bhagavat-praṇitām",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_6_3_19",
+      "linked_prabhupada_translation_node_candidate_id": "SB_6_3_19_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_6_3_19_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_6_3_19"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S13 verse recitation + turn 1",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly present with SB 6.3.19 marker and quoted/translated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Law given by government ~ religion given by God",
+      "source_domain": "Civil law / government",
+      "target_domain": "Religion / principles of dharma",
+      "analogy_summary": "As law is the process of activities given by the government and cannot be made at home, so religious principles are given by God and cannot be manufactured by man.",
+      "illustrates_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_001",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_StateLaw",
+        "Concept_Dharma",
+        "Concept_RevealedReligionFromGod"
+      ],
+      "source_text_reference": "S13 turn 1",
+      "limitations": "Government is a conditioned authority whereas God is the supreme and perfect authority; the comparison is illustrative of source-authority only.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly drawn by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Becoming a lawyer by learning government law ~ becoming religious by learning from God",
+      "source_domain": "Legal profession / education",
+      "target_domain": "Religious qualification",
+      "analogy_summary": "As one cannot become a lawyer at home but must learn the laws given by the government, so one cannot become religious by self-manufacture but must learn religion from God.",
+      "illustrates_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_RevealedReligionFromGod",
+        "Concept_StateLaw"
+      ],
+      "source_text_reference": "S13 turn 5",
+      "limitations": "Legal training is institutional and worldly; receiving religion from God operates through revelation and authorized paramparā.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly drawn by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_AN_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "'Keep to the right' traffic law ~ God's non-negotiable order",
+      "source_domain": "Traffic law / road signboard",
+      "target_domain": "Scriptural instruction / God's order",
+      "analogy_summary": "As one must keep to the right because the government ordered it — reinterpreting or violating it makes one a criminal even if he thinks it harmless — so God's order must be obeyed as given and not privately reinterpreted.",
+      "illustrates_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_StateLaw",
+        "Concept_MentalConcoctionSpeculation"
+      ],
+      "source_text_reference": "S13 turn 13",
+      "limitations": "Traffic conventions are arbitrary and jurisdiction-specific; God's order is absolute — the parallel is about obligatory obedience, not about arbitrariness.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy explicitly developed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Religion is private; one may manufacture / choose any religion (liberalism)",
+      "view_summary": "The modern view that religion is a private matter and anyone can accept any type of religion, manufacturing his own.",
+      "who_or_what_holds_view": "Modern 'liberal' society / people generally",
+      "refuted_by_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002"
+      ],
+      "source_text_reference": "S13 turn 5",
+      "refutation_reason": "Religion must be learned from God; a self-manufactured private religion is 'not religion'.",
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Hermeneutics and Interpretation",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly characterized by Prabhupāda as not-religion.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "Mental concoction / an ordinary man's speculation can be accepted as religious truth",
+      "view_summary": "The view that the interpretation, speculation, or philosophy of an ordinary man may be accepted as religious truth.",
+      "who_or_what_holds_view": "So many other religious movements / ordinary men (as characterized in the conversation)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_004"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_004"
+      ],
+      "source_text_reference": "S13 turns 9, 11",
+      "refutation_reason": "Only what God speaks (in Bhagavad-gītā) is accepted as truth; mental concoction is rejected. Prabhupāda endorses the critique with the word 'Concoction.'",
+      "domain_tags": [
+        "Hermeneutics and Interpretation",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly affirms 'Concoction'; the fuller formulation is the disciple's context, used here only to interpret his words.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Argument: authentic religion must be received from God, not manufactured",
+      "process_type": "argument_sequence",
+      "source_text_reference": "S13 turns 1, 5",
+      "central_claim_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002",
+      "related_concept_ids": [
+        "Concept_Dharma",
+        "Concept_RevealedReligionFromGod",
+        "Concept_ManufacturedReligion"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_PC_001_STEP_001",
+          "step_label": "religion is God's principles",
+          "step_description": "The principles of religion are given/enacted by God (dharmaṁ tu sākṣād bhagavat-praṇītam).",
+          "source_text_reference": "S13 turn 1",
+          "related_concept_ids": [
+            "Concept_Dharma"
+          ],
+          "leads_to_step_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_PC_001_STEP_002",
+          "step_label": "to be religious, learn from God",
+          "step_description": "Therefore, to become religious one must learn religious principles from God.",
+          "source_text_reference": "S13 turn 5",
+          "related_concept_ids": [
+            "Concept_RevealedReligionFromGod"
+          ],
+          "leads_to_step_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_PC_001_STEP_003",
+          "step_label": "manufacturing is not religion",
+          "step_description": "Manufacturing one's own private religion (liberalism) is not actual religion.",
+          "source_text_reference": "S13 turn 5",
+          "related_concept_ids": [
+            "Concept_ManufacturedReligion",
+            "Concept_Liberalism_ReligiousPrivatism"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "A reasoned argument sequence reconstructed from two consecutive Prabhupāda turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Learn religious principles from God; do not manufacture your own religion.",
+      "basis_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_RevealedReligionFromGod",
+        "Concept_ManufacturedReligion"
+      ],
+      "source_text_reference": "S13 turn 5",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "study_material"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly implied as a normative principle in the answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Accept God's word (as in Bhagavad-gītā) as it is and obey it like state law; do not reinterpret or concoct it.",
+      "basis_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_004",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_BhagavadGita",
+        "Concept_MentalConcoctionSpeculation",
+        "Concept_StateLaw"
+      ],
+      "source_text_reference": "S13 turns 11, 13",
+      "application_domains": [
+        "preaching_content",
+        "hermeneutics",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Normative principle developed via the traffic-law analogy.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [],
+  "domain_tags": [
+    "Epistemology",
+    "Hermeneutics and Interpretation",
+    "Theology / Bhagavat-tattva",
+    "Comparative Philosophy",
+    "Preaching and Mission Layer",
+    "Modern Commentary Layer",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SVF_001",
+      "topic": "Definition of religion (dharma) as bhagavat-praṇīta",
+      "detail": "Doctrinal definition of dharma; recorded as P0C conversational support, cannot define siddhānta on its own but is backed by SB 6.3.19 (P0A quoted source).",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "stories_or_events",
+      "layer_or_field": "stories_or_events",
+      "description": "The target segment contains only analogies and doctrinal exchange; no narrative, incident, līlā, anecdote, or dialogue-episode story is present.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start/timestamp_end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Char offsets not provided in input either; segment-prefixed IDs used for stable alignment.",
+      "impact": "low",
+      "action_required": "Align timestamps/char offsets in a later pass without re-extraction."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Input speaker_turns labeled Prabhupāda turns as authority_code P0B, but per the mandatory 'Authority is INHERITED' rule for RC/room-conversation (P0C) units and the lecture manifest (authority_code P0C), all Prabhupāda conversational nodes were set to P0C. Quoting-context authority for the SB citation also set to P0C (not P0B).",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "Father's question about 'two hundred versions/verses' of Bhagavad-gītā (turn 15) is only met with a clarifying counter-question (turn 16, 'Two hundred verses?'); the substantive answer about interpretations/versions continues in segment S14. Emitted as a cross_segment_link_candidate.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The interpretation/concoction theme and the Bhagavad-gītā 'versions' question continue into S14; relevant links recorded as cross-segment candidates.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "stories_or_events is empty: see source_gap_report — the segment contains analogies and doctrinal exchange only, with no narrative/anecdote/līlā.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Authority normalized from P0B (input turns) to P0C (RC inheritance rule)."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 2,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority inheritance normalization (P0B->P0C) applied; needs human confirmation."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "NOT_APPLICABLE",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority code of Prabhupāda turns normalized from input P0B to P0C per RC inheritance rule."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750713_RC2_PHILADELPHIA_S13_T004",
+      "question_text_or_pointer": "What does Hare Kṛṣṇa consciousness have to offer that other religions don't? (see turn 4)",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S13 turn 4",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question from the Father.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750713_RC2_PHILADELPHIA_S13_T015",
+      "question_text_or_pointer": "Are there some two hundred versions of the Bhagavad-gītā? Is that the case? (see turn 15)",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_XSEG_001"
+      ],
+      "source_text_reference": "S13 turn 15",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit question; only a clarifying counter-question in this segment, substantive answer in S14.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750713_RC2_PHILADELPHIA_S13"
+      ],
+      "answered_by_turn_id": "750713_RC2_PHILADELPHIA_S13_T005",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_002",
+        "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S13 turn 5",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn directly answers the Father's question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_XSEG_001",
+      "link_type": "question_answered_by",
+      "from_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_Q_002",
+      "to_segment_id": "750713_RC2_PHILADELPHIA_S14",
+      "to_reference_hint": "Prabhupāda/Jayatīrtha explain the many 'versions/interpretations' of Bhagavad-gītā and why one cannot interpret God's word; Bhagavad-gītā As It Is.",
+      "evidence_span_or_pointer": "S13 turn 15 question 'two hundred versions' + S13 turn 16 'Two hundred verses?'; answer develops in S14.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Question at the segment boundary; answer clearly continues in the next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_XSEG_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_CL_005",
+      "to_segment_id": "750713_RC2_PHILADELPHIA_S14",
+      "to_reference_hint": "The 'you cannot interpret God's order' theme is extended into the discussion of unauthorized interpretation / 'Bhagavad-gītā As It Is' in S14.",
+      "evidence_span_or_pointer": "S13 turns 11-13 (no reinterpretation of God's law) -> S14 (no interpretation; As It Is).",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear thematic continuation across the boundary.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_XSEG_003",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750713_RC2_PHILADELPHIA_S13_SSN_SB_6_3_19",
+      "to_segment_id": "750713_RC2_PHILADELPHIA_S12",
+      "to_reference_hint": "SB 6.3.19 was called for and introduced at the end of S12 ('Dharmaṁ tu sākṣād bhagavat-praṇitām ... Can you find out this verse?') before being recited at the start of S13.",
+      "evidence_span_or_pointer": "S12 closing request for SB 6.3.19 -> S13 opening recitation.",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The verse recitation in S13 fulfills Prabhupāda's request made in S12.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema; the segment is standard doctrinal dialogue with analogies and one scriptural citation, all representable by existing types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750713_RC2_PHILADELPHIA_S13",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use the shared global canonical-concept namespace (Concept_*) by design; all segment-specific nodes use the LECTURE_750713_RC2_PHILADELPHIA_S13 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Christ consciousness is also Kṛṣṇa consciousness / all religions the same if principles followed",
+        "note": "Not present in this target segment (appears in other segments); no risky phrase detected within S13 itself."
+      }
+    ],
+    "risk_level": "low",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "The segment's doctrinal claims (religion is God-given; do not manufacture or reinterpret) are standard and source-grounded. No intimate-līlā, rasa, or jīva/guru-tattva sensitivity present."
+  },
+  "repair_log": [
+    {
+      "issue_type": "missing_required_field",
+      "original_value": "Prabhupāda turns authority_code = P0B (from input speaker_turns)",
+      "corrected_value": "authority_code = P0C for all Prabhupāda conversational nodes; SB citation quoting_context_authority = P0C",
+      "reason": "RC (room conversation) units are inherited as P0C per the mandatory 'Authority is INHERITED, never chosen' rule and the lecture manifest (authority_code P0C). P0B is reserved for Prabhupāda lectures, not conversations.",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Human confirmation of the P0B->P0C authority normalization for this RC unit."
+    ],
+    "minor_improvements": [
+      "Timestamp/char-offset alignment pending.",
+      "Confirm quoted SB 6.3.19 translation wording against canonical registry."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

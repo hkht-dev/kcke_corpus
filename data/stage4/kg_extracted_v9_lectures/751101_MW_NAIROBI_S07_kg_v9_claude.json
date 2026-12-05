@@ -1,0 +1,3373 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_751101_MW_NAIROBI_S07",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "751101_MW_NAIROBI_S07",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "2.1.281",
+    "source_manifest": "751101_MW_NAIROBI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_751101_MW_NAIROBI_S07",
+    "lecture_id": "751101_MW_NAIROBI",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "751101_MW_NAIROBI_S07",
+    "segment_index": 7,
+    "total_segments": 8,
+    "previous_segment_id": "751101_MW_NAIROBI_S06",
+    "next_segment_id": "751101_MW_NAIROBI_S08",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 751101_MW_NAIROBI_S07>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 751101_MW_NAIROBI_S07>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 60,
+    "language_detection_confidence_score_percent": 90,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "mixed"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Primarily English; two untranslated Hindi turns by an Indian lady are present ([Hindi]) plus quoted Sanskrit verses within English.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary); audience devotees and guests",
+    "section_type": "qa_segment",
+    "date": "1975-11-01",
+    "place": "Nairobi",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "751101_MW_NAIROBI / segment S07",
+    "canonical_source_reference": "Morning Walk, Nairobi, 1 November 1975, segment 7",
+    "raw_text_ref": "LECTURE_751101_MW_NAIROBI_S07",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": "KCKE pipeline manifest",
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "751101_MW_NAIROBI",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-11-01",
+    "location": "Nairobi",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "751101_MW_NAIROBI_S07",
+    "segment_index": 7,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Jñāna: The independence is perfect. Prabhupāda: Yes. Everything is perfect. Pūrṇasya pūrṇam ādāya ... Because you are part and parcel of God, you are perfect, but willfully you become imperfect ... [through] ... Cyavana: Not to think, but to know. Prabhupāda: Yes.",
+    "verse_refs": [
+      "BG_10_8"
+    ],
+    "segment_discussed_refs": [
+      "BG_10_8"
+    ],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "BG_10_8"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T001",
+        "speaker": "Jñāna",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The independence is perfect.",
+        "source_text_reference": "S07 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. Everything is perfect. Pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate, pūrṇāt pūrṇam udacyate [Īśo Invocation]. Because you are part and parcel of God, you are perfect, but willfully you become imperfect. Again you willfully become perfect; then you become imperfect.",
+        "source_text_reference": "S07 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T003",
+        "speaker": "Jñāna",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Where does that will come from?",
+        "source_text_reference": "S07 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Will is given to you. Living being means there is will---thinking, feeling and willing. Don't question if you do not know. Everything comes from God. What is the use of \"Where will comes?\" Janmādya asya yataḥ. Ahaṁ sarvasya prabhavo mattaḥ sarvam... Bg. 10.8. Everything is coming from Kṛṣṇa. Kṛṣṇa has got will; you have got will. Why do you ask? This is foolishness. Kṛṣṇa has got His independence; you have got independence. You are a small Kṛṣṇa. A particle of gold is also gold. Everything is there. All chemical composition is there. It has come from Kṛṣṇa. Why you are asking wherefrom it comes?",
+        "source_text_reference": "S07 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T005",
+        "speaker": "Jñāna",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "All living beings are independent, but some choose to serve and some choose to disbelieve. Is that choice...",
+        "source_text_reference": "S07 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes. That is use of independence. Otherwise what is the meaning of independence? The meaning of independence is, \"If I like, I can do. If I do not like, I do not do.\" That is independence... If you are stereotyped, forced to do, that is not independence... So misused independence means ignorance. He does not know that \"If I infect this virus of this disease I'll suffer.\" But he does not know, ignorance. So he infects and he suffers.",
+        "source_text_reference": "S07 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T007",
+        "speaker": "Devotee (6)",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīla Prabhupāda, I was noticing your Śrīmad-Bhāgavatams ... I would like to ... offer my obeisances for such perfected, exalted work from such an exalted personality. All glories to you.",
+        "source_text_reference": "S07 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Hare Kṛṣṇa. [devotees offer obeisances] Thank you very much.",
+        "source_text_reference": "S07 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Try to understand. Make your life successful.",
+        "source_text_reference": "S07 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "That is my endeavor. I am trying to put things how people will understand and they become perfect. That is my endeavor, humble endeavor. That's all.",
+        "source_text_reference": "S07 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Anyway, so this, like sword. The tree is just like sword, and the sinful man is pushed through that tree.",
+        "source_text_reference": "S07 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T021",
+        "speaker": "Jñāna",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Prabhupāda, I've heard that even in hell the people think they are enjoying. Is that right?",
+        "source_text_reference": "S07 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Where you have heard? [laughter]",
+        "source_text_reference": "S07 turn 22",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T024",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "clarification",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Don't think like that.",
+        "source_text_reference": "S07 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T025",
+        "speaker": "Cyavana",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Not to think, but to know.",
+        "source_text_reference": "S07 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751101_MW_NAIROBI_S07_T026",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "confirmation",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes.",
+        "source_text_reference": "S07 turn 26",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "751101_MW_NAIROBI_S07",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_751101_MW_NAIROBI_S07",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Nairobi 1975-11-01 — Segment 7",
+      "work_id": "751101_MW_NAIROBI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 7,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_node_id": "LECTURE_751101_MW_NAIROBI",
+      "source_text_reference": "S07 full segment",
+      "canonical_source_reference": "Morning Walk, Nairobi, 1 November 1975, segment 7",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries and speaker turns explicitly marked in input manifest.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751101_MW_NAIROBI_S07_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — everything is perfect / part and parcel",
+      "work_id": "751101_MW_NAIROBI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_node_id": "LECTURE_751101_MW_NAIROBI_S07",
+      "source_text_reference": "S07 turn 2",
+      "canonical_source_reference": "Morning Walk, Nairobi, 1 Nov 1975, S07 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn marker.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751101_MW_NAIROBI_S07_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — will is given by God / small Kṛṣṇa",
+      "work_id": "751101_MW_NAIROBI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_node_id": "LECTURE_751101_MW_NAIROBI_S07",
+      "source_text_reference": "S07 turn 4",
+      "canonical_source_reference": "Morning Walk, Nairobi, 1 Nov 1975, S07 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn marker; answers audience question.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751101_MW_NAIROBI_S07_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — meaning of independence / misuse means ignorance",
+      "work_id": "751101_MW_NAIROBI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_node_id": "LECTURE_751101_MW_NAIROBI_S07",
+      "source_text_reference": "S07 turn 6",
+      "canonical_source_reference": "Morning Walk, Nairobi, 1 Nov 1975, S07 T006",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda turn marker; answers audience question.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751101_MW_NAIROBI_S07_T026",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — affirms 'to know, not to think'",
+      "work_id": "751101_MW_NAIROBI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 26,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_node_id": "LECTURE_751101_MW_NAIROBI_S07",
+      "source_text_reference": "S07 turn 26",
+      "canonical_source_reference": "Morning Walk, Nairobi, 1 Nov 1975, S07 T026",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Single-word affirmation; meaning depends on prior turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751101_MW_NAIROBI_S07_CIT_001",
+      "node_type": "ScripturalCitation",
+      "label": "Śrī Īśopaniṣad Invocation (pūrṇasya pūrṇam ādāya)",
+      "work_id": "ISO",
+      "chapter_id": null,
+      "verse_id": "ISO_INVOCATION",
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_node_id": "LECTURE_751101_MW_NAIROBI_S07_T002",
+      "source_text_reference": "S07 turn 2",
+      "canonical_source_reference": "Śrī Īśopaniṣad, Invocation",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "utterance_authority_role": null,
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly quoted and tagged [Īśo Invocation] in the transcript.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751101_MW_NAIROBI_S07_CIT_002",
+      "node_type": "ScripturalCitation",
+      "label": "Bhagavad-gītā 10.8 (ahaṁ sarvasya prabhavo)",
+      "work_id": "BG",
+      "chapter_id": "BG_10",
+      "verse_id": "BG_10_8",
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_node_id": "LECTURE_751101_MW_NAIROBI_S07_T004",
+      "source_text_reference": "S07 turn 4",
+      "canonical_source_reference": "Bhagavad-gītā As It Is 10.8",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": null,
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly quoted with 'Bg. 10.8' marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751101_MW_NAIROBI_S07_CIT_003",
+      "node_type": "ScripturalCitation",
+      "label": "Vedānta-sūtra 1.1.2 (janmādy asya yataḥ)",
+      "work_id": "VS",
+      "chapter_id": null,
+      "verse_id": "VS_1_1_2",
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_node_id": "LECTURE_751101_MW_NAIROBI_S07_T004",
+      "source_text_reference": "S07 turn 4",
+      "canonical_source_reference": "Vedānta-sūtra 1.1.2 (also Śrīmad-Bhāgavatam 1.1.1)",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "utterance_authority_role": null,
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted as 'Janmādya asya yataḥ'; reference not explicitly numbered, standard attribution inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_751101_MW_NAIROBI_S07_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Everything is perfect ... Because you are part and parcel of God, you are perfect, but willfully you become imperfect. Again you willfully become perfect; then you become imperfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_ref": "LECTURE_751101_MW_NAIROBI_S07_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Because you are part and parcel of God, you are perfect, but willfully you become imperfect. Again you willfully become perfect; then you become imperfect.",
+      "source_text_reference": "S07 turn 2",
+      "summary": "As part and parcel of God the living entity is constitutionally perfect, but by willful misuse becomes imperfect, oscillating between the two.",
+      "answers_questions": [
+        "Is the living entity's independence/perfection real?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_REL_001",
+        "LECTURE_751101_MW_NAIROBI_S07_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear Prabhupāda statement; jīva-tattva sensitivity requires review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751101_MW_NAIROBI_S07_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Will is given to you. Living being means there is will---thinking, feeling and willing ... Everything is coming from Kṛṣṇa. Kṛṣṇa has got will; you have got will ... You are a small Kṛṣṇa. A particle of gold is also gold.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_ref": "LECTURE_751101_MW_NAIROBI_S07_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Will is given to you. Living being means there is will---thinking, feeling and willing. Everything comes from God ... Kṛṣṇa has got will; you have got will ... You are a small Kṛṣṇa. A particle of gold is also gold. Everything is there ... It has come from Kṛṣṇa.",
+      "source_text_reference": "S07 turn 4",
+      "summary": "Will (thinking, feeling, willing) is given by God; the living being, being part and parcel of Kṛṣṇa ('a small Kṛṣṇa', as a particle of gold is also gold), possesses will and independence derived from Him.",
+      "answers_questions": [
+        "Where does the living being's will come from?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva",
+        "Ontology",
+        "Psychology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_002",
+        "LECTURE_751101_MW_NAIROBI_S07_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_REL_002",
+        "LECTURE_751101_MW_NAIROBI_S07_REL_003",
+        "LECTURE_751101_MW_NAIROBI_S07_REL_006",
+        "LECTURE_751101_MW_NAIROBI_S07_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear teaching but 'small Kṛṣṇa' phrasing is siddhānta-sensitive (jīva/Kṛṣṇa-tattva) and must be qualified as simultaneously one and different.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751101_MW_NAIROBI_S07_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The meaning of independence is, \"If I like, I can do. If I do not like, I do not do.\" ... So misused independence means ignorance ... So he infects and he suffers.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_ref": "LECTURE_751101_MW_NAIROBI_S07_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "The meaning of independence is, \"If I like, I can do. If I do not like, I do not do.\" If you are stereotyped, forced to do, that is not independence ... So misused independence means ignorance. He does not know that \"If I infect this virus of this disease I'll suffer.\" ... So he infects and he suffers.",
+      "source_text_reference": "S07 turn 6",
+      "summary": "Independence means freedom to act or refrain as one chooses; forced action is not independence. Misused independence is ignorance that leads to suffering, illustrated by unknowingly contracting a disease.",
+      "answers_questions": [
+        "What does real independence mean and what follows from misusing it?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ethics and Character",
+        "Psychology",
+        "Epistemology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_004",
+        "LECTURE_751101_MW_NAIROBI_S07_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_REL_004",
+        "LECTURE_751101_MW_NAIROBI_S07_REL_005",
+        "LECTURE_751101_MW_NAIROBI_S07_REL_007",
+        "LECTURE_751101_MW_NAIROBI_S07_REL_012"
+      ],
+      "process_chain_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear definition and causal teaching; jīva-tattva (free will) sensitivity requires review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751101_MW_NAIROBI_S07_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Try to understand. Make your life successful ... I am trying to put things how people will understand and they become perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_ref": "LECTURE_751101_MW_NAIROBI_S07_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Try to understand. Make your life successful. ... That is my endeavor. I am trying to put things how people will understand and they become perfect.",
+      "source_text_reference": "S07 turns 10 and 12",
+      "summary": "Prabhupāda exhorts the devotee to understand the teachings and make his life successful, describing his own mission as presenting knowledge so people may become perfect.",
+      "answers_questions": [
+        "What is Prabhupāda's purpose in presenting these teachings?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_REL_008"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear pastoral/mission statement spanning two adjacent Prabhupāda turns.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751101_MW_NAIROBI_S07_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Don't think like that. / Not to think, but to know. / Yes.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_ref": "LECTURE_751101_MW_NAIROBI_S07_T024",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "CLARIFICATION",
+      "chunk_text_or_pointer": "Prabhupāda: Don't think like that. Cyavana: Not to think, but to know. Prabhupāda: Yes.",
+      "source_text_reference": "S07 turns 24-26",
+      "summary": "Responding to a speculatively-attributed notion ('even in hell people think they are enjoying'), Prabhupāda rejects speculation ('Don't think like that') and affirms the principle of knowing from authority rather than mentally speculating.",
+      "answers_questions": [
+        "Should one rely on speculation or on authoritative knowledge?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_REL_009",
+        "LECTURE_751101_MW_NAIROBI_S07_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Terse exchange; the exact doctrinal content requires inference from short replies and audience line.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751101_MW_NAIROBI_S07_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Fragmentary reference across [break] markers to a hellish sword-like-tree punishment; too incomplete to assert a standalone doctrinal claim. Captured as a story/event reference only.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Anyway, so this, like sword. The tree is just like sword, and the sinful man is pushed through that tree.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "parent_ref": "LECTURE_751101_MW_NAIROBI_S07_T020",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Anyway, so this, like sword. The tree is just like sword, and the sinful man is pushed through that tree.",
+      "source_text_reference": "S07 turn 20",
+      "summary": "Fragmentary reference to a hellish punishment in which a sinful man is pushed through a sword-like tree.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Eschatology",
+        "History / Sacred History"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_STORY_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 55,
+      "confidence_band": "very_low",
+      "confidence_reason": "Fragmentary content surrounded by [break] markers; original object of the reference (a poem discussed with the Indian lady) is not fully recoverable.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_751101_MW_NAIROBI_S07_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "pūrṇa",
+      "legacy_transliteration": null,
+      "base_form": "pūrṇa",
+      "english_gloss": "complete, full, perfect",
+      "grammar_note": "From the Īśopaniṣad Invocation (pūrṇam/pūrṇasya/pūrṇāt).",
+      "source_text_reference": "S07 turn 2",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ConstitutionalCompleteness"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Term drawn from quoted invocation; no word-for-word synonym line supplied.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_IndividualLivingEntity",
+      "label": "Individual living entity (jīva)",
+      "type": "theological_entity",
+      "aliases": [
+        "living being",
+        "soul",
+        "part and parcel of God"
+      ],
+      "sanskrit_labels": [
+        "jīva",
+        "ātmā"
+      ],
+      "description": "The individual spirit soul, part and parcel of the Supreme Lord, possessing will and minute independence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S07 turn 2",
+        "S07 turn 4",
+        "S07 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndividualSoul",
+        "Concept_Jiva",
+        "Concept_LivingEntity"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central subject of the segment; standard jīva-tattva concept, duplicate-merge risk.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeLordKrishna",
+      "label": "Supreme Lord Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "God",
+        "Kṛṣṇa",
+        "the whole"
+      ],
+      "sanskrit_labels": [
+        "Kṛṣṇa",
+        "Bhagavān"
+      ],
+      "description": "The Supreme Personality of Godhead, the unlimited source of everything including the living entities' will and independence.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S07 turn 2",
+        "S07 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremePersonalityOfGodhead"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named as source of everything.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FreeWill",
+      "label": "Will / free will of the living being",
+      "type": "domain_concept",
+      "aliases": [
+        "will",
+        "thinking feeling willing"
+      ],
+      "sanskrit_labels": [],
+      "description": "The faculty of will (thinking, feeling, willing) characteristic of a living being, given by and derived from God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S07 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_INS_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Will",
+        "Concept_Independence"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly defined ('Living being means there is will').",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MarginalIndependence",
+      "label": "Minute/marginal independence of the living being",
+      "type": "domain_concept",
+      "aliases": [
+        "independence",
+        "little independence"
+      ],
+      "sanskrit_labels": [],
+      "description": "The living being's freedom to act or refrain as it chooses; forced action is not independence. A reflection of Kṛṣṇa's independence.",
+      "canonical_definition": "Independence means: if I like, I can do; if I do not like, I do not do.",
+      "definition_source_refs": [
+        "S07 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S07 turn 2",
+        "S07 turn 4",
+        "S07 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Independence",
+        "Concept_FreeWill"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MisuseOfIndependence",
+      "label": "Misuse of independence",
+      "type": "state",
+      "aliases": [
+        "misused independence"
+      ],
+      "sanskrit_labels": [],
+      "description": "Wrong use of the living being's independence, which Prabhupāda equates with ignorance and which results in suffering.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S07 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_INS_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ethics and Character",
+        "Psychology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ignorance",
+        "Concept_MisuseOfFreeWill"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated ('misused independence means ignorance').",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Ignorance",
+      "label": "Ignorance",
+      "type": "state",
+      "aliases": [
+        "ajñāna",
+        "not knowing"
+      ],
+      "sanskrit_labels": [
+        "ajñāna"
+      ],
+      "description": "The condition of not knowing the consequences of one's acts, equated with misuse of independence and leading to suffering.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S07 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Ajnana",
+        "Concept_Nescience"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialSuffering",
+      "label": "Suffering (consequence of misused independence)",
+      "type": "state",
+      "aliases": [
+        "suffering"
+      ],
+      "sanskrit_labels": [],
+      "description": "The result experienced when the living being misuses its independence in ignorance, as when one unknowingly contracts disease.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S07 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Suffering",
+        "Concept_Duhkha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated outcome ('he infects and he suffers').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KnowledgeFromAuthority",
+      "label": "Knowing from authority (vs. mental speculation)",
+      "type": "domain_concept",
+      "aliases": [
+        "to know, not to think"
+      ],
+      "sanskrit_labels": [],
+      "description": "The epistemic principle that truth is to be known from authority, not arrived at by mental speculation ('thinking').",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turns 24-26"
+      ],
+      "source_occurrence_refs": [
+        "S07 turns 24-26"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_INS_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AvaroharaKnowledge",
+        "Concept_ParamparaKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Drawn from a terse exchange; meaning partly inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MentalSpeculation",
+      "label": "Mental speculation ('thinking')",
+      "type": "refuted_view",
+      "aliases": [
+        "speculation",
+        "manodharma"
+      ],
+      "sanskrit_labels": [],
+      "description": "Arriving at conclusions by one's own mental speculation rather than authoritative knowledge; rejected by Prabhupāda ('Don't think like that').",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S07 turn 24"
+      ],
+      "source_occurrence_refs": [
+        "S07 turns 24-26"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_INS_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Hermeneutics and Interpretation"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Speculation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Inferred as the rejected attitude in the exchange.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_751101_MW_NAIROBI_S07_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Because you are part and parcel of God, you are perfect, but willfully you become imperfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "claim_text": "As part and parcel of God the living entity is constitutionally perfect, but by willful misuse of its independence it becomes imperfect.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct conversational statement; jīva-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751101_MW_NAIROBI_S07_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Will is given to you ... Everything comes from God ... It has come from Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "claim_text": "The living being's will (thinking, feeling, willing) is given by God; everything, including will, originates from Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement supported by quoted BG 10.8.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751101_MW_NAIROBI_S07_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa has got will; you have got will ... You are a small Kṛṣṇa. A particle of gold is also gold.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "claim_text": "The living being, as part and parcel of Kṛṣṇa ('a small Kṛṣṇa'), shares Kṛṣṇa's qualities such as will and independence, as a particle of gold is also gold — qualitatively one, while remaining minute and subordinate.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_IC_002"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "'Small Kṛṣṇa' phrasing is siddhānta-sensitive and must be read as qualitative oneness with quantitative difference, not Māyāvāda identity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751101_MW_NAIROBI_S07_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The meaning of independence is, \"If I like, I can do. If I do not like, I do not do.\" If you are stereotyped, forced to do, that is not independence.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "claim_text": "Independence means the freedom to act or not act as one chooses; forced or compelled action is not independence.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit definition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751101_MW_NAIROBI_S07_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So misused independence means ignorance ... So he infects and he suffers.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "claim_text": "Misused independence is ignorance; acting in ignorance (as when one unknowingly contracts a disease) results in suffering.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated causal teaching with illustrative example.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751101_MW_NAIROBI_S07_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "I am trying to put things how people will understand and they become perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "claim_text": "Prabhupāda's endeavor is to present the teachings so that people may understand them and become perfect.",
+      "claim_type": "application",
+      "source_text_reference": "S07 turn 12",
+      "basis_chunk_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement of mission.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751101_MW_NAIROBI_S07_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Don't think like that. / Not to think, but to know. / Yes.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "claim_text": "One should not rely on mental speculation ('thinking') but should know from authority; Prabhupāda affirms this principle.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S07 turns 24-26",
+      "basis_chunk_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_IC_005"
+      ],
+      "evidence_type": "PRABHUPADA_CONFIRMATION",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Built from a terse exchange including an audience line confirmed by Prabhupāda's single 'Yes'; content partly inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "LECTURE_751101_MW_NAIROBI_S07_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751101_MW_NAIROBI_S07_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 2",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_002",
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "LECTURE_751101_MW_NAIROBI_S07_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751101_MW_NAIROBI_S07_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "LECTURE_751101_MW_NAIROBI_S07_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751101_MW_NAIROBI_S07_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct turn-to-claim link; sensitive claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "LECTURE_751101_MW_NAIROBI_S07_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751101_MW_NAIROBI_S07_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "LECTURE_751101_MW_NAIROBI_S07_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751101_MW_NAIROBI_S07_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_006",
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "LECTURE_751101_MW_NAIROBI_S07_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751101_MW_NAIROBI_S07_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 10.8 quoted to support that everything comes from Kṛṣṇa.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority is P0A (BG As It Is); quoting-context authority is the conversation (P0C).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "LECTURE_751101_MW_NAIROBI_S07_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751101_MW_NAIROBI_S07_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "Ontology"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Īśo Invocation cited illustrating completeness/perfection of the whole and its parts.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "LECTURE_751101_MW_NAIROBI_S07_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751101_MW_NAIROBI_S07_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_005"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct turn-to-claim link.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "LECTURE_751101_MW_NAIROBI_S07_T026",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751101_MW_NAIROBI_S07_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S07 turns 24-26",
+      "evidence_type": "PRABHUPADA_CONFIRMATION",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda confirms audience formulation with 'Yes'; content partly inferred.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "Concept_IndividualLivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "SUBORDINATE_TO",
+      "target_node_id": "Concept_SupremeLordKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turns 2 and 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Living entity as part and parcel ('small Kṛṣṇa') is subordinate to and derived from Kṛṣṇa; qualitatively one but subordinate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Simultaneous oneness (qualitative) and difference (quantitative/subordinate) must be preserved; not Māyāvāda identity.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "Concept_IndividualLivingEntity",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_FreeWill",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_002"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "'Living being means there is will---thinking, feeling and willing.'",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "Concept_MisuseOfIndependence",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_MaterialSuffering",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_003"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Misused independence (ignorance) → infection → suffering.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "Concept_KnowledgeFromAuthority",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_MentalSpeculation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S07 turns 24-26",
+      "evidence_type": "PRABHUPADA_CONFIRMATION",
+      "evidence_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "'Not to think, but to know' — knowing from authority contrasted with speculation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751101_MW_NAIROBI_S07_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "source_node_id": "LECTURE_751101_MW_NAIROBI_S07_STORY_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "NARRATED_BY",
+      "target_node_id": "LECTURE_751101_MW_NAIROBI_S07_T020",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S07 turn 20",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": true,
+      "confidence_score_percent": 55,
+      "confidence_band": "very_low",
+      "confidence_reason": "Fragmentary sword-tree reference narrated by Prabhupāda across [break] markers.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_751101_MW_NAIROBI_S07_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turn 2",
+      "canonical_source_reference": "Morning Walk, Nairobi, 1 Nov 1975, S07 T002",
+      "raw_text_pointer": "Because you are part and parcel of God, you are perfect, but willfully you become imperfect.",
+      "short_evidence_phrase": "part and parcel of God, you are perfect",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda utterance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751101_MW_NAIROBI_S07_EV_002",
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turn 4",
+      "canonical_source_reference": "Morning Walk, Nairobi, 1 Nov 1975, S07 T004",
+      "raw_text_pointer": "Will is given to you ... Everything is coming from Kṛṣṇa ... You are a small Kṛṣṇa. A particle of gold is also gold.",
+      "short_evidence_phrase": "You are a small Kṛṣṇa; a particle of gold is also gold",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda utterance; sensitive phrasing.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751101_MW_NAIROBI_S07_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turn 6",
+      "canonical_source_reference": "Morning Walk, Nairobi, 1 Nov 1975, S07 T006",
+      "raw_text_pointer": "So misused independence means ignorance ... So he infects and he suffers.",
+      "short_evidence_phrase": "misused independence means ignorance",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda utterance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751101_MW_NAIROBI_S07_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turns 24-26",
+      "canonical_source_reference": "Morning Walk, Nairobi, 1 Nov 1975, S07 T024-T026",
+      "raw_text_pointer": "Prabhupāda: Don't think like that. Cyavana: Not to think, but to know. Prabhupāda: Yes.",
+      "short_evidence_phrase": "Not to think, but to know — Yes",
+      "evidence_type": "PRABHUPADA_CONFIRMATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 70,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda's content is confined to 'Don't think like that' and 'Yes'; the fuller formulation is the audience's, which he confirms.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751101_MW_NAIROBI_S07_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S07 turns 10 and 12",
+      "canonical_source_reference": "Morning Walk, Nairobi, 1 Nov 1975, S07 T010/T012",
+      "raw_text_pointer": "Try to understand. Make your life successful ... I am trying to put things how people will understand and they become perfect.",
+      "short_evidence_phrase": "trying to put things how people will understand and become perfect",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Verbatim Prabhupāda utterance.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_751101_MW_NAIROBI_S07_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Śrī Īśopaniṣad",
+      "source_reference": "Śrī Īśopaniṣad, Invocation",
+      "citation_text_or_pointer": "S07 turn 2",
+      "quoted_text_as_appears": "Pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate, pūrṇāt pūrṇam udacyate",
+      "quoted_text_iast": "pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate / pūrṇāt pūrṇam udacyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "[Īśo Invocation]",
+      "appears_in_paragraph_id": "LECTURE_751101_MW_NAIROBI_S07_T002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_ConstitutionalCompleteness",
+        "Concept_IndividualLivingEntity"
+      ],
+      "normalized_reference_candidate": "Śrī Īśopaniṣad Invocation (also Bṛhadāraṇyaka Upaniṣad 5.1.1)",
+      "quoted_source_work_type": "upanisad",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "pūrṇasya pūrṇam ādāya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrī Īśopaniṣad",
+      "canonical_passage_candidate_id": "ISO_INVOCATION",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 82,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 turn 2",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly tagged invocation quote.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751101_MW_NAIROBI_S07_CIT_002",
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "Bhagavad-gītā 10.8",
+      "citation_text_or_pointer": "S07 turn 4",
+      "quoted_text_as_appears": "Ahaṁ sarvasya prabhavo mattaḥ sarvam...",
+      "quoted_text_iast": "ahaṁ sarvasya prabhavo mattaḥ sarvaṁ pravartate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 10.8",
+      "appears_in_paragraph_id": "LECTURE_751101_MW_NAIROBI_S07_T004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_T004"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeLordKrishna",
+        "Concept_FreeWill"
+      ],
+      "normalized_reference_candidate": "BG 10.8",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "ahaṁ sarvasya prabhavo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_10_8",
+      "linked_prabhupada_translation_node_candidate_id": "BG_10_8_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_10_8_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit 'Bg. 10.8' reference with opening words quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751101_MW_NAIROBI_S07_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Vedānta-sūtra",
+      "source_reference": "Vedānta-sūtra 1.1.2",
+      "citation_text_or_pointer": "S07 turn 4",
+      "quoted_text_as_appears": "Janmādya asya yataḥ",
+      "quoted_text_iast": "janmādy asya yataḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": null,
+      "appears_in_paragraph_id": "LECTURE_751101_MW_NAIROBI_S07_T004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_T004"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_SupremeLordKrishna"
+      ],
+      "normalized_reference_candidate": "Vedānta-sūtra 1.1.2 (also Śrīmad-Bhāgavatam 1.1.1)",
+      "quoted_source_work_type": "vedanta_sutra",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": "Vyāsadeva",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "janmādy asya yataḥ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Vedānta-sūtra",
+      "canonical_passage_candidate_id": "VS_1_1_2",
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S07 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Quoted without explicit reference number; standard attribution (VS 1.1.2 / SB 1.1.1) inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_751101_MW_NAIROBI_S07_ANALOGY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "A particle of gold is also gold",
+      "source_domain": "gold and its particles",
+      "target_domain": "Kṛṣṇa and the living entity",
+      "analogy_summary": "As a small particle of gold is still gold (same quality), the living entity, being part and parcel of Kṛṣṇa, shares Kṛṣṇa's qualities such as will and independence — 'a small Kṛṣṇa.'",
+      "illustrates_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_IndividualLivingEntity",
+        "Concept_SupremeLordKrishna"
+      ],
+      "source_text_reference": "S07 turn 4",
+      "limitations": "The analogy conveys qualitative sameness only; it does not imply quantitative equality — the living entity is minute and subordinate, Kṛṣṇa unlimited. It must not be read as Māyāvāda identity.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit analogy; theologically sensitive, requires qualification.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_751101_MW_NAIROBI_S07_ANALOGY_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "example_comparison",
+      "title_or_label": "Unknowingly contracting an infectious disease",
+      "source_domain": "infection by a virus/disease",
+      "target_domain": "misuse of independence in ignorance",
+      "analogy_summary": "As one who does not know that exposure to a virus brings disease nonetheless suffers after being infected, so one who misuses independence in ignorance suffers the consequences.",
+      "illustrates_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_MisuseOfIndependence",
+        "Concept_Ignorance",
+        "Concept_MaterialSuffering"
+      ],
+      "source_text_reference": "S07 turn 6",
+      "limitations": "Illustrates the inevitability of consequence from ignorant action; not a full account of karma or disease etiology.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit illustrative comparison.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_751101_MW_NAIROBI_S07_REFUTEDVIEW_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Speculative claim that 'even in hell people think they are enjoying', mis-attributed to Prabhupāda",
+      "view_summary": "The audience member (Jñāna) says he 'heard' that even in hell people think they are enjoying, believing it to be Prabhupāda's own words. Prabhupāda asks where he heard it and tells him 'Don't think like that', rejecting the speculative attribution and the speculative mode of knowing.",
+      "who_or_what_holds_view": "Audience member (Jñāna) — speculative/mis-remembered notion",
+      "refuted_by_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_007"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_007"
+      ],
+      "source_text_reference": "S07 turns 21-26",
+      "refutation_reason": "Prabhupāda disowns the statement and corrects the method: one should not speculate ('think') but know from authority.",
+      "domain_tags": [
+        "Epistemology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 65,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda rejects the speculative attribution/mode but does not explicitly rule on the content's truth; interpretation needed.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_751101_MW_NAIROBI_S07_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Misused independence leading to suffering",
+      "process_type": "karmic_causal_sequence",
+      "source_text_reference": "S07 turn 6",
+      "central_claim_id": "LECTURE_751101_MW_NAIROBI_S07_CL_005",
+      "related_concept_ids": [
+        "Concept_MarginalIndependence",
+        "Concept_MisuseOfIndependence",
+        "Concept_Ignorance",
+        "Concept_MaterialSuffering"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_751101_MW_NAIROBI_S07_PC_001_STEP_001",
+          "step_label": "possesses independence",
+          "step_description": "The living being has independence — freedom to act or refrain as it likes.",
+          "source_text_reference": "S07 turn 6",
+          "related_concept_ids": [
+            "Concept_MarginalIndependence"
+          ],
+          "leads_to_step_id": "LECTURE_751101_MW_NAIROBI_S07_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_751101_MW_NAIROBI_S07_PC_001_STEP_002",
+          "step_label": "misuses independence",
+          "step_description": "The living being misuses that independence, which is ignorance.",
+          "source_text_reference": "S07 turn 6",
+          "related_concept_ids": [
+            "Concept_MisuseOfIndependence",
+            "Concept_Ignorance"
+          ],
+          "leads_to_step_id": "LECTURE_751101_MW_NAIROBI_S07_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_751101_MW_NAIROBI_S07_PC_001_STEP_003",
+          "step_label": "acts in ignorance",
+          "step_description": "Not knowing the consequence, he performs the harmful act (as one unknowingly exposes himself to a virus).",
+          "source_text_reference": "S07 turn 6",
+          "related_concept_ids": [
+            "Concept_Ignorance"
+          ],
+          "leads_to_step_id": "LECTURE_751101_MW_NAIROBI_S07_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_751101_MW_NAIROBI_S07_PC_001_STEP_004",
+          "step_label": "suffers",
+          "step_description": "He suffers the resulting consequence.",
+          "source_text_reference": "S07 turn 6",
+          "related_concept_ids": [
+            "Concept_MaterialSuffering"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence clearly implied by 'misused independence means ignorance ... he infects and he suffers.'",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_751101_MW_NAIROBI_S07_INS_001",
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that will and independence are given by and derived from Kṛṣṇa, the source of everything; do not needlessly speculate about where they come from.",
+      "basis_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_FreeWill",
+        "Concept_SupremeLordKrishna"
+      ],
+      "source_text_reference": "S07 turn 4",
+      "application_domains": [
+        "devotee_training",
+        "study_material",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Derived from direct teaching on origin of will.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_751101_MW_NAIROBI_S07_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not misuse your independence in ignorance, for that leads to suffering; use independence rightly.",
+      "basis_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_MarginalIndependence",
+        "Concept_MisuseOfIndependence"
+      ],
+      "source_text_reference": "S07 turn 6",
+      "application_domains": [
+        "spiritual_counseling",
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Implied practical conclusion of the causal teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_751101_MW_NAIROBI_S07_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Try to understand the teachings and make your life successful.",
+      "basis_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_006"
+      ],
+      "related_concept_ids": [],
+      "source_text_reference": "S07 turn 10",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct exhortation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_751101_MW_NAIROBI_S07_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "authority_instruction",
+      "instruction": "Do not speculate ('think'); know from authority.",
+      "basis_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_KnowledgeFromAuthority",
+        "Concept_MentalSpeculation"
+      ],
+      "source_text_reference": "S07 turns 24-26",
+      "application_domains": [
+        "epistemology",
+        "devotee_training"
+      ],
+      "evidence_type": "PRABHUPADA_CONFIRMATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 68,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Derived from terse exchange; audience line confirmed by Prabhupāda's 'Yes'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_751101_MW_NAIROBI_S07_STORY_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "scriptural_episode",
+      "title_or_short_label": "Sinful man pushed through a sword-like tree (hellish punishment)",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A fragmentary reference, following discussion of a poem, to a hellish punishment in which a tree is like a sword and the sinful man is pushed through it.",
+      "characters_or_persons": [
+        "sinful man"
+      ],
+      "places": [
+        "hell (naraka)"
+      ],
+      "time_context": null,
+      "source_text_reference": "S07 turn 20",
+      "teaching_purpose": "warns_against",
+      "related_claim_ids": [],
+      "related_concept_ids": [],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 55,
+      "confidence_band": "very_low",
+      "senior_review_required": true,
+      "confidence_reason": "Highly fragmentary reference between [break] markers; original context (a discussed poem) not fully recoverable.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Not tied to an explicit source-backed claim; should not be used doctrinally without verification.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Jiva-tattva",
+    "Theology / Bhagavat-tattva",
+    "Ontology",
+    "Psychology",
+    "Ethics and Character",
+    "Epistemology",
+    "Eschatology",
+    "Preaching and Mission Layer",
+    "Scriptural Citation Layer"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_751101_MW_NAIROBI_S07_SF_001",
+      "topic": "jiva-tattva / Krishna-tattva",
+      "detail": "'You are a small Kṛṣṇa. A particle of gold is also gold.' Must be preserved as simultaneous oneness (quality) and difference (quantity/subordination), not as Māyāvāda identity.",
+      "related_node_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_003",
+        "LECTURE_751101_MW_NAIROBI_S07_ANALOGY_001",
+        "LECTURE_751101_MW_NAIROBI_S07_REL_010"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "LECTURE_751101_MW_NAIROBI_S07_SF_002",
+      "topic": "free will / independence of the jīva",
+      "detail": "Teaching on the living being's independence, its misuse, and perfection/imperfection oscillation is jīva-tattva sensitive.",
+      "related_node_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_001",
+        "LECTURE_751101_MW_NAIROBI_S07_CL_004",
+        "LECTURE_751101_MW_NAIROBI_S07_CL_005"
+      ],
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status is PENDING_ALIGNMENT. Segment-prefixed IDs and turn references preserve alignment.",
+      "impact": "none",
+      "action_required": "later timestamp alignment pass"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start/char_end",
+      "description": "Character offsets not provided in the input manifest.",
+      "impact": "low",
+      "action_required": "optional offset population during ingestion"
+    },
+    {
+      "gap_type": "hindi_turns",
+      "layer_or_field": "speaker_turns T015/T017",
+      "description": "Two Indian-lady turns are marked [Hindi] with no transcribed/translated content; a surrounding poem referenced by Prabhupāda (T016/T018/T020) is not fully recoverable.",
+      "impact": "medium",
+      "action_required": "obtain original-language transcript for the Hindi exchange"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input speaker_turns labeled Prabhupāda turns as P0B, but the lecture manifest and authority-inheritance rule classify this Morning Walk unit as P0C (SRILA_PRABHUPADA_CONVERSATIONAL weight, cannot define siddhānta). All emitted nodes use P0C per the inheritance rule; a human may review whether any statement warrants higher authority.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "jīva-tattva and Kṛṣṇa-tattva are present (part-and-parcel perfection, 'small Kṛṣṇa', free will). senior_review_required set true on affected nodes.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "RISKY_SIDDHANTA_PHRASE",
+      "detail": "'You are a small Kṛṣṇa. A particle of gold is also gold.' Risk of Māyāvāda misreading; must be qualified as acintya-bhedābheda (simultaneous oneness and difference).",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Multiple [break] markers (after T015, T018) and untranslated [Hindi] turns interrupt the segment; the sword-tree reference (T020) is fragmentary.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The free-will/independence discussion continues from S06 (Cyavana/Jñāna questions); cross-segment link candidates recorded.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "IS_DEFINED_BY (REL_011) used for concept-to-concept definition; within the concept-verb set but flagged for vocabulary review.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 10,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "WARNING",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Untranslated Hindi turns and [break] fragments reduce confidence on the sword-tree story; relationship vocabulary includes one non-standard concept verb (IS_DEFINED_BY) flagged for review."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_751101_MW_NAIROBI_S07_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_751101_MW_NAIROBI_S07_T003",
+      "question_text_or_pointer": "Where does that will come from?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta"
+    },
+    {
+      "question_id": "LECTURE_751101_MW_NAIROBI_S07_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_751101_MW_NAIROBI_S07_T003",
+      "question_text_or_pointer": "Where does that will come from?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S07 turn 3",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question answered in the next Prabhupāda turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_751101_MW_NAIROBI_S07_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_751101_MW_NAIROBI_S07_T005",
+      "question_text_or_pointer": "All living beings are independent, but some choose to serve and some choose to disbelieve. Is that choice...",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S07 turn 5",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Audience question trails off but is clearly answered by Prabhupāda in the next turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_751101_MW_NAIROBI_S07_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_751101_MW_NAIROBI_S07_T021",
+      "question_text_or_pointer": "I've heard that even in hell the people think they are enjoying. Is that right?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S07 turn 21",
+      "confidence_score_percent": 80,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Answered (rejected) by Prabhupāda; speculative attribution flagged as refuted view.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_751101_MW_NAIROBI_S07_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_10_8"
+      ],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "answered_by_turn_id": "LECTURE_751101_MW_NAIROBI_S07_T004",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_002",
+        "LECTURE_751101_MW_NAIROBI_S07_CL_003"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S07 turn 4",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer that will comes from God/Kṛṣṇa.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_751101_MW_NAIROBI_S07_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "answered_by_turn_id": "LECTURE_751101_MW_NAIROBI_S07_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_004",
+        "LECTURE_751101_MW_NAIROBI_S07_CL_005"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S07 turn 6",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer defining independence and its misuse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_751101_MW_NAIROBI_S07_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751101_MW_NAIROBI_S07"
+      ],
+      "answered_by_turn_id": "LECTURE_751101_MW_NAIROBI_S07_T022",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_751101_MW_NAIROBI_S07_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S07 turns 22-24",
+      "confidence_score_percent": 70,
+      "senior_review_required": true,
+      "confidence_band": "low",
+      "confidence_reason": "Prabhupāda does not affirm the premise; he questions its source and says 'Don't think like that.'",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_751101_MW_NAIROBI_S07_XSL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_751101_MW_NAIROBI_S07_T002",
+      "to_segment_id": "751101_MW_NAIROBI_S06",
+      "to_reference_hint": "S06 discussion of living being's independence, misuse, and perfection (Cyavana/Jñāna: 'If God is perfect, why didn't He make us perfect?')",
+      "evidence_span_or_pointer": "S07 T001-T002: 'The independence is perfect.' / 'Everything is perfect ... willfully you become imperfect.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "The perfection/independence thread clearly continues from S06.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_751101_MW_NAIROBI_S07_XSL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_751101_MW_NAIROBI_S07_T021",
+      "to_segment_id": "751101_MW_NAIROBI_S01",
+      "to_reference_hint": "S01 opening: 'They are sleeping. They are thinking they are enjoying.' — related 'thinking they enjoy' motif Jñāna may be recalling.",
+      "evidence_span_or_pointer": "S07 T021/T023: 'I've heard that even in hell the people think they are enjoying ... I thought that that was your own words.'",
+      "confidence_score_percent": 55,
+      "senior_review_required": true,
+      "confidence_band": "very_low",
+      "confidence_reason": "Possible back-reference to an earlier 'thinking they enjoy' remark; attribution uncertain and disowned by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No unrepresentable domain, node, relationship, or chunk/claim type emerged; all content maps to existing jīva-tattva, theology, psychology, epistemology, and eschatology categories.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_751101_MW_NAIROBI_S07",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept IDs use canonical registry naming (Concept_*) by design; all source-structure/claim/evidence/relationship/citation IDs are segment-prefixed."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_010 (SUBORDINATE_TO) carries acintya-bhedābheda sensitivity — direction correct, doctrine requires review."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "You are a small Kṛṣṇa. A particle of gold is also gold."
+    ],
+    "risk_level": "high",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "The living entity is qualitatively one with Kṛṣṇa (part and parcel) yet eternally minute and subordinate — simultaneous oneness and difference; it never becomes equal to or identical with Kṛṣṇa.",
+    "notes": "Preserve verbatim quote; attach qualification to prevent Māyāvāda misreading."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 1 further block(s). Merged: question_nodes (+3); answer_nodes taken from continuation; cross_segment_link_candidates taken from continuation; emergent_discoveries taken from continuation; id_validation taken from continuation; relationship_direction_validation taken from continuation; siddhanta_risk_validation taken from continuation; repair_log taken from continuation; postprocessing_status taken from continuation; overall_status taken from continuation; validation_report taken from continuation. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-02T01:02:37"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Obtain the untranslated Hindi turns (T015/T017) and the poem context to recover the sword-tree reference.",
+      "Senior review of the 'small Kṛṣṇa' / 'particle of gold' teaching for acintya-bhedābheda qualification."
+    ],
+    "minor_improvements": [
+      "Populate char offsets during ingestion.",
+      "Review non-standard concept verb IS_DEFINED_BY against the controlled vocabulary."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

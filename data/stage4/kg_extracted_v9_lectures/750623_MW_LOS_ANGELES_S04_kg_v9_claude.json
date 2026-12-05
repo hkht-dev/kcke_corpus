@@ -1,0 +1,4665 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "750623_MW_LOS_ANGELES_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 98,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750623_MW_LOS_ANGELES_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750623_MW_LOS_ANGELES.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750623_MW_LOS_ANGELES_S04",
+    "lecture_id": "750623_MW_LOS_ANGELES",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750623_MW_LOS_ANGELES_S04",
+    "segment_index": 4,
+    "total_segments": 12,
+    "previous_segment_id": "750623_MW_LOS_ANGELES_S03",
+    "next_segment_id": "750623_MW_LOS_ANGELES_S05",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750623_MW_LOS_ANGELES_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750623_MW_LOS_ANGELES_S04>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "Predominantly English morning-walk conversation; Bengali verses (Prema-vivarta, CC Madhya 22.31) and Sanskrit verses (BG, smṛti) quoted within the English discourse; brief untranscribed Hindi asides marked [Hindi].",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (with disciples and an Indian guest)",
+    "section_type": "qa_segment",
+    "date": "1975-06-23",
+    "place": "Los Angeles",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750623_MW_LOS_ANGELES",
+    "canonical_source_reference": "Morning Walk, Los Angeles, June 23, 1975, segment S04",
+    "raw_text_ref": "750623_MW_LOS_ANGELES_S04",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "txt",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750623_MW_LOS_ANGELES",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-06-23",
+    "location": "Los Angeles",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750623_MW_LOS_ANGELES_S04",
+    "segment_index": 4,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Target segment text as delimited in the input between the EXTRACT markers (Prema-vivarta verse and māyā/Kṛṣṇa teaching, CC Madhya 22.31, institution free of māyā, small-fire/initiation teaching, Theological Union dating digression, and the śūdra→dvija→brāhmaṇa→Vaiṣṇava reformation teaching with BG 7.3 and BG 4.9).",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "750623_MW_LOS_ANGELES_S04_T000A",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Prema-vivarta verse recitation + 'As soon as you forget Kṛṣṇa, then māyā is there...' through CC Madhya 22.31 and 'You understand Bengali?'",
+        "source_text_reference": "S04 opening teaching turn (before 'Harikeśa: I know that verse.')",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_MW_LOS_ANGELES_S04_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[chuckles] That's... You know it eternally?",
+        "source_text_reference": "S04 turn T002",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_MW_LOS_ANGELES_S04_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "That's all right. So we have to set such institution that māyāra nāhi adhikāra, no more jurisdiction of māyā. That is perfect.",
+        "source_text_reference": "S04 turn T004",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_MW_LOS_ANGELES_S04_T005",
+        "speaker": "Bahulāśva",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "confirmation",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "We must keep very high standards.",
+        "source_text_reference": "S04 turn T005",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_MW_LOS_ANGELES_S04_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh, yes. Harer nāma Cc. Ādi 17.21. There is also vegetable.",
+        "source_text_reference": "S04 turn T006",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_MW_LOS_ANGELES_S04_T012",
+        "speaker": "Indian guest",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...to teach a religious course which is a Vedic culture first needs devotion, second needs knowledge. And I need both of them. I lack both of them. But still, I can support this kind of...",
+        "source_text_reference": "S04 turn T012",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_MW_LOS_ANGELES_S04_T013",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "That I was explaining. Because you have a little desire to know... small fire... fan it... blazing fire. Kali-yuga... whenever there is a little tendency of becoming brāhmaṇa, we take it, accept... Initiation means... 'Take it, accept him, and fan it.'... not that 'Now I am initiated, I become perfect.'",
+        "source_text_reference": "S04 turn T013",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750623_MW_LOS_ANGELES_S04_T025",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, dried up, but they must agree to follow. Otherwise, it is dead... Saṁskāra, reformation, that makes a twice-born... Everyone is born śūdra... the father is the spiritual master, and the mother is Vedic knowledge... becomes a brāhmaṇa... then he becomes Vaiṣṇava... BG 7.3... understand Kṛṣṇa... back to Godhead... BG 4.9.",
+        "source_text_reference": "S04 turn T025",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750623_MW_LOS_ANGELES_S04",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_SEG",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk LA 1975-06-23 Segment S04",
+      "work_id": "750623_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_node_id": "750623_MW_LOS_ANGELES",
+      "source_text_reference": "S04 full segment",
+      "canonical_source_reference": "Morning Walk, Los Angeles, June 23, 1975, S04",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity and boundaries explicitly delimited in input.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T013",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — small fire / initiation answer",
+      "work_id": "750623_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 13,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_SEG",
+      "source_text_reference": "S04 turn T013",
+      "canonical_source_reference": "Morning Walk, LA, 1975-06-23, S04 T013",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — reformation / twice-born teaching",
+      "work_id": "750623_MW_LOS_ANGELES",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 25,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_SEG",
+      "source_text_reference": "S04 turn T025",
+      "canonical_source_reference": "Morning Walk, LA, 1975-06-23, S04 T025",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker in transcript; sensitive guru/liberation content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_001",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "kṛṣṇa-bhuliyā-jīva bhoga-vāñchā kare / pāśate māyāra tare jāpaṭiyā dhare [Prema-vivarta] ... As soon as you forget Kṛṣṇa, then māyā is there, 'Yes, please come here.' Finished.",
+      "english_rendering_for_retrieval": "The moment the living entity forgets Kṛṣṇa and desires material enjoyment, māyā immediately seizes it.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_T000A",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CAUSAL_CLAIM",
+      "chunk_text_or_pointer": "As soon as you forget Kṛṣṇa, then māyā is there... If you are not in Kṛṣṇa, then you are in māyā. And if you are in Kṛṣṇa, there is no māyā.",
+      "source_text_reference": "S04 opening teaching turn",
+      "summary": "Forgetting Kṛṣṇa and desiring enjoyment causes māyā to capture the living entity; there are only two positions — Kṛṣṇa or māyā.",
+      "answers_questions": [
+        "How does the living entity fall under māyā?"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Ontology",
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_001",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_001",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_002"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_003"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with supporting quoted verse; conversational register and sensitive jīva/māyā topic lower score.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_002",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "kṛṣṇa sūrya-sama, māyā andhakāra, yāhān kṛṣṇa tāhān nāhi māyāra adhikāra [Cc. Madhya 22.31] ... That is our Back to Godhead motto, 'Where there is Kṛṣṇa, there is no nescience.'",
+      "english_rendering_for_retrieval": "Kṛṣṇa is like the sun and māyā is darkness; where Kṛṣṇa is present māyā has no jurisdiction.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_T000A",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Yāhān kṛṣṇa, sūrya-tāhān, nāhi māyāra adhikāra. That is our Back to Godhead motto, 'Where there is Kṛṣṇa, there is no nescience.'",
+      "source_text_reference": "S04 opening teaching turn (CC Madhya 22.31)",
+      "summary": "Kṛṣṇa compared to the sun and māyā to darkness; in Kṛṣṇa's presence māyā (nescience) has no jurisdiction.",
+      "answers_questions": [
+        "What is the relationship between Kṛṣṇa and māyā?"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_003",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_004",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly quoted CC verse with explanation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_003",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "So we have to set such institution that māyāra nāhi adhikāra, no more jurisdiction of māyā. That is perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "So we have to set such institution that māyāra nāhi adhikāra, no more jurisdiction of māyā. That is perfect.",
+      "source_text_reference": "S04 turn T004",
+      "summary": "The institution (College of Vedic Science / ISKCON) should be set up so that māyā has no jurisdiction over it.",
+      "answers_questions": [
+        "What standard should the institution meet?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sādhana and Practice",
+        "Sociology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_004"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated instruction in Prabhupāda's turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Because you have a little desire to know, so that we have to take, a small fire, and we have to fan it. Then it will come blazing fire. Kali-yuga means actually there is no brāhmaṇa, but whenever there is a little tendency of becoming brāhmaṇa, we take it, accept.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Because you have a little desire to know... a small fire, and we have to fan it. Then it will come blazing fire. Kali-yuga... whenever there is a little tendency of becoming brāhmaṇa, we take it, accept... Wherever there is little chance, we take advantage. That is our process.",
+      "source_text_reference": "S04 turn T013",
+      "summary": "A little desire to know Kṛṣṇa is like a small fire that must be fanned into a blazing fire; in Kali-yuga, wherever a slight tendency toward brahminical qualification appears, the movement accepts and develops it.",
+      "answers_questions": [
+        "Why accept persons who lack devotion and knowledge?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Epistemology",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_005"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_006",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_020"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated analogy and principle in answer turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Initiation means just to see, 'Here is a little chance. He is coming forward. Take it, accept him, and fan it.' This is initiation, not that 'Now I am initiated, I become perfect.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_T013",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Initiation means just to see, 'Here is a little chance. He is coming forward. Take it, accept him, and fan it.' This is initiation, not that 'Now I am initiated, I become perfect.'",
+      "source_text_reference": "S04 turn T013",
+      "summary": "Initiation means recognizing a candidate's small readiness and nurturing it; it is not an instantaneous attainment of perfection.",
+      "answers_questions": [
+        "What does initiation mean?"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science",
+        "Hermeneutics and Interpretation"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated definition of initiation; guru/dīkṣā-tattva sensitivity warrants senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Well, dried up, but they must agree to follow. Otherwise, it is dead.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Well, dried up, but they must agree to follow. Otherwise, it is dead.",
+      "source_text_reference": "S04 turn T025",
+      "summary": "Other theological groups can be revived only if they agree to follow (the regulative principles); otherwise they remain spiritually dead.",
+      "answers_questions": [
+        "Can the dried-up theological groups be revived?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_007"
+      ],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; 'follow' object (regulative principles) inferred from lecture context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "...na jāyate śūdraḥ saṁskārād bhaved dvijaḥ, vedo-pathad bhaved vipro brahmā jānātīti brāhmaṇaḥ. Everyone is born śūdra, and by undergoing the reformation process, he becomes twice-born. The father is the spiritual master, and the mother is Vedic knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Everyone is born śūdra, and by undergoing the reformation process (saṁskāra), he becomes twice-born (dvija). The father is the spiritual master, and the mother is Vedic knowledge. First birth is from ordinary father and mother — that even cats and dogs get; that janma is śūdra janma.",
+      "source_text_reference": "S04 turn T025",
+      "summary": "Everyone is born a śūdra; reformation (saṁskāra) produces the twice-born, whose second father is the spiritual master and second mother is Vedic knowledge; the first (bodily) birth is śūdra birth shared even by animals.",
+      "answers_questions": [
+        "How does one become twice-born / a brāhmaṇa?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Epistemology",
+        "Education"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_008",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_009",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_008",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_009",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_017",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_018"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with quoted smṛti verse; guru-tattva (spiritual master as father) sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Then he is allowed to study the Vedic literatures. Vedo-pathad bhaved vipraḥ. And when, by studying, he understand the Brahman, then he becomes brāhmaṇa... And then, after becoming a brāhmaṇa, when he understands Kṛṣṇa, then he becomes Vaiṣṇava.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "Then he is allowed to study the Vedic literatures... when he understand the Brahman, then he becomes brāhmaṇa (Brahmā jānātīti brāhmaṇaḥ). And then, after becoming a brāhmaṇa, when he understands Kṛṣṇa, then he becomes Vaiṣṇava.",
+      "source_text_reference": "S04 turn T025",
+      "summary": "After second birth one studies Vedic literature and, realizing Brahman, becomes a brāhmaṇa; the brāhmaṇa who then understands Kṛṣṇa becomes a Vaiṣṇava.",
+      "answers_questions": [
+        "What is the progression from dvija to Vaiṣṇava?"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Bhakti Science",
+        "Soteriology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_011",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_012"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_010",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_011"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated progression; Kṛṣṇa-tattva / Vaiṣṇava-definition sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye [Bg. 7.3]. Siddha means to understand Brahman, and yatatām api siddhānām, and after becoming siddha, one who drives further ahead, out of many of them, one can understand Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 9,
+      "chunk_type": "SCRIPTURAL_CITATION",
+      "chunk_text_or_pointer": "Manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye. Siddha means to understand Brahman, and yatatām api siddhānām, after becoming siddha, one who drives further ahead, out of many of them, one can understand Kṛṣṇa.",
+      "source_text_reference": "S04 turn T025 (BG 7.3)",
+      "summary": "Per BG 7.3, among thousands one strives for perfection (siddhi = Brahman realization), and among the perfected, rarely one truly understands Kṛṣṇa.",
+      "answers_questions": [
+        "How rare is understanding Kṛṣṇa?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_013"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_012",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_019"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_002"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted BG verse with gloss; Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "So we are aiming to that destination = to understand Kṛṣṇa... And as soon as you understand Kṛṣṇa, you are fit for going back to home, back to Godhead. Tyaktvā dehaṁ punar janma naiti mām eti [Bg. 4.9].",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 10,
+      "chunk_type": "SIDDHANTA_CONCLUSION",
+      "chunk_text_or_pointer": "So we are aiming to that destination = to understand Kṛṣṇa. And then it will be perfect. And as soon as you understand Kṛṣṇa, you are fit for going back to home, back to Godhead. Tyaktvā dehaṁ punar janma naiti mām eti.",
+      "source_text_reference": "S04 turn T025 (BG 4.9)",
+      "summary": "The destination of the whole process is to understand Kṛṣṇa; one who understands Kṛṣṇa, upon leaving the body, does not take rebirth but attains Him (BG 4.9).",
+      "answers_questions": [
+        "What is the final goal of this process?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology",
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_014"
+      ],
+      "relationship_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_014",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_REL_015"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_INS_004"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted BG 4.9 with conclusion; liberation / Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_011",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Social/logistical small talk: brief 'Harer nāma... there is also vegetable' remark followed by devotees naming sea life (seaweed, clams, barnacles, mussels, crabs) during the walk, and a digression about when the Graduate Theological Union was founded ('62 vs '52). No doctrinal, practical, or narrative claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Revatīnandana: Seaweed. Sudāmā: Clams. ... Prabhupāda: '62 ... Bahulāśva: 1952, I think. ...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "parent_ref": "LECTURE_750623_MW_LOS_ANGELES_S04_SEG",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 11,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Walk small talk about visible sea life and dating of the Theological Union.",
+      "source_text_reference": "S04 turns T007–T011 and T014–T023",
+      "summary": "Incidental conversation; no extractable claim.",
+      "answers_questions": [],
+      "domain_tags": [],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly incidental; no doctrinal content.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750623_MW_LOS_ANGELES_S04_ST_maya",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "māyā",
+      "legacy_transliteration": null,
+      "base_form": "māyā",
+      "english_gloss": "illusory energy; nescience; the darkness opposed to Kṛṣṇa",
+      "grammar_note": null,
+      "source_text_reference": "S04 opening teaching turn",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Maya"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750623_MW_LOS_ANGELES_S04_ST_dvija",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "dvija",
+      "legacy_transliteration": null,
+      "base_form": "dvija",
+      "english_gloss": "twice-born; one who has taken a second (spiritual) birth through saṁskāra",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn T025",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Dvija"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed in segment.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750623_MW_LOS_ANGELES_S04_ST_samskara",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "saṁskāra",
+      "legacy_transliteration": null,
+      "base_form": "saṁskāra",
+      "english_gloss": "reformation / purificatory process that makes one twice-born",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn T025",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Samskara"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken and glossed as 'reformation'.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750623_MW_LOS_ANGELES_S04_ST_siddha",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "siddha",
+      "legacy_transliteration": null,
+      "base_form": "siddha",
+      "english_gloss": "perfected one; here glossed as one who understands Brahman",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn T025 (BG 7.3 gloss)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Siddha"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750623_MW_LOS_ANGELES_S04_ST_brahmana",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "brāhmaṇa",
+      "legacy_transliteration": null,
+      "base_form": "brāhmaṇa",
+      "english_gloss": "one who knows Brahman (brahmā jānātīti brāhmaṇaḥ)",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn T025",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Brahmana"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term spoken with etymological gloss.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Maya",
+      "label": "Māyā (illusory energy / nescience)",
+      "type": "ontological_entity",
+      "aliases": [
+        "nescience",
+        "darkness",
+        "illusion"
+      ],
+      "sanskrit_labels": [
+        "māyā"
+      ],
+      "description": "Kṛṣṇa's illusory energy that captures the forgetful living entity; here equated with darkness/nescience that has no jurisdiction where Kṛṣṇa is present.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 opening teaching turn"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_001",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_ST_maya"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_002",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_001",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_003"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies",
+        "Jiva-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Maya",
+        "Concept_IllusoryEnergy",
+        "Concept_Nescience"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly present; canonical merge pending.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa (Supreme Personality of Godhead)",
+      "type": "theological_entity",
+      "aliases": [
+        "Krsna"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Lord, compared to the sun; understanding Him is the destination of the whole reformation process and the dispeller of māyā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 opening teaching turn",
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_002",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_003",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_014"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_INS_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna",
+        "Concept_SupremeLord_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject of segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ForgettingKrishna",
+      "label": "Forgetfulness of Kṛṣṇa",
+      "type": "state",
+      "aliases": [
+        "kṛṣṇa-bhuliyā",
+        "forgetting Kṛṣṇa"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa-bhuliyā"
+      ],
+      "description": "The living entity's forgetting of Kṛṣṇa coupled with desire for material enjoyment, the cause of bondage by māyā.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 opening teaching turn"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_003"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ForgetfulnessOfKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated in Prema-vivarta explanation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Initiation",
+      "label": "Initiation (dīkṣā)",
+      "type": "practice",
+      "aliases": [
+        "dīkṣā"
+      ],
+      "sanskrit_labels": [
+        "dīkṣā"
+      ],
+      "description": "Acceptance of a candidate who shows a small readiness, in order to nurture ('fan') that readiness into full devotional qualification; not an instant attainment of perfection.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T013"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_004",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_INS_002"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Initiation",
+        "Concept_Diksa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly defined by Prabhupāda; guru/dīkṣā sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Samskara",
+      "label": "Saṁskāra (reformation / purificatory process)",
+      "type": "process",
+      "aliases": [
+        "reformation"
+      ],
+      "sanskrit_labels": [
+        "saṁskāra"
+      ],
+      "description": "The purificatory/reformatory process by which a person born śūdra becomes twice-born (dvija).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_ST_samskara"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Samskara"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Defined as 'reformation' producing twice-born.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Sudra",
+      "label": "Śūdra (fourth varṇa / state of birth)",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "śūdra"
+      ],
+      "description": "The status of birth from ordinary father and mother, common even to animals; everyone is born a śūdra until reformed.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Sudra"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Dvija",
+      "label": "Dvija (twice-born)",
+      "type": "domain_concept",
+      "aliases": [
+        "twice-born"
+      ],
+      "sanskrit_labels": [
+        "dvija"
+      ],
+      "description": "One who has received a second, spiritual birth through saṁskāra, with the spiritual master as father and Vedic knowledge as mother.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_ST_dvija"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_008",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Epistemology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Dvija",
+        "Concept_TwiceBorn"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly defined.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahmana",
+      "label": "Brāhmaṇa (knower of Brahman)",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "brāhmaṇa"
+      ],
+      "description": "One who, through study of Vedic literature, understands Brahman — brahmā jānātīti brāhmaṇaḥ.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_ST_brahmana"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_011"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Dharma and Duty",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahmana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly defined with etymology.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Vaisnava",
+      "label": "Vaiṣṇava (devotee who understands Kṛṣṇa)",
+      "type": "theological_entity",
+      "aliases": [],
+      "sanskrit_labels": [
+        "vaiṣṇava"
+      ],
+      "description": "A brāhmaṇa who goes beyond Brahman realization to understand Kṛṣṇa becomes a Vaiṣṇava.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_012"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Vaisnava"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly defined; devotional-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualMaster",
+      "label": "Spiritual master (as spiritual father)",
+      "type": "person",
+      "aliases": [
+        "guru"
+      ],
+      "sanskrit_labels": [
+        "guru"
+      ],
+      "description": "In the second (spiritual) birth, the spiritual master acts as the father, giving the disciple access to Vedic knowledge.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualMaster",
+        "Concept_Guru"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_VedicKnowledge",
+      "label": "Vedic knowledge (as spiritual mother)",
+      "type": "domain_concept",
+      "aliases": [
+        "Veda"
+      ],
+      "sanskrit_labels": [
+        "veda"
+      ],
+      "description": "In the second birth, Vedic knowledge acts as the mother; studying Vedic literature leads to Brahman realization.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Epistemology",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_VedicKnowledge"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as 'mother'.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Brahman",
+      "label": "Brahman (impersonal spiritual realization)",
+      "type": "theological_entity",
+      "aliases": [],
+      "sanskrit_labels": [
+        "brahman"
+      ],
+      "description": "The spiritual reality whose realization defines the brāhmaṇa and the siddha; a stage preliminary to understanding Kṛṣṇa.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_008",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_011",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_013"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Comparative Philosophy",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Brahman"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated; Brahman-vs-Bhagavān distinction is doctrinally sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Siddha",
+      "label": "Siddha (perfected one who realizes Brahman)",
+      "type": "state",
+      "aliases": [],
+      "sanskrit_labels": [
+        "siddha"
+      ],
+      "description": "One who has attained perfection by realizing Brahman; from among such siddhas, rarely one goes on to understand Kṛṣṇa (BG 7.3).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_009"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_ST_siddha"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_013"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Siddha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Glossed in BG 7.3 explanation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BackToGodhead",
+      "label": "Going back home, back to Godhead (liberation)",
+      "type": "state",
+      "aliases": [
+        "back to Godhead",
+        "no rebirth"
+      ],
+      "sanskrit_labels": [],
+      "description": "The result of understanding Kṛṣṇa: on leaving the body one is not born again but attains Kṛṣṇa (BG 4.9).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T025"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_014"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_006"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_INS_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BackToGodhead",
+        "Concept_Liberation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated with BG 4.9; liberation sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KaliYuga",
+      "label": "Kali-yuga",
+      "type": "domain_concept",
+      "aliases": [],
+      "sanskrit_labels": [
+        "kali-yuga"
+      ],
+      "description": "The present age, in which, Prabhupāda says, there is practically no genuine brāhmaṇa, so even a slight brahminical tendency must be accepted and developed.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn T013"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_INS_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaliYuga"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced in context of accepting candidates.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "As soon as you forget Kṛṣṇa, then māyā is there, 'Yes, please come here.' Finished.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "The moment the living entity forgets Kṛṣṇa (and desires material enjoyment), māyā immediately captures it.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 opening teaching turn (Prema-vivarta explanation)",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_001"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with supporting Prema-vivarta verse.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "There is no two, er, three. Māyā; Kṛṣṇa. If you are not in Kṛṣṇa, then you are in māyā. And if you are in Kṛṣṇa, there is no māyā.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "There are only two positions — Kṛṣṇa and māyā; one who is not situated in Kṛṣṇa is necessarily in māyā.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 opening teaching turn",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated binary.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Where there is Kṛṣṇa, there is no nescience. (kṛṣṇa sūrya-sama, māyā andhakāra, yāhān kṛṣṇa tāhān nāhi māyāra adhikāra)",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "Kṛṣṇa is like the sun and māyā is darkness; where Kṛṣṇa is present, māyā (nescience) has no jurisdiction.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 opening teaching turn (CC Madhya 22.31)",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_002"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly supported by quoted CC verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_004",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So we have to set such institution that māyāra nāhi adhikāra, no more jurisdiction of māyā. That is perfect.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "The institution must be established such that māyā has no jurisdiction over it; that is the perfect standard.",
+      "claim_type": "practical",
+      "source_text_reference": "S04 turn T004",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_005",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kali-yuga means actually there is no brāhmaṇa, but whenever there is a little tendency of becoming brāhmaṇa, we take it, accept... Wherever there is little chance, we take advantage.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "In Kali-yuga there is practically no genuine brāhmaṇa; wherever even a slight tendency toward brahminical qualification appears, the movement accepts and develops it.",
+      "claim_type": "practical",
+      "source_text_reference": "S04 turn T013",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Initiation means just to see, 'Here is a little chance. He is coming forward. Take it, accept him, and fan it.' This is initiation, not that 'Now I am initiated, I become perfect.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "Initiation means accepting a candidate who shows a little readiness and nurturing it; it is not an instantaneous attainment of perfection.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn T013",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly defined; dīkṣā-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_007",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Well, dried up, but they must agree to follow. Otherwise, it is dead.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "Spiritually dried-up groups can be revived only if they agree to follow (the regulative principles); otherwise they are dead.",
+      "claim_type": "practical",
+      "source_text_reference": "S04 turn T025",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; object of 'follow' inferred.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_008",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Saṁskāra, reformation, that makes a twice-born.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "The reformation process (saṁskāra) is what makes a person twice-born (dvija).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn T025",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with quoted smṛti verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_009",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Everyone is born śūdra, and by undergoing the reformation process, he becomes twice-born... That janma is śūdra janma.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "Everyone is born a śūdra (ordinary bodily birth, shared even by cats and dogs); only through the reformation process does one become twice-born.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn T025",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_007"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty",
+        "Anthropology of Life Forms"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated with quoted verse.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_010",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The father is the spiritual master, and the mother is Vedic knowledge.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "In the second (spiritual) birth, the spiritual master is the father and Vedic knowledge is the mother.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn T025",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; guru-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_011",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Then he is allowed to study the Vedic literatures... when, by studying, he understand the Brahman, then he becomes brāhmaṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "After the second birth one studies Vedic literature, and upon understanding Brahman becomes a brāhmaṇa (brahmā jānātīti brāhmaṇaḥ).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn T025",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_012",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "And then, after becoming a brāhmaṇa, when he understands Kṛṣṇa, then he becomes Vaiṣṇava.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "A brāhmaṇa who goes on to understand Kṛṣṇa becomes a Vaiṣṇava.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn T025",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_008"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Theology / Bhagavat-tattva",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; Vaiṣṇava-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_013",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye. Siddha means to understand Brahman, and yatatām api siddhānām, after becoming siddha, one who drives further ahead, out of many of them, one can understand Kṛṣṇa.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "Per BG 7.3, out of thousands of men hardly one strives for perfection (Brahman realization = siddha); and out of many perfected siddhas, rarely one actually understands Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn T025 (BG 7.3)",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_009"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted BG verse with gloss.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_014",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "As soon as you understand Kṛṣṇa, you are fit for going back to home, back to Godhead. Tyaktvā dehaṁ punar janma naiti mām eti.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "claim_text": "The destination of the process is to understand Kṛṣṇa; one who understands Kṛṣṇa, on quitting the body, takes no further birth but attains Him (BG 4.9).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn T025 (BG 4.9)",
+      "basis_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_010"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly quoted BG 4.9 with conclusion; liberation sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 opening teaching turn (Prema-vivarta)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse recited to support the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_ForgettingKrishna",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Maya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 opening teaching turn",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Forgetting Kṛṣṇa stated to result in māyā's capture.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Maya",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 opening teaching turn (CC Madhya 22.31)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa (sun/light) contrasted with māyā (darkness).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 opening teaching turn (CC Madhya 22.31)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse directly supports claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 opening teaching turn (sun/darkness)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Sun-darkness analogy illustrates Kṛṣṇa-māyā relation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "Concept_Initiation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T013 (small fire / fan it)",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Fire-fanning analogy illustrates the meaning of initiation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turn T013",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly denies 'initiated = instantly perfect'.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_Samskara",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Dvija",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Saṁskāra stated to produce the twice-born.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_SpiritualMaster",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_Dvija",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T025 (spiritual master as father of second birth)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Spiritual master gives the second birth; guru-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_Brahmana",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Brahman",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T025 (brahmā jānātīti brāhmaṇaḥ)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Brāhmaṇa defined by knowing Brahman.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_Brahmana",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Vaisnava",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T025",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Brāhmaṇa who understands Kṛṣṇa becomes Vaiṣṇava.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_013",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn T025 (BG 7.3)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 7.3 supports the rarity-of-understanding-Kṛṣṇa claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CIT_006",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_014",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn T025 (BG 4.9)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 89,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 4.9 supports the back-to-Godhead claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_BackToGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Understanding Kṛṣṇa stated to make one fit to go back to Godhead.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_Sudra",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Dvija",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T025 (born śūdra → reformed to twice-born)",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "One born śūdra becomes dvija via reformation; transition stated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Transition mediated by saṁskāra (see REL_008).",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_VedicKnowledge",
+      "source_node_type": "Concept",
+      "relationship_type": "CAUSES",
+      "target_node_id": "Concept_Dvija",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T025 (Vedic knowledge as mother of second birth)",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Epistemology",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Vedic knowledge as 'mother' co-produces the second birth.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_Siddha",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_Brahman",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T025 ('Siddha means to understand Brahman')",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Siddha glossed as Brahman-realization.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "Concept_KaliYuga",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_Brahmana",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn T013 ('Kali-yuga... actually there is no brāhmaṇa')",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Kali-yuga characterized by practical absence of genuine brāhmaṇas; contextual relation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to the segment's claim, not asserted as a universal definitional link.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750623_MW_LOS_ANGELES_S04_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_SEG",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04 turn T025",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is explicit.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750623_MW_LOS_ANGELES_S04_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S04 opening teaching turn",
+      "canonical_source_reference": "Morning Walk, LA, 1975-06-23, S04; Prema-vivarta verse + explanation",
+      "raw_text_pointer": "kṛṣṇa-bhuliyā-jīva bhoga-vāñchā kare / pāśate māyāra tare jāpaṭiyā dhare ... As soon as you forget Kṛṣṇa, then māyā is there",
+      "short_evidence_phrase": "If you are not in Kṛṣṇa, then you are in māyā.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verse plus direct explanation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_MW_LOS_ANGELES_S04_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "lecture_segment",
+      "source_text_reference": "S04 opening teaching turn (CC Madhya 22.31)",
+      "canonical_source_reference": "Morning Walk, LA, 1975-06-23, S04; CC Madhya 22.31 recited",
+      "raw_text_pointer": "kṛṣṇa sūrya-sama, māyā andhakāra, yāhān kṛṣṇa tāhān nāhi māyāra adhikāra",
+      "short_evidence_phrase": "Where there is Kṛṣṇa, there is no nescience.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Exact verse recited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_MW_LOS_ANGELES_S04_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn T013",
+      "canonical_source_reference": "Morning Walk, LA, 1975-06-23, S04 T013",
+      "raw_text_pointer": "a small fire, and we have to fan it... Initiation means... not that 'Now I am initiated, I become perfect.'",
+      "short_evidence_phrase": "Small fire, fan it; initiation ≠ instant perfection.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement by Prabhupāda.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_MW_LOS_ANGELES_S04_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn T025",
+      "canonical_source_reference": "Morning Walk, LA, 1975-06-23, S04 T025; smṛti verse na jāyate śūdraḥ saṁskārād bhaved dvijaḥ...",
+      "raw_text_pointer": "Everyone is born śūdra... The father is the spiritual master, and the mother is Vedic knowledge... brahmā jānātīti brāhmaṇaḥ... becomes Vaiṣṇava.",
+      "short_evidence_phrase": "Born śūdra; reformed to dvija, brāhmaṇa, Vaiṣṇava.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted smṛti verse plus Prabhupāda's exposition.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_MW_LOS_ANGELES_S04_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn T025 (BG 7.3)",
+      "canonical_source_reference": "Morning Walk, LA, 1975-06-23, S04 T025; BG 7.3 recited",
+      "raw_text_pointer": "Manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye... yatatām api siddhānām... one can understand Kṛṣṇa.",
+      "short_evidence_phrase": "Among siddhas, rarely one understands Kṛṣṇa.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Exact BG verse recited with gloss.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750623_MW_LOS_ANGELES_S04_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn T025 (BG 4.9)",
+      "canonical_source_reference": "Morning Walk, LA, 1975-06-23, S04 T025; BG 4.9 recited",
+      "raw_text_pointer": "Tyaktvā dehaṁ punar janma naiti mām eti.",
+      "short_evidence_phrase": "On leaving the body, no rebirth; attains Kṛṣṇa.",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 89,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Exact BG verse recited.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Prema-vivarta",
+      "source_reference": "Prema-vivarta (Jagadānanda Paṇḍita)",
+      "citation_text_or_pointer": "kṛṣṇa-bhuliyā-jīva bhoga-vāñchā kare / pāśate māyāra tare jāpaṭiyā dhare",
+      "quoted_text_as_appears": "kṛṣṇa-bhuliyā-jīva bhoga-vāñchā kare\npāśate māyāra tare jāpaṭiyā dhare",
+      "quoted_text_iast": "kṛṣṇa-bhuliyā-jīva bhoga-vāñchā kare / pāśate māyāra tare jāpaṭiyā dhare",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Forgetting Kṛṣṇa, the living entity desires to enjoy; then māyā seizes and binds it.",
+      "citation_marker_text": "[Prema-vivarta]",
+      "appears_in_paragraph_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T000A",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_T000A"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_001"
+      ],
+      "related_concept_ids": [
+        "Concept_ForgettingKrishna",
+        "Concept_Maya"
+      ],
+      "normalized_reference_candidate": "Prema-vivarta",
+      "quoted_source_work_type": "acarya_work",
+      "quoted_source_category": "acarya_work",
+      "quoted_source_author_name": "Jagadānanda Paṇḍita (attributed)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "payāra (Bengali couplet)",
+      "quoted_source_opening_words": "kṛṣṇa-bhuliyā-jīva",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Prema-vivarta",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 70,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 opening teaching turn",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S3",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verbatim with attribution; S2-vs-S3 classification needs registry verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S3",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CIT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "Cc. Madhya 22.31",
+      "citation_text_or_pointer": "kṛṣṇa sūrya-sama, māyā andhakāra, yāhān kṛṣṇa tāhān nāhi māyāra adhikāra",
+      "quoted_text_as_appears": "kṛṣṇa sūrya-sama, māyā andhakāra,\nyāhān kṛṣṇa tāhān nāhi māyāra adhikāra",
+      "quoted_text_iast": "kṛṣṇa sūrya-sama, māyā andhakāra, yāhān kṛṣṇa tāhān nāhi māyāra adhikāra",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Kṛṣṇa is compared to sunshine, and māyā is compared to darkness. Wherever there is sunshine, there cannot be darkness. As soon as one takes to Kṛṣṇa consciousness, the darkness of illusion (māyā) will immediately vanish.",
+      "citation_marker_text": "Cc. Madhya 22.31",
+      "appears_in_paragraph_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T000A",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_T000A"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_Maya"
+      ],
+      "normalized_reference_candidate": "CC_Madhya_22_31",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (text); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Bengali",
+      "quoted_text_language_code": "bn",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "payāra (Bengali couplet)",
+      "quoted_source_opening_words": "kṛṣṇa sūrya-sama",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_Madhya_22_31",
+      "linked_prabhupada_translation_node_candidate_id": "CC_Madhya_22_31_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "CC_Madhya_22_31_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "CC_Madhya_22_31"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 opening teaching turn",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit CC Madhya 22.31 citation recited verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "citation_scope": "lecture_segment",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "Cc. Ādi 17.21",
+      "citation_text_or_pointer": "Harer nāma (harer nāma harer nāma harer nāmaiva kevalam...)",
+      "quoted_text_as_appears": "Harer nāma",
+      "quoted_text_iast": "harer nāma",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Harer nāma Cc. Ādi 17.21",
+      "appears_in_paragraph_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T006",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "reference_only",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_T006"
+      ],
+      "citation_function": "gives_authority",
+      "supports_claim_ids": [],
+      "related_concept_ids": [],
+      "normalized_reference_candidate": "CC_Adi_17_21",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (text); Śrīla Prabhupāda (translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "harer nāma",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_Adi_17_21",
+      "linked_prabhupada_translation_node_candidate_id": "CC_Adi_17_21_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "CC_Adi_17_21_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "CC_Adi_17_21"
+      ],
+      "normalization_confidence_score_percent": 80,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 turn T006",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Only the marker 'Harer nāma' is uttered (reference only), with no verse body recited in this segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Smṛti (varṇa-saṁskāra verse)",
+      "source_reference": "unverified smṛti (cf. 'janmanā jāyate śūdraḥ...')",
+      "citation_text_or_pointer": "...kārād bhaved dvijaḥ ... na jāyate śūdraḥ saṁskārād bhaved dvijaḥ, vedo-pathad bhaved vipro brahmā jānātīti brāhmaṇaḥ",
+      "quoted_text_as_appears": "na jāyate śūdraḥ saṁskārād bhaved dvijaḥ, vedo-pathad bhaved vipro brahmā jānātīti brāhmaṇaḥ",
+      "quoted_text_iast": "na jāyate śūdraḥ saṁskārād bhaved dvijaḥ / vedo-pathad bhaved vipro brahmā jānātīti brāhmaṇaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Everyone is born a śūdra; by reformation one becomes twice-born; by studying the Veda one becomes a vipra; and one who knows Brahman is a brāhmaṇa.",
+      "citation_marker_text": "(no explicit reference given; partial recitation)",
+      "appears_in_paragraph_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_T025"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_008",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_009",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_011"
+      ],
+      "related_concept_ids": [
+        "Concept_Samskara",
+        "Concept_Dvija",
+        "Concept_Brahmana",
+        "Concept_Sudra"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "smriti",
+      "quoted_source_category": "scripture",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "śloka",
+      "quoted_source_opening_words": "na jāyate śūdraḥ",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 turn T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 62,
+      "confidence_band": "low",
+      "confidence_reason": "Recited in fragments with no explicit reference; exact smṛti source and wording need verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CIT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 7.3",
+      "citation_text_or_pointer": "Manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye ... yatatām api siddhānām ...",
+      "quoted_text_as_appears": "Manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye ... yatatām api siddhānām",
+      "quoted_text_iast": "manuṣyāṇāṁ sahasreṣu kaścid yatati siddhaye / yatatām api siddhānāṁ kaścin māṁ vetti tattvataḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Out of many thousands among men, one may endeavor for perfection, and of those who have achieved perfection, hardly one knows Me in truth.",
+      "citation_marker_text": "Bg. 7.3",
+      "appears_in_paragraph_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_T025"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_013"
+      ],
+      "related_concept_ids": [
+        "Concept_Siddha",
+        "Concept_Brahman",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_7_3",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (Bhagavad-gītā As It Is translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "manuṣyāṇāṁ sahasreṣu",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_7_3",
+      "linked_prabhupada_translation_node_candidate_id": "BG_7_3_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_7_3_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_7_3"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 turn T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit BG 7.3 citation; first line recited verbatim, second paraphrased.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CIT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "citation_scope": "speaker_turn",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "Bg. 4.9",
+      "citation_text_or_pointer": "Tyaktvā dehaṁ punar janma naiti mām eti",
+      "quoted_text_as_appears": "Tyaktvā dehaṁ punar janma naiti mām eti",
+      "quoted_text_iast": "tyaktvā dehaṁ punar janma naiti mām eti so 'rjuna",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Giving up the body, he does not take birth again but attains Me, O Arjuna.",
+      "citation_marker_text": "Bg. 4.9",
+      "appears_in_paragraph_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_T025"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_014"
+      ],
+      "related_concept_ids": [
+        "Concept_BackToGodhead",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_4_9",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (Bhagavad-gītā As It Is translation/purport)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "anuṣṭubh",
+      "quoted_source_opening_words": "tyaktvā dehaṁ punar janma",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_4_9",
+      "linked_prabhupada_translation_node_candidate_id": "BG_4_9_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_4_9_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_4_9"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 turn T025",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit BG 4.9 citation recited.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750623_MW_LOS_ANGELES_S04_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "lecture_segment",
+      "analogy_type": "scriptural_analogy",
+      "title_or_label": "Kṛṣṇa as sun, māyā as darkness",
+      "source_domain": "sunshine and darkness",
+      "target_domain": "Kṛṣṇa consciousness and māyā (nescience)",
+      "analogy_summary": "Just as the sun and darkness cannot coexist, where Kṛṣṇa (sun) is present, māyā (darkness) has no jurisdiction.",
+      "illustrates_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_Maya"
+      ],
+      "source_text_reference": "S04 opening teaching turn (CC Madhya 22.31)",
+      "limitations": "The analogy conveys mutual exclusion of Kṛṣṇa consciousness and illusion; it is not meant as a literal astronomical claim about Kṛṣṇa.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy drawn directly from the recited verse.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750623_MW_LOS_ANGELES_S04_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Small fire fanned into a blazing fire",
+      "source_domain": "a small spark of fire fanned until it blazes",
+      "target_domain": "a candidate's little desire for Kṛṣṇa consciousness developed through acceptance/initiation",
+      "analogy_summary": "A person's small desire to know Kṛṣṇa is like a small fire that, when fanned, grows into a blazing fire; the movement accepts even a slight tendency and nurtures it.",
+      "illustrates_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_005",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Initiation",
+        "Concept_KaliYuga"
+      ],
+      "source_text_reference": "S04 turn T013",
+      "limitations": "The comparison stresses nurturing a beginning; it does not imply the candidate is already qualified, nor that fanning guarantees success without continued practice.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Analogy explicitly stated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750623_MW_LOS_ANGELES_S04_AN_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "example_comparison",
+      "title_or_label": "First birth shared even by cats and dogs",
+      "source_domain": "animals obtaining father and mother",
+      "target_domain": "the ordinary bodily (śūdra) birth of every human",
+      "analogy_summary": "The first birth from father and mother is nothing special — even cats and dogs get a father and mother; it is śūdra birth, requiring a second (spiritual) birth to become twice-born.",
+      "illustrates_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_Sudra",
+        "Concept_Dvija"
+      ],
+      "source_text_reference": "S04 turn T025",
+      "limitations": "The comparison concerns only the commonness of physical birth, not an equivalence of humans and animals in all respects.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Comparison explicitly stated.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750623_MW_LOS_ANGELES_S04_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Initiation itself confers perfection",
+      "view_summary": "The idea that 'Now I am initiated, I become perfect' — i.e. that receiving initiation is itself the attainment of spiritual perfection.",
+      "who_or_what_holds_view": "A common misconception about initiation (stated by Prabhupāda as the view he rejects)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006"
+      ],
+      "source_text_reference": "S04 turn T013",
+      "refutation_reason": "Initiation only recognizes a candidate's small readiness to be nurtured ('fanned'); it is a beginning, not instant perfection.",
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Hermeneutics and Interpretation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly contrasts the correct meaning with this misconception.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "refuted_view_id": "LECTURE_750623_MW_LOS_ANGELES_S04_RV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "One is a brāhmaṇa / twice-born by birth",
+      "view_summary": "The implicit view that brahminical or twice-born status comes automatically by birth, without reformation.",
+      "who_or_what_holds_view": "Caste-by-birth conception (corrected by Prabhupāda's teaching that everyone is born śūdra)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_009"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_008",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_009"
+      ],
+      "source_text_reference": "S04 turn T025",
+      "refutation_reason": "Everyone is born a śūdra; one becomes twice-born only through saṁskāra (reformation), not by birth.",
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Correction is explicit; the refuted view is implied by the emphasis on reformation vs birth.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "From śūdra birth to going back to Godhead",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S04 turn T025",
+      "central_claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_014",
+      "related_concept_ids": [
+        "Concept_Sudra",
+        "Concept_Samskara",
+        "Concept_Dvija",
+        "Concept_Brahman",
+        "Concept_Brahmana",
+        "Concept_Vaisnava",
+        "Concept_Krishna",
+        "Concept_BackToGodhead"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology",
+        "Dharma and Duty"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001_STEP_001",
+          "step_label": "born śūdra",
+          "step_description": "Everyone takes an ordinary first birth from father and mother — śūdra janma.",
+          "source_text_reference": "S04 turn T025",
+          "related_concept_ids": [
+            "Concept_Sudra"
+          ],
+          "leads_to_step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001_STEP_002",
+          "step_label": "second birth (dvija) through saṁskāra",
+          "step_description": "By the reformation process, with the spiritual master as father and Vedic knowledge as mother, one takes a second birth and becomes twice-born.",
+          "source_text_reference": "S04 turn T025",
+          "related_concept_ids": [
+            "Concept_Samskara",
+            "Concept_Dvija",
+            "Concept_SpiritualMaster",
+            "Concept_VedicKnowledge"
+          ],
+          "leads_to_step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001_STEP_003",
+          "step_label": "study Veda and realize Brahman → brāhmaṇa",
+          "step_description": "The twice-born studies Vedic literature and, understanding Brahman, becomes a brāhmaṇa.",
+          "source_text_reference": "S04 turn T025",
+          "related_concept_ids": [
+            "Concept_Brahman",
+            "Concept_Brahmana"
+          ],
+          "leads_to_step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001_STEP_004",
+          "step_label": "understand Kṛṣṇa → Vaiṣṇava",
+          "step_description": "The brāhmaṇa who then understands Kṛṣṇa becomes a Vaiṣṇava.",
+          "source_text_reference": "S04 turn T025",
+          "related_concept_ids": [
+            "Concept_Krishna",
+            "Concept_Vaisnava"
+          ],
+          "leads_to_step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_001_STEP_005",
+          "step_label": "back to Godhead (no rebirth)",
+          "step_description": "Understanding Kṛṣṇa, upon leaving the body one takes no further birth but attains Him (BG 4.9).",
+          "source_text_reference": "S04 turn T025 (BG 4.9)",
+          "related_concept_ids": [
+            "Concept_BackToGodhead"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence explicitly narrated by Prabhupāda; sensitive soteriological content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Rarity of understanding Kṛṣṇa (BG 7.3)",
+      "process_type": "epistemic_spiritual_qualification_sequence",
+      "source_text_reference": "S04 turn T025 (BG 7.3)",
+      "central_claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_013",
+      "related_concept_ids": [
+        "Concept_Siddha",
+        "Concept_Brahman",
+        "Concept_Krishna"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Epistemology"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_002_STEP_001",
+          "step_label": "one among thousands strives for perfection",
+          "step_description": "Out of thousands of men, hardly one endeavors for perfection (siddhi).",
+          "source_text_reference": "S04 turn T025",
+          "related_concept_ids": [
+            "Concept_Siddha"
+          ],
+          "leads_to_step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_002_STEP_002",
+          "step_label": "siddha = realize Brahman",
+          "step_description": "Perfection (siddha) here means understanding Brahman.",
+          "source_text_reference": "S04 turn T025",
+          "related_concept_ids": [
+            "Concept_Brahman",
+            "Concept_Siddha"
+          ],
+          "leads_to_step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_002_STEP_003",
+          "step_label": "among siddhas, rarely one understands Kṛṣṇa",
+          "step_description": "Of those who have become perfected, one who drives further ahead, rarely, understands Kṛṣṇa.",
+          "source_text_reference": "S04 turn T025",
+          "related_concept_ids": [
+            "Concept_Krishna"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence drawn from recited BG 7.3 with gloss.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Forgetting Kṛṣṇa leads to bondage by māyā",
+      "process_type": "fall_down_sequence",
+      "source_text_reference": "S04 opening teaching turn (Prema-vivarta)",
+      "central_claim_id": "LECTURE_750623_MW_LOS_ANGELES_S04_CL_001",
+      "related_concept_ids": [
+        "Concept_ForgettingKrishna",
+        "Concept_Maya"
+      ],
+      "domain_tags": [
+        "Jiva-tattva",
+        "Consciousness Studies"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_003_STEP_001",
+          "step_label": "forgets Kṛṣṇa",
+          "step_description": "The living entity forgets Kṛṣṇa.",
+          "source_text_reference": "S04 opening teaching turn",
+          "related_concept_ids": [
+            "Concept_ForgettingKrishna"
+          ],
+          "leads_to_step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_003_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_003_STEP_002",
+          "step_label": "desires material enjoyment",
+          "step_description": "Having forgotten Kṛṣṇa, it desires to enjoy (bhoga-vāñchā).",
+          "source_text_reference": "S04 opening teaching turn",
+          "related_concept_ids": [
+            "Concept_ForgettingKrishna"
+          ],
+          "leads_to_step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_003_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750623_MW_LOS_ANGELES_S04_PC_003_STEP_003",
+          "step_label": "māyā seizes it",
+          "step_description": "Māyā immediately captures and binds the forgetful, enjoyment-seeking living entity.",
+          "source_text_reference": "S04 opening teaching turn",
+          "related_concept_ids": [
+            "Concept_Maya"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence drawn from Prema-vivarta verse and explanation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750623_MW_LOS_ANGELES_S04_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "application",
+      "instruction": "Establish the institution so that māyā has no jurisdiction over it — that is the perfect standard.",
+      "basis_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_Maya",
+        "Concept_Krishna"
+      ],
+      "source_text_reference": "S04 turn T004",
+      "application_domains": [
+        "institutional_management",
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated institutional standard.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750623_MW_LOS_ANGELES_S04_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "practice_instruction",
+      "instruction": "Wherever there is even a little tendency toward becoming a brāhmaṇa / little desire to know, accept the candidate and 'fan' that spark into a blazing fire — that is the meaning of initiation.",
+      "basis_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_005",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Initiation",
+        "Concept_KaliYuga"
+      ],
+      "source_text_reference": "S04 turn T013",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "initiation_practice"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated process; dīkṣā-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750623_MW_LOS_ANGELES_S04_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "authority_instruction",
+      "instruction": "To be revived, groups must agree to actually follow (the regulative principles); without following, the group is spiritually dead.",
+      "basis_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_007"
+      ],
+      "related_concept_ids": [],
+      "source_text_reference": "S04 turn T025",
+      "application_domains": [
+        "preaching_content",
+        "institutional_management"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 83,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated; object of 'follow' inferred from context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750623_MW_LOS_ANGELES_S04_INS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Aim the whole process at the one destination — to understand Kṛṣṇa; that understanding makes one fit to go back home, back to Godhead.",
+      "basis_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_014"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_BackToGodhead"
+      ],
+      "source_text_reference": "S04 turn T025",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "study_material"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated goal; liberation/Kṛṣṇa-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750623_MW_LOS_ANGELES_S04_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "dialogue_context",
+      "title_or_short_label": "Indian guest admits lacking devotion and knowledge",
+      "narrator_or_speaker": "Indian guest",
+      "speaker_status": "guest",
+      "story_summary": "An Indian guest on the walk says that teaching a Vedic-culture course requires both devotion and knowledge, admits he lacks both, yet offers to support the effort — which prompts Prabhupāda's small-fire/fanning teaching about accepting even a slight tendency.",
+      "characters_or_persons": [
+        "Indian guest",
+        "Śrīla Prabhupāda"
+      ],
+      "places": [
+        "Los Angeles"
+      ],
+      "time_context": "1975-06-23 morning walk",
+      "source_text_reference": "S04 turns T012–T013",
+      "teaching_purpose": "establishes_dialogue_context",
+      "related_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_005",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Initiation",
+        "Concept_KaliYuga"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_IC_004"
+      ],
+      "related_analogy_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_AN_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Dialogue context explicit in transcript; guest's words are non-authoritative framing only.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "The guest's self-assessment is context only; the teaching value lies in Prabhupāda's response, not in the guest's statement.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Jiva-tattva",
+    "Ontology",
+    "Consciousness Studies",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Theology / Bhagavat-tattva",
+    "Soteriology",
+    "Eschatology",
+    "Sociology",
+    "Dharma and Duty",
+    "Epistemology",
+    "Education",
+    "Preaching and Mission Layer",
+    "Cosmology",
+    "Philology and Sanskrit Semantics",
+    "Hermeneutics and Interpretation"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_750623_MW_LOS_ANGELES_S04_SVF_001",
+      "topic": "guru-tattva",
+      "detail": "Spiritual master described as the 'father' in the second (spiritual) birth (CL_010); initiation defined (CL_006).",
+      "senior_review_required": true,
+      "related_node_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_010",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006",
+        "Concept_SpiritualMaster",
+        "Concept_Initiation"
+      ]
+    },
+    {
+      "flag_id": "LECTURE_750623_MW_LOS_ANGELES_S04_SVF_002",
+      "topic": "Kṛṣṇa-tattva / Brahman-vs-Bhagavān",
+      "detail": "Progression Brahman-realization (siddha/brāhmaṇa) → understanding Kṛṣṇa (Vaiṣṇava) (CL_011, CL_012, CL_013). Preserve the distinction that Brahman realization is preliminary to understanding Bhagavān Kṛṣṇa.",
+      "senior_review_required": true,
+      "related_node_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_011",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_012",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_013",
+        "Concept_Brahman",
+        "Concept_Vaisnava"
+      ]
+    },
+    {
+      "flag_id": "LECTURE_750623_MW_LOS_ANGELES_S04_SVF_003",
+      "topic": "liberation",
+      "detail": "Going back to Godhead / cessation of rebirth on understanding Kṛṣṇa (CL_014, BG 4.9).",
+      "senior_review_required": true,
+      "related_node_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_014",
+        "Concept_BackToGodhead"
+      ]
+    },
+    {
+      "flag_id": "LECTURE_750623_MW_LOS_ANGELES_S04_SVF_004",
+      "topic": "jīva-tattva / Māyāvāda-adjacent",
+      "detail": "Jīva's forgetfulness of Kṛṣṇa and capture by māyā; Kṛṣṇa-vs-māyā binary (CL_001, CL_002, CL_003). Ensure it is not read as impersonalist oneness.",
+      "senior_review_required": true,
+      "related_node_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_001",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_002",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_003"
+      ]
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_reference_precision",
+      "layer_or_field": "scriptural_source_nodes.CIT_004",
+      "description": "The varṇa/saṁskāra verse ('na jāyate śūdraḥ saṁskārād bhaved dvijaḥ...') is recited in fragments with the prefix '...kārād bhaved dvijaḥ' and no explicit scriptural reference; exact smṛti source and full wording are undetermined.",
+      "impact": "Citation CIT_004 cannot be auto-normalized; flagged NEEDS_SOURCE_VERIFICATION.",
+      "action_required": "Human/senior verification of the exact smṛti reference and wording."
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "No audio timestamps provided (timestamp_status PENDING_ALIGNMENT); char offsets not supplied in input.",
+      "impact": "Transcript-first processing used; stable segment-prefixed IDs preserved for later alignment. No confidence penalty applied.",
+      "action_required": "Later timestamp/char-offset alignment pass."
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "scriptural_source_nodes.char_start_in_paragraph/char_end_in_paragraph",
+      "description": "Character offsets within paragraphs were not provided in the input, so quoted-text offsets are null.",
+      "impact": "Precise span anchoring deferred; paragraph/turn ids preserved instead.",
+      "action_required": "Populate offsets during alignment."
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "The input segment's speaker_turns labeled Śrīla Prabhupāda's turns as P0B, and the input turn metadata gave authority_family SRILA_PRABHUPADA_PRIMARY. However, the lecture metadata authority_profile sets this morning-walk (MW) unit to P0C, and the prompt's mandatory 'Authority is INHERITED' rule requires P0C on every emitted node for RC/MW/IV units (can_define_siddhanta false). Per that override, all extracted nodes were emitted as P0C, not P0B. Flagging the P0B suggestion for human decision; the pipeline must not silently escalate.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches guru-tattva (spiritual master as father / initiation), Kṛṣṇa-tattva, Brahman-vs-Bhagavān, jīva/māyā, and liberation. All relevant chunks/claims/concepts/relationships carry senior_review_required: true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Concept-to-concept verbs IS_DEFINED_BY, CONTRASTS_WITH, LEADS_TO, CAUSES are used per the prompt's concept-relationship vocabulary; the structural CONTAINS verb is also used. All are within the documented relationship set, but flagged for registry confirmation.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "SCRIPTURAL_CITATION",
+      "detail": "Quoted smṛti verse (CIT_004) and the Prema-vivarta verse (CIT_001) are flagged NEEDS_SOURCE_VERIFICATION for exact reference and S2-vs-S3 classification. Quoting-context authority left null to avoid emitting P0B on this P0C unit; the quoting context is conceptually Prabhupāda's conversational (P0C) use.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SMALL_TALK_NO_CLAIM",
+      "detail": "Turns T005–T011 (sea-life remarks) and T014–T023 (Theological Union dating digression) are incidental and yield no claim; captured as chunk IC_011 with no_claim_extracted true.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The opening verses continue the fire/blazing-fire theme from S03, and the segment ends mid-thought with '...headquarter [Hindi]?' continuing into S05. Captured as cross_segment_link_candidates.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "Several untranscribed Hindi asides are marked '[Hindi]' and content breaks marked '[break]'; those spans are not reconstructed.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 28,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 22,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority inheritance conflict (input P0B vs MW-rule P0C) resolved to P0C; flagged AUTHORITY_ESCALATION_SUGGESTED for human decision."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority family for Prabhupāda nodes kept as SRILA_PRABHUPADA_PRIMARY (per metadata and enum), since SRILA_PRABHUPADA_CONVERSATIONAL named in the override is not a valid authority_family enum value."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750623_MW_LOS_ANGELES_S04_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "750623_MW_LOS_ANGELES_S04_T012",
+      "question_text_or_pointer": "To teach a Vedic-culture course one needs devotion and knowledge; I lack both, but I can support this — (implied: how/can I still be of use?)",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turn T012",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Guest's remark functions as an implicit practical question; Prabhupāda answers it directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750623_MW_LOS_ANGELES_S04_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750623_MW_LOS_ANGELES_S04"
+      ],
+      "answered_by_turn_id": "750623_MW_LOS_ANGELES_S04_T013",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_005",
+        "LECTURE_750623_MW_LOS_ANGELES_S04_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn T013",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda explicitly answers ('That I was explaining...') the guest's self-assessment with the small-fire/initiation teaching. Authority kept P0C per MW inheritance rule (schema default P0B overridden).",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750623_MW_LOS_ANGELES_S04_XL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_IC_004",
+      "to_segment_id": "750623_MW_LOS_ANGELES_S03",
+      "to_reference_hint": "S03 'small spot of fire... Fan it... blazing fire' teaching about accepting the fallen and developing them",
+      "evidence_span_or_pointer": "S04 T013: 'a small fire, and we have to fan it. Then it will come blazing fire' reuses the fire metaphor established in S03.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit continuation of the fire/fanning metaphor from S03.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750623_MW_LOS_ANGELES_S04_XL_002",
+      "link_type": "refers_back_to",
+      "from_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T013",
+      "to_segment_id": "750623_MW_LOS_ANGELES_S03",
+      "to_reference_hint": "Prabhupāda's 'That I was explaining' refers back to his earlier explanation (fire/brāhmaṇa-training theme in S02–S03).",
+      "evidence_span_or_pointer": "S04 T013 opening: 'That I was explaining.'",
+      "confidence_score_percent": 78,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit back-reference; exact prior segment inferred from the sustained brāhmaṇa/fire discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750623_MW_LOS_ANGELES_S04_XL_003",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750623_MW_LOS_ANGELES_S04_T025",
+      "to_segment_id": "750623_MW_LOS_ANGELES_S05",
+      "to_reference_hint": "Segment ends mid-utterance with '...headquarter [Hindi]?', continuing into S05.",
+      "evidence_span_or_pointer": "S04 T025 ending: '[break] ...headquarter [Hindi]?'",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Segment ends mid-thought; next segment S05 resumes.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "No schema-unrepresentable material found; all content maps to existing domains, node types, relationship verbs, and chunk/claim types. The only noteworthy tension (authority inheritance conflict) is handled via validation_warnings, not a new type.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750623_MW_LOS_ANGELES_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Instance node IDs use the segment prefix LECTURE_750623_MW_LOS_ANGELES_S04_*. Concept nodes use global canonical IDs (Concept_*) per P0.5, which is intentional and not a prefix violation."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_020 (Kali-yuga CONTRASTS_WITH Brāhmaṇa) is a contextual relation scoped to the claim, not a universal definitional edge — confirm scoping in review."
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Brahman-realization (siddha) preceding understanding of Kṛṣṇa — ensure not read as Māyāvāda oneness",
+      "Spiritual master as 'father' of second birth — guru-tattva, keep qualified",
+      "Understanding Kṛṣṇa → no rebirth (liberation) — keep as devotional attainment, not impersonal merging"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Preserve the personalist distinction: Brahman realization is a preliminary stage to understanding Bhagavān Kṛṣṇa; going back to Godhead is attaining Kṛṣṇa's personal abode, not merging into Brahman.",
+    "notes": "All sensitive nodes carry senior_review_required: true. No phrase asserts impersonalist conclusions; refuted views are clearly marked."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the authority inheritance conflict (input turn metadata P0B vs MW-unit rule P0C) by human decision; output used P0C per the mandatory override.",
+      "Verify the exact smṛti reference for CIT_004 and the S2-vs-S3 classification of Prema-vivarta (CIT_001)."
+    ],
+    "minor_improvements": [
+      "Populate char offsets and timestamps during the alignment pass.",
+      "Confirm scoping of the contextual Kali-yuga↔Brāhmaṇa relation (REL_020)."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

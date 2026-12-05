@@ -1,0 +1,2471 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "750710_RC1_CHICAGO_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 96,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "text_only",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750710_RC1_CHICAGO_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750710_RC1_CHICAGO.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750710_RC1_CHICAGO_S01",
+    "lecture_id": "750710_RC1_CHICAGO",
+    "title": "Room Conversation with City Counselor",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750710_RC1_CHICAGO_S01",
+    "segment_index": 1,
+    "total_segments": 2,
+    "previous_segment_id": null,
+    "next_segment_id": "750710_RC1_CHICAGO_S02",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750710_RC1_CHICAGO_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750710_RC1_CHICAGO_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "no_specific_textual_basis",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "inferred_from_context",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 90,
+    "occasion_context_confidence_score_percent": 80,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": "Meeting with Evanston city councillor regarding temple zoning/building approval",
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "guests"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English administrative room conversation; no quoted scripture present in this target segment.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); City Councillor and devotees (Śrī Govinda) non-authoritative",
+    "section_type": "lecture_segment",
+    "date": "1975-07-10",
+    "place": "Chicago",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750710_RC1_CHICAGO_S01",
+    "canonical_source_reference": "Room Conversation with City Counselor, Chicago, July 10, 1975 — Segment 1",
+    "raw_text_ref": "LECTURE_750710_RC1_CHICAGO_S01",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "low",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750710_RC1_CHICAGO",
+    "lecture_title": "Room Conversation with City Counselor",
+    "date_iso": "1975-07-10",
+    "location": "Chicago",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750710_RC1_CHICAGO_S01",
+    "segment_index": 1,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Full target-segment dialogue between Śrī Govinda, Prabhupāda, and the City Councillor regarding temple zoning/building approval and the objection to the temple.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T001",
+        "speaker": "Śrī Govinda",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "...city council representative from our area.",
+        "source_text_reference": "S01 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Oh.",
+        "source_text_reference": "S01 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T003",
+        "speaker": "Śrī Govinda",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "[indistinct] kindness to come today.",
+        "source_text_reference": "S01 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "other",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Very good. Very good. [break]",
+        "source_text_reference": "S01 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T005",
+        "speaker": "City Councillor",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "other",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Thank you. No, I have the pleasure of having the temple located in the area which I represent on the city council... There are formalities which have to be met in order for the temple to be repaired...",
+        "source_text_reference": "S01 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "What are the formalities?",
+        "source_text_reference": "S01 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T007",
+        "speaker": "Śrī Govinda",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "There's been some delay in the approval on the building due to different building violations... But also there has been some opposition in the city council...",
+        "source_text_reference": "S01 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So what can I do? What is the difficulty? What do you want from us?",
+        "source_text_reference": "S01 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T009",
+        "speaker": "City Councillor",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Really nothing. The only problem is that there are certain rules and regulations that all citizens of Evanston must comply with... the temple is located in an area which is zoned for business...",
+        "source_text_reference": "S01 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But there are so many churches.",
+        "source_text_reference": "S01 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T011",
+        "speaker": "City Councillor",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, there are many churches, yes. And I think...",
+        "source_text_reference": "S01 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So what is the fault if there is a temple?",
+        "source_text_reference": "S01 turn 12",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T013",
+        "speaker": "City Councillor",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, I think the... Originally, again I say, some of the no..., not I, but some had some objections to any church, any temple...",
+        "source_text_reference": "S01 turn 13",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T014",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But already there are churches. I have seen so many churches surrounding our temple.",
+        "source_text_reference": "S01 turn 14",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T015",
+        "speaker": "City Councillor",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But I think that that is no longer a problem with the zoning. I think they accept the temple...",
+        "source_text_reference": "S01 turn 15",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T016",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The churches are not problem? Only the temple is problem?",
+        "source_text_reference": "S01 turn 16",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T017",
+        "speaker": "City Councillor",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, I don't think that's the situation.",
+        "source_text_reference": "S01 turn 17",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T018",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "question",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Then, what is the situation?",
+        "source_text_reference": "S01 turn 18",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T019",
+        "speaker": "City Councillor",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, I cannot read the minds of those who objected. Again, I was not an objector.",
+        "source_text_reference": "S01 turn 19",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T020",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "But you are the head. You should judge. If the churches are not objectionable, why the temple should be objectionable?",
+        "source_text_reference": "S01 turn 20",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T021",
+        "speaker": "City Councillor",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "May I explain? I am one of eighteen who make the decision. And...",
+        "source_text_reference": "S01 turn 21",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T022",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, no, decision, you may speak on our behalf, but if there are so many churches, what is the fault of one temple?",
+        "source_text_reference": "S01 turn 22",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T023",
+        "speaker": "City Councillor",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Again, I have spoken in favor of the temple. I think that there were a number that...",
+        "source_text_reference": "S01 turn 23",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T024",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So you plead like that, that there are so many churches, why our temple is the only objectionable? What is this?",
+        "source_text_reference": "S01 turn 24",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T025",
+        "speaker": "City Councillor",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "answer",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, I have no objection. I can't say for the others.",
+        "source_text_reference": "S01 turn 25",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750710_RC1_CHICAGO_S01_T026",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "You have not. Why they have objections? If they can allow so many churches, so what is the temple has done? We are praying God. We have got Deity worship. What is the wrong there?",
+        "source_text_reference": "S01 turn 26",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750710_RC1_CHICAGO_S01",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "node_type": "LectureSegment",
+      "label": "Room Conversation with City Counselor — Segment 1",
+      "work_id": "750710_RC1_CHICAGO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "parent_node_id": "750710_RC1_CHICAGO",
+      "source_text_reference": "750710_RC1_CHICAGO_S01",
+      "canonical_source_reference": "Room Conversation with City Counselor, Chicago, July 10, 1975 — Segment 1",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity directly supplied by the input manifest and markers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750710_RC1_CHICAGO_S01_T020",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: you are the head, you should judge",
+      "work_id": "750710_RC1_CHICAGO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 20,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "parent_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "source_text_reference": "S01 turn 20",
+      "canonical_source_reference": "Room Conversation, Chicago, July 10, 1975 — turn 20",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker in the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750710_RC1_CHICAGO_S01_T024",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: why our temple is the only objectionable",
+      "work_id": "750710_RC1_CHICAGO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 24,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "parent_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "source_text_reference": "S01 turn 24",
+      "canonical_source_reference": "Room Conversation, Chicago, July 10, 1975 — turn 24",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker in the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750710_RC1_CHICAGO_S01_T026",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda: We are praying God, we have Deity worship",
+      "work_id": "750710_RC1_CHICAGO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 26,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "parent_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "source_text_reference": "S01 turn 26",
+      "canonical_source_reference": "Room Conversation, Chicago, July 10, 1975 — turn 26",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker in the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750710_RC1_CHICAGO_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But there are so many churches... If they can allow so many churches, so what is the temple has done?... why our temple is the only objectionable?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "parent_ref": "LECTURE_750710_RC1_CHICAGO_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda repeatedly argues that since many churches are already permitted in the area, there is no fault in permitting one temple; singling out the temple as objectionable is unreasonable.",
+      "source_text_reference": "S01 turns 10, 14, 22, 24, 26",
+      "summary": "Equal-treatment argument: many churches are allowed, so a temple should not be singled out as objectionable.",
+      "answers_questions": [
+        "Why should a temple be objectionable when churches are freely permitted?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_REL_004",
+        "LECTURE_750710_RC1_CHICAGO_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Argument is stated explicitly and repeatedly by Prabhupāda in the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 24",
+      "addressed_to": "City Councillor",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750710_RC1_CHICAGO_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "We are praying God. We have got Deity worship. What is the wrong there?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "parent_ref": "LECTURE_750710_RC1_CHICAGO_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Prabhupāda states that in the temple they are praying to God and conducting Deity worship, and that there is nothing wrong in such activity.",
+      "source_text_reference": "S01 turn 26",
+      "summary": "The temple's activity is prayer to God and Deity worship; there is nothing objectionable in it.",
+      "answers_questions": [
+        "What does the temple do, and what is wrong with it?"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_REL_005",
+        "LECTURE_750710_RC1_CHICAGO_S01_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda in the target segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 26",
+      "addressed_to": "City Councillor",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750710_RC1_CHICAGO_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "But you are the head. You should judge... you may speak on our behalf...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "parent_ref": "LECTURE_750710_RC1_CHICAGO_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "APPLICATION",
+      "chunk_text_or_pointer": "Prabhupāda urges the councillor, as one of the responsible decision-makers, to exercise judgment and to plead on the temple's behalf using the equal-treatment reasoning.",
+      "source_text_reference": "S01 turns 20, 22, 24",
+      "summary": "The councillor, as a responsible decision-maker, should judge fairly and advocate for the temple.",
+      "answers_questions": [
+        "What should the councillor do about the objection?"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Application is clearly stated but context-bound to this administrative situation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 20",
+      "addressed_to": "City Councillor",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750710_RC1_CHICAGO_S01_IC_004",
+      "chunk_scope": "lecture_segment",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Opening pleasantries and logistical exchange about building formalities, zoning approvals, and introductions; social/administrative content with no doctrinal or teaching claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Thank you... There are formalities which have to be met in order for the temple to be repaired... delay in the approval on the building due to different building violations...",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "parent_ref": "LECTURE_750710_RC1_CHICAGO_S01",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Introductory and logistical turns establishing the zoning/building-permit situation; primarily spoken by the City Councillor and Śrī Govinda (non-authoritative).",
+      "source_text_reference": "S01 turns 1, 3, 5, 7, 9",
+      "summary": "Context-setting logistics about building formalities and zoning approval (non-authoritative speakers).",
+      "answers_questions": [],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly logistical/contextual; no claim present. Non-authoritative speakers dominate.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "City Councillor",
+      "speaker_status": "guest",
+      "speaker_turn_ref": "S01 turn 5",
+      "addressed_to": "Prabhupāda",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_Temple",
+      "label": "Temple (place of Deity worship)",
+      "type": "place",
+      "aliases": [
+        "Hare Kṛṣṇa temple",
+        "mandira"
+      ],
+      "sanskrit_labels": [
+        "mandira"
+      ],
+      "description": "A temple as a place where God is worshiped through Deity worship and prayer; in context, the ISKCON temple in Evanston.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 26"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 12, 14, 24, 26"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Temple",
+        "Concept_Mandira",
+        "Concept_PlaceOfWorship"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Temple is the central subject of the segment; concept is clear though canonical ID should be resolved by registry.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Church",
+      "label": "Church",
+      "type": "place",
+      "aliases": [
+        "churches"
+      ],
+      "sanskrit_labels": [],
+      "description": "A Christian place of worship; referenced by Prabhupāda as the comparison case to which the temple should be treated equally.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turns 10, 14, 22, 24, 26"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Church",
+        "Concept_ChristianChurch"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly and repeatedly referenced in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DeityWorship",
+      "label": "Deity worship (arcana)",
+      "type": "practice",
+      "aliases": [
+        "Deity worship",
+        "arcana",
+        "arcanam"
+      ],
+      "sanskrit_labels": [
+        "arcana"
+      ],
+      "description": "The devotional practice of worshiping the Deity form of God in the temple.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 26"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 26"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DeityWorship",
+        "Concept_Arcana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named directly by Prabhupāda as the temple's activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_PrayerToGod",
+      "label": "Prayer to God",
+      "type": "practice",
+      "aliases": [
+        "praying God",
+        "worship of God"
+      ],
+      "sanskrit_labels": [],
+      "description": "Addressing and worshiping God; cited by Prabhupāda as the temple's benign activity.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turn 26"
+      ],
+      "source_occurrence_refs": [
+        "S01 turn 26"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_PrayerToGod",
+        "Concept_WorshipOfGod"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated ('We are praying God').",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ReligiousEqualTreatment",
+      "label": "Equal treatment of places of worship",
+      "type": "modern_concept",
+      "aliases": [
+        "religious equal treatment",
+        "non-discrimination among faiths"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that a temple should be treated on par with churches and not singled out for objection; invoked by Prabhupāda in his argument to the councillor.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 turns 20, 24"
+      ],
+      "source_occurrence_refs": [
+        "S01 turns 20, 22, 24"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ReligiousEqualTreatment",
+        "Concept_ReligiousFreedom"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Concept is implicit in Prabhupāda's repeated equal-treatment argument; label is interpretive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SrilaPrabhupada",
+      "label": "Śrīla Prabhupāda",
+      "type": "person",
+      "aliases": [
+        "Prabhupāda",
+        "A.C. Bhaktivedanta Swami"
+      ],
+      "sanskrit_labels": [],
+      "description": "Founder-ācārya of ISKCON; the primary speaker in this conversation.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 Prabhupāda turns"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SrilaPrabhupada"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Named speaker throughout the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CityCouncillor_Evanston",
+      "label": "City Councillor (Evanston alderman)",
+      "type": "person",
+      "aliases": [
+        "City Councillor",
+        "alderman"
+      ],
+      "sanskrit_labels": [],
+      "description": "An Evanston city council member (one of eighteen decision-makers) meeting with Prabhupāda; non-authoritative speaker.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 City Councillor turns"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "needs_review",
+      "merge_candidates": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Present as a named role; personal name not given in this segment (Mr. Winfield appears only in context segment S02).",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SriGovinda",
+      "label": "Śrī Govinda",
+      "type": "person",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "A devotee present who introduces the councillor and relays the building/zoning situation; non-authoritative speaker.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 Śrī Govinda turns"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SriGovinda"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Named speaker in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Place_Evanston",
+      "label": "Evanston",
+      "type": "place",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Evanston (Chicago area), the municipality whose zoning rules and city council are discussed.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "S01 turn 9"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_Evanston"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicitly named ('all citizens of Evanston').",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750710_RC1_CHICAGO_S01_CL_001",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If they can allow so many churches, so what is the temple has done?... why our temple is the only objectionable?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "claim_text": "Since many churches are already permitted in the area, there is no fault in permitting one temple; singling out the temple as objectionable is unreasonable.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turns 10, 14, 22, 24, 26",
+      "basis_chunk_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Repeatedly and explicitly argued by Prabhupāda in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 24",
+      "addressed_to": "City Councillor",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750710_RC1_CHICAGO_S01_CL_002",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "We are praying God. We have got Deity worship. What is the wrong there?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "claim_text": "The temple's activity is prayer to God and Deity worship, and there is nothing wrong or objectionable in that.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turn 26",
+      "basis_chunk_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated by Prabhupāda.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 26",
+      "addressed_to": "City Councillor",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750710_RC1_CHICAGO_S01_CL_003",
+      "claim_scope": "lecture_segment",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But you are the head. You should judge. If the churches are not objectionable, why the temple should be objectionable?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "claim_text": "As one of the responsible decision-makers (a 'head'), the councillor ought to exercise fair judgment and recognize that if churches are not objectionable, the temple should not be objectionable either.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 turns 20, 22",
+      "basis_chunk_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated but context-bound to this specific administrative appeal.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S01 turn 20",
+      "addressed_to": "City Councillor",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750710_RC1_CHICAGO_S01_T024",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 24",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is directly evident.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750710_RC1_CHICAGO_S01_T026",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is directly evident.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750710_RC1_CHICAGO_S01_T020",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S01 turn 20",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment is directly evident.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_T024",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750710_RC1_CHICAGO_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 24",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_T026",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750710_RC1_CHICAGO_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda's turn directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_T020",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750710_RC1_CHICAGO_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 20",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's turn directly states the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_EV_001",
+      "source_node_type": "Evidence",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750710_RC1_CHICAGO_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 24, 26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_001"
+      ],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Evidence is the verbatim utterance supporting the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_EV_002",
+      "source_node_type": "Evidence",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750710_RC1_CHICAGO_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_002"
+      ],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Evidence is the verbatim utterance supporting the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_EV_003",
+      "source_node_type": "Evidence",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750710_RC1_CHICAGO_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 turn 20",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_003"
+      ],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Evidence is the verbatim utterance supporting the claim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_CL_001",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750710_RC1_CHICAGO_S01_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S01 turns 20, 24, 26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda's claim directly counters the objectors' position.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "Concept_Temple",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_DeityWorship",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda characterizes the temple by its Deity worship activity ('We have got Deity worship').",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Church",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 10, 14, 24",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Comparative Philosophy"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Churches are explicitly discussed as the comparison case.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_PrayerToGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sadhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Prayer to God explicitly named as the temple's activity.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_ReligiousEqualTreatment",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 20, 24",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Equal-treatment principle is the thrust of the discussion though the label is interpretive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "DISCUSSES",
+      "target_node_id": "Concept_Temple",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 12, 24, 26",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Temple is the central subject of the conversation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_SrilaPrabhupada",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda is the central participant in the dialogue.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_CityCouncillor_Evanston",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "The councillor is Prabhupāda's interlocutor.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_SriGovinda",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turns 1, 3, 7",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Śrī Govinda introduces and relays the situation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750710_RC1_CHICAGO_S01_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "source_node_id": "LECTURE_750710_RC1_CHICAGO_S01_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Place_Evanston",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 turn 9",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Evanston is the municipality explicitly named.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750710_RC1_CHICAGO_S01_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turns 24, 26",
+      "canonical_source_reference": "Room Conversation, Chicago, July 10, 1975 — turns 24, 26",
+      "raw_text_pointer": "So you plead like that, that there are so many churches, why our temple is the only objectionable? / If they can allow so many churches, so what is the temple has done?",
+      "short_evidence_phrase": "why our temple is the only objectionable",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda utterance in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750710_RC1_CHICAGO_S01_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 26",
+      "canonical_source_reference": "Room Conversation, Chicago, July 10, 1975 — turn 26",
+      "raw_text_pointer": "We are praying God. We have got Deity worship. What is the wrong there?",
+      "short_evidence_phrase": "We are praying God. We have got Deity worship.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda utterance in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750710_RC1_CHICAGO_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 turn 20",
+      "canonical_source_reference": "Room Conversation, Chicago, July 10, 1975 — turn 20",
+      "raw_text_pointer": "But you are the head. You should judge. If the churches are not objectionable, why the temple should be objectionable?",
+      "short_evidence_phrase": "You are the head. You should judge.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verbatim Prabhupāda utterance in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750710_RC1_CHICAGO_S01_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "scope": "lecture_segment",
+      "view_label": "The temple is objectionable though churches are permitted",
+      "view_summary": "The position, attributed by the conversation to certain Evanston city-council objectors, that the Hare Kṛṣṇa temple is objectionable even though many churches are freely permitted in the same area.",
+      "who_or_what_holds_view": "Certain objecting members of the Evanston city council (as relayed in the conversation)",
+      "refuted_by_claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_001"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_001",
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_002"
+      ],
+      "source_text_reference": "S01 turns 20, 24, 26",
+      "refutation_reason": "If churches are freely allowed, there is no reasonable fault in a temple that merely prays to God and performs Deity worship; singling it out is unreasonable/discriminatory.",
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The objection is described within the dialogue; Prabhupāda clearly argues against it. Exact holders are not individually named in this segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750710_RC1_CHICAGO_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "application",
+      "instruction": "As a responsible decision-maker, plead and advocate on the temple's behalf, arguing that since many churches are permitted there is no fault in one temple.",
+      "basis_claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_001",
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_ReligiousEqualTreatment",
+        "Concept_Temple"
+      ],
+      "source_text_reference": "S01 turns 20, 22, 24",
+      "application_domains": [
+        "management",
+        "preaching_support",
+        "institutional_advocacy"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction is directed to a specific person in a specific administrative context; not a universal directive.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750710_RC1_CHICAGO_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750710_RC1_CHICAGO_S01"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "management_context",
+      "title_or_short_label": "Prabhupāda meets an Evanston city councillor about the temple's zoning objection",
+      "narrator_or_speaker": "Śrīla Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "A devotee (Śrī Govinda) introduces an Evanston city councillor who meets with Prabhupāda. The councillor explains that building-code formalities and zoning approval (the property is zoned for business) must be met, and that there has been opposition in the city council. Prabhupāda presses the point: since many churches are permitted in the area, why should the single temple be singled out as objectionable, when the temple merely prays to God and performs Deity worship.",
+      "characters_or_persons": [
+        "Śrīla Prabhupāda",
+        "City Councillor",
+        "Śrī Govinda"
+      ],
+      "places": [
+        "Evanston",
+        "Chicago"
+      ],
+      "time_context": "July 10, 1975",
+      "source_text_reference": "S01 (full target segment)",
+      "teaching_purpose": "gives_management_context",
+      "related_claim_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_001",
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_002",
+        "LECTURE_750710_RC1_CHICAGO_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Temple",
+        "Concept_Church",
+        "Concept_ReligiousEqualTreatment"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750710_RC1_CHICAGO_S01_IC_001",
+        "LECTURE_750710_RC1_CHICAGO_S01_IC_004"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Leadership and Political Science",
+        "Preaching and Mission Layer",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_CONVERSATIONAL",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "The situational context is directly present in the target-segment dialogue.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "An administrative/management incident; not a source for doctrinal conclusions.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Leadership and Political Science",
+    "Sociology",
+    "Preaching and Mission Layer",
+    "Sadhana and Practice",
+    "Ethics and Character"
+  ],
+  "siddhanta_validation_flags": [],
+  "source_gap_report": [
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes",
+      "description": "No scripture is quoted, paraphrased, or cited within this target segment. (SB 7.5.30 appears only in the read-only context segment S02 and is therefore not extracted here.)",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy/comparison is present in the target segment. ('Give the dog a bad name and hang it' and 'chewing the chewed' appear only in context segment S02.)",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "process_chains",
+      "layer_or_field": "process_chains",
+      "description": "No ordered/causal/stage-by-stage sequence is present in this administrative dialogue segment.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "sanskrit_terms",
+      "layer_or_field": "sanskrit_terms",
+      "description": "No Sanskrit terms are spoken in the target segment (the English term 'Deity worship' is captured as a concept; its Sanskrit 'arcana' is recorded only as a concept-level gloss, not as a transcript term).",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "No standard audience-question → Prabhupāda-answer pair exists. The roles are inverted: Prabhupāda poses rhetorical/argumentative questions and the non-authoritative City Councillor answers. Therefore question_nodes and answer_nodes are empty.",
+      "impact": "low",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT. Stable segment-prefixed IDs used so later alignment needs no re-extraction.",
+      "impact": "low",
+      "action_required": "later_timestamp_alignment"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Authority discrepancy: input manifest's per-turn markers list Prabhupāda turns as P0B while the lecture-level metadata and the mandatory 'Authority is INHERITED' rule classify RC* (room conversation) units as P0C. Per the overriding rule, all nodes were emitted as P0C (family SRILA_PRABHUPADA_CONVERSATIONAL). Note: the metadata's authority_family was given as SRILA_PRABHUPADA_PRIMARY but the mandatory rule specifies SRILA_PRABHUPADA_CONVERSATIONAL for RC units; the latter was used. A human may confirm.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SOURCE_LAYER_CONTAMINATION",
+      "detail": "Some speaker_turn text fields in the input manifest merged adjacent speakers' lines (e.g. a Prabhupāda turn concatenated with a following Śrī Govinda line). The source_hierarchy.speaker_turns here were re-separated to match the actual transcript turns; turn_ids were renumbered cleanly (T001–T026).",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "CROSS_SEGMENT_ANSWER_PENDING",
+      "detail": "The dispute discussion and Prabhupāda's conclusion (one Vedic standard; SB 7.5.30 'chewing the chewed') continue into segment S02; recorded as a cross_segment_link_candidate.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "scriptural_source_nodes, analogies, process_chains, sanskrit_terms, question_nodes, answer_nodes are empty for the reasons given in source_gap_report.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "NOT_APPLICABLE",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 3,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 0,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "NOT_APPLICABLE",
+    "citation_occurrence_normalization_status": "NOT_APPLICABLE",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "WARNING",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P2_MEDIUM",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "NOT_APPLICABLE",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority tier inheritance discrepancy (P0B per-turn markers vs P0C unit rule) resolved to P0C; see validation_warnings.",
+      "Input turn-text merging of adjacent speakers re-separated."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750710_RC1_CHICAGO_S01_LNK_001",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750710_RC1_CHICAGO_S01",
+      "to_segment_id": "750710_RC1_CHICAGO_S02",
+      "to_reference_hint": "The objection/opposition discussion continues; councillor's answer ('Nothing. Nothing is wrong.') and the 'weird/strange dress' reason, plus Prabhupāda's conclusion about one Vedic standard (SB 7.5.30), are in S02.",
+      "evidence_span_or_pointer": "S01 turns 24–26 ('why our temple is the only objectionable?... What is the wrong there?') lead directly into S02 opening.",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "The two segments are consecutive turns of the same continuous conversation.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One observation: the segment models the interaction between a devotional institution and secular municipal governance (zoning/building law), a civil-administrative/legal-advocacy dimension only partially covered by existing 'Leadership and Political Science' and 'Preaching and Mission Layer' domains.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": [
+      {
+        "observation_id": "LECTURE_750710_RC1_CHICAGO_S01_OBS_001",
+        "observation": "The dialogue captures a temple-institution's engagement with secular municipal legal/zoning authority (building codes, zoning for business, city-council vote, equal treatment relative to churches) — an institutional-legal-advocacy dimension not fully represented by the registered domains.",
+        "why_not_captured": "Registered domains cover governance/political science and preaching/mission generally, but not the specific church-state / religious-institution legal-administration interaction.",
+        "suggested_handling": "new_domain",
+        "source_text_reference": "S01 turns 5, 9, 20, 24",
+        "evidence_span_or_pointer": "'certain rules and regulations that all citizens of Evanston must comply with... zoned for business... I am one of eighteen who make the decision.'",
+        "confidence_score_percent": 60,
+        "senior_review_required": false,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ]
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750710_RC1_CHICAGO_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept/person/place canonical IDs intentionally use registry-style prefixes (Concept_/Place_) per the global concept registry rule; all segment-scoped structural, chunk, claim, evidence, relationship, story, instruction, refuted-view, and link IDs use the LECTURE_750710_RC1_CHICAGO_S01 prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [],
+    "risk_level": "none",
+    "senior_review_required": false,
+    "safe_rewording_suggestion": null,
+    "notes": "Segment is administrative/apologetic in nature; no sensitive doctrinal (rasa, guru-tattva, jīva-tattva, etc.) content. The only doctrinally-relevant statement ('We are praying God; we have Deity worship') is a plain description of temple activity, kept at P0C contextual support."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm authority tier for this RC unit (P0C conversational) against the organization's authority registry; input carried conflicting P0B per-turn markers.",
+      "Resolve canonical concept IDs (Temple, DeityWorship, ReligiousEqualTreatment) in a cross-corpus merge pass."
+    ],
+    "minor_improvements": [
+      "Attach precise char offsets / input-file trace when the raw transcript file is available.",
+      "If the councillor is later identifiable (Mr. Winfield appears in S02), reconcile the person node."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "excellent",
+    "recommended_action": "approve_for_staging"
+  }
+}

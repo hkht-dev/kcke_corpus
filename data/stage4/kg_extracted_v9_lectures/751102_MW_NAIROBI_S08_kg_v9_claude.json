@@ -1,0 +1,4086 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "LECTURE_751102_MW_NAIROBI_S08",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "751102_MW_NAIROBI_S08",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "751102_MW_NAIROBI.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_751102_MW_NAIROBI_S08",
+    "lecture_id": "751102_MW_NAIROBI",
+    "title": "Morning Walk",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "751102_MW_NAIROBI_S08",
+    "segment_index": 8,
+    "total_segments": 11,
+    "previous_segment_id": "751102_MW_NAIROBI_S07",
+    "next_segment_id": "751102_MW_NAIROBI_S09",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 751102_MW_NAIROBI_S08>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 751102_MW_NAIROBI_S08>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 95,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 90,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English morning-walk conversation with quoted Sanskrit verses (Canakya-niti sloka, BG 6.41, SB 1.5.17).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker); audience devotee (questioner)",
+    "section_type": "lecture_segment",
+    "date": "1975-11-02",
+    "place": "Nairobi",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "751102_MW_NAIROBI / segment S08",
+    "canonical_source_reference": "Morning Walk, Nairobi, 2 November 1975, segment 8",
+    "raw_text_ref": "751102_MW_NAIROBI_S08 target segment text",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "751102_MW_NAIROBI",
+    "lecture_title": "Morning Walk",
+    "date_iso": "1975-11-02",
+    "location": "Nairobi",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "751102_MW_NAIROBI_S08",
+    "segment_index": 8,
+    "boundary_type": "segment_marker",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "So in this age there is no question of love... (traditional Indian marriage, Canakya on spousal quarrels, Gandhi anecdote); Devotee question on destination of an impure neophyte devotee; Prabhupāda's answer citing BG 6.41 and SB 1.5.17.",
+    "verse_refs": [
+      "SB_1_5_17",
+      "BG_6_41"
+    ],
+    "segment_discussed_refs": [
+      "SB_1_5_17",
+      "BG_6_41"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_1_5_17",
+      "BG_6_41"
+    ],
+    "basis_ref_confidence_score_percent": 85,
+    "speaker_turns": [
+      {
+        "turn_id": "751102_MW_NAIROBI_S08_T000",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "So in this age there is no question of love... (traditional Indian marriage, gradual love, no divorce, Canakya sloka on spousal quarrels, Gandhi/Kasturabhai anecdote).",
+        "source_text_reference": "S08 Prabhupāda monologue (opening paragraph)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751102_MW_NAIROBI_S08_T001",
+        "speaker": "Devotee",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "I'm curious about the destination of a neophyte devotee... does he take another birth, or does he go to Kṛṣṇa?",
+        "source_text_reference": "S08 turn (Devotee question)",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "751102_MW_NAIROBI_S08_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "No, he has to take another birth... (BG 6.41, SB 1.5.17; failed devotee guaranteed first-class human birth).",
+        "source_text_reference": "S08 turn (Prabhupāda answer)",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "751102_MW_NAIROBI_S08",
+    "paragraphs": [
+      {
+        "paragraph_id": "751102_MW_NAIROBI_S08_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "So in this age there is no question of love... He has written in his life.",
+        "source_text_reference": "S08 P001",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "751102_MW_NAIROBI_S08_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Devotee: I'm curious about the destination of a neophyte devotee...",
+        "source_text_reference": "S08 P002",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "751102_MW_NAIROBI_S08_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "Prabhupāda: No, he has to take another birth... no guarantee that he'll become a human being.",
+        "source_text_reference": "S08 P003",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_751102_MW_NAIROBI_S08",
+      "node_type": "LectureSegment",
+      "label": "Morning Walk Nairobi — Segment 8",
+      "work_id": "751102_MW_NAIROBI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_5_17",
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_node_id": "751102_MW_NAIROBI",
+      "source_text_reference": "S08 whole segment",
+      "canonical_source_reference": "Morning Walk, Nairobi, 2 Nov 1975, S08",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment clearly delimited by markers.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda monologue — marriage/love teaching",
+      "work_id": "751102_MW_NAIROBI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_node_id": "LECTURE_751102_MW_NAIROBI_S08",
+      "source_text_reference": "S08 Prabhupāda opening monologue",
+      "canonical_source_reference": "Morning Walk, Nairobi, 2 Nov 1975, S08 turn 0",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speech.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751102_MW_NAIROBI_S08_T001",
+      "node_type": "Question",
+      "label": "Devotee question — destination of impure neophyte",
+      "work_id": "751102_MW_NAIROBI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_node_id": "LECTURE_751102_MW_NAIROBI_S08",
+      "source_text_reference": "S08 Devotee question",
+      "canonical_source_reference": "Morning Walk, Nairobi, 2 Nov 1975, S08 turn 1",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda answer — destination of fallen devotee",
+      "work_id": "751102_MW_NAIROBI",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_1_5_17",
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_node_id": "LECTURE_751102_MW_NAIROBI_S08",
+      "source_text_reference": "S08 Prabhupāda answer",
+      "canonical_source_reference": "Morning Walk, Nairobi, 2 Nov 1975, S08 turn 2",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda answer; eschatology content needs review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_751102_MW_NAIROBI_S08_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So in this age there is no question of love. It is not that the husband and wife lives together.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_ref": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "parent_paragraph_id": "751102_MW_NAIROBI_S08_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "So in this age there is no question of love.",
+      "source_text_reference": "S08 P001",
+      "summary": "In the present age real conjugal love is absent.",
+      "answers_questions": [
+        "Is there real married love in this age?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_REL_004"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 0",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; a culturally framed general remark.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751102_MW_NAIROBI_S08_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Sometimes they meet, and the wife is taught, giving some sweetmeat to the husband... In this way the love develops, and when they are fifteen, sixteen years old, they are allowed to live together.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_ref": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "parent_paragraph_id": "751102_MW_NAIROBI_S08_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "DOMAIN_TEACHING",
+      "chunk_text_or_pointer": "In traditional Indian marriage the couple married early stay apart with parents, gradually form a connection, psychologically accept each other as husband and wife, and love develops by the time they live together at fifteen-sixteen.",
+      "source_text_reference": "S08 P001",
+      "summary": "Conjugal love in Indian culture develops gradually after early marriage, not at the outset.",
+      "answers_questions": [
+        "How did love develop in traditional Indian marriage?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character",
+        "Dharma and Duty"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_002"
+      ],
+      "relationship_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_REL_005"
+      ],
+      "process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 0",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described cultural teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751102_MW_NAIROBI_S08_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So according to Indian culture, there is no divorce... Both the husband and wife, they cannot dream of divorce, the love was so strong.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_ref": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "parent_paragraph_id": "751102_MW_NAIROBI_S08_P001",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Because the developed love was so strong, in Indian culture there was no divorce; spouses could not even dream of it.",
+      "source_text_reference": "S08 P001",
+      "summary": "Strong developed love in Indian marriage culture precluded divorce.",
+      "answers_questions": [
+        "Why was there no divorce in Indian culture?"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_REL_006"
+      ],
+      "process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 0",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated cultural generalization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751102_MW_NAIROBI_S08_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Therefore Canakya Paṇḍita says, \"Fight between the husband, wife, never take it seriously.\" Daṁpatye kalahe caiva baṁbhāraṁbhe laghu-kriya.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_ref": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "parent_paragraph_id": "751102_MW_NAIROBI_S08_P001",
+      "chunk_sequence_number": 4,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Quarrels between husband and wife are natural and should not be taken seriously, as Canakya Paṇḍita states.",
+      "source_text_reference": "S08 P001",
+      "summary": "Canakya Paṇḍita: spousal quarrels are trivial and should not be taken seriously.",
+      "answers_questions": [
+        "Should husband-wife quarrels be taken seriously?"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_004"
+      ],
+      "relationship_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_REL_007",
+        "LECTURE_751102_MW_NAIROBI_S08_REL_008",
+        "LECTURE_751102_MW_NAIROBI_S08_REL_009"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 0",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear quoted maxim; partial Sanskrit.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751102_MW_NAIROBI_S08_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Narrative anecdote captured as a story/event; its teaching point is carried by CL_004 which it illustrates.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Even Gandhi's life, he fought with his wife and pushed her out of the house... Then Gandhi said, \"Come on.\" Finished. He has written in his life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_ref": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "parent_paragraph_id": "751102_MW_NAIROBI_S08_P001",
+      "chunk_sequence_number": 5,
+      "chunk_type": "STORY",
+      "chunk_text_or_pointer": "Gandhi quarreled with and drove out his wife Kasturabhai, who cried on the street, and then called her back — a fight not taken as serious.",
+      "source_text_reference": "S08 P001",
+      "summary": "Gandhi–Kasturabhai quarrel-and-reconciliation anecdote.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Sociology",
+        "History / Sacred History"
+      ],
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "claim_ids": [],
+      "relationship_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_ST_001"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 0",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Anecdote clearly narrated.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751102_MW_NAIROBI_S08_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Audience question; modeled as a question_node, not an authoritative claim.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "I'm curious about the destination of a neophyte devotee... does he take another birth, or does he go to Kṛṣṇa?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_ref": "LECTURE_751102_MW_NAIROBI_S08_T001",
+      "parent_paragraph_id": "751102_MW_NAIROBI_S08_P002",
+      "chunk_sequence_number": 6,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Devotee asks whether a seriously-trying but still-impure neophyte who dies takes another birth or goes to Kṛṣṇa.",
+      "source_text_reference": "S08 P002",
+      "summary": "Question on the after-death destination of an impure neophyte devotee.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Eschatology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Devotee",
+      "speaker_status": "disciple",
+      "speaker_turn_ref": "S08 turn 1",
+      "addressed_to": "Prabhupāda",
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question text.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751102_MW_NAIROBI_S08_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "No, he has to take another birth. If he is not completely purified, he has to suffer another birth. Nobody is allowed to enter into the spiritual unless he is cent percent pure. No allowance.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_ref": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "parent_paragraph_id": "751102_MW_NAIROBI_S08_P003",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "An impure neophyte who dies must take another birth; nobody enters the spiritual world unless cent percent pure.",
+      "source_text_reference": "S08 P003",
+      "summary": "Entry into the spiritual world requires complete purity; the impure take rebirth.",
+      "answers_questions": [
+        "Does an impure devotee go to Kṛṣṇa at death?"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology",
+        "Jīva-tattva",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_005",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_REL_010",
+        "LECTURE_751102_MW_NAIROBI_S08_REL_011",
+        "LECTURE_751102_MW_NAIROBI_S08_REL_020"
+      ],
+      "process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_002"
+      ],
+      "instruction_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 2",
+      "addressed_to": "Devotee",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; sensitive eschatology/liberation topic requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751102_MW_NAIROBI_S08_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Therefore it is said, śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo sañjāyate Bg. 6.41. He is given chance... to take birth in a very pure brāhmaṇa family or rich family so that he may take again the chance.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_ref": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "parent_paragraph_id": "751102_MW_NAIROBI_S08_P003",
+      "chunk_sequence_number": 8,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "A fallen yogī (yoga-bhraṣṭa) is given another chance by birth in a pure brāhmaṇa or rich family (BG 6.41).",
+      "source_text_reference": "S08 P003",
+      "summary": "BG 6.41: the unsuccessful yogī takes birth in a pure/prosperous family to resume his practice.",
+      "answers_questions": [
+        "What happens to a fallen yogī?"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_REL_012",
+        "LECTURE_751102_MW_NAIROBI_S08_REL_015",
+        "LECTURE_751102_MW_NAIROBI_S08_REL_016"
+      ],
+      "process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_002"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 2",
+      "addressed_to": "Devotee",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verse supports claim; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_751102_MW_NAIROBI_S08_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "Tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer bhajann apakvo 'tha patet tato yadi... SB 1.5.17. Even by sentiment one comes to Kṛṣṇa consciousness... his next life is guaranteed as a human being. But others, there is no such guarantee.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "parent_ref": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "parent_paragraph_id": "751102_MW_NAIROBI_S08_P003",
+      "chunk_sequence_number": 9,
+      "chunk_type": "CITATION",
+      "chunk_text_or_pointer": "Even an immature/sentimental practitioner of Kṛṣṇa consciousness who falls is guaranteed a human birth next life (SB 1.5.17); one discharging only material duty has no such guarantee.",
+      "source_text_reference": "S08 P003",
+      "summary": "SB 1.5.17: the fallen devotee loses nothing; next human birth guaranteed, unlike those doing only material duty.",
+      "answers_questions": [
+        "Is there any loss in taking up Kṛṣṇa consciousness even if one fails?"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_008",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_REL_013",
+        "LECTURE_751102_MW_NAIROBI_S08_REL_014",
+        "LECTURE_751102_MW_NAIROBI_S08_REL_017",
+        "LECTURE_751102_MW_NAIROBI_S08_REL_018"
+      ],
+      "process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_002"
+      ],
+      "instruction_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 2",
+      "addressed_to": "Devotee",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted verse supports claim; sensitive soteriology topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_751102_MW_NAIROBI_S08_ST_TERM_001",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "yoga-bhraṣṭa",
+      "legacy_transliteration": "yoga-bhrasta",
+      "base_form": "yoga-bhraṣṭa",
+      "english_gloss": "one fallen from the path of yoga; an unsuccessful transcendentalist",
+      "grammar_note": null,
+      "source_text_reference": "S08 P003 (quoting BG 6.41)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [
+        "yoga",
+        "bhraṣṭa"
+      ],
+      "related_concepts": [
+        "Concept_YogaBhrasta"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term spoken by Prabhupāda from BG 6.41.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_751102_MW_NAIROBI_S08_ST_TERM_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ārambha",
+      "legacy_transliteration": "arambha",
+      "base_form": "ārambha",
+      "english_gloss": "a beginning; (here) a lot of initial fuss/commotion",
+      "grammar_note": null,
+      "source_text_reference": "S08 P001 (gloss of Canakya sloka)",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda glosses 'arambha' from Canakya verse.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_NeophyteDevotee",
+      "label": "Neophyte devotee",
+      "type": "domain_concept",
+      "aliases": [
+        "beginner devotee",
+        "kaniṣṭha"
+      ],
+      "sanskrit_labels": [],
+      "description": "A beginner in devotional service, seriously trying but not yet fully purified.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_006",
+        "LECTURE_751102_MW_NAIROBI_S08_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_NeophyteDevotee",
+        "Concept_KanisthaAdhikari"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Central subject of the Q&A.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Purification",
+      "label": "Purification",
+      "type": "process",
+      "aliases": [
+        "becoming pure",
+        "cent percent pure"
+      ],
+      "sanskrit_labels": [],
+      "description": "The process of becoming completely pure, a prerequisite for entering the spiritual world.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Purification"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated as condition for spiritual entry.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Rebirth",
+      "label": "Rebirth / transmigration",
+      "type": "process",
+      "aliases": [
+        "another birth",
+        "transmigration"
+      ],
+      "sanskrit_labels": [],
+      "description": "Taking another material body when one is not yet completely purified.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_005"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Transmigration",
+        "Concept_Rebirth"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual world",
+      "type": "theological_entity",
+      "aliases": [
+        "the spiritual",
+        "Vaikuṇṭha"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transcendental realm entry to which requires complete purity.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_006"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualWorld",
+        "Concept_Vaikuntha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the destination requiring purity; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_YogaBhrasta",
+      "label": "Fallen yogī (yoga-bhraṣṭa)",
+      "type": "domain_concept",
+      "aliases": [
+        "unsuccessful transcendentalist"
+      ],
+      "sanskrit_labels": [
+        "yoga-bhraṣṭa"
+      ],
+      "description": "One who has fallen from the path of yoga/devotion before perfection.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "BG_6_41"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_008"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_751102_MW_NAIROBI_S08_ST_TERM_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_YogaBhrasta"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in BG 6.41 quotation.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FirstClassHumanBirth",
+      "label": "First-class human birth",
+      "type": "state",
+      "aliases": [
+        "birth in pure brāhmaṇa family",
+        "birth in rich family"
+      ],
+      "sanskrit_labels": [],
+      "description": "A guaranteed good human birth (pure brāhmaṇa or prosperous family) given as a second chance to the fallen devotee/yogī.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "BG_6_41",
+        "SB_1_5_17"
+      ],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_008",
+        "LECTURE_751102_MW_NAIROBI_S08_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_007",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FirstClassHumanBirth"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in both quoted verses.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousness",
+      "label": "Kṛṣṇa consciousness",
+      "type": "practice",
+      "aliases": [
+        "devotional service",
+        "bhakti"
+      ],
+      "sanskrit_labels": [],
+      "description": "Devotional practice including chanting Hare Kṛṣṇa and regulative duties; even a failed practitioner secures a guaranteed human birth.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_008"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_INS_002"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousness",
+        "Concept_DevotionalService"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Central practice referenced.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialDuty",
+      "label": "Material duty",
+      "type": "domain_concept",
+      "aliases": [
+        "so-called duties",
+        "sva-dharma (material)"
+      ],
+      "sanskrit_labels": [],
+      "description": "Ordinary material/occupational duties, discharge of which carries no guarantee of a future human birth.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_009"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_009"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialDuty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Contrasted with KC in the answer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_StrongConjugalLove",
+      "label": "Strong developed conjugal love",
+      "type": "domain_concept",
+      "aliases": [
+        "married love",
+        "developed love"
+      ],
+      "sanskrit_labels": [],
+      "description": "The strong married love that develops gradually in traditional Indian culture and precludes divorce.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_002",
+        "LECTURE_751102_MW_NAIROBI_S08_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ConjugalLove"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Material conjugal love (not Kṛṣṇa-rasa) described in context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Divorce",
+      "label": "Divorce",
+      "type": "modern_concept",
+      "aliases": [],
+      "sanskrit_labels": [],
+      "description": "Dissolution of marriage; stated to be absent in traditional Indian culture due to strong love.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_003"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Divorce"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as absent in culture.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_IndianMarriageCulture",
+      "label": "Traditional Indian marriage culture",
+      "type": "domain_concept",
+      "aliases": [
+        "early marriage culture"
+      ],
+      "sanskrit_labels": [],
+      "description": "The traditional system of early arranged marriage in which love develops gradually and divorce is unknown.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_002"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_IndianMarriageCulture",
+        "Concept_VedicMarriage"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Described directly.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CanakyaPandita",
+      "label": "Cāṇakya Paṇḍita",
+      "type": "person",
+      "aliases": [
+        "Chanakya",
+        "Kauṭilya"
+      ],
+      "sanskrit_labels": [],
+      "description": "Ancient Indian statesman and moralist, cited for a maxim on spousal quarrels.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_004"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CanakyaPandita"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named source of quoted maxim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Gandhi",
+      "label": "M. K. Gandhi",
+      "type": "person",
+      "aliases": [
+        "Mahatma Gandhi"
+      ],
+      "sanskrit_labels": [],
+      "description": "Historical figure; cited in an anecdote of a spousal quarrel and reconciliation.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Gandhi"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named character in anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Kasturabhai",
+      "label": "Kasturabhai (Kasturba Gandhi)",
+      "type": "person",
+      "aliases": [
+        "Kasturba"
+      ],
+      "sanskrit_labels": [],
+      "description": "Gandhi's wife; cited in the quarrel-and-reconciliation anecdote.",
+      "canonical_definition": null,
+      "definition_source_refs": [],
+      "source_occurrence_refs": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_005"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Sociology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Kasturabhai"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named character in anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So in this age there is no question of love. It is not that the husband and wife lives together.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "claim_text": "In the present age real conjugal love between husband and wife is absent.",
+      "claim_type": "sociological",
+      "source_text_reference": "S08 P001",
+      "basis_chunk_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 0",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated general cultural remark.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "In this way the love develops, and when they are fifteen, sixteen years old, they are allowed to live together. Because both of them have already developed that 'She is my wife,' 'He is my husband,' psychologically.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "claim_text": "In traditional Indian culture conjugal love develops gradually after early marriage, through the couple staying apart with parents and slowly forming a psychological bond, not at the start.",
+      "claim_type": "sociological",
+      "source_text_reference": "S08 P001",
+      "basis_chunk_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Dharma and Duty"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 0",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly described.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "So according to Indian culture, there is no divorce... they cannot dream of divorce, the love was so strong.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "claim_text": "Because the developed conjugal love was so strong, in traditional Indian culture there was no divorce; spouses could not even dream of it.",
+      "claim_type": "sociological",
+      "source_text_reference": "S08 P001",
+      "basis_chunk_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_003"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 0",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated cultural generalization.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Therefore Canakya Paṇḍita says, 'Fight between the husband, wife, never take it seriously.'",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "claim_text": "Quarrels between husband and wife are natural and trivial and should not be taken seriously, as Cāṇakya Paṇḍita teaches.",
+      "claim_type": "practical",
+      "source_text_reference": "S08 P001",
+      "basis_chunk_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_004"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character",
+        "Sociology"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 0",
+      "addressed_to": null,
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Backed by quoted Canakya maxim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "No, he has to take another birth. If he is not completely purified, he has to suffer another birth.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "claim_text": "An impure neophyte devotee who dies while still influenced by the lower modes must take another birth; he does not go directly to Kṛṣṇa.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 P003",
+      "basis_chunk_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology",
+        "Jīva-tattva"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 2",
+      "addressed_to": "Devotee",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; sensitive liberation/eschatology — conversational source cannot define siddhānta.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Nobody is allowed to enter into the spiritual unless he is cent percent pure. No allowance.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "claim_text": "Nobody is allowed to enter the spiritual world unless he is one hundred percent pure.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 P003",
+      "basis_chunk_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 2",
+      "addressed_to": "Devotee",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated; sensitive soteriology.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He is given chance, another chance, to take birth in a very pure brāhmaṇa family or rich family so that he may take again the chance... It is only for the yogīs.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "claim_text": "A fallen yogī (yoga-bhraṣṭa) is given another chance by taking birth in a very pure brāhmaṇa family or a rich family, so that he may resume his practice (BG 6.41).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 P003",
+      "basis_chunk_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_008"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 2",
+      "addressed_to": "Devotee",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in BG 6.41; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Even by sentiment one comes to Kṛṣṇa consciousness and discharges the regulative duties, chants Hare Kṛṣṇa, his next life is guaranteed as a human being.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "claim_text": "Even an immature or sentimental practitioner of Kṛṣṇa consciousness who falls down is guaranteed a human birth in his next life (SB 1.5.17).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 P003",
+      "basis_chunk_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_009"
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 2",
+      "addressed_to": "Devotee",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Grounded in SB 1.5.17; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "But others, there is no such guarantee. Even if he discharges his so-called duties, material duties, there is no guarantee that he'll become a human being.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "claim_text": "One who merely discharges material duties has no guarantee of attaining a human birth again.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S08 P003",
+      "basis_chunk_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Dharma and Duty"
+      ],
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "speaker_turn_ref": "S08 turn 2",
+      "addressed_to": "Devotee",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated contrast; sensitive eschatology.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S08 whole segment",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_T001",
+      "target_node_type": "Question",
+      "source_text_reference": "S08 whole segment",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S08 whole segment",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T000",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CIT_CANAKYA",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda quotes Canakya.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_CIT_CANAKYA",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_002"
+      ],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "CULT1",
+      "authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Canakya maxim supports the claim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_012",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_013",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_014",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states the contrast.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_015",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CIT_BG_6_41",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_016",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_CIT_BG_6_41",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 6.41 supports the fallen-yogī claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority (BG, Prabhupāda-commented) is P0A; the conversational claim it supports remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_017",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CIT_SB_1_5_17",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Verse explicitly quoted.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_018",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_CIT_SB_1_5_17",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.5.17 supports the guarantee claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Quoted-source authority (SB, Prabhupāda-commented) is P0A; the conversational claim remains P0C.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S08 P002 / P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Answer directly follows question.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_005",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Answer corrects the view implicit in the question; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Gandhi anecdote illustrates that spousal quarrels are not serious.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Gandhi",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Gandhi is a character in the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_CHARACTER",
+      "target_node_id": "Concept_Kasturabhai",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Kasturabhai is a character in the anecdote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "LECTURE_751102_MW_NAIROBI_S08_CIT_CANAKYA",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SPOKEN_BY",
+      "target_node_id": "Concept_CanakyaPandita",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "authority_code": "CULT1",
+      "authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Maxim attributed to Cāṇakya Paṇḍita.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "Concept_Purification",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_SpiritualWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Complete purity is stated as the condition to enter the spiritual world.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_026",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "Concept_YogaBhrasta",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_FirstClassHumanBirth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_003"
+      ],
+      "domain_tags": [
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Fallen yogī is given a first-class birth (BG 6.41).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_027",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousness",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_FirstClassHumanBirth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Even a failed KC practitioner is guaranteed a human birth (SB 1.5.17).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "Concept_MaterialDuty",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_KrishnaConsciousness",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_005"
+      ],
+      "domain_tags": [
+        "Dharma and Duty",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Material duty (no guarantee) contrasted with KC (guaranteed birth).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "Concept_StrongConjugalLove",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_Divorce",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Strong love stated to preclude divorce.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "Concept_IndianMarriageCulture",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_StrongConjugalLove",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P001",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_001"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "The gradual-marriage culture produces strong conjugal love.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "Concept_NeophyteDevotee",
+      "source_node_type": "Concept",
+      "relationship_type": "UNDERGOES",
+      "target_node_id": "Concept_Rebirth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "An impure neophyte takes rebirth; contextually scoped to the impure case.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Scoped to the impure neophyte case stated in the answer, not a universal claim.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_751102_MW_NAIROBI_S08_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "source_node_id": "Concept_Purification",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_Rebirth",
+      "target_node_type": "Concept",
+      "source_text_reference": "S08 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_EV_004"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Complete purification removes the necessity of further material birth (implied by 'unless cent percent pure').",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_751102_MW_NAIROBI_S08_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 P001 (Prabhupāda monologue on marriage/love)",
+      "canonical_source_reference": "Morning Walk, Nairobi, 2 Nov 1975, S08",
+      "raw_text_pointer": "So in this age there is no question of love... the love was so strong.",
+      "short_evidence_phrase": "there is no divorce; the love was so strong",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation of the monologue.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751102_MW_NAIROBI_S08_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S08 P001 (Canakya maxim)",
+      "canonical_source_reference": "Cāṇakya-nīti (as quoted)",
+      "raw_text_pointer": "Daṁpatye kalahe caiva baṁbhāraṁbhe laghu-kriya",
+      "short_evidence_phrase": "spousal quarrel is trivial",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "CULT1",
+      "authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial/colloquial Sanskrit quotation of Canakya.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751102_MW_NAIROBI_S08_EV_003",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S08 P003 (BG 6.41 quoted)",
+      "canonical_source_reference": "Bhagavad-gītā 6.41",
+      "raw_text_pointer": "śucīnāṁ śrmatām gehe yoga-bhraṣṭo sañjāyate (BG 6.41)",
+      "short_evidence_phrase": "fallen yogī takes birth in pure/rich family",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda-commented BG verse quoted; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751102_MW_NAIROBI_S08_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S08 P003 (Prabhupāda answer)",
+      "canonical_source_reference": "Morning Walk, Nairobi, 2 Nov 1975, S08 turn 2",
+      "raw_text_pointer": "No, he has to take another birth... Nobody is allowed to enter into the spiritual unless he is cent percent pure.",
+      "short_evidence_phrase": "unless cent percent pure, another birth",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quotation; sensitive eschatology.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_751102_MW_NAIROBI_S08_EV_005",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "scope": "quoted_scripture",
+      "source_text_reference": "S08 P003 (SB 1.5.17 quoted)",
+      "canonical_source_reference": "Śrīmad-Bhāgavatam 1.5.17",
+      "raw_text_pointer": "Tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer bhajann apakvo 'tha patet tato yadi yatra kva va abhadram abhūd amuṣya kim (SB 1.5.17)",
+      "short_evidence_phrase": "even a fallen devotee incurs no loss",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda-commented SB verse quoted; sensitive topic.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_751102_MW_NAIROBI_S08_CIT_BG_6_41",
+      "applies_to_verse_ids": [
+        "BG_6_41"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā",
+      "source_reference": "BG 6.41",
+      "citation_text_or_pointer": "śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo sañjāyate",
+      "quoted_text_as_appears": "śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo sañjāyate Bg. 6.41",
+      "quoted_text_iast": "śucīnāṁ śrīmatāṁ gehe yoga-bhraṣṭo 'bhijāyate",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "Bg. 6.41",
+      "appears_in_paragraph_id": "751102_MW_NAIROBI_S08_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_YogaBhrasta",
+        "Concept_FirstClassHumanBirth"
+      ],
+      "normalized_reference_candidate": "BG_6_41",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Lord Kṛṣṇa",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "śucīnāṁ śrīmatāṁ gehe",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_6_41",
+      "linked_prabhupada_translation_node_candidate_id": "BG_6_41_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_6_41_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 85,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse partially quoted with marker; input array missed it (detected and added).",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751102_MW_NAIROBI_S08_CIT_SB_1_5_17",
+      "applies_to_verse_ids": [
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.5.17",
+      "citation_text_or_pointer": "Tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer bhajann apakvo 'tha patet tato yadi yatra kva va abhadram abhūd amuṣya kim",
+      "quoted_text_as_appears": "Tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer bhajann apakvo 'tha patet tato yadi yatra kva va abhadram abhūd amuṣya kim SB 1.5.17",
+      "quoted_text_iast": "tyaktvā sva-dharmaṁ caraṇāmbujaṁ harer bhajann apakvo 'tha patet tato yadi / yatra kva vābhadram abhūd amuṣya kiṁ ko vārtha āpto 'bhajatāṁ sva-dharmataḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": null,
+      "citation_marker_text": "SB 1.5.17",
+      "appears_in_paragraph_id": "751102_MW_NAIROBI_S08_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_T002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_008",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_FirstClassHumanBirth",
+        "Concept_MaterialDuty"
+      ],
+      "normalized_reference_candidate": "SB_1_5_17",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śrīla Prabhupāda (translation/purport); spoken by Nārada Muni",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "tyaktvā sva-dharmaṁ caraṇāmbujaṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_5_17",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_5_17_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_5_17_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 86,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Verse quoted with marker; matches input scriptural_citation_candidate.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": true,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "LECTURE_751102_MW_NAIROBI_S08_CIT_CANAKYA",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Cāṇakya-nīti",
+      "source_reference": "Cāṇakya-nīti (verse, as quoted; exact reference uncertain)",
+      "citation_text_or_pointer": "Daṁpatye kalahe caiva baṁbhāraṁbhe laghu-kriya",
+      "quoted_text_as_appears": "Daṁpatye kalahe caiva baṁbhāraṁbhe laghu-kriya",
+      "quoted_text_iast": "dampatye kalahe caiva ...",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Fight between husband and wife, never take it seriously; they will make all commotion but it is not very important.",
+      "citation_marker_text": "Canakya Paṇḍita says",
+      "appears_in_paragraph_id": "751102_MW_NAIROBI_S08_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_T000"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_CanakyaPandita"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "other",
+      "quoted_source_author_name": "Cāṇakya Paṇḍita",
+      "quoted_source_tradition": "other",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": "nīti-śloka",
+      "quoted_source_opening_words": "dampatye kalahe caiva",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": "Cāṇakya-nīti-śāstra",
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 60,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S08 P001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "CULT1",
+      "authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "confidence_score_percent": 72,
+      "confidence_band": "low",
+      "confidence_reason": "Colloquial partial Sanskrit; exact Canakya reference not confirmable from segment.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "CULT1",
+      "quoted_source_authority_family": "CULTURAL_PREACHING_SUPPORT",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": null,
+      "quoting_context_authority_family": null,
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_751102_MW_NAIROBI_S08_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "An impure neophyte goes directly to Kṛṣṇa at death",
+      "view_summary": "The view (implicit in the devotee's question) that a seriously-trying but still-impure neophyte devotee, if he dies, goes directly to Kṛṣṇa/the spiritual world.",
+      "who_or_what_holds_view": "Implicit in the audience devotee's question",
+      "refuted_by_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_005",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_006"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_005",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_007"
+      ],
+      "source_text_reference": "S08 P002/P003",
+      "refutation_reason": "Prabhupāda states that nobody enters the spiritual world unless cent percent pure; the impure must take another birth (given a good birth as a second chance).",
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology",
+        "Jīva-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The refutation is explicit; the view is implicit in the question.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_751102_MW_NAIROBI_S08_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Development of conjugal love in traditional Indian marriage",
+      "process_type": "psychological_sequence",
+      "source_text_reference": "S08 P001",
+      "central_claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_002",
+      "related_concept_ids": [
+        "Concept_IndianMarriageCulture",
+        "Concept_StrongConjugalLove",
+        "Concept_Divorce"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_001_STEP_001",
+          "step_label": "early marriage, living apart",
+          "step_description": "The girl is married early and continues to live with her father and mother, not with the husband.",
+          "source_text_reference": "S08 P001",
+          "related_concept_ids": [
+            "Concept_IndianMarriageCulture"
+          ],
+          "leads_to_step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_001_STEP_002",
+          "step_label": "supervised meetings / offering sweetmeat",
+          "step_description": "They occasionally meet; the wife is taught to offer sweetmeat to the husband as an obedient servant.",
+          "source_text_reference": "S08 P001",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_001_STEP_003",
+          "step_label": "gradual psychological connection",
+          "step_description": "Gradually they form a connection and psychologically accept each other as husband and wife.",
+          "source_text_reference": "S08 P001",
+          "related_concept_ids": [
+            "Concept_StrongConjugalLove"
+          ],
+          "leads_to_step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_001_STEP_004",
+          "step_label": "living together at 15–16",
+          "step_description": "At about fifteen or sixteen years of age they are allowed to live together.",
+          "source_text_reference": "S08 P001",
+          "related_concept_ids": [],
+          "leads_to_step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_001_STEP_005"
+        },
+        {
+          "step_number": 5,
+          "step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_001_STEP_005",
+          "step_label": "strong love, no divorce",
+          "step_description": "The love becomes so strong that divorce is unthinkable; even quarrels are not taken seriously.",
+          "source_text_reference": "S08 P001",
+          "related_concept_ids": [
+            "Concept_Divorce"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence clearly described in the monologue.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "LECTURE_751102_MW_NAIROBI_S08_PC_002",
+      "applies_to_verse_ids": [
+        "BG_6_41",
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "process_chain_scope": "lecture_segment",
+      "title": "Destiny of a fallen/immature devotee",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S08 P003",
+      "central_claim_id": "LECTURE_751102_MW_NAIROBI_S08_CL_007",
+      "related_concept_ids": [
+        "Concept_NeophyteDevotee",
+        "Concept_Purification",
+        "Concept_YogaBhrasta",
+        "Concept_FirstClassHumanBirth"
+      ],
+      "domain_tags": [
+        "Eschatology",
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_002_STEP_001",
+          "step_label": "incomplete purification at death",
+          "step_description": "A devotee dies while not yet completely purified (still influenced by lower modes).",
+          "source_text_reference": "S08 P003",
+          "related_concept_ids": [
+            "Concept_NeophyteDevotee",
+            "Concept_Purification"
+          ],
+          "leads_to_step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_002_STEP_002",
+          "step_label": "not admitted to spiritual world",
+          "step_description": "Being impure, he is not allowed to enter the spiritual world.",
+          "source_text_reference": "S08 P003",
+          "related_concept_ids": [
+            "Concept_SpiritualWorld"
+          ],
+          "leads_to_step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_002_STEP_003",
+          "step_label": "birth in pure/rich family",
+          "step_description": "He is given another chance by taking birth in a pure brāhmaṇa family or a rich family (BG 6.41).",
+          "source_text_reference": "S08 P003",
+          "related_concept_ids": [
+            "Concept_YogaBhrasta",
+            "Concept_FirstClassHumanBirth"
+          ],
+          "leads_to_step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_002_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_751102_MW_NAIROBI_S08_PC_002_STEP_004",
+          "step_label": "resumes Kṛṣṇa consciousness",
+          "step_description": "In that guaranteed human birth he can again take up the chance of Kṛṣṇa consciousness (SB 1.5.17).",
+          "source_text_reference": "S08 P003",
+          "related_concept_ids": [
+            "Concept_KrishnaConsciousness"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 83,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence grounded in BG 6.41 and SB 1.5.17; sensitive soteriology.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_751102_MW_NAIROBI_S08_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "avoidance_instruction",
+      "instruction": "Do not take quarrels between husband and wife seriously; they are trivial and the couple will live peacefully again.",
+      "basis_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_StrongConjugalLove"
+      ],
+      "source_text_reference": "S08 P001",
+      "application_domains": [
+        "spiritual_counseling",
+        "gṛhastha_guidance"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical conclusion from Canakya maxim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_751102_MW_NAIROBI_S08_INS_002",
+      "applies_to_verse_ids": [
+        "BG_6_41",
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "instruction_scope": "requires_review",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Understand that one must become completely pure to enter the spiritual world; yet even a failed practitioner of Kṛṣṇa consciousness is guaranteed a good human birth, so there is no loss in taking it up — unlike mere material duty, which carries no such guarantee.",
+      "basis_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_006",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_008",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_KrishnaConsciousness",
+        "Concept_Purification",
+        "Concept_FirstClassHumanBirth"
+      ],
+      "source_text_reference": "S08 P003",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 82,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical takeaway from a sensitive soteriological teaching.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_751102_MW_NAIROBI_S08_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "historical_event",
+      "title_or_short_label": "Gandhi quarrels with and reconciles with Kasturabhai",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recounts that Gandhi once fought with his wife and drove her out of the house saying 'Get out, I don't want you'; Kasturabhai cried on the street asking where she should go, and Gandhi then said 'Come on' — the quarrel finished. Gandhi wrote this in his autobiography.",
+      "characters_or_persons": [
+        "Gandhi",
+        "Kasturabhai"
+      ],
+      "places": [],
+      "time_context": "Gandhi's lifetime (as recorded in his autobiography)",
+      "source_text_reference": "S08 P001",
+      "teaching_purpose": "illustrates_claim",
+      "related_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_004",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_Gandhi",
+        "Concept_Kasturabhai",
+        "Concept_StrongConjugalLove"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_IC_005"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Sociology",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Anecdote clearly narrated by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Illustrative social anecdote; not a source of doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Sociology",
+    "Ethics and Character",
+    "Dharma and Duty",
+    "Eschatology",
+    "Soteriology",
+    "Jīva-tattva",
+    "Bhakti Science",
+    "History / Sacred History"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_751102_MW_NAIROBI_S08_SVF_001",
+      "topic": "liberation / eschatology (entry to spiritual world, destiny of fallen devotee)",
+      "related_node_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_005",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_006",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_007",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_008",
+        "LECTURE_751102_MW_NAIROBI_S08_RV_001"
+      ],
+      "reason": "Statements on who may enter the spiritual world and the destiny of the fallen devotee are soteriologically sensitive; source is conversational (P0C), which cannot define siddhānta.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "analogies",
+      "layer_or_field": "analogies",
+      "description": "No analogy (domain-to-domain comparison) appears in the target segment; the Gandhi material is a narrative anecdote (story/event), not an analogy.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/timestamp_end",
+      "description": "Timestamps not provided (timestamp_status PENDING_ALIGNMENT); char offsets also absent, segment-prefixed stable IDs used instead.",
+      "impact": "low",
+      "action_required": "later timestamp alignment"
+    },
+    {
+      "gap_type": "sanskrit_terms",
+      "layer_or_field": "scriptural_source_nodes.quoted_text (Canakya)",
+      "description": "The Canakya verse is quoted colloquially/partially; its exact Cāṇakya-nīti reference is not determinable from the segment.",
+      "impact": "low",
+      "action_required": "source verification of Canakya citation"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input target-segment speaker_turns marked Prabhupāda turns as P0B, but the lecture manifest and the mandatory authority rule classify this morning walk (MW) as P0C (SRILA_PRABHUPADA_CONVERSATIONAL, can_define_siddhanta false). All nodes emitted as P0C per the override rule; a human may review whether any statement warrants higher tier.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "OTHER",
+      "detail": "scriptural_source_nodes quoting_context_authority_code set to null because the quoting context is a P0C morning walk, and the schema enum for that field only permits 'P0B | null'. P0B not emitted per the MW P0C override rule.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment answer addresses liberation/eschatology (entry to spiritual world, destiny of fallen devotee); flagged senior_review_required.",
+      "severity": "high",
+      "review_required": true
+    },
+    {
+      "code": "SCRIPT_TYPE_NOTE",
+      "detail": "Quoted verses (BG 6.41, SB 1.5.17, Canakya sloka) appear in IAST/Latin script within the English transcript; no Devanagari present.",
+      "severity": "info",
+      "review_required": false
+    },
+    {
+      "code": "NEEDS_SOURCE_VERIFICATION",
+      "detail": "Canakya-niti citation given colloquially; exact reference and wording need verification.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The opening marriage/love teaching continues from S07; the Q&A on the fallen devotee's destiny continues into S09 (Ajāmila/Bharata). Cross-segment link candidates emitted.",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 12,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "PASS",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority tier mismatch between input turn labels (P0B) and MW manifest (P0C); resolved to P0C per override rule.",
+      "quoting_context_authority set null due to P0C/schema-enum constraint."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_751102_MW_NAIROBI_S08_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_751102_MW_NAIROBI_S08_T001",
+      "question_text_or_pointer": "Does a seriously-trying but still-impure neophyte devotee who dies take another birth, or does he go to Kṛṣṇa?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_XSEG_002"
+      ],
+      "source_text_reference": "S08 P002",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit audience question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_751102_MW_NAIROBI_S08_ANS_001",
+      "applies_to_verse_ids": [
+        "BG_6_41",
+        "SB_1_5_17"
+      ],
+      "applies_to_segment_ids": [
+        "751102_MW_NAIROBI_S08"
+      ],
+      "answered_by_turn_id": "LECTURE_751102_MW_NAIROBI_S08_T002",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_751102_MW_NAIROBI_S08_CL_005",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_006",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_007",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_008",
+        "LECTURE_751102_MW_NAIROBI_S08_CL_009"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S08 P003",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer; sensitive soteriology. Authority is P0C (conversational) per MW manifest, not P0B.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_751102_MW_NAIROBI_S08_XSEG_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_751102_MW_NAIROBI_S08_IC_001",
+      "to_segment_id": "751102_MW_NAIROBI_S07",
+      "to_reference_hint": "S07 discussion of quality of love and early Indian marriage flows directly into S08's opening ('So in this age there is no question of love').",
+      "evidence_span_or_pointer": "S08 P001 opening 'So in this age there is no question of love.'",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Opening sentence continues prior segment's topic.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_751102_MW_NAIROBI_S08_XSEG_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_751102_MW_NAIROBI_S08_ANS_001",
+      "to_segment_id": "751102_MW_NAIROBI_S09",
+      "to_reference_hint": "S09 continues the destiny-of-the-fallen-devotee topic (Harikeśa's Ajāmila follow-up, Mahārāja Bharata).",
+      "evidence_span_or_pointer": "S08 P003 answer on fallen devotee's next birth; S09 opens with Ajāmila/Bharata follow-up.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear topical continuation into next segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema was required; all material mapped to existing domains, node types, relationship types, and chunk/claim types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_751102_MW_NAIROBI_S08",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Concept node IDs use global canonical form (Concept_*) by design, per the global concept registry rule; all segment-local node IDs carry the LECTURE_751102_MW_NAIROBI_S08_ prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": []
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Nobody is allowed to enter into the spiritual unless he is cent percent pure",
+        "node_id": "LECTURE_751102_MW_NAIROBI_S08_CL_006",
+        "risk_note": "Soteriologically strong; needs senior review and confirmation against purport sources. Spoken in conversation (P0C)."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain as Śrīla Prabhupāda's conversational statement (P0C), subject to senior review and cross-checking with BG 6.41 / SB 1.5.17 purports before any doctrinal use.",
+    "notes": "Liberation/eschatology content flagged; conversational source cannot define siddhānta."
+  },
+  "repair_log": [],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm MW authority tier (P0C vs input-turn P0B) with a human reviewer.",
+      "Verify the Cāṇakya-nīti citation reference and wording."
+    ],
+    "minor_improvements": [
+      "Add char offsets / timestamps when alignment is available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "good",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

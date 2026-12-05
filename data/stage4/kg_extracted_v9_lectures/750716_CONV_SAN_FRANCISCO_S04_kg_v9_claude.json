@@ -1,0 +1,4431 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "750716_CONV_SAN_FRANCISCO_S04",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 95,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750716_CONV_SAN_FRANCISCO_S04",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "question_answer_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context",
+        "cross_segment_continuity"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750716_CONV_SAN_FRANCISCO.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+    "lecture_id": "750716_CONV_SAN_FRANCISCO",
+    "title": "Press Conference",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750716_CONV_SAN_FRANCISCO_S04",
+    "segment_index": 4,
+    "total_segments": 5,
+    "previous_segment_id": "750716_CONV_SAN_FRANCISCO_S03",
+    "next_segment_id": "750716_CONV_SAN_FRANCISCO_S05",
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750716_CONV_SAN_FRANCISCO_S04>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750716_CONV_SAN_FRANCISCO_S04>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": "Press Conference (Ratha-yātrā)",
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [],
+    "lecture_basis_detection_source": "metadata",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 85,
+    "occasion_context_confidence_score_percent": 85,
+    "language_detection_confidence_score_percent": 98,
+    "occasion_context": {
+      "occasion_type": "public_program",
+      "occasion_name": "Ratha-yātrā Press Conference",
+      "deity_or_person_honored": "Jagannātha",
+      "ceremony_stage": "main_talk",
+      "audience_type": "public"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English conversation with a quoted Sanskrit nīti-śloka (Vidyā dadhāti namratā).",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "A. C. Bhaktivedanta Swami Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda (primary speaker) with audience questioners",
+    "section_type": "qa_segment",
+    "date": "1975-07-16",
+    "place": "San Francisco",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "750716_CONV_SAN_FRANCISCO / S04",
+    "canonical_source_reference": "Press Conference, San Francisco, July 16, 1975 — Segment 4",
+    "raw_text_ref": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+    "verification_status": "needs_review",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "primary_contextual",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "medium",
+    "requires_context_check": true,
+    "senior_review_required": false,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "unknown",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750716_CONV_SAN_FRANCISCO",
+    "lecture_title": "Press Conference",
+    "date_iso": "1975-07-16",
+    "location": "San Francisco",
+    "primary_speaker": "Prabhupāda",
+    "segment_id": "750716_CONV_SAN_FRANCISCO_S04",
+    "segment_index": 4,
+    "boundary_type": "transcript_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Bahulāśva: Psychology this morning. / Prabhupāda: The result is the students are falling down from the tower in disappointment... (through) Prabhupāda: Well, that is the mistake. If God is the proprietor of everything, He is also proprietor of the Western world... Who will answer this.",
+    "verse_refs": [],
+    "segment_discussed_refs": [],
+    "target_segment_basis_type": "qa_on_verse",
+    "target_segment_occasion_role": "public_address_context",
+    "target_segment_basis_refs": [],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T001",
+        "speaker": "Bahulāśva",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Psychology this morning.",
+        "source_text_reference": "S04 turn 1",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T002",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "The result is the students are falling down from the tower in disappointment. And they are protected with glass.",
+        "source_text_reference": "S04 turn 2",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T003",
+        "speaker": "Bahulāśva",
+        "speaker_role": "audience_participant",
+        "is_authoritative_teaching": false,
+        "turn_function": "clarification",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "In the bell tower on Berkeley campus students in the 60s would jump from that tower to kill themselves. So they put glass there to stop the students from jumping. So Prabhupāda was explaining that is their education, that after getting their education, they have to jump to commit suicide. [laughter]",
+        "source_text_reference": "S04 turn 3",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T004",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "mixed",
+        "turn_script": "Latin",
+        "text_or_pointer": "This is not education. Vidyā dadhāti namratā. Educated means he is humble, gentle, sober, full of knowledge, practical application in life of knowledge, tolerant, control of the mind, control of the senses. That is education. What is this education?",
+        "source_text_reference": "S04 turn 4",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T005",
+        "speaker": "Reporter (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Are you attempting to form a college?",
+        "source_text_reference": "S04 turn 5",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T006",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Yes, that is my next attempt, that we shall educate according to classification... This is first-class man.",
+        "source_text_reference": "S04 turn 6",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T007",
+        "speaker": "Reporter (2)",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Will this college be quite different from our conventional college, which has a great emphasis on athletics, I mean football teams and...",
+        "source_text_reference": "S04 turn 7",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T008",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, an education... A highly educated man does not require athletics. He requires good brain. Just like high-court judge, he requires a good brain, not a big, gigantic body.",
+        "source_text_reference": "S04 turn 8",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T009",
+        "speaker": "Bhaktadāsa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīla Prabhupāda, \"What is the significance of chanting Hare Kṛṣṇa?\"",
+        "source_text_reference": "S04 turn 9",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T010",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Chanting means the holy name of the Lord. The Lord is absolute. His name is not different from Him... This is the purpose of chanting the holy name of the Lord.",
+        "source_text_reference": "S04 turn 10",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T011",
+        "speaker": "Bhaktadāsa",
+        "speaker_role": "audience_questioner",
+        "is_authoritative_teaching": false,
+        "turn_function": "question",
+        "authority_code": null,
+        "authority_family": null,
+        "utterance_authority_role": "audience_context_not_siddhanta",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Śrīla Prabhupāda, one press man wanted to know what is this Ratha-yātrā festival. Why is it going on over here in the Western world?",
+        "source_text_reference": "S04 turn 11",
+        "input_file_trace": {}
+      },
+      {
+        "turn_id": "750716_CONV_SAN_FRANCISCO_S04_T012",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "answer",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Well, that is the mistake. If God is the proprietor of everything, He is also proprietor of the Western world... Who will answer this.",
+        "source_text_reference": "S04 turn 12",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750716_CONV_SAN_FRANCISCO_S04",
+    "paragraphs": []
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+      "node_type": "LectureSegment",
+      "label": "Press Conference San Francisco — Segment 4",
+      "work_id": "750716_CONV_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_node_id": "750716_CONV_SAN_FRANCISCO",
+      "source_text_reference": "S04",
+      "canonical_source_reference": "Press Conference, San Francisco, July 16, 1975 — Segment 4",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment boundaries explicitly marked in source.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T002",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — modern education result (suicide)",
+      "work_id": "750716_CONV_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 2,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+      "source_text_reference": "S04 turn 2",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T002",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T003",
+      "node_type": "AudienceContext",
+      "label": "Bahulāśva — Berkeley bell tower context",
+      "work_id": "750716_CONV_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 3,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+      "source_text_reference": "S04 turn 3",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T003",
+      "authority_code": null,
+      "authority_family": null,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; non-authoritative devotee context.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T004",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — definition of education",
+      "work_id": "750716_CONV_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 4,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+      "source_text_reference": "S04 turn 4",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T004",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T006",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — college / first-class man",
+      "work_id": "750716_CONV_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 6,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+      "source_text_reference": "S04 turn 6",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T006",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T008",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — education needs good brain not athletics",
+      "work_id": "750716_CONV_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 8,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+      "source_text_reference": "S04 turn 8",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T008",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T010",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — significance of chanting the holy name",
+      "work_id": "750716_CONV_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 10,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+      "source_text_reference": "S04 turn 10",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T010",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": true,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; name-tattva content is doctrinally sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T012",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda — God proprietor of Western world (Ratha-yātrā)",
+      "work_id": "750716_CONV_SAN_FRANCISCO",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 12,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+      "source_text_reference": "S04 turn 12",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T012",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit speaker marker; answer continues into S05.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "The result is the students are falling down from the tower in disappointment. And they are protected with glass.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_ref": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T002",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 1,
+      "chunk_type": "MODERN_CRITIQUE",
+      "chunk_text_or_pointer": "The result is the students are falling down from the tower in disappointment. And they are protected with glass.",
+      "source_text_reference": "S04 turn 2",
+      "summary": "Modern godless education produces disappointment, so much so that students attempt suicide and must be physically restrained with glass barriers.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Education",
+        "Modern Commentary Layer",
+        "Psychology"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_001"
+      ],
+      "relationship_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear in-segment statement but depends on morning-psychology context for full meaning.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "mixed",
+      "original_text_or_pointer": "This is not education. Vidyā dadhāti namratā. Educated means he is humble, gentle, sober, full of knowledge, practical application in life of knowledge, tolerant, control of the mind, control of the senses. That is education.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_ref": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T004",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 2,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "This is not education. Vidyā dadhāti namratā. Educated means he is humble, gentle, sober, full of knowledge, practical application in life of knowledge, tolerant, control of the mind, control of the senses. That is education.",
+      "source_text_reference": "S04 turn 4",
+      "summary": "Real education, supported by the maxim 'vidyā dadhāti namratā', cultivates humility, gentleness, sobriety, knowledge with practical application, tolerance, and control of mind and senses; modern schooling that lacks this is not education.",
+      "answers_questions": [],
+      "domain_tags": [
+        "Education",
+        "Ethics and Character",
+        "Philology and Sanskrit Semantics"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_002",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_003"
+      ],
+      "relationship_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_003",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_004",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_005"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition with quoted supporting maxim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Yes, that is my next attempt, that we shall educate according to classification. First class, second class, third class, up to fourth class... This is first-class man.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_ref": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T006",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 3,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Yes, that is my next attempt, that we shall educate according to classification... a first-class man is one trained for controlling the mind, controlling the senses, very clean, truthful, tolerant, simplicity, full of knowledge, practical application of knowledge in life, and full faith in God.",
+      "source_text_reference": "S04 turn 6",
+      "summary": "Prabhupāda plans a college educating men by classification; society needs at least an ideal first-class class of men, defined by control of mind and senses, cleanliness, truthfulness, tolerance, simplicity, full knowledge with practical application, and full faith in God.",
+      "answers_questions": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_001"
+      ],
+      "domain_tags": [
+        "Education",
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_004",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_005",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_006"
+      ],
+      "relationship_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_008",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_009",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_010",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_011"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_INS_003"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer with explicit definition of the first-class man.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "A highly educated man does not require athletics. He requires good brain. Just like high-court judge, he requires a good brain, not a big, gigantic body.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_ref": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T008",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 4,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "A highly educated man does not require athletics. He requires good brain. Just like high-court judge, he requires a good brain, not a big, gigantic body.",
+      "source_text_reference": "S04 turn 8",
+      "summary": "True education develops the brain, not athletic physique, illustrated by a high-court judge who needs good intelligence rather than a large body.",
+      "answers_questions": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Ethics and Character"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_007"
+      ],
+      "relationship_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_012",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_013"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with explicit analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Chanting means the holy name of the Lord. The Lord is absolute. His name is not different from Him.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_ref": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 5,
+      "chunk_type": "ONTOLOGICAL_CLAIM",
+      "chunk_text_or_pointer": "Chanting means the holy name of the Lord. The Lord is absolute. His name is not different from Him.",
+      "source_text_reference": "S04 turn 10",
+      "summary": "The Lord is absolute, so His holy name is non-different from Him; chanting is therefore direct association with God.",
+      "answers_questions": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_008"
+      ],
+      "relationship_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_014",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct doctrinal statement; name-tattva requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "if you chant properly, or improperly even, then immediately you be in touch with God. And as you become in touch with God, you become purified... actually you can see perfectly what is the aim of your life... Just like the sun and the sunshine is not different.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_ref": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T010",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 6,
+      "chunk_type": "PROCESS_CHAIN",
+      "chunk_text_or_pointer": "if you chant properly, or improperly even, then immediately you be in touch with God. And as you become in touch with God, you become purified. So as you become purified... you can see perfectly what is the aim of your life. Just like the sun and the sunshine is not different.",
+      "source_text_reference": "S04 turn 10",
+      "summary": "Chanting the holy name—properly or improperly—brings immediate contact with God, which purifies the chanter and reveals the aim of human life; illustrated by the sun being inseparable from its sunshine.",
+      "answers_questions": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Consciousness Studies"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_009"
+      ],
+      "relationship_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_015",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_017",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_018",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_019"
+      ],
+      "process_chain_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001"
+      ],
+      "instruction_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Clear sequence stated; sensitive devotional-science content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "If God is the proprietor of everything, He is also proprietor of the Western world... If we say, 'God is the proprietor of the Western world,' what is the wrong there?",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_ref": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T012",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Well, that is the mistake. If God is the proprietor of everything, He is also proprietor of the Western world. Is there any dispute?... what is the wrong there?",
+      "source_text_reference": "S04 turn 12",
+      "summary": "Because God is the proprietor of everything, He is equally the proprietor of the Western world, so observing Ratha-yātrā in the West is not out of place.",
+      "answers_questions": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_004"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_010"
+      ],
+      "relationship_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_020",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_021"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clear statement, but the answer continues into S05.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": true,
+      "no_claim_extracted_reason": "Short topic-pointer reply ('Psychology this morning') answering Prabhupāda's earlier question; no doctrinal content within this segment.",
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Psychology this morning.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "parent_ref": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T001",
+      "parent_paragraph_id": null,
+      "chunk_sequence_number": 8,
+      "chunk_type": "OTHER",
+      "chunk_text_or_pointer": "Psychology this morning.",
+      "source_text_reference": "S04 turn 1",
+      "summary": "Devotee identifies the morning's discussion topic as psychology.",
+      "answers_questions": [],
+      "domain_tags": [],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [],
+      "relationship_ids": [],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": false,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Context-pointer utterance by audience; references the morning discussion (S03/earlier).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_SKT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "vidyā",
+      "legacy_transliteration": null,
+      "base_form": "vidyā",
+      "english_gloss": "knowledge, education, learning",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_RealEducation"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_SKT_002"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Standard Sanskrit term quoted in the maxim.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_SKT_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "namratā",
+      "legacy_transliteration": null,
+      "base_form": "namratā",
+      "english_gloss": "humility, modesty",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn 4",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_Humility"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_SKT_001"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Standard Sanskrit term quoted in the maxim.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_SKT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "lecture_segment",
+      "term_type": "name",
+      "sanskrit": null,
+      "iast": "Ratha-yātrā",
+      "legacy_transliteration": null,
+      "base_form": "ratha-yātrā",
+      "english_gloss": "chariot festival (of Lord Jagannātha)",
+      "grammar_note": null,
+      "source_text_reference": "S04 turn 11-12",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Festival named in the question and reply.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_RealEducation",
+      "label": "Real Education",
+      "type": "domain_concept",
+      "aliases": [
+        "true education",
+        "vidyā"
+      ],
+      "sanskrit_labels": [
+        "vidyā"
+      ],
+      "description": "Education that produces humility, gentleness, sobriety, knowledge with practical application, tolerance, and control of the mind and senses.",
+      "canonical_definition": "Education whose fruit is humility and character, as in 'vidyā dadhāti namratā'.",
+      "definition_source_refs": [
+        "S04 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_SKT_001"
+      ],
+      "defined_by_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_INS_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Education",
+        "Concept_Vidya"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined in the segment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Humility",
+      "label": "Humility",
+      "type": "state",
+      "aliases": [
+        "namratā",
+        "meekness"
+      ],
+      "sanskrit_labels": [
+        "namratā"
+      ],
+      "description": "The quality of being humble, modest and gentle, said to be the fruit of real education.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 4"
+      ],
+      "related_sanskrit_terms": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_SKT_002"
+      ],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Humility"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named as the fruit of education.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ModernGodlessEducation",
+      "label": "Modern Godless Education",
+      "type": "modern_concept",
+      "aliases": [
+        "conventional college education",
+        "modern schooling"
+      ],
+      "sanskrit_labels": [],
+      "description": "Contemporary university education lacking God consciousness, criticized as producing frustration and even suicide rather than character.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 2",
+        "S04 turn 4"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 2",
+        "S04 turn 4"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_002"
+      ],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Education"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ModernEducation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly the target of Prabhupāda's critique.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_FirstClassMan",
+      "label": "First-Class Man",
+      "type": "domain_concept",
+      "aliases": [
+        "ideal class of men",
+        "brāhmaṇa-like man"
+      ],
+      "sanskrit_labels": [],
+      "description": "An ideal person trained to control the mind and senses, clean, truthful, tolerant, simple, full of knowledge with practical application, and with full faith in God.",
+      "canonical_definition": "One trained up for controlling mind and senses, very clean, truthful, tolerant, simple, full of knowledge practically applied, and with full faith in God.",
+      "definition_source_refs": [
+        "S04 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_INS_003"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Education",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_FirstClassMan",
+        "Concept_Brahmana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly defined.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ControlOfMind",
+      "label": "Control of the Mind",
+      "type": "practice",
+      "aliases": [
+        "mind control",
+        "dama/śama-related"
+      ],
+      "sanskrit_labels": [],
+      "description": "Regulation and mastery of the mind, a defining qualification of the first-class man and of real education.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 4",
+        "S04 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 4",
+        "S04 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ControlOfMind"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named as a qualification.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ControlOfSenses",
+      "label": "Control of the Senses",
+      "type": "practice",
+      "aliases": [
+        "sense control",
+        "self-control"
+      ],
+      "sanskrit_labels": [],
+      "description": "Regulation and mastery of the senses, a defining qualification of the first-class man and of real education.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 4",
+        "S04 turn 6"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 4",
+        "S04 turn 6"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ControlOfSenses"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named as a qualification.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_HolyNameOfTheLord",
+      "label": "Holy Name of the Lord",
+      "type": "theological_entity",
+      "aliases": [
+        "holy name",
+        "nāma",
+        "name of God"
+      ],
+      "sanskrit_labels": [
+        "nāma"
+      ],
+      "description": "The transcendental name of God, which, because the Lord is absolute, is non-different from the Lord Himself.",
+      "canonical_definition": "The name of the Lord, identical with the Lord because the Absolute admits no difference between the named and the name.",
+      "definition_source_refs": [
+        "S04 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 10"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_008"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_HolyName",
+        "Concept_Nama"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Core name-tattva concept; sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_God",
+      "label": "God (the Supreme Lord / Kṛṣṇa)",
+      "type": "theological_entity",
+      "aliases": [
+        "the Lord",
+        "Kṛṣṇa",
+        "Supreme"
+      ],
+      "sanskrit_labels": [
+        "Bhagavān"
+      ],
+      "description": "The Supreme Lord, who is absolute, the original proprietor of everything, and non-different from His holy name.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 10",
+        "S04 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 10",
+        "S04 turn 12"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SupremeLord",
+        "Concept_Krishna",
+        "Concept_Bhagavan"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central subject of the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingHolyName",
+      "label": "Chanting the Holy Name",
+      "type": "practice",
+      "aliases": [
+        "chanting",
+        "kīrtana",
+        "nāma-saṅkīrtana"
+      ],
+      "sanskrit_labels": [
+        "kīrtana"
+      ],
+      "description": "The devotional practice of vibrating the Lord's holy name, which brings immediate contact with God.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 10"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_009"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_009"
+      ],
+      "related_process_chain_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001"
+      ],
+      "related_instruction_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_INS_001"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Chanting",
+        "Concept_HariNamaKirtana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit practice under discussion.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ContactWithGod",
+      "label": "Contact with God",
+      "type": "state",
+      "aliases": [
+        "touch with God",
+        "association with the Lord"
+      ],
+      "sanskrit_labels": [],
+      "description": "The state of being immediately in touch with the Lord, produced by chanting His holy name.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 10"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AssociationWithLord"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named stage in the process.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Purification",
+      "label": "Purification (through chanting)",
+      "type": "process",
+      "aliases": [
+        "becoming purified",
+        "śuddhi"
+      ],
+      "sanskrit_labels": [],
+      "description": "The purifying effect produced by contact with God through chanting the holy name.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 10"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Purification"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Named stage in the process.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AimOfLife",
+      "label": "Aim of Human Life",
+      "type": "domain_concept",
+      "aliases": [
+        "goal of life",
+        "how human life should be utilized"
+      ],
+      "sanskrit_labels": [],
+      "description": "The real purpose of the human form of life, which becomes perceptible to the purified chanter.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 10"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 10"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Consciousness Studies"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GoalOfLife"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Named endpoint of the purification process.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SupremeProprietorship",
+      "label": "Supreme Proprietorship of God",
+      "type": "theological_entity",
+      "aliases": [
+        "God as proprietor",
+        "īśāvāsya principle"
+      ],
+      "sanskrit_labels": [],
+      "description": "The principle that God owns everything, including the Western world, which justifies spreading His worship everywhere.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 12"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 12"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_010"
+      ],
+      "supported_by_evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_010"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Preaching and Mission Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_GodAsProprietor"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly asserted principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_BerkeleyBellTower",
+      "label": "Berkeley Campus Bell Tower",
+      "type": "place",
+      "aliases": [
+        "Berkeley bell tower",
+        "Sather Tower"
+      ],
+      "sanskrit_labels": [],
+      "description": "The bell tower on the UC Berkeley campus from which, per the devotee's context, students in the 1960s jumped to commit suicide, prompting glass barriers.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S04 turn 3"
+      ],
+      "source_occurrence_refs": [
+        "S04 turn 2",
+        "S04 turn 3"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [],
+      "supported_by_evidence_ids": [],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Place_BerkeleyBellTower"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 75,
+      "confidence_band": "medium",
+      "confidence_reason": "Place detail supplied by non-authoritative devotee context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The result is the students are falling down from the tower in disappointment. And they are protected with glass.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "claim_text": "The outcome of modern godless education is disappointment so severe that students attempt suicide and must be restrained with glass barriers.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S04 turn 2",
+      "basis_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_001"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Education",
+        "Modern Commentary Layer",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Statement clear but relies on morning-context for full referent.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "This is not education.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "claim_text": "Modern godless schooling is not real education.",
+      "claim_type": "modern_critique",
+      "source_text_reference": "S04 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit statement.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Educated means he is humble, gentle, sober, full of knowledge, practical application in life of knowledge, tolerant, control of the mind, control of the senses. That is education.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "claim_text": "A truly educated person is humble, gentle, sober, full of knowledge with practical application, tolerant, and in control of the mind and senses.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 4",
+      "basis_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_002"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Education",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit definition supported by quoted maxim.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Yes, that is my next attempt, that we shall educate according to classification. First class, second class, third class, up to fourth class.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "claim_text": "Prabhupāda's next plan is to establish education that trains men according to natural classification (first through fourth class).",
+      "claim_type": "practical",
+      "source_text_reference": "S04 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_004"
+      ],
+      "domain_tags": [
+        "Education",
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated plan.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "there must be, at least in the society, an ideal class of men",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "claim_text": "Society must have at least an ideal, first-class class of men.",
+      "claim_type": "sociological",
+      "source_text_reference": "S04 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_005"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Explicitly stated.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "one who is trained up for controlling the mind, controlling the senses, very clean, truthful, tolerant, simplicity, full of knowledge, practical application of knowledge in life, and full faith in God. This is first-class man.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "claim_text": "A first-class man is one trained to control the mind and senses, who is clean, truthful, tolerant, simple, full of knowledge with practical application, and possesses full faith in God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 6",
+      "basis_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_003"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit enumerated definition.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "A highly educated man does not require athletics. He requires good brain.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "claim_text": "A highly educated man needs a good brain, not athletics or a large body.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 8",
+      "basis_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_004"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_007"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement with analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "The Lord is absolute. His name is not different from Him.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "claim_text": "Because the Lord is absolute, His holy name is non-different from Him, so chanting the name is direct contact with God.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Core name-tattva doctrine; requires senior review though clearly stated.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_009",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "if you chant properly, or improperly even, then immediately you be in touch with God. And as you become in touch with God, you become purified... you can see perfectly what is the aim of your life.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "claim_text": "Chanting the holy name—whether properly or improperly—immediately brings one in touch with God, which purifies the chanter and reveals the real aim of human life.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 10",
+      "basis_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_009"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 87,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly stated process; sensitive devotional-science content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_010",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "If God is the proprietor of everything, He is also proprietor of the Western world.",
+      "english_rendering_for_retrieval": null,
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "claim_text": "Since God is the proprietor of everything, He is also the proprietor of the Western world; therefore His worship (Ratha-yātrā) belongs there too.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S04 turn 12",
+      "basis_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_010"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly stated; answer continues into S05.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T002",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 2",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_001"
+      ],
+      "domain_tags": [
+        "Education",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution of claim to turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+      "source_node_type": "LectureSegment",
+      "relationship_type": "CONTAINS",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T004",
+      "target_node_type": "SpeakerTurn",
+      "source_text_reference": "S04",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [],
+      "domain_tags": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Structural containment.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_003"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T004",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Philology and Sanskrit Semantics"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda quotes the maxim in this turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Maxim adduced to support the definition of education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_RealEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Maxim characterizes real education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_002",
+      "source_node_type": "Claim",
+      "relationship_type": "REFUTES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_RV_001",
+      "target_node_type": "RefutedView",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Education",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Claim directly rejects modern schooling as education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T006",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_006",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_FirstClassMan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Sociology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Claim gives the definition of the concept.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "Concept_ControlOfMind",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FirstClassMan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Control of mind listed as a qualification of first-class man.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "Concept_ControlOfSenses",
+      "source_node_type": "Concept",
+      "relationship_type": "PART_OF",
+      "target_node_id": "Concept_FirstClassMan",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_006"
+      ],
+      "domain_tags": [
+        "Psychology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Control of senses listed as a qualification of first-class man.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T008",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_007"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_013",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 8",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_007"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Judge analogy illustrates that education needs brain not body.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution; name-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T010",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_009",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_009"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 86,
+      "confidence_band": "high",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "Concept_God",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_HolyNameOfTheLord",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Source says name is non-different from the absolute Lord; modeled as the Lord manifesting as His name.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SENIOR_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Source wording: 'His name is not different from Him.' Modeled via MANIFESTS_AS to stay in controlled vocabulary.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_017",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "Concept_ChantingHolyName",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_ContactWithGod",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_009"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Stated: chanting brings immediate contact with God.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "Concept_ContactWithGod",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Purification",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_009"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Stated: contact with God purifies.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_019",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "Concept_Purification",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_AimOfLife",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_009"
+      ],
+      "domain_tags": [
+        "Consciousness Studies",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 83,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated: purification reveals the aim of life.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_020",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T012",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_010",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_010"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct attribution.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_010",
+      "source_node_type": "Claim",
+      "relationship_type": "DEFINES",
+      "target_node_id": "Concept_SupremeProprietorship",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_010"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Claim articulates the proprietorship principle.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_001",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_001",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 5-6",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct in-segment Q&A.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_023",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_002",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_002",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 7-8",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct in-segment Q&A.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_003",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_003",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 9-10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ]
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_024",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_003",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_003",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 9-10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct in-segment Q&A.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_025",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_004",
+      "source_node_type": "Question",
+      "relationship_type": "ANSWERED_BY",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_004",
+      "target_node_type": "Answer",
+      "source_text_reference": "S04 turns 11-12",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Direct in-segment Q&A; answer continues into S05.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_026",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turns 2-3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "The Berkeley suicide account illustrates the failure of modern education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_027",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "HAS_PLACE",
+      "target_node_id": "Concept_BerkeleyBellTower",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Place named in non-authoritative devotee context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Source node (StoryEvent) authority is contextual; edge involves audience-supplied place detail.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_028",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ST_001",
+      "source_node_type": "StoryEvent",
+      "relationship_type": "WARNS_AGAINST",
+      "target_node_id": "Concept_ModernGodlessEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turns 2-3",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Modern Commentary Layer",
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 78,
+      "confidence_band": "medium",
+      "confidence_reason": "Story used to warn against godless modern education.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_029",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "Concept_RealEducation",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_ModernGodlessEducation",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_002"
+      ],
+      "domain_tags": [
+        "Education"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Real education explicitly contrasted with what modern schooling offers.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_030",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "Concept_RealEducation",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_Humility",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [],
+      "domain_tags": [
+        "Education",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "'Vidyā dadhāti namratā' — education bestows humility.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_031",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_INS_001",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_ChantingHolyName",
+      "target_node_type": "Concept",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_009"
+      ],
+      "domain_tags": [
+        "Sādhana and Practice",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Instruction prescribes the practice of chanting.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_REL_032",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_008",
+      "target_node_type": "Claim",
+      "source_text_reference": "S04 turn 10",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_008"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Sun/sunshine analogy illustrates name non-different from the Lord.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 2",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T002",
+      "raw_text_pointer": "The result is the students are falling down from the tower in disappointment. And they are protected with glass.",
+      "short_evidence_phrase": "students falling down from the tower in disappointment",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; referent depends on morning context.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 4",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T004",
+      "raw_text_pointer": "This is not education.",
+      "short_evidence_phrase": "This is not education",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 4",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T004",
+      "raw_text_pointer": "Educated means he is humble, gentle, sober, full of knowledge, practical application in life of knowledge, tolerant, control of the mind, control of the senses.",
+      "short_evidence_phrase": "Educated means humble, gentle, sober... control of mind and senses",
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 6",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T006",
+      "raw_text_pointer": "Yes, that is my next attempt, that we shall educate according to classification.",
+      "short_evidence_phrase": "my next attempt... educate according to classification",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 6",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T006",
+      "raw_text_pointer": "there must be, at least in the society, an ideal class of men",
+      "short_evidence_phrase": "there must be... an ideal class of men",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 6",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T006",
+      "raw_text_pointer": "one who is trained up for controlling the mind, controlling the senses, very clean, truthful, tolerant, simplicity, full of knowledge, practical application of knowledge in life, and full faith in God. This is first-class man.",
+      "short_evidence_phrase": "first-class man: controls mind/senses, clean, truthful... full faith in God",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 8",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T008",
+      "raw_text_pointer": "A highly educated man does not require athletics. He requires good brain. Just like high-court judge, he requires a good brain, not a big, gigantic body.",
+      "short_evidence_phrase": "highly educated man requires good brain... like a high-court judge",
+      "evidence_type": "ANALOGY_BASED",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote with analogy.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 10",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T010",
+      "raw_text_pointer": "The Lord is absolute. His name is not different from Him... Just like the sun and the sunshine is not different.",
+      "short_evidence_phrase": "The Lord is absolute. His name is not different from Him.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote; name-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 10",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T010",
+      "raw_text_pointer": "if you chant properly, or improperly even, then immediately you be in touch with God. And as you become in touch with God, you become purified.",
+      "short_evidence_phrase": "chant properly or improperly... immediately in touch with God... become purified",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 87,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct quote; sensitive devotional-science content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_EV_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S04 turn 12",
+      "canonical_source_reference": "Press Conference, San Francisco, 1975 — S04 T012",
+      "raw_text_pointer": "If God is the proprietor of everything, He is also proprietor of the Western world.",
+      "short_evidence_phrase": "If God is the proprietor of everything, He is also proprietor of the Western world",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct quote; answer continues into S05.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CIT_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Sanskrit nīti maxim (attribution uncertain; commonly 'vidyā dadhāti vinayaṁ')",
+      "source_reference": "Unverified nīti-śloka / subhāṣita",
+      "citation_text_or_pointer": "Vidyā dadhāti namratā",
+      "quoted_text_as_appears": "Vidyā dadhāti namratā",
+      "quoted_text_iast": "vidyā dadhāti namratā",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Education (knowledge) bestows humility.",
+      "citation_marker_text": "Vidyā dadhāti namratā",
+      "appears_in_paragraph_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T004",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T004"
+      ],
+      "citation_function": "defines_concept",
+      "supports_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_RealEducation",
+        "Concept_Humility"
+      ],
+      "normalized_reference_candidate": null,
+      "quoted_source_work_type": "other_sastra",
+      "quoted_source_category": "other",
+      "quoted_source_author_name": null,
+      "quoted_source_tradition": "unknown",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "vidyā dadhāti",
+      "quoted_source_has_prabhupada_commentary": false,
+      "canonical_work_candidate": null,
+      "canonical_passage_candidate_id": null,
+      "linked_prabhupada_translation_node_candidate_id": null,
+      "linked_prabhupada_purport_node_candidate_id": null,
+      "citation_registry_action": "needs_review",
+      "registry_match_candidates": [],
+      "normalization_confidence_score_percent": 55,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S04 turn 4",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "S1",
+      "authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "confidence_score_percent": 70,
+      "confidence_band": "low",
+      "confidence_reason": "Short maxim quoted; exact source work and wording need verification.",
+      "review_priority": "P1_HIGH",
+      "review_status": "NEEDS_SOURCE_VERIFICATION",
+      "quoted_source_authority_code": "S1",
+      "quoted_source_authority_family": "SASTRA_AND_ACARYA_REFERENCE",
+      "siddhanta_weight": "strong_supporting_authority",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "High-court judge needs a good brain, not a big body",
+      "source_domain": "a high-court judge",
+      "target_domain": "a highly educated man",
+      "analogy_summary": "Just as a high-court judge is valued for a good brain rather than a large, athletic body, a highly educated man needs intelligence, not athletics.",
+      "illustrates_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_RealEducation"
+      ],
+      "source_text_reference": "S04 turn 8",
+      "limitations": "The comparison concerns the aim of education (intellectual/spiritual development) and does not deny all value of bodily health.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy stated explicitly.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "teaching_comparison",
+      "title_or_label": "Sun and sunshine are non-different",
+      "source_domain": "the sun and its sunshine",
+      "target_domain": "God and His holy name",
+      "analogy_summary": "As the sun, though 93 million miles away, is appreciated and contacted through its non-different sunshine, so God, though seemingly far, is immediately contacted through His non-different holy name.",
+      "illustrates_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_008",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_HolyNameOfTheLord",
+        "Concept_God",
+        "Concept_ContactWithGod"
+      ],
+      "source_text_reference": "S04 turn 10",
+      "limitations": "The sun is a material object within creation, whereas God and His name are fully transcendental and absolute; the analogy illustrates non-difference and accessibility, not material equivalence.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy stated explicitly.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [
+    {
+      "refuted_view_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_RV_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "scope": "speaker_turn",
+      "view_label": "Modern university schooling is real education",
+      "view_summary": "The view that contemporary godless academic schooling constitutes genuine education.",
+      "who_or_what_holds_view": "Modern educational system / secular society",
+      "refuted_by_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_002",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_003"
+      ],
+      "corrected_view_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_003"
+      ],
+      "source_text_reference": "S04 turns 2-4",
+      "refutation_reason": "Real education bestows humility and character and control of mind/senses; modern schooling instead produces frustration and even suicide, so it is 'not education'.",
+      "domain_tags": [
+        "Education",
+        "Modern Commentary Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "confidence_reason": "Clearly rejected in the segment.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "process_chains": [
+    {
+      "process_chain_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Effect of chanting the holy name",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S04 turn 10",
+      "central_claim_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_009",
+      "related_concept_ids": [
+        "Concept_ChantingHolyName",
+        "Concept_ContactWithGod",
+        "Concept_Purification",
+        "Concept_AimOfLife"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Consciousness Studies",
+        "Sādhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001_STEP_001",
+          "step_label": "chant the holy name",
+          "step_description": "One chants the holy name of the Lord, properly or even improperly.",
+          "source_text_reference": "S04 turn 10",
+          "related_concept_ids": [
+            "Concept_ChantingHolyName"
+          ],
+          "leads_to_step_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001_STEP_002",
+          "step_label": "immediate contact with God",
+          "step_description": "Because the name is non-different from the Lord, one is immediately placed in touch with God.",
+          "source_text_reference": "S04 turn 10",
+          "related_concept_ids": [
+            "Concept_ContactWithGod"
+          ],
+          "leads_to_step_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001_STEP_003",
+          "step_label": "purification",
+          "step_description": "Contact with God purifies the chanter.",
+          "source_text_reference": "S04 turn 10",
+          "related_concept_ids": [
+            "Concept_Purification"
+          ],
+          "leads_to_step_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001_STEP_004",
+          "step_label": "aim of life revealed",
+          "step_description": "The purified chanter can perfectly see the aim of life and how the human form should be utilized.",
+          "source_text_reference": "S04 turn 10",
+          "related_concept_ids": [
+            "Concept_AimOfLife"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 86,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Sequence explicitly stated; sensitive devotional-science content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Chant the holy name of the Lord to come immediately in touch with God, become purified, and realize the aim of life.",
+      "basis_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_008",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_009"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHolyName",
+        "Concept_ContactWithGod",
+        "Concept_Purification"
+      ],
+      "source_text_reference": "S04 turn 10",
+      "application_domains": [
+        "sādhana",
+        "preaching_content",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Clear practical conclusion; name-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "understanding_instruction",
+      "instruction": "Judge real education by whether it produces humility, sobriety, tolerance, and control of mind and senses — not by diplomas alone.",
+      "basis_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_RealEducation",
+        "Concept_Humility"
+      ],
+      "source_text_reference": "S04 turn 4",
+      "application_domains": [
+        "education",
+        "class_material",
+        "preaching_content"
+      ],
+      "evidence_type": "LECTURE_EXPLANATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Clear understanding instruction.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_INS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "instruction_scope": "contextual",
+      "instruction_type": "application",
+      "instruction": "Train at least an ideal first-class class of men — self-controlled, clean, truthful, tolerant, simple, learned, and faithful to God — for the welfare of society.",
+      "basis_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_005",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_FirstClassMan",
+        "Concept_ControlOfMind",
+        "Concept_ControlOfSenses"
+      ],
+      "source_text_reference": "S04 turn 6",
+      "application_domains": [
+        "education",
+        "sociology",
+        "devotee_training"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "primary_contextual",
+      "confidence_score_percent": 84,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Application derived from Prabhupāda's stated educational plan.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "story_scope": "lecture_segment",
+      "story_or_event_type": "preaching_example",
+      "title_or_short_label": "Berkeley students jumping from the bell tower",
+      "narrator_or_speaker": "Bahulāśva",
+      "speaker_status": "disciple",
+      "story_summary": "Prabhupāda notes that students 'fall down from the tower in disappointment' and are restrained by glass; Bahulāśva explains that on the Berkeley campus bell tower students in the 1960s jumped to commit suicide, so glass was installed — exemplifying that modern education ends in despair and suicide.",
+      "characters_or_persons": [
+        "Berkeley students"
+      ],
+      "places": [
+        "Berkeley campus bell tower"
+      ],
+      "time_context": "1960s (narrated in 1975)",
+      "source_text_reference": "S04 turns 2-3",
+      "teaching_purpose": "warns_against",
+      "related_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_001",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_ModernGodlessEducation",
+        "Concept_BerkeleyBellTower"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_IC_001"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Education",
+        "Modern Commentary Layer",
+        "Psychology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Prabhupāda initiates the point; descriptive detail supplied by a non-authoritative devotee.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Factual detail (Berkeley, 1960s, glass barrier) comes from devotee context, not Prabhupāda; use as illustration, not doctrine.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Education",
+    "Modern Commentary Layer",
+    "Psychology",
+    "Ethics and Character",
+    "Sociology",
+    "Theology / Bhagavat-tattva",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Consciousness Studies",
+    "Soteriology",
+    "Preaching and Mission Layer",
+    "Philology and Sanskrit Semantics"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_SVF_001",
+      "topic": "name-tattva (holy name non-different from the Lord)",
+      "related_node_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_008",
+        "Concept_HolyNameOfTheLord",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_AN_002",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_PC_001"
+      ],
+      "reason": "Statements on the identity of the Lord and His name touch Kṛṣṇa-tattva; require senior review before canonical use.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "timestamp_start / timestamp_end",
+      "description": "No timestamps provided; timestamp_status is PENDING_ALIGNMENT. Segment ids and turn ordinals preserve alignment.",
+      "impact": "none",
+      "action_required": "align_timestamps_later"
+    },
+    {
+      "gap_type": "char_offsets",
+      "layer_or_field": "char_start / char_end",
+      "description": "Character offsets not supplied in the input manifest.",
+      "impact": "low",
+      "action_required": "backfill_offsets_in_postprocessing"
+    },
+    {
+      "gap_type": "scriptural_source_nodes",
+      "layer_or_field": "scriptural_source_nodes[CIT_001].source_reference",
+      "description": "The quoted maxim 'Vidyā dadhāti namratā' has no confirmed canonical source/edition; attribution is uncertain.",
+      "impact": "medium",
+      "action_required": "verify_source_of_maxim"
+    },
+    {
+      "gap_type": "input_file_trace",
+      "layer_or_field": "input_file_trace",
+      "description": "No input filename/hash/offset metadata supplied; traceability limited to segment and turn references.",
+      "impact": "low",
+      "action_required": "attach_input_file_trace_if_available"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "OTHER",
+      "detail": "Manifest authority discrepancy: the lecture metadata/authority_profile sets authority_code P0C (interview/conversation unit), but the per-turn speaker_turns input carried P0B. Per the inherited-authority rule for RC/MW/IV (interview) units, all extracted Prabhupāda nodes were emitted as P0C (can_define_siddhanta=false). The P0B per-turn values were treated as the known mislabeling and overridden to P0C.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Name-tattva (holy name identical with the Lord) touches Kṛṣṇa-tattva; CL_008, CL_009, PC_001, AN_002 and Concept_HolyNameOfTheLord carry senior_review_required=true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "NON_STANDARD_RELATIONSHIP_VERB",
+      "detail": "Source wording 'His name is not different from Him' was modeled as Concept_God MANIFESTS_AS Concept_HolyNameOfTheLord to stay within controlled vocabulary; a dedicated NON_DIFFERENT_FROM verb is proposed in emergent_discoveries.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "NEEDS_SOURCE_VERIFICATION",
+      "detail": "Quoted maxim 'Vidyā dadhāti namratā' (CIT_001) needs source-work verification; authority provisionally S1.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "SEGMENT_BOUNDARY_NOTE",
+      "detail": "The Ratha-yātrā answer (T012, CL_010) is unfinished at the segment boundary and continues in S05 ('Who will answer this.' → S05 Jayatīrtha/Prabhupāda).",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "CROSS_VERSE_LINK_NOTED",
+      "detail": "T001 ('Psychology this morning') and T002 refer back to the earlier/morning discussion (S03 and before); recorded as cross_segment_link_candidates, no claim imported from context.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "TRUNCATED_OR_INCOMPLETE_INPUT",
+      "detail": "Response exceeded the output limit and was stitched from continuation blocks; one element at the cut was dropped.",
+      "severity": "low",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": false,
+    "warnings": []
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 8,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 7,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "NOT_APPLICABLE",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "WARNING",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [
+      "Authority manifest discrepancy (P0C vs per-turn P0B) resolved to P0C.",
+      "Quoted maxim source unverified."
+    ],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "PASS",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "WARNING",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "WARNING",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "PASS",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Authority discrepancy resolved to P0C per inheritance rule for interview units.",
+      "One quoted maxim pending source verification.",
+      "One non-standard relationship meaning (name non-different from Lord) modeled via MANIFESTS_AS."
+    ]
+  },
+  "question_nodes": [
+    {
+      "question_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T005",
+      "question_text_or_pointer": "Are you attempting to form a college?",
+      "question_type": "practical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_001"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turn 5",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T007",
+      "question_text_or_pointer": "Will this college be quite different from our conventional college, which has a great emphasis on athletics...?",
+      "question_type": "clarification",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_002"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turn 7",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T009",
+      "question_text_or_pointer": "What is the significance of chanting Hare Kṛṣṇa?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_003"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turn 9",
+      "confidence_score_percent": 92,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question relayed by a devotee on behalf of the press.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "question_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "authority_code": null,
+      "authority_family": null,
+      "asked_by_turn_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T011",
+      "question_text_or_pointer": "What is this Ratha-yātrā festival? Why is it going on over here in the Western world?",
+      "question_type": "philosophical_question",
+      "is_authoritative_teaching": false,
+      "utterance_authority_role": "audience_context_not_siddhanta",
+      "answered_by_answer_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_004"
+      ],
+      "cross_segment_answer_candidate_ids": [],
+      "source_text_reference": "S04 turn 11",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit question; answer continues into S05.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "answer_nodes": [
+    {
+      "answer_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "answered_by_turn_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T006",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_001"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_004",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_005",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_006"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn 6",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "answered_by_turn_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T008",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_002"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_007"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn 8",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "answered_by_turn_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T010",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_003"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_008",
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_009"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn 10",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "high",
+      "confidence_reason": "Direct answer; name-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "answer_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750716_CONV_SAN_FRANCISCO_S04"
+      ],
+      "answered_by_turn_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T012",
+      "speaker": "Prabhupāda",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "answers_question_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_Q_004"
+      ],
+      "basis_claim_ids": [
+        "LECTURE_750716_CONV_SAN_FRANCISCO_S04_CL_010"
+      ],
+      "answer_scope": "specific_audience_question",
+      "source_text_reference": "S04 turn 12",
+      "confidence_score_percent": 82,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct answer; continues into S05.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "cross_segment_link_candidates": [
+    {
+      "link_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_XSL_001",
+      "link_type": "topic_continued_from",
+      "from_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_T001",
+      "to_segment_id": "750716_CONV_SAN_FRANCISCO_S03",
+      "to_reference_hint": "morning discussion / 'as we were discussing in the morning' (psychology)",
+      "evidence_span_or_pointer": "S04 T001 'Psychology this morning.' and T002 referring to the earlier discussion of modern education.",
+      "confidence_score_percent": 80,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Explicit backreference to the morning's topic.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    },
+    {
+      "link_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_XSL_002",
+      "link_type": "topic_continued_in",
+      "from_node_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04_ANS_004",
+      "to_segment_id": "750716_CONV_SAN_FRANCISCO_S05",
+      "to_reference_hint": "Ratha-yātrā / Jagannātha significance (S05 opens with Jayatīrtha 'Nothing wrong.' and Prabhupāda continuing)",
+      "evidence_span_or_pointer": "S04 T012 ends 'Who will answer this.'; the Ratha-yātrā answer is completed in S05.",
+      "confidence_score_percent": 85,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Answer explicitly unfinished at segment end.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "staging_only": true,
+      "input_file_trace": {}
+    }
+  ],
+  "emergent_discoveries": {
+    "discovery_summary": "One relationship-type proposal: a dedicated verb for scriptural non-difference (name/Lord identity), currently approximated by MANIFESTS_AS. No new domains, node subtypes, or chunk/claim types required.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [
+      {
+        "proposed_relationship_type": "NON_DIFFERENT_FROM",
+        "description": "Expresses abheda (non-difference/identity) between the Absolute and one of its features, e.g. the Lord and His holy name.",
+        "direction_rule": "feature_of_absolute -> absolute (or symmetric identity)",
+        "closest_existing_relationship_type": "MANIFESTS_AS",
+        "reason_for_addition": "MANIFESTS_AS implies a directional emanation; 'His name is not different from Him' asserts ontological identity (abheda) that no existing verb captures precisely.",
+        "example_edges_in_this_target_segment": [
+          "Concept_HolyNameOfTheLord NON_DIFFERENT_FROM Concept_God"
+        ],
+        "source_text_reference": "S04 turn 10",
+        "evidence_span_or_pointer": "The Lord is absolute. His name is not different from Him.",
+        "confidence_score_percent": 70,
+        "senior_review_required": true,
+        "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+        "staging_only": true
+      }
+    ],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "LECTURE_750716_CONV_SAN_FRANCISCO_S04",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Canonical concept IDs (Concept_*) intentionally use global-registry style per P0.5 and are flagged as merge_candidate; all segment-local nodes use the segment prefix."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "REL_016 (MANIFESTS_AS used to model name/Lord non-difference — verb choice pending ontology review)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      "Holy name identical with the Lord (name-tattva / Kṛṣṇa-tattva)",
+      "Chanting improperly still brings contact with God"
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Retain Prabhupāda's wording; flag name-tattva statements for senior review and ensure the 'improperly even' point is understood as nāmābhāsa efficacy, not license for offensive chanting.",
+    "notes": "No doctrinally unsafe wording introduced by the extractor; sensitivities arise from the authentic content and are flagged for review."
+  },
+  "repair_log": [
+    {
+      "repair_type": "CONTINUATION_BLOCKS_STITCHED",
+      "detail": "The model exceeded its output limit and resumed in 7 further block(s). Merged: relationship_records_continued -> relationship_records (+9); evidence_records taken from continuation; scriptural_source_nodes taken from continuation; analogies taken from continuation; refuted_views taken from continuation; process_chains taken from continuation; instructions taken from continuation; stories_or_events taken from continuation; domain_tags taken from continuation; siddhanta_validation_flags taken from continuation; source_gap_report taken from continuation; validation_warnings taken from continuation …. The partial element at the truncation point was discarded, not reconstructed.",
+      "repaired_by": "salvage_continued.salvage",
+      "repaired_at": "2026-11-22T19:56:19"
+    }
+  ],
+  "postprocessing_status": "PASSED_SELF_VALIDATION",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Resolve the manifest authority discrepancy (P0C vs per-turn P0B) at source.",
+      "Verify the canonical source of the maxim 'Vidyā dadhāti namratā'.",
+      "Decide whether to accept the proposed NON_DIFFERENT_FROM relationship verb."
+    ],
+    "minor_improvements": [
+      "Backfill timestamps and character offsets.",
+      "Attach input_file_trace metadata when available."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}

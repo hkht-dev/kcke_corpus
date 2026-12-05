@@ -1,0 +1,4098 @@
+{
+  "extraction_metadata": {
+    "extraction_id": "750615_RC2_HONOLULU_S01",
+    "source_type": "lecture_transcript",
+    "source_type_confidence_score_percent": 92,
+    "extraction_version": "KCKE_Lecture_Audio_Complete_Prompt_v9_4",
+    "created_by": "claude-opus-4-8",
+    "requires_review": true,
+    "processing_mode": "source_file_text",
+    "raw_llm_response_saved": true,
+    "raw_llm_response_reference": null,
+    "postprocessing_required_before_neo4j_import": true,
+    "staging_graph_only_before_human_review": true,
+    "context_window_trace": {
+      "full_lecture_context_used": true,
+      "target_segment_id": "750615_RC2_HONOLULU_S01",
+      "target_marker_start_found": true,
+      "target_marker_end_found": true,
+      "context_only_extraction_forbidden": true,
+      "context_used_for": [
+        "speaker_resolution",
+        "pronoun_resolution",
+        "scripture_reference_context"
+      ],
+      "context_only_claims_emitted": false,
+      "context_only_nodes_emitted": false,
+      "context_only_concepts_emitted": false,
+      "context_only_evidence_emitted": false,
+      "context_only_scriptural_source_nodes_emitted": false
+    },
+    "created_by_stamped_by_pipeline": true,
+    "extraction_effort": "high",
+    "extraction_cli_version": "npm",
+    "source_manifest": "750615_RC2_HONOLULU.json",
+    "prompt_version": "06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0"
+  },
+  "source_record": {
+    "source_id": "LECTURE_750615_RC2_HONOLULU_S01",
+    "lecture_id": "750615_RC2_HONOLULU",
+    "title": "Room Conversation",
+    "extraction_unit_type": "lecture_segment",
+    "segment_id": "750615_RC2_HONOLULU_S01",
+    "segment_index": 1,
+    "total_segments": 1,
+    "previous_segment_id": null,
+    "next_segment_id": null,
+    "full_lecture_context_used": true,
+    "context_role": "READ_ONLY_CONTEXT_FOR_TARGET_SEGMENT_EXTRACTION",
+    "target_marker_start": "<<<EXTRACT THIS SEGMENT: 750615_RC2_HONOLULU_S01>>>",
+    "target_marker_end": "<<<END EXTRACT THIS SEGMENT: 750615_RC2_HONOLULU_S01>>>",
+    "lecture_topic_refs": [],
+    "lecture_category_type": "morning_walk_or_room_conversation_style",
+    "lecture_occasion_name": null,
+    "lecture_basis_type": "topic_based",
+    "lecture_basis_refs": [
+      "SB_12_3_51"
+    ],
+    "lecture_basis_detection_source": "transcript_explicit",
+    "lecture_category_confidence_score_percent": 90,
+    "lecture_basis_confidence_score_percent": 80,
+    "occasion_context_confidence_score_percent": 60,
+    "language_detection_confidence_score_percent": 95,
+    "occasion_context": {
+      "occasion_type": "other",
+      "occasion_name": null,
+      "deity_or_person_honored": null,
+      "ceremony_stage": null,
+      "audience_type": "devotees"
+    },
+    "lecture_language": "English",
+    "lecture_language_code": "en",
+    "transcript_script": "Latin",
+    "lecture_language_note": "English room conversation with quoted Sanskrit verses (Devanagari in IAST) from SB, CC and BG.",
+    "translation_available": false,
+    "translation_language_code": null,
+    "translation_is_ai_generated": false,
+    "book_context_code": "CONV",
+    "author_or_speaker": "Śrīla Prabhupāda",
+    "author_attribution": "Śrīla Prabhupāda",
+    "section_type": "lecture_segment",
+    "date": "1975-06-15",
+    "place": "Honolulu",
+    "language": "English",
+    "edition_or_collection": "PRABHUPADA_LECTURES",
+    "source_path_or_reference": "LECTURE_750615_RC2_HONOLULU_S01",
+    "canonical_source_reference": "Room Conversation, Honolulu, June 15, 1975, Segment S01",
+    "raw_text_ref": "750615_RC2_HONOLULU_S01 target segment text",
+    "verification_status": "unverified",
+    "authority_code": "P0C",
+    "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+    "siddhanta_weight": "contextual_only",
+    "can_define_siddhanta": false,
+    "can_support_siddhanta": true,
+    "context_sensitivity": "high",
+    "requires_context_check": true,
+    "senior_review_required": true,
+    "input_file_trace": {
+      "input_file_name": null,
+      "input_file_hash_or_checksum_if_available": null,
+      "input_file_source_type": "json",
+      "input_file_supplied_by": null,
+      "raw_text_offset_start_if_available": null,
+      "raw_text_offset_end_if_available": null,
+      "paragraph_id_if_available": null,
+      "sentence_index_if_available": null
+    }
+  },
+  "source_hierarchy": {
+    "extraction_unit_type": "lecture_segment",
+    "lecture_id": "750615_RC2_HONOLULU",
+    "lecture_title": "Room Conversation",
+    "date_iso": "1975-06-15",
+    "location": "Honolulu",
+    "primary_speaker": "Śrīla Prabhupāda",
+    "segment_id": "750615_RC2_HONOLULU_S01",
+    "segment_index": 1,
+    "boundary_type": "full_segment",
+    "timestamp_start": null,
+    "timestamp_end": null,
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "char_start": null,
+    "char_end": null,
+    "segment_text": "Prabhupāda monologue within a room conversation expounding SB 12.3.51 (the one great advantage of Kali-yuga: chanting), with quoted SB 10.14.58, CC Madhya 19.53, BG 18.66, and SB 1.1.10.",
+    "verse_refs": [
+      "SB_12_3_51",
+      "SB_10_14_58",
+      "SB_1_1_10"
+    ],
+    "segment_discussed_refs": [
+      "SB_12_3_51"
+    ],
+    "target_segment_basis_type": "topic_teaching",
+    "target_segment_occasion_role": "none",
+    "target_segment_basis_refs": [
+      "SB_12_3_51"
+    ],
+    "basis_ref_confidence_score_percent": 80,
+    "speaker_turns": [
+      {
+        "turn_id": "750615_RC2_HONOLULU_S01_T001",
+        "speaker": "Prabhupāda",
+        "speaker_role": "primary_lecturer",
+        "is_authoritative_teaching": true,
+        "turn_function": "teaching",
+        "authority_code": "P0C",
+        "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+        "utterance_authority_role": "prabhupada_authoritative_teaching",
+        "turn_language_code": "en",
+        "turn_script": "Latin",
+        "text_or_pointer": "Full Prabhupāda teaching turn of target segment S01.",
+        "source_text_reference": "750615_RC2_HONOLULU_S01 turn T001",
+        "input_file_trace": {}
+      }
+    ],
+    "transcript_ref": "750615_RC2_HONOLULU_S01",
+    "paragraphs": [
+      {
+        "paragraph_id": "750615_RC2_HONOLULU_S01_P001",
+        "paragraph_number": 1,
+        "paragraph_text_or_pointer": "SB 12.3.51 recited and glossed: Kali-yuga is an ocean of faults (doṣa-nidhe) but has one great advantage (mahān guṇaḥ).",
+        "source_text_reference": "S01 P001",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "750615_RC2_HONOLULU_S01_P002",
+        "paragraph_number": 2,
+        "paragraph_text_or_pointer": "Chanting frees from contamination and transfers one back to Godhead, to a place without danger (SB 10.14.58); epidemic/family-transfer analogy.",
+        "source_text_reference": "S01 P002",
+        "input_file_trace": {}
+      },
+      {
+        "paragraph_id": "750615_RC2_HONOLULU_S01_P003",
+        "paragraph_number": 3,
+        "paragraph_text_or_pointer": "KC movement is compulsory; Kṛṣṇa came personally as Caitanya Mahāprabhu to distribute kṛṣṇa-prema (CC Madhya 19.53); BG 18.66; SB 1.1.10; ātma-hā; duty to preach.",
+        "source_text_reference": "S01 P003",
+        "input_file_trace": {}
+      }
+    ]
+  },
+  "source_structure_nodes": [
+    {
+      "source_structure_node_id": "750615_RC2_HONOLULU_LECTURE",
+      "node_type": "Lecture",
+      "label": "Room Conversation, Honolulu, 1975-06-15",
+      "work_id": "750615_RC2_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 0,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_node_id": null,
+      "source_text_reference": "Room Conversation 1975-06-15 Honolulu",
+      "canonical_source_reference": "Room Conversation, Honolulu, June 15, 1975",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Lecture identity given explicitly in metadata.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750615_RC2_HONOLULU_S01",
+      "node_type": "LectureSegment",
+      "label": "Segment S01",
+      "work_id": "750615_RC2_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_node_id": "750615_RC2_HONOLULU_LECTURE",
+      "source_text_reference": "S01",
+      "canonical_source_reference": "Room Conversation, Honolulu, June 15, 1975, Segment S01",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Segment identity given explicitly.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "source_structure_node_id": "750615_RC2_HONOLULU_S01_T001",
+      "node_type": "SpeakerTurn",
+      "label": "Prabhupāda teaching turn T001",
+      "work_id": "750615_RC2_HONOLULU",
+      "chapter_id": null,
+      "verse_id": null,
+      "sequence_number": 1,
+      "verse_group_id": null,
+      "member_verse_ids": [],
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_node_id": "750615_RC2_HONOLULU_S01",
+      "source_text_reference": "S01 turn T001",
+      "canonical_source_reference": "Room Conversation, Honolulu, June 15, 1975, S01, T001",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "utterance_authority_role": "prabhupada_authoritative_teaching",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "Explicit Prabhupāda speaker marker.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "semantic_chunks": [
+    {
+      "chunk_id": "750615_RC2_HONOLULU_S01_IC_001",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "After describing all the faults of Kali-yuga, Śukadeva Gosvāmī is saying ... this Kali-yuga is full of faults just like the ocean. Doṣa-nidhe means this ocean of faults.",
+      "english_rendering_for_retrieval": "Śukadeva Gosvāmī describes Kali-yuga as full of faults, an ocean of faults (doṣa-nidhe).",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "750615_RC2_HONOLULU_S01_T001",
+      "parent_paragraph_id": "750615_RC2_HONOLULU_S01_P001",
+      "chunk_sequence_number": 1,
+      "chunk_type": "DEFINITION",
+      "chunk_text_or_pointer": "Kali-yuga is full of faults, compared to an ocean of faults (doṣa-nidhe), as described by Śukadeva Gosvāmī.",
+      "source_text_reference": "S01 P001",
+      "summary": "Kali-yuga as an ocean of faults.",
+      "answers_questions": [
+        "What is the nature of Kali-yuga?"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_001"
+      ],
+      "relationship_ids": [
+        "750615_RC2_HONOLULU_S01_REL_001"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated and glossed by Prabhupāda from SB 12.3.51.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750615_RC2_HONOLULU_S01_IC_002",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Simply by chanting Hare Kṛṣṇa one can become free from all his contamination and go back to home, back to Godhead. This is the special advantage of Kali-yuga.",
+      "english_rendering_for_retrieval": "Chanting Hare Kṛṣṇa frees one from contamination and takes one back to Godhead — the one great advantage of Kali-yuga.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "750615_RC2_HONOLULU_S01_T001",
+      "parent_paragraph_id": "750615_RC2_HONOLULU_S01_P001",
+      "chunk_sequence_number": 2,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "The one great advantage (mahān guṇaḥ) of Kali-yuga is that by chanting Kṛṣṇa's name one is freed from all contamination and goes back to Godhead.",
+      "source_text_reference": "S01 P001-P002",
+      "summary": "Chanting is the great advantage of Kali-yuga, granting liberation.",
+      "answers_questions": [
+        "What is the special advantage of Kali-yuga?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_002"
+      ],
+      "relationship_ids": [
+        "750615_RC2_HONOLULU_S01_REL_002",
+        "750615_RC2_HONOLULU_S01_REL_003"
+      ],
+      "process_chain_ids": [
+        "750615_RC2_HONOLULU_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; sensitive soteriological content (liberation) requires senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750615_RC2_HONOLULU_S01_IC_003",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "he is dispatched in another place, where there is no danger. Padaṁ padaṁ yad vipadāṁ na teṣām ... this nonsense material world, where danger is there in every step, it is not for them.",
+      "english_rendering_for_retrieval": "The chanter is transferred to the spiritual world, free of danger, unlike the material world where danger exists at every step.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "750615_RC2_HONOLULU_S01_T001",
+      "parent_paragraph_id": "750615_RC2_HONOLULU_S01_P002",
+      "chunk_sequence_number": 3,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "By chanting, Kṛṣṇa transfers the devotee to the safe spiritual world; the material world is full of danger at every step (SB 10.14.58).",
+      "source_text_reference": "S01 P002",
+      "summary": "Transfer to danger-free spiritual world versus dangerous material world.",
+      "answers_questions": [
+        "Where is the chanter transferred, and what is the material world like?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology",
+        "Eschatology"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "750615_RC2_HONOLULU_S01_REL_004",
+        "750615_RC2_HONOLULU_S01_REL_005"
+      ],
+      "process_chain_ids": [
+        "750615_RC2_HONOLULU_S01_PC_001"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement supported by SB 10.14.58; soteriological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750615_RC2_HONOLULU_S01_IC_004",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Just like here is epidemic, so a family is transferred to another place. So by this chanting of Hare Kṛṣṇa, Kṛṣṇa will transfer to the safety place.",
+      "english_rendering_for_retrieval": "As a family is moved away from an epidemic, chanting moves the devotee to a safe place.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "750615_RC2_HONOLULU_S01_T001",
+      "parent_paragraph_id": "750615_RC2_HONOLULU_S01_P002",
+      "chunk_sequence_number": 4,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Epidemic analogy: as a family is transferred away from an epidemic to safety, chanting transfers the devotee to the safe spiritual world.",
+      "source_text_reference": "S01 P002",
+      "summary": "Epidemic/family-transfer analogy for deliverance by chanting.",
+      "answers_questions": [
+        "How does chanting protect the devotee?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Preaching and Mission Layer"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_003"
+      ],
+      "relationship_ids": [
+        "750615_RC2_HONOLULU_S01_REL_006"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750615_RC2_HONOLULU_S01_IC_005",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "So it is not a fashion; it is compulsory. If one does not take to this Kṛṣṇa consciousness movement, then he is doomed.",
+      "english_rendering_for_retrieval": "Kṛṣṇa consciousness is not a fashion but compulsory; one who refuses it is doomed.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "750615_RC2_HONOLULU_S01_T001",
+      "parent_paragraph_id": "750615_RC2_HONOLULU_S01_P003",
+      "chunk_sequence_number": 5,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "Kṛṣṇa consciousness is compulsory, not a fashion; one who does not take to it is doomed.",
+      "source_text_reference": "S01 P003",
+      "summary": "KC is compulsory; rejection leads to doom.",
+      "answers_questions": [
+        "Is Kṛṣṇa consciousness optional?"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_004"
+      ],
+      "relationship_ids": [
+        "750615_RC2_HONOLULU_S01_REL_007"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750615_RC2_HONOLULU_S01_INS_001"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; conversational authority limits doctrinal weight.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750615_RC2_HONOLULU_S01_IC_006",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa is still giving the opportunity, and He has come personally, Caitanya Mahāprabhu, to distribute. That, Rūpa Gosvāmī understood. namo mahā-vadānyāya kṛṣṇa-prema-pradāya te ...",
+      "english_rendering_for_retrieval": "Kṛṣṇa came personally as Caitanya Mahāprabhu to distribute kṛṣṇa-prema; Rūpa Gosvāmī praised this munificence (CC Madhya 19.53).",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "750615_RC2_HONOLULU_S01_T001",
+      "parent_paragraph_id": "750615_RC2_HONOLULU_S01_P003",
+      "chunk_sequence_number": 6,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa personally descended as Caitanya Mahāprabhu to distribute love of Kṛṣṇa, as Rūpa Gosvāmī acknowledged (CC Madhya 19.53).",
+      "source_text_reference": "S01 P003",
+      "summary": "Kṛṣṇa as Caitanya Mahāprabhu distributing kṛṣṇa-prema.",
+      "answers_questions": [
+        "Why did Kṛṣṇa come as Caitanya Mahāprabhu?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_005"
+      ],
+      "relationship_ids": [
+        "750615_RC2_HONOLULU_S01_REL_008",
+        "750615_RC2_HONOLULU_S01_REL_009",
+        "750615_RC2_HONOLULU_S01_REL_010"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "750615_RC2_HONOLULU_S01_ST_001",
+        "750615_RC2_HONOLULU_S01_ST_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; avatāra-tattva (Kṛṣṇa as Caitanya) is highly sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750615_RC2_HONOLULU_S01_IC_007",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "Kṛṣṇa came personally, and He advised, sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja. People did not care. Then Kṛṣṇa came as devotee, Caitanya Mahāprabhu.",
+      "english_rendering_for_retrieval": "Kṛṣṇa advised full surrender (BG 18.66); people ignored it, so He came as a devotee, Caitanya Mahāprabhu, to urge people to take it up.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "750615_RC2_HONOLULU_S01_T001",
+      "parent_paragraph_id": "750615_RC2_HONOLULU_S01_P003",
+      "chunk_sequence_number": 7,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "Kṛṣṇa advised full surrender (BG 18.66); when people did not care, He came as the devotee Caitanya Mahāprabhu to deliver them.",
+      "source_text_reference": "S01 P003",
+      "summary": "From Kṛṣṇa's instruction of surrender to His advent as Caitanya.",
+      "answers_questions": [
+        "What did Kṛṣṇa advise, and what did He do when people ignored it?"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science",
+        "History / Sacred History"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_006"
+      ],
+      "relationship_ids": [
+        "750615_RC2_HONOLULU_S01_REL_011",
+        "750615_RC2_HONOLULU_S01_REL_012"
+      ],
+      "process_chain_ids": [
+        "750615_RC2_HONOLULU_S01_PC_002"
+      ],
+      "instruction_ids": [],
+      "story_or_event_ids": [
+        "750615_RC2_HONOLULU_S01_ST_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement with BG 18.66 citation; avatāra and surrender are sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750615_RC2_HONOLULU_S01_IC_008",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "mandāḥ sumanda-matayo manda-bhāgyā hy upadrutāḥ ... So anyone who does not take to this Kṛṣṇa consciousness movement, he is most unfortunate. Ātma-hā: he is killing himself.",
+      "english_rendering_for_retrieval": "People of Kali-yuga are bad, misguided, unfortunate and disturbed (SB 1.1.10); one who refuses KC is most unfortunate and kills himself (ātma-hā).",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "750615_RC2_HONOLULU_S01_T001",
+      "parent_paragraph_id": "750615_RC2_HONOLULU_S01_P003",
+      "chunk_sequence_number": 8,
+      "chunk_type": "CLAIM",
+      "chunk_text_or_pointer": "One who does not take to Kṛṣṇa consciousness is most unfortunate and is ātma-hā, a killer of his own self.",
+      "source_text_reference": "S01 P003",
+      "summary": "Rejecting KC is spiritual self-destruction (ātma-hā).",
+      "answers_questions": [
+        "What is the fate of one who rejects Kṛṣṇa consciousness?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "750615_RC2_HONOLULU_S01_REL_013",
+        "750615_RC2_HONOLULU_S01_REL_014"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement supported by SB 1.1.10; soteriological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750615_RC2_HONOLULU_S01_IC_009",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "You keep your knife within the pocket, and as soon as there is nobody, you kill yourself, then who can save you?",
+      "english_rendering_for_retrieval": "As one who keeps a knife and kills himself cannot be saved, one who rejects KC destroys himself.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "750615_RC2_HONOLULU_S01_T001",
+      "parent_paragraph_id": "750615_RC2_HONOLULU_S01_P003",
+      "chunk_sequence_number": 9,
+      "chunk_type": "ANALOGY",
+      "chunk_text_or_pointer": "Knife/suicide analogy: one who secretly kills himself with a knife cannot be saved, just as one who rejects KC destroys himself.",
+      "source_text_reference": "S01 P003",
+      "summary": "Suicide-with-knife analogy for self-destruction by rejecting KC.",
+      "answers_questions": [
+        "Why can no one save the one who rejects KC?"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ethics and Character"
+      ],
+      "evidence_type": "ANALOGY_BASED",
+      "claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_007"
+      ],
+      "relationship_ids": [
+        "750615_RC2_HONOLULU_S01_REL_015"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy stated verbatim.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "chunk_id": "750615_RC2_HONOLULU_S01_IC_010",
+      "chunk_scope": "speaker_turn",
+      "no_claim_extracted": false,
+      "no_claim_extracted_reason": null,
+      "original_text_language_code": "en",
+      "original_text_or_pointer": "And we are canvassing, 'Please take to this. Free yourself.' That is our duty as servant of Kṛṣṇa. He may take or not take; it doesn't matter. It is our duty as Kṛṣṇa's servant to speak.",
+      "english_rendering_for_retrieval": "The devotee's duty as Kṛṣṇa's servant is to preach and invite people to take up KC, regardless of whether they accept.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "parent_ref": "750615_RC2_HONOLULU_S01_T001",
+      "parent_paragraph_id": "750615_RC2_HONOLULU_S01_P003",
+      "chunk_sequence_number": 10,
+      "chunk_type": "INSTRUCTION",
+      "chunk_text_or_pointer": "It is the devotee's duty as a servant of Kṛṣṇa to preach and invite everyone to take up Kṛṣṇa consciousness, irrespective of acceptance.",
+      "source_text_reference": "S01 P003",
+      "summary": "Preaching is the servant of Kṛṣṇa's duty.",
+      "answers_questions": [
+        "What is the devotee's duty regarding others?"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Dharma and Duty",
+        "Bhakti Science"
+      ],
+      "evidence_type": "APPLICATION",
+      "claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_008"
+      ],
+      "relationship_ids": [
+        "750615_RC2_HONOLULU_S01_REL_016"
+      ],
+      "process_chain_ids": [],
+      "instruction_ids": [
+        "750615_RC2_HONOLULU_S01_INS_002"
+      ],
+      "story_or_event_ids": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated duty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "sanskrit_terms": [
+    {
+      "term_id": "750615_RC2_HONOLULU_S01_SKT_001",
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "doṣa-nidhe",
+      "legacy_transliteration": null,
+      "base_form": "doṣa-nidhi",
+      "english_gloss": "ocean of faults",
+      "grammar_note": "Prabhupāda glosses doṣa-nidhe as 'this ocean of faults'.",
+      "source_text_reference": "S01 P001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KaliYuga"
+      ],
+      "related_sanskrit_terms": [
+        "750615_RC2_HONOLULU_S01_SKT_002"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750615_RC2_HONOLULU_S01_SKT_002",
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mahān guṇaḥ",
+      "legacy_transliteration": null,
+      "base_form": "mahā-guṇa",
+      "english_gloss": "one great quality / great advantage",
+      "grammar_note": "'asti hy eko mahān guṇaḥ' — there is one great advantage.",
+      "source_text_reference": "S01 P001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KaliYuga",
+        "Concept_ChantingHolyName"
+      ],
+      "related_sanskrit_terms": [
+        "750615_RC2_HONOLULU_S01_SKT_001"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted directly within SB 12.3.51.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750615_RC2_HONOLULU_S01_SKT_003",
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kīrtana",
+      "legacy_transliteration": null,
+      "base_form": "kīrtana",
+      "english_gloss": "chanting (of Kṛṣṇa's name)",
+      "grammar_note": "From 'kīrtanād eva kṛṣṇasya'.",
+      "source_text_reference": "S01 P001",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_ChantingHolyName"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted within SB 12.3.51.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750615_RC2_HONOLULU_S01_SKT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "ātma-hā",
+      "legacy_transliteration": null,
+      "base_form": "ātma-han",
+      "english_gloss": "killer of the self; one who kills himself",
+      "grammar_note": "Prabhupāda glosses ātma-hā as 'he is killing himself'.",
+      "source_text_reference": "S01 P003",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_AtmaHa"
+      ],
+      "related_sanskrit_terms": [],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted and glossed by Prabhupāda.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750615_RC2_HONOLULU_S01_SKT_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "kṛṣṇa-prema",
+      "legacy_transliteration": null,
+      "base_form": "kṛṣṇa-prema",
+      "english_gloss": "love of Kṛṣṇa",
+      "grammar_note": "From 'kṛṣṇa-prema-pradāya te'; glossed as 'love of Kṛṣṇa'.",
+      "source_text_reference": "S01 P003",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_KrishnaPrema",
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "related_sanskrit_terms": [
+        "750615_RC2_HONOLULU_S01_SKT_006"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Term quoted from CC Madhya 19.53 and glossed.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "term_id": "750615_RC2_HONOLULU_S01_SKT_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "quoted_scripture",
+      "term_type": "technical_term",
+      "sanskrit": null,
+      "iast": "mahā-vadānya",
+      "legacy_transliteration": null,
+      "base_form": "mahā-vadānya",
+      "english_gloss": "most munificent",
+      "grammar_note": "From 'namo mahā-vadānyāya'; glossed as 'so munificent'.",
+      "source_text_reference": "S01 P003",
+      "is_original_word_to_word_entry": false,
+      "compound_term_components": [],
+      "related_concepts": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "related_sanskrit_terms": [
+        "750615_RC2_HONOLULU_S01_SKT_005"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Term quoted from CC Madhya 19.53 and glossed.",
+      "senior_review_required": false,
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "concept_nodes": [
+    {
+      "concept_id": "Concept_KaliYuga",
+      "label": "Kali-yuga",
+      "type": "domain_concept",
+      "aliases": [
+        "age of Kali",
+        "age of quarrel"
+      ],
+      "sanskrit_labels": [
+        "kali-yuga"
+      ],
+      "description": "The present age, described as an ocean of faults, yet possessing one great advantage: deliverance through chanting.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P001"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_001",
+        "750615_RC2_HONOLULU_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "750615_RC2_HONOLULU_S01_SKT_001",
+        "750615_RC2_HONOLULU_S01_SKT_002"
+      ],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KaliYuga",
+        "Concept_AgeOfKali"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central concept directly discussed.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_ChantingHolyName",
+      "label": "Chanting of the Holy Name (Hare Kṛṣṇa / kīrtana)",
+      "type": "practice",
+      "aliases": [
+        "chanting Hare Kṛṣṇa",
+        "kīrtana",
+        "nāma-saṅkīrtana"
+      ],
+      "sanskrit_labels": [
+        "kīrtana"
+      ],
+      "description": "The process of chanting Kṛṣṇa's names, the special means of deliverance in Kali-yuga.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P001"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_002"
+      ],
+      "related_sanskrit_terms": [
+        "750615_RC2_HONOLULU_S01_SKT_003"
+      ],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "750615_RC2_HONOLULU_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_ChantingHareKrishna",
+        "Concept_Kirtana"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Core practice directly taught.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaConsciousnessMovement",
+      "label": "Kṛṣṇa Consciousness Movement",
+      "type": "modern_concept",
+      "aliases": [
+        "KC movement",
+        "Hare Kṛṣṇa movement"
+      ],
+      "sanskrit_labels": [],
+      "description": "The movement of chanting and devotional service whose acceptance delivers one and whose rejection dooms one.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_005",
+        "750615_RC2_HONOLULU_S01_IC_008"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_004"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750615_RC2_HONOLULU_S01_INS_001"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Bhakti Science"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Repeatedly referenced in the segment.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_LiberationBackToGodhead",
+      "label": "Going back home, back to Godhead (liberation)",
+      "type": "state",
+      "aliases": [
+        "back to Godhead",
+        "liberation",
+        "mukti"
+      ],
+      "sanskrit_labels": [
+        "mukta-saṅga"
+      ],
+      "description": "The spiritual destination attained by the chanter — freedom from material contamination and return to the spiritual world.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_002",
+        "750615_RC2_HONOLULU_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_002"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "related_process_chain_ids": [
+        "750615_RC2_HONOLULU_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_BackToGodhead",
+        "Concept_Liberation"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Liberation is a sensitive topic requiring senior review.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SpiritualWorld",
+      "label": "Spiritual world (place of no danger)",
+      "type": "place",
+      "aliases": [
+        "spiritual world",
+        "safety place",
+        "danger-free place"
+      ],
+      "sanskrit_labels": [],
+      "description": "The transcendental realm, free of danger, to which the chanter is transferred.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_002"
+      ],
+      "related_process_chain_ids": [
+        "750615_RC2_HONOLULU_S01_PC_001"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Soteriology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SpiritualWorld",
+        "Concept_Vaikuntha"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Referenced as the danger-free destination.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_MaterialWorldFullOfDanger",
+      "label": "Material world (full of danger at every step)",
+      "type": "ontological_entity",
+      "aliases": [
+        "material world",
+        "nonsense material world"
+      ],
+      "sanskrit_labels": [
+        "padaṁ padaṁ yad vipadām"
+      ],
+      "description": "The material world, characterized by danger at every step, from which the devotee is delivered.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P002"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_003"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_003"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_002"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_MaterialWorld"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Characterized directly with SB 10.14.58 support.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_Krishna",
+      "label": "Kṛṣṇa",
+      "type": "theological_entity",
+      "aliases": [
+        "Kṛṣṇa",
+        "Supreme Lord",
+        "Godhead"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa"
+      ],
+      "description": "The Supreme Personality of Godhead, who advised surrender (BG 18.66) and descended personally as Caitanya Mahāprabhu.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_006",
+        "750615_RC2_HONOLULU_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_005",
+        "750615_RC2_HONOLULU_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "750615_RC2_HONOLULU_S01_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_Krishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Central theological entity; Kṛṣṇa-tattva is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_CaitanyaMahaprabhu",
+      "label": "Caitanya Mahāprabhu",
+      "type": "person",
+      "aliases": [
+        "Śrī Caitanya Mahāprabhu",
+        "Gaura",
+        "Kṛṣṇa as devotee"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa-caitanya",
+        "gaura-tviṣa"
+      ],
+      "description": "Kṛṣṇa Himself appearing as a devotee to personally distribute love of Kṛṣṇa (kṛṣṇa-prema) in Kali-yuga.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_006",
+        "750615_RC2_HONOLULU_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [
+        "750615_RC2_HONOLULU_S01_SKT_006"
+      ],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_003"
+      ],
+      "related_process_chain_ids": [
+        "750615_RC2_HONOLULU_S01_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_CaitanyaMahaprabhu"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Avatāra-tattva identity (Kṛṣṇa as Caitanya) is highly sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SukadevaGosvami",
+      "label": "Śukadeva Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Śukadeva"
+      ],
+      "sanskrit_labels": [],
+      "description": "The speaker of Śrīmad-Bhāgavatam who described the faults of Kali-yuga and its one great advantage.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P001"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_001"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_001"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Scriptural Citation Layer",
+        "History / Sacred History"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SukadevaGosvami"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Named as speaker of the verse.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_RupaGosvami",
+      "label": "Rūpa Gosvāmī",
+      "type": "person",
+      "aliases": [
+        "Śrīla Rūpa Gosvāmī"
+      ],
+      "sanskrit_labels": [],
+      "description": "The Gauḍīya ācārya who understood and glorified Caitanya Mahāprabhu's munificence in the prayer namo mahā-vadānyāya (CC Madhya 19.53).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Scriptural Citation Layer"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_RupaGosvami"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Named as the one who understood and offered the prayer.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_KrishnaPrema",
+      "label": "Kṛṣṇa-prema (love of Kṛṣṇa)",
+      "type": "state",
+      "aliases": [
+        "love of Kṛṣṇa",
+        "kṛṣṇa-prema"
+      ],
+      "sanskrit_labels": [
+        "kṛṣṇa-prema"
+      ],
+      "description": "Pure love of Kṛṣṇa, distributed freely by Caitanya Mahāprabhu.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_006"
+      ],
+      "related_sanskrit_terms": [
+        "750615_RC2_HONOLULU_S01_SKT_005"
+      ],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_005"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_003"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_KrishnaPrema"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prema is rasa-adjacent and sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_SurrenderToKrishna",
+      "label": "Surrender to Kṛṣṇa (śaraṇāgati)",
+      "type": "practice",
+      "aliases": [
+        "surrender",
+        "full surrender",
+        "śaraṇāgati"
+      ],
+      "sanskrit_labels": [
+        "śaraṇaṁ vraja"
+      ],
+      "description": "Giving up all varieties of dharma and surrendering to Kṛṣṇa alone, as advised in BG 18.66.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_007"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_006"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_005"
+      ],
+      "related_process_chain_ids": [
+        "750615_RC2_HONOLULU_S01_PC_002"
+      ],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_SurrenderToKrishna"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Stated via BG 18.66 quotation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_AtmaHa",
+      "label": "Ātma-hā (killer of the self)",
+      "type": "refuted_view",
+      "aliases": [
+        "spiritual suicide",
+        "self-killer"
+      ],
+      "sanskrit_labels": [
+        "ātma-hā"
+      ],
+      "description": "The condition of one who rejects Kṛṣṇa consciousness — described as killing one's own self (spiritual self-destruction).",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_008",
+        "750615_RC2_HONOLULU_S01_IC_009"
+      ],
+      "related_sanskrit_terms": [
+        "750615_RC2_HONOLULU_S01_SKT_004"
+      ],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_007"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_006"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [],
+      "domain_tags": [
+        "Soteriology",
+        "Ethics and Character"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_AtmaHa"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Term glossed; soteriological consequence is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "concept_id": "Concept_DutyToPreach",
+      "label": "Duty of Kṛṣṇa's servant to preach",
+      "type": "instruction_concept",
+      "aliases": [
+        "preaching duty",
+        "canvassing for Kṛṣṇa"
+      ],
+      "sanskrit_labels": [],
+      "description": "The duty of a servant of Kṛṣṇa to invite everyone to take up Kṛṣṇa consciousness and free themselves, regardless of acceptance.",
+      "canonical_definition": null,
+      "definition_source_refs": [
+        "S01 P003"
+      ],
+      "source_occurrence_refs": [
+        "750615_RC2_HONOLULU_S01_IC_010"
+      ],
+      "related_sanskrit_terms": [],
+      "defined_by_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_008"
+      ],
+      "supported_by_evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_004"
+      ],
+      "related_process_chain_ids": [],
+      "related_instruction_ids": [
+        "750615_RC2_HONOLULU_S01_INS_002"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Dharma and Duty"
+      ],
+      "global_registry_action": "merge_candidate",
+      "merge_candidates": [
+        "Concept_DutyToPreach"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as duty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "claim_nodes": [
+    {
+      "claim_id": "750615_RC2_HONOLULU_S01_CL_001",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "this Kali-yuga is full of faults just like the ocean. Doṣa-nidhe means this ocean of faults.",
+      "english_rendering_for_retrieval": "Kali-yuga is full of faults, an ocean of faults.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "Kali-yuga is full of faults, comparable to an ocean of faults (doṣa-nidhe), as described by Śukadeva Gosvāmī.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 P001",
+      "basis_chunk_ids": [
+        "750615_RC2_HONOLULU_S01_IC_001"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Direct statement grounded in SB 12.3.51.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750615_RC2_HONOLULU_S01_CL_002",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Simply by chanting Hare Kṛṣṇa one can become free from all his contamination and go back to home, back to Godhead. This is the special advantage of Kali-yuga.",
+      "english_rendering_for_retrieval": "Chanting Hare Kṛṣṇa frees one from all contamination and returns one to Godhead — the great advantage of Kali-yuga.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "The one great advantage of Kali-yuga is that simply by chanting Hare Kṛṣṇa one becomes free from all contamination and goes back home, back to Godhead.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 P001-P002",
+      "basis_chunk_ids": [
+        "750615_RC2_HONOLULU_S01_IC_002"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement with SB 12.3.51 support; liberation is sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750615_RC2_HONOLULU_S01_CL_003",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "he is dispatched in another place, where there is no danger ... this nonsense material world, where danger is there in every step, it is not for them.",
+      "english_rendering_for_retrieval": "The chanter is transferred to a danger-free spiritual world, unlike the material world full of danger at every step.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "By chanting, Kṛṣṇa transfers the devotee to a place without danger (the spiritual world), whereas the material world is full of danger at every step.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 P002",
+      "basis_chunk_ids": [
+        "750615_RC2_HONOLULU_S01_IC_003",
+        "750615_RC2_HONOLULU_S01_IC_004"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Cosmology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement supported by SB 10.14.58; soteriological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750615_RC2_HONOLULU_S01_CL_004",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "it is not a fashion; it is compulsory. If one does not take to this Kṛṣṇa consciousness movement, then he is doomed.",
+      "english_rendering_for_retrieval": "Kṛṣṇa consciousness is not a fashion but compulsory; whoever refuses it is doomed.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "The Kṛṣṇa consciousness movement is not a fashion but compulsory; one who does not take to it is doomed.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 P003",
+      "basis_chunk_ids": [
+        "750615_RC2_HONOLULU_S01_IC_005"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Preaching and Mission Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement; conversational authority.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750615_RC2_HONOLULU_S01_CL_005",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "He has come personally, Caitanya Mahāprabhu, to distribute ... To save us You have personally come to distribute kṛṣṇa-prema, love of Kṛṣṇa.",
+      "english_rendering_for_retrieval": "Kṛṣṇa came personally as Caitanya Mahāprabhu to distribute love of Kṛṣṇa, as Rūpa Gosvāmī acknowledged.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "Kṛṣṇa came personally as Caitanya Mahāprabhu to freely distribute love of Kṛṣṇa (kṛṣṇa-prema) and save the fallen, as Rūpa Gosvāmī understood (CC Madhya 19.53).",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 P003",
+      "basis_chunk_ids": [
+        "750615_RC2_HONOLULU_S01_IC_006"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement with CC Madhya 19.53 support; avatāra-tattva is highly sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750615_RC2_HONOLULU_S01_CL_006",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "Kṛṣṇa came personally, and He advised, sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja. People did not care. Then Kṛṣṇa came as devotee, Caitanya Mahāprabhu.",
+      "english_rendering_for_retrieval": "Kṛṣṇa advised full surrender (BG 18.66); when people ignored it, He came as a devotee, Caitanya Mahāprabhu.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "Kṛṣṇa advised full surrender to Him (BG 18.66), but when people did not care, He came as the devotee Caitanya Mahāprabhu to urge them to take it up.",
+      "claim_type": "historical",
+      "source_text_reference": "S01 P003",
+      "basis_chunk_ids": [
+        "750615_RC2_HONOLULU_S01_IC_007"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement with BG 18.66 support; avatāra and surrender are sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750615_RC2_HONOLULU_S01_CL_007",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "anyone who does not take to this Kṛṣṇa consciousness movement, he is most unfortunate. Ātma-hā: he is killing himself.",
+      "english_rendering_for_retrieval": "One who rejects Kṛṣṇa consciousness is most unfortunate and is ātma-hā, killing his own self.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "Anyone who does not take to the Kṛṣṇa consciousness movement is most unfortunate and is ātma-hā — a killer of his own self.",
+      "claim_type": "doctrinal",
+      "source_text_reference": "S01 P003",
+      "basis_chunk_ids": [
+        "750615_RC2_HONOLULU_S01_IC_008",
+        "750615_RC2_HONOLULU_S01_IC_009"
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Direct statement supported by SB 1.1.10; soteriological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "claim_id": "750615_RC2_HONOLULU_S01_CL_008",
+      "claim_scope": "speaker_turn",
+      "original_text_language_code": "en",
+      "original_claim_text_or_pointer": "we are canvassing, 'Please take to this. Free yourself.' That is our duty as servant of Kṛṣṇa ... It is our duty as Kṛṣṇa's servant to speak.",
+      "english_rendering_for_retrieval": "It is the devotee's duty as servant of Kṛṣṇa to preach and invite others to take up KC, whether they accept or not.",
+      "english_rendering_authority_code": "G1",
+      "english_rendering_is_evidence": false,
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "claim_text": "It is the duty of a servant of Kṛṣṇa to preach and invite everyone to take up Kṛṣṇa consciousness and free themselves, whether or not they accept.",
+      "claim_type": "practical",
+      "source_text_reference": "S01 P003",
+      "basis_chunk_ids": [
+        "750615_RC2_HONOLULU_S01_IC_010"
+      ],
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Directly stated duty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "relationship_records": [
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_001",
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CL_001",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P001",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Cosmology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states this claim in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_002",
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_CIT_001",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CL_002",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "SB 12.3.51 is quoted as the basis of the chanting claim.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_003",
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_ChantingHolyName",
+      "source_node_type": "Concept",
+      "relationship_type": "LEADS_TO",
+      "target_node_id": "Concept_LiberationBackToGodhead",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P001-P002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Chanting is stated to take one back to Godhead.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_004",
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_CIT_002",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P002",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 10.14.58 quoted to support danger of material world.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_MaterialWorldFullOfDanger",
+      "source_node_type": "Concept",
+      "relationship_type": "CONTRASTS_WITH",
+      "target_node_id": "Concept_SpiritualWorld",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P002",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Cosmology",
+        "Ontology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Material world (danger) contrasted with danger-free spiritual world.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_006",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_AN_001",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CL_003",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P002",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Epidemic analogy explicitly illustrates transfer to safety.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_007",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "STATES",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CL_004",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Prabhupāda states KC is compulsory.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_008",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "MANIFESTS_AS",
+      "target_node_id": "Concept_CaitanyaMahaprabhu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Prabhupāda states Kṛṣṇa came personally as Caitanya Mahāprabhu; avatāra-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_009",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_CaitanyaMahaprabhu",
+      "source_node_type": "Concept",
+      "relationship_type": "DISTRIBUTES",
+      "target_node_id": "Concept_KrishnaPrema",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Spiritual Psychology of Love"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Caitanya distributes kṛṣṇa-prema per CC Madhya 19.53.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_010",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_CIT_003",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CL_005",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "senior_review_required": true,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "CC Madhya 19.53 quoted to support Caitanya's munificence.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_011",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_CIT_004",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CL_006",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 18.66 quoted to support Kṛṣṇa's instruction of surrender.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_012",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_Krishna",
+      "source_node_type": "Concept",
+      "relationship_type": "INSTRUCTS",
+      "target_node_id": "Concept_SurrenderToKrishna",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Bhakti Science",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 86,
+      "confidence_band": "medium",
+      "confidence_reason": "Kṛṣṇa advises surrender (BG 18.66).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_013",
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_CIT_005",
+      "source_node_type": "ScripturalCitation",
+      "relationship_type": "SUPPORTS",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Eschatology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.1.10 quoted describing unfortunate people of Kali.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_014",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_KrishnaConsciousnessMovement",
+      "source_node_type": "Concept",
+      "relationship_type": "PREVENTS",
+      "target_node_id": "Concept_AtmaHa",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Ethics and Character"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": true,
+      "confidence_score_percent": 82,
+      "confidence_band": "medium",
+      "confidence_reason": "Rejecting KC is self-killing; accepting it averts that.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_015",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_AN_002",
+      "source_node_type": "Analogy",
+      "relationship_type": "ILLUSTRATES",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CL_007",
+      "target_node_type": "Claim",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "ANALOGY_BASED",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Soteriology"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Knife/suicide analogy illustrates ātma-hā.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_016",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_INS_002",
+      "source_node_type": "Instruction",
+      "relationship_type": "PRESCRIBES",
+      "target_node_id": "Concept_DutyToPreach",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "APPLICATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_004"
+      ],
+      "domain_tags": [
+        "Preaching and Mission Layer",
+        "Dharma and Duty"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "senior_review_required": false,
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Instruction to preach prescribes the devotee's preaching duty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_017",
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_SukadevaGosvami",
+      "source_node_type": "Concept",
+      "relationship_type": "IS_DEFINED_BY",
+      "target_node_id": "Concept_KaliYuga",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P001",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 80,
+      "confidence_band": "medium",
+      "confidence_reason": "Śukadeva Gosvāmī describes the nature of Kali-yuga.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": "Direction: Śukadeva (source) characterizes Kali-yuga; recorded as IS_DEFINED_BY for the describing relationship.",
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_018",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "Concept_RupaGosvami",
+      "source_node_type": "Concept",
+      "relationship_type": "GLORIFIES",
+      "target_node_id": "Concept_CaitanyaMahaprabhu",
+      "target_node_type": "Concept",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "senior_review_required": false,
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "confidence_reason": "Rūpa Gosvāmī offers obeisances glorifying Caitanya (CC Madhya 19.53).",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_019",
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CIT_001",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 P001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_001"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "SB 12.3.51 quoted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_020",
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CIT_002",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 P002",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_002"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "SB 10.14.58 partial line quoted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_021",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CIT_003",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_003"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "CC Madhya 19.53 quoted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_022",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CIT_004",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_005"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 95,
+      "confidence_band": "high",
+      "confidence_reason": "BG 18.66 quoted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    },
+    {
+      "relationship_id": "750615_RC2_HONOLULU_S01_REL_023",
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "source_node_id": "750615_RC2_HONOLULU_S01_T001",
+      "source_node_type": "SpeakerTurn",
+      "relationship_type": "QUOTES",
+      "target_node_id": "750615_RC2_HONOLULU_S01_CIT_005",
+      "target_node_type": "ScripturalCitation",
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "evidence_ids": [
+        "750615_RC2_HONOLULU_S01_EV_006"
+      ],
+      "domain_tags": [
+        "Scriptural Citation Layer"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "low",
+      "senior_review_required": false,
+      "confidence_score_percent": 92,
+      "confidence_band": "high",
+      "confidence_reason": "SB 1.1.10 quoted in the turn.",
+      "review_priority": "P3_LOW",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "relationship_direction_validated": true,
+      "notes": null,
+      "input_file_trace": {}
+    }
+  ],
+  "evidence_records": [
+    {
+      "evidence_id": "750615_RC2_HONOLULU_S01_EV_001",
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 P001-P002",
+      "canonical_source_reference": "Room Conversation, Honolulu, 1975-06-15, S01; cites SB 12.3.51",
+      "raw_text_pointer": "kaler doṣa-nidhe rājann asti hy eko mahān guṇaḥ / kīrtanād eva kṛṣṇasya mukta-saṅgaḥ paraṁ vrajet",
+      "short_evidence_phrase": "Simply by chanting Hare Kṛṣṇa one can become free ... go back to Godhead.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Verse quoted and explained in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750615_RC2_HONOLULU_S01_EV_002",
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 P002",
+      "canonical_source_reference": "Room Conversation, Honolulu, 1975-06-15, S01; cites SB 10.14.58",
+      "raw_text_pointer": "Padaṁ padaṁ yad vipadāṁ na teṣām",
+      "short_evidence_phrase": "material world, where danger is there in every step, it is not for them.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted and applied.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750615_RC2_HONOLULU_S01_EV_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 P003",
+      "canonical_source_reference": "Room Conversation, Honolulu, 1975-06-15, S01; cites CC Madhya 19.53",
+      "raw_text_pointer": "namo mahā-vadānyāya kṛṣṇa-prema-pradāya te kṛṣṇāya kṛṣṇa-caitanya-nāmne gaura-tviṣe namaḥ",
+      "short_evidence_phrase": "You have personally come to distribute kṛṣṇa-prema, love of Kṛṣṇa.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "CC Madhya 19.53 quoted and translated; avatāra-tattva sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750615_RC2_HONOLULU_S01_EV_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 P003",
+      "canonical_source_reference": "Room Conversation, Honolulu, 1975-06-15, S01",
+      "raw_text_pointer": "it is not a fashion; it is compulsory ... It is our duty as Kṛṣṇa's servant to speak.",
+      "short_evidence_phrase": "it is compulsory ... our duty as Kṛṣṇa's servant to speak.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "senior_review_required": false,
+      "confidence_band": "high",
+      "confidence_reason": "Directly spoken.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750615_RC2_HONOLULU_S01_EV_005",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 P003",
+      "canonical_source_reference": "Room Conversation, Honolulu, 1975-06-15, S01; cites BG 18.66",
+      "raw_text_pointer": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja",
+      "short_evidence_phrase": "He advised, sarva-dharmān parityajya ... People did not care.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "BG 18.66 quoted in the turn.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "evidence_id": "750615_RC2_HONOLULU_S01_EV_006",
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "source_text_reference": "S01 P003",
+      "canonical_source_reference": "Room Conversation, Honolulu, 1975-06-15, S01; cites SB 1.1.10",
+      "raw_text_pointer": "mandāḥ sumanda-matayo manda-bhāgyā hy upadrutāḥ ... Ātma-hā: he is killing himself.",
+      "short_evidence_phrase": "anyone who does not take ... is most unfortunate. Ātma-hā.",
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "SB 1.1.10 quoted and applied; soteriological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "scriptural_source_nodes": [
+    {
+      "scriptural_source_node_id": "750615_RC2_HONOLULU_S01_CIT_001",
+      "applies_to_verse_ids": [
+        "SB_12_3_51"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 12.3.51",
+      "citation_text_or_pointer": "kaler doṣa-nidhe rājann asti hy eko mahān guṇaḥ / kīrtanād eva kṛṣṇasya mukta-saṅgaḥ paraṁ vrajet",
+      "quoted_text_as_appears": "kaler doṣa-nidhe rājann / asti hy eko mahān guṇaḥ / kīrtanād eva kṛṣṇasya / mukta-saṅgaḥ paraṁ vrajet",
+      "quoted_text_iast": "kaler doṣa-nidhe rājann asti hy eko mahān guṇaḥ kīrtanād eva kṛṣṇasya mukta-saṅgaḥ paraṁ vrajet",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Simply by chanting Hare Kṛṣṇa one can become free from all contamination and go back to home, back to Godhead (paraphrased gloss).",
+      "citation_marker_text": "SB 12.3.51",
+      "appears_in_paragraph_id": "750615_RC2_HONOLULU_S01_P001",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750615_RC2_HONOLULU_S01_T001",
+        "750615_RC2_HONOLULU_S01_IC_001",
+        "750615_RC2_HONOLULU_S01_IC_002"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_001",
+        "750615_RC2_HONOLULU_S01_CL_002"
+      ],
+      "related_concept_ids": [
+        "Concept_KaliYuga",
+        "Concept_ChantingHolyName",
+        "Concept_LiberationBackToGodhead"
+      ],
+      "normalized_reference_candidate": "SB_12_3_51",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śukadeva Gosvāmī (narrator); Śrīla Vyāsadeva (compiler)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "kaler doṣa-nidhe rājann",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_12_3_51",
+      "linked_prabhupada_translation_node_candidate_id": "SB_12_3_51_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_12_3_51_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_12_3_51"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 P001",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Clearly quoted with explicit SB 12.3.51 marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "750615_RC2_HONOLULU_S01_CIT_002",
+      "applies_to_verse_ids": [
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 10.14.58",
+      "citation_text_or_pointer": "Padaṁ padaṁ yad vipadāṁ na teṣām",
+      "quoted_text_as_appears": "Padaṁ padaṁ yad vipadāṁ na teṣām",
+      "quoted_text_iast": "padaṁ padaṁ yad vipadāṁ na teṣām",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "For them (devotees) there is no danger at every step, unlike for others in the material world (paraphrased application).",
+      "citation_marker_text": "SB 10.14.58",
+      "appears_in_paragraph_id": "750615_RC2_HONOLULU_S01_P002",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750615_RC2_HONOLULU_S01_T001",
+        "750615_RC2_HONOLULU_S01_IC_003"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_MaterialWorldFullOfDanger",
+        "Concept_SpiritualWorld"
+      ],
+      "normalized_reference_candidate": "SB_10_14_58",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śukadeva Gosvāmī (narrator); Śrīla Vyāsadeva (compiler)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "padaṁ padaṁ yad vipadāṁ",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_10_14_58",
+      "linked_prabhupada_translation_node_candidate_id": "SB_10_14_58_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_10_14_58_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_10_14_58"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 P002",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial line quoted with explicit SB 10.14.58 marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "medium",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "750615_RC2_HONOLULU_S01_CIT_003",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Caitanya-caritāmṛta",
+      "source_reference": "CC Madhya 19.53",
+      "citation_text_or_pointer": "namo mahā-vadānyāya kṛṣṇa-prema-pradāya te / kṛṣṇāya kṛṣṇa-caitanya-nāmne gaura-tviṣe namaḥ",
+      "quoted_text_as_appears": "namo mahā-vadānyāya / kṛṣṇa-prema-pradāya te / kṛṣṇāya kṛṣṇa-caitanya- / nāmne gaura-tviṣe namaḥ",
+      "quoted_text_iast": "namo mahā-vadānyāya kṛṣṇa-prema-pradāya te kṛṣṇāya kṛṣṇa-caitanya-nāmne gaura-tviṣe namaḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Oh, You are so munificent! To save us You have personally come to distribute kṛṣṇa-prema, love of Kṛṣṇa. So I offer You my respectful obeisances.",
+      "citation_marker_text": "Cc. Madhya 19.53",
+      "appears_in_paragraph_id": "750615_RC2_HONOLULU_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "full_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750615_RC2_HONOLULU_S01_T001",
+        "750615_RC2_HONOLULU_S01_IC_006"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_KrishnaPrema",
+        "Concept_RupaGosvami"
+      ],
+      "normalized_reference_candidate": "CC_MADHYA_19_53",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇadāsa Kavirāja Gosvāmī (quoting Rūpa Gosvāmī)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "namo mahā-vadānyāya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Caitanya-caritāmṛta",
+      "canonical_passage_candidate_id": "CC_MADHYA_19_53",
+      "linked_prabhupada_translation_node_candidate_id": "CC_MADHYA_19_53_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "CC_MADHYA_19_53_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "CC_MADHYA_19_53"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": true,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Quoted with explicit CC Madhya 19.53 marker; avatāra-tattva content.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "very_high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "750615_RC2_HONOLULU_S01_CIT_004",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Bhagavad-gītā As It Is",
+      "source_reference": "BG 18.66",
+      "citation_text_or_pointer": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja",
+      "quoted_text_as_appears": "sarva-dharmān parityajya / mām ekaṁ śaraṇaṁ vraja",
+      "quoted_text_iast": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "Abandon all varieties of religion and just surrender unto Me (partial verse quoted).",
+      "citation_marker_text": "Bg. 18.66",
+      "appears_in_paragraph_id": "750615_RC2_HONOLULU_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750615_RC2_HONOLULU_S01_T001",
+        "750615_RC2_HONOLULU_S01_IC_007"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_SurrenderToKrishna",
+        "Concept_Krishna"
+      ],
+      "normalized_reference_candidate": "BG_18_66",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Kṛṣṇa (spoken); Śrīla Vyāsadeva (compiler)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "sarva-dharmān parityajya",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Bhagavad-gītā As It Is",
+      "canonical_passage_candidate_id": "BG_18_66",
+      "linked_prabhupada_translation_node_candidate_id": "BG_18_66_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "BG_18_66_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "BG_18_66"
+      ],
+      "normalization_confidence_score_percent": 90,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Quoted with explicit BG 18.66 marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    },
+    {
+      "scriptural_source_node_id": "750615_RC2_HONOLULU_S01_CIT_005",
+      "applies_to_verse_ids": [
+        "SB_1_1_10"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "citation_scope": "quoted_scripture",
+      "source_name": "Śrīmad-Bhāgavatam",
+      "source_reference": "SB 1.1.10",
+      "citation_text_or_pointer": "mandāḥ sumanda-matayo manda-bhāgyā hy upadrutāḥ",
+      "quoted_text_as_appears": "mandāḥ sumanda-matayo / manda-bhāgyā hy upadrutāḥ",
+      "quoted_text_iast": "mandāḥ sumanda-matayo manda-bhāgyā hy upadrutāḥ",
+      "quoted_text_devanagari": null,
+      "quoted_translation": "The people of Kali-yuga are bad, misguided, unfortunate and disturbed (partial verse quoted).",
+      "citation_marker_text": "SB 1.1.10",
+      "appears_in_paragraph_id": "750615_RC2_HONOLULU_S01_P003",
+      "char_start_in_paragraph": null,
+      "char_end_in_paragraph": null,
+      "quote_occurrence_type": "partial_quote",
+      "quoted_or_referenced_by_node_ids": [
+        "750615_RC2_HONOLULU_S01_T001",
+        "750615_RC2_HONOLULU_S01_IC_008"
+      ],
+      "citation_function": "supports_claim",
+      "supports_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_KaliYuga",
+        "Concept_AtmaHa"
+      ],
+      "normalized_reference_candidate": "SB_1_1_10",
+      "quoted_source_work_type": "prabhupada_commented_scripture",
+      "quoted_source_category": "prabhupada_commented_scripture",
+      "quoted_source_author_name": "Śaunaka Ṛṣi / sages of Naimiṣāraṇya (in SB narration); Śrīla Vyāsadeva (compiler)",
+      "quoted_source_tradition": "Gaudiya Vaisnava",
+      "quoted_source_original_language": "Sanskrit",
+      "quoted_text_language_code": "sa",
+      "quoted_text_script": "Latin",
+      "quoted_source_meter_or_song_style": null,
+      "quoted_source_opening_words": "mandāḥ sumanda-matayo",
+      "quoted_source_has_prabhupada_commentary": true,
+      "canonical_work_candidate": "Śrīmad-Bhāgavatam",
+      "canonical_passage_candidate_id": "SB_1_1_10",
+      "linked_prabhupada_translation_node_candidate_id": "SB_1_1_10_TRANSLATION",
+      "linked_prabhupada_purport_node_candidate_id": "SB_1_1_10_PURPORT",
+      "citation_registry_action": "merge_candidate",
+      "registry_match_candidates": [
+        "SB_1_1_10"
+      ],
+      "normalization_confidence_score_percent": 88,
+      "senior_review_required": false,
+      "do_not_auto_merge": true,
+      "source_text_reference": "S01 P003",
+      "evidence_type": "SCRIPTURAL_CITATION",
+      "authority_code": "P0A",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 88,
+      "confidence_band": "medium",
+      "confidence_reason": "Partial verse quoted with explicit SB 1.1.10 marker.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "quoted_source_authority_code": "P0A",
+      "quoted_source_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "highest_primary",
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "context_sensitivity": "high",
+      "quoting_context_authority_code": "P0C",
+      "quoting_context_authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "input_file_trace": {}
+    }
+  ],
+  "analogies": [
+    {
+      "analogy_id": "750615_RC2_HONOLULU_S01_AN_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Family transferred away from epidemic",
+      "source_domain": "public-health / family relocation during an epidemic",
+      "target_domain": "transfer of the chanting devotee to the safe spiritual world",
+      "analogy_summary": "As a family is moved to another place to escape an epidemic, so by chanting Hare Kṛṣṇa, Kṛṣṇa transfers the devotee to the safe place (spiritual world).",
+      "illustrates_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_003"
+      ],
+      "related_concept_ids": [
+        "Concept_SpiritualWorld",
+        "Concept_ChantingHolyName",
+        "Concept_MaterialWorldFullOfDanger"
+      ],
+      "source_text_reference": "S01 P002",
+      "limitations": "An analogy of relocation for safety; the spiritual transfer is transcendental, not merely a change of physical location, and is not caused by material circumstance.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy stated verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "analogy_id": "750615_RC2_HONOLULU_S01_AN_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "scope": "speaker_turn",
+      "analogy_type": "lecture_analogy",
+      "title_or_label": "Keeping a knife and killing oneself",
+      "source_domain": "a person secretly killing himself with a knife",
+      "target_domain": "one who rejects Kṛṣṇa consciousness destroying his own spiritual self",
+      "analogy_summary": "As one who keeps a knife and, when alone, kills himself cannot be saved by anyone, so one who refuses Kṛṣṇa consciousness is ātma-hā, destroying his own self.",
+      "illustrates_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_007"
+      ],
+      "related_concept_ids": [
+        "Concept_AtmaHa",
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "source_text_reference": "S01 P003",
+      "limitations": "The analogy concerns self-destruction and unsavability; it illustrates spiritual self-harm, not literal bodily suicide as a prescribed or condoned act.",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "confidence_score_percent": 90,
+      "confidence_band": "high",
+      "confidence_reason": "Analogy stated verbatim.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "refuted_views": [],
+  "process_chains": [
+    {
+      "process_chain_id": "750615_RC2_HONOLULU_S01_PC_001",
+      "applies_to_verse_ids": [
+        "SB_12_3_51",
+        "SB_10_14_58"
+      ],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Deliverance through chanting in Kali-yuga",
+      "process_type": "spiritual_progression",
+      "source_text_reference": "S01 P001-P002",
+      "central_claim_id": "750615_RC2_HONOLULU_S01_CL_002",
+      "related_concept_ids": [
+        "Concept_ChantingHolyName",
+        "Concept_LiberationBackToGodhead",
+        "Concept_SpiritualWorld"
+      ],
+      "domain_tags": [
+        "Soteriology",
+        "Bhakti Science",
+        "Sādhana and Practice"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "750615_RC2_HONOLULU_S01_PC_001_STEP_001",
+          "step_label": "take to chanting",
+          "step_description": "One takes to the Kṛṣṇa consciousness movement and chants Hare Kṛṣṇa.",
+          "source_text_reference": "S01 P001",
+          "related_concept_ids": [
+            "Concept_ChantingHolyName"
+          ],
+          "leads_to_step_id": "750615_RC2_HONOLULU_S01_PC_001_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "750615_RC2_HONOLULU_S01_PC_001_STEP_002",
+          "step_label": "freed from contamination",
+          "step_description": "One becomes free from all material contamination (mukta-saṅga).",
+          "source_text_reference": "S01 P001",
+          "related_concept_ids": [
+            "Concept_ChantingHolyName"
+          ],
+          "leads_to_step_id": "750615_RC2_HONOLULU_S01_PC_001_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "750615_RC2_HONOLULU_S01_PC_001_STEP_003",
+          "step_label": "transferred to safe place",
+          "step_description": "Kṛṣṇa transfers the devotee to a place without danger (the spiritual world).",
+          "source_text_reference": "S01 P002",
+          "related_concept_ids": [
+            "Concept_SpiritualWorld"
+          ],
+          "leads_to_step_id": "750615_RC2_HONOLULU_S01_PC_001_STEP_004"
+        },
+        {
+          "step_number": 4,
+          "step_id": "750615_RC2_HONOLULU_S01_PC_001_STEP_004",
+          "step_label": "back to Godhead",
+          "step_description": "The devotee goes back home, back to Godhead.",
+          "source_text_reference": "S01 P002",
+          "related_concept_ids": [
+            "Concept_LiberationBackToGodhead"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 85,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Sequence stated directly; soteriological sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "process_chain_id": "750615_RC2_HONOLULU_S01_PC_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "process_chain_scope": "speaker_turn",
+      "title": "Kṛṣṇa's intervention to deliver Kali-yuga",
+      "process_type": "causal_sequence",
+      "source_text_reference": "S01 P003",
+      "central_claim_id": "750615_RC2_HONOLULU_S01_CL_006",
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_SurrenderToKrishna",
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_KrishnaPrema"
+      ],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "step_id": "750615_RC2_HONOLULU_S01_PC_002_STEP_001",
+          "step_label": "Kṛṣṇa advises surrender",
+          "step_description": "Kṛṣṇa personally advised full surrender to Him (BG 18.66).",
+          "source_text_reference": "S01 P003",
+          "related_concept_ids": [
+            "Concept_Krishna",
+            "Concept_SurrenderToKrishna"
+          ],
+          "leads_to_step_id": "750615_RC2_HONOLULU_S01_PC_002_STEP_002"
+        },
+        {
+          "step_number": 2,
+          "step_id": "750615_RC2_HONOLULU_S01_PC_002_STEP_002",
+          "step_label": "people did not care",
+          "step_description": "People did not accept Kṛṣṇa's instruction.",
+          "source_text_reference": "S01 P003",
+          "related_concept_ids": [],
+          "leads_to_step_id": "750615_RC2_HONOLULU_S01_PC_002_STEP_003"
+        },
+        {
+          "step_number": 3,
+          "step_id": "750615_RC2_HONOLULU_S01_PC_002_STEP_003",
+          "step_label": "Kṛṣṇa comes as devotee",
+          "step_description": "Kṛṣṇa came again as the devotee Caitanya Mahāprabhu to distribute kṛṣṇa-prema and urge people to take it up.",
+          "source_text_reference": "S01 P003",
+          "related_concept_ids": [
+            "Concept_CaitanyaMahaprabhu",
+            "Concept_KrishnaPrema"
+          ],
+          "leads_to_step_id": null
+        }
+      ],
+      "evidence_type": "CONVERSATION_STATEMENT",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 83,
+      "senior_review_required": true,
+      "confidence_band": "medium",
+      "confidence_reason": "Historical/theological sequence stated; avatāra-tattva sensitivity.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "instructions": [
+    {
+      "instruction_id": "750615_RC2_HONOLULU_S01_INS_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "practice_instruction",
+      "instruction": "Take to the Kṛṣṇa consciousness movement and chant Hare Kṛṣṇa; it is not a fashion but compulsory for deliverance.",
+      "basis_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_002",
+        "750615_RC2_HONOLULU_S01_CL_004"
+      ],
+      "related_concept_ids": [
+        "Concept_ChantingHolyName",
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "source_text_reference": "S01 P001-P003",
+      "application_domains": [
+        "devotee_training",
+        "preaching_content",
+        "spiritual_counseling"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 86,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Practical conclusion drawn directly from the teaching.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    },
+    {
+      "instruction_id": "750615_RC2_HONOLULU_S01_INS_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "instruction_scope": "universal",
+      "instruction_type": "pastoral_application",
+      "instruction": "As a servant of Kṛṣṇa, preach and invite everyone to take up Kṛṣṇa consciousness and free themselves, whether or not they accept.",
+      "basis_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_008"
+      ],
+      "related_concept_ids": [
+        "Concept_DutyToPreach",
+        "Concept_KrishnaConsciousnessMovement"
+      ],
+      "source_text_reference": "S01 P003",
+      "application_domains": [
+        "preaching_content",
+        "devotee_training",
+        "mission"
+      ],
+      "evidence_type": "APPLICATION",
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "siddhanta_weight": "contextual_only",
+      "confidence_score_percent": 88,
+      "senior_review_required": false,
+      "confidence_band": "medium",
+      "confidence_reason": "Directly stated as the devotee's duty.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "input_file_trace": {}
+    }
+  ],
+  "stories_or_events": [
+    {
+      "story_id": "750615_RC2_HONOLULU_S01_ST_001",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "lila_reference",
+      "title_or_short_label": "Kṛṣṇa descends as Caitanya Mahāprabhu to distribute kṛṣṇa-prema",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Kṛṣṇa advised surrender (BG 18.66), but people did not care; therefore He came again personally as the devotee Caitanya Mahāprabhu to freely distribute love of Kṛṣṇa and save the fallen souls of Kali-yuga.",
+      "characters_or_persons": [
+        "Kṛṣṇa",
+        "Caitanya Mahāprabhu",
+        "Rūpa Gosvāmī"
+      ],
+      "places": [],
+      "time_context": "Advent of Caitanya Mahāprabhu (Kali-yuga)",
+      "source_text_reference": "S01 P003",
+      "teaching_purpose": "exemplifies_principle",
+      "related_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_005",
+        "750615_RC2_HONOLULU_S01_CL_006"
+      ],
+      "related_concept_ids": [
+        "Concept_Krishna",
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_KrishnaPrema"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "750615_RC2_HONOLULU_S01_IC_006",
+        "750615_RC2_HONOLULU_S01_IC_007"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "Theology / Bhagavat-tattva",
+        "History / Sacred History"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 85,
+      "confidence_band": "medium",
+      "senior_review_required": true,
+      "confidence_reason": "Narrated by Prabhupāda; avatāra-tattva is highly sensitive.",
+      "review_priority": "P1_HIGH",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational narration (P0C); for doctrinal use link to the quoted CC Madhya 19.53 and BG 18.66 nodes.",
+      "input_file_trace": {}
+    },
+    {
+      "story_id": "750615_RC2_HONOLULU_S01_ST_002",
+      "applies_to_verse_ids": [],
+      "applies_to_segment_ids": [
+        "750615_RC2_HONOLULU_S01"
+      ],
+      "story_scope": "speaker_turn",
+      "story_or_event_type": "source_context",
+      "title_or_short_label": "Rūpa Gosvāmī's prayer glorifying Caitanya's munificence",
+      "narrator_or_speaker": "Prabhupāda",
+      "speaker_status": "srila_prabhupada",
+      "story_summary": "Prabhupāda recalls that Rūpa Gosvāmī understood Caitanya Mahāprabhu's munificence and offered the prayer 'namo mahā-vadānyāya...' (CC Madhya 19.53), acknowledging that the Lord personally came to distribute love of Kṛṣṇa.",
+      "characters_or_persons": [
+        "Rūpa Gosvāmī",
+        "Caitanya Mahāprabhu"
+      ],
+      "places": [],
+      "time_context": "Time of Śrīla Rūpa Gosvāmī",
+      "source_text_reference": "S01 P003",
+      "teaching_purpose": "supports_preaching",
+      "related_claim_ids": [
+        "750615_RC2_HONOLULU_S01_CL_005"
+      ],
+      "related_concept_ids": [
+        "Concept_RupaGosvami",
+        "Concept_CaitanyaMahaprabhu",
+        "Concept_KrishnaPrema"
+      ],
+      "related_verse_ids": [],
+      "related_purport_ids": [],
+      "related_idea_chunk_ids": [
+        "750615_RC2_HONOLULU_S01_IC_006"
+      ],
+      "related_analogy_ids": [],
+      "domain_tags": [
+        "History / Sacred History",
+        "Bhakti Science"
+      ],
+      "authority_code": "P0C",
+      "authority_family": "SRILA_PRABHUPADA_PRIMARY",
+      "evidence_type": "NARRATIVE_EXAMPLE",
+      "confidence_score_percent": 84,
+      "confidence_band": "medium",
+      "senior_review_required": false,
+      "confidence_reason": "Narrated by Prabhupāda with CC Madhya 19.53 citation.",
+      "review_priority": "P2_MEDIUM",
+      "review_status": "AI_EXTRACTED_PENDING_REVIEW",
+      "doctrinal_use_allowed": false,
+      "can_define_siddhanta": false,
+      "can_support_siddhanta": true,
+      "siddhanta_weight": "contextual_only",
+      "limitations": "Conversational reference; doctrinal weight rests on the quoted CC Madhya 19.53 node.",
+      "input_file_trace": {}
+    }
+  ],
+  "domain_tags": [
+    "Soteriology",
+    "Bhakti Science",
+    "Sādhana and Practice",
+    "Theology / Bhagavat-tattva",
+    "Preaching and Mission Layer",
+    "Eschatology",
+    "Cosmology",
+    "History / Sacred History",
+    "Scriptural Citation Layer",
+    "Dharma and Duty"
+  ],
+  "siddhanta_validation_flags": [
+    {
+      "flag_id": "750615_RC2_HONOLULU_S01_SVF_001",
+      "topic": "avatāra-tattva (Kṛṣṇa appearing as Caitanya Mahāprabhu)",
+      "related_node_ids": [
+        "750615_RC2_HONOLULU_S01_CL_005",
+        "750615_RC2_HONOLULU_S01_CL_006",
+        "Concept_CaitanyaMahaprabhu",
+        "750615_RC2_HONOLULU_S01_ST_001"
+      ],
+      "reason": "Identity of Kṛṣṇa as Caitanya Mahāprabhu is sensitive avatāra-tattva; requires senior review.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "750615_RC2_HONOLULU_S01_SVF_002",
+      "topic": "liberation / going back to Godhead",
+      "related_node_ids": [
+        "750615_RC2_HONOLULU_S01_CL_002",
+        "750615_RC2_HONOLULU_S01_CL_003",
+        "Concept_LiberationBackToGodhead"
+      ],
+      "reason": "Soteriological claims about liberation require senior review per doctrinal rule.",
+      "senior_review_required": true,
+      "review_priority": "P1_HIGH"
+    },
+    {
+      "flag_id": "750615_RC2_HONOLULU_S01_SVF_003",
+      "topic": "authority tier of conversational source",
+      "related_node_ids": [
+        "LECTURE_750615_RC2_HONOLULU_S01"
+      ],
+      "reason": "Source is a room conversation (P0C); all nodes carry P0C and cannot define siddhānta, though they may support it.",
+      "senior_review_required": false,
+      "review_priority": "P2_MEDIUM"
+    }
+  ],
+  "source_gap_report": [
+    {
+      "gap_type": "refuted_views",
+      "layer_or_field": "refuted_views",
+      "description": "No explicit refuted view (e.g. Māyāvāda) is argued against in this segment; 'People did not care' is a narrative remark, not a doctrinal view to refute.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "question_nodes",
+      "layer_or_field": "question_nodes / answer_nodes",
+      "description": "Segment contains no audience Q&A; it is a Prabhupāda monologue within a room conversation.",
+      "impact": "none",
+      "action_required": "none"
+    },
+    {
+      "gap_type": "timestamps",
+      "layer_or_field": "source_hierarchy.timestamp_start/end",
+      "description": "No timestamps supplied; timestamp_status PENDING_ALIGNMENT. Char offsets also unavailable in input; segment id preserves alignment.",
+      "impact": "low",
+      "action_required": "align_timestamps_in_later_pass"
+    },
+    {
+      "gap_type": "authority_profile",
+      "layer_or_field": "metadata.authority_family",
+      "description": "Input metadata gives authority_family SRILA_PRABHUPADA_PRIMARY with code P0C; the inheritance rule names the conversational family as SRILA_PRABHUPADA_CONVERSATIONAL, which is not in the JSON authority_family enum. Used the enum-valid SRILA_PRABHUPADA_PRIMARY with code P0C to preserve conversational tier.",
+      "impact": "low",
+      "action_required": "confirm_family_label_in_review"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "code": "SENSITIVE_TOPIC_PRESENT",
+      "detail": "Segment touches avatāra-tattva (Kṛṣṇa as Caitanya), liberation, and kṛṣṇa-prema; affected nodes carry senior_review_required true.",
+      "severity": "medium",
+      "review_required": true
+    },
+    {
+      "code": "AUTHORITY_ESCALATION_SUGGESTED",
+      "detail": "Input speaker_turn carried authority_code P0B, but the unit is a room conversation (RC2) governed by the P0C inheritance rule. Emitted P0C on all nodes; a human may confirm the correct tier. Not acted on automatically.",
+      "severity": "low",
+      "review_required": true
+    },
+    {
+      "code": "TRANSCRIPT_INAUDIBLE_MARKER",
+      "detail": "The transcript contains [indistinct] markers around the SB 1.1.10 quotation and before/after it; surrounding wording may be incomplete.",
+      "severity": "low",
+      "review_required": false
+    },
+    {
+      "code": "EMPTY_ARRAY_WITH_REASON",
+      "detail": "refuted_views, question_nodes, answer_nodes, and cross_segment_link_candidates are empty; reasons recorded in source_gap_report (no refuted view argued, no Q&A, single-segment lecture).",
+      "severity": "info",
+      "review_required": false
+    }
+  ],
+  "postprocessing": {
+    "postprocessing_required": true,
+    "raw_model_response_saved": true,
+    "schema_validation_required": true,
+    "id_prefix_validation_required": true,
+    "relationship_direction_validation_required": true,
+    "dangling_node_validation_required": true,
+    "risky_siddhanta_phrase_check_required": true,
+    "auto_repairs_allowed_only_with_warning_log": true,
+    "auto_repairs_applied": true,
+    "warnings": [
+      "Authority downgraded from input P0B to inherited P0C for all nodes per RC conversational tier rule."
+    ]
+  },
+  "quality_report": {
+    "ready_for_staging_graph_import": true,
+    "ready_for_canonical_graph_import": false,
+    "source_structure_preserved": true,
+    "semantic_chunking_completed": true,
+    "claims_have_evidence": true,
+    "relationships_have_source_refs": true,
+    "sanskrit_preserved_if_present": true,
+    "synonym_preservation_status": "NOT_APPLICABLE",
+    "compound_terms_do_not_replace_original_words": true,
+    "process_chain_extraction_status": "PASS",
+    "expected_process_chains_missing": false,
+    "instruction_extraction_status": "PASS",
+    "relationship_direction_status": "PASS",
+    "dangling_node_validation_status": "PASS",
+    "input_file_traceability_status": "PARTIAL",
+    "authority_code_assigned": true,
+    "authority_family_assigned": true,
+    "deprecated_authority_field_used": false,
+    "global_concept_registry_used": true,
+    "concept_nodes_have_definition_and_evidence_links": true,
+    "requires_human_review_count": 9,
+    "p0_critical_review_count": 0,
+    "p1_high_review_count": 12,
+    "shared_translation_purport_duplication_check": "NOT_APPLICABLE",
+    "applies_to_verse_ids_status": "PASS",
+    "quoted_scripture_extraction_status": "PASS",
+    "citation_occurrence_normalization_status": "PASS",
+    "citation_registry_action_assigned": true,
+    "scriptural_source_nodes_have_span_or_pointer": true,
+    "source_layer_contamination_status": "PASS",
+    "iast_devanagari_match_status": "NOT_APPLICABLE",
+    "quoted_text_misplaced_in_canonical_field": false,
+    "ingestion_repair_required": false,
+    "major_warnings": [],
+    "verse_group_handling_status": "NOT_APPLICABLE",
+    "segment_extraction_scope_status": "PASS",
+    "context_only_leakage_check": "PASS",
+    "speaker_attribution_status": "PASS",
+    "qa_linkage_status": "NOT_APPLICABLE",
+    "timestamp_status": "PENDING_ALIGNMENT",
+    "needs_context_expansion": false,
+    "source_layer_preservation_status": "PASS",
+    "semantic_chunking_status": "PASS",
+    "claim_extraction_status": "PASS",
+    "relationship_vocabulary_status": "PASS",
+    "story_event_extraction_status": "PASS",
+    "authority_metadata_status": "PASS",
+    "overall_review_priority": "P1_HIGH",
+    "lecture_category_detection_status": "PASS",
+    "lecture_basis_detection_status": "PASS",
+    "occasion_context_status": "NOT_APPLICABLE",
+    "multilingual_handling_status": "PASS",
+    "translation_rendering_status": "NOT_APPLICABLE",
+    "quoted_song_acarya_work_status": "NOT_APPLICABLE",
+    "blocking_issues": [],
+    "warnings": [
+      "Quoting-context authority recorded as P0C (conversation), not the P0B default implied by the lecture schema, because this unit is a room conversation."
+    ]
+  },
+  "question_nodes": [],
+  "answer_nodes": [],
+  "cross_segment_link_candidates": [],
+  "emergent_discoveries": {
+    "discovery_summary": "Nothing beyond the registered schema emerged; the segment's teaching, citations, analogies, and narrative references all map to existing domains, node types, and relationship types.",
+    "proposed_domains": [],
+    "proposed_node_types": [],
+    "proposed_relationship_types": [],
+    "proposed_chunk_or_claim_types": [],
+    "emergent_observations": []
+  },
+  "id_validation": {
+    "canonical_source_id": "750615_RC2_HONOLULU_S01",
+    "all_generated_ids_use_required_prefix": true,
+    "invalid_ids_found": [],
+    "notes": "Node/structure IDs use the segment prefix 750615_RC2_HONOLULU_S01 or its lecture prefix; canonical concept IDs use the shared global registry (Concept_*) naming, which is intentional and not source-scoped."
+  },
+  "relationship_direction_validation": {
+    "checked": true,
+    "issues_found": [],
+    "auto_repairs_applied": [],
+    "needs_human_review": [
+      "750615_RC2_HONOLULU_S01_REL_017 (IS_DEFINED_BY used for 'Śukadeva describes Kali-yuga'; confirm direction/verb)"
+    ]
+  },
+  "siddhanta_risk_validation": {
+    "risky_phrases_detected": [
+      {
+        "phrase": "Kṛṣṇa ... has come personally, Caitanya Mahāprabhu",
+        "risk": "avatāra-tattva; must stay qualified as the Gauḍīya conclusion, not casual identity.",
+        "handling": "Flagged senior_review_required; linked to CC Madhya 19.53 quoted source."
+      }
+    ],
+    "risk_level": "medium",
+    "senior_review_required": true,
+    "safe_rewording_suggestion": "Kṛṣṇa Himself appeared as the devotee Śrī Caitanya Mahāprabhu to distribute love of Kṛṣṇa, as established in Gauḍīya Vaiṣṇava scripture (CC Madhya 19.53).",
+    "notes": "No Māyāvāda or oneness-collapse phrasing present; the suicide analogy illustrates spiritual self-destruction, not literal suicide."
+  },
+  "repair_log": [
+    {
+      "issue_type": "risky_phrase",
+      "original_value": "speaker_turn authority_code P0B (from input)",
+      "corrected_value": "P0C on all emitted nodes",
+      "reason": "RC2 room conversation is governed by the P0C conversational inheritance rule; P0B would wrongly let a conversation define siddhānta.",
+      "review_required": true
+    }
+  ],
+  "postprocessing_status": "AUTO_REPAIRS_APPLIED_NEEDS_REVIEW",
+  "overall_status": "PASS_WITH_WARNINGS",
+  "validation_report": {
+    "validation_status": "PASS_WITH_WARNINGS",
+    "critical_issues": [],
+    "important_improvements": [
+      "Confirm the conversational authority_family label (SRILA_PRABHUPADA_PRIMARY vs SRILA_PRABHUPADA_CONVERSATIONAL) and the quoting-context authority (P0C vs schema-default P0B) for conversation units.",
+      "Senior review of avatāra-tattva and liberation claims before canonical import."
+    ],
+    "minor_improvements": [
+      "Align timestamps and add char offsets in a later pass.",
+      "Review IS_DEFINED_BY direction on REL_017."
+    ],
+    "chunking_quality": "good",
+    "source_fidelity_quality": "excellent",
+    "relationship_quality": "good",
+    "domain_tagging_quality": "good",
+    "siddhanta_safety_quality": "good",
+    "recommended_action": "approve_for_staging"
+  }
+}
