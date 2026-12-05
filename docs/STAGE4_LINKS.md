@@ -35,6 +35,9 @@ The build before this one read stage 4 at `1bca1210a` (50,868 files): 31,032 sta
 Toronto initiation address of 18 June 1976 (`760618_CONV_TORONTO_B`) — and changed or removed none.
 
 * No stage 3 file has only part of its stage 4 files (partial: 0).
+* Lectures: segments are counted once per stage 3 file. The 138 alias twins share their 825 segments with the file
+  they duplicate, so 23,773 segments are 22,948 distinct segment ids, each with its file; the one extra
+  `_rejected_empty` file (below) makes 22,949 files in the folder.
 * Orphans (a stage 4 file whose source id no stage 3 file declares): **0**. Unreadable stage 4 files: 0.
 * One file does not follow the naming rule: `kg_extracted_v9_lectures/741007_SB_UNKNOWN_MĀYĀPUR_S01_rejected_empty.json`
   (a rejected, empty extraction kept beside the regular file of the same segment). It is listed, not counted as coverage.
@@ -134,9 +137,9 @@ python3 scripts/build_coverage.py [--stage3 DIR] [--stage4 DIR] [--out DIR] [--j
   `generatedAt` is kept when nothing else changed (`summary.fingerprint`). An unchanged tree gives
   "0 written, 503 unchanged".
 * Defensive: an unreadable or malformed file is counted and listed, never fatal.
-* Time: 31 s for a cold run that parses all 5.96 GB of stage 4 JSON (measured through `build_all.py`, 3 workers on
-  4 cores, files in the operating system's cache); 8–14 s with a warm `--cache`. The first cold run on a machine under
-  heavy load took several minutes.
+* Time: 31 s for a cold run that parses all 5,960,524,529 bytes of stage 4 JSON (measured through `build_all.py`,
+  3 workers on 4 cores, files in the operating system's cache); 8–14 s with a warm `--cache`. The first cold run on a
+  machine under heavy load took several minutes.
 * `_quarantine/` is read from `data/stage4/_quarantine` when present, else from the fallback copy; when neither is
   readable the list of the previous run is carried over and marked as such in `orphans.json` (`quarantined.source`).
 

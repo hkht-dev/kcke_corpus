@@ -63,17 +63,26 @@ Safety rules built into the script:
 
    The ref must contain `public/index/**`, `public/corpus/stage3/**`, `public/kg/**`, `public/pagefind/**` and
    `data/stage4/**`. Check `.git/info/exclude` and `.gitignore` here: a folder excluded from git is a 404 on the site.
-   State on 2026-12-05: `public/index` (3,286 files), `public/corpus/stage3` (32,705), `public/pagefind` (11,530) and
-   `data/stage4` (50,868) are on the branch; **`public/kg` is not** (it is listed in `.git/info/exclude`), so every
-   `/kg/…` request is a 404 until that folder is pushed.
-3. **Database**: Lovable Cloud is enabled (Lovable committed `.env` with `VITE_SUPABASE_URL`,
+   State on 2026-12-05 (evening): all five folders are on the branch — `public/index`, `public/corpus/stage3`
+   (32,705 files), `public/kg` (31,410), `public/pagefind` and `data/stage4` (50,889).
+3. **Database and sign-in**: Lovable Cloud is enabled (Lovable committed `.env` with `VITE_SUPABASE_URL`,
    `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` — Lovable-managed, never edit). Our client
-   (`src/features/me/supabase.ts`) reads the same variables, so sign-in switches on by itself. The tables are **not**
-   created by the overlay: ask Lovable in chat to apply the SQL of `supabase/migrations/0001_init.sql` and
-   `0002_highlights.sql` from this repository as its own migration (AGENTS.md there forbids adding
-   `supabase/migrations/` by hand).
-4. **Publish** in Lovable. Then check: `/`, `/verse/BG_2_13` (hard reload), `/search?q=krsna`, and
-   `curl -I https://<site>/index/manifest.json` → `200`, `content-type: application/json`, `x-data-cache: MISS` then `HIT`.
+   (`src/features/me/supabase.ts`) reads the same variables. **The site is a private library**: with those variables
+   present every page shows the sign-in landing page, and the server refuses the data files without an access pass
+   (`docs/LOVABLE_SUPABASE.md` is the full guide: approving people, administrators, hand-over, troubleshooting).
+   The tables are **not** created by the overlay (AGENTS.md there forbids adding `supabase/migrations/` by hand): the
+   SQL of `supabase/migrations/0001_init.sql`, `0002_highlights.sql`, `0003_access.sql` and
+   `0004_delete_my_data_highlights.sql` is applied to the Lovable Cloud database, in that order (all four are applied
+   on the live project; each can be run again safely).
+4. **Publish** in Lovable. Then check, signed out:
+   - `/` and `/verse/BG_2_13` show the sign-in landing page (no text of the library);
+   - `curl -s https://<site>/api/access/session` → `{"ok":true,"enforced":true,"ready":true,"valid":false}`
+     (`enforced:false` = the lock is off; `ready:false` = the lock is on but its settings are incomplete, nobody can
+     get in — see the support codes in `docs/LOVABLE_SUPABASE.md`);
+   - `curl -i https://<site>/index/manifest.json` → `401` `{"error":"access_required"}`.
+   And signed in as an approved member: the home page, `/verse/BG_2_13` (hard reload), `/search?q=krsna`; in the
+   browser's network panel a data file answers `200` with `x-data-ref: <first 12 characters of the data commit>` and
+   `x-data-cache: MISS`, then `HIT`. Administrators see the state of the server lock on `/admin/access`.
 
 ## 3. How the pieces work
 
@@ -90,8 +99,10 @@ Safety rules built into the script:
 - **Data proxy** (`src/vani/server/data-proxy.ts`): GET/HEAD only (others 405); path validated segment by segment (no
   `..`, no hidden files, no encoded separators); `/corpus/stage4/x` → `data/stage4/x`, everything else →
   `public/<prefix>/x`; Content-Type by extension (`.json`, `.js`, `.css`, `.txt`, `.wasm`; Pagefind's `.pf_*` /
-  `.pagefind` and unknown → `application/octet-stream`); `Cache-Control: public, max-age=300, s-maxage=86400,
-  stale-while-revalidate=604800`; Workers Cache API when present (key includes repo + ref); 404s passed through and
+  `.pagefind` and unknown → `application/octet-stream`); edge lifetime one day for a moving ref and thirty days for a
+  pinned commit (the normal case, see §4), `Cache-Control: private, max-age=300` towards the reader while the lock is
+  on; Workers Cache API when present (key includes repo + ref); every answer names its snapshot in `X-Data-Ref`; 404s
+  passed through and
   remembered for 60 s; after 401/403/429 from GitHub it stops asking for 30 s. Secrets are read with
   `process.env["…"]` inside the handler (plus the Cloudflare env binding as a fallback). The token is only ever sent
   to `raw.githubusercontent.com`. Response header `x-data-cache: HIT | MISS | NEGATIVE` helps debugging.

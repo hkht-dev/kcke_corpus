@@ -45,6 +45,8 @@ export default function ConceptPage() {
     const k = fold(c.label);
     return top.data.filter((x) => x.id !== c.id && fold(x.label) === k).sort((a, b) => b.n - a.n).slice(0, 8);
   }, [c, top.data]);
+  /** the galaxy draws the most-mentioned concepts only (top.json): offer "Show in galaxy" where there is a point to fly to */
+  const inGalaxy = useMemo(() => !!c && !!top.data?.some((x) => x.id === c.id), [c, top.data]);
   const grouped = useMemo(() => KIND_ORDER.map((k) => [k, (c?.sources ?? []).filter((s) => s[0] === k)] as [KgKind, KgSrc[]]).filter(([, l]) => l.length), [c]);
   const [allRelated, setAllRelated] = useState(false);
 
@@ -63,7 +65,7 @@ export default function ConceptPage() {
     <Page className="pb-14">
       <PageHeader crumbs={[{ label: "Knowledge", to: kgTo.hub() }, { label: "Concept galaxy", to: kgTo.atlas() }, { label: c.label }]} eyebrow={human(c.type)} title={c.label}
         actions={<>
-          <Link to={`${kgTo.atlas()}?c=${encodeURIComponent(c.id)}`} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm text-muted hover:border-accent hover:text-ink"><Orbit className="size-4" />Show in galaxy</Link>
+          {inGalaxy && <Link to={`${kgTo.atlas()}?c=${encodeURIComponent(c.id)}`} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm text-muted hover:border-accent hover:text-ink"><Orbit className="size-4" />Show in galaxy</Link>}
           <BookmarkButton kind="concept" id={c.id} title={c.label} href={kgTo.concept(c.id)} />
         </>} />
 
@@ -241,7 +243,8 @@ function EgoGraph({ concept }: { concept: Concept }) {
     const flat = gs.flatMap((g) => g.items.filter((r) => best.get(fold(r[1])) === r[0]).map((r) => ({ id: r[0], label: r[1], rel: r[2], w: r[3] })));
     return { all: flat, groups: gs };
   }, [concept]);
-  const S = Math.max(300, Math.min(w || 560, 620)); const small = S < 440;
+  // a handful of links needs a small ring, not a 620-px square with three spokes in it
+  const S = Math.max(300, Math.min(w || 560, all.length <= 6 ? 420 : 620)); const small = S < 440 && (w || 560) < 440;
   // a phone has room for a dozen readable spokes: keep the strongest links there (the list beside it has them all)
   const nodes = useMemo(() => {
     if (!small || all.length <= 12) return all;
@@ -256,7 +259,7 @@ function EgoGraph({ concept }: { concept: Concept }) {
   const active = hot ? nodes.find((n) => n.id === hot) : null;
   return (
     <div ref={ref} className="min-w-0">
-      <svg viewBox={`${-S / 2} ${-S / 2} ${S} ${S}`} width="100%" style={{ maxHeight: 620 }} role="group" aria-label={`Concepts related to ${concept.label}`} onPointerLeave={() => setHot(null)}>
+      <svg viewBox={`${-S / 2} ${-S / 2} ${S} ${S}`} width="100%" style={{ maxHeight: S }} role="group" aria-label={`Concepts related to ${concept.label}`} onPointerLeave={() => setHot(null)}>
         <circle r={R} fill="none" stroke="var(--line)" strokeDasharray="2 5" />
         {nodes.map((n, i) => {
           const a = (i / N) * Math.PI * 2 - Math.PI / 2; const x = Math.cos(a) * R, y = Math.sin(a) * R; const t = n.w / maxW;

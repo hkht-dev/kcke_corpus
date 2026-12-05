@@ -32,6 +32,14 @@ function stage4Files(): Plugin {
   };
 }
 
+/** A locked build (sign-in + approval) asks search engines to stay away: the pages hold nothing for them. */
+function privateHead(): Plugin {
+  return {
+    name: "vani-atlas:private-head",
+    transformIndexHtml: (html) => html.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow" />'),
+  };
+}
+
 export default defineConfig(({ mode }) => {
   // The locked site (sign-in + approval: src/features/me/access.ts) must not ship corpus text as static HTML — the
   // prerendered pages would be readable by anyone, past the gate. Prerendering therefore only runs for an OPEN build:
@@ -39,7 +47,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, "VITE_");
   const locked = !!env.VITE_SUPABASE_URL && !!(env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY) && env.VITE_REQUIRE_ACCESS !== "0";
   return {
-  plugins: [react(), tailwindcss(), stage4Files(), ...(locked ? [] : [prerender()])],
+  plugins: [react(), tailwindcss(), stage4Files(), ...(locked ? [privateHead()] : [prerender()])],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
   // BUILD_COPY_PUBLIC=0 builds the app only (QA: scripts/qa/serve.mjs serves public/ next to it; Lovable: data is proxied).
   build: { copyPublicDir: process.env.BUILD_COPY_PUBLIC !== "0" },

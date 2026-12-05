@@ -1,5 +1,12 @@
 # SEO & link previews
 
+> **Status (5 December 2026): the library is private.** Reading requires sign-in and approval, so none of what is
+> described below is active on the published site: a locked build is not prerendered, has no sitemap, sends
+> `noindex, nofollow` on every page (`lovable/overlay/src/routes/__root.tsx`; `vite.config.ts` does the same for a
+> locked build of this repository) and `public/robots.txt` closes the data folders. This document describes the
+> OPEN build — it becomes relevant again only if the owners decide to open the library to the public.
+
+
 Vāṇī Atlas is a client-rendered React app. Search engines can run JavaScript, but link-preview scrapers
 (WhatsApp, X, Slack, iMessage, Telegram, Facebook, LinkedIn…) cannot: they fetch the URL once and read the
 `<head>`. So after `vite build` a **prerender step** writes a small static HTML file for every item at its

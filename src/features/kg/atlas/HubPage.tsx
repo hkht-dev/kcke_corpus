@@ -146,15 +146,15 @@ export default function HubPage() {
             )}
           </Section>
 
-          <Link to={kgTo.review()} className={cn(tile, "group mt-10 flex flex-wrap items-center justify-between gap-4 p-5")}>
-            <span className="flex items-center gap-4">
+          <Link to={kgTo.review()} className={cn(tile, "group mt-10 flex items-center justify-between gap-4 p-5")}>
+            <span className="flex min-w-0 items-center gap-4">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-raised text-muted"><Activity className="size-5" /></span>
-              <span>
+              <span className="min-w-0">
                 <span className="block font-display text-xl font-semibold text-ink group-hover:text-accent">Pipeline health</span>
                 <span className="block text-sm text-muted">How much has been extracted, how confident the extraction is and what still awaits review.</span>
               </span>
             </span>
-            <ArrowRight className="size-5 text-faint group-hover:text-accent" />
+            <ArrowRight className="size-5 shrink-0 text-faint group-hover:text-accent" />
           </Link>
         </>
       )}
@@ -170,16 +170,21 @@ function GalaxyTeaser({ stubs, failed }: { stubs?: ConceptStub[]; failed: boolea
   const colors = useMemo(() => marks.map((k) => k.color), [marks]);
   const shapes = useMemo(() => Uint8Array.from(marks, (k) => SHAPES.indexOf(k.shape)), [marks]);
   const pass = useMemo(() => new Uint8Array(stubs?.length ?? 0).fill(1), [stubs]);
+  const caption = stubs?.length ? <>The <span className="tabular-nums text-ink">{nf(stubs.length)}</span> most-discussed concepts, placed so that ideas discussed together sit together.</> : null;
   return (
-    <Link to={kgTo.atlas()} aria-label="Open the concept galaxy" className="group relative block h-[300px] overflow-hidden rounded-2xl border border-line transition-colors hover:border-accent/60 sm:h-[420px]"
-      style={{ background: "radial-gradient(120% 90% at 50% 38%, color-mix(in oklab, var(--raised) 60%, var(--bg)) 0%, var(--bg) 64%)" }}>
-      {stubs?.length ? <GalaxyCanvas teaser stubs={stubs} pal={pal} colors={colors} shapes={shapes} pass={pass} />
-        : <div className="grid h-full place-items-center px-6 text-center text-sm text-muted">{failed ? "The galaxy is still being charted — the concepts will appear here soon." : "Charting the concepts…"}</div>}
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-bg/90 to-transparent p-4 pt-16">
-        <span className="max-w-md text-sm text-muted">{stubs?.length ? <>The <span className="tabular-nums text-ink">{nf(stubs.length)}</span> most-discussed concepts, placed so that ideas discussed together sit together.</> : null}</span>
-        <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink shadow-lg transition-transform group-hover:translate-x-0.5"><Orbit className="size-4" />Enter the galaxy</span>
-      </span>
-    </Link>
+    <>
+      <Link to={kgTo.atlas()} aria-label="Open the concept galaxy" className="group relative block h-[300px] overflow-hidden rounded-2xl border border-line transition-colors hover:border-accent/60 sm:h-[420px]"
+        style={{ background: "radial-gradient(120% 90% at 50% 38%, color-mix(in oklab, var(--raised) 60%, var(--bg)) 0%, var(--bg) 64%)" }}>
+        {stubs?.length ? <GalaxyCanvas teaser stubs={stubs} pal={pal} colors={colors} shapes={shapes} pass={pass} />
+          : <div className="grid h-full place-items-center px-6 text-center text-sm text-muted">{failed ? "The galaxy is still being charted — the concepts will appear here soon." : "Charting the concepts…"}</div>}
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-end gap-3 bg-gradient-to-t from-bg/90 to-transparent p-4 pt-16 sm:justify-between">
+          <span className="hidden max-w-md text-sm text-muted sm:block">{caption}</span>
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink shadow-lg transition-transform group-hover:translate-x-0.5"><Orbit className="size-4" />Enter the galaxy</span>
+        </span>
+      </Link>
+      {/* on a phone the caption would run across the picture: it goes underneath */}
+      {caption && <p className="mt-2 text-sm text-muted sm:hidden">{caption}</p>}
+    </>
   );
 }
 
