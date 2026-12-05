@@ -14,7 +14,7 @@ import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { continuesChord, isWidgetTarget } from "@/features/shell/dom";
 import { NameChip, RefContext, SegmentView } from "./Transcript";
 import {
-  COL_LABEL, VERSE_CHIP, byDate, catColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, partialNote, readTime, refKey, resolveRefs, segAnchor, speakerKeys,
+  COL_LABEL, VERSE_CHIP, byDate, talkKindColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, partialNote, readTime, refKey, resolveRefs, segAnchor, speakerKeys,
   splitDate, stemRef, talkDateLabel, voicesOf, type Voice,
 } from "./lib";
 import { FIND_MAX, FIND_MIN, buildFindIndex, canHighlight, clearPaint, findAll, findNeedle, matchRange, paintCurrent, paintMatches, type FindIndex } from "./find";
@@ -45,7 +45,7 @@ function TalkLink({ l, label, seg }: { l: LectureStub; label?: string; seg?: num
     <Link to={to.lecture(l.id, seg)} className="group -mx-2 block rounded-xl px-2 py-1.5 hover:bg-raised">
       {label && <div className="font-sans text-[10px] font-semibold uppercase tracking-widest text-faint">{label}</div>}
       <div className="flex items-start gap-2">
-        <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: catColor(l.cat) }} />
+        <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: talkKindColor(l.cat) }} />
         <div className="min-w-0">
           <div className="truncate text-sm font-medium text-ink group-hover:text-accent">{l.t}</div>
           <div className="truncate text-xs text-muted">{talkDateLabel(l, "short")}{l.loc ? ` · ${l.loc}` : ""} · {catLabel(l.cat)}</div>
@@ -440,7 +440,7 @@ export default function LecturePage() {
       <motion.div aria-hidden className="fixed inset-x-0 top-14 z-30 h-[3px] origin-left bg-accent" style={{ scaleX: reduce ? progress : spring }} />
       <PageHeader
         crumbs={[{ label: "Talks", to: to.lectures() }, { label: COL_LABEL[col], to: `${to.lectures()}?col=${col}` }, { label: year ?? "Undated", to: year ? `${to.lectures()}?y=${year}` : undefined }]}
-        eyebrow={<span className="inline-flex items-center gap-2"><span className="size-2 rounded-full" style={{ background: catColor(meta.cat) }} />{catLabel(meta.cat)}</span>}
+        eyebrow={<span className="inline-flex items-center gap-2"><span className="size-2 rounded-full" style={{ background: talkKindColor(meta.cat) }} />{catLabel(meta.cat)}</span>}
         title={meta.title}
         lede={occasion}
         actions={<><EmbedButton kind="talk" id={id} /><BookmarkButton kind="lecture" id={id} title={meta.title} href={to.lecture(id)} /></>}

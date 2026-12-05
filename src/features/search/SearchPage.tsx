@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { catLabel, fmtDate } from "@/lib/refs";
 import { useVerse } from "@/lib/data";
 import {
-  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, PAGEFIND_BASE, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, inTurn, kindOf, loadKindIndex, loadPagefind, splitByKind,
+  COLLECTION_LABEL, FACETS, FACET_TITLE, KINDS, KIND_META, PAGEFIND_BASE, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, inTurn, keptKindIndex, kindIndexSoon, kindOf, loadKindIndex, loadPagefind, splitByKind,
   type Facet, type FilterCounts, type Kind, type KindIndex, type PagefindDoc, type PagefindHit, type PagefindResponse, type PagefindSearchOptions,
 } from "./pagefind";
 import { parseRef, resolveRef, useRefsFile, type RefTarget } from "./refparse";
@@ -62,7 +62,11 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
         const sortOpt: PagefindSearchOptions = byMatch ? {} : { sort: { date: sort === "oldest" ? "asc" : "desc" } };
         const order = (docs: PagefindDoc[], typed: string) => (byMatch ? exactTitleFirst(docs, typed) : docs);
         if (!active) {
-          // nothing typed yet: only fetch the global facet counts so the page can show what is searchable
+          // nothing typed yet: what the first search needs comes first; then the global facet counts, so the page can
+          // show what is searchable, and the kind index, so the first list can already be dealt by kind
+          await loadPagefind("fast");
+          if (stale()) return;
+          loadKindIndex().catch(() => {});
           const all = await (await loadPagefind("facets")).filters();
           if (!stale()) setState({ status: "ready", hits: [], docs: [], filters: all, totals: all, searched: "", kindCounts: null, dealt: false, total: 0, unfiltered: 0, ms: 0, loadingMore: false, counting: false });
           return;
@@ -77,8 +81,14 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
           for (let i = 1; i < attempts.length && !res.results.length; i++) { res = await search(attempts[i]); used = attempts[i]; }
           return { res, used };
         };
-        // which kind each record is — ready before the first search unless the page was opened on a query (then about a second)
-        const kindIndex: Promise<KindIndex | null> = loadKindIndex().catch(() => null);
+        // Which kind each record is. At hand at once when it was kept from an earlier visit; on a first visit it is
+        // worked out only after the first list is on screen (that takes a third Pagefind instance, about a second).
+        keptKindIndex().catch(() => {});
+        const countKinds = (hits: PagefindHit[], index: KindIndex) => {
+          const n = Object.fromEntries(KINDS.map((k) => [k, 0])) as Record<Kind, number>;
+          for (const h of hits) n[index.get(h.id) ?? "Talk"]++;
+          return n;
+        };
         /** ordered by best match, several kinds: the best of each kind in turn; otherwise Pagefind's order */
         const deal = (hits: PagefindHit[], index: KindIndex | null, kinds: Kind[]) => {
           if (!index) return { hits, dealt: false };
@@ -96,20 +106,28 @@ function usePagefindSearch(q: string, selected: Selected, sort: Sort) {
           const first = order(await Promise.all(hits.slice(0, PAGE_SIZE).map((h) => h.data())), used);
           if (stale()) return;
           setState({ status: "ready", hits, docs: first, filters: res.filters ?? {}, totals: res.totalFilters ?? {}, searched: used, kindCounts: null, dealt, total: hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: false });
+          if (!index) loadKindIndex().catch(() => {});      // for the next search; this list is on screen
         };
-        if (narrowed || !plan.primary.trim()) { await filteredSearch(await kindIndex); return; }
+        if (narrowed || !plan.primary.trim()) { await filteredSearch(await kindIndexSoon()); return; }
         // 1) the result list, from the instance that never counts facets (fast even for "krsna"); the kind tabs are
         //    served from the same list, split by kind on the page
         const fast = await loadPagefind("fast");
-        const [{ res, used }, index] = await Promise.all([firstWithHits((text) => fast.search(text, sortOpt)), kindIndex]);
+        const { res, used } = await firstWithHits((text) => fast.search(text, sortOpt));
+        if (stale()) return;
+        // the list never waits for the kind index beyond a short grace: without it, it is shown in Pagefind's order
+        const index = await kindIndexSoon();
         if (stale()) return;
         if (!index && selected.kind.length) { await filteredSearch(null); return; }     // no kind index: let Pagefind filter
-        const kindCounts = index ? (Object.fromEntries(KINDS.map((k) => [k, 0])) as Record<Kind, number>) : null;
-        if (index && kindCounts) for (const h of res.results) kindCounts[index.get(h.id) ?? "Talk"]++;
         const { hits, dealt } = deal(res.results, index, selected.kind.length ? (selected.kind as Kind[]) : KINDS);
         const first = order(await Promise.all(hits.slice(0, PAGE_SIZE).map((h) => h.data())), used);
         if (stale()) return;
-        setState((s) => ({ ...s, status: "ready", hits, docs: first, searched: used, kindCounts, dealt, total: hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: res.results.length > 0, ...(res.results.length > 0 ? {} : { filters: {}, totals: {} }) }));
+        setState((s) => ({ ...s, status: "ready", hits, docs: first, searched: used, kindCounts: index ? countKinds(res.results, index) : null, dealt, total: hits.length, unfiltered: res.unfilteredResultCount, ms: Math.round(performance.now() - t), loadingMore: false, counting: res.results.length > 0, ...(res.results.length > 0 ? {} : { filters: {}, totals: {} }) }));
+        if (!index) {
+          // First visit: the index is worked out now that the list is on screen. The kind tabs get their counts when it
+          // arrives; the list the reader is looking at keeps its order — the next search is dealt by kind.
+          await new Promise((r) => setTimeout(r, 60));
+          loadKindIndex().then((ix) => { if (!stale()) setState((s) => ({ ...s, kindCounts: countKinds(res.results, ix) })); }).catch(() => {});
+        }
         if (!res.results.length) return;
         // 2) facet counts, once typing has paused — in the second instance's worker, never blocking the list
         await new Promise((r) => setTimeout(r, 350));
@@ -203,7 +221,7 @@ export default function SearchPage() {
   // the tab says what was searched for (several searches side by side, and the history list)
   useEffect(() => setPageTitle(urlQ && `“${urlQ}”`, "Search"), [urlQ]);
   // preload the index as soon as the page opens; focus the box
-  useEffect(() => { loadPagefind().catch(() => {}); loadKindIndex().catch(() => {}); inputRef.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => { loadPagefind().catch(() => {}); inputRef.current?.focus({ preventScroll: true }); }, []);
   // "/" focuses the box from anywhere on the page
   useEffect(() => {
     const h = (e: KeyboardEvent) => {

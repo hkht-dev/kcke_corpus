@@ -42,7 +42,7 @@ export function QuestionCard({ row, tokens = [], className }: { row: Row; tokens
         <h3 className="min-w-0 self-center text-pretty font-display text-[1.2rem] font-medium leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.35rem]">{highlight(it.title, tokens)}</h3>
         <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
           {it.text && (
-            <p className="mt-2.5 flex gap-2 font-serif text-[1.03rem] leading-relaxed text-muted">
+            <p className="mt-2.5 flex gap-2 font-serif text-base leading-relaxed text-muted">
               <CornerDownRight className="mt-1.5 size-4 shrink-0 text-faint" aria-hidden />
               <span className="min-w-0"><span className="mr-1.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-faint">In brief</span><Inline text={it.text} /></span>
             </p>
@@ -75,7 +75,7 @@ function AskBox({ ex }: { ex: Explorer }) {
   const total = L.order.length;
   const domain = ex.shard ? ex.index?.shards.find((s) => s.key === ex.shard)?.label : null;
   return (
-    <section className="mb-5 rounded-3xl border border-line bg-gradient-to-b from-accent-soft/35 to-surface p-4 sm:p-7" aria-label="Ask a question">
+    <section className="card mb-5 bg-gradient-to-b from-accent-soft/35 to-surface p-4 sm:p-6" aria-label="Ask a question">
       <label htmlFor="kg-ask" className="block font-display text-xl font-semibold text-ink sm:text-2xl">What would you like to understand?</label>
       <p className="mt-1 text-sm text-muted">Type a few words{domain ? <> — searching within <span className="text-ink">{domain}</span></> : null}. Spelling without diacritics is fine.</p>
       <div className="relative mt-4">

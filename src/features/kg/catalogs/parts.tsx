@@ -139,14 +139,14 @@ export function CardShell({ children, className, accent }: { children: ReactNode
   const reduce = useReducedMotion();
   return (
     <motion.article initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: "easeOut" }}
-      className={cn("card relative p-4 transition-[border-color,box-shadow] duration-200 hover:border-faint/70 hover:shadow-lg hover:shadow-black/5 sm:p-5", className)}
+      className={cn("card relative p-4 transition-[border-color,box-shadow] duration-200 hover:border-faint/70 hover:shadow-e2 sm:p-5", className)}
       style={accent ? { borderTopColor: accent } : undefined}>
       {children}
     </motion.article>
   );
 }
 export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <div className={cn("flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint", className)}>{children}</div>
+  <div className={cn("label flex items-center gap-1.5", className)}>{children}</div>
 );
 export function Facet({ active, onClick, children, count, dot, title }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; title?: string }) {
   return (

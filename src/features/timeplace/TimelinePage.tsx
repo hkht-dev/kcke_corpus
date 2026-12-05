@@ -15,7 +15,7 @@ import { cn } from "@/lib/cn";
 import { useTimeLens } from "@/lib/store";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import {
-  DAY, KEY_DATES, LANES, LetterRow, REGIONS, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
+  DAY, DateJump, KEY_DATES, LANES, LetterRow, REGIONS, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
   partialDate, partialSpan, regionOf, useRecordings, useSize, useThemeColors, type KeyDate as KeyDateBase,
 } from "./shared";
 
@@ -659,8 +659,7 @@ export default function TimelinePage() {
                   {spanDays === 1 && <> · <Link to={to.day(fromIso)} className="font-medium text-accent hover:underline">Open the day <ArrowRight className="inline size-3" aria-hidden /></Link></>}
                 </div>
               </div>
-              <input type="date" aria-label="Go to a date" title="Go to a date" min="1947-01-01" max="1977-12-31" defaultValue="" onChange={(e) => goDate(e.target.value)}
-                className="h-9 rounded-full border border-line bg-surface px-3 text-xs tabular-nums text-ink focus-visible:outline-2 focus-visible:outline-accent" />
+              <DateJump value={fromIso} onPick={goDate} label="Go to a date: opens a week around it" />
               <button type="button" className={iconBtn} aria-label="Pan earlier" title="Earlier" onClick={() => panBy(-0.5)}><ChevronLeft className="size-4" /></button>
               <button type="button" className={iconBtn} aria-label="Pan later" title="Later" onClick={() => panBy(0.5)}><ChevronRight className="size-4" /></button>
               <button type="button" className={iconBtn} aria-label="Zoom out" title="Zoom out" onClick={() => zoomBy(0.4)} disabled={isFullRange}><Minus className="size-4" /></button>

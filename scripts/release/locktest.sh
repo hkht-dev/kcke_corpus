@@ -6,9 +6,9 @@
 #
 # What it does: copies the working tree of the Lovable clone (tracked and new files, as they are now) into
 # WORK_DIR/lovable-copy, builds that copy against a MOCK login backend (the clone itself and its .env are not
-# touched), starts the mock, the built server bundle under harness.mjs — once normally, once dropping the pass
-# cookie — and, unless DATA_ORIGIN is given, a data server over this repository's public/ and data/stage4; runs
-# e2e_lock.cjs and e2e_lock_nocookie.cjs; stops exactly the processes it started.
+# touched), starts the mock (a fresh one for each suite), the built server bundle under harness.mjs — once normally,
+# once dropping the pass cookie — and, unless DATA_ORIGIN is given, a data server over this repository's public/
+# and data/stage4; runs e2e_lock.cjs and e2e_lock_nocookie.cjs; stops exactly the processes it started.
 #
 #   LOVABLE_DIR  required: your clone of the Lovable repository, with its dependencies installed (bun install)
 #   WORK_DIR     the copy, logs and screenshots, default ${TMPDIR:-/tmp}/vani-release
@@ -93,6 +93,10 @@ count() { printf '%s\n' "$1" | sed -n 's/^\([0-9][0-9]*\) passed.*/\1/p'; }
 stage "browser suite" "the lock with the pass cookie (e2e_lock.cjs)"
 suite "browser suite" "$LOGS/e2e_lock.log" "$HERE/e2e_lock.cjs" "http://127.0.0.1:$PORT_HARNESS"
 A_OK=$SUITE_OK; A_LINE=$SUITE_LINE
+# Each suite gets a mock login backend that nothing has touched: the first suite changes people in it (it approves
+# the waiting reader), and what it leaves behind must never decide the second one.
+stop_pid "$MOCK_PID"
+start_mock
 stage "browser suite without the pass cookie" "only the X-Vani-Pass header opens the data (e2e_lock_nocookie.cjs)"
 suite "browser suite without the pass cookie" "$LOGS/e2e_lock_nocookie.log" "$HERE/e2e_lock_nocookie.cjs" "http://127.0.0.1:$PORT_NOCOOKIE"
 B_OK=$SUITE_OK; B_LINE=$SUITE_LINE

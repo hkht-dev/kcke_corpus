@@ -14,7 +14,7 @@ import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { YearCategoryChart } from "./YearCategoryChart";
 import {
-  COLS, COL_SHORT, VERSE_CHIP, byDate, catColor, colColor, matchesCat, matchesTopic, partialNote, readMins, readTime, refKey, stemRef,
+  COLS, COL_SHORT, VERSE_CHIP, byDate, talkKindColor, colColor, matchesCat, matchesTopic, partialNote, readMins, readTime, refKey, stemRef,
   talkDate, talkDateLabel, talkInLens, talkYear, topicDepth, topicKey, topicLabel, topicParent, topicSortKey, topicStep,
 } from "./lib";
 
@@ -59,7 +59,7 @@ function Row({ l, maxWc, canon }: { l: LectureStub; maxWc: number; canon?: Lectu
           </>
         ) : <div className="text-xs text-faint">Undated</div>}
       </div>
-      <span className="w-1 shrink-0 rounded-full" style={{ background: catColor(l.cat) }} aria-hidden />
+      <span className="w-1 shrink-0 rounded-full" style={{ background: talkKindColor(l.cat) }} aria-hidden />
       <div className="min-w-0 flex-1">
         <Link to={to.lecture(l.id)} className="line-clamp-2 font-display text-[1.05rem] font-medium leading-snug text-ink outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-accent sm:line-clamp-1 sm:text-lg">{l.t}</Link>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
@@ -71,7 +71,7 @@ function Row({ l, maxWc, canon }: { l: LectureStub; maxWc: number; canon?: Lectu
             </span>
           )}
           {l.loc && <span className="inline-flex items-center gap-1"><MapPin className="size-3 text-faint" aria-hidden />{l.loc}</span>}
-          <span className="chip !px-2 !py-0 !text-[11px]"><span className="size-1.5 rounded-full" style={{ background: catColor(l.cat) }} />{catLabel(l.cat)}</span>
+          <span className="chip !px-2 !py-0 !text-[11px]"><span className="size-1.5 rounded-full" style={{ background: talkKindColor(l.cat) }} />{catLabel(l.cat)}</span>
           {l.qa && <span className="inline-flex items-center gap-1 text-ink"><MessageCircleQuestion className="size-3 text-convo" aria-hidden />Q&amp;A</span>}
           {l.sp.length > 0 && <span className="inline-flex items-center gap-1"><Users className="size-3 text-faint" aria-hidden />{l.sp.length} other {l.sp.length === 1 ? "voice" : "voices"}</span>}
           <span className="inline-flex items-center gap-1 sm:hidden"><Clock className="size-3 text-faint" aria-hidden />{readTime(l.wc)}</span>
@@ -289,8 +289,8 @@ export default function LecturesPage() {
           {allYears.map((y) => <Facet key={y} active={year === y} onClick={() => set({ y: year === y ? null : y })} count={view.years.get(y) ?? 0} disabled={!view.years.get(y)}>{y === "undated" ? "Undated" : y}</Facet>)}
         </div>
         <div className="scrollbar-thin -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Category">
-          {cat === "other" && <Facet active onClick={() => set({ cat: null })} dot={catColor("other")}>Other occasions</Facet>}
-          {view.cats.map(([c, n]) => <Facet key={c} active={cat === c} onClick={() => set({ cat: cat === c ? null : c })} count={n} dot={catColor(c)}>{catLabel(c)}</Facet>)}
+          {cat === "other" && <Facet active onClick={() => set({ cat: null })} dot={talkKindColor("other")}>Other occasions</Facet>}
+          {view.cats.map(([c, n]) => <Facet key={c} active={cat === c} onClick={() => set({ cat: cat === c ? null : c })} count={n} dot={talkKindColor(c)}>{catLabel(c)}</Facet>)}
         </div>
         {/* the verse a class is about: book › canto or līlā › chapter › verse */}
         {(tv || view.topics.length > 0) && (

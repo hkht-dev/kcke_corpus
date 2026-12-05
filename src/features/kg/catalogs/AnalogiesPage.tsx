@@ -11,13 +11,12 @@ export function AnalogyCard({ row }: { row: Row }) {
   const illustrates = (it.extra ?? []).filter(Boolean);
   return (
     <CardShell className="overflow-hidden">
-      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-verses/70 via-verses/25 to-transparent" aria-hidden />
-      <Eyebrow><Lightbulb className="size-3.5 text-verses" />Analogy<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
+      <Eyebrow><Lightbulb className="size-3.5 text-accent" />Analogy<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
       <h3 className="mt-2 text-balance font-display text-[1.35rem] font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-2xl">{soft(it.title)}</h3>
-      {it.text && <p className="mt-2.5 font-serif text-[1.03rem] leading-relaxed text-muted"><Inline text={it.text} /></p>}
+      {it.text && <p className="mt-2.5 font-serif text-base leading-relaxed text-muted"><Inline text={it.text} /></p>}
       {illustrates.length > 0 && (
-        <p className="mt-3 rounded-xl bg-verses/10 px-3 py-2 text-sm leading-snug text-ink [overflow-wrap:anywhere]">
-          <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-wider text-verses">Illustrates</span>{illustrates.join(" · ")}
+        <p className="mt-3 rounded-xl bg-raised/60 px-3 py-2 text-sm leading-snug text-ink [overflow-wrap:anywhere]">
+          <span className="label mr-1.5">Illustrates</span>{illustrates.join(" · ")}
         </p>
       )}
       <CardFoot row={row} cta="See it used in the source" />

@@ -211,15 +211,15 @@ function Spotlight({ ex, render }: { ex: Explorer; render: (r: Row) => ReactNode
       <AnimatePresence mode="wait" initial={false}>
         {r && (
           <motion.section key={r.id} aria-label={`Selected ${ex.meta.one}`} initial={reduce ? false : { opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}
-            className="mb-6 rounded-3xl border border-accent/40 bg-accent-soft/25 p-3 sm:p-4">
+            className="card mb-6 border-accent/40 bg-accent-soft/25 p-3 sm:p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent"><Dices className="size-3.5" />Drawn from the catalogue</span>
+              <span className="label inline-flex items-center gap-2"><Dices className="size-3.5 text-accent" />Drawn from the catalogue</span>
               <span className="flex items-center gap-1.5">
                 <button type="button" onClick={ex.surprise} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted hover:border-accent hover:text-accent">Another</button>
                 <button type="button" onClick={() => ex.set({ pick: null })} aria-label="Close the selected item" className="grid size-7 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"><X className="size-3.5" /></button>
               </span>
             </div>
-            <div className="mx-auto max-w-3xl">{render(r)}</div>
+            <div className="mx-auto max-w-4xl">{render(r)}</div>
           </motion.section>
         )}
       </AnimatePresence>

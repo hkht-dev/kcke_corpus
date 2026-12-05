@@ -6,7 +6,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 import type { FeatureCollection, Geometry } from "geojson";
-import { Mail, MessageCircle, Footprints, BookOpen, Sparkles } from "lucide-react";
+import { CalendarDays, Mail, MessageCircle, Footprints, BookOpen, Sparkles } from "lucide-react";
 import type { LectureStub, LetterStub } from "@/lib/types";
 import { useLectures, useLetters } from "@/lib/data";
 import { catLabel, fmtDate, to } from "@/lib/refs";
@@ -323,6 +323,24 @@ export const LetterRow = memo(function LetterRow({ l, showDate = true, showPlace
     </Link>
   );
 });
+
+/** A calendar button that opens the browser's own date picker. There is no visible date field, so a date is never shown
+    a second time in the browser's format ("03/12/1968") beside the page's own ("12 March 1968"). */
+export function DateJump({ value, onPick, label = "Go to a date", min = "1947-01-01", max = "1977-12-31", className }: { value?: string | null; onPick: (iso: string) => void; label?: string; min?: string; max?: string; className?: string }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const open = () => {
+    const el = ref.current; if (!el) return;
+    try { el.showPicker(); } catch { el.focus(); el.click(); }      // older browsers: fall back to the field itself
+  };
+  return (
+    <span className={cn("relative inline-grid", className)}>
+      <button type="button" className={iconBtn} aria-label={label} title={label} onClick={open}><CalendarDays className="size-4" aria-hidden /></button>
+      <input ref={ref} type="date" tabIndex={-1} aria-hidden="true" value={value ?? ""} min={min} max={max}
+        onChange={(e) => { if (isIso(e.target.value) && e.target.value >= min && e.target.value <= max) onPick(e.target.value); }}
+        className="pointer-events-none absolute bottom-0 left-0 size-px opacity-0 [color-scheme:light] dark:[color-scheme:dark]" />
+    </span>
+  );
+}
 
 /** Small pill toggle used for type filters. */
 export function Toggle({ on, onClick, children, color, title }: { on: boolean; onClick: () => void; children: ReactNode; color?: string; title?: string }) {

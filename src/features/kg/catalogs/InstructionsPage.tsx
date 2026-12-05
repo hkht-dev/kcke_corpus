@@ -28,9 +28,9 @@ function Item({ row, last, app, onApp }: { row: Row; last: boolean; app: string;
   return (
     <div className={cn("border-x border-line bg-surface px-4 py-3.5 sm:px-5", last ? "rounded-b-2xl border-b" : "border-b border-b-line/60")}>
       <div className="flex gap-3">
-        <CircleCheck className="mt-0.5 size-5 shrink-0 text-books/70" aria-hidden />
+        <CircleCheck className="mt-0.5 size-5 shrink-0 text-accent/70" aria-hidden />
         <div className="min-w-0 flex-1">
-          <h3 className="font-serif text-[1.08rem] leading-snug text-ink [overflow-wrap:anywhere]">{soft(it.title)}</h3>
+          <h3 className="font-serif text-[1.0625rem] leading-snug text-ink [overflow-wrap:anywhere]">{soft(it.title)}</h3>
           <Situation text={it.text} title={it.title} className="mt-1 text-sm" />
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {apps.slice(0, 5).map((a, i) => (
@@ -54,11 +54,11 @@ export function InstructionCard({ row }: { row: Row }) {
   const apps = (it.extra ?? []).map((e) => String(e ?? "").trim()).filter(Boolean);
   return (
     <CardShell>
-      <Eyebrow><ListChecks className="size-3.5 text-books" />Instruction{apps.length > 0 && <span className="font-normal normal-case tracking-normal text-faint">· {apps.slice(0, 3).map(pretty).join(" · ")}</span>}</Eyebrow>
+      <Eyebrow><ListChecks className="size-3.5 text-accent" />Instruction{apps.length > 0 && <span className="font-normal normal-case tracking-normal text-faint">· {apps.slice(0, 3).map(pretty).join(" · ")}</span>}</Eyebrow>
       <div className="mt-2 flex gap-3">
-        <CircleCheck className="mt-1 size-5 shrink-0 text-books/70" aria-hidden />
+        <CircleCheck className="mt-1 size-5 shrink-0 text-accent/70" aria-hidden />
         <div className="min-w-0">
-          <h3 className="font-serif text-xl leading-snug text-ink [overflow-wrap:anywhere]">{soft(it.title)}</h3>
+          <h3 className="font-serif text-[1.0625rem] leading-snug text-ink [overflow-wrap:anywhere]">{soft(it.title)}</h3>
           <Situation text={it.text} title={it.title} className="mt-1.5" />
         </div>
       </div>

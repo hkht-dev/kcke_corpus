@@ -5,6 +5,7 @@ import { create } from "zustand";
 import type { CiteCounts, RawVerse, VerseChapter, VerseStub, VerseToc } from "@/lib/types";
 import { corpusUrl, getJSON, indexUrl } from "@/lib/data";
 import { BOOK_TITLES, divisionKey, fold, rawPath, verseLabel } from "@/lib/refs";
+import { authorityOf } from "@/components/AuthorityBadge";
 
 /* ------------------------------------------------------------------ ids */
 export interface ParsedId { book: string; group: string | null; nums: number[] }
@@ -328,12 +329,8 @@ export function useDocTitle(title?: string | null) {
   }, [title]);
 }
 
-export interface Authority { code?: string; status?: string; family?: string; weight?: string; author?: string; edition?: string }
-export function authorityOf(p: Record<string, unknown> | undefined | null): Authority {
-  const s = (k: string) => (p && typeof p[k] === "string" ? (p[k] as string) : undefined);
-  return { code: s("authority_code"), status: s("verification_status"), family: s("authority_family"), weight: s("siddhanta_weight"), author: s("author_attribution"), edition: s("source_edition") };
-}
-export const humanize = (s?: string) => (s ?? "").replace(/_/g, " ").toLowerCase().replace(/^\w/, (m) => m.toUpperCase());
+/* the authority profile is read in one place for the whole site: @/components/AuthorityBadge */
+export { authorityOf, humanize, type Authority } from "@/components/AuthorityBadge";
 /** Whose translation this is, as the file's own authority profile attributes it. All but 29 verses are Śrīla Prabhupāda's;
  *  the Tenth Canto after SB 10.13.34 is attributed to his disciples. (The Gītā files spell the name without its macron.) */
 export function translatorOf(v: Pick<RawVerse, "authority_profile">): string {

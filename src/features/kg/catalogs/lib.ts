@@ -12,20 +12,20 @@ import { inLens } from "@/lib/store";
 /* ------------------------------------------------------------------ catalogue metadata */
 export interface CatalogMeta {
   name: CatalogName; title: string; short: string; lede: string; one: string; many: string;
-  icon: LucideIcon; tint: string; /** bookmark kind */ kind: string;
+  icon: LucideIcon; /** one hue for every catalogue: the five collection colours mean verses, talks, letters, books and songs, nothing else (design ruling R2) */ tint: string; /** bookmark kind */ kind: string;
 }
 export const CATALOGS: Record<CatalogName, CatalogMeta> = {
   questions: { name: "questions", title: "Questions the teachings answer", short: "Questions", one: "question", many: "questions", icon: MessageCircleQuestion, tint: "var(--accent)", kind: "kg-question",
     lede: "Ask as you would ask a librarian. Every question here was drawn from a passage that addresses it — follow it back and read the answer in its own words." },
-  analogies: { name: "analogies", title: "Analogies & examples", short: "Analogies", one: "analogy", many: "analogies", icon: Lightbulb, tint: "var(--c-verses)", kind: "kg-analogy",
+  analogies: { name: "analogies", title: "Analogies & examples", short: "Analogies", one: "analogy", many: "analogies", icon: Lightbulb, tint: "var(--accent)", kind: "kg-analogy",
     lede: "The comparisons and everyday examples used to make a point land, each traced to the verse, talk, letter or chapter where it appears." },
-  refuted: { name: "refuted", title: "Views answered", short: "Views answered", one: "view", many: "views", icon: Scale, tint: "var(--c-letters)", kind: "kg-view",
+  refuted: { name: "refuted", title: "Views answered", short: "Views answered", one: "view", many: "views", icon: Scale, tint: "var(--accent)", kind: "kg-view",
     lede: "Positions raised in the texts, set beside the reply given to them — who holds the view on one side, how it is answered on the other." },
-  chains: { name: "chains", title: "Processes", short: "Processes", one: "process", many: "processes", icon: Workflow, tint: "var(--c-lectures)", kind: "kg-process",
+  chains: { name: "chains", title: "Processes", short: "Processes", one: "process", many: "processes", icon: Workflow, tint: "var(--accent)", kind: "kg-process",
     lede: "Sequences the texts describe — how one thing leads to the next — drawn as steps you can follow from first to last." },
-  instructions: { name: "instructions", title: "Instructions for practice", short: "Instructions", one: "instruction", many: "instructions", icon: ListChecks, tint: "var(--c-books)", kind: "kg-instruction",
+  instructions: { name: "instructions", title: "Instructions for practice", short: "Instructions", one: "instruction", many: "instructions", icon: ListChecks, tint: "var(--accent)", kind: "kg-instruction",
     lede: "Practical directions gathered from the texts, grouped by the part of life they apply to." },
-  stories: { name: "stories", title: "Stories, pastimes & events", short: "Stories", one: "story", many: "stories", icon: BookOpenText, tint: "var(--c-convo)", kind: "kg-story",
+  stories: { name: "stories", title: "Stories, pastimes & events", short: "Stories", one: "story", many: "stories", icon: BookOpenText, tint: "var(--accent)", kind: "kg-story",
     lede: "Narratives, pastimes and remembered events that are told or referred to, with the people who appear in them." },
 };
 export const CATALOG_ORDER: CatalogName[] = ["questions", "analogies", "refuted", "chains", "instructions", "stories"];

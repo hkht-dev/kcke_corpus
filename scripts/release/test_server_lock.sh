@@ -5,10 +5,12 @@
 #   scripts/release/test_server_lock.sh <path to .output>               tests that bundle
 #   BASE=http://127.0.0.1:4853 DATA_ORIGIN=<address> scripts/release/test_server_lock.sh
 #                                    tests a harness you started yourself: nothing is started or stopped
+#                                    (for writing checks; its mock login backend must be freshly started)
 #
-# Without BASE the script starts what it needs — the mock login backend, the bundle under harness.mjs and, unless
-# DATA_ORIGIN is given, a data server (scripts/qa/serve.mjs) over this repository's public/ and data/stage4 — and
-# stops exactly those processes when it ends. It does not build anything: build the clone first (bunx vite build).
+# Without BASE the script starts what it needs — a mock login backend of its own (never a shared one: other tests
+# change the people in a mock), the bundle under harness.mjs and, unless DATA_ORIGIN is given, a data server
+# (scripts/qa/serve.mjs) over this repository's public/ and data/stage4 — and stops exactly those processes when
+# it ends. It does not build anything: build the clone first (bunx vite build).
 #
 #   WORK_DIR     logs and scratch files, default ${TMPDIR:-/tmp}/vani-release (logs in WORK_DIR/logs)
 #   PORT_BASE    default 4850; this script uses +1 (data server), +2 (mock login backend), +3 (harness)
@@ -37,6 +39,7 @@ if [ -n "${BASE:-}" ]; then
   [ -n "${DATA_ORIGIN:-}" ] || usage_error "with BASE, also give DATA_ORIGIN — the address the harness reads its data from (one check compares the bytes)"
   ensure_data_origin
   lcurl -o /dev/null --max-time 20 "$B/api/access/session" || die "nothing answers on $B"
+  echo "server-lock: the harness on $B (started by you), data from $DATA_ORIGIN. These checks expect a mock login backend that nothing has used since it started."
 else
   OUT="${1:-}"
   if [ -z "$OUT" ]; then

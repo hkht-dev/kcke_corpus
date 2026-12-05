@@ -14,22 +14,23 @@ export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?:
   const cast = (it.extra ?? []).map((e) => String(e ?? "").trim()).filter(Boolean);
   return (
     <CardShell>
-      <Eyebrow><BookOpenText className="size-3.5 text-convo" />Story<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
+      <Eyebrow><BookOpenText className="size-3.5 text-accent" />Story<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
       <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{soft(it.title)}</h3>
       {cast.length > 0 && (
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <Users className="size-3.5 text-faint" aria-label="Who appears" />
           {cast.slice(0, 8).map((c) => {
             const on = !!who && ffold(c) === who;
-            const cls = cn("chip !py-0.5", on ? "!border-convo !bg-convo/15 !text-ink" : "!border-convo/30 !text-ink");
+            // people are not collections: neutral chips; the chosen one takes the one selected look (accent on accent-soft)
+            const cls = cn("chip !py-0.5", on ? "!border-accent/50 !bg-accent-soft !text-accent" : "!bg-raised !text-muted");
             return onWho
-              ? <button key={c} type="button" onClick={() => onWho(c)} aria-pressed={on} title={`Stories with ${c}`} className={cn(cls, "transition-colors hover:!border-convo")}>{c}</button>
+              ? <button key={c} type="button" onClick={() => onWho(c)} aria-pressed={on} title={`Stories with ${c}`} className={cn(cls, "transition-colors hover:!border-accent/60 hover:!text-ink")}>{c}</button>
               : <span key={c} className={cls}>{c}</span>;
           })}
           {cast.length > 8 && <span className="text-xs text-faint">+{cast.length - 8}</span>}
         </div>
       )}
-      {it.text && <p className="mt-3 font-serif text-[1.04rem] leading-relaxed text-muted"><Inline text={it.text} /></p>}
+      {it.text && <p className="mt-3 font-serif text-base leading-relaxed text-muted"><Inline text={it.text} /></p>}
       <CardFoot row={row} cta="Read the telling in the source" />
     </CardShell>
   );

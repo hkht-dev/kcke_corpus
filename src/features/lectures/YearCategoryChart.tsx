@@ -4,7 +4,7 @@ import { catLabel } from "@/lib/refs";
 import type { LectureStub } from "@/lib/types";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { CAT_GROUPS, catColor, catGroup, talkDate, type CatGroup } from "./lib";
+import { CAT_GROUPS, talkKindColor, catGroup, talkDate, type CatGroup } from "./lib";
 
 type Row = { year: string; total: number } & Record<CatGroup, number>;
 const groupLabel = (g: CatGroup) => (g === "other" ? "Other occasions" : catLabel(g));
@@ -106,7 +106,7 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
                   const hh = Math.max(full - 2, Math.min(full, 1)); // 2px surface gap between segments
                   const dim = dimYear || (!!selGroup && selGroup !== s.key);
                   const common = {
-                    fill: catColor(s.key), opacity: dim ? 0.25 : 1, className: "transition-opacity duration-200 hover:opacity-80",
+                    fill: talkKindColor(s.key), opacity: dim ? 0.25 : 1, className: "transition-opacity duration-200 hover:opacity-80",
                     onClick: () => (year === d.year && selGroup === s.key ? onPick(null, null) : onPick(d.year, s.key)),
                   };
                   return s.key === top
@@ -132,7 +132,7 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
             <div className="flex items-baseline justify-between gap-2"><span className="font-display text-base font-semibold text-ink">{hv.year}</span><span className="tabular-nums text-muted">{nf(hv.total)} talks</span></div>
             <ul className="mt-1 space-y-0.5">
               {CAT_GROUPS.filter((g) => hv[g] > 0).map((g) => (
-                <li key={g} className="flex items-center gap-1.5 text-muted"><span className="size-2 rounded-sm" style={{ background: catColor(g) }} /><span className="truncate">{groupLabel(g)}</span><span className="ml-auto tabular-nums text-ink">{nf(hv[g])}</span></li>
+                <li key={g} className="flex items-center gap-1.5 text-muted"><span className="size-2 rounded-sm" style={{ background: talkKindColor(g) }} /><span className="truncate">{groupLabel(g)}</span><span className="ml-auto tabular-nums text-ink">{nf(hv[g])}</span></li>
               ))}
             </ul>
             <div className="mt-1.5 text-[10px] text-faint">Click a colour to filter</div>
@@ -143,7 +143,7 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
         {CAT_GROUPS.filter((g) => totals[g] > 0).map((g) => (
           <button key={g} type="button" aria-pressed={selGroup === g} onClick={() => onPick(year, selGroup === g ? null : g)}
             className={cn("chip transition-colors hover:text-ink", selGroup === g && "!border-accent !bg-accent-soft !text-ink", !!selGroup && selGroup !== g && "opacity-60")}>
-            <span className="size-2 rounded-sm" style={{ background: catColor(g) }} />{groupLabel(g)}<span className="tabular-nums text-faint">{nf(totals[g])}</span>
+            <span className="size-2 rounded-sm" style={{ background: talkKindColor(g) }} />{groupLabel(g)}<span className="tabular-nums text-faint">{nf(totals[g])}</span>
           </button>
         ))}
         {undated > 0 && <span className="chip border-dashed">{nf(undated)} undated not plotted</span>}

@@ -1,11 +1,11 @@
 /* Small presentational atoms shared by the reader pages. */
-import type { ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check, Copy, FileJson, Minus, Plus, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, FileJson, Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { to } from "@/lib/refs";
 import { usePrefs } from "@/lib/store";
-import { authorityOf, humanize, useCopied } from "./lib";
+import { useCopied } from "./lib";
 
 /** Hairline — diamond — hairline. */
 export function Ornament({ className }: { className?: string }) {
@@ -86,18 +86,8 @@ export const SourceLink = ({ path, className }: { path: string; className?: stri
   </Link>
 );
 
-export function AuthorityBadge({ profile, className }: { profile: Record<string, unknown> | undefined | null; className?: string }) {
-  const a = authorityOf(profile);
-  if (!a.code && !a.status) return null;
-  const tip = [a.family && humanize(a.family), a.weight && `Weight: ${humanize(a.weight)}`, a.author, a.edition].filter(Boolean).join(" · ");
-  return (
-    <span title={tip || undefined} className={cn("chip border-accent/30 bg-accent-soft/60 text-ink", className)}>
-      <ShieldCheck className="size-3.5 text-accent" />
-      {a.code && <span className="font-semibold tabular-nums tracking-wide">{a.code}</span>}
-      {a.status && <span className="text-muted">{humanize(a.status)}</span>}
-    </span>
-  );
-}
+/* one authority badge for the whole site */
+export { AuthorityBadge } from "@/components/AuthorityBadge";
 
 /** Reading-size stepper bound to usePrefs().readingScale. */
 export function SizeControl({ className }: { className?: string }) {
@@ -113,18 +103,96 @@ export function SizeControl({ className }: { className?: string }) {
   );
 }
 
+/** One option among its peers, in the site's one "selected" look (the .tab class: accent text on the soft accent).
+ *  A radio group: Tab reaches the chosen option, the arrow keys (and Home / End) move the choice. */
 export function Segmented<T extends string>({ value, onChange, options, label, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode; title?: string }[]; label: string; className?: string }) {
+  const onKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!d && e.key !== "Home" && e.key !== "End") return;
+    e.preventDefault(); e.stopPropagation();
+    const i = options.findIndex((o) => o.value === value);
+    const next = e.key === "Home" ? 0 : e.key === "End" ? options.length - 1 : (i + d + options.length) % options.length;
+    onChange(options[next].value);
+    const group = e.currentTarget;
+    requestAnimationFrame(() => group.querySelectorAll<HTMLElement>('[role="radio"]')[next]?.focus());
+  };
   return (
-    <div role="radiogroup" aria-label={label} className={cn("inline-flex rounded-full border border-line bg-surface p-0.5", className)}>
+    <div role="radiogroup" aria-label={label} onKeyDown={onKey} className={cn("inline-flex gap-0.5 rounded-full border border-line bg-surface p-0.5", className)}>
       {options.map((o) => (
-        <button key={o.value} type="button" role="radio" aria-checked={value === o.value} title={o.title} onClick={() => onChange(o.value)}
-          className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm transition-colors", value === o.value ? "bg-accent text-accent-ink" : "text-muted hover:text-ink")}>
+        <button key={o.value} type="button" role="radio" aria-checked={value === o.value} tabIndex={value === o.value ? 0 : -1} title={o.title} onClick={() => onChange(o.value)}
+          className="tab px-3 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-sm:min-h-10">
           {o.label}
         </button>
       ))}
     </div>
   );
 }
+
+/** A button with a small panel under it (a toolbar's "Layers", "More").
+ *  Keys: Enter / Space / ↓ open it and move into it; ↑ ↓ Home End move between its controls; Escape closes it and gives
+ *  the focus back to the button; Tab past either end closes it. A click anywhere else closes it too — except inside a
+ *  dialog that one of its controls has opened, so that the dialog can hand the focus back to that control.
+ *  The panel stays mounted while closed (a control may own a dialog that outlives it) and owns its keys
+ *  ([data-no-shortcuts]): the page's single-key shortcuts do not fire from inside it. */
+export function MenuButton({ button, label, title, children, align = "start", className, panelClassName }: {
+  /** what the button shows */
+  button: ReactNode;
+  /** accessible name of the button and of its panel */
+  label: string;
+  title?: string;
+  children: ReactNode | ((close: () => void) => ReactNode);
+  align?: "start" | "end";
+  className?: string;
+  panelClassName?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLSpanElement>(null), trigger = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null);
+  const id = useId();
+  const items = () => Array.from(panel.current?.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]") ?? []);
+  /** close and put the focus back on the button */
+  const close = () => { setOpen(false); trigger.current?.focus({ preventScroll: true }); };
+  const inDialog = (t: EventTarget | null) => t instanceof Element && !!t.closest('[role="dialog"], [aria-modal="true"]');
+
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node) && !inDialog(e.target)) setOpen(false); };
+    document.addEventListener("pointerdown", down);
+    return () => document.removeEventListener("pointerdown", down);
+  }, [open]);
+
+  const onKey = (e: ReactKeyboardEvent<HTMLSpanElement>) => {
+    if (e.key === "Escape" && open) { e.preventDefault(); e.stopPropagation(); close(); return; }
+    const move = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    if (!move && e.key !== "Home" && e.key !== "End") return;
+    const onTrigger = e.target === trigger.current;
+    if (!open && !(onTrigger && move === 1)) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!open) setOpen(true);
+    requestAnimationFrame(() => {
+      const els = items(); if (!els.length) return;
+      const i = els.indexOf(document.activeElement as HTMLElement);
+      const next = e.key === "Home" || (onTrigger && move === 1) ? 0 : e.key === "End" ? els.length - 1 : (i + move + els.length) % els.length;
+      els[next].focus();
+    });
+  };
+
+  return (
+    <span ref={root} className={cn("relative inline-flex", className)} onKeyDown={onKey}
+      onBlur={(e) => { if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node) && !inDialog(e.relatedTarget)) setOpen(false); }}>
+      <button ref={trigger} type="button" aria-haspopup="true" aria-expanded={open} aria-controls={id} aria-label={label} title={title}
+        onClick={(e) => { const byKey = e.detail === 0; setOpen((o) => !o); if (!open && byKey) requestAnimationFrame(() => items()[0]?.focus()); }}
+        className={cn(btn, "max-sm:min-h-11", open && "border-accent/50 text-ink")}>
+        {button}
+      </button>
+      <div ref={panel} id={id} role="group" aria-label={label} hidden={!open} data-no-shortcuts
+        className={cn("popover absolute top-full z-30 mt-2 min-w-56 rounded-2xl p-1.5", align === "end" ? "right-0" : "left-0", panelClassName)}>
+        {typeof children === "function" ? children(close) : children}
+      </div>
+    </span>
+  );
+}
+/** A row of a MenuButton panel. */
+export const menuItem = "flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm text-ink transition-colors hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-40 max-sm:min-h-11";
 
 /** Thin bar showing how often something is cited, relative to a maximum. */
 export function HeatBar({ value, className, color = "var(--c-verses)" }: { value: number; className?: string; color?: string }) {

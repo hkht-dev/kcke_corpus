@@ -18,7 +18,7 @@ import { getJSON, indexUrl } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, fold, to } from "@/lib/refs";
 import type { PersonStub, Place, ProseBook } from "@/lib/types";
 import { cn } from "@/lib/cn";
-import { KIND_META, SearchIndexMissing, bestOfEachKind, exactTitleFirst, hitHref, kindOf, loadKindIndex, loadPagefind, type Kind, type PagefindDoc } from "@/features/search/pagefind";
+import { KIND_META, SearchIndexMissing, bestOfEachKind, exactTitleFirst, hitHref, keptKindIndex, kindIndexSoon, kindOf, loadKindIndex, loadPagefind, type Kind, type PagefindDoc } from "@/features/search/pagefind";
 import { parseRef, resolveRef, useRefsFile, useSongsFile } from "@/features/search/refparse";
 import { planQuery } from "@/features/search/deva";
 import { kgTo } from "@/lib/kg";
@@ -148,12 +148,14 @@ function useLiveHits(q: string, fallback: string | null, enabled: boolean, n = 6
         const pf = await loadPagefind();
         let res = await pf.search(q);
         if (!res.results.length && fallback) res = await pf.search(fallback);
-        // one of each kind first (verse, talk, letter, book chapter, song) rather than six songs; the kind index is
-        // usually at hand by now — if it is not within half a second, Pagefind's own order will do for this keystroke
-        const kinds = await Promise.race([loadKindIndex().catch(() => null), new Promise<null>((r) => setTimeout(() => r(null), 500))]);
+        // one of each kind first (verse, talk, letter, book chapter, song) rather than six songs. The kind index is kept
+        // between visits; on a first visit it is worked out after these first results are shown, and Pagefind's own
+        // order does for this keystroke.
+        const kinds = await kindIndexSoon();
         const hits = kinds ? bestOfEachKind(res.results, kinds) : res.results;
         const docs = exactTitleFirst(await Promise.all(hits.slice(0, n).map((h) => h.data())), q);
         if (id === run.current) setState({ q, docs, total: res.results.length, status: "ready" });
+        if (!kinds) loadKindIndex().catch(() => {});
       } catch (e) {
         if (id === run.current) setState({ q, docs: [], total: 0, status: e instanceof SearchIndexMissing ? "missing" : "ready" });
       }
@@ -188,7 +190,7 @@ function PaletteDialog() {
   /** false once a row has been chosen: the reader is on their way somewhere, focus is not put back */
   const dismissed = useRef(true);
   useEffect(() => {
-    if (open) { dismissed.current = true; setRecent(readRecent()); loadPagefind().catch(() => {}); loadKindIndex().catch(() => {}); return; }
+    if (open) { dismissed.current = true; setRecent(readRecent()); loadPagefind().catch(() => {}); keptKindIndex().catch(() => {}); return; }
     setQ("");
     // Closed without choosing (Esc, a click outside, ⌘K again): focus goes back to where it was. The dialog itself
     // only knows how to return focus to a trigger button of its own, which this palette does not have.

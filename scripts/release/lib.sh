@@ -105,6 +105,7 @@ take_lock() {
     fi
     rm -rf "$dir"                                          # left behind by a run that was killed
     mkdir "$dir" || die "cannot take the lock $dir"
+    say "note: an earlier run in $WORK_DIR was killed before it could clean up — if a port is reported busy below, it is most likely one of its servers"
   fi
   echo $$ > "$dir/pid"
   LOCK_DIR="$dir"
@@ -168,7 +169,7 @@ port_in_use() { local rc=0; lcurl -o /dev/null --max-time 2 "http://127.0.0.1:$1
 need_free_ports() {
   local p
   for p in "$@"; do
-    port_in_use "$p" && die "port $p is already in use — stop whatever listens there, or choose another PORT_BASE (this run needs $*)"
+    port_in_use "$p" && die "port $p is already in use — stop whatever listens there ('lsof -nP -iTCP:$p -sTCP:LISTEN' shows it), or choose another PORT_BASE (this run needs $*)"
   done
   return 0
 }
@@ -200,9 +201,10 @@ ensure_data_origin() {   # sets DATA_ORIGIN; starts our own data server unless o
   code=$(lcurl -o /dev/null -w '%{http_code}' --max-time 20 "$DATA_ORIGIN/index/manifest.json" || true)
   [ "$code" = 200 ] || die "the data origin $DATA_ORIGIN does not serve /index/manifest.json (HTTP ${code:-none}) — are the data folders of this repository in place?"
 }
-start_mock() {
+start_mock() {   # a mock login backend of our own, freshly started: never one that other tests have used. MOCK_PID is its process id
   start_bg "$LOGS/mock.log" node "$HERE/mock_login_backend.mjs" "$PORT_MOCK"
-  wait_http "the mock login backend" "$LAST_PID" "http://127.0.0.1:$PORT_MOCK/__calls" "$LOGS/mock.log"
+  MOCK_PID=$LAST_PID
+  wait_http "the mock login backend" "$MOCK_PID" "http://127.0.0.1:$PORT_MOCK/__calls" "$LOGS/mock.log"
 }
 start_harness() {   # start_harness <log> <path to .output> <port> [1 = drop the pass cookie]
   local log="$1" out="$2" port="$3" strip="${4:-0}"

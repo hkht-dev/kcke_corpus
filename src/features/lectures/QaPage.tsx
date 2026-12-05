@@ -12,7 +12,7 @@ import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/u
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { TalkInline } from "./Transcript";
-import { askerLabel, catColor, hueFor, isQuestionRow } from "./lib";
+import { askerLabel, talkKindColor, hueFor, isQuestionRow } from "./lib";
 
 const PAGE = 30;
 const hayCache = new WeakMap<QaItem, string>();
@@ -62,7 +62,7 @@ const QaCard = memo(function QaCard({ it, featured }: { it: QaItem; featured?: b
   const long = it.a.length > 300;
   const size = featured ? "text-2xl sm:text-3xl" : it.q.length < 70 ? "text-2xl" : it.q.length < 180 ? "text-xl" : "text-lg";
   return (
-    <article className={cn("card relative overflow-hidden", featured ? "p-6 sm:p-8" : "p-5")} style={{ "--cat": catColor(it.cat) } as CSSProperties}>
+    <article className={cn("card relative overflow-hidden", featured ? "p-6 sm:p-8" : "p-5")} style={{ "--cat": talkKindColor(it.cat) } as CSSProperties}>
       <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "var(--cat)" }} aria-hidden />
       <Quote className={cn("absolute right-4 top-4 text-accent/15", featured ? "size-16" : "size-10")} aria-hidden />
       <div className="relative">
@@ -314,7 +314,7 @@ export default function QaPage() {
           {view.cats.map(([c, n]) => (
             <button key={c} type="button" aria-pressed={cat === c} onClick={() => set({ cat: cat === c ? null : c })}
               className={cn("chip shrink-0 !py-1 transition-colors", cat === c ? "!border-accent !bg-accent-soft !text-ink" : "hover:border-faint hover:text-ink")}>
-              <span className="size-2 rounded-full" style={{ background: catColor(c) }} />{catLabel(c)}<span className="tabular-nums text-faint">{nf(n)}</span>
+              <span className="size-2 rounded-full" style={{ background: talkKindColor(c) }} />{catLabel(c)}<span className="tabular-nums text-faint">{nf(n)}</span>
             </button>
           ))}
         </div>

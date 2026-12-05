@@ -128,15 +128,27 @@ export const COL_LABEL: Record<LectureCol, string> = {
 export const COL_SHORT: Record<LectureCol, string> = { BG: "Bg. classes", SB: "SB classes", CC: "Cc. classes", CONV: "Conversations" };
 export const colColor = (c: LectureCol) => (c === "CONV" ? "var(--c-convo)" : "var(--c-lectures)");
 
-/** Five named categories keep a fixed colour; everything else folds into "other". */
+/** Five named kinds of talk keep a fixed colour; every other occasion folds into "other". */
 export const CAT_GROUPS = ["regular_class", "room_conversation", "morning_walk", "initiation", "interview", "other"] as const;
 export type CatGroup = (typeof CAT_GROUPS)[number];
-const CAT_COLOR: Record<string, string> = {
-  regular_class: "var(--c-lectures)", room_conversation: "var(--c-convo)", morning_walk: "var(--c-verses)",
-  initiation: "var(--c-letters)", interview: "var(--c-books)", other: "var(--faint)",
+/** THE colour of each kind of talk, site-wide (charts, list marks, legends). A class is the talks colour itself; the
+    other kinds take chart hues, never the colour of another collection (verses, letters, books, songs).
+    Values are CSS variables, so they follow the theme: usable in `style`, SVG `fill` and canvas (after resolving). */
+export const TALK_KIND_COLOR: Record<CatGroup, string> = {
+  regular_class: "var(--c-lectures)",
+  room_conversation: "var(--chart-1)",
+  morning_walk: "var(--chart-6)",
+  initiation: "var(--chart-2)",
+  interview: "var(--chart-8)",
+  other: "var(--faint)",
 };
-export const catGroup = (c: string): CatGroup => (c in CAT_COLOR && c !== "other" ? (c as CatGroup) : "other");
-export const catColor = (c: string) => CAT_COLOR[catGroup(c)];
+export const catGroup = (c: string): CatGroup => (c !== "other" && Object.hasOwn(TALK_KIND_COLOR, c) ? (c as CatGroup) : "other");
+/** Colour of any `cat` value of lectures.json (the many small occasions share the colour of "other"). */
+export const talkKindColor = (cat: string): string => TALK_KIND_COLOR[catGroup(cat)];
+/** @deprecated the old names of TALK_KIND_COLOR and talkKindColor; kept until every import has switched. */
+export const CAT_COLOR: Record<string, string> = TALK_KIND_COLOR;
+/** @deprecated use talkKindColor */
+export const catColor = talkKindColor;
 export const matchesCat = (stubCat: string, wanted: string) => (wanted === "other" ? catGroup(stubCat) === "other" : stubCat === wanted);
 
 /* ---------- people ---------- */
