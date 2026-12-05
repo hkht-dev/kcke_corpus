@@ -17,7 +17,7 @@ export const yearOf = (d: string | null | undefined) => (d ? d.slice(0, 4) : "un
    `d` is the full ISO date of a talk. Where the source knows only the year, or the year and month, `d` is null and
    `dp` carries what is known ("1966", "1972-02"). Such a talk is shown with exactly that much of a date, sorts at the
    start of its period and counts in its year — it is never called undated and never given a day it does not have. */
-type Dated = Pick<LectureStub, "d" | "dp">;
+interface Dated { d: string | null; dp?: string | null }
 export const talkDate = (l: Dated): string | null => l.d ?? l.dp ?? null;
 export const talkYear = (l: Dated): string => yearOf(talkDate(l));
 /** "14 March 1973" · "February 1972" · "1966" · "Undated" */

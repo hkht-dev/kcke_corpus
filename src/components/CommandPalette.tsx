@@ -164,10 +164,14 @@ function useLiveHits(q: string, fallback: string | null, enabled: boolean, n = 6
 }
 
 /* ------------------------------------------------------------------ palette */
+/** What had focus when the palette was asked to open — noted in the store's own callback, before the dialog takes focus. */
+let opener: Element | null = null;
+
 export function CommandPalette() {
   const open = useUi((s) => s.paletteOpen);
   const [opened, setOpened] = useState(false);
   useEffect(() => { if (open) setOpened(true); }, [open]);
+  useEffect(() => useUi.subscribe((now, before) => { if (now.paletteOpen && !before.paletteOpen) opener = document.activeElement; }), []);
   // nothing is mounted (and nothing fetched) until the first ⌘K
   return opened || open ? <PaletteDialog /> : null;
 }
@@ -181,7 +185,18 @@ function PaletteDialog() {
   const [recent, setRecent] = useState<Recent[]>([]);
   const listRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { if (open) { setRecent(readRecent()); loadPagefind().catch(() => {}); loadKindIndex().catch(() => {}); } else setQ(""); }, [open]);
+  /** false once a row has been chosen: the reader is on their way somewhere, focus is not put back */
+  const dismissed = useRef(true);
+  useEffect(() => {
+    if (open) { dismissed.current = true; setRecent(readRecent()); loadPagefind().catch(() => {}); loadKindIndex().catch(() => {}); return; }
+    setQ("");
+    // Closed without choosing (Esc, a click outside, ⌘K again): focus goes back to where it was. The dialog itself
+    // only knows how to return focus to a trigger button of its own, which this palette does not have.
+    const el = opener; opener = null;
+    if (!dismissed.current || !(el instanceof HTMLElement)) return;
+    const t = window.setTimeout(() => { if (el.isConnected && (!document.activeElement || document.activeElement === document.body)) el.focus({ preventScroll: true }); }, 30);
+    return () => window.clearTimeout(t);
+  }, [open]);
   useEffect(() => { listRef.current?.scrollTo({ top: 0 }); }, [q]);
 
   // light indexes, fetched on first open only
@@ -202,7 +217,7 @@ function PaletteDialog() {
     people: (people.data ?? []).map((p) => ({ p, hay: fold(p.name) })),
     places: (places.data ?? []).map((p) => ({ p, hay: fold(`${p.name} ${p.country ?? ""}`) })),
     books: (books.data ?? []).map((b) => ({ b, hay: fold(`${b.title} ${b.code}`) })),
-    nav: NAV.map((n) => ({ n, hay: fold(`${n.label} ${n.keywords ?? ""} ${n.sub ?? ""}`) })),
+    nav: NAV.map((n) => ({ n, name: fold(n.label), hay: fold(`${n.label} ${n.keywords ?? ""} ${n.sub ?? ""}`) })),
     // a song is found by its title or other names (ranked first) or by its first line
     songs: (songs.data?.songs ?? []).map((row) => ({ row, title: songKey(`${row[1]} ${row.slice(4).join(" ")}`), first: songKey(row[2] ?? "") })),
   }), [people.data, places.data, books.data, songs.data]);
@@ -226,7 +241,11 @@ function PaletteDialog() {
     const bookEntries: Entry[] = top(folded.books, (x) => x.hay, (x) => x.b.words, tokens, 4).map(({ b }) => ({
       id: `book:${b.code}`, label: b.title, href: to.proseBook(b.code), icon: "book", sub: plural(b.chapters.length, "chapter", "chapters"),
     }));
-    const navEntries = top(folded.nav, (x) => x.hay, () => 0, tokens, 6).map((x) => x.n);
+    // a section the typed text names leads the list; one found only through a keyword or its description follows the
+    // lookups ("nectar of devotion" is the book, not the Books section that mentions it)
+    const navScored = folded.nav.map((x) => ({ n: x.n, name: score(x.name, tokens), any: score(x.hay, tokens) })).filter((x) => x.any > 0);
+    const navNamed = navScored.filter((x) => x.name > 0).sort((a, b) => b.name - a.name).slice(0, 6);
+    const navRelated = navScored.filter((x) => x.name === 0).sort((a, b) => b.any - a.any).slice(0, 6 - navNamed.length).map((x) => x.n);
     const songTokens = tokens.map(songKey).filter(Boolean);
     const songHits: [number, (typeof folded.songs)[number]][] = [];
     if (songTokens.length) for (const sng of folded.songs) {
@@ -236,26 +255,26 @@ function PaletteDialog() {
     const songEntries: Entry[] = songHits.sort((a, b) => b[0] - a[0] || a[1].row[1].length - b[1].row[1].length).slice(0, 5).map(([, { row }]) => ({
       id: `song:${row[0]}`, label: row[1], href: songTo.song(row[0]), icon: "song", sub: [row[3], row[2]].filter(Boolean).join(" · ") || undefined,
     }));
-    return { personEntries, placeEntries, bookEntries, navEntries, songEntries };
+    return { personEntries, placeEntries, bookEntries, navEntries: navNamed.map((x) => x.n), navBest: navNamed[0]?.name ?? 0, navRelated, songEntries };
   }, [tokens, folded]);
 
   // commands the typed text names; they lead the list when they match better than any section ("light" is the theme, not "My highlights")
   const actions = useMemo(() => {
     if (!tokens.length) return { list: ACTIONS, first: false };
     const scored = ACTIONS.map((a) => ({ a, s: score(a.hay, tokens) })).filter((x) => x.s > 0).sort((x, y) => y.s - x.s);
-    const navBest = Math.max(0, ...folded.nav.map((x) => score(x.hay, tokens)));
-    return { list: scored.map((x) => x.a), first: scored.length > 0 && fold(query).length >= 3 && scored[0].s > navBest };
-  }, [tokens, folded.nav, query]);
+    return { list: scored.map((x) => x.a), first: scored.length > 0 && fold(query).length >= 3 && scored[0].s > (groups?.navBest ?? 0) };
+  }, [tokens, groups, query]);
 
   const go = (e: Recent) => {
     setRecent(pushRecent(e));
+    dismissed.current = false;
     setOpen(false);
     navigate(e.href);
   };
   const runAction = (a: Action) => {
     setOpen(false);
     if (a.id.startsWith("theme:")) setTheme(a.id.slice("theme:".length) as Theme);
-    // after the palette has gone and handed focus back, so the overlay's own focus is not taken from it
+    // after the palette has gone and handed focus back: the overlay then takes focus, and returns it there when it closes
     else if (a.id === "help:shortcuts") window.setTimeout(openShortcutsHelp, 80);
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -263,7 +282,7 @@ function PaletteDialog() {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); e.stopPropagation(); e.nativeEvent.stopImmediatePropagation(); setOpen(false); }
   };
 
-  const hasLookups = !!groups && (groups.personEntries.length + groups.placeEntries.length + groups.bookEntries.length + groups.navEntries.length + groups.songEntries.length > 0);
+  const hasLookups = !!groups && (groups.personEntries.length + groups.placeEntries.length + groups.bookEntries.length + groups.navEntries.length + groups.navRelated.length + groups.songEntries.length > 0);
   const showHits = query.length >= 2 && live.docs.length > 0;
   const searching = query.length >= 2 && live.status === "loading";
   const nothing = !!query && !jump && !hasLookups && !actions.list.length && !showHits && !searching;
@@ -324,6 +343,11 @@ function PaletteDialog() {
         {groups && groups.placeEntries.length > 0 && <Group heading="Places">{groups.placeEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
         {groups && groups.bookEntries.length > 0 && <Group heading="Books">{groups.bookEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
         {groups && groups.songEntries.length > 0 && <Group heading="Songs">{groups.songEntries.map((e) => <Row key={e.id} entry={e} onSelect={() => go(e)} />)}</Group>}
+        {groups && groups.navRelated.length > 0 && (
+          <Group heading="Related sections">
+            {groups.navRelated.map((n) => <NavRow key={n.href} n={n} onSelect={() => go({ label: n.label, sub: n.sub, href: n.href, icon: "nav" })} />)}
+          </Group>
+        )}
 
         {showHits && (
           <Group heading={<span className="flex items-center justify-between"><span>In the texts</span><span className="font-normal normal-case tracking-normal tabular-nums text-faint">{live.total.toLocaleString("en-US")} {live.total === 1 ? "result" : "results"}</span></span>}>

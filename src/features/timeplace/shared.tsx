@@ -1,5 +1,5 @@
-/* Shared helpers for the time-and-place feature (dates, lanes, theme colours, world geometry, list rows). */
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+/* Shared helpers for the time-and-place feature (dates, records, lanes, chart series, theme colours, world geometry, list rows). */
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -8,6 +8,7 @@ import type { Topology } from "topojson-specification";
 import type { FeatureCollection, Geometry } from "geojson";
 import { Mail, MessageCircle, Footprints, BookOpen, Sparkles } from "lucide-react";
 import type { LectureStub, LetterStub } from "@/lib/types";
+import { useLectures } from "@/lib/data";
 import { catLabel, fmtDate, to } from "@/lib/refs";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -40,6 +41,94 @@ export function fmtRange(a: string, b: string) {
   return `${fmtDate(a, { day: "numeric", month: "short", year: "numeric" })} – ${fmtDate(b, { day: "numeric", month: "short", year: "numeric" })}`;
 }
 
+/* ------------------------------------------------------------------ records: partial dates, recordings */
+export interface Dated { d: string | null; dp?: string }
+/** The part of a date that is known when the full date is not: "1972-02" (the month) or "1966" (the year). */
+export const partialDate = (l: Dated): string | null => (!l.d && l.dp && /^\d{4}(-\d{2})?$/.test(l.dp) ? l.dp : null);
+/** The year a record belongs to, from its date or from a partial date; null when nothing is known. */
+export const yearOfRecord = (l: Dated): number | null => { const s = l.d ?? partialDate(l); return s ? +s.slice(0, 4) : null; };
+/** "14 Mar 1973" · "February 1972" · "1966" · "Undated" — never a day or a month that the source does not give. */
+export function recordDate(l: Dated, month: "long" | "short" = "short"): string {
+  if (l.d) return fmtDate(l.d, { day: "numeric", month, year: "numeric" });
+  const p = partialDate(l);
+  return !p ? "Undated" : p.length > 4 ? fmtDate(p, { month: "long", year: "numeric" }) : p;
+}
+/** What a partial date lacks, for a quiet note beside it. */
+export const partialNote = (l: Dated): string | null => { const p = partialDate(l); return p ? (p.length > 4 ? "day not recorded" : "year only") : null; };
+/** First and last day (ISO) of the period a partial date names. */
+export function partialSpan(p: string): [string, string] {
+  if (p.length === 4) return [`${p}-01-01`, `${p}-12-31`];
+  const y = +p.slice(0, 4), m = +p.slice(5, 7);
+  return [`${p}-01`, `${p}-${pad2(new Date(Date.UTC(y, m, 0)).getUTCDate())}`];
+}
+
+/** One recording is one talk. The source holds some recordings in two files; the second file (`dupOf`) is listed under the
+    first and is never counted or drawn twice — the same rule as the talks explorer. */
+export function splitRecordings(all: LectureStub[]) {
+  const talks: LectureStub[] = []; const second = new Map<string, LectureStub[]>();
+  for (const l of all) {
+    if (!l.dupOf) { talks.push(l); continue; }
+    const a = second.get(l.dupOf); if (a) a.push(l); else second.set(l.dupOf, [l]);
+  }
+  return { talks, second };
+}
+const splitCache = new WeakMap<LectureStub[], ReturnType<typeof splitRecordings>>();
+/** The talks index as recordings (`talks`) plus the second files keyed by the recording they repeat (`second`). */
+export function useRecordings() {
+  const q = useLectures();
+  const split = useMemo(() => {
+    if (!q.data) return null;
+    let s = splitCache.get(q.data); if (!s) splitCache.set(q.data, (s = splitRecordings(q.data)));
+    return s;
+  }, [q.data]);
+  return { talks: split?.talks, second: split?.second, isLoading: q.isLoading, error: q.error };
+}
+
+/* ------------------------------------------------------------------ talks and letters as chart series */
+/* Colour follows the collection: talks teal, letters rose. On their own those two tokens are hard to tell apart with
+   red–green colour blindness (OKLab ΔE 4.3 under simulated deuteranopia in the dark theme), so letters are never a plain
+   fill: they are drawn in a soft step of their colour under a diagonal hatch, they sit above the talks in a stack, and
+   every legend names them. As drawn the two fills are ΔE ≥ 18 apart under protanopia and deuteranopia in all themes. */
+export const LETTER_SOFT = "color-mix(in oklab, var(--c-letters) 34%, var(--surface))";
+export const TALK_FILL: CSSProperties = { backgroundColor: "var(--c-lectures)" };
+export const LETTER_FILL: CSSProperties = { backgroundColor: LETTER_SOFT, backgroundImage: "repeating-linear-gradient(135deg, var(--c-letters) 0 1.5px, transparent 1.5px 4px)" };
+export const seriesFill = (kind: "talks" | "letters"): CSSProperties => (kind === "letters" ? LETTER_FILL : TALK_FILL);
+/** The same hatch for SVG marks: put it in <defs> and fill letters with `url(#id)`. */
+export function LetterHatch({ id }: { id: string }) {
+  return (
+    <pattern id={id} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="4" height="4" style={{ fill: LETTER_SOFT }} />
+      <rect width="1.5" height="4" style={{ fill: "var(--c-letters)" }} />
+    </pattern>
+  );
+}
+/** Legend entry: the swatch as drawn in the chart, then the name (text stays in a text colour). */
+export function SeriesKey({ kind, children, className }: { kind: "talks" | "letters"; children?: ReactNode; className?: string }) {
+  return (
+    <span className={cn("inline-flex items-center gap-1.5", className)}>
+      <span aria-hidden className="size-2.5 shrink-0 rounded-[3px]" style={seriesFill(kind)} />
+      {children ?? (kind === "talks" ? "Talks" : "Letters")}
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------------ regions (the stay strip of the timeline) */
+/** Three regions, in the order the life reached them. They wear the first three chart tokens — the only three that stay
+    apart for every pair under colour blindness — and every stay is also named in text. */
+export const REGIONS = [
+  { key: "india", label: "India", cssVar: "--chart-1", color: "chart1" },
+  { key: "north-america", label: "North America", cssVar: "--chart-2", color: "chart2" },
+  { key: "elsewhere", label: "Rest of the world", cssVar: "--chart-3", color: "chart3" },
+] as const;
+const NORTH_AMERICA = new Set(["USA", "Canada", "Mexico"]);
+export const regionOf = (country: string | null | undefined): 0 | 1 | 2 => (country === "India" ? 0 : country && NORTH_AMERICA.has(country) ? 1 : 2);
+/** Great-circle distance in km between two points (haversine, mean Earth radius). */
+export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
 /* ------------------------------------------------------------------ lanes */
 export type LaneKey = "letters" | "classes" | "walks" | "convo" | "other";
 export const LANES: { key: LaneKey; label: string; one: string; cssVar: string; color: keyof ThemeColors }[] = [
@@ -68,8 +157,8 @@ export function LaneIcon({ lane, className }: { lane: number; className?: string
 }
 
 /* ------------------------------------------------------------------ theme colours for canvas / WebGL */
-export interface ThemeColors { bg: string; surface: string; raised: string; ink: string; muted: string; faint: string; line: string; accent: string; accentSoft: string; accentInk: string; verses: string; lectures: string; letters: string; books: string; convo: string; dark: boolean }
-const VARS: [keyof ThemeColors, string][] = [["bg", "--bg"], ["surface", "--surface"], ["raised", "--raised"], ["ink", "--ink"], ["muted", "--muted"], ["faint", "--faint"], ["line", "--line"], ["accent", "--accent"], ["accentSoft", "--accent-soft"], ["accentInk", "--accent-ink"], ["verses", "--c-verses"], ["lectures", "--c-lectures"], ["letters", "--c-letters"], ["books", "--c-books"], ["convo", "--c-convo"]];
+export interface ThemeColors { bg: string; surface: string; raised: string; ink: string; muted: string; faint: string; line: string; accent: string; accentSoft: string; accentInk: string; verses: string; lectures: string; letters: string; books: string; convo: string; chart1: string; chart2: string; chart3: string; dark: boolean }
+const VARS: [keyof ThemeColors, string][] = [["bg", "--bg"], ["surface", "--surface"], ["raised", "--raised"], ["ink", "--ink"], ["muted", "--muted"], ["faint", "--faint"], ["line", "--line"], ["accent", "--accent"], ["accentSoft", "--accent-soft"], ["accentInk", "--accent-ink"], ["verses", "--c-verses"], ["lectures", "--c-lectures"], ["letters", "--c-letters"], ["books", "--c-books"], ["convo", "--c-convo"], ["chart1", "--chart-1"], ["chart2", "--chart-2"], ["chart3", "--chart-3"]];
 function readColors(): ThemeColors {
   const cs = getComputedStyle(document.documentElement);
   const o = { dark: document.documentElement.classList.contains("dark") } as ThemeColors;
@@ -156,7 +245,8 @@ export function VirtualList<T>({ items, render, getKey, estimate = 72, height = 
 
 /* ------------------------------------------------------------------ list rows */
 const rowCls = "group flex gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-line hover:bg-raised/60 focus-visible:border-accent focus-visible:outline-none";
-export function TalkRow({ l, showDate = true, showPlace = true }: { l: LectureStub; showDate?: boolean; showPlace?: boolean }) {
+const DateBit = ({ l }: { l: Dated }) => { const note = partialNote(l); return <span className="tabular-nums">{recordDate(l)}{note && <span className="text-faint"> ({note})</span>}</span>; };
+export const TalkRow = memo(function TalkRow({ l, showDate = true, showPlace = true, also }: { l: LectureStub; showDate?: boolean; showPlace?: boolean; also?: number }) {
   const lane = laneOfCat(l.cat);
   return (
     <Link to={to.lecture(l.id)} className={rowCls}>
@@ -167,16 +257,17 @@ export function TalkRow({ l, showDate = true, showPlace = true }: { l: LectureSt
         <span className="block truncate font-medium text-ink group-hover:text-accent">{l.t || l.id}</span>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
           <span style={{ color: `var(${LANES[lane].cssVar})` }}>{catLabel(l.cat || "talk")}</span>
-          {showDate && <span className="tabular-nums">{fmtDate(l.d, { day: "numeric", month: "short", year: "numeric" })}</span>}
+          {showDate && <DateBit l={l} />}
           {showPlace && l.loc && <span>{l.loc}</span>}
           {l.wc > 0 && <span className="tabular-nums text-faint">{nf(l.wc)} words</span>}
           {l.qa && <span className="text-faint">Q&amp;A</span>}
+          {!!also && <span className="text-faint">filed in {also + 1} files</span>}
         </span>
       </span>
     </Link>
   );
-}
-export function LetterRow({ l, showDate = true, showPlace = true }: { l: LetterStub; showDate?: boolean; showPlace?: boolean }) {
+});
+export const LetterRow = memo(function LetterRow({ l, showDate = true, showPlace = true }: { l: LetterStub; showDate?: boolean; showPlace?: boolean }) {
   return (
     <Link to={to.letter(l.id)} className={rowCls}>
       <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-letters/15 text-letters"><Mail className="size-3.5" aria-hidden /></span>
@@ -184,7 +275,7 @@ export function LetterRow({ l, showDate = true, showPlace = true }: { l: LetterS
         <span className="block truncate font-medium text-ink group-hover:text-accent">Letter to {l.to || "unknown recipient"}</span>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
           <span className="text-letters">Letter</span>
-          {showDate && <span className="tabular-nums">{fmtDate(l.d, { day: "numeric", month: "short", year: "numeric" })}</span>}
+          {showDate && <DateBit l={l} />}
           {showPlace && l.loc && <span>{l.loc}</span>}
           {l.wc > 0 && <span className="tabular-nums text-faint">{nf(l.wc)} words</span>}
         </span>
@@ -192,7 +283,7 @@ export function LetterRow({ l, showDate = true, showPlace = true }: { l: LetterS
       </span>
     </Link>
   );
-}
+});
 
 /** Small pill toggle used for type filters. */
 export function Toggle({ on, onClick, children, color, title }: { on: boolean; onClick: () => void; children: ReactNode; color?: string; title?: string }) {

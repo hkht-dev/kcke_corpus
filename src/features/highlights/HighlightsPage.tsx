@@ -216,7 +216,7 @@ export default function HighlightsPage() {
 
 function SyncLine({ sync }: { sync: { configured: boolean; signedIn: boolean; syncing: boolean; lastSyncAt: number | null; error: string | null } }) {
   if (!sync.configured) return <span className="ml-auto inline-flex items-center gap-1.5 text-xs text-faint"><HardDrive className="size-3.5" />Kept in this browser</span>;
-  if (!sync.signedIn) return <Link to="/login" className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent"><CloudOff className="size-3.5" />Sign in to sync across devices</Link>;
+  if (!sync.signedIn) return <Link to={to.login()} className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent"><CloudOff className="size-3.5" />Sign in to sync across devices</Link>;
   return (
     <button type="button" onClick={() => void syncHighlights({ pull: true })} disabled={sync.syncing} title={sync.error ? `Last sync failed: ${sync.error}` : "Sync now"}
       className={cn("ml-auto inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs hover:text-accent", sync.error ? "text-danger" : "text-muted")}>

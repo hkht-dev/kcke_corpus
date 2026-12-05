@@ -426,3 +426,8 @@
   .gradient-text, .gradient-text-aurora { background-image: none !important; -webkit-text-fill-color: #000 !important; color: #000 !important; }
   .aurora::before, .gradient-border::after, .grid-bg { background: none !important; }
 }
+
+/* talks */
+/* Find in a talk (features/lectures/find.ts): matches are painted with the CSS Custom Highlight API, the text is never changed. */
+::highlight(talk-find) { background-color: color-mix(in oklab, var(--accent) 30%, transparent); color: inherit; }
+::highlight(talk-find-current) { background-color: var(--accent); color: var(--accent-ink); }

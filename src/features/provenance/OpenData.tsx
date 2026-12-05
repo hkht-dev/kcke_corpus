@@ -192,7 +192,7 @@ print(len(letters), "letters;", letters[0]["id"], letters[0]["d"], letters[0]["t
 
       <section className="mt-10" aria-labelledby="raw">
         <h2 id="raw" className="font-display text-2xl font-semibold tracking-tight">Source mirror <span className="font-mono text-base font-normal text-muted">{CORPUS_BASE}/**</span></h2>
-        <p className="mt-1 text-sm text-muted">The original stage-3 files, byte for byte. Browse them in the <Link to="/source" className="text-accent underline">source browser</Link>, which also shows each file’s SHA-256.</p>
+        <p className="mt-1 text-sm text-muted">The original stage-3 files, byte for byte. Browse them in the <Link to={to.source()} className="text-accent underline">source browser</Link>, which also shows each file’s SHA-256.</p>
         <ul className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">{raw.map((e) => <EndpointCard key={e.path} e={e} base={CORPUS_BASE} />)}</ul>
       </section>
     </Page>

@@ -1,30 +1,69 @@
-/* Master timeline 1947–1977: canvas swim-lanes with zoom/pan, an overview brush, a journey strip and a virtualised feed. */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+/* Master timeline 1947–1977: one life on one axis.
+   Rows, top to bottom: the time axis · key dates · where he was (stays coloured by region, with the journeys between
+   them) · five lanes of letters and talks. Zooming runs from all thirty-one years (bars: items per period) through
+   single items (dots) down to one day (titled labels). The canvas is drawn outside React; the list under the chart holds
+   the same items as links, and records without a full date are listed beside it instead of being left out. */
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { brushX, easeCubicInOut, scaleUtc, select, zoom as d3zoom, zoomIdentity, type BrushBehavior, type ZoomBehavior, type ZoomTransform } from "d3";
-import { Minus, Plus, Maximize2, ChevronLeft, ChevronRight, Focus } from "lucide-react";
-import { useJourney, useLectures, useLetters, usePlaces } from "@/lib/data";
+import { ArrowRight, ChevronLeft, ChevronRight, Focus, Maximize2, Minus, Plus } from "lucide-react";
+import { useJourney, useLetters, usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub, Stay } from "@/lib/types";
 import { catLabel, fmtDate, to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useTimeLens } from "@/lib/store";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
-import { DAY, LANES, LANE_INDEX, LetterRow, TalkRow, Toggle, VirtualList, alpha, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso, placeColor, useSize, useThemeColors, type LaneKey, type ThemeColors } from "./shared";
+import {
+  DAY, LANES, LetterRow, REGIONS, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
+  partialDate, partialSpan, regionOf, useRecordings, useSize, useThemeColors,
+} from "./shared";
 
 const FULL: [number, number] = [Date.UTC(1947, 0, 1), Date.UTC(1978, 0, 1)];
-const MIN_SPAN = 12 * DAY;
-const AXIS_H = 26, STRIP_H = 24, GAP = 6, OV_H = 46;
+const MIN_SPAN = DAY;                                  // one day can fill the chart
+const AXIS_H = 26, EV_H = 20, STRIP_H = 24, GAP = 6, OV_H = 46;
+const STRIP_TOP = AXIS_H + EV_H + 2, LANES_TOP = STRIP_TOP + STRIP_H + GAP + 2;
+const DOT_PX = 7, PILL_PX = 84;                        // pixels per day at which bars become dots, and dots become titled labels
+const PILL_H = 16, PILL_STEP = 18;
 const YEARS = Array.from({ length: 31 }, (_, i) => 1947 + i);
+const FONT = "'Inter Variable', ui-sans-serif, system-ui, sans-serif";
+/** Bar widths in days: the narrowest of these that is at least three pixels wide. */
+const BIN_LADDER = [1, 2, 3, 7, 14, 28, 56, 84, 112, 168, 224, 336];
+const binDaysFor = (pxDay: number) => BIN_LADDER.find((b) => b * pxDay >= 3) ?? BIN_LADDER[BIN_LADDER.length - 1];
+const binLabel = (b: number) => (b === 1 ? "one day" : b === 7 ? "one week" : b % 7 === 0 ? `${b / 7} weeks` : `${b} days`);
+const modeOf = (pxDay: number): "bars" | "dots" | "pills" => (pxDay >= PILL_PX ? "pills" : pxDay >= DOT_PX ? "dots" : "bars");
+
+const F_DAY = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const F_WDAY = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const F_MON = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
+const F_FULL = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const F_MY = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+const shortDate = (iso: string) => fmtDate(iso, { day: "numeric", month: "short", year: "numeric" });
 
 interface Item { ms: number; day: number; lane: number; stack: number; lec?: LectureStub; let?: LetterStub }
-interface StayX { a: number; b: number; s: Stay; name: string }
-type Hit = { kind: "item"; it: Item } | { kind: "bin"; lane: number; a: number; b: number; n: number } | { kind: "stay"; st: StayX } | null;
+interface StayX { a: number; b: number; s: Stay; name: string; region: 0 | 1 | 2; geo: { lat: number; lng: number } | null }
+/** What lies between two consecutive stays: a journey when the place changes, otherwise a stretch without dated records. */
+interface Leg { a: number; b: number; from: StayX; to: StayX; move: boolean; km: number | null }
+interface KeyDate { date: string; ms: number; label: string; short: string; from: "biography" | "records" }
+interface Loose { key: string; from: string; to: string; lec?: LectureStub; let?: LetterStub }
+type Hit =
+  | { kind: "item"; it: Item } | { kind: "bin"; lane: number; a: number; b: number; n: number } | { kind: "day"; day: number; lane: number; n: number }
+  | { kind: "stay"; st: StayX } | { kind: "leg"; leg: Leg } | { kind: "event"; ev: KeyDate } | null;
 
-function buildItems(lectures: LectureStub[], letters: LetterStub[]): Item[] {
+/** Five dates from the standard biography. They are not records of this collection; the two "first" dates added to them
+    below are read from the indexes. */
+const ANCHORS: Omit<KeyDate, "ms">[] = [
+  { date: "1959-09-17", label: "Accepts sannyāsa in Mathurā", short: "Sannyāsa", from: "biography" },
+  { date: "1965-08-13", label: "Sails from Calcutta aboard the Jaladuta", short: "Jaladuta sails", from: "biography" },
+  { date: "1965-09-17", label: "Lands at Commonwealth Pier, Boston", short: "Lands in Boston", from: "biography" },
+  { date: "1966-07-13", label: "ISKCON is incorporated in New York", short: "ISKCON incorporated", from: "biography" },
+  { date: "1977-11-14", label: "Disappearance in Vṛndāvana", short: "Disappearance", from: "biography" },
+];
+
+function buildItems(talks: LectureStub[], letters: LetterStub[]): Item[] {
   const out: Item[] = [];
   for (const l of letters) if (isIso(l.d)) { const ms = isoToMs(l.d); if (ms >= FULL[0] && ms < FULL[1]) out.push({ ms, day: Math.round(ms / DAY), lane: 0, stack: 0, let: l }); }
-  for (const l of lectures) if (isIso(l.d)) { const ms = isoToMs(l.d); if (ms >= FULL[0] && ms < FULL[1]) out.push({ ms, day: Math.round(ms / DAY), lane: laneOfCat(l.cat), stack: 0, lec: l }); }
+  for (const l of talks) if (isIso(l.d)) { const ms = isoToMs(l.d); if (ms >= FULL[0] && ms < FULL[1]) out.push({ ms, day: Math.round(ms / DAY), lane: laneOfCat(l.cat), stack: 0, lec: l }); }
   out.sort((a, b) => a.ms - b.ms || a.lane - b.lane);
   let prev = -1; const cnt = [0, 0, 0, 0, 0];
   for (const it of out) { if (it.day !== prev) { cnt.fill(0); prev = it.day; } it.stack = cnt[it.lane]++; }
@@ -32,7 +71,7 @@ function buildItems(lectures: LectureStub[], letters: LetterStub[]): Item[] {
 }
 function lowerBound(items: Item[], ms: number) { let lo = 0, hi = items.length; while (lo < hi) { const m = (lo + hi) >> 1; if (items[m].ms < ms) lo = m + 1; else hi = m; } return lo; }
 const clampDomain = (d0: number, d1: number): [number, number] => {
-  let span = Math.min(FULL[1] - FULL[0], Math.max(MIN_SPAN, d1 - d0));
+  const span = Math.min(FULL[1] - FULL[0], Math.max(MIN_SPAN, d1 - d0));
   let a = (d0 + d1) / 2 - span / 2;
   if (a < FULL[0]) a = FULL[0];
   if (a + span > FULL[1]) a = FULL[1] - span;
@@ -40,34 +79,91 @@ const clampDomain = (d0: number, d1: number): [number, number] => {
 };
 const itemTitle = (it: Item) => (it.lec ? it.lec.t || it.lec.id : `Letter to ${it.let!.to || "unknown recipient"}`);
 const itemHref = (it: Item) => (it.lec ? to.lecture(it.lec.id) : to.letter(it.let!.id));
+const laneWord = (lane: number, n: number) => (n === 1 ? LANES[lane].one : LANES[lane].label).toLowerCase();
+
+/** Axis ticks that never go below a day: the records carry dates, not hours. */
+function axisTicks(t0: number, t1: number, pxDay: number): { t: number; label: string; strong: boolean }[] {
+  const out: { t: number; label: string; strong: boolean }[] = [];
+  if (pxDay >= 12) {
+    const step = pxDay >= 64 ? 1 : pxDay >= 32 ? 2 : 7;
+    for (let d = Math.ceil(t0 / DAY); d * DAY <= t1; d++) {
+      if (step > 1 && (((d - 4) % step) + step) % step !== 0) continue;       // day 4 of the epoch was a Monday: weekly ticks fall on Mondays
+      const t = d * DAY;
+      out.push({ t, label: (pxDay >= 110 ? F_WDAY : F_DAY).format(t), strong: new Date(t).getUTCDate() === 1 });
+    }
+    return out;
+  }
+  const pxMonth = pxDay * 30.44;
+  const step = pxMonth >= 46 ? 1 : pxMonth >= 16 ? 3 : pxMonth >= 3.7 ? 12 : pxMonth >= 1.85 ? 24 : 60;
+  const d0 = new Date(t0);
+  let k = Math.ceil((d0.getUTCFullYear() * 12 + d0.getUTCMonth()) / step) * step;
+  for (; ; k += step) {
+    const y = Math.floor(k / 12), m = k % 12, t = Date.UTC(y, m, 1);
+    if (t > t1) break;
+    if (t >= t0) out.push({ t, label: m === 0 ? String(y) : F_MON.format(t), strong: m === 0 });
+  }
+  return out;
+}
 
 export default function TimelinePage() {
-  const lectures = useLectures(); const letters = useLetters(); const journey = useJourney(); const places = usePlaces();
+  const rec = useRecordings(); const letters = useLetters(); const journey = useJourney(); const places = usePlaces();
   const nav = useNavigate();
   const [params, setParams] = useSearchParams();
   const colors = useThemeColors();
   const [setWrap, { w: W }] = useSize<HTMLDivElement>();
   const laneH = W < 640 ? 46 : 60;
-  const LANES_TOP = AXIS_H + STRIP_H + GAP * 2;
   const H = LANES_TOP + LANES.length * (laneH + GAP);
 
-  // the site-wide time lens narrows everything on this page (chart, overview, year counts and the feed) to its period
+  // the site-wide time lens narrows everything on this page (chart, overview, year counts, the feed and the tray) to its period
   const lensFilter = useLensFilter();
-  const items = useMemo(() => (lectures.data && letters.data ? buildItems(lectures.data.filter((l) => lensFilter.test(l.d)), letters.data.filter((l) => lensFilter.test(l.d))) : []), [lectures.data, letters.data, lensFilter]);
+  const items = useMemo(() => (rec.talks && letters.data ? buildItems(rec.talks.filter((l) => lensFilter.test(l.d)), letters.data.filter((l) => lensFilter.test(l.d))) : []), [rec.talks, letters.data, lensFilter]);
   const byDay = useMemo(() => { const m = new Map<number, Item[]>(); for (const it of items) { const a = m.get(it.day); if (a) a.push(it); else m.set(it.day, [it]); } return m; }, [items]);
-  const placeName = useMemo(() => new Map((places.data ?? []).map((p) => [p.slug, p.name])), [places.data]);
-  const stays = useMemo<StayX[]>(() => (journey.data ?? []).filter((s) => isIso(s.from) && isIso(s.to)).map((s) => ({ a: isoToMs(s.from), b: isoToMs(s.to) + DAY, s, name: placeName.get(s.place) ?? s.place.replace(/-/g, " ") })), [journey.data, placeName]);
-  const yearCounts = useMemo(() => { const c: Record<number, number> = {}; for (const it of items) { const y = new Date(it.ms).getUTCFullYear(); c[y] = (c[y] ?? 0) + 1; } return c; }, [items]);
+  const placeBy = useMemo(() => new Map((places.data ?? []).map((p) => [p.slug, p])), [places.data]);
+  const stays = useMemo<StayX[]>(() => (journey.data ?? []).filter((s) => isIso(s.from) && isIso(s.to)).map((s) => {
+    const p = placeBy.get(s.place);
+    return { a: isoToMs(s.from), b: isoToMs(s.to) + DAY, s, name: p?.name ?? s.place.replace(/-/g, " "), region: regionOf(p?.country), geo: p && p.lat != null && p.lng != null ? { lat: p.lat, lng: p.lng } : null };
+  }), [journey.data, placeBy]);
+  const legs = useMemo<Leg[]>(() => {
+    const out: Leg[] = [];
+    for (let i = 1; i < stays.length; i++) {
+      const from = stays[i - 1], cur = stays[i], move = from.s.place !== cur.s.place;
+      if (!move && cur.a <= from.b) continue;
+      out.push({ a: from.b, b: Math.max(from.b, cur.a), from, to: cur, move, km: move && from.geo && cur.geo ? distanceKm(from.geo, cur.geo) : null });
+    }
+    return out;
+  }, [stays]);
+  const journeyCount = useMemo(() => legs.filter((l) => l.move).length, [legs]);
+  /** Key dates: the five anchors, plus the first letter and the first talk this collection holds (read from the indexes, whatever the lens). */
+  const events = useMemo<KeyDate[]>(() => {
+    const out: KeyDate[] = ANCHORS.map((e) => ({ ...e, ms: isoToMs(e.date) }));
+    let firstLetter: LetterStub | null = null, firstTalk: LectureStub | null = null;
+    for (const l of letters.data ?? []) if (isIso(l.d) && (!firstLetter || l.d < firstLetter.d!)) firstLetter = l;
+    for (const l of rec.talks ?? []) if (isIso(l.d) && (!firstTalk || l.d < firstTalk.d!)) firstTalk = l;
+    if (firstLetter) out.push({ date: firstLetter.d!, ms: isoToMs(firstLetter.d!), label: `Earliest dated letter in this collection${firstLetter.loc ? ` (${firstLetter.loc})` : ""}`, short: "Earliest letter", from: "records" });
+    if (firstTalk) out.push({ date: firstTalk.d!, ms: isoToMs(firstTalk.d!), label: `First recorded talk in this collection${firstTalk.loc ? ` (${firstTalk.loc})` : ""}`, short: "First recorded talk", from: "records" });
+    return out.sort((a, b) => a.ms - b.ms);
+  }, [letters.data, rec.talks]);
+  /** Records whose day (or month) is not known: they cannot sit on the axis, so they are listed beside it. */
+  const loose = useMemo(() => {
+    const dated: Loose[] = []; let undatedLetters = 0, undatedTalks = 0;
+    const inLens = (a: string, b: string) => !lensFilter.active || ((!lensFilter.to || a <= lensFilter.to) && (!lensFilter.from || b >= lensFilter.from));
+    for (const l of rec.talks ?? []) { const p = partialDate(l); if (p) { const [a, b] = partialSpan(p); if (inLens(a, b)) dated.push({ key: l.id, from: a, to: b, lec: l }); } else if (!l.d) undatedTalks++; }
+    for (const l of letters.data ?? []) { const p = partialDate(l); if (p) { const [a, b] = partialSpan(p); if (inLens(a, b)) dated.push({ key: l.id, from: a, to: b, let: l }); } else if (!l.d) undatedLetters++; }
+    dated.sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
+    return { dated, undatedLetters, undatedTalks };
+  }, [rec.talks, letters.data, lensFilter]);
+  const yearLanes = useMemo(() => { const c: Record<number, number[]> = {}; for (const it of items) { const y = new Date(it.ms).getUTCFullYear(); (c[y] ??= [0, 0, 0, 0, 0])[it.lane]++; } return c; }, [items]);
+  const yearCounts = useMemo(() => Object.fromEntries(Object.entries(yearLanes).map(([y, a]) => [y, a.reduce((p, n) => p + n, 0)])) as Record<number, number>, [yearLanes]);
   const maxYear = useMemo(() => Math.max(1, ...Object.values(yearCounts)), [yearCounts]);
 
   /* ---- state that lives outside React for 60fps drawing ---- */
   const lens = useTimeLens();
   const initial = useRef<[number, number]>((() => {
     const f = params.get("from"), t = params.get("to");
-    if (isIso(f) && isIso(t) && isoToMs(t) > isoToMs(f)) return clampDomain(isoToMs(f), isoToMs(t) + DAY);
+    if (isIso(f) && isIso(t) && isoToMs(t) >= isoToMs(f)) return clampDomain(isoToMs(f), isoToMs(t) + DAY);
     const y = Number(params.get("year"));      // ?year=YYYY (Explore charts, atlas links) is shorthand for that whole year
     if (Number.isInteger(y) && y >= YEARS[0] && y <= YEARS[YEARS.length - 1]) return clampDomain(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1));
-    if (isIso(lens.from) && isIso(lens.to) && isoToMs(lens.to) > isoToMs(lens.from)) return clampDomain(isoToMs(lens.from), isoToMs(lens.to) + DAY);
+    if (isIso(lens.from) && isIso(lens.to) && isoToMs(lens.to) >= isoToMs(lens.from)) return clampDomain(isoToMs(lens.from), isoToMs(lens.to) + DAY);
     return FULL;
   })());
   const yearsRef = useRef<HTMLDivElement>(null);
@@ -76,6 +172,8 @@ export default function TimelinePage() {
     const on = new Set(t.split(",")); return LANES.map((l) => on.has(l.key));
   });
   const [range, setRange] = useState<[number, number]>(initial.current);
+  const [armed, setArmed] = useState(false);       // the chart has focus: the wheel zooms it instead of scrolling the page
+  const [wheelHint, setWheelHint] = useState(false);
   const domainRef = useRef<[number, number]>(initial.current);
   const tRef = useRef<ZoomTransform>(zoomIdentity);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -85,9 +183,9 @@ export default function TimelinePage() {
   const zoomRef = useRef<ZoomBehavior<HTMLCanvasElement, unknown> | null>(null);
   const brushRef = useRef<BrushBehavior<unknown> | null>(null);
   const hoverRef = useRef<{ x: number; y: number; hit: Hit } | null>(null);
-  const rafRef = useRef(0); const tweenRef = useRef(0); const rangeTimer = useRef(0); const brushing = useRef(false);
-  const S = useRef({ W: 0, H: 0, laneH: 60, items, byDay, stays, colors, enabled });
-  S.current = { W, H, laneH, items, byDay, stays, colors, enabled };
+  const rafRef = useRef(0); const tweenRef = useRef(0); const rangeTimer = useRef(0); const hintTimer = useRef(0); const brushing = useRef(false);
+  const S = useRef({ W: 0, H: 0, laneH: 60, items, byDay, stays, legs, events, colors, enabled });
+  S.current = { W, H, laneH, items, byDay, stays, legs, events, colors, enabled };
   const x0 = useMemo(() => scaleUtc().domain(FULL).range([0, Math.max(W, 1)]), [W]);
 
   /* ---- drawing ---- */
@@ -101,56 +199,131 @@ export default function TimelinePage() {
     const x = tRef.current.rescaleX(x0);
     const [t0, t1] = x.domain().map(Number);
     const pxDay = x(DAY) - x(0);
-    const lanesTop = AXIS_H + STRIP_H + GAP * 2;
+    const mode = modeOf(pxDay);
     const hov = hoverRef.current;
+
+    // bands: every other year, then every other month, then every other day
+    ctx.fillStyle = alpha(c.ink, c.dark ? 0.05 : 0.04);
+    if (pxDay >= 60) { for (let d = Math.floor(t0 / DAY); d * DAY < t1; d++) if (d & 1) ctx.fillRect(x(d * DAY), AXIS_H, pxDay, s.H - AXIS_H); }
+    else if (pxDay >= 1.5) {
+      const d0 = new Date(t0);
+      for (let k = d0.getUTCFullYear() * 12 + d0.getUTCMonth(); ; k++) {
+        const a = Date.UTC(Math.floor(k / 12), k % 12, 1); if (a > t1) break;
+        if (k & 1) { const xa = x(a); ctx.fillRect(xa, AXIS_H, x(Date.UTC(Math.floor(k / 12), (k % 12) + 1, 1)) - xa, s.H - AXIS_H); }
+      }
+    } else if (pxDay * 365.25 >= 12) {
+      for (let y = new Date(t0).getUTCFullYear(); Date.UTC(y, 0, 1) < t1; y++) if (y & 1) { const xa = x(Date.UTC(y, 0, 1)); ctx.fillRect(xa, AXIS_H, x(Date.UTC(y + 1, 0, 1)) - xa, s.H - AXIS_H); }
+    }
 
     // lane backgrounds
     for (let i = 0; i < LANES.length; i++) {
-      const y = lanesTop + i * (s.laneH + GAP);
+      const y = LANES_TOP + i * (s.laneH + GAP);
       ctx.fillStyle = alpha(c.raised, c.dark ? 0.45 : 0.55);
       ctx.beginPath(); ctx.roundRect(0, y, s.W, s.laneH, 8); ctx.fill();
     }
     // axis + gridlines
-    const ticks = x.ticks(Math.max(3, Math.floor(s.W / 96))); const fmt = x.tickFormat();
-    ctx.font = "500 11px 'Inter Variable', ui-sans-serif, system-ui, sans-serif"; ctx.textBaseline = "middle";
-    for (const tk of ticks) {
-      const px = Math.round(x(tk)) + 0.5;
-      ctx.strokeStyle = alpha(c.faint, 0.22); ctx.lineWidth = 1;
+    ctx.textBaseline = "middle";
+    for (const tk of axisTicks(t0, t1, pxDay)) {
+      const px = Math.round(x(tk.t)) + 0.5;
+      ctx.strokeStyle = alpha(c.faint, tk.strong ? 0.4 : 0.2); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(px, AXIS_H - 6); ctx.lineTo(px, s.H); ctx.stroke();
-      ctx.fillStyle = c.muted; ctx.textAlign = px < 24 ? "left" : px > s.W - 24 ? "right" : "center";
-      ctx.fillText(fmt(tk), px, AXIS_H / 2 - 1);
+      ctx.font = `${tk.strong ? 600 : 500} 11px ${FONT}`;
+      ctx.fillStyle = tk.strong ? c.ink : c.muted; ctx.textAlign = px < 24 ? "left" : px > s.W - 24 ? "right" : "center";
+      ctx.fillText(tk.label, px, AXIS_H / 2 - 1);
     }
-    // journey strip
-    const sy = AXIS_H + GAP;
+
+    // key dates: a diamond, a hairline through the lanes, and a label where there is room
+    const evY = AXIS_H + EV_H / 2;
+    ctx.font = `600 10.5px ${FONT}`; ctx.textAlign = "left";
+    let labelEnd = -Infinity;
+    for (let i = 0; i < s.events.length; i++) {
+      const e = s.events[i]; const px = x(e.ms + DAY / 2);
+      if (px > s.W + 8) break;
+      if (px < -8) continue;
+      const hot = hov?.hit?.kind === "event" && hov.hit.ev === e;
+      ctx.strokeStyle = alpha(c.ink, hot ? 0.5 : 0.16); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(Math.round(px) + 0.5, evY + 5); ctx.lineTo(Math.round(px) + 0.5, s.H); ctx.stroke();
+      ctx.fillStyle = hot ? c.accent : c.ink;
+      ctx.beginPath(); ctx.moveTo(px, evY - 4.5); ctx.lineTo(px + 4.5, evY); ctx.lineTo(px, evY + 4.5); ctx.lineTo(px - 4.5, evY); ctx.closePath(); ctx.fill();
+      if (e.from === "records") { ctx.fillStyle = c.surface; ctx.beginPath(); ctx.moveTo(px, evY - 2); ctx.lineTo(px + 2, evY); ctx.lineTo(px, evY + 2); ctx.lineTo(px - 2, evY); ctx.closePath(); ctx.fill(); }
+      const next = s.events[i + 1]; const nextX = next ? x(next.ms + DAY / 2) : Infinity;
+      const lx = px + 9; const room = Math.min(nextX - 10, s.W - 4) - lx;
+      if (lx < labelEnd || room < 40) continue;
+      const label = ctx.measureText(e.label).width <= room ? e.label : ctx.measureText(e.short).width <= room ? e.short : "";
+      if (!label) continue;
+      ctx.fillStyle = hot ? c.ink : c.muted; ctx.fillText(label, lx, evY + 0.5); labelEnd = lx + ctx.measureText(label).width + 8;
+    }
+
+    // where he was: one block per stay, coloured by region and named where there is room
+    const sy = STRIP_TOP;
     ctx.fillStyle = alpha(c.raised, 0.5); ctx.beginPath(); ctx.roundRect(0, sy, s.W, STRIP_H, 6); ctx.fill();
     ctx.save(); ctx.beginPath(); ctx.roundRect(0, sy, s.W, STRIP_H, 6); ctx.clip();
-    ctx.textAlign = "left";
+    ctx.textAlign = "left"; ctx.font = `600 11px ${FONT}`;
     for (const st of s.stays) {
       if (st.b < t0 || st.a > t1) continue;
-      const xa = x(st.a), xb = x(st.b); const w = Math.max(1, xb - xa - (pxDay > 2 ? 1 : 0));
+      const xa = x(st.a), xb = x(st.b); const w = Math.max(1, xb - xa - (xb - xa > 5 ? 1.5 : 0));
       const hot = hov?.hit?.kind === "stay" && hov.hit.st === st;
-      const col = placeColor(st.s.place, c);
-      ctx.fillStyle = alpha(col, hot ? 0.95 : 0.62); ctx.fillRect(xa, sy, w, STRIP_H);
+      ctx.fillStyle = alpha(c[REGIONS[st.region].color], hot ? 1 : 0.86); ctx.fillRect(xa, sy, w, STRIP_H);
       if (w > 34) {
-        const vis0 = Math.max(xa, 0), vis1 = Math.min(xb, s.W); const room = vis1 - vis0 - 10;
+        const vis0 = Math.max(xa, 0), vis1 = Math.min(xa + w, s.W); const room = vis1 - vis0 - 10;
         if (room > 24) {
-          let label = st.name; let tw = ctx.measureText(label).width;
-          if (tw > room) { while (label.length > 3 && ctx.measureText(label + "…").width > room) label = label.slice(0, -1); label = label.length > 3 ? label + "…" : ""; tw = room; }
-          if (label) { ctx.fillStyle = c.dark ? c.bg : c.surface; ctx.font = "600 11px 'Inter Variable', ui-sans-serif, system-ui, sans-serif"; ctx.fillText(label, vis0 + 5, sy + STRIP_H / 2 + 0.5); }
+          let label = st.name;
+          if (ctx.measureText(label).width > room) { while (label.length > 3 && ctx.measureText(label + "…").width > room) label = label.slice(0, -1); label = label.length > 3 ? label + "…" : ""; }
+          if (label) { ctx.fillStyle = c.dark ? c.bg : c.surface; ctx.fillText(label, vis0 + 5, sy + STRIP_H / 2 + 0.5); }
         }
       }
+    }
+    // the journeys between stays (dashed, with an arrow) and stretches without dated records in one place (dotted)
+    for (const lg of s.legs) {
+      if (lg.b < t0 || lg.a > t1) continue;
+      const xa = x(lg.a), xb = x(lg.b); if (xb - xa < 6) continue;
+      const y = Math.round(sy + STRIP_H / 2) + 0.5; const hot = hov?.hit?.kind === "leg" && hov.hit.leg === lg;
+      ctx.strokeStyle = lg.move ? (hot ? c.ink : c.muted) : alpha(c.faint, hot ? 1 : 0.8); ctx.lineWidth = lg.move ? 1.25 : 1; ctx.setLineDash(lg.move ? [5, 3] : [1.5, 3.5]);
+      ctx.beginPath(); ctx.moveTo(xa + 2, y); ctx.lineTo(xb - (lg.move ? 5 : 2), y); ctx.stroke(); ctx.setLineDash([]);
+      if (lg.move && xb - xa >= 14) { ctx.fillStyle = hot ? c.ink : c.muted; ctx.beginPath(); ctx.moveTo(xb - 2, y); ctx.lineTo(xb - 8, y - 3.5); ctx.lineTo(xb - 8, y + 3.5); ctx.closePath(); ctx.fill(); }
     }
     ctx.restore();
 
     // marks
     const i0 = lowerBound(s.items, t0 - DAY), i1 = lowerBound(s.items, t1 + DAY);
-    const dotMode = pxDay >= 7;
-    if (dotMode) {
+    if (mode === "pills") {
+      const rows = Math.max(1, Math.floor((s.laneH - 6) / PILL_STEP));
+      ctx.font = `500 11px ${FONT}`; ctx.textAlign = "left";
+      for (let d = Math.floor(t0 / DAY); d <= Math.floor(t1 / DAY); d++) {
+        const list = s.byDay.get(d); if (!list) continue;
+        const px = x(d * DAY) + 3, pw = pxDay - 6;
+        for (let ln = 0; ln < LANES.length; ln++) {
+          let n = 0; for (const it of list) if (it.lane === ln) n++;
+          if (!n) continue;
+          const col = c[LANES[ln].color] as string; const on = s.enabled[ln];
+          const base = LANES_TOP + ln * (s.laneH + GAP) + s.laneH - 4;
+          const shown = n > rows ? rows - 1 : n; let k = 0;
+          const tx = Math.max(px + 8, 6);
+          for (const it of list) {
+            if (it.lane !== ln) continue;
+            if (k >= shown) break;
+            const y = base - k * PILL_STEP - PILL_H; const hot = hov?.hit?.kind === "item" && hov.hit.it === it;
+            ctx.fillStyle = alpha(col, on ? (hot ? 0.45 : 0.24) : 0.08); ctx.beginPath(); ctx.roundRect(px, y, pw, PILL_H, 4); ctx.fill();
+            ctx.fillStyle = alpha(col, on ? 1 : 0.3); ctx.beginPath(); ctx.roundRect(px, y, 3, PILL_H, [4, 0, 0, 4]); ctx.fill();
+            ctx.save(); ctx.beginPath(); ctx.rect(px + 4, y, pw - 8, PILL_H); ctx.clip();
+            ctx.fillStyle = on ? c.ink : c.faint; ctx.fillText(itemTitle(it), tx, y + PILL_H / 2 + 0.5); ctx.restore();
+            k++;
+          }
+          if (n > shown) {
+            const y = base - shown * PILL_STEP - PILL_H; const hot = hov?.hit?.kind === "day" && hov.hit.day === d && hov.hit.lane === ln;
+            ctx.strokeStyle = alpha(col, on ? (hot ? 1 : 0.7) : 0.25); ctx.lineWidth = 1; ctx.setLineDash([3, 2]);
+            ctx.beginPath(); ctx.roundRect(px + 0.5, y + 0.5, pw - 1, PILL_H - 1, 4); ctx.stroke(); ctx.setLineDash([]);
+            ctx.save(); ctx.beginPath(); ctx.rect(px + 4, y, pw - 8, PILL_H); ctx.clip();
+            ctx.fillStyle = on ? (hot ? c.ink : c.muted) : c.faint; ctx.fillText(`+${n - shown} more — open the day`, tx, y + PILL_H / 2 + 0.5); ctx.restore();
+          }
+        }
+      }
+    } else if (mode === "dots") {
       const r = Math.min(4.6, Math.max(2.3, pxDay / 2 - 1.2));
       const maxStack = [0, 0, 0, 0, 0];
       for (let i = i0; i < i1; i++) { const it = s.items[i]; if (it.stack > maxStack[it.lane]) maxStack[it.lane] = it.stack; }
       for (let ln = 0; ln < LANES.length; ln++) {
-        const yb = lanesTop + ln * (s.laneH + GAP) + s.laneH - 5 - r;
+        const yb = LANES_TOP + ln * (s.laneH + GAP) + s.laneH - 5 - r;
         const step = Math.min(2 * r + 1.5, maxStack[ln] > 0 ? (s.laneH - 12 - 2 * r) / maxStack[ln] : 99);
         ctx.fillStyle = alpha(c[LANES[ln].color] as string, s.enabled[ln] ? 0.92 : 0.18);
         ctx.beginPath();
@@ -162,37 +335,45 @@ export default function TimelinePage() {
         ctx.fill();
       }
       if (hov?.hit?.kind === "item") {
-        const it = hov.hit.it; const yb = lanesTop + it.lane * (s.laneH + GAP) + s.laneH - 5 - r;
+        const it = hov.hit.it; const yb = LANES_TOP + it.lane * (s.laneH + GAP) + s.laneH - 5 - r;
         const step = Math.min(2 * r + 1.5, maxStack[it.lane] > 0 ? (s.laneH - 12 - 2 * r) / maxStack[it.lane] : 99);
         ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x(it.ms) + pxDay / 2, yb - it.stack * step, r + 2.5, 0, Math.PI * 2); ctx.stroke();
       }
     } else {
-      const binDays = Math.max(1, Math.ceil(3 / pxDay));
+      const binDays = binDaysFor(pxDay);
       const b0 = Math.floor(t0 / DAY / binDays) - 1, nb = Math.ceil((t1 - t0) / DAY / binDays) + 3;
-      const counts = LANES.map(() => new Uint16Array(nb)); const mx = [1, 1, 1, 1, 1];
+      const counts = LANES.map(() => new Uint16Array(nb)); const mx = [0, 0, 0, 0, 0];
       for (let i = i0; i < i1; i++) { const it = s.items[i]; const b = Math.floor(it.day / binDays) - b0; if (b < 0 || b >= nb) continue; const v = ++counts[it.lane][b]; if (v > mx[it.lane]) mx[it.lane] = v; }
       const bw = binDays * pxDay;
+      ctx.font = `500 10px ${FONT}`; ctx.textAlign = "right";
       for (let ln = 0; ln < LANES.length; ln++) {
-        const yb = lanesTop + ln * (s.laneH + GAP) + s.laneH - 3; const maxH = s.laneH - 16;
+        if (!mx[ln]) continue;
+        const top = LANES_TOP + ln * (s.laneH + GAP); const yb = top + s.laneH - 3; const maxH = s.laneH - 19;
         ctx.fillStyle = alpha(c[LANES[ln].color] as string, s.enabled[ln] ? 0.9 : 0.16);
         const cs = counts[ln];
         for (let b = 0; b < nb; b++) {
           if (!cs[b]) continue;
           const h = Math.max(2, (cs[b] / mx[ln]) * maxH);
-          const bx = x((b + b0) * binDays * DAY);
-          ctx.fillRect(bx, yb - h, Math.max(1, bw - (bw > 3 ? 1 : 0)), h);
+          ctx.fillRect(x((b + b0) * binDays * DAY), yb - h, Math.max(1, bw - (bw > 3 ? 1 : 0)), h);
         }
+        // the scale: bar heights are relative to the tallest bar of the lane in view
+        ctx.fillStyle = c.faint; ctx.fillText(`tallest bar: ${nf(mx[ln])} in ${binLabel(binDays)}`, s.W - 7, top + 8.5);
       }
       if (hov?.hit?.kind === "bin") {
-        const y = lanesTop + hov.hit.lane * (s.laneH + GAP);
+        const y = LANES_TOP + hov.hit.lane * (s.laneH + GAP);
         ctx.fillStyle = alpha(c.ink, 0.1); ctx.fillRect(x(hov.hit.a), y, Math.max(2, x(hov.hit.b) - x(hov.hit.a)), s.laneH);
       }
     }
-    // crosshair
+    // crosshair with the date under the pointer
     if (hov) {
       const px = Math.round(hov.x) + 0.5;
       ctx.strokeStyle = alpha(c.accent, 0.7); ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(px, AXIS_H); ctx.lineTo(px, s.H); ctx.stroke(); ctx.setLineDash([]);
+      const t = x.invert(hov.x).getTime(); const label = (pxDay >= 1.5 ? F_FULL : F_MY).format(t);
+      ctx.font = `600 11px ${FONT}`; ctx.textAlign = "center";
+      const tw = ctx.measureText(label).width + 14; const bx = Math.min(Math.max(px - tw / 2, 0), s.W - tw);
+      ctx.fillStyle = c.ink; ctx.beginPath(); ctx.roundRect(bx, 3, tw, AXIS_H - 6, 6); ctx.fill();
+      ctx.fillStyle = c.bg; ctx.fillText(label, bx + tw / 2, AXIS_H / 2 + 0.5);
     }
   }, [x0]);
   const schedule = useCallback(() => { if (!rafRef.current) rafRef.current = requestAnimationFrame(() => { rafRef.current = 0; draw(); }); }, [draw]);
@@ -216,7 +397,7 @@ export default function TimelinePage() {
         ctx.fillRect(b * bw, y - h, Math.max(1, bw - 0.5), h); y -= h;
       }
     }
-    ctx.font = "500 10px 'Inter Variable', ui-sans-serif, system-ui, sans-serif"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
+    ctx.font = `500 10px ${FONT}`; ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
     const every = s.W < 520 ? 10 : s.W < 900 ? 5 : 2;
     for (let y = 1950; y <= 1977; y++) {
       if (y % every) continue; const px = x0(Date.UTC(y, 0, 1));
@@ -239,7 +420,7 @@ export default function TimelinePage() {
     const start = performance.now(); const dur = 520;
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / dur), e = easeCubicInOut(t);
-      // interpolate span geometrically so zooming feels even
+      // interpolate the span geometrically so zooming feels even
       const span = Math.exp(Math.log(b0 - a0) + (Math.log(b1 - a1) - Math.log(b0 - a0)) * e);
       const mid = (a0 + b0) / 2 + ((a1 + b1) / 2 - (a0 + b0) / 2) * e;
       applyDomain(mid - span / 2, mid + span / 2);
@@ -253,22 +434,42 @@ export default function TimelinePage() {
   /* ---- hit testing ---- */
   const hitTest = useCallback((mx: number, my: number): Hit => {
     const s = S.current; const x = tRef.current.rescaleX(x0); const pxDay = x(DAY) - x(0);
-    const t = x.invert(mx).getTime(); const lanesTop = AXIS_H + STRIP_H + GAP * 2;
-    if (my >= AXIS_H + GAP && my <= AXIS_H + GAP + STRIP_H) { for (const st of s.stays) if (t >= st.a && t < st.b) return { kind: "stay", st }; return null; }
-    const ln = Math.floor((my - lanesTop) / (s.laneH + GAP));
-    if (ln < 0 || ln >= LANES.length || my - lanesTop - ln * (s.laneH + GAP) > s.laneH) return null;
-    if (pxDay >= 7) {
+    const t = x.invert(mx).getTime();
+    if (my >= AXIS_H && my < AXIS_H + EV_H) {
+      let best: KeyDate | null = null, bd = 10;
+      for (const e of s.events) { const d = Math.abs(x(e.ms + DAY / 2) - mx); if (d < bd) { bd = d; best = e; } }
+      return best ? { kind: "event", ev: best } : null;
+    }
+    if (my >= STRIP_TOP && my <= STRIP_TOP + STRIP_H) {
+      for (const st of s.stays) if (t >= st.a && t < st.b) return { kind: "stay", st };
+      for (const lg of s.legs) if (t >= lg.a && t < lg.b && x(lg.b) - x(lg.a) >= 6) return { kind: "leg", leg: lg };
+      return null;
+    }
+    const ln = Math.floor((my - LANES_TOP) / (s.laneH + GAP));
+    if (ln < 0 || ln >= LANES.length || my - LANES_TOP - ln * (s.laneH + GAP) > s.laneH) return null;
+    const mode = modeOf(pxDay);
+    if (mode === "pills") {
+      const day = Math.floor(t / DAY); const list = (s.byDay.get(day) ?? []).filter((it) => it.lane === ln);
+      const px = x(day * DAY);
+      if (!list.length || mx < px + 3 || mx > px + pxDay - 3) return null;
+      const rows = Math.max(1, Math.floor((s.laneH - 6) / PILL_STEP)); const shown = list.length > rows ? rows - 1 : list.length;
+      const base = LANES_TOP + ln * (s.laneH + GAP) + s.laneH - 4; const k = Math.floor((base - my) / PILL_STEP);
+      if (k < 0) return null;
+      if (k < shown) return { kind: "item", it: list[k] };
+      return list.length > shown && k === shown ? { kind: "day", day, lane: ln, n: list.length } : null;
+    }
+    if (mode === "dots") {
       const day = Math.floor(t / DAY); const list = (s.byDay.get(day) ?? []).filter((it) => it.lane === ln);
       if (!list.length) return null;
       const r = Math.min(4.6, Math.max(2.3, pxDay / 2 - 1.2));
       const [t0, t1] = x.domain().map(Number); let maxStack = 0;
       for (let i = lowerBound(s.items, t0 - DAY), e = lowerBound(s.items, t1 + DAY); i < e; i++) if (s.items[i].lane === ln && s.items[i].stack > maxStack) maxStack = s.items[i].stack;
       const step = Math.min(2 * r + 1.5, maxStack > 0 ? (s.laneH - 12 - 2 * r) / maxStack : 99);
-      const yb = lanesTop + ln * (s.laneH + GAP) + s.laneH - 5 - r;
+      const yb = LANES_TOP + ln * (s.laneH + GAP) + s.laneH - 5 - r;
       const idx = Math.max(0, Math.min(list.length - 1, Math.round((yb - my) / step)));
       return { kind: "item", it: list[idx] };
     }
-    const binDays = Math.max(1, Math.ceil(3 / pxDay)); const b = Math.floor(t / DAY / binDays);
+    const binDays = binDaysFor(pxDay); const b = Math.floor(t / DAY / binDays);
     const a = b * binDays * DAY, e = a + binDays * DAY; let n = 0;
     for (let i = lowerBound(s.items, a), end = lowerBound(s.items, e); i < end; i++) if (s.items[i].lane === ln) n++;
     return n ? { kind: "bin", lane: ln, a, b: e, n } : null;
@@ -283,14 +484,31 @@ export default function TimelinePage() {
       h2.textContent = `${it.lec ? catLabel(it.lec.cat || "talk") : "Letter"} · ${fmtDate(msToIso(it.ms))}${(it.lec?.loc ?? it.let?.loc) ? ` · ${it.lec?.loc ?? it.let?.loc}` : ""}`;
       h3.textContent = "Click to open";
     } else if (hit.kind === "bin") {
-      h1.textContent = `${nf(hit.n)} ${hit.n === 1 ? LANES[hit.lane].one.toLowerCase() : LANES[hit.lane].label.toLowerCase()}`;
+      h1.textContent = `${nf(hit.n)} ${laneWord(hit.lane, hit.n)}`;
       h2.textContent = fmtRange(msToIso(hit.a), msToIso(hit.b - DAY)); h3.textContent = "Click to zoom in";
+    } else if (hit.kind === "day") {
+      h1.textContent = `${nf(hit.n)} ${laneWord(hit.lane, hit.n)} on this day`;
+      h2.textContent = fmtDate(msToIso(hit.day * DAY), { weekday: "long", day: "numeric", month: "long", year: "numeric" }); h3.textContent = "Click to open the day";
+    } else if (hit.kind === "event") {
+      h1.textContent = hit.ev.label; h2.textContent = fmtDate(hit.ev.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      h3.textContent = hit.ev.from === "records" ? "From the records · click to go there" : "From the biography · click to go there";
+    } else if (hit.kind === "leg") {
+      const lg = hit.leg; const days = Math.round((lg.b - lg.a) / DAY);
+      if (lg.move) {
+        h1.textContent = `${lg.from.name} → ${lg.to.name}`;
+        h2.textContent = `Last record in ${lg.from.name} ${shortDate(msToIso(lg.a - DAY))}, first in ${lg.to.name} ${shortDate(msToIso(lg.b))}`;
+        h3.textContent = `${days > 0 ? `${nf(days)} day${days === 1 ? "" : "s"} without dated records` : "consecutive days"}${lg.km ? ` · about ${nf(Math.round(lg.km / 10) * 10)} km apart` : ""}`;
+      } else {
+        h1.textContent = "No dated records"; h2.textContent = `${fmtRange(msToIso(lg.a), msToIso(lg.b - DAY))} · ${nf(days)} day${days === 1 ? "" : "s"}`;
+        h3.textContent = `Before and after: ${lg.from.name}`;
+      }
     } else {
-      h1.textContent = hit.st.name; h2.textContent = `${fmtRange(hit.st.s.from, hit.st.s.to)} · ${Math.round((hit.st.b - hit.st.a) / DAY)} day${hit.st.b - hit.st.a > DAY ? "s" : ""}`;
-      h3.textContent = `${nf(hit.st.s.n)} item${hit.st.s.n === 1 ? "" : "s"} · click for the place`;
+      const st = hit.st; const n = lowerBound(S.current.items, st.b) - lowerBound(S.current.items, st.a); const days = Math.round((st.b - st.a) / DAY);
+      h1.textContent = st.name; h2.textContent = `${fmtRange(st.s.from, st.s.to)} · ${nf(days)} day${days === 1 ? "" : "s"}`;
+      h3.textContent = `${nf(n)} talk${n === 1 ? "" : "s"} and letter${n === 1 ? "" : "s"} · click for the place`;
     }
-    const W = S.current.W; const left = Math.min(Math.max(mx, 110), Math.max(110, W - 110));
-    el.style.opacity = "1"; el.style.left = `${left}px`; el.style.top = `${Math.max(my - 14, 60)}px`;
+    const W = S.current.W; const left = Math.min(Math.max(mx, 120), Math.max(120, W - 120));
+    el.style.opacity = "1"; el.style.left = `${left}px`; el.style.top = `${Math.max(my - 14, 64)}px`;
   }, []);
 
   /* ---- zoom + brush wiring ---- */
@@ -299,7 +517,14 @@ export default function TimelinePage() {
     const sel = select(cv);
     const z = d3zoom<HTMLCanvasElement, unknown>()
       .scaleExtent([1, (FULL[1] - FULL[0]) / MIN_SPAN]).translateExtent([[0, 0], [W, H]]).extent([[0, 0], [W, H]])
-      .filter((e: Event) => (e.type === "wheel" ? Math.abs((e as WheelEvent).deltaY) >= Math.abs((e as WheelEvent).deltaX) : !(e as MouseEvent).button))
+      .wheelDelta((e: WheelEvent) => -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.002) * (e.ctrlKey ? 10 : 2))
+      .filter((e: Event) => {
+        if (e.type !== "wheel") return !(e as MouseEvent).button;
+        const w = e as WheelEvent;
+        if (Math.abs(w.deltaY) < Math.abs(w.deltaX)) return false;                              // a sideways wheel pans (below)
+        if (!(w.ctrlKey || w.metaKey || document.activeElement === cv)) return false;           // until the chart is in use, the wheel scrolls the page
+        return !(w.deltaY > 0 && tRef.current.k <= 1.0001);                                     // all years already in view: scroll on
+      })
       .on("zoom", (e) => {
         tRef.current = e.transform as ZoomTransform;
         const x = tRef.current.rescaleX(x0); const d = x.domain().map(Number) as [number, number];
@@ -307,10 +532,14 @@ export default function TimelinePage() {
         if (e.sourceEvent) { hoverRef.current = null; if (tipRef.current) tipRef.current.style.opacity = "0"; cancelAnimationFrame(tweenRef.current); }
         schedule();
         if (!brushing.current && brushGRef.current && brushRef.current) select(brushGRef.current).call(brushRef.current.move as never, [x0(d[0]), x0(d[1])]);
-        window.clearTimeout(rangeTimer.current); rangeTimer.current = window.setTimeout(() => setRange(d), 110);
+        // the React side (header, feed, URL) follows a moment later, as a transition, so it never blocks a frame
+        window.clearTimeout(rangeTimer.current); rangeTimer.current = window.setTimeout(() => startTransition(() => setRange(d)), 110);
       });
     zoomRef.current = z; sel.call(z).on("dblclick.zoom", null);
-    const onWheel = (e: WheelEvent) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); z.translateBy(sel, -e.deltaX / tRef.current.k, 0); } };
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); z.translateBy(sel, -e.deltaX / tRef.current.k, 0); return; }
+      if (!(e.ctrlKey || e.metaKey || document.activeElement === cv)) { setWheelHint(true); window.clearTimeout(hintTimer.current); hintTimer.current = window.setTimeout(() => setWheelHint(false), 1800); }
+    };
     cv.addEventListener("wheel", onWheel, { passive: false });
 
     const brush = brushX().extent([[0, 0], [W, OV_H - 12]]).on("start brush end", (e) => {
@@ -330,29 +559,32 @@ export default function TimelinePage() {
     }
     applyDomain(domainRef.current[0], domainRef.current[1]);
     drawOverview();
-    return () => { sel.on(".zoom", null); cv.removeEventListener("wheel", onWheel); cancelAnimationFrame(tweenRef.current); window.clearTimeout(rangeTimer.current); };
+    return () => { sel.on(".zoom", null); cv.removeEventListener("wheel", onWheel); cancelAnimationFrame(tweenRef.current); window.clearTimeout(rangeTimer.current); window.clearTimeout(hintTimer.current); };
   }, [W, H, x0, schedule, applyDomain, drawOverview]);
-  useEffect(() => { schedule(); drawOverview(); }, [items, stays, colors, enabled, laneH, schedule, drawOverview]);
+  useEffect(() => { schedule(); drawOverview(); }, [items, stays, legs, events, colors, enabled, laneH, schedule, drawOverview]);
+  useEffect(() => { let live = true; void document.fonts?.ready.then(() => { if (live) { schedule(); drawOverview(); } }); return () => { live = false; }; }, [schedule, drawOverview]);
   useEffect(() => () => { cancelAnimationFrame(rafRef.current); rafRef.current = 0; }, []);
 
   /* ---- URL sync ---- */
   const lanesKey = enabled.every(Boolean) ? "" : LANES.filter((_, i) => enabled[i]).map((l) => l.key).join(",");
   useEffect(() => {
-    const isFull = range[0] <= FULL[0] + DAY && range[1] >= FULL[1] - DAY;
+    const isFull = range[0] <= FULL[0] + DAY / 2 && range[1] >= FULL[1] - DAY / 2;
     const next = new URLSearchParams(window.location.search);
     next.delete("year");      // the alias has been turned into the period by now; from/to carry it from here on
-    if (isFull) { next.delete("from"); next.delete("to"); } else { next.set("from", msToIso(range[0])); next.set("to", msToIso(range[1] - DAY)); }
+    if (isFull) { next.delete("from"); next.delete("to"); } else { next.set("from", msToIso(range[0])); next.set("to", msToIso(Math.max(range[0], range[1] - DAY))); }
     if (lanesKey) next.set("types", lanesKey); else next.delete("types");
     if (next.toString() !== new URLSearchParams(window.location.search).toString()) setParams(next, { replace: true, preventScrollReset: true });
   }, [range, lanesKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* ---- feed ---- */
+  /* ---- what is in view ---- */
+  const fromIso = msToIso(range[0]), toIso = msToIso(Math.max(range[0], range[1] - DAY));
   const feed = useMemo(() => {
     const i0 = lowerBound(items, Math.floor(range[0] / DAY) * DAY), i1 = lowerBound(items, range[1]);
     const out: Item[] = []; const counts = [0, 0, 0, 0, 0];
     for (let i = i0; i < i1; i++) { const it = items[i]; counts[it.lane]++; if (enabled[it.lane]) out.push(it); }
     return { list: out, counts };
   }, [items, range, enabled]);
+  const looseHere = useMemo(() => loose.dated.filter((p) => p.from <= toIso && p.to >= fromIso && enabled[p.lec ? laneOfCat(p.lec.cat) : 0]), [loose, fromIso, toIso, enabled]);
   const jumpNearest = () => {
     if (!items.length) return; const mid = (range[0] + range[1]) / 2; const i = Math.min(items.length - 1, lowerBound(items, mid));
     const it = items[i]; flyTo(it.ms - 45 * DAY, it.ms + 45 * DAY);
@@ -369,48 +601,62 @@ export default function TimelinePage() {
     const r = e.currentTarget.getBoundingClientRect(); const hit = hitTest(e.clientX - r.left, e.clientY - r.top);
     if (!hit) return;
     if (hit.kind === "item") nav(itemHref(hit.it));
+    else if (hit.kind === "day") nav(to.day(msToIso(hit.day * DAY)));
     else if (hit.kind === "stay") nav(to.place(hit.st.s.place));
+    else if (hit.kind === "event") flyTo(hit.ev.ms - 10 * DAY, hit.ev.ms + 11 * DAY);
+    else if (hit.kind === "leg") { const pad = Math.max(3 * DAY, (hit.leg.b - hit.leg.a) * 0.6); flyTo(hit.leg.a - pad, hit.leg.b + pad); }
     else { const mid = (hit.a + hit.b) / 2; const span = Math.max(40 * DAY, (domainRef.current[1] - domainRef.current[0]) / 8); flyTo(mid - span / 2, mid + span / 2); }
   };
-  const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") { e.preventDefault(); panBy(-0.25); } else if (e.key === "ArrowRight") { e.preventDefault(); panBy(0.25); }
-    else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomBy(2); } else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomBy(0.5); }
-    else if (e.key === "Home" || e.key === "0") { e.preventDefault(); flyTo(FULL[0], FULL[1]); }
+  const onKey = (e: React.KeyboardEvent<HTMLCanvasElement>) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (k === "ArrowLeft" || k === "ArrowRight") { e.preventDefault(); panBy((k === "ArrowLeft" ? -1 : 1) * (e.shiftKey ? 1 : 0.25)); }
+    else if (k === "PageUp" || k === "PageDown") { e.preventDefault(); panBy(k === "PageUp" ? -1 : 1); }
+    else if (k === "+" || k === "=" || k === "ArrowUp") { e.preventDefault(); zoomBy(2); }
+    else if (k === "-" || k === "_" || k === "ArrowDown") { e.preventDefault(); zoomBy(0.5); }
+    else if (k === "Home" || k === "0") { e.preventDefault(); flyTo(FULL[0], FULL[1]); }
+    else if (k === "Escape") e.currentTarget.blur();
   };
 
-  const loading = lectures.isLoading || letters.isLoading; const error = lectures.error ?? letters.error;
-  const spanDays = Math.round((range[1] - range[0]) / DAY);
+  const loading = rec.isLoading || letters.isLoading; const error = rec.error ?? letters.error;
+  const spanDays = Math.max(1, Math.round((range[1] - range[0]) / DAY));
   const activeYear = spanDays <= 366 && new Date(range[0] + DAY).getUTCFullYear() === new Date(range[1] - 2 * DAY).getUTCFullYear() ? new Date(range[0] + DAY).getUTCFullYear() : null;
-  const dotMode = W > 0 && (W / spanDays) >= 7;
-  const fromIso = msToIso(range[0]), toIso = msToIso(range[1] - DAY);
-  const isFullRange = range[0] <= FULL[0] + DAY && range[1] >= FULL[1] - DAY;
+  const pxDayNow = W > 0 ? W / ((range[1] - range[0]) / DAY) : 0; const mode = modeOf(pxDayNow);
+  const isFullRange = range[0] <= FULL[0] + DAY / 2 && range[1] >= FULL[1] - DAY / 2;
   const lensOn = !!(lens.from || lens.to); const lensHere = lens.from === fromIso && lens.to === toIso;
+  const total = feed.counts.reduce((a, b) => a + b, 0);
   useEffect(() => { // keep the active (or, initially, the busiest late) years in view on narrow screens
     const el = yearsRef.current; if (!el) return;
     const b = el.querySelector<HTMLElement>(`[data-year="${activeYear ?? 1973}"]`);
     if (b) el.scrollLeft = b.offsetLeft - el.clientWidth / 2 + b.clientWidth / 2;
   }, [activeYear, W]);
+  const goDate = (iso: string) => { if (isIso(iso)) { const ms = isoToMs(iso); if (ms >= FULL[0] && ms < FULL[1]) flyTo(ms - 3 * DAY, ms + 4 * DAY); } };
 
   return (
     <Page wide>
-      <PageHeader eyebrow="Time" title="Master timeline" lede="Thirty-one years of letters, classes, morning walks and conversations on one axis — zoom from decades down to single days, and see where Śrīla Prabhupāda was at every moment." />
+      <PageHeader eyebrow="Time" title="Master timeline" lede="Thirty-one years of letters, classes, morning walks and conversations on one axis — zoom from decades down to a single day, and see where Śrīla Prabhupāda was at every moment." />
       {error ? <ErrorState error={error} /> : (
         <>
           <LensBanner className="mb-4" />
           <div className="card overflow-hidden p-3 sm:p-4">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <div className="min-w-0 flex-1 basis-full sm:basis-0">
-                <div className="font-display text-xl font-semibold tabular-nums text-ink sm:text-2xl">{fmtRange(msToIso(range[0]), msToIso(range[1] - DAY))}</div>
-                <div className="text-xs text-muted tabular-nums">{nf(feed.counts.reduce((a, b) => a + b, 0))} items · {nf(spanDays)} days · {dotMode ? "each dot is one talk or letter" : "bars show density — zoom in for single items"}</div>
+                <h2 className="font-display text-xl font-semibold tabular-nums text-ink sm:text-2xl">{fmtRange(fromIso, toIso)}</h2>
+                <div className="text-xs text-muted tabular-nums">
+                  {nf(total)} {total === 1 ? "talk or letter" : "talks and letters"} · {nf(spanDays)} {spanDays === 1 ? "day" : "days"} · {mode === "bars" ? `each bar counts ${binLabel(binDaysFor(pxDayNow || 0.1))}` : mode === "dots" ? "each dot is one talk or letter" : "each label is one talk or letter"}
+                  {spanDays === 1 && <> · <Link to={to.day(fromIso)} className="font-medium text-accent hover:underline">Open the day <ArrowRight className="inline size-3" aria-hidden /></Link></>}
+                </div>
               </div>
-              <button type="button" className={iconBtn} aria-label="Pan earlier" onClick={() => panBy(-0.5)}><ChevronLeft className="size-4" /></button>
-              <button type="button" className={iconBtn} aria-label="Pan later" onClick={() => panBy(0.5)}><ChevronRight className="size-4" /></button>
-              <button type="button" className={iconBtn} aria-label="Zoom out" onClick={() => zoomBy(0.4)}><Minus className="size-4" /></button>
-              <button type="button" className={iconBtn} aria-label="Zoom in" onClick={() => zoomBy(2.5)}><Plus className="size-4" /></button>
-              <button type="button" className={iconBtn} aria-label="Show all years" onClick={() => flyTo(FULL[0], FULL[1])}><Maximize2 className="size-4" /></button>
+              <input type="date" aria-label="Go to a date" title="Go to a date" min="1947-01-01" max="1977-12-31" defaultValue="" onChange={(e) => goDate(e.target.value)}
+                className="h-9 rounded-full border border-line bg-surface px-3 text-xs tabular-nums text-ink focus-visible:outline-2 focus-visible:outline-accent" />
+              <button type="button" className={iconBtn} aria-label="Pan earlier" title="Earlier" onClick={() => panBy(-0.5)}><ChevronLeft className="size-4" /></button>
+              <button type="button" className={iconBtn} aria-label="Pan later" title="Later" onClick={() => panBy(0.5)}><ChevronRight className="size-4" /></button>
+              <button type="button" className={iconBtn} aria-label="Zoom out" title="Zoom out" onClick={() => zoomBy(0.4)} disabled={isFullRange}><Minus className="size-4" /></button>
+              <button type="button" className={iconBtn} aria-label="Zoom in" title="Zoom in" onClick={() => zoomBy(2.5)} disabled={spanDays <= 1}><Plus className="size-4" /></button>
+              <button type="button" className={iconBtn} aria-label="Show all years" title="All years" onClick={() => flyTo(FULL[0], FULL[1])} disabled={isFullRange}><Maximize2 className="size-4" /></button>
               {(lensOn || !isFullRange) && (
                 <button type="button" aria-pressed={lensHere} onClick={() => (lensHere ? lens.clearLens() : lens.setLens(fromIso, toIso))}
-                  title={lensHere ? "Stop limiting the other explorers to this period" : "Limit talks, letters, Q&A and people explorers to this period"}
+                  title={lensHere ? "Clear the time lens: every page shows all years again" : "Limit the whole site — talks, letters, places and people — to this period"}
                   className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent", lensHere ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:border-accent/50 hover:text-ink")}>
                   <Focus className="size-3.5" />{lensHere ? "Time lens on" : lensOn ? "Move time lens here" : "Use as time lens"}
                 </button>
@@ -419,7 +665,7 @@ export default function TimelinePage() {
 
             <div ref={yearsRef} className="scrollbar-thin -mx-1 mb-3 flex gap-0.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Jump to a year">
               {YEARS.map((y) => (
-                <button key={y} type="button" onClick={() => flyTo(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1))} aria-pressed={activeYear === y} title={`${nf(yearCounts[y] ?? 0)} items in ${y}`}
+                <button key={y} type="button" onClick={() => flyTo(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1))} aria-pressed={activeYear === y} title={`${nf(yearCounts[y] ?? 0)} talks and letters in ${y}`}
                   data-year={y}
                   className={cn("relative min-w-[36px] flex-1 rounded-lg px-0.5 pb-2 pt-1 text-[11px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-accent", activeYear === y ? "bg-accent text-accent-ink" : "text-muted hover:bg-raised hover:text-ink")}>
                   {y}
@@ -429,31 +675,82 @@ export default function TimelinePage() {
             </div>
 
             <div ref={setWrap} className="relative" style={{ height: H }}>
-              <canvas ref={canvasRef} tabIndex={0} role="img" onKeyDown={onKey} onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick}
-                aria-label={`Timeline chart showing ${fmtRange(msToIso(range[0]), msToIso(range[1] - DAY))}. Use arrow keys to pan, plus and minus to zoom. All items are listed below the chart.`}
-                className="absolute inset-0 block size-full cursor-grab rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent active:cursor-grabbing" style={{ touchAction: "pan-y" }} />
-              <div className="pointer-events-none absolute left-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted" style={{ top: AXIS_H + GAP - 13 }} aria-hidden />
+              <canvas ref={canvasRef} tabIndex={0} role="img" onKeyDown={onKey} onMouseMove={onMove} onMouseLeave={onLeave} onClick={onClick} onFocus={() => setArmed(true)} onBlur={() => setArmed(false)}
+                aria-label={`Timeline of ${fmtRange(fromIso, toIso)}: ${nf(total)} talks and letters. Arrow keys pan, plus and minus zoom, Home shows all years. Every item is listed under the chart.`}
+                className={cn("absolute inset-0 block size-full cursor-grab rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent active:cursor-grabbing", armed && "ring-1 ring-accent/40")} style={{ touchAction: "pan-y" }} />
               {LANES.map((l, i) => (
-                <div key={l.key} className="pointer-events-none absolute left-1.5 flex items-center gap-1.5 rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium backdrop-blur-sm" style={{ top: LANES_TOP + i * (laneH + GAP) + 4, opacity: enabled[i] ? 1 : 0.45 }}>
+                <div key={l.key} className="pointer-events-none absolute left-1.5 flex items-center gap-1.5 rounded-md bg-surface/80 px-1.5 py-0.5 text-[11px] font-medium backdrop-blur-sm" style={{ top: LANES_TOP + i * (laneH + GAP) + 3, opacity: enabled[i] ? 1 : 0.45 }}>
                   <span className="size-1.5 rounded-full" style={{ background: `var(${l.cssVar})` }} /><span className="text-ink">{l.label}</span><span className="tabular-nums text-faint">{nf(feed.counts[i])}</span>
                 </div>
               ))}
-              {!stays.length && !journey.isLoading && <div className="pointer-events-none absolute left-2 text-[11px] text-faint" style={{ top: AXIS_H + GAP + 4 }}>Journey data unavailable</div>}
-              <div ref={tipRef} className="pointer-events-none absolute z-10 w-max max-w-[220px] -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs opacity-0 shadow-xl transition-opacity">
+              {!stays.length && !journey.isLoading && <div className="pointer-events-none absolute left-2 text-[11px] text-faint" style={{ top: STRIP_TOP + 4 }}>Journey data unavailable</div>}
+              <div ref={tipRef} className="pointer-events-none absolute z-10 w-max max-w-[240px] -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs opacity-0 shadow-xl transition-opacity">
                 <div className="line-clamp-2 font-medium text-ink" /><div className="text-muted" /><div className="text-[10px] uppercase tracking-wider text-faint" />
               </div>
+              <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 bottom-2 mx-auto w-fit rounded-full bg-ink/90 px-3 py-1 text-xs font-medium text-bg shadow-lg transition-opacity duration-200", wheelHint && !armed ? "opacity-100" : "opacity-0")}>Click the chart, or hold Ctrl, to zoom with the wheel</div>
               {loading && <div className="absolute inset-0 grid place-items-center"><Loading label="Gathering thirty-one years…" /></div>}
             </div>
 
             <div className="relative mt-2" style={{ height: OV_H }}>
               <canvas ref={ovRef} className="absolute inset-0 block size-full" aria-hidden />
-              <svg className="absolute inset-0 size-full overflow-visible" role="slider" aria-label="Selected period" aria-valuemin={1947} aria-valuemax={1977} aria-valuenow={new Date((range[0] + range[1]) / 2).getUTCFullYear()} aria-valuetext={fmtRange(msToIso(range[0]), msToIso(range[1] - DAY))}><g ref={brushGRef} /></svg>
+              <svg className="absolute inset-0 size-full overflow-visible" role="img" aria-label={`Overview of all years; the highlighted period is ${fmtRange(fromIso, toIso)}. Drag it, or use the year buttons above.`}><g ref={brushGRef} /></svg>
             </div>
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-faint">
-              <span>Scroll to zoom · drag to pan · drag the brush to pick a period · click a bar to zoom, a dot to read</span>
-              <span className="flex items-center gap-1.5"><span className="inline-block h-2 w-5 rounded-sm bg-lectures/60" /><span className="inline-block h-2 w-3 rounded-sm bg-verses/60" /><span className="inline-block h-2 w-4 rounded-sm bg-letters/60" />top strip: where he was</span>
+
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-muted">
+              <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="text-faint">Where he was</span>
+                {REGIONS.map((r) => <span key={r.key} className="inline-flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-4 rounded-[3px]" style={{ background: `var(${r.cssVar})` }} />{r.label}</span>)}
+                <span className="inline-flex items-center gap-1.5"><svg aria-hidden width="22" height="8" viewBox="0 0 22 8"><path d="M1 4h14" stroke="var(--muted)" strokeWidth="1.25" strokeDasharray="5 3" fill="none" /><path d="M21 4l-6-3.5v7z" fill="var(--muted)" /></svg>a journey</span>
+                <span className="inline-flex items-center gap-1.5"><svg aria-hidden width="18" height="8" viewBox="0 0 18 8"><path d="M1 4h16" stroke="var(--faint)" strokeWidth="1" strokeDasharray="1.5 3.5" fill="none" /></svg>no dated records</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5"><svg aria-hidden width="10" height="10" viewBox="0 0 10 10"><path d="M5 .5 9.5 5 5 9.5.5 5z" fill="var(--ink)" /></svg>key date</span>
+              <span className="text-faint sm:ml-auto">Drag to pan · click the chart, then scroll to zoom · <span className="max-sm:hidden">← → pan, + − zoom, Home for all years · </span>click a bar to zoom in, a dot or label to read</span>
             </div>
+
+            <details className="group mt-3 border-t border-line pt-2 text-xs">
+              <summary className="cursor-pointer select-none text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">Key dates and year-by-year counts as text</summary>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {events.map((e) => (
+                  <li key={e.date + e.short}><button type="button" onClick={() => flyTo(e.ms - 10 * DAY, e.ms + 11 * DAY)} className="chip text-left transition-colors hover:border-accent hover:text-ink"><span className="tabular-nums text-faint">{shortDate(e.date)}</span>{e.label}</button></li>
+                ))}
+              </ul>
+              <p className="mt-1.5 text-faint">The dated events come from the standard biography; the two “first” dates and everything else on this page are read from the records. {nf(stays.length)} stays and {nf(journeyCount)} journeys between places are inferred from where the dated talks and letters were given and written.</p>
+              <div className="scrollbar-thin mt-2 overflow-x-auto">
+                <table className="w-full min-w-[520px] border-collapse text-left tabular-nums">
+                  <caption className="sr-only">Dated talks and letters per year{lensFilter.active ? " inside the time lens" : ""}</caption>
+                  <thead><tr className="text-faint"><th scope="col" className="py-1 pr-3 font-medium">Year</th>{LANES.map((l) => <th key={l.key} scope="col" className="px-2 py-1 text-right font-medium">{l.label}</th>)}<th scope="col" className="py-1 pl-2 text-right font-medium">All</th></tr></thead>
+                  <tbody>
+                    {YEARS.filter((y) => yearCounts[y]).map((y) => (
+                      <tr key={y} className="border-t border-line/60">
+                        <th scope="row" className="py-1 pr-3 font-medium"><button type="button" className="text-accent hover:underline" onClick={() => flyTo(Date.UTC(y, 0, 1), Date.UTC(y + 1, 0, 1))}>{y}</button></th>
+                        {yearLanes[y].map((n, i) => <td key={i} className="px-2 py-1 text-right text-muted">{n ? nf(n) : "–"}</td>)}
+                        <td className="py-1 pl-2 text-right text-ink">{nf(yearCounts[y])}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </div>
+
+          {(looseHere.length > 0 || (isFullRange && loose.undatedLetters + loose.undatedTalks > 0)) && (
+            <section className="card mt-4 p-4" aria-label="Records without a full date">
+              <h2 className="font-display text-lg font-semibold text-ink">Not on the axis{looseHere.length > 0 && <span className="ml-2 text-sm font-normal tabular-nums text-muted">{nf(looseHere.length)} dated to a month or a year only</span>}</h2>
+              <p className="mt-1 text-xs text-muted">The axis holds records with a full date. {looseHere.length > 0 ? `Where the source gives only a month or a year, the record is listed here whenever that period is in view.` : "No record dated to a month or a year only falls in this view."}</p>
+              {looseHere.length > 0 && (
+                <ul className="mt-2 grid gap-x-4 sm:grid-cols-2">
+                  {looseHere.map((p) => <li key={p.key}>{p.lec ? <TalkRow l={p.lec} /> : <LetterRow l={p.let!} />}</li>)}
+                </ul>
+              )}
+              {loose.undatedLetters + loose.undatedTalks > 0 && (
+                <p className="mt-2 border-t border-line pt-2 text-xs text-muted">
+                  {loose.undatedLetters > 0 && <>{nf(loose.undatedLetters)} {loose.undatedLetters === 1 ? "letter carries" : "letters carry"} no date at all — <Link to={`${to.letters()}?year=undated`} className="font-medium text-accent hover:underline">read them in Letters</Link>. </>}
+                  {loose.undatedTalks > 0 && <>{nf(loose.undatedTalks)} {loose.undatedTalks === 1 ? "talk has" : "talks have"} no date — <Link to={`${to.lectures()}?y=undated`} className="font-medium text-accent hover:underline">see them in Talks</Link>. </>}
+                  Recordings that the source holds in two files are counted once.
+                </p>
+              )}
+            </section>
+          )}
 
           <section className="mt-8" aria-label="Items in the selected period">
             <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -466,12 +763,12 @@ export default function TimelinePage() {
               {!enabled.every(Boolean) && <button type="button" className="text-xs text-accent hover:underline" onClick={() => setEnabled(LANES.map(() => true))}>Show all</button>}
             </div>
             {loading ? <Loading /> : feed.list.length === 0 ? (
-              <Empty>Nothing recorded in this period{lensFilter.active ? " inside the time lens" : ""}{enabled.every(Boolean) ? "" : " for the selected types"}. <button type="button" className="text-accent underline" onClick={jumpNearest}>Jump to the nearest items</button></Empty>
+              <Empty>Nothing with a full date in this period{lensFilter.active ? " inside the time lens" : ""}{enabled.every(Boolean) ? "" : " for the selected types"}. <button type="button" className="text-accent underline" onClick={jumpNearest}>Jump to the nearest items</button></Empty>
             ) : (
               <div className="card p-1.5">
                 <VirtualList items={feed.list} height="70vh" estimate={66} resetKey={`${Math.round(range[0] / DAY)}-${lanesKey}`}
                   getKey={(it) => (it.lec ? it.lec.id : it.let!.id)}
-                  render={(it) => (it.lec ? <TalkRow l={it.lec} /> : <LetterRow l={it.let!} />)} />
+                  render={(it) => (it.lec ? <TalkRow l={it.lec} also={rec.second?.get(it.lec.id)?.length} /> : <LetterRow l={it.let!} />)} />
               </div>
             )}
           </section>
@@ -480,5 +777,3 @@ export default function TimelinePage() {
     </Page>
   );
 }
-export type { LaneKey, ThemeColors };
-export { LANE_INDEX };

@@ -92,7 +92,7 @@ export default function About() {
         <Stat label="Letters" value={n(c?.letters)} />
         <Stat label="Book chapters" value={n(c?.bookChapters)} sub={manifest ? `${manifest.proseBooks.length} prose books` : undefined} />
         <Stat label="Words" value={k(c?.words)} sub="in the source files" />
-        <Stat label="Source files" value={n(c?.files)} sub={<Link to="/source" className="hover:text-accent">browse them →</Link>} />
+        <Stat label="Source files" value={n(c?.files)} sub={<Link to={to.source()} className="hover:text-accent">browse them →</Link>} />
       </div>
 
       <section className="mt-12" aria-labelledby="collections">
@@ -199,7 +199,7 @@ export default function About() {
         <p className="mt-2 max-w-3xl text-muted">The site never edits a text. It keeps an exact copy of the source files and builds everything else from that copy.</p>
         <ol className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
           <Step n={1} Icon={GitCommitHorizontal} title="Mirror">
-            The stage-3 files are copied byte for byte from the source repository{manifest ? <> (<code className="font-mono text-xs text-ink">{manifest.source.repo}</code>{manifest.source.commit ? <>, commit <code className="font-mono text-xs text-ink">{manifest.source.commit.slice(0, 7)}</code>{manifest.source.commitDate ? <> of {fmtDate(manifest.source.commitDate.slice(0, 10))}</> : null}</> : null})</> : null}. You can open any of them in the <Link to="/source" className="text-accent underline">source browser</Link> and check its SHA-256.
+            The stage-3 files are copied byte for byte from the source repository{manifest ? <> (<code className="font-mono text-xs text-ink">{manifest.source.repo}</code>{manifest.source.commit ? <>, commit <code className="font-mono text-xs text-ink">{manifest.source.commit.slice(0, 7)}</code>{manifest.source.commitDate ? <> of {fmtDate(manifest.source.commitDate.slice(0, 10))}</> : null}</> : null})</> : null}. You can open any of them in the <Link to={to.source()} className="text-accent underline">source browser</Link> and check its SHA-256.
           </Step>
           <Step n={2} Icon={Database} title="Index">
             A script reads the mirror and generates small JSON indexes — tables of contents, cross-references, places, people, the calendar, the dictionary{manifest ? <> — last built {fmtDate(manifest.generatedAt.slice(0, 10))}</> : null}. They are derived data and can always be rebuilt.

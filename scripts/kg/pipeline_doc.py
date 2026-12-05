@@ -40,8 +40,6 @@ RAW_NOTES = {
     "cross_letter_link_candidates": "proposed links from a letter to other letters (`refers_back_to` …)",
     "cross_chunk_link_candidates": "proposed links from a prose chunk to other chunks",
     "repair_log": "log of the post-processing repairs",
-    "question_nodes": "questions the audience asked in a talk (`question_text_or_pointer`, `question_type`, `asked_by_turn_id`); the extraction marks them as audience context, not teaching",
-    "answer_nodes": "pointers to the answering turn and its claims (`answered_by_turn_id`, `basis_claim_ids`); no answer text of their own",
 }
 KIND_NAMES = (("v", "verses"), ("l", "lectures"), ("t", "letters"), ("b", "prose"))
 
@@ -86,13 +84,149 @@ def raw_census(w):
         if "emergent_discoveries" in common:
             w("`emergent_discoveries` holds the extraction's own proposals for new domains, node types and relationship types.")
         w("")
-    q, an = L.get("question_nodes", {}).get("l"), L.get("answer_nodes", {}).get("l")
-    if q and an:
-        w("The audience questions are the family here that a reader would miss most: **%s `question_nodes` in %s lecture segments, with" % (nf(q[1]), nf(q[0])))
-        w("%s `answer_nodes`** that point to the answering turn and its claims. They could feed a “questions put to Śrīla Prabhupāda”" % nf(an[1]))
-        w("catalogue once the contract has a place for them (the answer shown would be the claims named in `basis_claim_ids` — extracted")
-        w("statements pending review, not quotations).")
+    if "question_nodes" in C.get("families", []):
+        w("The talks' `question_nodes` / `answer_nodes` (what the audience asked) are not in this table any more: they are carried as the")
+        w("**asked** family, described above.")
         w("")
+
+
+def pct(a, b):
+    return "%.1f %%" % (100.0 * a / b) if b else "—"
+
+
+def asked_section(w, R, out_dir):
+    """the asked family: printed from build_report.json and asked/index.json"""
+    A = R.get("asked")
+    try:
+        I = json.load(open(os.path.join(out_dir, "asked", "index.json"), encoding="utf-8"))
+    except Exception:
+        I = None
+    if not A or not I:
+        return
+    n, caps, ask, una, ptr = A["published"], A["caps"], A["asker"], A["no_resolvable_answer"], A["pointers"]
+    big = max(A["shards"], key=lambda x: x[2]) if A["shards"] else ["", 0, 0]
+    w("## The questions people asked — `asked/`")
+    w("")
+    w("`asked/` holds the questions the audience put to Śrīla Prabhupāda in his talks and conversations: the raw family")
+    w("`question_nodes`, which exists in the lecture files only (letters, verses and books have none), each question with the claims")
+    w("its `answer_nodes` point to. It is not the *questions* catalogue: `catalog/questions` and `KgPart.questions` hold the questions")
+    w("a passage *answers*, phrased by the extraction (`answers_questions`); `asked/` holds what somebody in the room actually asked.")
+    w("")
+    w("> Nothing in it is a quotation. `q` is the question **as the extraction worded it**: the speaker's own words in about half the")
+    w("> cases, otherwise a tidied paraphrase, now and then with an editorial note in brackets (“(full text in turn T007)”). `a` holds")
+    w("> machine-written claims about what was replied, not Śrīla Prabhupāda's words. A page shows both as study notes under")
+    w("> `<KgNotice/>`, never in quotation marks, and links to the talk (`to.lecture(talk, seg)`), where the real exchange can be read.")
+    w("")
+    w("| file | content | size |")
+    w("|---|---|---:|")
+    w("| `asked/index.json` | `KgAskedIndex`: totals, counts per year / talk category / question type / domain tag, the shard list, the caps applied | %s bytes |" % nf(os.path.getsize(os.path.join(out_dir, "asked", "index.json"))))
+    w("| `asked/{shard}.json` | `KgAskedItem[]`: the full items, %d files — one per year, a year above %s cut at talk boundaries into equal parts (`1975-1`, `1975-2` …) | %s in all; largest `%s.json` %s |" % (
+        len(A["shards"]), mb(A.get("shard_target_bytes", 1400 * 1000)), mb(sum(x[2] for x in A["shards"])), big[0], mb(big[2])))
+    w("| `asked/all.json` | `KgAskedAll`: one row per question for filtering in the browser — `[id, q, year, talk, shard, answered, cat, tags]` plus the two lookup lists the last two columns index into | %s |" % mb(A["all_bytes"]))
+    w("")
+    w("**%s questions** from %s talks are published; %s have an answer (%s), %s have none. No file carries a time stamp." % (nf(n), nf(A["talks"]), nf(A["answered"]), pct(A["answered"], n), nf(una["total"])))
+    w("")
+    w("### How an item is made")
+    w("")
+    w("1. **Question.** Every `question_nodes` entry with a text becomes an item: %s nodes read, %s without text dropped, %s exact" % (nf(A["question_nodes"]), nf(A["dropped"]["without_text"]), nf(A["dropped"]["exact_repeat_in_talk"])))
+    w("   repeats dropped (rule 4). `q` is `question_text_or_pointer` with white space squeezed, cut at a word boundary beyond %s" % nf(caps["q"]))
+    w("   characters (%s were that long). It is never rewritten. `type` is the node's `question_type` (%s)." % (nf(A["question_text_cut"]), ", ".join("`%s` %s" % (k, nf(v)) for k, v in I["byType"].items())))
+    w("2. **Answer.** `answered_by_answer_ids` → `answer_nodes` → their `basis_claim_ids` → the claims' texts, in the extraction's order,")
+    w("   repeated claims dropped. The text is the one a unit file shows for the claim (`KgPart.claims[].t`, ≤ %s characters). At most %s" % (nf(caps["aLen"]), caps["a"]))
+    w("   claims are kept; `more` says how many were left out (%s items have it). An answer that names the question in" % nf(A["answers_capped"]))
+    w("   `answers_question_ids` counts too when the forward pointer is missing (%s questions are answered only that way). Node ids are" % nf(ptr["answer_by_reverse_pointer_only"]))
+    w("   compared without the `LECTURE_` prefix that some files put on some of their ids, and a pointer is followed inside its own")
+    w("   segment file first. Pointers that lead nowhere: %s answer ids, %s claim ids." % (nf(ptr["answer_pointer_unresolved"]), nf(ptr["claim_pointer_unresolved"])))
+    w("   **No resolvable answer: %s (%s)** — %s have no answer pointer at all, %s point to an answer node that is not in the talk's" % (nf(una["total"]), pct(una["total"], n), nf(una["no_pointer"]), nf(una["answer_node_missing"])))
+    w("   files, %s have an answer node without a usable claim (typically a one-word reply). %s of them name a *cross-segment" % (nf(una["answer_without_claims"]), nf(una["of_which_with_cross_segment_candidates"])))
+    w("   candidate*, a later segment where the answer may continue; that is a segment, not a claim, and is not followed.")
+    w("3. **Who asked.** The node's `asked_by_turn_id` is looked up in the stage-3 transcript of the talk (`speaker_turns` of that")
+    w("   segment). The node's own `narrator_or_speaker` is not used: where present it is a back-filled “Prabhupāda”. `who` is the")
+    w("   speaker label of that turn when the turn is spoken by someone other than Śrīla Prabhupāda and the label is either a person who")
+    w("   speaks in that talk (`LectureStub.sp` → `whoSlug`; this rule reproduces `whoSlug` of `index/qa` exactly) or an unnamed-speaker")
+    w("   label such as “Devotee”, “Guest (2)”, “Indian man” (a label made only of the words `index/qa` uses for unnamed speakers).")
+    w("   Result: **%s questions carry a label (%s), %s of them a person page.** In %s the pointed turn holds the question" % (nf(ask["named"]), pct(ask["named"], n), nf(ask["with_person_page"]), nf(ask["turn_text_verbatim"])))
+    w("   word for word; in %s it does not (the extraction paraphrased); in %s the wording stood in exactly one *other* turn of" % (nf(ask["turn_text_paraphrased"]), nf(ask["turn_corrected_by_text"])))
+    w("   another speaker in that segment and that turn was taken instead. `who` is empty when the turn is not in the transcript (%s:" % nf(ask["turn_not_in_transcript"]))
+    w("   the transcript is not split by speaker there and the extraction numbered the exchange itself), when")
+    w("   the id cannot be read (%s, e.g. `…_S09_QT001`; %s without any id), when the turn is one of Śrīla Prabhupāda's (%s: unsplit" % (nf(ask["turn_id_unparsable"]), nf(ask["no_turn_id"]), nf(ask["turn_is_lecturer"])))
+    w("   dialogue inside his turn, and a few questions he himself put to his listeners, which the extraction filed here as well), or")
+    w("   when the label is not usable (%s: a sentence opening that the transcript parser took for a speaker, “Just like the cat”)." % nf(ask["speaker_label_not_usable"]))
+    un = A.get("unnamed_by_year") or {}
+    early = [y for y in I["byYear"] if un.get(y, 0) * 2 > I["byYear"][y]]
+    if early:
+        w("   The gaps are concentrated in the early talks: in %s more than half of the questions have no label (%s of the %s" % (
+            ", ".join(early), nf(sum(un[y] for y in early)), nf(n - ask["named"])))
+        w("   without one); in the other years %s have none." % pct(sum(v for y, v in un.items() if y not in early), sum(v for y, v in I["byYear"].items() if y not in early)))
+    w("4. **Repeats.** Only exact repeats inside one talk are removed: the same wording on the same asking turn is one node written")
+    w("   twice, and the copy with more answering claims is kept (%s dropped). The same question asked again later in the talk, or in" % nf(A["dropped"]["exact_repeat_in_talk"]))
+    w("   another talk, stays. %s questions sit in talks that are a second recording of the same event (`dupOf`); they exist twice." % nf(A["in_duplicate_recordings"]))
+    w("5. **Concepts** (≤ %s): the concepts the answering claims define (`defined_by_claim_ids`), then those found in the passages the" % caps["concepts"])
+    w("   claims rest on (`basis_chunk_ids` ↔ `source_occurrence_refs`), then the concepts of that part of the talk whose label occurs")
+    w("   in the question or the answer. Only ids with a row in `concepts/search.json` are kept, so every chip resolves. Nothing looser")
+    w("   is added: %s questions (%s) have no concept." % (nf(A["without_concepts"]), pct(A["without_concepts"], n)))
+    w("   **Tags** (≤ %s): the normalised domain tags of the answering claims, most frequent first; when there is no answer, or its" % caps["tags"])
+    w("   claims carry no known tag, the first two tags of that part of the talk (%s questions); %s have none." % (nf(A["tags_from_part"]), nf(A["without_tags"])))
+    w("6. **Talk.** `talk` is the stage-3 lecture id, `seg` the segment number; `title`, `d` / `dp`, `y`, `loc`, `place`, `cat` and `dupOf`")
+    w("   are copied from `index/lectures.json`. Without a date: %s; with a partial date only: %s; talk not in the index: %s." % (nf(A["no_date"]), nf(A["partial_date"]), nf(A["talk_not_in_index"])))
+    w("7. **`review`** is true when the extraction set `senior_review_required` on the question or on one of its answering claims (%s" % nf(A["flagged_for_review"]))
+    w("   questions, %s)." % pct(A["flagged_for_review"], n))
+    w("8. **`id`** = `{talk}_S{seg}_Q{n}`, segment and `n` padded to two digits, `n` being the position of the node in that segment")
+    w("   file's question list (dropped nodes keep their number, so ids do not shift).")
+    w("")
+    w("Items are ordered by date, talk, segment and position, and `all.json` lists them in the same order. The family lives on its own")
+    w("allowance (see the size budget): if it ever outgrew it, the answers would be cut to fewer and shorter claims level by level")
+    w("(%s claims × characters; this build: level %s) — `index.json.caps` always states what was applied." % (" → ".join("%s × %s" % (a_, l_) for a_, l_ in A.get("levels", [])), A["level"]))
+    w("")
+    w("| year | questions | with an answer | files |")
+    w("|---|---:|---:|---|")
+    for y, c in I["byYear"].items():
+        w("| %s | %s | %s | %s |" % (y, nf(c), nf(I["answeredByYear"].get(y, 0)), ", ".join("`%s.json` (%s, %s)" % (x[0], nf(x[1]), mb(x[2])) for x in A["shards"] if x[0].split("-")[0] == y)))
+    w("")
+    w("By talk category: " + ", ".join("%s %s" % (k, nf(v)) for k, v in I["byCat"].items()) + ".")
+    w("")
+
+
+def timeline_section(w, R, out_dir):
+    """timeline.json: printed from build_report.json and the file itself"""
+    T = R.get("timeline")
+    try:
+        J = json.load(open(os.path.join(out_dir, "timeline.json"), encoding="utf-8"))
+    except Exception:
+        J = None
+    if not T or not J or not J.get("years"):
+        return
+    lo, dt, ys = T["left_out"], T["dated"], J["years"]
+    w("## Knowledge over time — `timeline.json`")
+    w("")
+    w("One file (`KgTimeline`, %s) with mentions per year in the **dated** sources — talks (`l`) and letters (`t`) — for the %s" % (mb(T["bytes"]), nf(T["concepts"])))
+    w("concepts most mentioned there and for all %s domains. Verses and book chapters carry no date and are not on the time axis; the" % nf(T["domains"]))
+    w("file says so itself (`note`, `leftOut`). It carries no time stamp.")
+    w("")
+    w("- `years`: every year from %s to %s without gaps (%s entries); all series are arrays aligned with it. Talks begin in %s; before" % (ys[0], ys[-1], len(ys), next((y for y, v in zip(ys, J["units"]["l"]) if v), ys[0])))
+    w("  that the axis holds a few early letters. Year = the year of the date in `index/lectures.json` / `letters.json`, else the year")
+    w("  of a partial date (`dp`). The same definition now feeds `Concept.byYear` and `DomainDetail.byYear`, so for every concept and")
+    w("  domain `l[i] + t[i]` equals its `byYear` entry (`validate_kg.py` checks it).")
+    w("- `units`, `parts`, `mentions` (each `{l, t}`): dated talks / letters per year, their parts (talk segments; a letter is one part)")
+    w("  and the concept mentions in them, all concepts — the denominators for normalising. A concept counts once per part, so")
+    w("  `concept.l[i] / parts.l[i]` is the share of that year's talk segments that mention it.")
+    w("  Dated: %s talks (%s segments, %s mentions) and %s letters (%s mentions)." % (nf(dt["l"]["units"]), nf(dt["l"]["parts"]), nf(dt["l"]["mentions"]), nf(dt["t"]["units"]), nf(dt["t"]["mentions"])))
+    w("- `concepts`: the %s concepts with the most mentions in dated sources, most first (the last one has %s), each with `id`, `label`," % (nf(T["concepts"]), nf(T["least_dated_mentions"])))
+    w("  `type`, `n` (dated mentions = the sum of its two series), `all` (mentions everywhere, as in `concepts/top.json`) and the series")
+    w("  `l` and `t`. Label and type are the ones of `concepts/top.json`, so the page needs no second request.")
+    w("- `domains`: the %s domains in `manifest.domains` order; the series count the parts tagged with the domain; `n` = dated parts," % nf(T["domains"]))
+    w("  `all` = `manifest.domains[].n`.")
+    w("- `leftOut`: what is not on the axis — %s verses (%s mentions) and %s book chapters (%s parts, %s mentions), which have no date" % (nf(lo["v"]["units"]), nf(lo["v"]["mentions"]), nf(lo["b"]["units"]), nf(lo["b"]["parts"]), nf(lo["b"]["mentions"])))
+    w("  by nature, and the units without a known year: %s talks, %s letters (%s mentions)." % (nf(lo["l"]["units"]), nf(lo["t"]["units"]), nf(lo["t"]["mentions"])))
+    w("")
+    w("| year | talks | segments | letters | concept mentions (talks) | concept mentions (letters) |")
+    w("|---|---:|---:|---:|---:|---:|")
+    for i, y in enumerate(ys):
+        if J["units"]["l"][i] or J["units"]["t"][i]:
+            w("| %s | %s | %s | %s | %s | %s |" % (y, nf(J["units"]["l"][i]), nf(J["parts"]["l"][i]), nf(J["units"]["t"][i]), nf(J["mentions"]["l"][i]), nf(J["mentions"]["t"][i])))
+    w("")
+    w("Most mentioned in dated sources: " + ", ".join("%s (%s)" % (c["label"], nf(c["n"])) for c in J["concepts"][:12]) + ".")
+    w("")
 
 
 def main():
@@ -119,10 +253,10 @@ def main():
     w("## Run")
     w("")
     w("```bash")
-    w("python3 scripts/build_kg.py                 # full build: data/stage4 -> public/kg (pure stdlib, 4 worker processes)")
-    w("python3 scripts/build_kg.py --src data/stage4   # the same, explicit (what the scheduled pipeline runs)")
+    w("python3 scripts/build_all.py --only kg      # what the pipeline runs: the builder below with the repository's paths; the run is recorded in public/index/build_state.json")
+    w("python3 scripts/build_kg.py                 # the same build by hand: data/stage4 -> public/kg (pure stdlib, 4 worker processes)")
     w("python3 scripts/build_kg.py --limit 200     # quick test: 200 units per kind, evenly spread")
-    w("python3 scripts/build_kg.py --src DIR --out DIR --jobs 4 --budget-mb 228 --budget-mode disk|bytes")
+    w("python3 scripts/build_kg.py --src DIR --out DIR --index DIR --corpus DIR --jobs 4 --budget-mb 228 --extra-mb 32 --budget-mode disk|bytes")
     w("python3 scripts/kg/validate_kg.py [--full]  # contract + link-integrity check, exit 1 on any error")
     w("python3 scripts/kg/raw_census.py            # optional, ~1 min: what the raw files hold that the digest leaves out -> scripts/kg/raw_census.json")
     w("python3 scripts/kg/pipeline_doc.py          # rewrite this file from the build report")
@@ -133,21 +267,28 @@ def main():
     if "cpu_workers" in rt:
         w("processes, at a 1-minute load average of %s on the 4 shared cores. The build used **%s s of CPU in the workers and %s s in the" % (rt["load_avg_1m"], rt["cpu_workers"], rt["cpu_parent"]))
         w("parent**. Wall-clock time depends almost entirely on how busy the machine is. Earlier full runs of the same data, for")
-        w("reference: about one minute on a quiet machine (61 s at load ≈ 3), 131 s at load ≈ 16, and 1,195 s (map phase 1,035 s) while")
-        w("~20 other builders kept the load average near 60.")
+        w("reference (measured before the asked family was added, which costs a few seconds more): about one minute on a quiet machine")
+        w("(61 s at load ≈ 3), 131 s at load ≈ 16, and 1,195 s (map phase 1,035 s) while ~20 other builders kept the load average near 60.")
     else:
         w("processes on the shared 4-core machine.")
-    w("Peak memory: the largest process of a measured full run reached **949 MiB** resident — that is the aggregating parent")
-    w("(concept mentions, co-occurrence pairs, catalogue candidates). A worker holds one raw file at a time, reduces it to a compact")
+    pk = rt.get("peak_rss_mib")
+    if pk:
+        w("Peak memory of this build: **%s MiB** resident in the aggregating parent (concept mentions, co-occurrence pairs, catalogue" % nf(pk["parent"]))
+        w("candidates) and %s MiB in the largest worker. A worker holds one raw file at a time, reduces it to a compact" % nf(pk["largest_worker"]))
+    else:
+        w("Peak memory: the aggregating parent of a measured full run reached 949 MiB resident (concept mentions, co-occurrence pairs,")
+        w("catalogue candidates). A worker holds one raw file at a time, reduces it to a compact")
     w("part, writes the unit file itself and returns only small tuples; the parent absorbs the results in task order (single-mention")
-    w("concepts stay a compact tuple, catalogue candidates are pruned on the fly).")
+    w("concepts stay a compact tuple, catalogue candidates are pruned on the fly). For a talk with audience questions the worker also")
+    w("reads the talk's stage-3 transcript once, to name who asked.")
     w("")
-    w("The build rewrites the output folder in place (it empties `unit/`, `concepts/`, `catalog/`, `domains/` and the four top-level")
-    w("files first). To keep the previous copy servable until the new one is complete, build with `--out` into another folder and")
-    w("swap the two.")
+    w("The build rewrites the output folder in place (it empties `unit/`, `concepts/`, `catalog/`, `domains/`, `asked/` and the five")
+    w("top-level files first). To keep the previous copy servable until the new one is complete, build with `--out` into another")
+    w("folder and swap the two.")
     w("")
     w("**The build is reproducible.** Two runs on the same input write byte-identical files; only the time stamps differ (`generatedAt`")
-    w("in `manifest.json` and `SOURCE.json`, plus the runtime block of `build_report.json`). Three things make it so: units are")
+    w("in `manifest.json` and `SOURCE.json`, plus the runtime block of `build_report.json`). `asked/**` and `timeline.json` carry no time")
+    w("stamp at all. Three things make it so: units are")
     w("processed in a fixed total order and their results absorbed in that order (`Pool.imap`, not `imap_unordered`), so every tie")
     w("in a ranking falls the same way; the result does not vary with Python's string-hash seed (random in every run that was")
     w("compared); and the size accounting models")
@@ -169,9 +310,16 @@ def main():
     w("| `kg_extracted_v10_prose` | `{STEM}_IC_{NNN}_kg_v10_claude.json` | prose chapter (`b`), parts = chunks | %s |" % nf(u["b"]))
     w("")
     w("%s files in %s units were queued; **%s parts** (files) were reduced. `_quarantine/` is ignored." % (nf(R["input"]["files"]), nf(R["input"]["units"]), nf(R["parts"])))
-    w("Also read: `public/index/lectures.json` (lecture ids, dates, collection), `letters.json` (dates), `books.json` (chapter stems → book")
-    w("code), `verses/ch/*.json` (range labels) and the verse file names of the mirror `public/corpus/stage3/verses/**` (canonical ids).")
-    w("When an index file is missing the script falls back to the mirror's file names.")
+    w("Also read: `public/index/lectures.json` (lecture ids, dates and partial dates, collection; for the asked family also title,")
+    w("location, place, category, `dupOf` and the speakers `sp`), `letters.json` (dates), `books.json` (chapter stems → book code),")
+    w("`verses/ch/*.json` (range labels) and the verse file names of the mirror `public/corpus/stage3/verses/**` (canonical ids). When")
+    w("an index file is missing the script falls back to the mirror's file names. The asked family reads three more things:")
+    w("`people.json` + `people/{slug}.json` (names and aliases of the people who speak in talks), `qa/*.json` (only for the words that")
+    w("make up unnamed-speaker labels) and, for each talk that has audience questions, the talk's stage-3 transcript")
+    w("`public/corpus/stage3/lectures/{COL}_v2/{id}.json` (the `speaker_turns` of its segments).")
+    w("**The digest therefore depends on the stage-3 index as well as on stage 4**: after `build_index.py` changes titles, places,")
+    w("people or speakers, the asked items carry the old ones until this builder runs again (`scripts/build_all.py` keys the kg")
+    w("builder on the stage-4 mirror only).")
     cov = []
     for name, kind, label in (("lectures", "l", "lectures"), ("letters", "t", "letters")):
         try:
@@ -216,6 +364,12 @@ def main():
             k = rel.split("/")[1]
             desc = "%s items in %s domain shards (+ `index.json`); %s extracted in the corpus" % (nf(cat[k]["items"]), cat[k]["shards"], nf(cat[k]["unique"] if k == "questions" else cat[k]["extracted"]))
         w("| `%s/` | %s | %s | %s | %s |" % (rel, nf(n), mib(t), mib(d), desc))
+    if R.get("asked") and os.path.isdir(os.path.join(a.out, "asked")):
+        t, d, n = dir_size(os.path.join(a.out, "asked"))
+        w("| `asked/` | %s | %s | %s | the audience's questions in the talks: `index.json`, %s shards by year, `all.json` (%s questions) — see below |" % (nf(n), mib(t), mib(d), len(R["asked"]["shards"]), nf(R["asked"]["published"])))
+    if R.get("timeline") and os.path.isfile(os.path.join(a.out, "timeline.json")):
+        t = os.path.getsize(os.path.join(a.out, "timeline.json"))
+        w("| `timeline.json` | 1 | %s | %s | mentions per year for %s concepts and %s domains, talks / letters — see below |" % (mib(t), mib((t + 4095) // 4096 * 4096), nf(R["timeline"]["concepts"]), nf(R["timeline"]["domains"])))
     w("| `manifest.json`, `review.json`, `SOURCE.json`, `build_report.json` | 4 | small | small | totals, domains, review/pipeline health, provenance, this report's data |")
     w("| **total** | **%s** | **%s** (= %s) | **%s** | |" % (nf(out["files"]), mib(out["bytes"]), mb(out["bytes"]), mib(out["disk_bytes"])))
     w("")
@@ -229,7 +383,18 @@ def main():
     w("## Size budget and how it is enforced")
     w("")
     b = R["budget"]
-    w("Hard budget: **%s** for the whole folder, counted in mode `%s`. `disk` counts what `du -sh public/kg` shows: every file" % (mib(b["budget_bytes"]), b["mode"]))
+    if "total_budget_bytes" in b:
+        w("The folder may take **%s** as `du -sh public/kg` prints it. That is two budgets: **%s for the core families** (`--budget-mb`:" % (mib(b["total_budget_bytes"]), mib(b["budget_bytes"])))
+        w("units, concepts, catalogues, domains and the small top-level files — everything described in steps 1–4) and an **allowance of")
+        w("%s** (`--extra-mb`) for the two families added later, `asked/` and `timeline.json`. They are kept apart on purpose: the core" % mib(b["extra_budget_bytes"]))
+        w("is fitted to its own budget exactly as before, so adding or growing the new families cannot push an item out of a catalogue.")
+        w("This build uses %s of the core budget and %s of the allowance: **%s in all, %s below the limit.**" % (
+            mib(out.get("core_disk_bytes", 0)), mib(out.get("extra_disk_bytes", 0)), mib(out["disk_bytes"]), mib(b["total_budget_bytes"] - out["disk_bytes"])))
+        w("(Raising `--budget-mb` would hand that room to the catalogues.)")
+        w("")
+        w("The budget is counted in mode `%s`. `disk` counts what `du -sh public/kg` shows: every file" % b["mode"])
+    else:
+        w("Hard budget: **%s** for the whole folder, counted in mode `%s`. `disk` counts what `du -sh public/kg` shows: every file" % (mib(b["budget_bytes"]), b["mode"]))
     w("occupies whole 4 KB blocks, and ~31,000 small unit files make that ~%s more than the plain sum of bytes. `--budget-mode bytes`" % mib(out["disk_bytes"] - out["bytes"]))
     w("counts the sum of file sizes instead (the deploy payload) and leaves that much more room for concept records and catalogues.")
     w("(In `disk` mode directories are counted by a model, about 0.1 MiB above what `du` really reports — on the safe side.)")
@@ -254,8 +419,10 @@ def main():
     w("   stories 15 %, instructions 12 %, chains 10 %): the best-scored items of every source kind are kept until the catalogue's")
     w("   byte allowance is used (see *Catalogues* under Aggregation rules).")
     w("   `index.json.total` is what is catalogued, the extra field `extracted` is how many exist in the corpus.")
-    w("4. After everything is written the folder is measured; if the plan overshot, the catalogue tails are trimmed (they are stored")
+    w("4. After everything is written the core is measured; if the plan overshot, the catalogue tails are trimmed (they are stored")
     w("   best-first) until the budget holds.")
+    w("5. **`timeline.json` and `asked/`** are written last, out of their own allowance. The timeline is small and fixed in size;")
+    w("   `asked/` is written at the richest of five cap levels that fits what is left (see *The questions people asked*).")
     w("")
     w("Trimming level actually used (level: parts) —")
     w("")
@@ -300,7 +467,8 @@ def main():
     w("")
     w("- **Concept**: `n` = parts (files) that mention it; `label`/`type` = most frequent; `desc` = the best description by (context-free")
     w("  wording, `canonical_definition` present, authority P0A > P0B > P0C > P0D, confidence, length), ≤ 400 chars; aliases / Sanskrit labels")
-    w("  merged by frequency (case/diacritic/article variants collapsed), ≤ 8; `byYear` from lecture and letter dates; `byBook` = verse")
+    w("  merged by frequency (case/diacritic/article variants collapsed), ≤ 8; `byYear` from lecture and letter dates (the year of the")
+    w("  date, else of a partial date `dp`; the same year feeds `DomainDetail.byYear`, `timeline.json` and the asked shards); `byBook` = verse")
     w("  book, prose book code or lecture collection; `tags` = its own domain tags with counts.")
     w("- **related**: explicit `relationship_records` whose two ends are concepts (type names upper-cased, a few synonyms folded:")
     w("  IS_DEFINED_BY → DEFINED_BY, IS → IS_A, RESULTS_IN → LEADS_TO …; the most common type of a pair wins) plus co-occurrence among")
@@ -351,6 +519,8 @@ def main():
     w("  `Jīva-tattva` / `jīva-tattva` or `Krishna-tattva` / `Kṛṣṇa-tattva` counted as one topic); `byCollection` = units, claims, claims flagged")
     w("  `senior_review_required`, mean claim confidence; `warnings` = validation warning codes plus `PIPELINE:*` rows of this build.")
     w("")
+    asked_section(w, R, a.out)
+    timeline_section(w, R, a.out)
     w("## Data-quality observations")
     w("")
     sk = R["skips"]
@@ -380,7 +550,7 @@ def main():
         w("  They come almost only from verses and lectures: the v10 extractions (letters, prose) rarely fill `answers_questions`")
         w("  (%s letter chunks and %s prose chunks have one), so letters and book chapters have few questions. These are the questions a" % (nf(ek.get("t", 0)), nf(ek.get("b", 0))))
         w("  passage *answers*, phrased by the extraction; the questions the audience actually *asked* in a talk are a separate raw family")
-        w("  (`question_nodes`, lectures only) that the digest does not carry — see the next section.")
+        w("  (`question_nodes`, lectures only), published as `asked/` — see *The questions people asked* above.")
     w("- **Status values are not uniform** (units by most common part status): " + ", ".join("`%s` %s" % (k, nf(v)) for k, v in list(R["status_units"].items())[:14]) + (" …" if len(R["status_units"]) > 14 else "") + ".")
     w("- **Concept ids are fragmented**: %s distinct ids for %s mentions; only %s occur at least twice and %s at least three times." % (nf(c["concepts"]), nf(c["conceptMentions"]), nf(R["concepts"]["with_record(n>=2)"]), nf(R["concepts"]["searchable(n>=3)"])))
     w("  Each extraction minted its own ids, so one idea often lives under several ids; `merge_candidates` in the raw files could drive a")
@@ -410,8 +580,9 @@ def main():
     w("first known half of a compound (`Biography / Sacred History`), else a keyword rule (management / administration / logistics /")
     w("organisation → Management; biography → History / Sacred History; geography / pilgrimage → Sacred Geography; deity worship /")
     w("arcana → Sādhana and Practice; bhakti-tattva → Bhakti Science); anything else is dropped and counted below. `parts` = parts (files)")
-    w("carrying the tag; the variant counts are occurrences wherever a tag is written (part, concept, claim or catalogue item), so they")
-    w("can exceed the part count:")
+    w("carrying the tag; the variant counts are occurrences wherever a tag is read for the core families (part, semantic chunk, concept")
+    w("or catalogue item), so they can exceed the part count. (The tags of the claims that answer an audience question are normalised")
+    w("the same way for `asked/`, but are not counted here.)")
     w("")
     w("| canonical tag | parts | variants folded into it (occurrences) |")
     w("|---|---:|---|")
@@ -425,26 +596,30 @@ def main():
     w("")
     w("## Contract notes")
     w("")
-    w("- No field or path of `src/lib/kg.ts` is missing or renamed. Additions that the contract does not mention (harmless):")
-    w("  `manifest.catalogued`, `manifest.parts`, `manifest.conceptsWithRecord`, `manifest.conceptsSearchable`, `index.json.extracted` in")
-    w("  each catalogue, and the file `build_report.json`.")
+    w("- No field or path of `src/lib/kg.ts` is missing or renamed. The file `build_report.json` is not part of the contract (it is")
+    w("  this report's data). `asked/**` and `timeline.json` were added to the contract without touching an existing export: the types")
+    w("  `KgAskedIndex`, `KgAskedItem`, `KgAskedAll`, `KgAskedRow`, `KgSeries`, `KgTimeline` and the hooks `useKgAskedIndex()`,")
+    w("  `useKgAsked(shardId)`, `useKgAskedAll()`, `useKgTimeline()`. The manifest does not list them; each carries its own totals.")
     w("- Concepts mentioned only once have **no record** (by design: full records need ≥ 2 mentions). A unit part can therefore list a")
     w("  concept id for which `useConcept(id).data` is `undefined`; the part itself carries the label and type.")
     w("- Catalogues hold the best-scored subset that fits the budget, not every extracted item (see the tables above).")
     w("- The contract maxima of a concept record (`related` ≤ 24, `claims` ≤ 12, `sources` ≤ 60) are reached only by the most mentioned")
     w("  concepts; the rest carry the caps of their tier (table above). All arrays are always present, possibly empty.")
-    w("- The size budget is counted the way `du -sh public/kg` counts (4 KB blocks). If the 230 MB limit is meant for the payload (sum of")
-    w("  file sizes), `--budget-mode bytes` frees about %s for richer concept records and larger catalogues (the per-part byte" % mib(out["disk_bytes"] - out["bytes"]))
+    w("- The size budget is counted the way `du -sh public/kg` counts (4 KB blocks). If the limit were meant for the payload (sum of")
+    w("  file sizes), `--budget-mode bytes` would free about %s for richer concept records and larger catalogues (the per-part byte" % mib(out["disk_bytes"] - out["bytes"]))
     w("  budgets `UNIT_FILE_BUDGET` / `PART_BUDGET` at the top of the script could then be raised as well).")
     w("- `rel` in `links.json` and `Concept.related` is the extraction's own relationship vocabulary, upper-cased, with a few synonyms")
     w("  folded; it is free-form (%s distinct names in the raw data) — treat it as a label, not as an enum. `CO` = co-occurrence only." % nf(R["concepts"]["relationship_types"]))
     w("- `KgSrc[2]` / `KgPart.seg`: lecture segment number as in stage 3 (`segment_index`, 1-based → `to.lecture(id, seg)`), prose chunk")
     w("  number (`…_IC_003` → 3); `null` for verses and letters.")
-    w("- `Concept.byYear` and `DomainDetail.byYear` count dated units only (lectures and letters).")
+    w("- `Concept.byYear` and `DomainDetail.byYear` count dated units only (lectures and letters); a unit with a partial date counts")
+    w("  under its year. `timeline.json` gives the same numbers split into talks and letters.")
     w("- `CatalogItem.extra` is omitted for questions (it is optional in the contract) and present, possibly empty, elsewhere.")
-    w("- `KgPart.questions` and the questions catalogue are the chunks' `answers_questions`. The lecture files' `question_nodes` /")
-    w("  `answer_nodes` (what the audience asked, and which turn and claims answered it) have no field in the contract and are left out,")
-    w("  like the other raw families listed under “Raw data the digest does not carry”.")
+    w("- `KgPart.questions` and the questions catalogue are the chunks' `answers_questions` (questions a passage answers). The lecture")
+    w("  files' `question_nodes` / `answer_nodes` (what the audience asked, and which claims answered it) are the `asked/` family; a")
+    w("  unit file does not repeat them. `manifest.counts.questions` counts the former only.")
+    w("- An asked item's `a[i]` is the same text as a claim of `unit/l/{talk}.json` at that segment, but the unit file keeps only its")
+    w("  highest-confidence claims within its byte budget, so not every answering claim can be found there.")
     w("- `Concept.byBook` mixes verse books and lecture collections under the same codes (`BG`, `SB`, `CC`), as specified; `CONV` and the")
     w("  prose book codes are separate keys. Letters contribute to `byKind` / `byYear` only.")
     w("- `tags` only ever contain the canonical domains of `manifest.domains`; every one has `domains/{slug}.json`, and the slug is")

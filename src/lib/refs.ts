@@ -77,13 +77,15 @@ export const to = {
   slokas: () => "/slokas",
   search: (q?: string) => `/search${q ? `?q=${encodeURIComponent(q)}` : ""}`,
   explore: () => "/explore",
-  source: (relPath: string) => `/source/${relPath}`,
+  /** a file or folder of the stage 3 mirror in the source browser; without a path, the browser's root */
+  source: (relPath = "") => (relPath ? `/source/${relPath}` : "/source"),
   /** the source-file browser itself (no trailing slash, unlike source("")) */
   sources: () => "/source",
   whatsNew: () => "/whats-new",
   openData: () => "/open-data",
   about: () => "/about",
   me: () => "/me",
+  login: () => "/login",
   /* added at integration: features that had been spelling these out by hand (the feature folders keep their own richer helpers) */
   places: () => "/places",
   songs: () => "/songs",

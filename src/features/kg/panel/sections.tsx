@@ -243,7 +243,11 @@ function Analogies({ v, c }: { v: KgView; c: SectionCtx }) {
 
 /** A chain of reasoning or practice as a numbered stepper. */
 function Steps({ v, c }: { v: KgView; c: SectionCtx }) {
+  // The digest trims every sequence to its first steps (as few as three in a talk segment) and carries no count of what was
+  // dropped, so say so once rather than let a cut list read as the whole process.
   return (
+    <>
+    <p className="mb-2.5 text-xs text-faint">A sequence may be shortened here to its first steps — the source has all of it.</p>
     <Capped items={v.chains} limit={c.limit} className="space-y-2">
       {(ch, i) => (
         <li key={i} className={cn(NOTE, "py-3")}>
@@ -269,6 +273,7 @@ function Steps({ v, c }: { v: KgView; c: SectionCtx }) {
         </li>
       )}
     </Capped>
+    </>
   );
 }
 

@@ -1,0 +1,48 @@
+// Runs the built Lovable server bundle (<Lovable clone>/.output, a Cloudflare-Worker-style module) under Node, the
+// way the host calls it: fetch(request, env, ctx). Files in .output/public are served directly, as the host does.
+//
+//   node scripts/release/harness.mjs <path to .output> [port=4853]
+//
+// The bundle reads its settings from the environment of this process (see harness.env.example — test values only):
+//   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY   the login backend (here: mock_login_backend.mjs)
+//   DATA_ORIGIN                                                         where the data files are read from
+//   STRIP_COOKIES=1   imitates a browser that drops the pass cookie (an embedded preview without third-party cookies)
+// The bundle is loaded ONCE, when the harness starts: after a rebuild, stop the harness and start it again, or it keeps
+// answering with the old code. locktest.sh and test_server_lock.sh start a fresh one every time.
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+if (!process.argv[2]) { console.error("usage: node harness.mjs <path to .output> [port]"); process.exit(2); }
+const OUT = path.resolve(process.argv[2]);
+const PORT = Number(process.argv[3] || 4853);
+const PUB = path.join(OUT, "public");
+const STRIP_COOKIES = process.env.STRIP_COOKIES === "1";
+const ENTRY = path.join(OUT, "server/index.mjs");
+if (!fs.existsSync(ENTRY)) { console.error(`harness: ${ENTRY} does not exist — build the Lovable clone first (bunx vite build)`); process.exit(2); }
+const worker = (await import(pathToFileURL(ENTRY).href)).default;
+const TYPES = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".txt": "text/plain" };
+http.createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, `http://${req.headers.host}`);
+    let rel = ""; try { rel = decodeURIComponent(url.pathname); } catch {}
+    const f = path.join(PUB, rel);
+    if (rel && rel !== "/" && f.startsWith(PUB + path.sep) && fs.existsSync(f) && fs.statSync(f).isFile()) {
+      res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] ?? "application/octet-stream" });
+      fs.createReadStream(f).pipe(res); return;
+    }
+    const headers = new Headers();
+    for (const [k, v] of Object.entries(req.headers)) { if (STRIP_COOKIES && k === "cookie") continue; for (const one of Array.isArray(v) ? v : [v]) if (one != null) headers.append(k, one); }
+    let body;
+    if (req.method !== "GET" && req.method !== "HEAD") { const chunks = []; for await (const c of req) chunks.push(c); body = Buffer.concat(chunks); }
+    const request = new Request(url, { method: req.method, headers, body });
+    const response = await worker.fetch(request, process.env, { waitUntil() {}, passThroughOnException() {} });
+    const out = {};
+    response.headers.forEach((v, k) => { if (k !== "set-cookie") out[k] = v; });
+    const cookies = response.headers.getSetCookie?.() ?? [];
+    if (cookies.length) out["set-cookie"] = cookies;
+    res.writeHead(response.status, out);
+    if (response.body && req.method !== "HEAD") for await (const chunk of response.body) res.write(chunk);
+    res.end();
+  } catch (e) { console.error(e); if (!res.headersSent) res.writeHead(500); res.end(String(e)); }
+}).listen(PORT, "127.0.0.1", () => console.log(`worker harness on http://127.0.0.1:${PORT}`));

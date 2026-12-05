@@ -1,0 +1,48 @@
+// The locked site in a browser that drops the pass cookie: only the X-Vani-Pass header can open the data. 7 checks.
+// Normally run by locktest.sh. The harness behind <base> must have been started with STRIP_COOKIES=1.
+//
+//   node scripts/release/e2e_lock_nocookie.cjs [base=http://127.0.0.1:4854]
+//     MOCK=<address of mock_login_backend.mjs>   default http://127.0.0.1:4852 (the build under test must point at it)
+//     SHOTS_DIR=<folder for screenshots>         default <system temp folder>/vani-release/shots — never the repository
+//
+// Prints one "ok" or "FAIL" line per check, then "RESULT: <n> passed, <m> failed"; exit code 1 when a check failed.
+const { chromium } = require('playwright');
+const BASE = process.argv[2] || 'http://127.0.0.1:4854';
+const MOCK = process.env.MOCK || 'http://127.0.0.1:4852';
+const OUT = process.env.SHOTS_DIR || require('path').join(require('os').tmpdir(), 'vani-release', 'shots');
+require('fs').mkdirSync(OUT, { recursive: true });
+// where the login library keeps the session: "sb-<first label of the backend's host name>-auth-token" (127.0.0.1 → sb-127-auth-token)
+const STORAGE_KEY = `sb-${new URL(MOCK).hostname.split('.')[0]}-auth-token`;
+const session = (kind, id) => ({ access_token: `aaa.${kind}.zzz`, token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: 'r-' + kind,
+  user: { id, aud: 'authenticated', role: 'authenticated', email: `${kind}@test.invalid`, email_confirmed_at: '2026-01-01T00:00:00Z', app_metadata: { provider: 'google' }, user_metadata: { full_name: kind + ' tester' }, created_at: '2026-01-01T00:00:00Z' } });
+let pass = 0, fail = 0;
+const t = (name, ok, extra = '') => { if (ok) { pass++; console.log('ok   ' + name + (extra ? ' — ' + extra : '')); } else { fail++; console.log('FAIL ' + name + (extra ? ' — ' + extra : '')); } };
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: 'dark' });
+  await ctx.addInitScript(([k, v]) => { try { if (!sessionStorage.getItem('__planted')) { sessionStorage.setItem('__planted', '1'); localStorage.setItem(k, v); } } catch {} }, [STORAGE_KEY, JSON.stringify(session('approved', '11111111-1111-4111-8111-111111111111'))]);
+  const page = await ctx.newPage();
+  const net = []; const errs = []; const cons = []; const workers = [];
+  page.on('worker', (w) => workers.push(w.url()));
+  page.on('response', (r) => { const u = new URL(r.url()); if (u.origin === BASE && /^\/(index|corpus|kg|pagefind|api)\//.test(u.pathname)) net.push({ p: u.pathname, s: r.status(), pass: !!r.request().headers()['x-vani-pass'] }); });
+  page.on('pageerror', (e) => errs.push(String(e).slice(0, 300)));
+  page.on('console', (m) => { if (m.type() === 'error') cons.push(m.text().slice(0, 200)); });
+  await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(1500);
+  const home = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
+  t('no cookie: the app renders', /Most cited|VERSES|Verse of the day/i.test(home), home.slice(0, 80));
+  const probe = await page.evaluate(async () => { const f = document.createElement('iframe'); document.body.appendChild(f); const r = await f.contentWindow.fetch('/index/manifest.json'); f.remove(); return r.status; });
+  t('no cookie: a request without the header is refused (the cookie really is gone)', probe === 401, String(probe));
+  net.length = 0;
+  await page.goto(BASE + '/search?q=surrender', { waitUntil: 'domcontentloaded' }); await page.waitForLoadState('networkidle').catch(() => {}); await page.waitForTimeout(3500);
+  const body = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ');
+  await page.screenshot({ path: OUT + '/nocookie-search.png' });
+  const pf = net.filter((n) => n.p.startsWith('/pagefind/') && !/^\/pagefind\/[^/]+\.(js|css)$/.test(n.p));
+  t('no cookie: search returns results', /results/i.test(body) && /surrender/i.test(body) && !/not available|failed/i.test(body), body.slice(0, 200));
+  t('no cookie: every index request carries the header and succeeds', pf.length > 0 && pf.every((n) => n.pass && (n.s === 200 || n.s === 304)), JSON.stringify(pf.filter((n) => !n.pass || (n.s !== 200 && n.s !== 304)).slice(0, 4)) + ` of ${pf.length}`);
+  t('no cookie: Pagefind did not start a worker', !workers.some((u) => /pagefind-worker/.test(u)), workers.join(', '));
+  t('no cookie: no page errors', errs.length === 0, errs.join(' | '));
+  t('no cookie: console clean', cons.filter((c) => !/401/.test(c)).length === 0, cons.slice(0, 3).join(' | '));
+  await browser.close();
+  console.log(`\nRESULT: ${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})();

@@ -142,7 +142,7 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
           </Empty>
         ) : (
           <>
-            <Overview v={all} parts={parts.length} noun={noun} />
+            <Overview v={all} parts={parts.length} noun={noun} full={to.stage4(kind, id)} />
             <ConceptMap parts={parts} kind={kind} className="mt-6" />
 
             {multi && (
@@ -173,8 +173,9 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
   );
 }
 
-/** The whole item at a glance: what was extracted, its domains, and where review stands. */
-function Overview({ v, parts, noun }: { v: KgView; parts: number; noun: string }) {
+/** The whole item at a glance: what this page holds, its domains, and where review stands. The digest is a trimmed selection
+    of the extraction (a verse with 21 concepts and 18 claims arrives with 7 and 3), so the counts are labelled as such. */
+function Overview({ v, parts, noun, full }: { v: KgView; parts: number; noun: string; full: string }) {
   const cells = SECTIONS.filter((s) => s.key !== "brief").map((s) => ({ ...s, n: sectionCount(v, s.key) })).filter((s) => s.n > 0);
   return (
     <section aria-label="At a glance" className="rounded-2xl border border-dashed border-line-strong bg-raised/45 p-4 sm:p-5">
@@ -190,6 +191,10 @@ function Overview({ v, parts, noun }: { v: KgView; parts: number; noun: string }
           </div>
         ))}
       </dl>
+      <p className="mt-3 max-w-3xl text-xs leading-relaxed text-faint">
+        A condensed selection: the counts are of what this page shows, not of everything the extraction recorded — the complete extraction is in the{" "}
+        <Link to={full} className="font-medium text-accent hover:underline">source JSON</Link>.
+      </p>
       <DomainTags tags={v.tags} max={14} className="mt-4 border-t border-dashed border-line pt-3" />
       <ReviewLine v={v} max={8} className="mt-3 border-t border-dashed border-line pt-3" />
     </section>

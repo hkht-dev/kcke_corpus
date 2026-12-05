@@ -2,11 +2,14 @@
 """build_kg.py — condense the stage-4 knowledge-graph extractions (AI-extracted, pending review) into the
 compact static files under public/kg/ defined by the contract in src/lib/kg.ts.
 
-    python3 scripts/build_kg.py [--src data/stage4] [--out public/kg] [--limit N] [--jobs 4] [--budget-mb 228] [--budget-mode disk|bytes]
+    python3 scripts/build_kg.py [--src data/stage4] [--out public/kg] [--index public/index] [--corpus public/corpus/stage3]
+                                [--limit N] [--jobs 4] [--budget-mb 228] [--extra-mb 32] [--budget-mode disk|bytes]
 
 Pure stdlib. Map phase (multiprocessing): one task per unit (verse / lecture / letter / prose chapter); the worker
 reads the unit's raw files one at a time, reduces each to a compact part, writes unit/{kind}/{id}.json itself and
-returns only small aggregation tuples. The parent aggregates concepts, links, catalogues, domains and review stats.
+returns only small aggregation tuples. The parent aggregates concepts, links, catalogues, domains and review stats,
+and writes two more families out of their own size allowance: asked/ (the questions the audience put to Śrīla
+Prabhupāda in the talks, with the claims that answer them) and timeline.json (mentions per year in the dated sources).
 Everything is defensive: a bad file is counted and skipped, never fatal.  See docs/KG_PIPELINE.md.
 """
 import argparse, heapq, json, math, os, random, re, shutil, sys, time, unicodedata, zlib
@@ -895,8 +898,8 @@ def textkey(s):
 
 
 def talk_turns(uid):
-    """segment -> [[turn number, speaker label, spoken by someone other than Śrīla Prabhupāda?, text, folded text | None]] from the
-    stage-3 transcript; None when the talk has no transcript file"""
+    """segment -> [[turn number, speaker label, spoken by someone other than Śrīla Prabhupāda?, text, folded text | None, one of
+    Śrīla Prabhupāda's turns?]] from the stage-3 transcript; None when the talk has no transcript file"""
     path = TALK_PATH.get(uid)
     if not path:
         return None
@@ -910,8 +913,8 @@ def talk_turns(uid):
                 if k is None:
                     continue
                 sp = _WS.sub(" ", t.get("speaker") or "").strip().strip("*: ") if isinstance(t.get("speaker"), str) else ""    # as build_index.py names speakers
-                other = bool(sp) and t.get("speaker_role") != "primary_lecturer" and _NONALNUM.sub("", fold(sp)) not in _SP_NAMES
-                segs.setdefault(k[0], []).append([k[1], sp, other, t.get("text") if isinstance(t.get("text"), str) else "", None])
+                his = t.get("speaker_role") == "primary_lecturer" or _NONALNUM.sub("", fold(sp)) in _SP_NAMES
+                segs.setdefault(k[0], []).append([k[1], sp, bool(sp) and not his, t.get("text") if isinstance(t.get("text"), str) else "", None, his])
         return segs
     except Exception:
         return None
@@ -1047,7 +1050,7 @@ def asked_of_talk(uid, files, st):
             r["a"], r["cids"], r["tags"] = texts, cids[:8], tg_
             # ---- who asked: the speaker of the turn the extraction points to, read in the stage-3 transcript
             key = turn_key(tid)
-            r["tkey"] = key if key else (seg, "?%d" % pos) if isinstance(tid, str) and tid.strip() else (seg, "")
+            r["tkey"] = key if key else (seg, "?" + tid.strip()) if isinstance(tid, str) and tid.strip() else (seg, "")
             who = ""
             if key is None:
                 r["flags"].append("turn_id_unparsable" if isinstance(tid, str) and tid.strip() else "no_turn_id")
@@ -1083,7 +1086,7 @@ def asked_of_talk(uid, files, st):
                     if tr[2]:
                         who = tr[1]
                     else:
-                        r["flags"].append("turn_is_lecturer")
+                        r["flags"].append("turn_is_lecturer" if tr[5] else "turn_without_speaker")
             r["who"] = cut(who, 60)
             recs.append(r)
     # ---- exact repeats inside the talk: the same wording on the same asking turn is one node written twice
@@ -1923,7 +1926,7 @@ def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
     for lv, (ncap, alen) in enumerate(ASKED_LEVELS):
         items = []                                    # (year key, talk, date, encoded item, row for all.json)
         stat.clear()
-        by_year, ans_year, by_cat, by_type, by_tag, talks = Counter(), Counter(), Counter(), Counter(), Counter(), set()
+        by_year, ans_year, by_cat, by_type, by_tag, talks, unnamed = Counter(), Counter(), Counter(), Counter(), Counter(), set(), Counter()
         for (_, y, d, dp, (uid, seg, pos, text, qtype, who, slug, a, na, cids, tags, review)) in recs:
             r = talk.get(uid) or {}
             shown = [cut(t, alen) for t in a[:ncap]]
@@ -1950,6 +1953,7 @@ def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
             if shown:
                 ans_year[yk] += 1
             stat["named"] += 1 if who else 0
+            unnamed[yk] += 0 if who else 1
             stat["with_person"] += 1 if slug else 0
             stat["no_date"] += 0 if y else 1
             stat["partial_date"] += 1 if (dp and y) else 0
@@ -2038,13 +2042,13 @@ def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
         "answers_capped": stat["answers_capped"], "question_text_cut": st["asked:text_cut"],
         "asker": dict({"named": stat["named"], "with_person_page": stat["with_person"]},
                       **{k: st["asked:" + k] for k in ("turn_text_verbatim", "turn_text_paraphrased", "turn_corrected_by_text", "turn_not_in_transcript",
-                                                       "turn_id_unparsable", "no_turn_id", "turn_is_lecturer", "speaker_label_not_usable")}),
+                                                       "turn_id_unparsable", "no_turn_id", "turn_is_lecturer", "turn_without_speaker", "speaker_label_not_usable")}),
         "talks_without_transcript_turns": st["asked:talks_without_transcript_turns"],
         "no_date": stat["no_date"], "partial_date": stat["partial_date"], "talk_not_in_index": stat["talk_not_in_index"],
         "in_duplicate_recordings": stat["in_duplicate_recordings"], "without_concepts": stat["without_concepts"], "without_tags": stat["without_tags"],
         "tags_from_part": st["asked:tags_from_part"],
-        "flagged_for_review": stat["review"], "talks": len(talks), "by_year": index["byYear"],
-        "level": lv, "caps": index["caps"],
+        "flagged_for_review": stat["review"], "talks": len(talks), "by_year": index["byYear"], "unnamed_by_year": {k: unnamed.get(k, 0) for k in order},
+        "level": lv, "levels": [list(x) for x in ASKED_LEVELS], "caps": index["caps"], "shard_target_bytes": ASKED_SHARD,
         "shards": [[sid, len(idx), len(files[sid + ".json"])] for (sid, idx) in shards],
         "all_bytes": len(files["all.json"]), "bytes": sum(len(b) for b in files.values()), "used": used, "errors": st["skip:asked_error"],
     }
@@ -2504,6 +2508,12 @@ def main():
     tm = os.times()                                     # CPU seconds of the parent and of the (joined) worker processes
     rep["runtime_seconds"] = {"map": round(t_map, 1), "total": round(time.time() - t0, 1), "cpu_parent": round(tm[0] + tm[1], 1),
                               "cpu_workers": round(tm[2] + tm[3], 1), "jobs": args.jobs, "load_avg_1m": round(os.getloadavg()[0], 1)}
+    try:                                                # peak resident memory (Linux: ru_maxrss is in KiB)
+        import resource
+        rep["runtime_seconds"]["peak_rss_mib"] = {"parent": int(round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0)),
+                                                  "largest_worker": int(round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024.0))}
+    except Exception:
+        pass
     biggest = []
     for dp, _, fs in os.walk(OUT):
         for f in fs:

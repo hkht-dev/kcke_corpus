@@ -46,3 +46,28 @@ export function arrival(navType: string, key: string): "fresh" | "return" {
   const nav = typeof performance !== "undefined" ? (performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined) : undefined;
   return nav && nav.type !== "navigate" ? "return" : "fresh";
 }
+
+/* ---------- keeping a place while the page settles ----------
+   A long transcript is laid out once with the fallback font and again when the web font arrives, and panels below
+   or above it load late; each time, everything under the change moves. `apply` (a jump to a segment or a restored
+   position) is therefore repeated whenever the watched element changes size during the first seconds — until the
+   reader touches the page, after which their own scrolling is never overridden. Returns a function that stops it. */
+export function keepPlace(apply: () => void, watch: Element | null, ms = 4000): () => void {
+  let live = true;
+  const events = ["wheel", "touchstart", "keydown", "mousedown"] as const;
+  const stop = () => {
+    if (!live) return;
+    live = false;
+    window.clearTimeout(timer);
+    ro?.disconnect();
+    for (const e of events) window.removeEventListener(e, stop);
+  };
+  const again = () => { if (live) apply(); };
+  for (const e of events) window.addEventListener(e, stop, { passive: true });
+  const ro = watch && typeof ResizeObserver !== "undefined" ? new ResizeObserver(again) : null;
+  if (watch) ro?.observe(watch);
+  const timer = window.setTimeout(stop, ms);
+  apply();
+  void document.fonts?.ready.then(again);
+  return stop;
+}

@@ -37,7 +37,9 @@ export interface KgManifest {
 /** A reference back to the source: [kind, unitId, part] — part = lecture segment index / prose chunk index / null */
 export type KgSrc = [KgKind, string, number | null];
 
-/** kg/unit/{kind}/{unitId}.json — everything extracted from one verse / lecture / letter / book chapter */
+/** kg/unit/{kind}/{unitId}.json — the digest of one verse / lecture / letter / book chapter. NOT everything extracted: each part is
+    trimmed to a byte budget (the strongest few items of each family; BG_2_13 has 21 concepts and 18 claims in the raw file, 7 and 3 here),
+    and carries no totals — say "a selection" wherever counts are shown. */
 export interface KgUnit { id: string; kind: KgKind; parts: KgPart[] }
 export interface KgPart {
   seg: number | null;                                   // lecture segment index / prose chunk index; null for verses & letters
@@ -46,7 +48,8 @@ export interface KgPart {
   concepts: [id: string, label: string, type: string][];
   claims: { t: string; type: string; ev: string; conf: number; review: boolean }[];   // text, claim_type, evidence_type, confidence % (integer 0–100), senior review required
   instr: { t: string; type: string; dom: string[] }[];
-  chains: { title: string; type: string; steps: string[] }[];
+  chains: { title: string; type: string; steps: string[] }[];   // steps are TRIMMED to the first few (8 at most, as few as 3 in a talk
+                                                        // segment) with no count of what was dropped — never present them as the whole sequence
   analogies: { title: string; text: string; illustrates: string }[];
   refuted: { label: string; text: string; holder: string; reply: string }[];
   stories: { title: string; text: string; who: string[]; where: string[] }[];
@@ -91,7 +94,8 @@ export interface CatalogItem {
   text: string;             // analogies: explanation · refuted: the reply · chains: the chain's type, in words · stories: summary ·
                             // instructions: usually "" (when present, a short note on when it applies) · questions: answer summary (≤ ~400 chars)
   extra?: string[];         // analogies: [what it illustrates] · refuted: [who holds the view, how the view is stated] (either may be missing) ·
-                            // chains: the steps · stories: the people in it · instructions: application domains (snake_case) · questions: absent
+                            // chains: the steps (the first 8 at most — longer processes arrive cut, unmarked) · stories: the people in it ·
+                            // instructions: application domains (snake_case) · questions: absent
   src: KgSrc; d: string | null;  // source and its date (talks, letters)
   concepts: string[];       // related concept ids (≤ 5)
 }
@@ -101,6 +105,76 @@ export interface DomainDetail { tag: string; slug: string; n: number; byKind: Re
 
 /** kg/review.json — pipeline health for the team */
 export interface KgReview { status: Record<string, number>; confidence: [bucket: string, n: number][]; flagsByTopic: [string, number][]; byCollection: Record<string, { units: number; claims: number; flagged: number; avgConf: number }>; warnings: [string, number][] }
+
+/* ---------- asked: the questions people put to Śrīla Prabhupāda in his talks and conversations ----------
+   kg/asked/index.json · kg/asked/{shardId}.json · kg/asked/all.json
+   The extraction marks every audience question of a talk and points from it to the claims that render the answer.
+   NOTHING here is a quotation. `q` is the question as the extraction worded it — in about half the cases the speaker's own words, otherwise
+   a tidied paraphrase, now and then with an editorial note in brackets. `a` holds machine-written claims about what was replied, not
+   Śrīla Prabhupāda's words. Show both as study notes under <KgNotice/>, never in quotation marks, and link to the talk
+   (to.lecture(talk, seg)) where the real exchange can be read. Letters, verses and books have no such questions. */
+/** kg/asked/index.json */
+export interface KgAskedIndex {
+  total: number;                                        // questions published (= rows of all.json = sum of shards[].n)
+  answered: number; unanswered: number;                 // with / without an answer (a.length > 0 / a.length === 0); answered + unanswered = total
+  named: number;                                        // questions whose asker has a speaker label (who !== "")
+  withPerson: number;                                   // … of which the speaker has a person page (whoSlug !== null)
+  talks: number;                                        // talks with at least one question
+  byYear: Record<string, number>;                       // "1966" … "1977", ascending ("undated" would come last; no talk is undated today)
+  answeredByYear: Record<string, number>;               // same keys
+  byCat: Record<string, number>;                        // talk category (room_conversation, regular_class, morning_walk …) -> questions, most first
+  byType: Record<string, number>;                       // question type -> questions, most first
+  byTag: [tag: string, n: number][];                    // domain tag -> questions carrying it, most first
+  /** in time order. id is "1974", or "1975-1", "1975-2" … when a year is cut (at a talk boundary) to keep files small; from / to: first and last talk date in the file */
+  shards: { id: string; year: number | null; n: number; from: string | null; to: string | null }[];
+  caps: { q: number; a: number; aLen: number; concepts: number; tags: number };   // the limits this build applied to q, a, a[i], concepts, tags
+  notice: string;                                       // the standing "AI-extracted, pending review" text
+}
+/** kg/asked/{shardId}.json — KgAskedItem[] ordered by date, talk, segment, position; every file is under 1.5 MB */
+export interface KgAskedItem {
+  id: string;                                           // `${talk}_S${seg}_Q${n}` — seg and n padded to 2 digits, n = position among the questions extracted from that segment. Unique
+  q: string;                                            // the question as extracted (≤ 400 chars, never empty) — see the note above: not always the speaker's wording
+  type: string;                                         // clarification | practical_question | philosophical_question | objection | doubt | other (free-form, from the extraction)
+  who: string;                                          // speaker label of the asking turn in the transcript ("Tamāla Kṛṣṇa", "Guest (2)", "Reporter"); "" when unknown (≈ 14 %)
+  whoSlug: string | null;                               // person slug when that speaker has a person page (to.person), else null
+  talk: string; seg: number;                            // lecture id and 1-based segment index: to.lecture(talk, seg), kgTo.unit("l", talk)
+  d: string | null; dp?: string;                        // date of the talk; dp = partial date "YYYY" | "YYYY-MM", present only when d is null
+  y: number | null;                                     // year (of d, else of dp)
+  loc: string | null; place: string | null;             // the talk's location name and place slug (to.place)
+  title: string; cat: string;                           // the talk's title and category, as in index/lectures.json. Many titles are generic ("Room Conversation")
+  a: string[];                                          // the answer: the claims the extraction's answer points to, in its order (≤ 6, each ≤ 260 chars). [] = no answer could be resolved
+  more?: number;                                        // answering claims left out by the cap of 6 (present only when > 0)
+  concepts: string[];                                   // ≤ 5 concept ids, every one resolvable in concepts/search.json: the concepts the answering claims define or
+                                                        // rest on, then those of that part of the talk named in the question or answer. Often empty (≈ 25 %)
+  tags: string[];                                       // ≤ 4 normalised domain tags (manifest.domains[].tag) of the answering claims; when there is no answer (or the
+                                                        // claims carry none) the first tags of that part of the talk. Rarely empty
+  review: boolean;                                      // the extraction asked for senior review of the question or of one of its answering claims
+  dupOf?: string;                                       // only when the talk is a second recording of the same event: id of the canonical talk (the questions then exist twice)
+}
+/** kg/asked/all.json — every question in one compact table for filtering in the browser; rows are in the same order as the shards */
+export interface KgAskedAll { tags: string[]; cats: string[]; rows: KgAskedRow[] }   // tags / cats: the lookup lists the rows index into
+/** answered: 1 when the item has an answer; cat: index into KgAskedAll.cats; tags: indexes into KgAskedAll.tags; shard: the file that holds the full item */
+export type KgAskedRow = [id: string, q: string, y: number | null, talk: string, shard: string, answered: 0 | 1, cat: number, tags: number[]];
+
+/* ---------- timeline: knowledge over time ----------
+   kg/timeline.json — mentions per year in the DATED sources only: talks ("l") and letters ("t"). Verses and book chapters carry no
+   date and are not on the time axis (leftOut says how much that is). Year = year of the date, else of a partial date. */
+/** two series aligned with KgTimeline.years: talks and letters */
+export interface KgSeries { l: number[]; t: number[] }
+export interface KgTimeline {
+  years: number[];                                      // every year from the first to the last dated source, without gaps (1947 … 1977; talks start in 1966)
+  units: KgSeries;                                      // dated talks / letters per year
+  parts: KgSeries;                                      // their parts (talk segments; a letter is one part). A concept counts once per part, so
+                                                        // concept.l[i] / parts.l[i] = share of that year's talk segments that mention it
+  mentions: KgSeries;                                   // concept mentions in them, ALL concepts: concept.l[i] / mentions.l[i] = share of all mentions
+  /** the 400 concepts most mentioned in dated sources, most first. n = mentions in dated sources (= sum of l and t); all = mentions everywhere (= ConceptStub.n) */
+  concepts: ({ id: string; label: string; type: string; n: number; all: number } & KgSeries)[];
+  /** every domain, in manifest.domains order: parts tagged with it per year. n = dated parts (= sum of l and t); all = manifest.domains[].n */
+  domains: ({ tag: string; slug: string; n: number; all: number } & KgSeries)[];
+  /** what is NOT on the time axis, per kind: every verse and book chapter, and the talks / letters without a known year */
+  leftOut: Record<KgKind, { units: number; parts: number; mentions: number }>;
+  note: string;                                         // the same in words, ready for a caption
+}
 
 export const kgUrl = (p: string) => `${KG_BASE}/${p}`;
 /** shard key for a concept id: first two folded letters of the part after the prefix ("Concept_Krishna" -> "kr") */
@@ -123,6 +197,10 @@ export const useCatalogIndex = (name?: CatalogName) => useKg<CatalogIndex>(name 
 export const useCatalogShard = (name?: CatalogName, shard?: string) => useKg<CatalogItem[]>(name && shard ? `catalog/${name}/${shard}.json` : null);
 export const useDomain = (slug?: string) => useKg<DomainDetail>(slug ? `domains/${slug}.json` : null);
 export const useKgReview = () => useKg<KgReview>("review.json");
+export const useKgAskedIndex = () => useKg<KgAskedIndex>("asked/index.json");
+export const useKgAsked = (shardId?: string) => useKg<KgAskedItem[]>(shardId ? `asked/${shardId}.json` : null);
+export const useKgAskedAll = () => useKg<KgAskedAll>("asked/all.json");
+export const useKgTimeline = () => useKg<KgTimeline>("timeline.json");
 
 /** Routes of the knowledge layer */
 export const kgTo = {

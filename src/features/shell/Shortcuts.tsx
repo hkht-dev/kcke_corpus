@@ -73,8 +73,12 @@ const CHORD_MS = 1600;
 const THEMES: Theme[] = ["light", "sepia", "dark"];
 
 /* ------------------------------------------------------------------ shell state */
-const useShell = create<{ help: boolean; zen: boolean; setHelp: (help: boolean) => void; setZen: (zen: boolean) => void }>((set) => ({
-  help: false, zen: false, setHelp: (help) => set({ help }), setZen: (zen) => set({ zen }),
+/** What had focus when the overlay was asked to open — noted here, before its filter box takes focus. */
+let helpOpener: Element | null = null;
+const useShell = create<{ help: boolean; zen: boolean; setHelp: (help: boolean) => void; setZen: (zen: boolean) => void }>((set, get) => ({
+  help: false, zen: false,
+  setHelp: (help) => { if (help && !get().help && typeof document !== "undefined") helpOpener = document.activeElement; set({ help }); },
+  setZen: (zen) => set({ zen }),
 }));
 /** Open the shortcuts overlay from anywhere — a footer link, a menu item, a palette command. */
 export const openShortcutsHelp = () => useShell.getState().setHelp(true);
@@ -359,7 +363,7 @@ function HelpOverlay({ onClose, onRun }: { onClose: () => void; onRun: (s: Short
   const titleId = useId();
   // hand focus back on close — unless the chosen shortcut has already put it somewhere (a reading block, a new page)
   useEffect(() => {
-    const before = document.activeElement;
+    const before = helpOpener;
     return () => { if ((!document.activeElement || document.activeElement === document.body) && before instanceof HTMLElement && before.isConnected) before.focus({ preventScroll: true }); };
   }, []);
   const groups = useMemo(() => {

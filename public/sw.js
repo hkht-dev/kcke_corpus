@@ -5,8 +5,23 @@
  *   /assets/** and fonts   cache-first (file names are content-hashed, so they never change)
  *   /index/**              stale-while-revalidate
  *   /corpus/stage3/**      stale-while-revalidate into a runtime cache capped at ~300 entries (least recently used out)
+ *   /api/**                never touched: the access server always answers for itself
  * Books saved from /me ("Save this book for offline") live in separate "vani-offline-<BOOK>" caches written by
  * the page itself; they are read here and never trimmed.
+ *
+ * On the locked site the data files are handed out only with a reader's pass (request header X-Vani-Pass, a new
+ * one every few minutes), and the answers say `Vary: Cookie, X-Vani-Pass`. Two things follow:
+ *   1. Every lookup ignores Vary. A copy kept under one pass has to be found under the next one, or nothing
+ *      kept here could be read again once the pass was renewed — and offline reading would not work at all.
+ *   2. A kept copy is therefore readable whatever the pass is, and this worker cannot tell a good pass from a
+ *      bad one. Who may read is decided elsewhere:
+ *        - the page empties these caches the moment access ends (lockDevice in src/features/me/access.ts);
+ *        - a copy the server gave out under a pass goes straight back only to a request that carries a pass.
+ *          A request without one (a signed-out visitor, an address typed into the browser) is always answered
+ *          by the server — with its 401 when that is the answer — and gets the kept copy only when there is
+ *          no connection at all;
+ *        - an answer that was fetched without a pass header is not kept, and an answer that is not a plain
+ *          200 (401, 403, 503 …) is never kept, so it cannot replace a good copy.
  */
 const SHELL = "vani-shell-v1";
 const ASSETS = "vani-assets-v1";
@@ -18,6 +33,8 @@ const ASSETS_MAX = 250;
 const REVALIDATE_AFTER = 10 * 60 * 1000;
 const SHELL_URL = "/";
 const SHELL_FILES = [SHELL_URL, "/manifest.webmanifest", "/favicon.svg", "/icons/icon-192.png"];
+/** Look a file up by its address alone, whatever headers (the pass above all) it was fetched with. */
+const ANY = { ignoreVary: true };
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -39,6 +56,8 @@ self.addEventListener("activate", (event) => {
 
 const isJsonLike = (res) => !(res.headers.get("content-type") || "").includes("text/html");
 const cacheable = (res) => res && res.ok && res.type === "basic";
+/** True for an answer the server gives only to a reader's pass — it says so itself, in Vary. */
+const guarded = (res) => /(?:^|,)\s*x-vani-pass\s*(?:,|$)/i.test(res.headers.get("vary") || "");
 
 /** Drop the oldest entries beyond `max` (Cache keys are returned in insertion order). */
 async function trim(cacheName, max) {
@@ -49,29 +68,43 @@ async function trim(cacheName, max) {
 
 async function cacheFirst(request, cacheName, max) {
   const cache = await caches.open(cacheName);
-  const hit = await cache.match(request);
+  const hit = await cache.match(request, ANY);
   if (hit) return hit;
   const res = await fetch(request);
-  if (cacheable(res)) { await cache.put(request, res.clone()); if (max) trim(cacheName, max); }
+  if (cacheable(res)) {
+    // keeping a copy is a convenience: when it fails (storage full) the answer itself is still good
+    try { await cache.put(request, res.clone()); if (max) trim(cacheName, max).catch(() => undefined); } catch { /* not kept */ }
+  }
   return res;
 }
 
-/** Answer from cache at once and refresh in the background; `max` turns the cache into an LRU. */
+/**
+ * Answer from cache at once and refresh in the background; `max` turns the cache into an LRU.
+ * A copy the server gave out under a pass is answered that way only to a request that carries a pass; any other
+ * request waits for the server and falls back to the copy only when the server cannot be reached (see the top).
+ */
 async function staleWhileRevalidate(event, request, cacheName, max) {
   const cache = await caches.open(cacheName);
   // own cache first, then any other (e.g. a book saved for offline)
-  const hit = (await cache.match(request)) || (await caches.match(request));
-  if (hit && isFresh(hit, REVALIDATE_AFTER)) return hit;
+  const hit = (await cache.match(request, ANY)) || (await caches.match(request, ANY));
+  const withPass = request.headers.has("x-vani-pass");
+  const open = hit && (!guarded(hit) || withPass);
+  if (open && isFresh(hit, REVALIDATE_AFTER)) return hit;
   const refresh = fetch(request).then(async (res) => {
-    if (cacheable(res) && isJsonLike(res)) {
-      // re-inserting moves the entry to the end of the key list = most recently used
-      await cache.delete(request);
-      await cache.put(request, res.clone());
-      if (max) await trim(cacheName, max);
+    if (cacheable(res) && isJsonLike(res) && (!guarded(res) || withPass)) {
+      try {
+        // one copy per address, whichever pass it was kept under; re-inserting also moves the entry to the
+        // end of the key list = most recently used
+        await cache.delete(request, ANY);
+        await cache.put(request, res.clone());
+        if (max) await trim(cacheName, max);
+      } catch { /* storage full, or the page emptied the cache meanwhile: the answer itself is still good */ }
     }
     return res;
   });
-  if (hit) { event.waitUntil(refresh.catch(() => undefined)); return hit; }
+  if (open) { event.waitUntil(refresh.catch(() => undefined)); return hit; }
+  // no pass: the server's answer, whatever it is; the kept copy only when there is no connection
+  if (hit) return refresh.catch(() => hit);
   return refresh;
 }
 
@@ -106,6 +139,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // Supabase, CDNs: straight to the network
   const path = url.pathname;
+  // the access server (/api/access/session) and anything else under /api/: straight to the network, always —
+  // nothing of it is kept, replayed, or replaced by the offline shell
+  if (path.startsWith("/api/")) return;
 
   if (path.startsWith("/corpus/stage3/")) { event.respondWith(staleWhileRevalidate(event, request, CORPUS, CORPUS_MAX)); return; }
   if (path.startsWith("/index/")) { event.respondWith(staleWhileRevalidate(event, request, INDEX)); return; }

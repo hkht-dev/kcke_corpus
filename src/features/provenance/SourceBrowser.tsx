@@ -78,7 +78,7 @@ function normalise(raw: unknown): Listing {
 
 function crumbsFor(path: string) {
   const parts = path ? path.split("/") : [];
-  return [{ label: "Source files", to: parts.length ? "/source" : undefined }, ...parts.map((p, i) => ({ label: p, to: i < parts.length - 1 ? to.source(parts.slice(0, i + 1).join("/")) : undefined }))];
+  return [{ label: "Source files", to: parts.length ? to.source() : undefined }, ...parts.map((p, i) => ({ label: p, to: i < parts.length - 1 ? to.source(parts.slice(0, i + 1).join("/")) : undefined }))];
 }
 
 function CopyButton({ text, children, className, label }: { text: string; children: ReactNode; className?: string; label?: string }) {

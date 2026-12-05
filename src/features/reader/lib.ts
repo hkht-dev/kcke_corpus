@@ -1,8 +1,8 @@
 /* Reader-only helpers: id handling, verse resolution, living word-for-word matching, saved positions. */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { create } from "zustand";
-import type { RawVerse, VerseChapter } from "@/lib/types";
+import type { CiteCounts, RawVerse, VerseChapter, VerseStub } from "@/lib/types";
 import { corpusUrl, getJSON, indexUrl } from "@/lib/data";
 import { BOOK_TITLES, divisionKey, fold, rawPath, verseLabel } from "@/lib/refs";
 
@@ -29,24 +29,24 @@ export function sameVerse(a: string, b: string): boolean {
 const pad = (n: number, w: number) => String(n).padStart(w, "0");
 export const lastNum = (id: string) => { const p = parseId(id); return p ? p.nums[p.nums.length - 1] : NaN; };
 
-/** The id as given, followed by every zero-padding convention a file stem could use. */
-export function idVariants(id: string): string[] {
+/** The file stem this id has under the corpus naming convention — BG_{chapter}_{verse:02}, SB_{canto}_{chapter:02}_{verse:03},
+ *  CC_{LILA}_{chapter:02}_{verse:03}, ISO_{nn}, NOI_{nn}. Only padding and letter case are normalised ("CC_ADI_1_1" →
+ *  "CC_ADI_01_001", "ISO_1" → "ISO_01"), so a hand-typed address never asks the server for a file that cannot exist.
+ *  Anything else is returned unchanged. */
+export function canonicalId(id: string): string {
   const p = parseId(id);
-  const out = [id];
-  if (p) {
-    const n = p.nums;
-    if (p.book === "BG" && n.length === 2) out.push(`BG_${n[0]}_${pad(n[1], 2)}`, `BG_${pad(n[0], 2)}_${pad(n[1], 2)}`);
-    else if (p.book === "SB" && n.length === 3) out.push(`SB_${n[0]}_${pad(n[1], 2)}_${pad(n[2], 3)}`, `SB_${pad(n[0], 2)}_${pad(n[1], 2)}_${pad(n[2], 3)}`);
-    else if (p.book === "CC" && p.group && n.length === 2) out.push(`CC_${p.group}_${pad(n[0], 2)}_${pad(n[1], 3)}`, `CC_${p.group}_${n[0]}_${pad(n[1], 3)}`);
-    else if ((p.book === "ISO" || p.book === "NOI") && n.length === 1) out.push(`${p.book}_${pad(n[0], 2)}`);
-  }
-  return [...new Set(out)];
+  if (!p) return id;
+  const book = p.book.toUpperCase(), n = p.nums;
+  if (book === "BG" && !p.group && n.length === 2) return `BG_${n[0]}_${pad(n[1], 2)}`;
+  if (book === "SB" && !p.group && n.length === 3) return `SB_${n[0]}_${pad(n[1], 2)}_${pad(n[2], 3)}`;
+  if (book === "CC" && p.group && n.length === 2) return `CC_${p.group.toUpperCase()}_${pad(n[0], 2)}_${pad(n[1], 3)}`;
+  if ((book === "ISO" || book === "NOI") && !p.group && n.length === 1) return `${book}_${pad(n[0], 2)}`;
+  return id;
 }
-function withLastNum(id: string, n: number): string {
-  const p = id.split("_");
-  const w = p[p.length - 1].length;
-  p[p.length - 1] = pad(n, w);
-  return p.join("_");
+/** Last verse number a chapter-index entry covers: "1.16–18" → 18 (grouped verses live in the first verse's file). */
+export function stubEnd(s: Pick<VerseStub, "id" | "label">): number {
+  const m = /[–-](\d+)$/.exec(s.label);
+  return m ? parseInt(m[1], 10) : lastNum(s.id);
 }
 
 /** Last verse number a file covers (range files hold several verses). */
@@ -56,9 +56,13 @@ export function verseEnd(v: RawVerse): number {
   const n = typeof v.verse_num === "number" ? v.verse_num : parseInt(String(v.verse_num), 10);
   return Math.max(Number(e) || 0, n || 0);
 }
+/** The Invocation of Śrī Īśopaniṣad is the file ISO_00; it has a name, not a number. */
+const isInvocation = (id: string) => /^ISO_0+$/.test(id);
+/** verseLabel() of @/lib/refs, with the one verse that has no number named: "Īśo Invocation". */
+export const shortLabel = (id: string) => (isInvocation(id) ? "Īśo Invocation" : verseLabel(id));
 /** "Bg. 1.16–18" when the file is a range, else the plain label. */
 export function fullLabel(id: string, v?: RawVerse | null): string {
-  const base = verseLabel(id);
+  const base = shortLabel(id);
   if (!v) return base;
   const end = verseEnd(v), start = lastNum(id);
   return end > start ? `${base}–${end}` : base;
@@ -68,6 +72,7 @@ export function longLabel(id: string, v?: RawVerse | null): string {
   const p = parseId(id);
   const short = fullLabel(id, v);
   if (!p) return short;
+  if (isInvocation(id)) return `${BOOK_TITLES[p.book] ?? p.book}, Invocation`;
   const nums = short.replace(/^[^\d]*/, "");
   const lila = p.group ? `${p.group[0]}${p.group.slice(1).toLowerCase()}`.replace("Adi", "Ādi") + "-līlā " : "";
   return `${BOOK_TITLES[p.book] ?? p.book} ${lila}${nums}`;
@@ -87,44 +92,30 @@ const fetchVerse = async (id: string) => {
   return v;
 };
 
-/** Find the file that holds a (possibly guessed) verse id: exact stem, padding variants, then a range file covering it. */
-export async function resolveVerse(id: string): Promise<ResolvedVerse> {
-  const variants = idVariants(id);
-  for (let i = 0; i < variants.length; i++) {
-    try { return { id: variants[i], requested: id, verse: await fetchVerse(variants[i]), via: i === 0 ? "exact" : "variant" }; } catch { /* try next */ }
-  }
-  const target = lastNum(id);
-  let chapterKey: string | null = null;
-  if (Number.isFinite(target)) {
-    for (const key of [...new Set(variants.map(divisionKey))]) {
-      let ch: VerseChapter;
-      try { ch = await getJSON<VerseChapter>(indexUrl(`verses/ch/${key}.json`)); } catch { continue; }
-      if (!ch || !Array.isArray(ch.verses)) continue;
-      chapterKey = ch.key ?? key;
-      let best: string | null = null, bestN = -1;
-      for (const s of ch.verses) { const n = lastNum(s.id); if (n <= target && n > bestN) { best = s.id; bestN = n; } }
-      if (best) {
-        try { const verse = await fetchVerse(best); if (verseEnd(verse) >= target) return { id: best, requested: id, verse, via: "range" }; } catch { /* fall through */ }
-      }
-      break;
-    }
-    if (!chapterKey) {
-      // No chapter index available: range files are named after their first verse, so probe a few numbers back.
-      probe: for (let n = target - 1; n >= Math.max(0, target - 4); n--) {
-        for (const c of [...new Set(variants.map((v) => withLastNum(v, n)))]) {
-          try {
-            const verse = await fetchVerse(c);
-            if (verseEnd(verse) >= target) return { id: c, requested: id, verse, via: "range" };
-            break probe;
-          } catch { /* next */ }
-        }
-      }
-    }
-  }
-  throw new VerseNotFound(id, chapterKey);
+/** Find the file that holds a (possibly guessed) verse id — without ever asking for a file that is not there.
+ *  The chapter index lists every file stem of its chapter, so it answers both questions: is this id a file of its own,
+ *  and if not, which grouped file (named after its first verse, "1.16–18") covers it. `known(stem)` lets the caller
+ *  vouch for a stem it has already seen (cached, or counted in the citation index), which saves the chapter index. */
+export async function resolveVerse(id: string, known?: (stem: string) => boolean): Promise<ResolvedVerse> {
+  const stem = canonicalId(id);
+  const via = stem === id ? "exact" : "variant";
+  if (known?.(stem)) return { id: stem, requested: id, verse: await fetchVerse(stem), via };
+  const key = divisionKey(stem);
+  let ch: VerseChapter | null = null;
+  try { ch = await getJSON<VerseChapter>(indexUrl(`verses/ch/${key}.json`)); } catch { ch = null; }
+  if (!ch || !Array.isArray(ch.verses)) throw new VerseNotFound(id, null);       // no such chapter
+  if (ch.verses.some((s) => s.id === stem)) return { id: stem, requested: id, verse: await fetchVerse(stem), via };
+  const target = lastNum(stem);
+  const group = Number.isFinite(target) ? ch.verses.find((s) => lastNum(s.id) < target && stubEnd(s) >= target) : undefined;
+  if (group) return { id: group.id, requested: id, verse: await fetchVerse(group.id), via: "range" };
+  throw new VerseNotFound(id, ch.key ?? key);
 }
+/** A stem that is certainly a file: its verse is already in the cache, or the citation index (keyed by file stem) counts it. */
+export const stemKnown = (qc: QueryClient, stem: string) =>
+  qc.getQueryData(["raw", rawPath.verse(stem)]) !== undefined || !!qc.getQueryData<CiteCounts>(["index", "citecounts.json"])?.[stem];
 export function useResolvedVerse(id?: string | null, enabled = true) {
-  return useQuery<ResolvedVerse, Error>({ queryKey: ["resolveVerse", id], queryFn: () => resolveVerse(id!), enabled: !!id && enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: false });
+  const qc = useQueryClient();
+  return useQuery<ResolvedVerse, Error>({ queryKey: ["resolveVerse", id], queryFn: () => resolveVerse(id!, (stem) => stemKnown(qc, stem)), enabled: !!id && enabled, staleTime: Infinity, gcTime: 30 * 60_000, retry: false });
 }
 /** Same key + fetcher as useVerse(), for warming the cache before a verse is expanded. */
 export const verseQuery = (id: string) => ({ queryKey: ["raw", rawPath.verse(id)], queryFn: () => getJSON<RawVerse>(corpusUrl(rawPath.verse(id))), staleTime: Infinity });
@@ -176,30 +167,111 @@ function affix(tok: string, part: string): boolean {
   if (tok.length > part.length && tok.startsWith(part.slice(0, -1))) return true; // yayātmā ← yayā
   return tok.length >= part.length - 1 && tok.endsWith(part.slice(1));             // …ātmā, 'smin ← asmin
 }
-/** For every synonym, the verse-word indexes it corresponds to (sandhi-tolerant, best effort), plus the reverse map.
- *  Tried in order, stopping at the first that finds anything: the compound as consecutive verse words or as one word,
- *  an exact member, a member differing only in its sandhi ending, and finally a member fused into a longer word. */
-export function matchSynonyms(syns: Syn[], keys: string[]): { bySyn: number[][]; byTok: number[][] } {
-  const byTok: number[][] = keys.map(() => []);
-  const where = (test: (k: string) => boolean) => keys.flatMap((k, i) => (test(k) ? [i] : []));
-  const bySyn = syns.map((s, si) => {
-    const parts = s.word.split(/[\s\-—–]+/).map(foldKey).filter(Boolean);
-    const joined = parts.join("");
-    const cands = [...new Set([joined, ...parts])].filter(Boolean);
-    let hits: number[] = [];
-    if (parts.length > 1) {
-      const run = new Set<number>();
-      for (let i = 0; i + parts.length <= keys.length; i++) {
-        if (parts.every((p, j) => near(keys[i + j], p))) for (let j = 0; j < parts.length; j++) run.add(i + j);
-      }
-      hits = [...new Set([...run, ...where((k) => near(k, joined))])].sort((x, y) => x - y);
+/** One place a synonym can sit in the verse: consecutive verse-word indexes (a compound may span several words). */
+type Occ = number[];
+/** `alt`: the places are alternatives (the same word several times in the verse) rather than the members of a compound.
+ *  `stage`: how they were found — 0 the compound as consecutive words or as one word, 1 an exact word, 2 a word differing
+ *  only in its sandhi ending, 3 a word the synonym is fused into. Up to 2 the verse word is the synonym, whole. */
+interface Found { occ: Occ[]; alt: boolean; stage: 0 | 1 | 2 | 3 }
+/** Where a synonym could sit, tried in that order and stopping at the first stage that finds anything. */
+function candidates(parts: string[], keys: string[]): Found {
+  const one = (test: (k: string) => boolean): Occ[] => keys.flatMap((k, i) => (test(k) ? [[i]] : []));
+  const joined = parts.join(""), alt = parts.length === 1;
+  if (parts.length > 1) {
+    const runs: Occ[] = [];
+    for (let i = 0; i + parts.length <= keys.length; i++) if (parts.every((p, j) => near(keys[i + j], p))) runs.push(parts.map((_, j) => i + j));
+    const all = [...runs, ...one((k) => near(k, joined))].sort((x, y) => x[0] - y[0]);
+    if (all.length) return { occ: all, alt: true, stage: 0 };
+  }
+  const cands = [...new Set([joined, ...parts])].filter(Boolean);
+  let occ = one((k) => cands.includes(k));
+  if (occ.length) return { occ, alt, stage: 1 };
+  occ = one((k) => cands.some((c) => near(k, c)));
+  if (occ.length) return { occ, alt, stage: 2 };
+  return { occ: one((k) => cands.some((c) => affix(k, c))), alt, stage: 3 };
+}
+/** Positions (or null) → which of them form the longest run that never steps backwards. Two glosses of the same word
+ *  cannot both stand on one verse word, so for them the run must move forward. */
+function inOrder(pos: (number | null)[], word: string[]): boolean[] {
+  const len = pos.map(() => 0), from = pos.map(() => -1);
+  let best = -1;
+  for (let i = 0; i < pos.length; i++) {
+    const at = pos[i];
+    if (at == null) continue;
+    len[i] = 1;
+    for (let j = 0; j < i; j++) {
+      const pj = pos[j];
+      if (pj != null && (pj < at || (pj === at && word[j] !== word[i])) && len[j] + 1 > len[i]) { len[i] = len[j] + 1; from[i] = j; }
     }
-    if (!hits.length) hits = where((k) => cands.includes(k));
-    if (!hits.length) hits = where((k) => cands.some((c) => near(k, c)));
-    if (!hits.length) hits = where((k) => cands.some((c) => affix(k, c)));
-    for (const i of hits) byTok[i].push(si);
-    return hits;
+    if (best < 0 || len[i] > len[best]) best = i;
+  }
+  const keep = pos.map(() => false);
+  for (let i = best; i >= 0; i = from[i]) keep[i] = true;
+  return keep;
+}
+/** Could `part` be hidden inside `tok` by sandhi? Loose on purpose: only ever asked about the few words between two fixed points. */
+const fused = (tok: string, part: string) => part.length >= 2 && tok !== part
+  && (tok.includes(part) || (part.length >= 3 && (tok.includes(part.slice(1)) || tok.includes(part.slice(0, -1)))));
+
+/** For every synonym, the verse-word indexes it corresponds to (sandhi-tolerant, best effort), plus the reverse map.
+ *  The word-for-word follows the order of the verse, so after finding where each synonym *could* sit (see `candidates`):
+ *  · the synonyms with a single possible place — taken in the longest run that never steps backwards — are fixed points;
+ *  · a word that occurs several times (ca, na, tat…) is tied to the occurrence between its neighbours' fixed points,
+ *    the n-th gloss of it to the n-th occurrence there;
+ *  · a synonym that found no word of its own, or only one that an equal gloss already stands on, is looked for inside
+ *    the sandhi-joined words of that same stretch (ca + eva + aham → caivāham). */
+export function matchSynonyms(syns: Syn[], keys: string[]): { bySyn: number[][]; byTok: number[][] } {
+  const parts = syns.map((s) => s.word.split(/[\s\-—–]+/).map(foldKey).filter(Boolean));
+  const word = parts.map((p) => p.join(" "));
+  const found = parts.map((p) => candidates(p, keys));
+  const glosses = new Map<string, number>();
+  word.forEach((w, i) => { if (found[i].alt) glosses.set(w, (glosses.get(w) ?? 0) + 1); });
+  // verse words that are some synonym, whole (and which one): a fused word is never one of these
+  const wholeOf = new Map<number, string>();
+  found.forEach((f, i) => { if (f.stage <= 2) for (const o of f.occ) for (const t of o) if (!wholeOf.has(t)) wholeOf.set(t, word[i]); });
+  const open = (t: number, w: string) => !wholeOf.has(t) || wholeOf.get(t) === w;
+  // a word glossed more often than it was found: its other occurrences are altered or fused by sandhi (aham … 'ham … svadhāham)
+  found.forEach((f, i) => {
+    const p = parts[i][0], want = glosses.get(word[i]) ?? 0;
+    if (!f.alt || parts[i].length !== 1 || f.stage > 2 || f.occ.length >= want) return;
+    const have = new Set(f.occ.map((o) => o[0]));
+    const add = (test: (k: string) => boolean) => keys.forEach((k, t) => { if (!have.has(t) && open(t, word[i]) && test(k)) { have.add(t); f.occ.push([t]); } });
+    if (f.stage === 1) add((k) => near(k, p));
+    if (f.occ.length < want) add((k) => affix(k, p));
+    f.occ.sort((x, y) => x[0] - y[0]);
   });
+
+  const anchor = inOrder(found.map((f) => (f.alt && f.occ.length === 1 ? f.occ[0][0] : null)), word);
+  // the stretch of the verse each synonym must fall in: from the fixed point before it to the fixed point after it
+  const lo: number[] = [], hi: number[] = [], since: number[] = [];
+  for (let i = 0, at = -1, last = -1; i < syns.length; i++) { lo[i] = at; since[i] = last; if (anchor[i]) { at = found[i].occ[0][found[i].occ[0].length - 1]; last = i; } }
+  for (let i = syns.length - 1, at = keys.length; i >= 0; i--) { hi[i] = at; if (anchor[i]) at = found[i].occ[0][0]; }
+  const stands = new Set<string>();      // "word@verse-word" of every fixed point
+  found.forEach((f, i) => { if (anchor[i]) stands.add(`${word[i]}@${f.occ[0][0]}`); });
+
+  const hidden = (i: number): number[] => {
+    const free: number[] = [];
+    for (let t = Math.max(0, lo[i]); t <= Math.min(keys.length - 1, hi[i]); t++) if (!wholeOf.has(t)) free.push(t);
+    if (!free.length || free.length > 5) return [];
+    return free.filter((t) => parts[i].some((p) => fused(keys[t], p)));
+  };
+  const bySyn = found.map((f, i) => {
+    if (!f.alt || anchor[i]) return f.occ.flat();
+    const inside = f.occ.filter((o) => o[0] >= lo[i] && o[o.length - 1] <= hi[i] && !stands.has(`${word[i]}@${o[0]}`));
+    if (inside.length > 1) {
+      // the same word several times in this stretch: n-th gloss ↔ n-th occurrence; the last gloss also takes what is left over
+      let rank = 0, later = 0;
+      for (let j = since[i] + 1; j < syns.length && !anchor[j]; j++) if (j !== i && word[j] === word[i] && found[j].alt) { if (j < i) rank++; else later++; }
+      if (rank >= inside.length) return inside[inside.length - 1];
+      return later ? inside[rank] : inside.slice(rank).flat();
+    }
+    if (inside.length === 1) return inside[0];
+    // nothing of its own in this stretch: no match at all, or only words outside it / already stood on by an equal gloss
+    if (!f.occ.length || (glosses.get(word[i]) ?? 0) > 1) { const h = hidden(i); if (h.length) return h; }
+    return f.occ.flat();
+  });
+  const byTok: number[][] = keys.map(() => []);
+  bySyn.forEach((hits, si) => { for (const t of hits) byTok[t].push(si); });
   return { bySyn, byTok };
 }
 export const isBengali = (s: string) => /[ঀ-৿]/.test(s);

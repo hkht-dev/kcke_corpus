@@ -98,7 +98,7 @@ function BlockView({ b }: { b: Block }) {
     case "tr":
       return (
         <blockquote className="my-4 border-l-2 border-accent/50 pl-4 text-[0.94em] leading-[1.65] text-muted">
-          <div className="mb-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">Translation</div>
+          <div data-nofind className="mb-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">Translation</div>
           {b.text.split(/\n{2,}/).map((p, i) => <p key={i} className="!mb-2 last:!mb-0"><TalkInline text={p.replace(/\n/g, " ")} /></p>)}
         </blockquote>
       );
@@ -167,7 +167,7 @@ export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices,
   const out: React.ReactNode[] = [];
   const flushHidden = (key: string) => {
     if (!hidden) return;
-    out.push(<div key={key} className="my-2 ml-4 flex items-center gap-2 font-sans text-[11px] text-faint sm:ml-10"><MessageCircle className="size-3" />{hidden} {hidden === 1 ? "reply" : "replies"} from others hidden</div>);
+    out.push(<div key={key} data-nofind className="my-2 ml-4 flex items-center gap-2 font-sans text-[11px] text-faint sm:ml-10"><MessageCircle className="size-3" />{hidden} {hidden === 1 ? "reply" : "replies"} from others hidden</div>);
     hidden = 0;
   };
   for (const t of turns) {
@@ -183,7 +183,7 @@ export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices,
   return (
     <section id={anchor} data-seg={n} aria-label={`Segment ${n}`}
       className={cn("-mx-3 scroll-mt-32 rounded-3xl px-3 pb-2 transition-[background-color,box-shadow] duration-700 sm:-mx-5 sm:px-5", flash ? "bg-accent-soft/70 shadow-[0_0_0_1px_var(--accent)]" : "bg-transparent")}>
-      <header className="group flex flex-wrap items-center gap-x-3 gap-y-1 pb-3 pt-7 font-sans">
+      <header data-nofind className="group flex flex-wrap items-center gap-x-3 gap-y-1 pb-3 pt-7 font-sans">
         <button type="button" onClick={copy} aria-label={`Copy link to segment ${n}`} title="Copy link to this segment"
           className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-semibold tabular-nums tracking-wider text-muted hover:border-accent hover:text-accent">
           {copied ? <Check className="size-3" /> : <Link2 className="size-3" />}{copied ? "Copied" : anchor}

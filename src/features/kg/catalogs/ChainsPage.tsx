@@ -52,6 +52,10 @@ export function Stepper({ steps }: { steps: string[] }) {
   );
 }
 
+/** The catalogue keeps at most this many steps of a process (scripts/build_kg.py), with no count of what was dropped:
+    a list of exactly this length may have been cut — "Nine processes of devotional service" arrives with eight. */
+const STEP_CAP = 8;
+
 export function ChainCard({ row }: { row: Row }) {
   const { it } = row;
   const { domain } = useCatalogCtx();
@@ -66,6 +70,7 @@ export function ChainCard({ row }: { row: Row }) {
       <h3 className="mt-2 text-balance font-display text-xl font-semibold leading-snug text-ink [overflow-wrap:anywhere] sm:text-[1.4rem]">{soft(it.title)}</h3>
       {!type && it.text && <p className="mt-2 font-serif text-[1.02rem] leading-relaxed text-muted"><Inline text={it.text} /></p>}
       {steps.length > 0 ? <Stepper steps={steps} /> : <p className="mt-3 text-sm text-faint">The individual steps were not extracted for this one — follow it in the source.</p>}
+      {steps.length >= STEP_CAP && <p className="mt-3 text-xs text-faint">The catalogue lists at most {STEP_CAP} steps — this process may go on. Follow it in the source.</p>}
       <CardFoot row={row} cta="Follow the steps in the source" />
     </CardShell>
   );
