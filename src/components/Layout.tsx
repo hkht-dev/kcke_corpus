@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { Menu, Moon, Search, Sun, X, BookOpen } from "lucide-react";
 import { usePrefs, useUi, type Theme } from "@/lib/store";
 import { cn } from "@/lib/cn";
 import { VerseDrawer } from "./VerseDrawer";
+import { Loading } from "./ui";
 import { CommandPalette } from "./CommandPalette";
 import { Tracker, HeaderMe } from "@/features/me/Tracker";
 
@@ -26,6 +27,19 @@ export function Layout() {
   useEffect(() => { const c = document.documentElement.classList; c.remove("light", "sepia", "dark"); c.add(theme); }, [theme]);
   useEffect(() => { document.documentElement.style.setProperty("--reading-scale", String(readingScale)); }, [readingScale]);
   useEffect(() => setOpen(false), [loc.pathname]);
+  // Browser tab title follows the page heading, so every page gets a meaningful title (and "Continue reading" a label).
+  useEffect(() => {
+    const SITE = "Vāṇī Atlas"; let raf = 0;
+    const apply = () => {
+      const h = document.querySelector("main h1")?.textContent?.trim();
+      const t = h && h !== SITE ? `${h.slice(0, 90)} · ${SITE}` : `${SITE} — The Prabhupāda Corpus`;
+      if (document.title !== t) document.title = t;
+    };
+    const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(apply); });
+    mo.observe(document.getElementById("root")!, { childList: true, subtree: true, characterData: true });
+    apply();
+    return () => { mo.disconnect(); cancelAnimationFrame(raf); };
+  }, []);
   useEffect(() => {
     const h = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette(true); } };
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
@@ -53,7 +67,7 @@ export function Layout() {
         </div>
         {open && <nav className="grid grid-cols-2 gap-1 border-t border-line p-3 xl:hidden">{[...NAV, ...FOOT].map((n) => <NavLink key={n.to} to={n.to} className={link}>{n.label}</NavLink>)}</nav>}
       </header>
-      <div className="flex-1"><Outlet /></div>
+      <div className="flex-1"><Suspense fallback={<Loading />}><Outlet /></Suspense></div>
       <footer className="mt-16 border-t border-line">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-8 text-sm text-muted sm:px-6">
           <span className="font-display text-ink">Vāṇī Atlas</span>

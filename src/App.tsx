@@ -1,6 +1,6 @@
 import type { RouteObject } from "react-router-dom";
 import { Layout } from "./components/Layout";
-import { NotFound } from "./components/NotFound";
+import { NotFound, RouteError } from "./components/NotFound";
 // Each feature owns its folder and exports its own routes. Do not add pages here; add them to the feature's routes.tsx.
 import { routes as home } from "./features/home/routes";
 import { routes as reader } from "./features/reader/routes";
@@ -15,5 +15,7 @@ import { routes as me } from "./features/me/routes";
 
 export const routes: RouteObject[] = [{
   element: <Layout />,
-  children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, { path: "*", element: <NotFound /> }],
+  errorElement: <RouteError standalone />,
+  // The pathless wrapper keeps the header/footer on screen when a single page fails.
+  children: [{ errorElement: <RouteError />, children: [...home, ...reader, ...lectures, ...letters, ...timeplace, ...explore, ...language, ...search, ...provenance, ...me, { path: "*", element: <NotFound /> }] }],
 }];
