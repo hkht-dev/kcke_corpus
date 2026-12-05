@@ -4,7 +4,7 @@ import { catLabel } from "@/lib/refs";
 import type { LectureStub } from "@/lib/types";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { CAT_GROUPS, catColor, catGroup, type CatGroup } from "./lib";
+import { CAT_GROUPS, catColor, catGroup, talkDate, type CatGroup } from "./lib";
 
 type Row = { year: string; total: number } & Record<CatGroup, number>;
 const groupLabel = (g: CatGroup) => (g === "other" ? "Other occasions" : catLabel(g));
@@ -16,7 +16,9 @@ function topRounded(x: number, y: number, w: number, h: number, r: number) {
   return `M${x},${y + h}V${y + k}Q${x},${y} ${x + k},${y}H${x + w - k}Q${x + w},${y} ${x + w},${y + k}V${y + h}Z`;
 }
 
-/** Year × category stacked columns. Clicking a segment filters by year + category; the column or its label filters by year. */
+/** Year × category stacked columns. Clicking a segment filters by year + category; the column or its label filters by year.
+ *  `rows` are the talks to count — the caller passes each recording once. A talk known only to its year or month
+ *  (`dp`) is counted in that year; only a talk with no date at all is left out, and the chart says how many. */
 export function YearCategoryChart({ rows, year, cat, onPick }: {
   rows: LectureStub[]; year: string | null; cat: string | null; onPick: (year: string | null, cat: string | null) => void;
 }) {
@@ -32,8 +34,9 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
     for (const l of rows) {
       const g = catGroup(l.cat);
       totals[g]++;
-      if (!l.d) { undated++; continue; }
-      const y = l.d.slice(0, 4);
+      const date = talkDate(l);
+      if (!date) { undated++; continue; }
+      const y = date.slice(0, 4);
       let r = by.get(y);
       if (!r) { r = { year: y, total: 0, regular_class: 0, room_conversation: 0, morning_walk: 0, initiation: 0, interview: 0, other: 0 }; by.set(y, r); }
       r[g]++; r.total++;
@@ -59,9 +62,11 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
   const y = useMemo(() => d3.scaleLinear().domain([0, Math.max(1, d3.max(data, (d) => d.total) ?? 1)]).nice(4).range([h - M.b, M.t]), [data, h]);
   const series = useMemo(() => d3.stack<Row, CatGroup>().keys([...CAT_GROUPS])(data), [data]);
   const bw = Math.min(24, x.bandwidth());
+  const labelAll = x.bandwidth() >= 30;      // room for a number above every column; on a phone only the tallest is labelled
   const selGroup = cat ? catGroup(cat) : null;
   const peak = data.reduce<Row | null>((a, d) => (!a || d.total > a.total ? d : a), null);
   const hv = hover ? data.find((d) => d.year === hover) : undefined;
+  const plotted = data.reduce((a, d) => a + d.total, 0);
   const topOf = (d: Row) => [...CAT_GROUPS].reverse().find((g) => d[g] > 0);
   // beside the hovered column (never on top of it): to its right while there is room, otherwise to its left
   const TIP_W = 176;
@@ -73,7 +78,7 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
   return (
     <div>
       <div ref={box} className="relative w-full min-w-0" onMouseLeave={() => setHover(null)}>
-        <svg width={w} height={h} role="group" aria-label="Talks per year, stacked by category" className="block overflow-visible">
+        <svg width={w} height={h} role="group" aria-label={`Talks per year, stacked by occasion: ${nf(plotted)} talks from ${data[0].year} to ${data[data.length - 1].year}. The same numbers follow as a table.`} className="block overflow-visible">
           {y.ticks(4).map((t) => (
             <g key={t} transform={`translate(0,${y(t)})`}>
               <line x1={M.l} x2={w - M.r} stroke="var(--line)" strokeWidth={1} />
@@ -108,7 +113,10 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
                     ? <path key={s.key} d={topRounded(bx, y1, bw, hh, 4)} {...common} />
                     : <rect key={s.key} x={bx} y={y1} width={bw} height={hh} {...common} />;
                 })}
-                {peak?.year === d.year && d.total > 0 && <text x={bx + bw / 2} y={y(d.total) - 5} textAnchor="middle" fontSize={10} fontWeight={600} fill="var(--ink)" style={{ fontVariantNumeric: "tabular-nums" }}>{nf(d.total)}</text>}
+                {d.total > 0 && (labelAll || peak?.year === d.year) && (
+                  <text x={bx + bw / 2} y={y(d.total) - 5} textAnchor="middle" fontSize={10} fontWeight={peak?.year === d.year ? 600 : 400} fill={peak?.year === d.year ? "var(--ink)" : "var(--muted)"}
+                    opacity={dimYear ? 0.5 : 1} style={{ fontVariantNumeric: "tabular-nums", pointerEvents: "none" }}>{nf(d.total)}</text>
+                )}
                 <text x={(x(d.year) ?? 0) + x.bandwidth() / 2} y={h - 7} textAnchor="middle" fontSize={11} fontWeight={year === d.year ? 700 : 400}
                   fill={year === d.year ? "var(--accent)" : "var(--muted)"} style={{ fontVariantNumeric: "tabular-nums" }}
                   onClick={() => onPick(year === d.year ? null : d.year, cat)}>
@@ -141,9 +149,10 @@ export function YearCategoryChart({ rows, year, cat, onPick }: {
         {undated > 0 && <span className="chip border-dashed">{nf(undated)} undated not plotted</span>}
       </div>
       <table className="sr-only">
-        <caption>Talks per year by category</caption>
+        <caption>Talks per year by occasion ({nf(plotted)} talks{undated > 0 ? `; ${nf(undated)} without a date are not in the table` : ""})</caption>
         <thead><tr><th scope="col">Year</th>{CAT_GROUPS.map((g) => <th key={g} scope="col">{groupLabel(g)}</th>)}<th scope="col">Total</th></tr></thead>
         <tbody>{data.map((d) => <tr key={d.year}><th scope="row">{d.year}</th>{CAT_GROUPS.map((g) => <td key={g}>{d[g]}</td>)}<td>{d.total}</td></tr>)}</tbody>
+        <tfoot><tr><th scope="row">All years</th>{CAT_GROUPS.map((g) => <td key={g}>{data.reduce((a, d) => a + d[g], 0)}</td>)}<td>{plotted}</td></tr></tfoot>
       </table>
     </div>
   );

@@ -2,29 +2,36 @@ import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState
 import { Link, useSearchParams } from "react-router-dom";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { motion } from "framer-motion";
-import { ArrowDownWideNarrow, BookOpenText, Clock, MapPin, MessageCircleQuestion, Search, Users, X } from "lucide-react";
+import { ArrowDownWideNarrow, ArrowRight, BookOpenText, ChevronRight, Clock, Copy, MapPin, MessageCircleQuestion, Search, Users, X } from "lucide-react";
 import { useLectures } from "@/lib/data";
-import { catLabel, fmtDate, fold, to } from "@/lib/refs";
-import { inLens, useTimeLens } from "@/lib/store";
+import { catLabel, fmtDate, fold, to, verseLabel } from "@/lib/refs";
+import { useTimeLens } from "@/lib/store";
+import { s4To, useIdle, useStage4Summary } from "@/lib/stage4";
 import { LensBanner } from "@/features/shell/TimeLens";
 import type { LectureStub } from "@/lib/types";
 import { Empty, ErrorState, Loading, Page, PageHeader, compact, nf } from "@/components/ui";
+import { VerseRef } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { YearCategoryChart } from "./YearCategoryChart";
-import { COLS, COL_SHORT, byDate, catColor, colColor, matchesCat, readMins, readTime, yearOf } from "./lib";
+import {
+  COLS, COL_SHORT, VERSE_CHIP, byDate, catColor, colColor, matchesCat, matchesTopic, partialNote, readMins, readTime, refKey, stemRef,
+  talkDate, talkDateLabel, talkInLens, talkYear, topicDepth, topicKey, topicLabel, topicParent, topicSortKey, topicStep,
+} from "./lib";
 
 interface Prep { l: LectureStub; hay: string; y: string }
-type Skip = "col" | "cat" | "y" | "place" | "qa";
+type Skip = "col" | "cat" | "y" | "place" | "qa" | "tv";
+const firstTopic = (l: LectureStub) => (l.tv?.length ? topicSortKey(refKey(l.tv[0])) : "~");
 const SORTS: Record<string, { label: string; cmp: (a: LectureStub, b: LectureStub) => number }> = {
   date: { label: "Oldest first", cmp: byDate },
-  "-date": { label: "Newest first", cmp: (a, b) => (b.d ?? "0000").localeCompare(a.d ?? "0000") || a.id.localeCompare(b.id) },
+  "-date": { label: "Newest first", cmp: (a, b) => (talkDate(b) ?? "0000").localeCompare(talkDate(a) ?? "0000") || a.id.localeCompare(b.id) },
   "-len": { label: "Longest first", cmp: (a, b) => b.wc - a.wc || byDate(a, b) },
   len: { label: "Shortest first", cmp: (a, b) => a.wc - b.wc || byDate(a, b) },
+  verse: { label: "In verse order", cmp: (a, b) => firstTopic(a).localeCompare(firstTopic(b)) || byDate(a, b) },
 };
 
-function Facet({ active, onClick, children, count, dot, disabled }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; disabled?: boolean }) {
+function Facet({ active, onClick, children, count, dot, disabled, title }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; disabled?: boolean; title?: string }) {
   return (
-    <button type="button" aria-pressed={active} onClick={onClick} disabled={disabled && !active}
+    <button type="button" aria-pressed={active} onClick={onClick} disabled={disabled && !active} title={title}
       className={cn("chip shrink-0 !py-1 transition-colors", active ? "!border-accent !bg-accent-soft !text-ink" : "hover:border-faint hover:text-ink", disabled && !active && "opacity-40")}>
       {dot && <span className="size-2 rounded-full" style={{ background: dot }} />}
       {children}
@@ -33,27 +40,47 @@ function Facet({ active, onClick, children, count, dot, disabled }: { active: bo
   );
 }
 
-function Row({ l, maxWc }: { l: LectureStub; maxWc: number }) {
+/** One talk. The title is the link and covers the whole row; verse chips and the duplicate note sit above it. */
+function Row({ l, maxWc, canon }: { l: LectureStub; maxWc: number; canon?: LectureStub }) {
+  const note = partialNote(l);
+  const tv = l.tv ?? [];
   return (
-    <Link to={to.lecture(l.id)} className="group flex items-stretch gap-3 rounded-2xl border border-transparent px-2 py-3 transition-colors hover:border-line hover:bg-surface sm:gap-5 sm:px-4">
-      <div className="w-[4.25rem] shrink-0 pt-0.5 text-right font-sans sm:w-24">
+    <div className="group relative flex items-stretch gap-3 rounded-2xl border border-transparent px-2 py-3 transition-colors focus-within:border-accent/60 hover:border-line hover:bg-surface sm:gap-5 sm:px-4">
+      <div className="w-[4.25rem] shrink-0 pt-0.5 text-right font-sans sm:w-24" title={note ?? undefined}>
         {l.d ? (
           <>
             <div className="text-sm font-semibold tabular-nums text-ink">{fmtDate(l.d, { day: "numeric", month: "short" })}</div>
             <div className="text-xs tabular-nums text-faint">{l.d.slice(0, 4)}</div>
           </>
+        ) : l.dp ? (
+          <>
+            <div className="text-sm font-semibold tabular-nums text-ink">{talkDateLabel(l, "short")}</div>
+            <div className="text-[10px] leading-tight text-faint">{l.dp.length > 4 ? "day not recorded" : "year only"}</div>
+          </>
         ) : <div className="text-xs text-faint">Undated</div>}
       </div>
       <span className="w-1 shrink-0 rounded-full" style={{ background: catColor(l.cat) }} aria-hidden />
       <div className="min-w-0 flex-1">
-        <div className="line-clamp-2 font-display text-[1.05rem] font-medium leading-snug text-ink group-hover:text-accent sm:line-clamp-1 sm:text-lg">{l.t}</div>
+        <Link to={to.lecture(l.id)} className="line-clamp-2 font-display text-[1.05rem] font-medium leading-snug text-ink outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-accent sm:line-clamp-1 sm:text-lg">{l.t}</Link>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-          {l.loc && <span className="inline-flex items-center gap-1"><MapPin className="size-3 text-faint" />{l.loc}</span>}
+          {tv.length > 0 && (
+            <span className="inline-flex flex-wrap items-center gap-1">
+              <span className="sr-only">On </span>
+              {tv.slice(0, 3).map((v) => <VerseRef key={v} id={v} className={cn(VERSE_CHIP, "relative z-10 !px-2 !py-0 !text-[11px]")}>{verseLabel(v)}</VerseRef>)}
+              {tv.length > 3 && <span className="text-faint">+{tv.length - 3}</span>}
+            </span>
+          )}
+          {l.loc && <span className="inline-flex items-center gap-1"><MapPin className="size-3 text-faint" aria-hidden />{l.loc}</span>}
           <span className="chip !px-2 !py-0 !text-[11px]"><span className="size-1.5 rounded-full" style={{ background: catColor(l.cat) }} />{catLabel(l.cat)}</span>
-          {l.qa && <span className="inline-flex items-center gap-1 text-ink"><MessageCircleQuestion className="size-3 text-convo" />Q&amp;A</span>}
-          {l.sp.length > 0 && <span className="inline-flex items-center gap-1"><Users className="size-3 text-faint" />{l.sp.length} other {l.sp.length === 1 ? "voice" : "voices"}</span>}
-          <span className="inline-flex items-center gap-1 sm:hidden"><Clock className="size-3 text-faint" />{readTime(l.wc)}</span>
-          {l.refs.length > 0 && <span className="inline-flex items-center gap-1 sm:hidden"><BookOpenText className="size-3 text-faint" />{l.refs.length}</span>}
+          {l.qa && <span className="inline-flex items-center gap-1 text-ink"><MessageCircleQuestion className="size-3 text-convo" aria-hidden />Q&amp;A</span>}
+          {l.sp.length > 0 && <span className="inline-flex items-center gap-1"><Users className="size-3 text-faint" aria-hidden />{l.sp.length} other {l.sp.length === 1 ? "voice" : "voices"}</span>}
+          <span className="inline-flex items-center gap-1 sm:hidden"><Clock className="size-3 text-faint" aria-hidden />{readTime(l.wc)}</span>
+          {l.refs.length > 0 && <span className="inline-flex items-center gap-1 sm:hidden"><BookOpenText className="size-3 text-faint" aria-hidden />{l.refs.length}<span className="sr-only"> verses cited</span></span>}
+          {l.dupOf && (
+            <Link to={to.lecture(l.dupOf)} className="relative z-10 inline-flex min-w-0 items-center gap-1 rounded-full border border-dashed border-line px-2 text-[11px] text-muted hover:border-accent hover:text-accent">
+              <Copy className="size-3 shrink-0" aria-hidden /><span className="truncate">Second file of the same recording{canon ? ` · first: ${canon.t}` : ""}</span>
+            </Link>
+          )}
         </div>
       </div>
       <div className="hidden w-40 shrink-0 flex-col items-end justify-center gap-1 font-sans text-xs sm:flex">
@@ -61,16 +88,21 @@ function Row({ l, maxWc }: { l: LectureStub; maxWc: number }) {
         <div className="h-1 w-full overflow-hidden rounded-full bg-line" aria-hidden><div className="ml-auto h-full rounded-full bg-lectures/70" style={{ width: `${Math.max(2, (l.wc / maxWc) * 100)}%` }} /></div>
         <div className="tabular-nums text-muted">{l.refs.length ? `${l.refs.length} verse${l.refs.length === 1 ? "" : "s"} cited` : <span className="text-faint">no verses cited</span>}</div>
       </div>
-    </Link>
+    </div>
   );
 }
 
 export default function LecturesPage() {
   const lectures = useLectures();
   const lens = useTimeLens();
+  const idle = useIdle();
+  const s4 = useStage4Summary(idle);        // one line under the filters; never delays the list
   const [sp, setSp] = useSearchParams();
   // "year" is accepted as an alias of "y": the Explore charts and the atlas link here with ?year=YYYY
   const col = sp.get("col"), cat = sp.get("cat"), year = sp.get("y") ?? sp.get("year"), place = sp.get("place"), qa = sp.get("qa") === "1";
+  const tvRaw = sp.get("tv");
+  const tv = tvRaw ? topicKey(tvRaw) || null : null;      // a verse (BG_2_13), a chapter (BG_2), a canto or a book
+  const dups = sp.get("dups") === "1";                     // also list the second file of recordings that are filed twice
   const sort = SORTS[sp.get("sort") ?? ""] ? sp.get("sort")! : "date";
   const urlQ = sp.get("q") ?? "";
   const [text, setText] = useState(urlQ);
@@ -84,46 +116,75 @@ export default function LecturesPage() {
     }, { replace: true, preventScrollReset: true });
   const q = useDeferredValue(text);
 
-  const prepared = useMemo<Prep[]>(() => (lectures.data ?? []).map((l) => ({ l, hay: fold(`${l.t} ${l.loc ?? ""} ${catLabel(l.cat)} ${l.id.replace(/_/g, " ")}`), y: yearOf(l.d) })), [lectures.data]);
+  const prepared = useMemo<Prep[]>(() => (lectures.data ?? []).map((l) => ({
+    l, y: talkYear(l),
+    hay: fold(`${l.t} ${l.loc ?? ""} ${catLabel(l.cat)} ${l.id.replace(/_/g, " ")} ${(l.tv ?? []).map(verseLabel).join(" ")}`),
+  })), [lectures.data]);
+  const byId = useMemo(() => new Map((lectures.data ?? []).map((l) => [l.id, l])), [lectures.data]);
   const lensFrom = lens.from, lensTo = lens.to;
 
   const view = useMemo(() => {
     const terms = fold(q).split(/\s+/).filter(Boolean);
     const lensed = { from: lensFrom, to: lensTo };
-    const base = prepared.filter((r) => inLens(r.l.d, lensed) && terms.every((t) => r.hay.includes(t)));
+    // every file inside the lens and the text filter; `uniq` = the same without the second file of a recording
+    const base = prepared.filter((r) => talkInLens(r.l, lensed) && terms.every((t) => r.hay.includes(t)));
+    const uniq = base.filter((r) => !r.l.dupOf);
     const pass = (r: Prep, skip: Skip[] = []) =>
       (skip.includes("col") || !col || r.l.col === col) &&
       (skip.includes("cat") || !cat || matchesCat(r.l.cat, cat)) &&
       (skip.includes("y") || !year || r.y === year) &&
       (skip.includes("place") || !place || r.l.place === place) &&
-      (skip.includes("qa") || !qa || r.l.qa);
+      (skip.includes("qa") || !qa || r.l.qa) &&
+      (skip.includes("tv") || !tv || matchesTopic(r.l.tv, tv));
     const tally = (skip: Skip, key: (r: Prep) => string | null) => {
       const m = new Map<string, number>();
-      for (const r of base) { if (!pass(r, [skip])) continue; const k = key(r); if (k != null) m.set(k, (m.get(k) ?? 0) + 1); }
+      for (const r of uniq) { if (!pass(r, [skip])) continue; const k = key(r); if (k != null) m.set(k, (m.get(k) ?? 0) + 1); }
       return m;
     };
-    const rows = base.filter((r) => pass(r)).map((r) => r.l).sort(SORTS[sort].cmp);
+    const matched = base.filter((r) => pass(r)).map((r) => r.l).sort(SORTS[sort].cmp);
+    const counted = matched.filter((l) => !l.dupOf);                 // what the totals count
+    // topic drill-down: the next level below the chosen topic (books when none is chosen), each with its number of talks
+    const depth = tv ? tv.split("_").length : 0;
+    const topics = new Map<string, number>();
+    for (const r of uniq) {
+      if (!r.l.tv || !pass(r, ["tv"])) continue;
+      const seen = new Set<string>();
+      for (const v of r.l.tv) {
+        const k = refKey(v);
+        if (tv && !(k === tv || k.startsWith(`${tv}_`))) continue;
+        const parts = k.split("_");
+        if (parts.length > depth) seen.add(parts.slice(0, depth + 1).join("_"));
+      }
+      for (const k of seen) topics.set(k, (topics.get(k) ?? 0) + 1);
+    }
     const placeNames = new Map<string, string>();
     for (const r of prepared) if (r.l.place && r.l.loc && !placeNames.has(r.l.place)) placeNames.set(r.l.place, r.l.loc);
     return {
-      rows,
-      chartRows: base.filter((r) => pass(r, ["y", "cat"])).map((r) => r.l),
+      rows: dups ? matched : counted,
+      count: counted.length,
+      dupHere: matched.length - counted.length,
+      words: counted.reduce((a, l) => a + l.wc, 0),
+      chartRows: uniq.filter((r) => pass(r, ["y", "cat"])).map((r) => r.l),
       cols: tally("col", (r) => r.l.col),
       cats: [...tally("cat", (r) => r.l.cat)].sort((a, b) => b[1] - a[1]),
       years: tally("y", (r) => r.y),
       places: [...tally("place", (r) => r.l.place)].sort((a, b) => b[1] - a[1]),
-      qaCount: base.filter((r) => pass(r, ["qa"]) && r.l.qa).length,
+      qaCount: uniq.filter((r) => pass(r, ["qa"]) && r.l.qa).length,
+      topics: [...topics].sort((a, b) => topicSortKey(a[0]).localeCompare(topicSortKey(b[0]))),
       placeNames,
     };
-  }, [prepared, q, col, cat, year, place, qa, sort, lensFrom, lensTo]);
+  }, [prepared, q, col, cat, year, place, qa, tv, dups, sort, lensFrom, lensTo]);
   const rows = view.rows;
-  const words = useMemo(() => rows.reduce((a, l) => a + l.wc, 0), [rows]);
   const maxWc = useMemo(() => rows.reduce((a, l) => Math.max(a, l.wc), 1), [rows]);
-  const allYears = useMemo(() => [...new Set(prepared.map((r) => r.y))].sort(), [prepared]);
+  const allYears = useMemo(() => [...new Set(prepared.filter((r) => !r.l.dupOf).map((r) => r.y))].sort(), [prepared]);
+  const files = lectures.data?.length ?? 0;
+  const dupTotal = useMemo(() => (lectures.data ?? []).filter((l) => l.dupOf).length, [lectures.data]);
   const topPlaces = view.places.slice(0, 8);
   const placeMax = topPlaces[0]?.[1] ?? 1;
-  const activeCount = [col, cat, year, place, qa ? "1" : null, urlQ || null].filter(Boolean).length;
-  const clear = () => { setText(""); set({ q: null, col: null, cat: null, y: null, place: null, qa: null }); };
+  const activeCount = [col, cat, year, place, qa ? "1" : null, tv, urlQ || null].filter(Boolean).length;
+  const clear = () => { setText(""); set({ q: null, col: null, cat: null, y: null, place: null, qa: null, tv: null }); };
+  // the chosen topic and the levels above it, outermost first: SB › Canto 1 › Ch. 2 › SB 1.2.6
+  const trail = useMemo(() => { const out: string[] = []; for (let k: string | null = tv; k; k = topicParent(k)) out.unshift(k); return out; }, [tv]);
 
   /* ----- virtualised list, scrolling with the window ----- */
   const listRef = useRef<HTMLDivElement>(null);
@@ -136,17 +197,18 @@ export default function LecturesPage() {
   });
   const virt = useWindowVirtualizer({ count: rows.length, estimateSize: () => 78, overscan: 10, scrollMargin: margin });
 
-  if (lectures.isLoading) return <Page><Loading label="Loading 3,854 talks…" /></Page>;
+  if (lectures.isLoading) return <Page><Loading label="Loading the talks…" /></Page>;
   if (lectures.isError || !lectures.data) {
     return <Page><PageHeader eyebrow="Talks" title="Lectures & conversations" /><ErrorState error={lectures.error ?? "The talk index is not available yet."} /></Page>;
   }
+  const s4c = s4.data?.collections.lectures;
 
   return (
     <Page wide>
       <PageHeader
         eyebrow="Talks · 1966–1977"
         title="Lectures & conversations"
-        lede={<>Every recorded class, morning walk, room conversation, interview and address — {nf(lectures.data.length)} transcripts you can filter by year, occasion and place, then read as dialogue.</>}
+        lede={<>Every recorded class, morning walk, room conversation, interview and address — {nf(files - dupTotal)} talks you can filter by year, occasion, place and verse, then read as dialogue.</>}
         actions={<Link to={to.qa()} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted hover:border-accent hover:text-accent"><MessageCircleQuestion className="size-4" />Questions people asked</Link>}
       />
 
@@ -156,7 +218,7 @@ export default function LecturesPage() {
         <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="card min-w-0 p-4 sm:p-5 lg:col-span-2" aria-label="Talks per year">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-display text-xl font-semibold text-ink">When he spoke</h2>
-            <p className="text-xs text-muted">Talks per year by occasion{col || place || qa || q ? " · within your other filters" : ""}</p>
+            <p className="text-xs text-muted">Talks per year by occasion{col || place || qa || tv || q ? " · within your other filters" : ""}</p>
           </div>
           <YearCategoryChart rows={view.chartRows} year={year} cat={cat} onPick={(y, c) => set({ y, cat: c })} />
         </motion.section>
@@ -189,21 +251,22 @@ export default function LecturesPage() {
       <div className="sticky top-14 z-20 -mx-4 mt-6 border-b border-line bg-bg/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
           <label className="relative min-w-0 flex-1 basis-64">
-            <span className="sr-only">Filter talks by title or place</span>
+            <span className="sr-only">Filter talks by title, place or verse</span>
             <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
-            <input type="search" value={text} onChange={(e) => { setText(e.target.value); set({ q: e.target.value }); }} placeholder="Filter by title or place — try “vrndavana” or “morning walk”"
+            <input type="search" value={text} onChange={(e) => { setText(e.target.value); set({ q: e.target.value }); }} placeholder="Filter by title, place or verse — try “vrndavana” or “bg 2.13”"
               className="w-full rounded-full border border-line bg-surface py-2 pl-10 pr-9 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:hidden" />
             {text && <button type="button" aria-label="Clear text filter" onClick={() => { setText(""); set({ q: null }); }} className="absolute right-2.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink"><X className="size-3.5" /></button>}
           </label>
           <label className="flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-sm text-muted">
             <ArrowDownWideNarrow className="size-4" /><span className="sr-only">Sort</span>
             <select value={sort} onChange={(e) => set({ sort: e.target.value === "date" ? null : e.target.value })} className="rounded-full bg-transparent py-1 pr-1 text-sm text-ink focus:outline-none">
-              {Object.entries(SORTS).map(([k, s]) => <option key={k} value={k}>{s.label}</option>)}
+              {Object.entries(SORTS).map(([k, s]) => <option key={k} value={k} className="bg-surface text-ink">{s.label}</option>)}
             </select>
           </label>
           <div className="ml-auto text-sm tabular-nums text-muted" aria-live="polite">
-            <span className="font-semibold text-ink">{nf(rows.length)}</span> {rows.length === 1 ? "talk" : "talks"}
-            <span className="hidden sm:inline"> · {compact(words)} words · ≈ {nf(Math.round(readMins(words) / 60))} h of reading</span>
+            <span className="font-semibold text-ink">{nf(view.count)}</span> {view.count === 1 ? "talk" : "talks"}
+            {dups && view.dupHere > 0 && <> + {nf(view.dupHere)} duplicate {view.dupHere === 1 ? "file" : "files"}</>}
+            <span className="hidden sm:inline"> · {compact(view.words)} words · ≈ {nf(Math.round(readMins(view.words) / 60))} h of reading</span>
           </div>
         </div>
       </div>
@@ -217,8 +280,8 @@ export default function LecturesPage() {
           <label className="chip shrink-0 !py-0.5 !pr-1">
             <MapPin className="size-3.5" /><span className="sr-only">Place</span>
             <select value={place ?? ""} onChange={(e) => set({ place: e.target.value || null })} className="max-w-44 bg-transparent py-0.5 text-xs text-ink focus:outline-none">
-              <option value="">Any place</option>
-              {view.places.map(([slug, n]) => <option key={slug} value={slug}>{view.placeNames.get(slug) ?? slug} ({n})</option>)}
+              <option value="" className="bg-surface text-ink">Any place</option>
+              {view.places.map(([slug, n]) => <option key={slug} value={slug} className="bg-surface text-ink">{view.placeNames.get(slug) ?? slug} ({n})</option>)}
             </select>
           </label>
         </div>
@@ -229,21 +292,63 @@ export default function LecturesPage() {
           {cat === "other" && <Facet active onClick={() => set({ cat: null })} dot={catColor("other")}>Other occasions</Facet>}
           {view.cats.map(([c, n]) => <Facet key={c} active={cat === c} onClick={() => set({ cat: cat === c ? null : c })} count={n} dot={catColor(c)}>{catLabel(c)}</Facet>)}
         </div>
+        {/* the verse a class is about: book › canto or līlā › chapter › verse */}
+        {(tv || view.topics.length > 0) && (
+          <div className="scrollbar-thin -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Verse the class is about">
+            <span className="inline-flex shrink-0 items-center gap-1 pr-1 text-xs text-faint"><BookOpenText className="size-3.5" aria-hidden />Classes on</span>
+            {trail.map((k, i) => (
+              <span key={k} className="inline-flex shrink-0 items-center gap-1">
+                {i > 0 && <ChevronRight className="size-3 text-faint" aria-hidden />}
+                {i < trail.length - 1
+                  ? <button type="button" onClick={() => set({ tv: k })} title={`Widen to ${topicLabel(k)}`} className="chip !py-1 hover:border-faint hover:text-ink">{topicStep(k)}</button>
+                  : (
+                    <button type="button" aria-pressed onClick={() => set({ tv: topicParent(k) })} title={`Remove the filter “${topicLabel(k)}”`} className="chip !border-accent !bg-accent-soft !py-1 !text-ink">
+                      {topicStep(k)}<X className="size-3 text-muted" aria-hidden /><span className="sr-only">(remove)</span>
+                    </button>
+                  )}
+              </span>
+            ))}
+            {tv && view.topics.length > 0 && <ChevronRight className="size-3 shrink-0 text-faint" aria-hidden />}
+            {view.topics.map(([k, n]) => <Facet key={k} active={false} onClick={() => set({ tv: k })} count={n} title={`Talks on ${topicLabel(k)}`}>{topicStep(k)}</Facet>)}
+            {tv && topicDepth(tv) === "verse" && <VerseRef id={stemRef(tv)} className={cn(VERSE_CHIP, "shrink-0 !py-1")}>Read {verseLabel(stemRef(tv))}</VerseRef>}
+          </div>
+        )}
         {activeCount > 0 && (
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted">
             <button type="button" onClick={clear} className="inline-flex items-center gap-1 text-accent hover:underline"><X className="size-3" />Clear {activeCount} filter{activeCount === 1 ? "" : "s"}</button>
           </div>
         )}
+        {/* how the total is counted, and the one switch that changes it */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line/60 pt-2.5 text-xs text-muted">
+          {dupTotal > 0 && (
+            <>
+              <p className="min-w-0">Each talk is counted once: {nf(dupTotal)} recordings are filed twice in the archive ({nf(files)} transcript files in all), and the second file is left out of the list, the totals and the chart.</p>
+              <button type="button" role="switch" aria-checked={dups} onClick={() => set({ dups: dups ? null : "1" })} disabled={!dups && view.dupHere === 0}
+                className={cn("inline-flex shrink-0 items-center gap-2 rounded-full border px-2.5 py-1 transition-colors disabled:opacity-50", dups ? "border-accent bg-accent-soft text-ink" : "border-line hover:border-faint hover:text-ink")}>
+                <span aria-hidden className={cn("relative h-3.5 w-6 rounded-full transition-colors", dups ? "bg-accent" : "bg-line")}><span className={cn("absolute top-0.5 size-2.5 rounded-full bg-surface transition-[left]", dups ? "left-3" : "left-0.5")} /></span>
+                Show duplicate recordings ({nf(view.dupHere)})
+              </button>
+            </>
+          )}
+          {s4c && s4c.stage3Files > 0 && (
+            <Link to={s4To.collection("lectures")} className="inline-flex items-center gap-1 hover:text-accent">
+              {s4c.complete === s4c.stage3Files
+                ? <>All {nf(s4c.stage3Files)} transcript files have a knowledge layer</>
+                : <>{nf(s4c.complete)} of {nf(s4c.stage3Files)} transcript files have a knowledge layer{s4c.partial > 0 ? `, ${nf(s4c.partial)} in part` : ""}{s4c.none > 0 ? `, ${nf(s4c.none)} not yet` : ""}</>}
+              <span className="text-faint">· AI-extracted, pending review</span><ArrowRight className="size-3" aria-hidden />
+            </Link>
+          )}
+        </div>
       </div>
 
       <div ref={listRef} className="relative mt-4" style={{ height: rows.length ? virt.getTotalSize() : undefined }} role="list" aria-label="Talks">
-        {rows.length === 0 && <Empty>No talks match. <button type="button" onClick={clear} className="text-accent underline">Clear filters</button></Empty>}
+        {rows.length === 0 && <Empty>No talks match{lens.from || lens.to ? " within the time lens" : ""}. {activeCount > 0 && <button type="button" onClick={clear} className="text-accent underline">Clear filters</button>}</Empty>}
         {virt.getVirtualItems().map((v) => {
           const l = rows[v.index];
           if (!l) return null;
           return (
             <div key={l.id} role="listitem" data-index={v.index} ref={virt.measureElement} className="absolute left-0 top-0 w-full border-b border-line/60" style={{ transform: `translateY(${v.start - virt.options.scrollMargin}px)` }}>
-              <Row l={l} maxWc={maxWc} />
+              <Row l={l} maxWc={maxWc} canon={l.dupOf ? byId.get(l.dupOf) : undefined} />
             </div>
           );
         })}
