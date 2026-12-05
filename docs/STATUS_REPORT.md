@@ -99,7 +99,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | Question atlas (`/knowledge/asked`) | 🟡 | Live since 22:21; about 115 scripted checks and every figure matched against the data (23:15); phone targets, cut-off names and the Back position fixed (release 8). |
 | Themes over time (`/knowledge/time`) | 🟡 | New in release 8: what each year holds, subject areas rising / steady / fading, concepts that rose and fell, compare up to five concepts. 34 scripted checks in three themes and two widths. |
 | Stage 3 ↔ stage 4 coverage for every file ("Extraction coverage") | ✅ data · 🟡 pages | The owner's request: every text shows whether its knowledge file exists and links to it; summary statistics per collection. The marker on reading pages is becoming one quiet line. |
-| Talks, letters, books library, home page, About | 🟡 | Being finished against the design review. |
+| Talks, letters, books library, home page, About | 🟡 | Talks, letters, people, time and place, journeys, explore and My Atlas finished against the design review (23:37, release 9); talk transcripts open the verses they quote. The home page is being lightened (speed builder, step 2). |
 | Access lock: sign-in (Google, e-mail link), approval, administrators' page, server lock | ✅ lock · 🟡 flows | The lock is verified from outside after every release. Not yet tried live: a second person waiting/approved/blocked; e-mail sign-in. |
 | Design system and written design rules | 🟡 | Rules adopted after a full review (`docs/DESIGN_RULES.md`); being applied page by page. |
 | Release tooling, lock test suites, operations scripts | ✅ | In the repository; used for release 7. |
@@ -114,8 +114,8 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | Speed | first search under 1.5 s; a small sign-in page; a lighter home page |
 | Reading pages | **Finished 23:05, live in release 8.** The design review's reader findings; smooth long chapters; no reflow when fonts arrive |
 | Knowledge and coverage | the one-line stage 4 marker; the names "Extraction coverage" and "Review status"; the review's knowledge findings |
-| Talks, time and place, My Atlas | finishing My Atlas, the globe and the constellation; the review's findings for talks, letters, people, time, place, explore |
-| Behaviour tests (started 22:45) | a click-through test of every feature, pass/fail per tracker row, fast enough to run in every release |
+| Talks, time and place, My Atlas | **Finished 23:37, live in release 9.** My Atlas, the globe and the constellation; the review's findings for talks, letters, people, time, place, explore |
+| Behaviour tests (started 22:45) | **Finished 23:31; a stage of every release since release 9.** 48 click-through tests over 47 tracker rows, all passing |
 
 Each result is released and published as soon as it passes the release tests.
 

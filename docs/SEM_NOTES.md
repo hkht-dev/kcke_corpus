@@ -13,7 +13,7 @@ is done at the time you read this (the hand-back updates it).
 
 ## 1. What it is
 
-A reader types a thought ("how can I stop my thoughts from wandering") and gets passages from the verses (translation
+A reader types a thought ("pleasure and pain come and go like summer and winter") and gets passages from the verses (translation
 and purport), the talks, the letters and the prose books, ranked by closeness of meaning, even when the passages use
 other words. Everything runs in the reader's browser from static files; there is no server compute and no outside
 service. The model is trained offline, on the corpus itself, by a repository script; no pretrained weights are used
@@ -110,9 +110,9 @@ For a repeatable model use `--threads 1` (about 2–3 × slower to train).
 `build_all.py` has a `sem` entry (input: the stage 3 id; after `index`; output `public/index/sem`). **Caveat for the
 coordinator:** the scheduled sync workflow installs no Python packages, so there the generator prints "missing …",
 writes nothing and exits 0 — the old meaning files stay while the mirror moves on. The site keeps working (every file
-it fetches is checked by length; units unknown to the new mirror simply resolve to the old file paths, which the mirror
-never deletes in practice), but the meaning search then lags behind new texts until someone runs the build by hand
-(`validate_sem.py --current` fails when that is needed). Options: add the `pip install` line to the workflow (adds
+it fetches is checked by length), but the meaning search then lags behind new texts until someone runs the build by hand
+(`validate_sem.py --current` fails when that is needed). The old files keep pointing at the passages they were built
+from; a passage whose stage 3 file was renamed or removed shows "could not load" on its card. Options: add the `pip install` line to the workflow (adds
 ≈ 1 min install + 10–17 min training per sync), or rebuild by hand after each sync.
 
 ## 4. Method
@@ -248,10 +248,23 @@ page says that word search finds exact words and names better.
 
 ### 6.3 Paraphrase test, per thought
 
-Meaning better than words on 18 thoughts, worse on 4 (P17 "…", P09, P07, P38), equal on 38 — of which 19 have P@10 = 0
-for both (both miss). The thoughts both miss are mostly narrative ("a king who …", "an animal seized in the water …"):
-the passages tell the story with names (Parīkṣit, Gajendra) that the thought avoids on purpose, and a 64-dimension
-average of word vectors does not bridge a story to its paraphrase. See `eval_sem.py read` for the top 10 of each.
+Meaning better than words on 18 thoughts, worse on 4, equal on 38 — of which 18 have P@10 = 0 for both (both miss).
+
+- Worse: P07 "a man who used to leave animals half dead, reformed by a travelling sage" (0.3 against 0.4), P09 "a
+  five-year-old prince who went to the forest after his stepmother insulted him" (0.8 / 0.9), P17 "a soldier who lost
+  his nerve because the opposing side was made up of his own uncles and cousins" (0.0 / 0.2), P38 "what single
+  spiritual practice works for people of our times" (0.0 / 0.1).
+- Both miss, for example: P02 "how can I stop my thoughts from wandering all the time", P27 "why do we first present
+  our meals to the Lord before eating them", P33 "what is our true identity, what are we by our very nature", P42 "do
+  cats and dogs have a spirit inside them like we do", P54 "do your work but don't count on getting what you want out
+  of it". The passages answer these in their own terms (mind, prasādam, eternal servant, soul, fruitive results), and a
+  64-dimension average of word vectors trained on 18 M tokens does not bridge everyday words to those terms reliably.
+- Better, for example: P53 "pleasure and pain come and go like summer and winter; just put up with them" (0.9 / 0.7),
+  P13 "two drunken brothers who attacked a holy man and were then forgiven and changed" (0.5 / 0.3), P26 "how many
+  times a day should one go around the prayer beads repeating the names of God" (0.5 / 0.3), P51 "a realm that needs
+  no sunlight or electricity, from which no one comes back" (0.4 / 0.2).
+
+`eval_sem.py read` prints the top 10 of each thought.
 
 ## 7. What was tried (method selection, measured on the same tests)
 
@@ -291,12 +304,11 @@ Decisions:
 
 | What | Raw | gzip |
 |---|---|---|
-| First query: `words.txt` 758 kB, `wvec.bin` 1,088 kB, `uvec.bin` 1,690 kB, `umeta.bin` 106 kB, `labels.json` 1,348 kB | **4.99 MB** | **3.01 MB** |
-| + `manifest.json` | ≈ 45 kB | ≈ 8 kB |
+| First query: `words.txt` 758 kB, `wvec.bin` 1,088 kB, `uvec.bin` 1,690 kB, `umeta.bin` 106 kB, `labels.json` 1,298 kB, `manifest.json` 47 kB | **4.94 MB** | **3.01 MB** |
 | + per distinct query stem, one postings file | 36–107 kB (median 55 kB) | |
 | Rail: `manifest.json` + `labels.json` + one neighbour file | ≈ 1.5 MB (≤ 160 kB for the neighbour file) | |
 | Map data: `map.bin` 211 kB, `cluster.bin` 53 kB, `clusters.json` 34 kB | | |
-| Whole folder: 256 postings files (15.4 MB), 21–22 neighbour files (2.9 MB), the rest | ≈ 23.5 MB, ≈ 286 files | |
+| Whole folder: 256 postings files (15.4 MB), 21 neighbour files (2.9 MB), the rest | 23.5 MB, 286 files | |
 
 **The first query downloads about 3 MB (gzip)**; the page shows a short loading state while it arrives. Later queries
 fetch only the postings files of new stems. Browsers cache the files (`?v=` + checksum in the URL; the manifest is
