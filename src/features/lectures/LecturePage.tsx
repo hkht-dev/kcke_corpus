@@ -458,7 +458,7 @@ export default function LecturePage() {
         {tv.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 font-sans text-sm text-muted">
             <span className="inline-flex items-center gap-1.5"><BookOpenText className="size-4 text-accent" aria-hidden />{tv.length === 1 ? "This class is on" : "This class is on the verses"}</span>
-            {shownTv.map((v) => <VerseRef key={v} id={v} className={cn(VERSE_CHIP, "!py-1 !text-sm")}>{verseLabel(v)}</VerseRef>)}
+            {shownTv.map((v) => <VerseRef key={v} id={v} className={cn(VERSE_CHIP, "!py-1 !text-sm max-sm:min-h-11 max-sm:items-center max-sm:!px-3")}>{verseLabel(v)}</VerseRef>)}
             {tv.length > 6 && <button type="button" aria-expanded={allTv} onClick={() => setAllTv(!allTv)} className="text-xs text-accent hover:underline">{allTv ? "Show fewer" : `Show all ${tv.length}`}</button>}
             <Link to={`${to.lectures()}?tv=${refKey(tv[0])}`} className="text-xs text-muted hover:text-accent">Other classes on {verseLabel(tv[0])} →</Link>
           </div>

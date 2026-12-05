@@ -187,7 +187,7 @@ export function RailCard({ title, aside, children, className }: { title: ReactNo
 export const RAIL = "scrollbar-thin space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pb-8 lg:pr-1 lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-2.5rem),transparent)]";
 
 /** A verse cited by a talk or a letter, as a chip in the verses colour (pass as className of <VerseRef>). */
-export const CITED_VERSE = "inline-flex items-center gap-1.5 rounded-full border border-verses/40 bg-verses/10 px-2.5 py-1 font-sans text-xs font-medium text-ink no-underline transition-colors hover:border-verses";
+export const CITED_VERSE = "inline-flex items-center gap-1.5 rounded-full border border-verses/40 bg-verses/10 px-2.5 py-1 font-sans text-xs font-medium text-ink no-underline transition-colors hover:border-verses max-sm:min-h-11 max-sm:px-3";
 
 /* ---------- the count line of a list: sans, the number in ink, exact (never "3.2M") ---------- */
 export function Tally({ n, noun, plural, of, children, className }: { n: number; noun: string; plural?: string; of?: number | null; children?: ReactNode; className?: string }) {

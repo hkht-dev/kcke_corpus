@@ -149,23 +149,26 @@ flagged changes only.
 
 ## 5. What is live now
 
-**Release 7**, published 22:21:42 UTC, 5 Dec 2026 — Lovable deployment `170caf69-de5f-5c25-9a42-a0064f1d2db4`.
-- v-atlas `1698cd3` ← app `hkht-dev/kcke_corpus@b673c69`, data pinned at `d126d23`.
-- Release run (in-repository script, first real use): type-check, build, smoke 75/75, server lock 56/56, browser
-  lock 35/35 + 7/7, 2 min 25 s.
-- From outside after publishing: `x-deployment-id` matches; `x-robots-tag: noindex, nofollow`; session endpoint
-  `{"ok":true,"enforced":true,"ready":true,"valid":false}`; 401 on `/index`, `/index/stage4`, `/kg`, stage 3 and
-  stage 4 files and the search index; `/pagefind/pagefind.js` served (library code, by design). Real browser signed
-  out (1440 and 375 px, home, a verse deep link, `/knowledge/asked`): sign-in page only, 0 data requests, 0 errors.
-- New in release 7: the **Question atlas** (`/knowledge/asked`, in the Knowledge menu), My Atlas year calendar and
-  time-by-section bars, and the third wave's polish up to its pause (globe, talks, letters, network, knowledge
-  catalogues, coverage pages, search).
+**Release 8**, published 23:17:02 UTC, 5 Dec 2026 — Lovable deployment `28d0a658-5dd6-5e82-9ca2-19eee75e1d73`.
+- v-atlas `c50cd76` ← app `hkht-dev/kcke_corpus@f3d2c00`, data pinned at `d126d23` (unchanged since release 7).
+- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): type-check, build, smoke 76/76,
+  server lock 56/56, browser lock 35/35 + 7/7, 3 min 00 s.
+- From outside after publishing (`scripts/ops/verify_live.sh`): `x-deployment-id` matches; `x-robots-tag: noindex,
+  nofollow`; session endpoint `{"ok":true,"enforced":true,"ready":true,"valid":false}`; 401 on `/index`,
+  `/index/stage4`, `/kg`, stage 3 and stage 4 files and the search index; `/pagefind/pagefind.js` served (library
+  code, by design). Real browser signed out (`scripts/qa/liveprobe.cjs`; 1440 and 375 px; home, a verse deep link, `/knowledge/asked`): sign-in page only, 0 data requests, 0 errors, no sideways scroll. The sign-in page now makes 49 requests (106–110 at release 7): 39 scripts ≈ 249 KB (was 96 ≈ 450 KB), 7 fonts ≈ 343 KB, CSS 36 KB — the speed builder's work so far.
+- New in release 8: the reading pages finished against the design review (fonts awaited — no reflow; about 1,090 more
+  scripture references open the verse drawer; wiki-link markup cleaned; `/source` fixed; print; 44 px phone targets),
+  **Themes over time** (`/knowledge/time`, new, in the Knowledge menu), the Question atlas fixes (phone targets, cut
+  bar names, Back position), and the other builders' work in progress at 23:13.
 - Data: stage 3 32,705 files (source `b25a86038f61`); stage 4 50,933 files (source `4dae31fe7d87`); coverage: 31,095 of
   32,705 texts have their stage 4 file (95.1 %) — verses 20,301/20,301, talks 3,854/3,854, prose 402/402, letters
   6,538/6,582 (44 waiting upstream), songs 0/1,566 (no stage 4 exists for songs).
-- Source watched: the source moved to `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
+- Source watched: last move `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
+- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21,
+  `170caf69`).
 
-## 6. Work in progress (at 22:40 UTC, 5 Dec)
+## 6. Work in progress (at 23:17 UTC, 5 Dec)
 
 At 21:43–21:47 every builder of the third wave stopped together on a model usage limit; their edits were committed
 (`df4022b`, one type error fixed by the coordinator). At 22:20 six builders were started again to continue, and at 22:45 a seventh for behaviour tests:
@@ -173,9 +176,9 @@ At 21:43–21:47 every builder of the third wave stopped together on a model usa
 | Builder | Folders it owns | Task | QA port |
 |---|---|---|---|
 | meaning | `scripts/sem/**`, `public/index/sem/**`, `src/features/sem/**`, `docs/SEM_NOTES.md` | Search by meaning (`/meaning`), "Close in meaning" rail, map data. Measured so far: plain word search (BM25) r@10 0.367 on 3,464 extracted questions; LSA much worse (r@10 ≤ 0.094); word2vec models trained, not yet evaluated; next: hybrids + a paraphrase test. Ships only what beats word search honestly. | 4815 |
-| time | `src/features/kg/asked/**`, `src/features/kg/time/**` | Themes over time (`/knowledge/time`, new); QA of the Question atlas | 4816 |
+| time | `src/features/kg/asked/**`, `src/features/kg/time/**` | **Finished 23:15**: Themes over time (`/knowledge/time`) built and checked (34 interactions, three themes, two widths); Question atlas checked (~115 checks, every figure matches the data) and fixed (phone targets, cut bar names, Back position) — tracker 14.10, 14.11. Hub tiles for both pages asked of the knowledge builder | — |
 | perf | `src/features/{search,home,shell,songs,embed}/**`, `src/components/**`, `src/App.tsx`, `src/main.tsx`, `src/index.css`; gate files for import weight only | First search < 1.5 s (now 3–5 s cold); signed-out page weight (426 KiB gzip JS in 93 chunks + 350 KB fonts today); home page weight; review §E1 | 4817 |
-| reader | `src/features/{reader,language,provenance,highlights}/**`, VerseDrawer, RichText, Guarded, BookmarkButton | Review §E2; reading experience end to end; font reflow | 4818 |
+| reader | `src/features/{reader,language,provenance,highlights}/**`, VerseDrawer, RichText, Guarded, BookmarkButton | **Finished 23:05** (review §E2 done; fonts awaited, ~1,090 more references open the drawer, `/source` fixed, print, 44 px targets — tracker rows 1.1–1.6, 2.3, 5.1–5.2, 8.5, 9.1–9.4, 11.3). Its open findings went to the builders who own them: transcripts' citations and RelatedVerses targets → talks-time-me; `.btn` 44 px, breadcrumbs, authority chip, ṁ/Ṁ/ṅ fonts → perf; kg panel growing late on phones → knowledge | — |
 | knowledge | `src/features/kg/{atlas,catalogs,panel}/**`, KgNotice, `src/features/pipeline/**` | Stage 4 marker as one quiet line; names ("Extraction coverage", "Review status"); review §E5; Maintainers/Gaps pages finished or unrouted | 4819 |
 | talks-time-me | `src/features/{lectures,letters,network,timeplace,journeys,explore,me}/**` (not the gate files) | Finish My Atlas, globe, constellation; review §E3, §E4, §E6 | 4820 |
 | flows | `scripts/qa/flows.mjs`, `scripts/qa/flows/**`, one `package.json` script, a section of `docs/RELEASING.md` | A click-through (behaviour) test suite, pass/fail per tracker row, fast enough for every release; reports defects, fixes nothing in `src/` | 4825 |
@@ -225,6 +228,13 @@ The tracker's "Open decisions" section has the details; the short list:
 - Any change under `public/index/` (even `build_state.json`) moves the data pin at the next release (cold edge cache).
 - Machine limits: four cores shared by all builders; `vite dev` watchers hit file limits — always test production builds.
 - Never run two coordinators (two writers to git, two releases) at once.
+- The catch-all route in `src/App.tsx` puts the whole path into `useParams()["*"]` for pages under it. A page that
+  reads `"*"` gets the wrong value; `/source` broke this way (fixed 23:05: it reads its path from the address).
+- Never copy or move anything onto `/dev/null`: at 22:41 a builder's stray `cp -r … /dev/null` replaced the device
+  with a symbolic link and every command that redirects to `/dev/null` failed for about two minutes. If that happens
+  again, `stat -c '%F %t:%T %a' /dev/null` must show `character special file 1:3 666`. The repair left an empty
+  `/rolldown/bin/cli.mjs` outside the repositories (harmless; the container is temporary; removal was declined for
+  the builder and left to the owner).
 
 ## 10. Map of the documents
 
@@ -265,3 +275,8 @@ The tracker's "Open decisions" section has the details; the short list:
   Question atlas wired into the Knowledge menu and smoke test). Six builders restarted (§6).
 - **22:45** — `docs/FEATURE_TRACKER.md` brought to 22:40 (new rows 14.10, 14.11, 17.7, 17.8); `docs/STATUS_REPORT.md`
   written (original list: 49 ideas — 45 built, 1 being built, 3 on hold for the lock). Seventh builder: behaviour tests.
+- **23:05–23:17** — Reader builder finished (review §E2; its open findings routed to the owning builders; a stray copy
+  onto `/dev/null` at 22:41 broke shell redirects for two minutes, repaired — §9). Time builder finished (Themes over
+  time; Question atlas checked against the data). **Release 8** (v-atlas `c50cd76` from `f3d2c00`, data `d126d23`;
+  smoke 76/76, locks 56/56 and 42/42; deployment `28d0a658`, live 23:17:02; checked from outside). Records: §5, §6, §9,
+  tracker rows 1.1–1.6, 2.3, 5.1–5.2, 8.5, 9.1–9.4, 11.3, 11.8, 12.6, 14.10, 14.11; status report.

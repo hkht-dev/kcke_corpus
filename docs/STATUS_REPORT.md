@@ -1,6 +1,6 @@
 # Vāṇī Atlas — status report
 
-**As of 5 December 2026, 22:45 UTC.** What is done, what is not, and what can be done next — measured against the
+**As of 5 December 2026, 23:17 UTC** (first written 22:45; updated at each release). What is done, what is not, and what can be done next — measured against the
 original ten-section feature list and everything added since. Details per feature: `docs/FEATURE_TRACKER.md`.
 How to continue the work: `HANDOFF.md`. This report is rewritten at the end of every working session.
 
@@ -9,7 +9,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 ## 1. In one minute
 
-- **Live and locked.** <https://vani-atlas.lovable.app>, seventh release, published 22:21 UTC. A visitor who is not
+- **Live and locked.** <https://vani-atlas.lovable.app>, eighth release, published 23:17 UTC. A visitor who is not
   approved sees only the sign-in page; the server refuses every data file without an access pass. Checked from
   outside after the publish, by plain requests and in a real browser at desktop and phone width.
 - **The original list: 49 ideas.** 45 are built (3 fully verified ✅, 42 built and partly verified 🟡), 1 is being
@@ -25,9 +25,12 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 - **What "partly verified" means:** every page loads without errors in an automatic test of all 75 addresses
   (three themes, desktop and phone), and each builder clicked through its own pages — but no single test yet clicks
   through every feature on the published site. That test is the first recommendation below.
-- **Being worked on now (six builders):** search by meaning; Themes over time; the speed of the first search and of
-  the sign-in page; and the finishing of the design review on the reading, knowledge, coverage, talks, time-and-place
-  and My Atlas pages.
+- **Finished since the first version of this report** (live in release 8): the reading pages (design review done:
+  steadier fonts, about 1,090 more scripture references open the verse, print, phone targets) and **Themes over time**
+  (`/knowledge/time`, new), with the Question atlas checked figure by figure against the data.
+- **Being worked on now (five builders):** search by meaning; the speed of the first search and of the sign-in page;
+  the finishing of the design review on the knowledge, coverage, talks, time-and-place and My Atlas pages; and a
+  click-through test of every feature.
 - **Needs the owner:** a true content lock (the repository is public), the first readers and further
   administrators, and seven smaller decisions (§6).
 
@@ -35,7 +38,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 | # | Idea | State | What is missing or next |
 |---|---|---|---|
-| 1.1 | Layered verse page (Devanagari, IAST, word-for-word, translation, purport) | 🟡 | Bengali script font added (live since 21:19). Next: try every switch in all three themes on the live site. |
+| 1.1 | Layered verse page (Devanagari, IAST, word-for-word, translation, purport) | 🟡 | Bengali script font (21:19). Checked 23:05 on a production build in three themes and two widths: keys, focus mode, print (3 pages instead of 6), no reflow when fonts arrive within 2.5 s. Next: the same on the live site signed in; a font for ṁ/Ṁ/ṅ. |
 | 1.2 | Living word-for-word (tap a word: meaning and every other verse) | 🟡 | Split sandhi for the last 4 % of words; page through all verses of a word. |
 | 1.3 | Jump anywhere (⌘K: `bg 2.13`, a name, a date) | 🟡 | Commands above "See all results"; natural-language dates later. |
 | 1.4 | Chapter as one scroll with a minimap, position remembered | 🟡 | Keep the position in the account across devices. |
@@ -44,7 +47,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 1.7 | Keyboard shortcuts with a help overlay (added) | 🟡 | Test key by key; a footer link to the overlay. |
 | 2.1 | Verse hub: every talk, letter and chapter that quotes the verse | 🟡 | Show the quoting sentence inline; rank by how central the verse is. |
 | 2.2 | Side-by-side lectures on the same verse | 🟡 | Take "class on this verse" from the index instead of guessing. |
-| 2.3 | Context drawer for any quoted verse | 🟡 | Check it from every kind of page. |
+| 2.3 | Context drawer for any quoted verse | 🟡 | About 1,090 more references open it since release 8 (5,404 in purports and prose); mouse, Enter, Space and Esc checked. Next: talk transcripts (about 6,263 forms; with the talks builder). |
 | 2.4 | Constellation view around a verse, person or place | 🟡 | Being reworked (design review: weakest page group); merge the two views. |
 | 2.5 | Citation flows | 🟡 | Filter by year or place; drill into the talks behind a flow. |
 | 2.6 | Often quoted together (added) | 🟡 | Spot-check each book. |
@@ -55,7 +58,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 3.5 | A day in the life | 🟡 | Bookmark button. |
 | 3.6 | On this day | 🟡 | — |
 | 4.1 | Person pages (letters + conversations in one timeline) | 🟡 | Alias table for spiritual vs. legal names. |
-| 4.2 | Questions people asked Śrīla Prabhupāda | 🟡 | Now also the **Question atlas** (16,901 questions by year, kind and asker; live since 22:21). Group similar questions. |
+| 4.2 | Questions people asked Śrīla Prabhupāda | 🟡 | Now also the **Question atlas** (16,901 questions by year, kind and asker; live since 22:21; every figure checked against the data at 23:15). Group similar questions. |
 | 4.3 | Correspondence network | 🟡 | Count every recipient of a shared letter (undercount today). |
 | 5.1 | Sanskrit dictionary from all word-for-word pairs | 🟡 | English → Sanskrit reverse index; lemma grouping. |
 | 5.2 | Śloka index by first line | 🟡 | Skip "uvāca" lines; search any pāda. |
@@ -66,7 +69,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | 6.4 | **Search by meaning** | 🔨 | Being built: a model trained on the corpus, running in the reader's browser (no outside service). Plain word search still wins on the first test (top-10 hit rate 0.367 vs. ≤ 0.094 for the first meaning model); it ships only if it helps honestly. |
 | 7.1 | Corpus atlas | ✅ | Add songs and the knowledge layer to the picture. |
 | 7.2 | Verse heat grids | 🟡 | Keyboard access; split by who quoted. |
-| 7.3 | Trends | ✅ | Topic trends — coming as **Themes over time** (being built). |
+| 7.3 | Trends | ✅ | Topic trends, and since release 8 **Themes over time** (`/knowledge/time`): subjects and concepts that rose and fell, divided by what each year holds. |
 | 7.4 | Sanskrit words picture (added) | 🟡 | Light and sepia by eye. |
 | 7.5 | Explore hub and corpus pulse (added) | ✅ | — |
 | 8.1 | Reading-time tracking (active time only) | 🟡 | Test the cut-offs. |
@@ -91,8 +94,8 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 |---|---|---|
 | Songs (1,566; 93 authors; 26 songbooks; sing-along mode) | 🟡 | No knowledge layer (none exists upstream); translations are marked "translator unnamed, reference only" (owner decision 6). |
 | Knowledge layer: hub, concept galaxy (4,000 concepts), concept and subject pages, six catalogues, unit view, panel on reading pages | 🟡 🔨 | On the real digest (102,170 concepts, 342,883 claims, 308,060 questions answered …); always labelled "AI-extracted, pending review". Being finished. |
-| Question atlas (`/knowledge/asked`) | 🟡 | New, live since 22:21. |
-| Themes over time (`/knowledge/time`) | 🔨 | Being built. |
+| Question atlas (`/knowledge/asked`) | 🟡 | Live since 22:21; about 115 scripted checks and every figure matched against the data (23:15); phone targets, cut-off names and the Back position fixed (release 8). |
+| Themes over time (`/knowledge/time`) | 🟡 | New in release 8: what each year holds, subject areas rising / steady / fading, concepts that rose and fell, compare up to five concepts. 34 scripted checks in three themes and two widths. |
 | Stage 3 ↔ stage 4 coverage for every file ("Extraction coverage") | ✅ data · 🟡 pages | The owner's request: every text shows whether its knowledge file exists and links to it; summary statistics per collection. The marker on reading pages is becoming one quiet line. |
 | Talks, letters, books library, home page, About | 🟡 | Being finished against the design review. |
 | Access lock: sign-in (Google, e-mail link), approval, administrators' page, server lock | ✅ lock · 🟡 flows | The lock is verified from outside after every release. Not yet tried live: a second person waiting/approved/blocked; e-mail sign-in. |
@@ -100,16 +103,17 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 | Release tooling, lock test suites, operations scripts | ✅ | In the repository; used for release 7. |
 | Hand-over records (`HANDOFF.md`, `CLAUDE.md`, this report) | ✅ | A new session continues from the repository alone. |
 
-## 4. Being built right now (started 22:20 UTC)
+## 4. Being built right now (started 22:20 UTC; finished rows are marked)
 
 | Builder | Delivers |
 |---|---|
 | Search by meaning | `/meaning`; "Close in meaning" beside each text; data for a map of the corpus by meaning |
-| Themes over time | `/knowledge/time`; checks of the Question atlas |
+| Themes over time | **Finished 23:15, live in release 8.** `/knowledge/time`; checks of the Question atlas |
 | Speed | first search under 1.5 s; a small sign-in page; a lighter home page |
-| Reading pages | the design review's reader findings; smooth long chapters; no reflow when fonts arrive |
+| Reading pages | **Finished 23:05, live in release 8.** The design review's reader findings; smooth long chapters; no reflow when fonts arrive |
 | Knowledge and coverage | the one-line stage 4 marker; the names "Extraction coverage" and "Review status"; the review's knowledge findings |
 | Talks, time and place, My Atlas | finishing My Atlas, the globe and the constellation; the review's findings for talks, letters, people, time, place, explore |
+| Behaviour tests (started 22:45) | a click-through test of every feature, pass/fail per tracker row, fast enough to run in every release |
 
 Each result is released and published as soon as it passes the release tests.
 

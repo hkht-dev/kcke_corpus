@@ -214,4 +214,6 @@ export const kgTo = {
   catalog: (name: CatalogName, shard?: string) => `/knowledge/${name}${shard ? `/${shard}` : ""}`,
   unit: (kind: KgKind, id: string) => `/knowledge/unit/${kind}/${id}`,
   review: () => "/knowledge/review",
+  asked: () => "/knowledge/asked",
+  time: () => "/knowledge/time",
 };

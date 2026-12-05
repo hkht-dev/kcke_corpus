@@ -24,8 +24,8 @@ function RelatedCard({ row, top, index }: { row: RelatedRow; top: number; index:
       className="group relative rounded-xl border border-line bg-surface p-3 transition-colors hover:border-verses/60 focus-within:border-verses/60"
     >
       <div className="flex items-start justify-between gap-2">
-        <VerseRef id={id} className="px-0 text-left font-display text-base font-semibold text-ink no-underline hover:text-verses">{verseLabel(id)}</VerseRef>
-        <Link to={to.verse(id)} aria-label={`Open the page of ${verseLabel(id)}`} className="-mr-1 -mt-1 grid size-7 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-accent">
+        <VerseRef id={id} className="px-0 text-left font-display text-base font-semibold text-ink no-underline hover:text-verses max-sm:-my-2 max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{verseLabel(id)}</VerseRef>
+        <Link to={to.verse(id)} aria-label={`Open the page of ${verseLabel(id)}`} className="-mr-1 -mt-1 grid size-7 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-accent max-sm:-mr-2 max-sm:-mt-2 max-sm:size-11">
           <ArrowUpRight className="size-4" />
         </Link>
       </div>
@@ -55,7 +55,7 @@ export function RelatedVerses({ id, className }: { id: string; className?: strin
     <section className={cn("not-prose", className)} aria-labelledby={`related-${id}`}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id={`related-${id}`} className="h-section">Often quoted together</h2>
-        <Link to={toConstellation("verse", id)} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
+        <Link to={toConstellation("verse", id)} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent max-sm:min-h-11">
           <Orbit className="size-4" />Explore its constellation
         </Link>
       </div>

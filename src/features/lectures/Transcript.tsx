@@ -1,7 +1,7 @@
-import { Fragment, createContext, memo, useContext, useState, type ReactNode } from "react";
+import { createContext, memo, useContext, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Check, Link2, MessageCircle, MessageCircleQuestion } from "lucide-react";
-import { VerseRef } from "@/components/RichText";
+import { Inline, VerseRef } from "@/components/RichText";
 import { CITE_RE, citeToId, verseLabel } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { nf } from "@/components/ui";
@@ -18,32 +18,14 @@ const BRACKET = /(\[[^[\]\n]{1,140}\])/g;
 const TIME = /^\d{1,2}:\d{2}(?::\d{2})?$/;
 const firstCite = (plain: string) => [...plain.matchAll(CITE_RE)][0];
 
-function linkCites(s: string, key: string, resolve: RefResolver): ReactNode[] {
-  const out: ReactNode[] = [];
-  let last = 0, i = 0;
-  for (const m of s.matchAll(CITE_RE)) {
-    const at = m.index ?? 0;
-    if (at > last) out.push(s.slice(last, at));
-    out.push(<VerseRef key={`${key}c${i++}`} id={resolve(citeToId(m))}>{m[0]}</VerseRef>);
-    last = at + m[0].length;
-  }
-  if (last < s.length) out.push(s.slice(last));
-  return out;
-}
-/** `**bold**`, `*italic*` and auto-linked citations — like the shared <Inline>, but resolving verse ids for this talk
- *  and dropping the orphaned asterisks that the transcripts contain. */
+/** An emphasis pair; any other asterisk in a transcript is an orphan of the source's markup and is not shown. */
+const EMPH = /(\*\*[^*]+\*\*|\*[^*\n]+\*)/;
+const dropOrphanStars = (s: string) => (s.includes("*") ? s.split(EMPH).map((p, i) => (i % 2 ? p : p.replace(/\*/g, ""))).join("") : s);
+/** `**bold**`, `*italic*` and linked citations through the shared <Inline> of the reading pages, so a talk links every
+ *  spelling they link ("*Bg* 2.13", "Śrīmad-Bhāgavatam (1.2.6)", "Caitanya-caritāmṛta (Antya-līlā 4.174)" …), after
+ *  dropping the orphaned asterisks that the transcripts contain. */
 function Md({ text }: { text: string }) {
-  const resolve = useContext(RefContext);
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
-  return (
-    <>
-      {parts.map((p, i) => {
-        if (p.startsWith("**") && p.endsWith("**") && p.length > 4) return <strong key={i}>{linkCites(p.slice(2, -2), `b${i}`, resolve)}</strong>;
-        if (p.startsWith("*") && p.endsWith("*") && p.length > 2) return <em key={i}>{linkCites(p.slice(1, -1), `i${i}`, resolve)}</em>;
-        return <Fragment key={i}>{linkCites(p.replace(/\*/g, ""), `t${i}`, resolve)}</Fragment>;
-      })}
-    </>
-  );
+  return <Inline text={dropOrphanStars(text)} />;
 }
 
 /** Inline corpus text for transcripts: markdown + citations, plus [stage directions], [12:30] time marks and bracketed
@@ -168,7 +150,7 @@ export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices,
   };
   let prev = "";
   let hidden = 0;
-  const out: React.ReactNode[] = [];
+  const out: ReactNode[] = [];
   const flushHidden = (key: string) => {
     if (!hidden) return;
     out.push(<div key={key} data-nofind className="my-2 ml-4 flex items-center gap-2 font-sans text-xs text-faint sm:ml-10"><MessageCircle className="size-3" />{hidden} {hidden === 1 ? "reply" : "replies"} from others hidden</div>);
@@ -193,7 +175,7 @@ export const SegmentView = memo(function SegmentView({ seg, turns, refs, voices,
           {copied ? <Check className="size-3" /> : <Link2 className="size-3" />}{copied ? "Copied" : anchor}
         </button>
         <span className="h-px min-w-6 flex-1 bg-line" />
-        {refs.slice(0, 6).map((r) => <VerseRef key={r} id={r} className={VERSE_CHIP}>{verseLabel(r)}</VerseRef>)}
+        {refs.slice(0, 6).map((r) => <VerseRef key={r} id={r} className={cn(VERSE_CHIP, "max-sm:min-h-11 max-sm:items-center max-sm:px-3")}>{verseLabel(r)}</VerseRef>)}
         {refs.length > 6 && <span className="text-xs text-faint">+{refs.length - 6}</span>}
         {seg.has_audience_qa && <span className="chip"><MessageCircleQuestion className="size-3" aria-hidden />Q&amp;A</span>}
         <span className="text-xs tabular-nums text-faint">{nf(seg.word_count)} words · {readTime(seg.word_count)}</span>

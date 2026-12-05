@@ -321,9 +321,11 @@ export default [
       await until(() => page.evaluate((w) => document.documentElement.classList.contains(w), want), `the theme to move from ${theme0 || "?"} to ${want}`);
       t.step("press + (the = key)");
       const s0 = await page.evaluate(() => Number(getComputedStyle(document.documentElement).getPropertyValue("--reading-scale").trim() || "1"));
+      // the toast stays for 1.6 s only: look for it from the moment the key is pressed
+      const toast = page.getByRole("status").filter({ hasText: /Reading size \d+%/ }).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
       await page.keyboard.press("=");
       await until(async () => Math.abs((await page.evaluate(() => Number(getComputedStyle(document.documentElement).getPropertyValue("--reading-scale").trim() || "1"))) - (s0 + 0.05)) < 0.006, `reading scale ${(s0 + 0.05).toFixed(2)}`);
-      await page.getByRole("status").filter({ hasText: /Reading size \d+%/ }).first().waitFor({ timeout: 3000 });
+      t.expect(await toast, "the message “Reading size N%”", "no such message", "src/features/shell/Shortcuts.tsx");
       t.step("press . (zen), then Esc");
       await page.keyboard.press(".");
       await until(() => page.evaluate(() => document.documentElement.classList.contains("zen")), "zen mode (html.zen)");

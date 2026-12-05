@@ -28,13 +28,29 @@ export default [
       t.expect(first <= 8000, "first results within 8 s of typing (cold start, the index loads on demand)", `${first} ms`, "src/features/search/pagefind.ts");
       if (first > 3000) t.warn(`first results after ${first} ms (cold start)`);
       const all = await count(page);
+      // the kind tabs share the results out by kind, so their numbers add up to the number of results — once they are
+      // worked out, which happens after the results are on the screen
+      const TABS = 'main [data-kind-tab]:not([data-kind-tab="all"])';
+      const tabTexts = () => page.locator(TABS).evaluateAll((ts) => ts.map((x) => x.textContent.replace(/\s+/g, " ").trim()));
+      const tabSum = (xs) => xs.reduce((a, x) => a + num((x.match(/([\d,]+)\s*$/) ?? [])[1]), 0);
+      const tabs0 = await tabTexts(), t0tabs = Date.now();
+      const settled = await until(async () => { const c = await count(page); const xs = await tabTexts(); return tabSum(xs) === c.n ? { n: c.n, xs } : false; }, "kind tabs whose numbers add up to the number of results", { timeout: 10_000 })
+        .catch(async () => ({ n: (await count(page)).n, xs: await tabTexts(), late: true }));
+      const tabsLag = Date.now() - t0tabs;
+      t.metric("kindTabsLagMs", tabsLag);
+      t.expect(!settled.late, `kind tabs whose numbers add up to the ${nf(settled.n)} results`, `${settled.xs.join(" · ")} (sum ${nf(tabSum(settled.xs))})`, "src/features/search/SearchPage.tsx");
+      if (tabsLag > 800) t.warn(`for about ${Math.round(tabsLag / 100) / 10} s after the first ${nf(all.n)} results the kind tabs showed other numbers (${tabs0.join(" · ")}) before the query's (${settled.xs.join(" · ")}) — src/features/search/SearchPage.tsx`);
       t.step("the Letters tab");
       await page.locator('main [data-kind-tab="Letter"]').click();
       await until(async () => (await page.locator('main [data-kind-tab="Letter"]').getAttribute("aria-selected")) === "true", "the Letters tab selected");
       const letters = await until(async () => { const c = await count(page); return c.n < all.n ? c : null; }, "fewer results than all kinds together");
       await until(async () => { const hs = await page.locator(HITS).evaluateAll((as) => as.map((a) => a.getAttribute("href"))); return hs.length > 0 && hs.every((h) => h.startsWith("/letters/")) ? hs : null; }, "only letters in the results");
-      const tabN = num(await page.locator('main [data-kind-tab="Letter"]').innerText());
-      if (tabN) t.expect(tabN === letters.n, `the Letters tab count (${nf(tabN)}) equal to the results`, nf(letters.n), "src/features/search/SearchPage.tsx");
+      const letterTab = async () => num(((await page.locator('main [data-kind-tab="Letter"]').textContent()) ?? "").match(/([\d,]+)\s*$/)?.[1]);
+      const t0tab = Date.now();
+      const tabN = await until(async () => { const n = await letterTab(); return n === letters.n ? n : false; }, "the Letters tab to count the letters found", { timeout: 8000 }).catch(() => letterTab());
+      t.metric("letterTabLagMs", Date.now() - t0tab);
+      t.expect(tabN === letters.n, `the Letters tab to say ${nf(letters.n)}, the number of results`, nf(tabN), "src/features/search/SearchPage.tsx");
+      if (Date.now() - t0tab > 800) t.warn(`after choosing Letters the tab showed another number than the ${nf(letters.n)} results for about ${Math.round((Date.now() - t0tab) / 100) / 10} s — src/features/search/SearchPage.tsx`);
       t.step("choose the busiest year in the filters");
       const years = page.locator('main aside[aria-label="Filters"] [role="checkbox"][aria-label$=" results"]:not([disabled])');
       if (t.mobile) await page.getByRole("button", { name: /Filters/ }).first().click().catch(() => {});

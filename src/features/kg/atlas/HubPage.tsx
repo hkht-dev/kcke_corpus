@@ -4,12 +4,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { animate, motion, useReducedMotion } from "framer-motion";
 import { arc, scaleRadial } from "d3";
-import { Activity, ArrowRight, BookOpen, Compass, Lightbulb, ListOrdered, MessageCircleQuestion, Orbit, ShieldX, type LucideIcon } from "lucide-react";
+import { Activity, ArrowRight, BookOpen, Compass, Lightbulb, ListOrdered, MessageCircleQuestion, Orbit, ShieldX, TrendingUp, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { fmtDate, fold } from "@/lib/refs";
 import { Page, PageHeader, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { kgTo, useConceptTop, useKgManifest, type CatalogName, type ConceptStub, type KgManifest } from "@/lib/kg";
+import { kgTo, useConceptTop, useKgAskedIndex, useKgManifest, type CatalogName, type ConceptStub, type KgManifest } from "@/lib/kg";
 import { GalaxyCanvas } from "./GalaxyCanvas";
 import { ConceptSearch, HBars, KIND, KIND_ORDER, KgPreparing, SHAPES, Section, Skeleton, familyMark, labelOf, pill, tile, usePal, useSize } from "./shared";
 
@@ -20,6 +20,12 @@ const CATALOGS: { name: CatalogName; count: keyof KgManifest["counts"]; title: s
   { name: "refuted", count: "refuted", title: "Views answered", text: "Opposing positions as they are stated, who holds them and how they are answered.", icon: ShieldX },
   { name: "instructions", count: "instructions", title: "Instructions", text: "Practical directions for daily life and devotional practice, by area of life.", icon: Compass },
   { name: "stories", count: "stories", title: "Stories", text: "Histories and anecdotes told along the way, with the people and places in them.", icon: BookOpen },
+];
+
+/** The two pages that read the teachings year by year (built by the time builder; listed here like the catalogues). */
+const YEARS: { key: string; to: string; title: string; text: string; icon: LucideIcon }[] = [
+  { key: "asked", to: kgTo.asked(), title: "Question atlas", text: "The questions put to Śrīla Prabhupāda in the recorded talks, by year, kind and asker.", icon: MessageCircleQuestion },
+  { key: "time", to: kgTo.time(), title: "Themes over time", text: "How subject areas and concepts rose and fell across the years of the dated talks and letters.", icon: TrendingUp },
 ];
 
 function CountUp({ value }: { value: number }) {
@@ -37,6 +43,7 @@ function CountUp({ value }: { value: number }) {
 export default function HubPage() {
   const manifest = useKgManifest();
   const top = useConceptTop();
+  const asked = useKgAskedIndex();   // 3 KB: the count on the "Question atlas" tile
   const navigate = useNavigate();
   const m = manifest.data;
   // the same name is often recorded under several concept ids ("Kṛṣṇa" six times): show a name once, with its most-mentioned record
@@ -127,6 +134,25 @@ export default function HubPage() {
                         {m && (m.catalogued?.[c.name] != null
                           ? <span className="text-sm tabular-nums text-muted">{nf(m.catalogued[c.name])} <span className="text-xs text-faint">of {nf(m.counts[c.count])} extracted</span></span>
                           : <span className="text-sm tabular-nums text-muted">{nf(m.counts[c.count])}</span>)}
+                      </span>
+                      <span className="mt-1 block text-sm text-muted">{c.text}</span>
+                    </span>
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section title="Across the years" hint="The questions and the themes, year by year">
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {YEARS.map((c, i) => (
+                <motion.li key={c.key} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.04, duration: 0.3 }}>
+                  <Link to={c.to} className={cn(tile, "group flex h-full gap-4 p-5")}>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><c.icon className="size-5" /></span>
+                    <span className="min-w-0">
+                      <span className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="h-card group-hover:text-accent">{c.title}</span>
+                        {c.key === "asked" && asked.data && <span className="text-sm tabular-nums text-muted">{nf(asked.data.total)} <span className="text-xs text-faint">questions</span></span>}
                       </span>
                       <span className="mt-1 block text-sm text-muted">{c.text}</span>
                     </span>

@@ -3,9 +3,10 @@ import { inView, num, sleep, until } from "./lib.mjs";
 
 const HUB = "src/features/reader/VerseHub.tsx";
 const DRAWER = "src/components/VerseDrawer.tsx";
-/** The verse references of running text (RichText → VerseRef): buttons without a label whose text names a verse. */
+/** The verse references of running text (RichText → VerseRef): buttons — since f3d2c00 spans with the button role, so
+ *  that a long reference wraps like text — without a label of their own, whose text names a verse. */
 const REF_TEXT = /\d{1,2}\.\d{1,3}/;
-const verseRefs = (page, scope) => page.locator(`${scope} button:not([aria-label])`).filter({ hasText: REF_TEXT });
+const verseRefs = (page, scope) => page.locator(`${scope} :is(button, [role="button"]):not([aria-label])`).filter({ hasText: REF_TEXT });
 
 /** Click the first verse reference in `scope`; the drawer must open over the page without leaving it, and Esc closes it. */
 async function drawerFrom(t, scope, what) {
